@@ -293,11 +293,49 @@ function ttTiles(g: G, w: number, h: number) {
   tile(g, w * 0.52, h * 0.1, w * 0.4, m * 0.3, 'GPU', '28°C', '#9fe8ff');
 }
 
-/** MAGCurve, painted upright: the big reading on the front part, the picture running up over the top. */
+/** A planet with a tilted ring, for the MAGCurve's space scene. */
+function ringedPlanet(g: G, x: number, y: number, r: number) {
+  const ring = (front: boolean) => {
+    g.save();
+    g.translate(x, y);
+    g.rotate(-0.35);
+    g.strokeStyle = 'rgba(230,205,160,0.85)';
+    g.lineWidth = r * 0.12;
+    g.beginPath();
+    g.ellipse(0, 0, r * 1.9, r * 0.45, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
+    g.stroke();
+    g.restore();
+  };
+  ring(false);
+  const pl = g.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+  pl.addColorStop(0, '#f0d2a0');
+  pl.addColorStop(0.6, '#b0784a');
+  pl.addColorStop(1, '#3a2212');
+  g.fillStyle = pl;
+  g.beginPath();
+  g.arc(x, y, r, 0, Math.PI * 2);
+  g.fill();
+  ring(true);
+}
+
+/**
+ * MAGCurve, landscape across the curved panel: the left part faces the glass with two readings stacked (CPU 53°C and
+ * 3.2 GHz), a space scene runs round the curve, and a small reading (28°C) sits on the side, as in Thermaltake's photos.
+ */
 function magcurve(g: G, w: number, h: number) {
   space(g, w, h);
-  text(g, 'CPU', w / 2, h * 0.6, w * 0.1, '#9fe8ff');
-  text(g, '53°C', w / 2, h * 0.72, w * 0.3, '#ffffff', 'center', 700);
+  const m = Math.min(w, h);
+  ringedPlanet(g, w * 0.36, h * 0.3, m * 0.12);
+  // A bright streak of starlight round the curve.
+  const st = g.createLinearGradient(w * 0.4, h, w * 0.85, 0);
+  st.addColorStop(0, 'rgba(120,200,255,0)');
+  st.addColorStop(0.5, 'rgba(160,220,255,0.45)');
+  st.addColorStop(1, 'rgba(120,200,255,0)');
+  g.fillStyle = st;
+  g.fillRect(0, 0, w, h);
+  tile(g, w * 0.05, h * 0.12, w * 0.22, h * 0.36, 'CPU', '53°C', '#9fe8ff');
+  tile(g, w * 0.05, h * 0.54, w * 0.22, h * 0.36, 'CPU', '3.2 GHz', '#ffd27a');
+  tile(g, w * 0.82, h * 0.3, w * 0.14, h * 0.3, 'GPU', '28°C', '#9fe8ff');
 }
 
 // ---------- Thermalright ----------
@@ -573,7 +611,7 @@ export const STOCK_WORDS: Record<PumpLookId, string> = {
   'panorama-se': 'a large dark 3D "X" logo on a pale teal background',
   stage: 'a yellow-green zig-zag starburst tunnel on black, continued across both screens',
   magfloe: 'the CPU temperature "53°C" over a space picture',
-  magcurve: 'the CPU temperature "53°C" in big white digits beside a space picture',
+  magcurve: 'two readings, CPU 53°C and 3.2 GHz, stacked on the left of a space picture with a ringed planet, and a small 28°C on the curved side',
   'th-v3': 'two tiles, CPU 53°C and GPU 28°C, over a mountain landscape',
   'lb-ultra': 'two tiles, CPU 53°C and GPU 28°C, over a mountain landscape',
   warframe: 'the words "FROZEN WARFRAME" in white over a dark FW pattern',
