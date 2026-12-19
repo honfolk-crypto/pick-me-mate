@@ -50,11 +50,10 @@ export const RAM_CLEAR_X = 52;
 export const RAM_CLEAR_Z = 46;
 
 /**
- * The pixel size to paint the screen at. The MAGCurve's panel wraps from the front over the top edge, so its long side
- * runs up the case and the picture is painted upright (portrait). The Stage paints one wide picture for its two panels.
+ * The pixel size to paint the screen at. The Stage paints one wide picture for its two panels; every other screen is
+ * painted at the maker's own resolution.
  */
 export function screenCanvas(look: PumpLookId, l: PumpScreen): PumpScreen {
-  if (look === 'magcurve') return { ...l, px: [l.px[1], l.px[0]] };
   // The Stage's two panels show one picture across both, as TRYX's own art does.
   if (look === 'stage') return { sh: 'rect', in: l.in, px: [l.px[0] * 2, l.px[1]] };
   return l;
@@ -157,10 +156,9 @@ function wrapPoints(p: WrapPath): { x: number; z: number; nx: number; nz: number
 }
 
 /**
- * A strip following a wrap path from y0 to y1, `off` mm out from it. uv: u along the path and v up y, or, with
- * `upright`, u across y (reversed) and v along the path, for a panel painted portrait (see screenCanvas).
+ * A strip following a wrap path from y0 to y1, `off` mm out from it. uv: u along the path and v up y.
  */
-function wrapGeo(p: WrapPath, y0: number, y1: number, off: number, upright = false): THREE.BufferGeometry {
+function wrapGeo(p: WrapPath, y0: number, y1: number, off: number): THREE.BufferGeometry {
   const pts = wrapPoints(p);
   const L = pts[pts.length - 1]!.s || 1;
   const pos: number[] = [];
@@ -174,8 +172,7 @@ function wrapGeo(p: WrapPath, y0: number, y1: number, off: number, upright = fal
     ] as const) {
       pos.push(q.x + q.nx * off, y, q.z + q.nz * off);
       nrm.push(q.nx, 0, q.nz);
-      if (upright) uv.push(1 - v, q.s / L);
-      else uv.push(q.s / L, v);
+      uv.push(q.s / L, v);
     }
     if (i > 0) {
       const a = (i - 1) * 2;
@@ -303,7 +300,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
    * A curved panel wrapping from the face towards the glass round a rounded corner onto the front-facing side, on a
    * block from x0 to x1 and z0 to H. Half the panel faces the glass and half the side where the block is tall enough.
    */
-  const wrapHead = (o: { x0: number; x1: number; z0: number; d: number; r: number; edge: 'tb' | 'all' | 'glow'; upright?: boolean; parent?: THREE.Object3D }) => {
+  const wrapHead = (o: { x0: number; x1: number; z0: number; d: number; r: number; edge: 'tb' | 'all' | 'glow'; parent?: THREE.Object3D }) => {
     const parent = o.parent ?? group;
     const [L, wd] = [lw, lh];
     mesh(cornerBlock(o.x0, o.x1, o.z0, H, o.r, -o.d / 2, o.d / 2), body, 0, 0, 0, parent);
@@ -314,7 +311,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
     const black2 = reg.mat(new THREE.MeshStandardMaterial({ color: '#05060a', metalness: 0.4, roughness: 0.08, side: THREE.DoubleSide }));
     // Dark glass a little wider than the picture, the picture, and the frame or light along its long edges.
     mesh(wrapGeo(p, -wd / 2 - 1.5, wd / 2 + 1.5, 0.25), black2, 0, 0, 0, parent);
-    mesh(wrapGeo(p, -wd / 2, wd / 2, 0.5, o.upright), screenM, 0, 0, 0, parent);
+    mesh(wrapGeo(p, -wd / 2, wd / 2, 0.5), screenM, 0, 0, 0, parent);
     if (o.edge === 'glow') {
       const m = lit();
       mesh(wrapGeo(p, wd / 2 + 1.5, wd / 2 + 3, 0.45), m, 0, 0, 0, parent);
@@ -456,13 +453,14 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
 
     // ----- Thermaltake (pump sizes are estimates: Thermaltake doesn't publish them) -----
     case 'magfloe': {
-      // Square box; the screen covers the front to the edge on three sides, with a deeper strip along the bottom;
-      // a thin copper line along the side edges.
+      // Square box; the screen covers the face to the edge on three sides, with a deeper black strip down the side
+      // towards the front of the case, beside the tube fittings (Thermaltake's photos); a thin copper line along
+      // the top and bottom edges.
       rbox(W, D, 0, H - 3, 4, body, 0, 0, 1);
       rbox(W, D, H - 3, H, 4, glass, 0, 0, 0.5);
-      face(lw, lh, H + 0.3, screenM, 0, D / 2 - 1.2 - lh / 2);
+      face(lw, lh, H + 0.3, screenM, -W / 2 + 1.2 + lw / 2, 0);
       const cu = metal('#c98a5e', 0.3);
-      for (const sg of [-1, 1]) box(sg * (W / 2) - 0.5, sg * (W / 2) + 0.5, -D / 2 + 4, D / 2 - 4, H - 4, H - 3, cu);
+      for (const sg of [-1, 1]) box(-W / 2 + 4, W / 2 - 4, sg * (D / 2) - 0.5, sg * (D / 2) + 0.5, H - 4, H - 3, cu);
       break;
     }
     case 'th-v3': {
@@ -485,13 +483,12 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       break;
     }
     case 'magcurve': {
-      // A box whose screen sits on the front and curves back over the top edge, above a dark plinth. Built as a
-      // side wrap and turned a quarter so it wraps upwards; the picture is painted upright to suit.
+      // A box on a dark plinth; the 6.67" AMOLED lies landscape on the face towards the glass and curves round the
+      // block's front side (towards the memory), framed in black all round, as in Thermaltake's photos.
+      const x1 = Math.min(W / 2, RAM_CLEAR_X);
       base(26);
-      const turn = new THREE.Group();
-      turn.rotation.z = Math.PI / 2;
-      group.add(turn);
-      wrapHead({ x0: -D / 2, x1: D / 2, z0: 26, d: W, r: 14, edge: 'tb', upright: true, parent: turn });
+      // The block stops 1.5 mm short at the back so the frame's end across the face stays inside the head size.
+      wrapHead({ x0: x1 - W + 1.5, x1, z0: 26, d: D, r: 18, edge: 'all' });
       tube = { at: new THREE.Vector3(0, 0, 16), reach: 32 };
       break;
     }

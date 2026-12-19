@@ -16,8 +16,8 @@ estimates. The TRYX HOLO's layout was checked against the line drawing in TRYX's
 | `panorama` | TRYX PANORAMA ARGB 240 / 280 / 360 | Near-cube; 6.67" AMOLED wrapping from the face round a smooth corner onto the side facing the front of the case, framed on its long edges only; thin ARGB line and TRYX name by the mounting ears | Corner radius (0.15 of the width) from renders |
 | `panorama-se` | TRYX PANORAMA SE 360, SE V2 360 | Faceted pump box with the TRYX label, and a separate L-folded screen module beside it in the cooler's colour with a brace behind | Pump box about 45 mm wide and module about 80 mm, from renders |
 | `stage` | TRYX STAGE ARGB 360 | Two 4.0" square screens standing on a mirror base, meeting at a corner towards the glass like an open book; one picture across both | Whole head size (118 × 90 × 90) estimated from the 4" panels: TRYX doesn't publish it |
-| `magfloe` | Thermaltake MAGFloe 360 / 420 Ultra | Square box, 3.95" screen to the edge on three sides with a deeper strip at the bottom, thin copper line along the sides | Pump size estimated (Thermaltake doesn't publish it) |
-| `magcurve` | Thermaltake MAGCurve 360 Ultra | Curved AMOLED on the front wrapping back over the top edge, on a dark plinth; picture painted upright, readings stacked | Pump size estimated |
+| `magfloe` | Thermaltake MAGFloe 360 / 420 Ultra | Square box, 3.95" screen to the edge on three sides with a deeper black strip down the side towards the case front (by the fittings), thin copper line along the top and bottom edges | Pump size estimated (Thermaltake doesn't publish it) |
+| `magcurve` | Thermaltake MAGCurve 360 Ultra | 6.67" curved AMOLED lying landscape on the face towards the glass and curving round the front side (towards the memory), black frame all round, on a dark plinth; stock picture: two readings stacked on the left, a space scene round the curve, a small reading on the side | Pump size estimated |
 | `th-v3` | Thermaltake TH360 V3 Ultra | Square block, screen behind a thin bezel, rainbow strip along the top front edge | Pump size estimated |
 | `lb-ultra` | Thermaltake LB360 Ultra | Low fluted pump under a square screen slab bigger than the block | Pump size estimated |
 | `warframe` | Thermalright Frozen Warframe 240 / 360 | Armoured block with cut corners and side grip panels, screen in a gold rounded frame with a gold tab above, THERMALRIGHT on a black band below. White version: black frame and tab, dark slate grips, white band | |
@@ -75,3 +75,13 @@ Vision in every case against the memory and graphics card.
   would need the swing axis measured, so it isn't offered.
 - Not drawn: NZXT Kraken (keeps the plain round pump), Thermaltake ST360 Ultra (sold out), Lian Li Galahad II Trinity
   (no screen).
+
+## AIOs without a screen
+
+Screenless AIOs (`apps/web/src/lib/plainPump.ts`, test `plainPump.test.ts`) are drawn in their block's shape (round or
+square) and the way they are lit: no lights with the maker's name on the cap (Arctic Liquid Freezer III, Corsair
+Nautilus RS, be quiet! Pure Loop 3), an RGB ring round the cap (Thermalright Aqua Elite V3 and Frozen Notte, DeepCool
+LE, be quiet! Light Loop, Silent Loop 3 and Pure Loop 3 LX, Corsair TITAN RX, Arctic's A-RGB version), or an infinity
+mirror (DeepCool LT and LS, Lian Li Galahad II Trinity, NZXT Kraken Core RGB, MSI MAG CoreLiquid A13). Arctic's blocks
+carry their VRM fan at the top end. Shape and lighting come from product photos. None of these makers publish the
+pump size, so the block keeps the default 64 mm size rather than a guessed one.

@@ -43,8 +43,7 @@ export function paintScreen(cv: HTMLCanvasElement, l: PumpScreen, choice: LcdCho
   }
   if (c.show === 'temp' || c.show === 'stock') {
     const wide = l.sh === 'rect' && w > h;
-    // A portrait panel (the MAGCurve's, painted upright: its lower part faces the glass and the top wraps over the
-    // block) stacks the two readings instead, the gauge on the front.
+    // A portrait panel stacks the two readings instead, the gauge in its lower part.
     const tall = l.sh === 'rect' && h > w;
     const r = m * (wide ? 0.36 : 0.4);
     const gx = wide ? w * 0.3 : cx;

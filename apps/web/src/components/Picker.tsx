@@ -7,6 +7,8 @@ import { IN_3D, hasCadModel } from '../lib/cadList';
 import { hasFanLook } from '../lib/fanLookList';
 import { hasPumpLook } from '../lib/pumpLookList';
 import { moboLookFor } from '../lib/moboLookList';
+import { ramLookFor } from '../lib/ramLookList';
+import { gpuLookFor } from '../lib/gpuLookList';
 
 /** Other versions (colour, lighting, factory overclock) that this one listing stands for. */
 const alsoSoldAs = (p: PartDto): string | undefined => ((p.specs as { notes?: string[] }).notes ?? []).find((n) => n.startsWith('Also sold as '));
@@ -104,7 +106,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
         (!brand || p.brand === brand) &&
         FACETS[cat].every((f) => !picked[f.label] || f.get(p) === picked[f.label]) &&
         (!okOnly || !problem) &&
-        (!model || (hasCadModel(p.slug) || hasFanLook(p.slug) || hasPumpLook(p.slug) || (p.category === 'mobo' && !!moboLookFor(p))) === (model === 'yes')),
+        (!model || (hasCadModel(p.slug) || hasFanLook(p.slug) || hasPumpLook(p.slug) || (p.category === 'mobo' && !!moboLookFor(p)) || (p.category === 'ram' && !!ramLookFor(p)) || (p.category === 'gpu' && !!gpuLookFor(p))) === (model === 'yes')),
     );
     const price = (p: PartDto, none: number) => priceOf(p)?.cents ?? none;
     out.sort((a, b) =>
@@ -201,6 +203,12 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                       )}
                       {in3d && p.category === 'mobo' && moboLookFor(p) && (
                         <span className="tag model" title="The 3D view draws this board in its own look: heatsinks, I/O cover, M.2 shields, its real slots and colours">3D look</span>
+                      )}
+                      {in3d && p.category === 'ram' && ramLookFor(p) && (
+                        <span className="tag model" title="The 3D view draws this memory in its own look: heatspreader outline, finish and light bar">3D look</span>
+                      )}
+                      {in3d && p.category === 'gpu' && gpuLookFor(p) && (
+                        <span className="tag model" title="The 3D view draws this card in its own line's look: shroud trim, fans, lights, backplate and power plugs, from reviews and the maker's specs">3D look</span>
                       )}
                       <div className="hint">{specLine(p)}</div>
                       {alsoSoldAs(p) && <div className="hint">{alsoSoldAs(p)}</div>}
