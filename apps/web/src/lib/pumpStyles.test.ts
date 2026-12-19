@@ -93,9 +93,9 @@ describe('AIO pump looks', () => {
     }
   });
 
-  it('paints the MAGCurve upright, the Stage across both panels, and the rest as the maker quotes', () => {
+  it('paints the Stage across both panels, and the rest (the MAGCurve too, landscape) as the maker quotes', () => {
     const l = { sh: 'rect', in: 6.67, px: [2240, 1080], curve: 1 } as const;
-    expect(styled.screenCanvas('magcurve', { ...l, px: [2240, 1080] }).px).toEqual([1080, 2240]);
+    expect(styled.screenCanvas('magcurve', { ...l, px: [2240, 1080] }).px).toEqual([2240, 1080]);
     expect(styled.screenCanvas('panorama', { ...l, px: [2240, 1080] }).px).toEqual([2240, 1080]);
     expect(styled.screenCanvas('stage', { sh: 'square', in: 4, px: [720, 720], n: 2 }).px).toEqual([1440, 720]);
   });

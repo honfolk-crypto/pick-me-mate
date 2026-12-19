@@ -59,6 +59,7 @@ import { LOOK_INFO, aioFanLookFor, fanLookFor, lookDepth, type FanLookId } from 
 import { styledFan } from './fanStyles';
 import { PUMP_LOOK_INFO, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
 import { screenCanvas, styledPump } from './pumpStyles';
+import { plainPump, plainPumpLook } from './plainPump';
 import { psuLookFor } from './psuLookList';
 import { styledPsu } from './psuStyles';
 import { ramLookFor } from './ramLookList';
@@ -274,7 +275,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     m.alphaMap = tx;
     return m;
   };
-  const glass = new THREE.MeshPhysicalMaterial({ color: '#dfe8f5', metalness: 0, roughness: 0.03, transparent: true, opacity: 0.07, envMapIntensity: 0.5, side: THREE.DoubleSide, depthWrite: false });
+  const glass = new THREE.MeshPhysicalMaterial({ color: '#151920', metalness: 0, roughness: 0.03, transparent: true, opacity: 0.13, envMapIntensity: 0.35, side: THREE.DoubleSide, depthWrite: false });
   mats.add(glass);
   const wood = colour[2] ? mat({ color: colour[2], roughness: 0.75, metalness: 0, map: grain() }) : shell;
   const t = 3; // panel thickness
@@ -1349,7 +1350,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
 
   // ----- AIO pump and tubes -----
   // The block is drawn at the size and shape the maker gives (a 64 mm round cap where not checked). Pumps with a screen
-  // show it on the face towards the glass, with what the user picked; the rest get the usual RGB ring.
+  // show it on the face towards the glass, with what the user picked; the rest are drawn in their own block shape and
+  // lighting (plainPump.ts).
   if (b && L && L.type === 'AIO') {
     const pb = pumpBlock(L);
     const z0 = boardZ + 6;
@@ -1397,6 +1399,15 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       tubeReach = sp.tube.reach;
       // Sleeves match the cooler on the white versions that ship with white sleeves.
       if (finish === 'white' && PUMP_LOOK_INFO[look].sleeve) sleeve = '#e4e6ea';
+    } else if (!lcd) {
+      // Screenless pumps in the real block's shape and lighting (plainPump.ts).
+      const pl = plainPumpLook(L.slug);
+      const pg = plainPump(
+        { look: pl, white: /-white|-snow/.test(L.slug), pump: { ...pb, sh: L.specs.pump?.sh ?? pl?.sh ?? pb.sh }, glow: glow('#ff2d95', 'rainbow') },
+        { geo: (g) => (geos.add(g), g), mat: (m) => (mats.add(m), m), tex: (t) => (textures.add(t), t) },
+      );
+      pg.position.copy(P(sx, sy, z0));
+      group.add(pg);
     } else {
       const white = aioWhite(L);
       if (white) sleeve = '#e4e6ea';
@@ -1412,7 +1423,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       } else {
         box(sx - pb.w / 2, sx + pb.w / 2, sy - pb.d / 2, sy + pb.d / 2, z0, z1, body);
       }
-      if (lcd) {
+      {
         const [lw, lh] = screenMm(lcd);
         // A thin glass bezel round the screen, then the screen itself just above it.
         const bez = mat({ color: '#07080b', metalness: 0.2, roughness: 0.15 });
@@ -1429,13 +1440,6 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         const screen = new THREE.Mesh(sg, sm);
         screen.position.copy(P(sx, sy, z1 + 0.6));
         group.add(screen);
-      } else {
-        const cap = new THREE.CylinderGeometry(Math.min(26, pb.w * 0.4), Math.min(26, pb.w * 0.4), 2, 48);
-        geos.add(cap);
-        const capM = new THREE.Mesh(cap, glow('#ff2d95', 'rainbow'));
-        capM.rotation.x = Math.PI / 2;
-        capM.position.copy(P(sx, sy, z1 + 1));
-        group.add(capM);
       }
     }
     mark('pump');
