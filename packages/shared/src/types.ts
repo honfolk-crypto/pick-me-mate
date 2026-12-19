@@ -327,6 +327,8 @@ export interface CoolSpecs {
   pump?: PumpBlock;
   /** Air coolers: how the cooler looks, for the 3D view. Left out when not checked (drawn as a plain single tower). */
   air?: AirLook;
+  /** AIOs sold in white: 'white' draws the pump, radiator and tube sleeves white. Left out for black. */
+  fin?: 'white';
 }
 
 /**
@@ -456,6 +458,11 @@ export interface FanSpecs {
   n: number;
   /** Frame thickness in mm, when not the usual 25 mm. */
   t?: number;
+  /**
+   * One-piece frames (TRYX FOBR 360, Formula V Air Fusion 3): the number of fans the single frame holds. It only fits a
+   * position that takes exactly that many fans of its size in a row.
+   */
+  uni?: number;
   /** Top speed in rpm. */
   rpm?: number;
   /** Top airflow in CFM. */
