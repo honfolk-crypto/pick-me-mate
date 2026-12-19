@@ -60,6 +60,10 @@ import { styledFan } from './fanStyles';
 import { PUMP_LOOK_INFO, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
 import { screenCanvas, styledPump } from './pumpStyles';
 import { plainPump, plainPumpLook } from './plainPump';
+import { psuLookFor } from './psuLookList';
+import { styledPsu } from './psuStyles';
+import { ramLookFor } from './ramLookList';
+import { STICK_T, styledRam } from './ramStyles';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
 import { styledGpu } from './gpuStyles';
 import { STOCK_WORDS } from './screenArt';
@@ -559,18 +563,16 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const pw = atx ? 150 : 125;
       // Centred in the main chamber, but kept inside the glass where the tray sits far over (SUP 01).
       const pz = Math.min(midZ, W - t - 4 - pw / 2);
-      const y0 = H - 9 - ph;
-      box(px, px + len, y0, H - 9, pz - pw / 2, pz + pw / 2, psuMat);
-      // The maker's label on the side facing the glass, and the modular cable sockets on the end facing into the case.
-      box(px + len * 0.12, px + len * 0.88, y0 + ph * 0.25, y0 + ph * 0.75, pz + pw / 2, pz + pw / 2 + 0.6, mat({ color: '#2b2e35', metalness: 0.3, roughness: 0.6 }));
-      box(px + len * 0.12, px + len * 0.88, y0 + ph * 0.25 - 2, y0 + ph * 0.25, pz + pw / 2, pz + pw / 2 + 0.8, mat({ color: '#8a8f99', metalness: 0.8, roughness: 0.3 }));
-      if (W_.specs.mod !== 'None') {
-        const ex = px === 9 ? px + len : px;
-        const sock = mat({ color: '#0c0d10', roughness: 0.8 });
-        for (let r = 0; r < 2; r++)
-          for (let c = 0; c < Math.floor((pw - 18) / 26); c++)
-            box(ex - (px === 9 ? 0 : 1.5), ex + (px === 9 ? 1.5 : 0), y0 + 14 + r * 26, y0 + 32 + r * 26, pz - pw / 2 + 12 + c * 26, pz - pw / 2 + 32 + c * 26, sock);
-      }
+      // Drawn as the real unit (psuStyles.ts): fan grille underneath, vent and AC socket on the end against the case
+      // wall, cable sockets (or fixed cables) on the end facing into the case, label or lights on the glass side.
+      const unit = styledPsu(
+        { look: psuLookFor(W_), len, h: ph, w: pw, modular: W_.specs.mod !== 'None', glassAtZ0: px !== 9 },
+        { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), light: () => glow('#ff2d95', 'rainbow') },
+      );
+      const rear = px === 9;
+      unit.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(rear ? 1 : -1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, rear ? 1 : -1)));
+      unit.position.copy(rear ? P(px, H - 9, pz - pw / 2) : P(px + len, H - 9, pz + pw / 2));
+      group.add(unit);
     }
   }
   void bl;
@@ -643,15 +645,22 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     if (Rm) {
       // Fill slots 2 and 4 first, as boards recommend for two sticks.
       const order = Rm.specs.k === 2 && slots >= 4 ? [1, 3] : Array.from({ length: Rm.specs.k }, (_, i) => i);
-      const ramMat = mat({ color: Rm.specs.c, metalness: 0.5, roughness: 0.4 });
+      // Each stick in its line's own look (ramStyles.ts), turned so it runs down the board and stands off it.
+      const look = ramLookFor(Rm);
       const len = Math.min(133, b.h * 0.6);
+      // Height off the board from the maker where known; typical sticks are 34 mm, or 44 mm with a light bar.
+      const ht = Rm.specs.ht ?? (Rm.specs.rgb ? 44 : 34);
+      const ramLight = Rm.specs.rgb ? glow('#ff2d95', 'rainbow') : null;
       for (const i of order) {
         const x = ramX(i) - 0.5;
-        // Height off the board from the maker where known; typical sticks are 34 mm, or 44 mm with a light bar.
-        const ht = Rm.specs.ht ?? (Rm.specs.rgb ? 44 : 34);
-        const bar = Rm.specs.rgb ? Math.min(8, ht * 0.2) : 0;
-        box(x, x + 7, b.y + 14, b.y + 14 + len, boardZ + 4, boardZ + ht - bar, ramMat);
-        if (Rm.specs.rgb) box(x + 1, x + 6, b.y + 15, b.y + 13 + len, boardZ + ht - bar, boardZ + ht, glow('#ff2d95', 'rainbow'));
+        const stick = styledRam(
+          { look, len, h: ht - 4, colour: Rm.specs.c, rgb: !!Rm.specs.rgb },
+          { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), light: () => ramLight ?? mat({ color: '#222' }) },
+        );
+        // Local x runs down the board, y off it, z across the slot row (mirrored, so the stick fills x to x + 7).
+        stick.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0)));
+        stick.position.copy(P(x + STICK_T, b.y + 14, boardZ + 4));
+        group.add(stick);
       }
     }
     mark('ram');
