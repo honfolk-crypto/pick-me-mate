@@ -18544,7 +18544,8 @@
     "pcb": "white",
     "hs": "silver"
    }
-  }
+  },
+  "image": "/parts/maker/mobo-gigabyte-b650-aorus-elite-ax-ice.webp"
  },
  {
   "category": "mobo",
@@ -20807,7 +20808,8 @@
     "pcb": "white",
     "hs": "white"
    }
-  }
+  },
+  "image": "/parts/maker/mobo-gigabyte-b850m-ds3h-ice.webp"
  },
  {
   "category": "mobo",
@@ -32205,7 +32207,8 @@
    "notes": [
     "Also sold as GeForce RTX 5070 Ti EAGLE OC SFF 16G (same size and specs; factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/maker/gpu-gigabyte-geforce-rtx-5070-ti-eagle-sff-16g-ice.webp"
  },
  {
   "category": "gpu",
