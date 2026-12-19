@@ -59,6 +59,8 @@ import { styledFan } from './fanStyles';
 import { PUMP_LOOK_INFO, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
 import { screenCanvas, styledPump } from './pumpStyles';
 import { STOCK_WORDS } from './screenArt';
+import { boardSlots, moboLookFor } from './moboLookList';
+import { styledMobo } from './moboStyles';
 
 /** Lian Li UNI FAN TL LCD: a round 1.6" 400 x 400 screen in the hub (maker spec). */
 const FAN_LCD = { sh: 'round', in: 1.6, px: [400, 400] } as const satisfies { sh: 'round'; in: number; px: [number, number] };
@@ -573,52 +575,56 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   let slotAt: THREE.Vector3 | null = null;
   /** Where the memory sits and how far it stands off the board, so a cooler's fins and fans can clear it. */
   let ramArea: { x0: number; x1: number; y0: number; y1: number; top: number } | null = null;
+  /** Highest point (z off the board) of the board's heatsinks over a footprint (case mm), for a top-down cooler. */
+  let boardTop = (_x0: number, _x1: number, _y0: number, _y1: number) => 0;
+  const boardLight = glow('#ff2d95', 'rainbow');
   if (M) {
     const [bw, bh] = BOARD_SIZE[M.specs.ff];
     b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? SLOT1_MM - ITX_SLOT_MM : 0), w: bw, h: bh };
     sx = b.x + b.w * 0.4;
     // Slots sit at fixed ATX positions; the socket sits the measured (or typical) distance above the first x16 slot.
     sy = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
-    // Colours from the maker's product pictures (specs.look); boards not checked yet are drawn black.
-    const lk = M.specs.look ?? { pcb: 'black', hs: 'black' };
-    const pcbWhite = lk.pcb === 'white';
-    box(b.x, b.x + b.w, b.y, b.y + b.h, boardZ - 2, boardZ, mat({ color: pcbWhite ? '#b8bcc3' : '#15181f', roughness: pcbWhite ? 0.6 : 0.7 }));
-    const hsCol = { black: '#2c3038', grey: '#5f656f', silver: '#9ea3ab', white: '#eceef1' }[lk.hs];
-    const hs = mat({ color: hsCol, metalness: lk.hs === 'white' ? 0.15 : 0.7, roughness: lk.hs === 'white' ? 0.45 : 0.35 });
-    // VRM heatsinks are finned: a light stripe map tinted by the heatsink colour (one texture, shared by both blocks).
-    const vrmTex = fins('white').clone();
-    vrmTex.repeat.set(5, 1);
-    textures.add(vrmTex);
-    const vrm = mat({ color: hsCol, map: vrmTex, metalness: lk.hs === 'white' ? 0.15 : 0.7, roughness: lk.hs === 'white' ? 0.45 : 0.35 });
-    // Heatsink and cover heights and outlines aren't published by makers: these are typical (I/O cover 24 mm, VRM 18 mm,
-    // chipset 8 mm). The VRM block beside the socket is 14 mm, where a low-profile cooler's fins start, so they sit on it.
-    // Rear I/O cover along the back edge, above the first slot.
-    box(b.x + 2, b.x + 30, b.y + 4, b.y + Math.min(120, b.h * 0.45), boardZ, boardZ + 24, hs);
-    // VRM heatsinks in an L round the socket: along the top edge, and between the I/O cover and the socket.
-    box(b.x + 32, Math.min(b.x + b.w * 0.55, sx + 40), b.y + 4, b.y + 22, boardZ, boardZ + 18, vrm);
-    if (sx - 30 - (b.x + 32) >= 10) box(b.x + 32, sx - 30, b.y + 24, Math.min(sy + 36, b.y + b.h * 0.5), boardZ, boardZ + 14, vrm);
-    // Chipset heatsink and M.2 cover, lower right.
-    box(b.x + b.w * 0.6, b.x + b.w * 0.85, b.y + b.h * 0.7, b.y + b.h * 0.9, boardZ, boardZ + 8, hs);
-    // CPU socket at the package's real size: AMD AM4/AM5 40 x 40 mm, Intel LGA1700/1851 37.5 x 45 mm (long side
-    // top to bottom), on a dark socket body, under a steel load plate.
-    const [pw, ph] = /^LGA/.test(M.specs.sk) ? [37.5, 45] : [40, 40];
-    box(sx - pw / 2 - 4, sx + pw / 2 + 4, sy - ph / 2 - 4, sy + ph / 2 + 4, boardZ, boardZ + 3, mat({ color: '#23262c', roughness: 0.8 }));
-    box(sx - pw / 2, sx + pw / 2, sy - ph / 2, sy + ph / 2, boardZ + 3, boardZ + 5, mat({ color: '#8c929e', metalness: 0.9, roughness: 0.3 }));
-    // 24-pin power connector
-    box(b.x + b.w - 14, b.x + b.w - 4, b.y + b.h * 0.3, b.y + b.h * 0.3 + 52, boardZ, boardZ + 14, mat({ color: '#1b1b1b' }));
-
-    mark('board');
-    // Memory: sticks 133 mm long.
-    const Rm = s.ram;
+    // The board in its line's own look (moboStyles.ts): socket, VRM heatsinks and chokes, I/O shroud, M.2 shields,
+    // the maker's expansion slots, chipset, headers. Placed at the board's top-left corner.
     const slots = M.specs.ram ?? 4;
     // Memory slots start about 62% across a full-width board; on Mini-ITX they sit by the right-hand edge.
     const ramX = (i: number) => (M.specs.ff === 'ITX' ? b!.x + b!.w - 18 - (slots - i) * 9 : b!.x + b!.w * 0.62 + i * 9);
+    const bs = boardSlots(M);
+    const top0 = slotFromTop(M.specs.ff);
+    const board = styledMobo(
+      {
+        look: moboLookFor(M),
+        ff: M.specs.ff,
+        w: b.w,
+        h: b.h,
+        socket: { x: sx - b.x, y: sy - b.y, sk: M.specs.sk },
+        ram: { xs: Array.from({ length: slots }, (_, i) => ramX(i) - b!.x), y0: 14, y1: 14 + Math.min(133, b.h * 0.6) },
+        slots: bs.slots.map((q) => ({ y: top0 + (q.pos - 1) * SLOT_PITCH_MM, size: q.size })),
+        m2: M.specs.m2 ?? 2,
+        sata: bs.sata,
+        pcbWhite: M.specs.look?.pcb === 'white',
+        ssd: !!s.stor?.specs.m,
+        cpu: !!s.cpu,
+      },
+      { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), tex: (t) => (textures.add(t), t), light: () => boardLight },
+    );
+    boardTop = (x0, x1, y0, y1) => board.heightAt(x0 - b!.x, x1 - b!.x, y0 - b!.y, y1 - b!.y);
+    const bx = b.x;
+    const by = b.y;
+    for (const ch of [...board.group.children]) {
+      ch.position.add(P(bx, by, boardZ));
+      group.add(ch);
+    }
+    const slotCol = board.look.slot;
+    mark('board');
+    // Memory: sticks 133 mm long.
+    const Rm = s.ram;
     {
       const ht = Rm ? (Rm.specs.ht ?? (Rm.specs.rgb ? 44 : 34)) : 4;
       ramArea = { x0: Math.min(ramX(0), ramX(slots - 1)) - 1, x1: Math.max(ramX(0), ramX(slots - 1)) + 7, y0: b.y + 14, y1: b.y + 14 + Math.min(133, b.h * 0.6), top: boardZ + ht };
     }
-    const slotMat = mat({ color: '#22252b', roughness: 0.6 });
-    const latch = mat({ color: pcbWhite ? '#b8bcc3' : '#3a3f49', roughness: 0.5 });
+    const slotMat = mat({ color: slotCol, roughness: 0.6 });
+    const latch = mat({ color: slotCol === '#121317' ? '#3a3f49' : '#d9dbde', roughness: 0.5 });
     for (let i = 0; i < slots; i++) {
       const x = ramX(i);
       const y1 = b.y + 14 + Math.min(133, b.h * 0.6);
@@ -642,15 +648,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       }
     }
     mark('ram');
-    // M.2 drive
-    if (s.stor?.specs.m) box(b.x + 30, b.x + 110, b.y + b.h * 0.47, b.y + b.h * 0.47 + 22, boardZ, boardZ + 3, mat({ color: '#244', roughness: 0.6 }));
     // The card plugs into the first x16 slot, below the socket, in small cases too (it used to be drawn at a fixed
     // height there, which put it through the CPU cooler).
     const slotY = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
     gy = Math.round(slotY - 6);
-    // A x16 connector is 89 mm long (PCI Express CEM spec), with its retention clip at the front end.
-    box(b.x + 50, b.x + 50 + PCIE_X16_MM, slotY - 3, slotY + 3, boardZ, boardZ + 10, mat({ color: '#0b0d12' }));
-    box(b.x + 50 + PCIE_X16_MM, b.x + 56 + PCIE_X16_MM, slotY - 3.5, slotY + 3.5, boardZ, boardZ + 11, mat({ color: pcbWhite ? '#b8bcc3' : '#3a3f49' }));
     slotAt = P(b.x + 50 + PCIE_X16_MM / 2, slotY, boardZ + 10);
   }
   mark('board');
@@ -1177,7 +1178,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const fan = lk.fans[0] ?? 92;
       const ft = h <= 70 ? 14 : 25;
       const half = (fan + 6) / 2;
-      const z0 = clear(sx - half, sx + half, boardZ + 14);
+      const z0 = Math.max(clear(sx - half, sx + half, boardZ + 14), boardZ + boardTop(sx - half, sx + half, sy - half, sy + half) + 1);
       const z1 = Math.max(z0 + 10, boardZ + h - ft);
       for (const dy of [-12, 0, 12]) pipe(sx - 6, sy + dy, boardZ + 10, z1 - 2);
       box(sx - half, sx + half, sy - half, sy + half, z0, z1, finM);
