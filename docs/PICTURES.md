@@ -65,14 +65,14 @@ Both scripts shrink pictures to at most 600 px and save them as WebP when the op
 ## Hand-picked maker photos (GPUs, boards, RAM, drives, PSUs, monitors)
 
 When neither lookup above finds a picture, a person (or Claude) picks the product photo by hand from the maker's own
-product page or the maker's own picture server, never from a shop. `tools/pictures/maker-picks.json` lists one
-picture per part (`{ "<slug>": { "url": ..., "page": ... } }`). Write `maker-picks.mjs fetch` into
+product page or the maker's own picture server, never from a shop. `tools/pictures/part-picks.json` lists one
+picture per part (`{ "<slug>": { "url": ..., "page": ... } }`). Write `part-picks.mjs fetch` into
 `tools/pictures/request.txt` on a `claude/*` branch and the "Picture tools" workflow downloads them, puts them on white,
 shrinks them to 600 px and saves them under `/parts/maker/` (credited as the maker's website, like the others).
 
-- `maker-picks.mjs candidates` opens the pages in `maker-candidates.json` and saves small previews of every product
-  picture on them into `tools/pictures/candidates/`, to choose the right one by eye (the right model and colour).
-- `maker-picks.mjs check-robots` takes away any pick whose picture the maker's robots.txt asks robots not to fetch.
+- `part-picks.mjs candidates` opens the pages in `part-candidates.json` and saves small previews of every product
+  picture on them into `tools/pictures/part-candidates/`, to choose the right one by eye (the right model and colour).
+- `part-picks.mjs check-robots` takes away any pick whose picture the maker's robots.txt asks robots not to fetch.
 
 Each picture is checked by eye before it goes in: same model, same colour (a white item gets the white photo). Some
 makers only show the card or board next to its retail box (ASRock, MSI, Gigabyte); those are kept, as they are the
@@ -91,6 +91,16 @@ CC BY or CC BY-SA), credited on the part page with its author and licence. `tool
 what to look for and `commons-picks.json` which file goes with which parts. Change the first word of
 `tools/pictures/commons-request.txt` to `search` or `apply` on a `claude/*` branch and the "Commons pictures" workflow
 runs it (`node tools/pictures/commons.mjs search|apply`). Credits are saved in `apps/web/public/parts/commons/credits.json`.
+
+## Hand-picked maker photos (cases, coolers, fans)
+
+Many maker pages refuse robots, advertise no share picture, or use one page for every colour, so the automatic lookup
+above can't do them. For those, `tools/pictures/maker-picks.json` lists one picture per part, picked by hand from the
+maker's own site or the maker's own image store (for example Corsair's and be quiet!'s own Shopify stores), always
+showing that item in its own colour. Never use a shop's or a review site's picture. Items with no official photo in
+their colour are listed under `skipped` instead. Write `maker-picks.mjs apply` into `tools/pictures/request.txt` on a
+`claude/*` branch and the "Picture tools" workflow downloads them to `apps/web/public/parts/maker/` (600 px WebP) and
+sets each part's `image`. They are credited like the other maker pictures.
 
 ## CPU retail box pictures
 
