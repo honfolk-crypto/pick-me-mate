@@ -6,6 +6,7 @@ import { getCategory } from '../lib/catalog';
 import { IN_3D, hasCadModel } from '../lib/cadList';
 import { hasFanLook } from '../lib/fanLookList';
 import { hasPumpLook } from '../lib/pumpLookList';
+import { moboLookFor } from '../lib/moboLookList';
 import { ramLookFor } from '../lib/ramLookList';
 import { gpuLookFor } from '../lib/gpuLookList';
 
@@ -105,7 +106,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
         (!brand || p.brand === brand) &&
         FACETS[cat].every((f) => !picked[f.label] || f.get(p) === picked[f.label]) &&
         (!okOnly || !problem) &&
-        (!model || (hasCadModel(p.slug) || hasFanLook(p.slug) || hasPumpLook(p.slug) || (p.category === 'ram' && !!ramLookFor(p)) || (p.category === 'gpu' && !!gpuLookFor(p))) === (model === 'yes')),
+        (!model || (hasCadModel(p.slug) || hasFanLook(p.slug) || hasPumpLook(p.slug) || (p.category === 'mobo' && !!moboLookFor(p)) || (p.category === 'ram' && !!ramLookFor(p)) || (p.category === 'gpu' && !!gpuLookFor(p))) === (model === 'yes')),
     );
     const price = (p: PartDto, none: number) => priceOf(p)?.cents ?? none;
     out.sort((a, b) =>
@@ -199,6 +200,9 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                       )}
                       {in3d && hasPumpLook(p.slug) && (
                         <span className="tag model" title="The 3D view draws this cooler's own pump head, screen and lighting, from the maker's specs and photos">3D look</span>
+                      )}
+                      {in3d && p.category === 'mobo' && moboLookFor(p) && (
+                        <span className="tag model" title="The 3D view draws this board in its own look: heatsinks, I/O cover, M.2 shields, its real slots and colours">3D look</span>
                       )}
                       {in3d && p.category === 'ram' && ramLookFor(p) && (
                         <span className="tag model" title="The 3D view draws this memory in its own look: heatspreader outline, finish and light bar">3D look</span>
