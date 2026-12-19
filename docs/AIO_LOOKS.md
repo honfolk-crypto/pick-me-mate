@@ -75,3 +75,13 @@ Vision in every case against the memory and graphics card.
   would need the swing axis measured, so it isn't offered.
 - Not drawn: NZXT Kraken (keeps the plain round pump), Thermaltake ST360 Ultra (sold out), Lian Li Galahad II Trinity
   (no screen).
+
+## AIOs without a screen
+
+Screenless AIOs (`apps/web/src/lib/plainPump.ts`, test `plainPump.test.ts`) are drawn in their block's shape (round or
+square) and the way they are lit: no lights with the maker's name on the cap (Arctic Liquid Freezer III, Corsair
+Nautilus RS, be quiet! Pure Loop 3), an RGB ring round the cap (Thermalright Aqua Elite V3 and Frozen Notte, DeepCool
+LE, be quiet! Light Loop, Silent Loop 3 and Pure Loop 3 LX, Corsair TITAN RX, Arctic's A-RGB version), or an infinity
+mirror (DeepCool LT and LS, Lian Li Galahad II Trinity, NZXT Kraken Core RGB, MSI MAG CoreLiquid A13). Arctic's blocks
+carry their VRM fan at the top end. Shape and lighting come from product photos. None of these makers publish the
+pump size, so the block keeps the default 64 mm size rather than a guessed one.
