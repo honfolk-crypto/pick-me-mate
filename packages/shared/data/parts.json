@@ -18496,7 +18496,8 @@
    "m2": 3,
    "wifi": 1,
    "sd": 96
-  }
+  },
+  "image": "/parts/maker/mobo-msi-mag-b650-tomahawk-wifi.webp"
  },
  {
   "category": "mobo",
@@ -18543,7 +18544,8 @@
     "pcb": "white",
     "hs": "silver"
    }
-  }
+  },
+  "image": "/parts/maker/mobo-gigabyte-b650-aorus-elite-ax-ice.webp"
  },
  {
   "category": "mobo",
@@ -19576,7 +19578,8 @@
    "chipset": "B650",
    "m2": 2,
    "wifi": 0
-  }
+  },
+  "image": "/parts/maker/mobo-asus-prime-b650-plus.webp"
  },
  {
   "category": "mobo",
@@ -19643,7 +19646,8 @@
    "chipset": "Z890",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asus-tuf-gaming-z890-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -19710,7 +19714,8 @@
    "chipset": "B860",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asus-tuf-gaming-b860-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -19729,7 +19734,8 @@
    "chipset": "B860",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asus-prime-b860m-a-wifi.webp"
  },
  {
   "category": "mobo",
@@ -19796,7 +19802,8 @@
    "chipset": "Z790",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asus-tuf-gaming-z790-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20031,7 +20038,8 @@
    "chipset": "B860",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-gigabyte-b860m-aorus-elite-wifi6e.webp"
  },
  {
   "category": "mobo",
@@ -20075,7 +20083,8 @@
    "chipset": "B650",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-b650m-pro-rs-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20094,7 +20103,8 @@
    "chipset": "X870",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-x870-steel-legend-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20113,7 +20123,8 @@
    "chipset": "B850",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-b850m-pro-rs-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20132,7 +20143,8 @@
    "chipset": "A620",
    "m2": 2,
    "wifi": 0
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-a620m-hdv-m-2.webp"
  },
  {
   "category": "mobo",
@@ -20151,7 +20163,8 @@
    "chipset": "X870E",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-x870e-taichi.webp"
  },
  {
   "category": "mobo",
@@ -20170,7 +20183,8 @@
    "chipset": "B650",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-b650-steel-legend-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20189,7 +20203,8 @@
    "chipset": "Z890",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-z890-steel-legend-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20208,7 +20223,8 @@
    "chipset": "B860",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-b860m-pro-rs-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20227,7 +20243,8 @@
    "chipset": "B760",
    "m2": 3,
    "wifi": 0
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-b760m-pro-rs.webp"
  },
  {
   "category": "mobo",
@@ -20246,7 +20263,8 @@
    "chipset": "B550",
    "m2": 2,
    "wifi": 0
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-b550m-pro4.webp"
  },
  {
   "category": "mobo",
@@ -20289,7 +20307,8 @@
    "chipset": "B760",
    "m2": 2,
    "wifi": 0
-  }
+  },
+  "image": "/parts/maker/mobo-msi-pro-b760m-a-ddr4-ii.webp"
  },
  {
   "category": "mobo",
@@ -20332,7 +20351,8 @@
    "chipset": "B850",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-b850m-pro-a-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20351,7 +20371,8 @@
    "chipset": "B850",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-b850-steel-legend-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20394,7 +20415,8 @@
    "chipset": "B850",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-msi-mag-b850m-mortar-max-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20533,7 +20555,8 @@
    "chipset": "X870",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-x870-pro-rs-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20552,7 +20575,8 @@
    "chipset": "B850",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-b850-pro-rs-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20571,7 +20595,8 @@
    "chipset": "Z890",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-z890-pro-rs-wifi.webp"
  },
  {
   "category": "mobo",
@@ -20591,7 +20616,8 @@
    "m2": 3,
    "wifi": 1,
    "sd": 80
-  }
+  },
+  "image": "/parts/maker/mobo-gigabyte-b850-aorus-elite-wifi7.webp"
  },
  {
   "category": "mobo",
@@ -20782,7 +20808,8 @@
     "pcb": "white",
     "hs": "white"
    }
-  }
+  },
+  "image": "/parts/maker/mobo-gigabyte-b850m-ds3h-ice.webp"
  },
  {
   "category": "mobo",
@@ -20994,7 +21021,8 @@
    "chipset": "B650",
    "m2": 2,
    "wifi": 0
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-b650m-hdv-m-2.webp"
  },
  {
   "category": "mobo",
@@ -21013,7 +21041,8 @@
    "chipset": "B850",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-b850m-x-wifi-r2-0.webp"
  },
  {
   "category": "mobo",
@@ -21032,7 +21061,8 @@
    "chipset": "B860",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asrock-b860m-x-wifi.webp"
  },
  {
   "category": "mobo",
@@ -21194,7 +21224,8 @@
    "chipset": "B860",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asus-tuf-gaming-b860m-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -21213,7 +21244,8 @@
    "chipset": "B850",
    "m2": 3,
    "wifi": 0
-  }
+  },
+  "image": "/parts/maker/mobo-asus-prime-b850m-a.webp"
  },
  {
   "category": "mobo",
@@ -21232,7 +21264,8 @@
    "chipset": "B860",
    "m2": 3,
    "wifi": 0
-  }
+  },
+  "image": "/parts/maker/mobo-asus-prime-b860-plus.webp"
  },
  {
   "category": "mobo",
@@ -21251,7 +21284,8 @@
    "chipset": "Z890",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-gigabyte-z890-eagle-wifi7-plus.webp"
  },
  {
   "category": "mobo",
@@ -21319,7 +21353,8 @@
    "chipset": "B850",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-gigabyte-b850m-aorus-elite-wifi6e.webp"
  },
  {
   "category": "mobo",
@@ -21338,7 +21373,8 @@
    "chipset": "B850",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-gigabyte-b850m-gaming-x-wifi6e.webp"
  },
  {
   "category": "mobo",
@@ -21502,7 +21538,8 @@
    "m2": 3,
    "wifi": 1,
    "sd": 91
-  }
+  },
+  "image": "/parts/maker/mobo-gigabyte-b860-aorus-elite-wifi7-ice.webp"
  },
  {
   "category": "mobo",
@@ -28804,7 +28841,8 @@
    "speed": 3200,
    "cas": 16,
    "ht": 33.53
-  }
+  },
+  "image": "/parts/maker/ram-corsair-vengeance-lpx-32gb-2-16gb-ddr4-3200.webp"
  },
  {
   "category": "ram",
@@ -28824,7 +28862,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 35
-  }
+  },
+  "image": "/parts/maker/ram-corsair-vengeance-32gb-2-16gb-ddr5-6000-cl30.webp"
  },
  {
   "category": "ram",
@@ -28884,7 +28923,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 44
-  }
+  },
+  "image": "/parts/maker/ram-corsair-vengeance-rgb-32gb-2-16gb-ddr5-6000-white.webp"
  },
  {
   "category": "ram",
@@ -28924,7 +28964,8 @@
    "speed": 6000,
    "cas": 36,
    "ht": 35
-  }
+  },
+  "image": "/parts/maker/ram-corsair-vengeance-32gb-2-16gb-ddr5-6000-cl36.webp"
  },
  {
   "category": "ram",
@@ -28944,7 +28985,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 35
-  }
+  },
+  "image": "/parts/maker/ram-corsair-vengeance-64gb-2-32gb-ddr5-6000-cl30.webp"
  },
  {
   "category": "ram",
@@ -28964,7 +29006,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 35
-  }
+  },
+  "image": "/parts/maker/ram-corsair-vengeance-96gb-2-48gb-ddr5-6000-cl30.webp"
  },
  {
   "category": "ram",
@@ -28984,7 +29027,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 44
-  }
+  },
+  "image": "/parts/maker/ram-corsair-vengeance-rgb-32gb-2-16gb-ddr5-6000-cl30.webp"
  },
  {
   "category": "ram",
@@ -29004,7 +29048,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 44
-  }
+  },
+  "image": "/parts/maker/ram-corsair-vengeance-rgb-64gb-2-32gb-ddr5-6000-cl30.webp"
  },
  {
   "category": "ram",
@@ -29024,7 +29069,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 56.75
-  }
+  },
+  "image": "/parts/maker/ram-corsair-dominator-titanium-rgb-32gb-2-16gb-ddr5-6000-cl30.webp"
  },
  {
   "category": "ram",
@@ -29261,7 +29307,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 46
-  }
+  },
+  "image": "/parts/maker/ram-teamgroup-t-force-delta-rgb-32gb-2-16gb-ddr5-6000-cl30.webp"
  },
  {
   "category": "ram",
@@ -29280,7 +29327,8 @@
    "speed": 3200,
    "cas": 16,
    "ht": 33.53
-  }
+  },
+  "image": "/parts/maker/ram-corsair-vengeance-lpx-16gb-2-8gb-ddr4-3200-cl16.webp"
  },
  {
   "category": "ram",
@@ -29300,7 +29348,8 @@
    "speed": 3200,
    "cas": 16,
    "ht": 33.53
-  }
+  },
+  "image": "/parts/maker/ram-corsair-vengeance-lpx-64gb-2-32gb-ddr4-3200-cl16.webp"
  },
  {
   "category": "ram",
@@ -29320,7 +29369,8 @@
    "speed": 3600,
    "cas": 18,
    "ht": 51
-  }
+  },
+  "image": "/parts/maker/ram-corsair-vengeance-rgb-pro-32gb-2-16gb-ddr4-3600-cl18.webp"
  },
  {
   "category": "ram",
@@ -29439,7 +29489,8 @@
    "speed": 3200,
    "cas": 16,
    "ht": 32
-  }
+  },
+  "image": "/parts/maker/ram-teamgroup-t-force-vulcan-z-32gb-2-16gb-ddr4-3200-cl16.webp"
  },
  {
   "category": "ram",
@@ -29646,7 +29697,8 @@
    "speed": 6400,
    "cas": 32,
    "ht": 44
-  }
+  },
+  "image": "/parts/maker/ram-corsair-vengeance-rgb-32gb-2-16gb-ddr5-6400-cl32.webp"
  },
  {
   "category": "ram",
@@ -29687,7 +29739,8 @@
    "speed": 6400,
    "cas": 32,
    "ht": 56
-  }
+  },
+  "image": "/parts/maker/ram-corsair-dominator-platinum-rgb-64gb-2-32gb-ddr5-6400-cl32.webp"
  },
  {
   "category": "ram",
@@ -30222,7 +30275,8 @@
    "th": 49,
    "h": 121,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-msi-geforce-rtx-5070-ti-16g-shadow-3x-oc.webp"
  },
  {
   "category": "gpu",
@@ -30267,7 +30321,8 @@
    "h": 140,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-msi-geforce-rtx-5080-16g-gaming-trio-oc.webp"
  },
  {
   "category": "gpu",
@@ -30467,7 +30522,8 @@
    "h": 146,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-asus-tuf-gaming-geforce-rtx-5090-oc.webp"
  },
  {
   "category": "gpu",
@@ -30769,7 +30825,8 @@
    "h": 151,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-msi-geforce-rtx-5080-16g-vanguard-soc.webp"
  },
  {
   "category": "gpu",
@@ -30790,7 +30847,8 @@
    "th": 67,
    "h": 139,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-msi-geforce-rtx-5090-32g-ventus-3x-oc.webp"
  },
  {
   "category": "gpu",
@@ -30811,7 +30869,8 @@
    "th": 49,
    "h": 121,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-msi-geforce-rtx-5070-ti-16g-ventus-3x-oc.webp"
  },
  {
   "category": "gpu",
@@ -30967,7 +31026,8 @@
    "h": 131,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb.webp"
  },
  {
   "category": "gpu",
@@ -30989,7 +31049,8 @@
    "h": 131,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc.webp"
  },
  {
   "category": "gpu",
@@ -31010,7 +31071,8 @@
    "th": 41,
    "h": 132,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-asrock-intel-arc-b570-challenger-10gb-oc.webp"
  },
  {
   "category": "gpu",
@@ -31031,7 +31093,8 @@
    "th": 48,
    "h": 120,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan.webp"
  },
  {
   "category": "gpu",
@@ -31052,7 +31115,8 @@
    "th": 59.6,
    "h": 120,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan.webp"
  },
  {
   "category": "gpu",
@@ -31073,7 +31137,8 @@
    "th": 40,
    "h": 150,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc.webp"
  },
  {
   "category": "gpu",
@@ -31094,7 +31159,8 @@
    "th": 59.7,
    "h": 137.7,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan.webp"
  },
  {
   "category": "gpu",
@@ -31115,7 +31181,8 @@
    "th": 40,
    "h": 150,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-pny-geforce-rtx-5080-16gb-slim-oc.webp"
  },
  {
   "category": "gpu",
@@ -31136,7 +31203,8 @@
    "th": 70,
    "h": 137.7,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan.webp"
  },
  {
   "category": "gpu",
@@ -31370,7 +31438,8 @@
    "th": 41,
    "h": 132,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-asrock-intel-arc-b580-challenger-12gb-oc.webp"
  },
  {
   "category": "gpu",
@@ -31391,7 +31460,8 @@
    "h": 131,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-asrock-intel-arc-b580-steel-legend-12gb-oc.webp"
  },
  {
   "category": "gpu",
@@ -31701,7 +31771,8 @@
    "h": 118,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-gigabyte-radeon-rx-9060-xt-gaming-oc-16g.webp"
  },
  {
   "category": "gpu",
@@ -31723,7 +31794,8 @@
    "h": 132,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-gigabyte-radeon-rx-9070-gaming-oc-16g.webp"
  },
  {
   "category": "gpu",
@@ -31744,7 +31816,8 @@
    "th": 41,
    "h": 132,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-asrock-radeon-rx-9060-xt-challenger-16gb-oc.webp"
  },
  {
   "category": "gpu",
@@ -31766,7 +31839,8 @@
    "h": 131,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-asrock-radeon-rx-9060-xt-steel-legend-16gb-oc.webp"
  },
  {
   "category": "gpu",
@@ -31788,7 +31862,8 @@
    "h": 140,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-asrock-radeon-rx-9070-xt-taichi-16gb-oc.webp"
  },
  {
   "category": "gpu",
@@ -31852,7 +31927,8 @@
    "h": 149,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-msi-geforce-rtx-5090-32g-gaming-trio-oc.webp"
  },
  {
   "category": "gpu",
@@ -31919,7 +31995,8 @@
    "h": 120,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan.webp"
  },
  {
   "category": "gpu",
@@ -31940,7 +32017,8 @@
    "th": 39.8,
    "h": 120,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-pny-geforce-rtx-5050-8gb-dual-fan.webp"
  },
  {
   "category": "gpu",
@@ -31961,7 +32039,8 @@
    "th": 39.9,
    "h": 120,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan.webp"
  },
  {
   "category": "gpu",
@@ -31982,7 +32061,8 @@
    "th": 40,
    "h": 125,
    "fans": 1
-  }
+  },
+  "image": "/parts/maker/gpu-pny-geforce-rtx-5060-8gb-single-fan.webp"
  },
  {
   "category": "gpu",
@@ -32004,7 +32084,8 @@
    "h": 150,
    "fans": 3,
    "led": "rgb"
-  }
+  },
+  "image": "/parts/maker/gpu-gigabyte-aorus-geforce-rtx-5090-master-32g.webp"
  },
  {
   "category": "gpu",
@@ -32126,7 +32207,8 @@
    "notes": [
     "Also sold as GeForce RTX 5070 Ti EAGLE OC SFF 16G (same size and specs; factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/maker/gpu-gigabyte-geforce-rtx-5070-ti-eagle-sff-16g-ice.webp"
  },
  {
   "category": "gpu",
@@ -32176,7 +32258,8 @@
    "notes": [
     "Also sold as GeForce RTX 5080 16G Ventus 3X OC (same size and specs; factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/maker/gpu-msi-geforce-rtx-5080-16g-ventus-3x.webp"
  },
  {
   "category": "gpu",
@@ -32199,7 +32282,8 @@
    "notes": [
     "Also sold as GeForce RTX 5080 16G Ventus 3X OC (same size and specs; factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/maker/gpu-msi-geforce-rtx-5080-16g-ventus-3x.webp"
  },
  {
   "category": "gpu",
@@ -32660,7 +32744,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 5.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-black-sn8100-2tb.webp"
  },
  {
   "category": "stor",
@@ -33009,7 +33094,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 5.0"
-  }
+  },
+  "image": "/parts/maker/stor-samsung-9100-pro-1tb.webp"
  },
  {
   "category": "stor",
@@ -33024,7 +33110,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 5.0"
-  }
+  },
+  "image": "/parts/maker/stor-samsung-9100-pro-4tb.webp"
  },
  {
   "category": "stor",
@@ -33039,7 +33126,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 5.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-black-sn8100-1tb.webp"
  },
  {
   "category": "stor",
@@ -33054,7 +33142,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 5.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-black-sn8100-4tb.webp"
  },
  {
   "category": "stor",
@@ -33590,7 +33679,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-teamgroup-mp44-1tb.webp"
  },
  {
   "category": "stor",
@@ -33605,7 +33695,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-teamgroup-mp44-2tb.webp"
  },
  {
   "category": "stor",
@@ -33620,7 +33711,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-teamgroup-mp44-4tb.webp"
  },
  {
   "category": "stor",
@@ -33635,7 +33727,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 5.0"
-  }
+  },
+  "image": "/parts/maker/stor-corsair-mp700-elite-2tb.webp"
  },
  {
   "category": "psu",
@@ -33669,7 +33762,8 @@
    "w": 850,
    "len": 140,
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-rm850e.webp"
  },
  {
   "category": "psu",
@@ -33722,7 +33816,8 @@
    "len": 100,
    "eff": "Platinum",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-sf750.webp"
  },
  {
   "category": "psu",
@@ -33757,7 +33852,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-rm750e.webp"
  },
  {
   "category": "psu",
@@ -33774,7 +33870,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-rm1000e.webp"
  },
  {
   "category": "psu",
@@ -33916,7 +34013,8 @@
    "len": 100,
    "eff": "Platinum",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-sf850-platinum.webp"
  },
  {
   "category": "psu",
@@ -33933,7 +34031,8 @@
    "len": 100,
    "eff": "Platinum",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-sf1000-platinum.webp"
  },
  {
   "category": "psu",
@@ -34057,7 +34156,8 @@
    "w": 850,
    "len": 160,
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-rm850x-2024.webp"
  },
  {
   "category": "psu",
@@ -34073,7 +34173,8 @@
    "w": 1000,
    "len": 160,
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-rm1000x-2024.webp"
  },
  {
   "category": "psu",
@@ -34089,7 +34190,8 @@
    "w": 850,
    "len": 160,
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-rm850x-shift.webp"
  },
  {
   "category": "psu",
@@ -34231,7 +34333,8 @@
    "w": 650,
    "len": 140,
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-rm650e.webp"
  },
  {
   "category": "psu",
@@ -34248,7 +34351,8 @@
    "len": 125,
    "eff": "Bronze",
    "mod": "None"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-cx650.webp"
  },
  {
   "category": "psu",
@@ -34333,7 +34437,8 @@
    "len": 100,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-cooler-master-v850-sfx-gold-atx-3-1.webp"
  },
  {
   "category": "psu",
@@ -34475,7 +34580,8 @@
    "w": 750,
    "len": 160,
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-rm750x-2024.webp"
  },
  {
   "category": "psu",
@@ -34491,7 +34597,8 @@
    "w": 1000,
    "len": 160,
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-rm1000x-shift.webp"
  },
  {
   "category": "psu",
@@ -34526,7 +34633,8 @@
    "len": 180,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-cooler-master-mwe-gold-1050-v2-atx-3-1.webp"
  },
  {
   "category": "psu",
@@ -34633,7 +34741,8 @@
    "len": 150,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-asus-tuf-gaming-850w-gold.webp"
  },
  {
   "category": "psu",
@@ -34703,7 +34812,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-deepcool-pn850m.webp"
  },
  {
   "category": "psu",
@@ -34719,7 +34829,8 @@
    "len": 200,
    "eff": "Platinum",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-corsair-hx1000i-shift-crystal.webp"
  },
  {
   "category": "fan",
@@ -36986,7 +37097,8 @@
     "Download",
     "USB"
    ]
-  }
+  },
+  "image": "/parts/maker/os-microsoft-windows-11-home.webp"
  },
  {
   "category": "os",
@@ -37004,7 +37116,8 @@
     "Download",
     "USB"
    ]
-  }
+  },
+  "image": "/parts/maker/os-microsoft-windows-11-pro.webp"
  },
  {
   "category": "os",
@@ -37354,7 +37467,8 @@
    "hz": 360,
    "panel": "OLED",
    "curve": 0
-  }
+  },
+  "image": "/parts/maker/mon-samsung-odyssey-oled-g6-g60sd.webp"
  },
  {
   "category": "mon",
@@ -37476,7 +37590,8 @@
    "hz": 240,
    "panel": "OLED",
    "curve": 1
-  }
+  },
+  "image": "/parts/maker/mon-dell-alienware-aw3425dw.webp"
  },
  {
   "category": "mon",
@@ -37598,7 +37713,8 @@
    "hz": 180,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/maker/mon-samsung-odyssey-g5-g50d-27.webp"
  },
  {
   "category": "mon",
@@ -37618,7 +37734,8 @@
    "hz": 180,
    "panel": "Mini-LED",
    "curve": 0
-  }
+  },
+  "image": "/parts/maker/mon-aoc-q27g3xmn.webp"
  },
  {
   "category": "mon",
@@ -37760,7 +37877,8 @@
    "hz": 320,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/maker/mon-dell-alienware-aw2525hm.webp"
  },
  {
   "category": "mon",

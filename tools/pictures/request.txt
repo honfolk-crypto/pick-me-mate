@@ -1,1 +1,1 @@
-maker-picks.mjs apply
+part-picks.mjs fetch
