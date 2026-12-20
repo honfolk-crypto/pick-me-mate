@@ -99,4 +99,53 @@ describe('3D view: AIO tubes', () => {
     expect(checked).toBeGreaterThan(300);
     expect(bad).toEqual([]);
   }, 120_000);
+
+  it('plug into fittings that stand square on the pump block, side by side and level, on every pump look', async () => {
+    const { PUMP_LOOKS } = await import('./pumpLookList');
+    const { FITTING_LEN } = await import('./tubeRoute');
+    const coolers = [...new Set(Object.values(PUMP_LOOKS))].map((look) => Object.keys(PUMP_LOOKS).find((k) => PUMP_LOOKS[k] === look)!);
+    coolers.push('cool-arctic-liquid-freezer-iii-360', 'cool-nzxt-kraken-elite-240', 'cool-deepcool-lt720');
+    const bad: string[] = [];
+    let checked = 0;
+    for (const caseSlug of ['case-lian-li-o11-dynamic-evo', 'case-lian-li-lancool-216', 'case-corsair-4000d-airflow'])
+      for (const slug of coolers) {
+        const c = parts.find((q) => q.slug === caseSlug) as Part<CaseSpecs> | undefined;
+        const cool = parts.find((q) => q.slug === slug);
+        if (!c || !cool) continue;
+        const b = { case: c, mobo: by('mobo-msi-mag-b650-tomahawk-wifi'), cpu: by('cpu-amd-ryzen-5-7600'), cool, ram: by('ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30'), gpu: by('gpu-sapphire-pulse-radeon-rx-9060-xt-16gb'), stor: null, psu: by('psu-corsair-rm850e') };
+        for (const z of c.specs.zones) {
+          if (!z.rad.includes(cool.specs.r) || z.need) continue;
+          const m = buildPcModel({ ...b, radPos: z.id, fans: buildFanState(c.specs), selected: null, spin: false } as unknown as SceneInput, { airflow: false });
+          m.group.updateMatrixWorld(true);
+          const pump: THREE.Box3[] = [];
+          const tubes: THREE.Mesh[] = [];
+          for (const o of m.group.children) {
+            if (o.userData.part === 'tubes') tubes.push(o as THREE.Mesh);
+            if (o.userData.part === 'pump') o.traverse((q) => (q as THREE.Mesh).isMesh && pump.push(new THREE.Box3().setFromObject(q)));
+          }
+          m.dispose();
+          if (tubes.length !== 2) continue;
+          checked++;
+          const tag = `${caseSlug} ${z.id} ${slug}`;
+          const ends = tubes.map((t) => {
+            const path = (t.geometry as THREE.TubeGeometry).parameters.path;
+            return { end: path.getPoint(1), out: path.getTangent(1).negate().normalize(), back: path.getPoint(1 - Math.min(0.5, (FITTING_LEN * 0.8) / path.getLength())) };
+          });
+          for (const e of ends) {
+            // The last stretch runs straight out of the fitting.
+            const run = e.back.clone().sub(e.end).normalize();
+            if (run.dot(e.out) < 0.99) bad.push(`${tag}: tube bends inside its fitting`);
+            // The fitting's foot sits on the block.
+            const foot = e.end.clone().addScaledVector(e.out, -FITTING_LEN);
+            const gap = Math.min(...pump.map((bx) => bx.distanceToPoint(foot)));
+            if (gap > 1.5) bad.push(`${tag}: fitting ${gap.toFixed(1)} mm off the pump`);
+          }
+          // Both fittings level with each other and the same way out.
+          if (Math.abs(ends[0]!.end.z - ends[1]!.end.z) > 0.5) bad.push(`${tag}: fittings not level`);
+          if (ends[0]!.out.dot(ends[1]!.out) < 0.99) bad.push(`${tag}: fittings point different ways`);
+        }
+      }
+    expect(checked).toBeGreaterThan(40);
+    expect([...new Set(bad)]).toEqual([]);
+  }, 120_000);
 });

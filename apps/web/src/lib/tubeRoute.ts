@@ -14,8 +14,8 @@ export interface TubeRouteInput {
   startDir: THREE.Vector3;
   /** Centre of the pump block, at the height off the board where the tubes plug in. */
   pump: THREE.Vector3;
-  /** Half the pump block's width: how far from its centre the fittings sit. */
-  pumpReach: number;
+  /** How far the block's faces are from `pump` along x and along y: the fittings stand out of them. */
+  pumpFace: [number, number];
   /**
    * How far the tubes run straight out of the tank before they may turn (default 22 mm). Tubes leaving a top radiator
    * hang down most of the way to the pump before swinging across, as real tubes do under their own weight; the run is
@@ -38,6 +38,10 @@ export interface TubeRoute {
 }
 
 const CELL = 8;
+/** How far a tube fitting stands out of the pump block's face; the tube starts at its tip. */
+export const FITTING_LEN = 10;
+/** The straight run square into the fitting before the tube may bend. */
+const IN_ARM = 12;
 /** Straight run out of the tank and into the pump before the tubes may bend. */
 const ARM = 22;
 /** How far towards the glass a rising run into the pump climbs. */
@@ -61,13 +65,16 @@ export function routeTubes(r: TubeRouteInput): TubeRoute | null {
   // Each side can be taken straight out, or rising towards the glass to clear tall memory or heatsinks beside the pump.
   const flat = [new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)];
   const sides = [...flat, ...flat];
-  const fit = sides.map((s) => r.pump.clone().addScaledVector(s, r.pumpReach + 2));
-  const goals = sides.map((s, i) => fit[i]!.clone().addScaledVector(s, ARM).add(new THREE.Vector3(0, 0, i < 4 ? 0 : RISE)));
+  const fit = sides.map((s) => r.pump.clone().addScaledVector(s, (s.x ? r.pumpFace[0] : r.pumpFace[1]) + FITTING_LEN));
+  // Every way in ends with a straight run square into the fitting, level with it; a rising way in climbs towards the
+  // glass on a slant before that.
+  const mids = sides.map((s, i) => fit[i]!.clone().addScaledVector(s, IN_ARM));
+  const goals = sides.map((s, i) => (i < 4 ? mids[i]! : mids[i]!.clone().addScaledVector(s, RISE).add(new THREE.Vector3(0, 0, RISE))));
   // A side is usable only if the straight run into it is clear of every part but the pump itself (a tube's radius).
   const others = r.obstacles.filter((b) => !b.containsPoint(r.pump));
   const open = sides.map((_, i) => {
-    for (let k = 1; k <= 8; k++) {
-      const v = fit[i]!.clone().lerp(goals[i]!, k / 8);
+    for (let k = 1; k <= 16; k++) {
+      const v = k <= 8 ? fit[i]!.clone().lerp(mids[i]!, k / 8) : mids[i]!.clone().lerp(goals[i]!, (k - 8) / 8);
       if (!r.bounds.containsPoint(v) || others.some((b) => b.distanceToPoint(v) < 7)) return false;
     }
     return true;
@@ -77,7 +84,7 @@ export function routeTubes(r: TubeRouteInput): TubeRoute | null {
     const found = g.search(a, goals.map((q, i) => (open[i] ? q : null)));
     if (!found) continue;
     const { path, goal } = found;
-    const pts = g.pull([r.start, a, ...path, goals[goal]!, fit[goal]!]);
+    const pts = g.pull([r.start, a, ...path, ...(goal < 4 ? [] : [goals[goal]!]), mids[goal]!, fit[goal]!]);
     const near = others.map((b) => b.clone().expandByScalar(Math.min(clear, 11)));
     const ok = (p: THREE.Vector3) => r.bounds.containsPoint(p) && !near.some((b) => b.containsPoint(p));
     return { points: tidy(pts, ok), pumpSide: sides[goal]!, clear: ok };
@@ -334,7 +341,7 @@ export function roundedPath(pts: THREE.Vector3[], bend = 60, clear: (p: THREE.Ve
  * the curve turns), as two tubes held together do, so they never wrap round each other in a tight bend, rolling
  * slowly to lie side by side as seen through the glass.
  */
-export function tubePair(centre: THREE.Curve<THREE.Vector3>, atStart: THREE.Vector3, spread = 9): [THREE.CatmullRomCurve3, THREE.CatmullRomCurve3] {
+export function tubePair(centre: THREE.Curve<THREE.Vector3>, atStart: THREE.Vector3, spread = 9, atEnd?: THREE.Vector3): [THREE.CatmullRomCurve3, THREE.CatmullRomCurve3] {
   const n = Math.max(12, Math.ceil(centre.getLength() / 6));
   const a: THREE.Vector3[] = [];
   const b: THREE.Vector3[] = [];
@@ -355,8 +362,24 @@ export function tubePair(centre: THREE.Curve<THREE.Vector3>, atStart: THREE.Vect
     // Clear of the tank, the pair slowly rolls to lie side by side as seen through the glass (as tubes settle).
     const flat = new THREE.Vector3().crossVectors(nt, z);
     if (u * len > 50 && flat.lengthSq() > 0.1) side.lerp(flat.normalize().multiplyScalar(Math.sign(flat.dot(side)) || 1), 0.12);
+    // Over the last stretch the pair turns to sit across `atEnd`, so both tubes meet their fittings on the pump's face.
+    const left = (1 - u) * len;
+    // Along the straight run into the fittings it already sits there, so neither tube bends inside its fitting.
+    if (atEnd && left < 70) {
+      const e = atEnd.clone().addScaledVector(nt, -atEnd.dot(nt));
+      if (e.lengthSq() > 0.1) side.lerp(e.normalize().multiplyScalar(Math.sign(e.dot(side)) || 1), left <= 14 ? 1 : 0.15 + (0.85 * (70 - left)) / 56);
+    }
     side.addScaledVector(nt, -side.dot(nt)).normalize();
     t = nt;
+    // With fittings at the end, the last stretch is laid straight below (the spline would round it off).
+    if (atEnd && left < 13 && i < n) continue;
+    if (atEnd && i === n) {
+      for (const k of [12, 8, 4]) {
+        const q = p.clone().addScaledVector(nt, -k);
+        a.push(q.clone().addScaledVector(side, spread));
+        b.push(q.clone().addScaledVector(side, -spread));
+      }
+    }
     a.push(p.clone().addScaledVector(side, spread));
     b.push(p.clone().addScaledVector(side, -spread));
   }

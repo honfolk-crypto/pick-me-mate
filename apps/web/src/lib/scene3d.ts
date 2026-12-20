@@ -52,7 +52,7 @@ import type { SceneInput } from './renderSvg';
 import { placeGpu, shroudEnd } from './gpuPlace';
 import { paintScreen } from './pumpScreen';
 import { fanGeometry, type FanGeometry } from './fanModel';
-import { routeTubes, smoothPath, tubePair } from './tubeRoute';
+import { FITTING_LEN, routeTubes, smoothPath, tubePair } from './tubeRoute';
 import { cadFanForSize } from './cadList';
 import { cadModel, cadSize } from './cadModels';
 import { LOOK_INFO, aioFanLookFor, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
@@ -1384,7 +1384,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     };
     // Popular screen AIOs have their own pump head (pumpStyles.ts): block, screen shape and bezel, lights, colour.
     let tubeAt = P(sx, sy, z0 + pb.h * 0.6);
-    let tubeReach = pb.w / 2 + 2;
+    // How far the block's faces are from there along x and y: the tube fittings stand out of them.
+    let tubeFace: [number, number] = pb.sh === 'round' ? [pb.w / 2, pb.w / 2] : [pb.w / 2, pb.d / 2];
     let sleeve = '#121318';
     if (look && lcd) {
       const finish = pumpFinish(L.slug);
@@ -1397,7 +1398,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       group.add(sp.group);
       for (const t of sp.hueMaps) hueMaps.add(t);
       tubeAt = sp.group.position.clone().add(sp.tube.at);
-      tubeReach = sp.tube.reach;
+      tubeFace = sp.tube.face;
       // Sleeves match the cooler on the white versions that ship with white sleeves.
       if (finish === 'white' && PUMP_LOOK_INFO[look].sleeve) sleeve = '#e4e6ea';
     } else if (!lcd) {
@@ -1444,7 +1445,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       }
     }
     mark('pump');
-    if (radTube) addTubes(radTube.at, radTube.dir, tubeAt, tubeReach, radTube.across, sleeve);
+    if (radTube) addTubes(radTube.at, radTube.dir, tubeAt, tubeFace, radTube.across, sleeve);
   }
   mark('tubes');
 
@@ -1453,7 +1454,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * through the open space of the case around the other parts (see tubeRoute.ts), and come into whichever side of the
    * pump has a clear way in, as a builder would lay them. Should no clear way exist, they take a simple bend.
    */
-  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, reach: number, across: THREE.Vector3, sleeve = '#121318') {
+  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, face: [number, number], across: THREE.Vector3, sleeve = '#121318') {
     const tubeM = mat({ color: sleeve, roughness: 0.75 });
     const avoid = new Set(['gpu', 'ram', 'fans', 'radiator', 'psu', 'shroud', 'board', 'pump', 'drive', 'cooler']);
     const obstacles: THREE.Box3[] = [];
@@ -1462,23 +1463,49 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const bounds = new THREE.Box3(P(R + t, H - t, trayZ), P(D - R - t, R + t, W - t - 1));
     // Out of a flat radiator the tubes hang most of the way down (or up) to the pump's height before turning.
     const startArm = d.y !== 0 ? Math.abs(a0.y - pumpAt.y) * 0.8 : undefined;
-    const route = routeTubes({ start: a0, startDir: d, pump: pumpAt, pumpReach: reach, startArm, bounds, obstacles });
+    const route = routeTubes({ start: a0, startDir: d, pump: pumpAt, pumpFace: face, startArm, bounds, obstacles });
     let curve: THREE.Curve<THREE.Vector3>;
-    if (route) curve = smoothPath(route.points, route.clear);
-    else {
+    let side: THREE.Vector3;
+    if (route) {
+      curve = smoothPath(route.points, route.clear);
+      side = route.pumpSide;
+    } else {
       const dx = a0.x - pumpAt.x;
       const dy = a0.y - pumpAt.y;
-      const side = Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
-      const e = pumpAt.clone().addScaledVector(side, reach);
+      side = Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
+      const e = pumpAt.clone().addScaledVector(side, (side.x ? face[0] : face[1]) + FITTING_LEN);
       const arm = Math.max(30, Math.min(110, a0.distanceTo(pumpAt) * 0.4));
       curve = new THREE.CubicBezierCurve3(a0, a0.clone().addScaledVector(d, arm), e.clone().addScaledVector(side, arm), e);
     }
-    for (const c of tubePair(curve, across, 9)) {
+    // The two fittings stand side by side on the block's face, level with each other (parallel to the board).
+    const level = new THREE.Vector3().crossVectors(side, new THREE.Vector3(0, 0, 1)).normalize();
+    // Fittings in the cooler's colour: black, or white on the white versions with white sleeves.
+    const white = sleeve !== '#121318';
+    const fitM = mat(white ? { color: '#e9ebee', metalness: 0.2, roughness: 0.35 } : { color: '#191b21', metalness: 0.7, roughness: 0.3 });
+    const nutM = mat(white ? { color: '#d4d7dc', metalness: 0.3, roughness: 0.3 } : { color: '#2a2d35', metalness: 0.85, roughness: 0.25 });
+    for (const c of tubePair(curve, across, 9, level)) {
       const tg = new THREE.TubeGeometry(c, Math.max(48, Math.ceil(c.getLength() / 6)), 6, 12, false);
       geos.add(tg);
       const tube = new THREE.Mesh(tg, tubeM);
       tube.castShadow = true;
       group.add(tube);
+      // The fitting: a swivel base flush on the block's face, then a collar the tube is crimped into. Kept as part of
+      // the tube so the tube and its fitting are one piece for the fit tests.
+      const end = c.getPoint(1);
+      const base = end.clone().addScaledVector(side, -FITTING_LEN);
+      const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), side);
+      const piece = (r0: number, r1: number, from: number, to: number, m: THREE.Material) => {
+        const g = new THREE.CylinderGeometry(r1, r0, to - from, 24);
+        geos.add(g);
+        const o = new THREE.Mesh(g, m);
+        o.quaternion.copy(q);
+        o.position.copy(base).addScaledVector(side, (from + to) / 2).sub(tube.position);
+        o.castShadow = true;
+        tube.add(o);
+      };
+      piece(8.5, 8.5, 0, 3.5, nutM);
+      piece(7.6, 7.6, 3.5, FITTING_LEN - 2.5, fitM);
+      piece(7.6, 6.6, FITTING_LEN - 2.5, FITTING_LEN + 1.5, fitM);
     }
   }
 
