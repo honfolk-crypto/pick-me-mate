@@ -13,8 +13,8 @@ estimates. The TRYX HOLO's layout was checked against the line drawing in TRYX's
 | Look | Coolers | What it shows | Best guesses |
 | --- | --- | --- | --- |
 | `holo` | TRYX HOLO ARGB 360 | Matched to TRYX's product photo: an open display box with no pump showing. Thick side plates with rounded corners and screws, front edge sloping back 30°; a top bar with a brushed panel in a thin dark frame and a spaced TRYX wordmark; a 45° glass in a thin dark frame; a rounded lip along the bottom front; a dark grooved back wall; the picture floating inside behind the opening. Tube fittings come out underneath | Drawn in a fixed pose over the CPU, lifted clear of the memory. On the real cooler the box sits on a hinge (up to 60°) |
-| `panorama` | TRYX PANORAMA ARGB 240 / 280 / 360 | Near-cube; 6.67" AMOLED wrapping from the face round a smooth corner onto the side facing the front of the case, framed on its long edges only; thin ARGB line and TRYX name by the mounting ears | Corner radius (0.15 of the width) from renders |
-| `panorama-se` | TRYX PANORAMA SE 360, SE V2 360 | Faceted pump box with the TRYX label, and a separate L-folded screen module beside it in the cooler's colour with a brace behind | Pump box about 45 mm wide and module about 80 mm, from renders |
+| `panorama` | TRYX PANORAMA ARGB 240 / 280 / 360 | Near-cube block (about 90 mm long: TRYX's 118 mm counts the mounting ears) sitting straight on the cold plate; 6.67" AMOLED covering the whole face towards the glass to its back edge and wrapping round a smooth corner down the side facing the front of the case, framed on its long edges only; a narrow strip below the screen on that side with the spaced TRYX name and the ARGB line at its foot; ribbed faces above and below the screen | Block length and 14 mm corner radius from TRYX's photos (Dec 2026) |
+| `panorama-se` | TRYX PANORAMA SE 360, SE V2 360 | Faceted pump box with the TRYX label, and a separate L-folded screen module beside it in the cooler's colour, open inside (no brace, as in TRYX's photos) | Pump box about 45 mm wide and module about 80 mm, from renders |
 | `stage` | TRYX STAGE ARGB 360 | Two 4.0" square screens standing on a mirror base, meeting at a corner towards the glass like an open book; one picture across both | Whole head size (118 × 90 × 90) estimated from the 4" panels: TRYX doesn't publish it |
 | `magfloe` | Thermaltake MAGFloe 360 / 420 Ultra | Square box, 3.95" screen to the edge on three sides with a deeper black strip down the side towards the case front (by the fittings), thin copper line along the top and bottom edges | Pump size estimated (Thermaltake doesn't publish it) |
 | `magcurve` | Thermaltake MAGCurve 360 Ultra | 6.67" curved AMOLED lying landscape on the face towards the glass and curving round the front side (towards the memory), black frame all round, on a dark plinth; stock picture: two readings stacked on the left, a space scene round the curve, a small reading on the side | Pump size estimated |
@@ -25,12 +25,12 @@ estimates. The TRYX HOLO's layout was checked against the line drawing in TRYX's
 | `grand-vision` | Thermalright Grand Vision 240 / 360 | Tall square block, black glass (white on the white version) over the whole front, rainbow strip round the edge between glass and body | |
 | `hyper-vision` | Thermalright Hyper Vision 360 | Screen slab on top of an open U-frame with perforated sides, lit strip between them | |
 | `trofeo` | Thermalright Trofeo Vision 360 | 187 mm wide 6.86" screen panel with a thin bezel and a THERMALRIGHT chin, on a small pump under its middle | |
-| `wonder-vision` | Thermalright Wonder Vision 360 | Curved screen wrapping front to side in a black frame | |
+| `wonder-vision` | Thermalright Wonder Vision 360 | Curved screen covering the whole face towards the glass and curving a short way round the side, in a black frame | |
 | `core-matrix` | Thermalright Core Matrix 240 / 360 Vision | Small block, 2" screen in the top half, gold plate in one corner (silver on white) | |
 | `galahad-lcd` | Lian Li Galahad II LCD 280 / 360 / 360 SL-INF | Soft-edged near-cube, brushed silver face on white, inset 2.88" screen, ARGB strips down the left and right front corners | |
 | `hs2-lcd-c` | Lian Li HydroShift II LCD-C 360TL / CL | Round cap: screen, black mask, rainbow ring, polished turning dial (silver on white, gunmetal on black) | |
 | `hs2-lcd-s` | Lian Li HydroShift II LCD-S 360TL / CL | Square slab screen with a thin rainbow-lit frame on a low skirted block | |
-| `hs2-oled` | Lian Li HydroShift II OLED Curved 360TL | Curved OLED wrapping front to side with a lit edge line, on a separate low base | |
+| `hs2-oled` | Lian Li HydroShift II OLED Curved 360TL | Curved OLED covering the whole face towards the glass and wrapping round the side, with a lit edge line, on a separate low base | |
 
 ## Default screens
 
