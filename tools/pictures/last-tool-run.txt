@@ -1,5 +1,2 @@
 == part-picks.mjs fetch
-  ✓ gpu-gigabyte-geforce-rtx-5070-ti-eagle-sff-16g-ice
-  ✓ mobo-gigabyte-b850m-ds3h-ice
-  ✓ mobo-gigabyte-b650-aorus-elite-ax-ice
-Saved 3, failed 0.
+Saved 0, failed 0.
