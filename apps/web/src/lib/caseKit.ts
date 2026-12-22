@@ -21,7 +21,7 @@ export type FaceId = 'front' | 'back' | 'side' | 'far' | 'top' | 'bottom' | 'tra
 export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: number } | { pts: [number, number][] };
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
-  k: 'round' | 'hex' | 'square' | 'tri' | 'slot' | 'diag';
+  k: 'round' | 'hex' | 'square' | 'tri' | 'slot' | 'diag' | 'bars' | 'brick';
   /** Spacing across, and down where it differs. */
   p: number;
   q?: number;
@@ -77,6 +77,12 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number): HTMLCanvas
   } else if (k === 'square') {
     const s = Math.sqrt(open);
     g.fillRect((w * (1 - s)) / 2, (h * (1 - s)) / 2, w * s, h * s);
+  } else if (k === 'bars') {
+    g.fillRect((w * (1 - open)) / 2, 0, w * open, h);
+  } else if (k === 'brick') {
+    // Two rows a repeat, every other one shifted by half a brick.
+    const [bw, bh] = [w * 0.82, (h / 2) * 0.62];
+    for (const [x, y] of [[w / 2, h / 4], [0, (h * 3) / 4], [w, (h * 3) / 4]] as [number, number][]) g.fillRect(x - bw / 2, y - bh / 2, bw, bh);
   } else if (k === 'tri') {
     // Upright bars crossed by two diagonals: triangles pointing left and right in turn (`open` is the bar's width here,
     // as a part of the repeat across).
@@ -257,16 +263,12 @@ export class CaseKit {
     h.applyMatrix4(mx);
     if (mx.determinant() < 0) {
       // Mirrored frame: turn each triangle round so it still faces outwards.
-      for (const a of Object.values(h.attributes) as THREE.BufferAttribute[])
-        for (let i = 0; i < a.count; i += 3)
-          for (let c = 0; c < a.itemSize; c++) {
-            const t = a.getComponent(i + 1, c);
-            a.setComponent(i + 1, c, a.getComponent(i + 2, c));
-            a.setComponent(i + 2, c, t);
-          }
+      turnTriangles(h);
     }
     for (const k of Object.keys(h.attributes)) if (!['position', 'normal', 'uv'].includes(k)) h.deleteAttribute(k);
-    this.bins.set(m, [...(this.bins.get(m) ?? []), h]);
+    const bin = this.bins.get(m);
+    if (bin) bin.push(h);
+    else this.bins.set(m, [h]);
   }
 
   /** A box on a side: its rectangle, from depth d0 to d1. */
@@ -291,19 +293,15 @@ export class CaseKit {
 
   /** A flat plate with cut-outs, from depth d0 to d1: an outline (rectangle with corner radius, or points). */
   plate(f: Face, o: Rect | [number, number][], d0: number, d1: number, m: THREE.Material, holes: Hole[] = [], rad = 0) {
-    const g = new THREE.ExtrudeGeometry(this.shape(o, rad, holes), { depth: d1 - d0, bevelEnabled: false, curveSegments: 8 });
-    // Shapes are laid out with v pointing down: flip to the side's up axis.
-    g.scale(1, -1, 1);
-    flip(g);
+    const depth = d1 - d0;
+    const g = cut([o, rad, holes, depth], () => new THREE.ExtrudeGeometry(this.shape(o, rad, holes), { depth, bevelEnabled: false, curveSegments: 8 }));
     g.translate(0, 0, d0);
     this.put(f, g, m);
   }
 
   /** A perforated sheet at depth d: the holes really let the inside show. */
   mesh(f: Face, o: Rect | [number, number][], d: number, pat: Pattern, holes: Hole[] = [], rad = 0, base: THREE.Material = this.m.shell) {
-    const g = new THREE.ShapeGeometry(this.shape(o, rad, holes), 8);
-    g.scale(1, -1, 1);
-    flip(g);
+    const g = cut([o, rad, holes], () => new THREE.ShapeGeometry(this.shape(o, rad, holes), 8));
     g.translate(0, 0, d);
     this.put(f, g, this.perforated(pat, base));
   }
@@ -328,6 +326,17 @@ export class CaseKit {
       this.meshMats.set(key, m);
     }
     return m;
+  }
+
+  /** A flat four-sided face through points [mm from the back, mm down, mm from the far side], facing out of the case. */
+  quad(pts: [number, number, number][], m: THREE.Material) {
+    const v = pts.map(([x, y, z]) => new THREE.Vector3(x - this.D / 2, this.H / 2 - y, z - this.W / 2));
+    const n = new THREE.Vector3().crossVectors(v[1]!.clone().sub(v[0]!), v[2]!.clone().sub(v[0]!));
+    const [a, b, c, d] = n.dot(v[0]!) < 0 ? [v[0]!, v[3]!, v[2]!, v[1]!] : [v[0]!, v[1]!, v[2]!, v[3]!];
+    const g = new THREE.BufferGeometry().setFromPoints([a, b, c, a, c, d]);
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(new Array(12).fill(0), 2));
+    g.computeVertexNormals();
+    this.put(new THREE.Matrix4(), g, m);
   }
 
   /** A round piece standing on a side: a button, a socket, a foot. */
@@ -392,21 +401,37 @@ export class CaseKit {
   }
 }
 
-/** Turn every triangle round (after mirroring one axis) and fix the normals. */
-function flip(g: THREE.BufferGeometry) {
-  const ix = g.index;
-  if (ix) for (let i = 0; i < ix.count; i += 3) {
-    const t = ix.getX(i + 1);
-    ix.setX(i + 1, ix.getX(i + 2));
-    ix.setX(i + 2, t);
+/** Swap two corners of every triangle of an unindexed geometry, so it faces the other way. */
+function turnTriangles(g: THREE.BufferGeometry) {
+  for (const a of Object.values(g.attributes) as THREE.BufferAttribute[]) {
+    const [v, n] = [a.array, a.itemSize];
+    for (let i = n; i < v.length; i += 3 * n)
+      for (let c = i; c < i + n; c++) {
+        const t = v[c]!;
+        v[c] = v[c + n]!;
+        v[c + n] = t;
+      }
   }
-  else
-    for (const a of Object.values(g.attributes) as THREE.BufferAttribute[])
-      for (let i = 0; i < a.count; i += 3)
-        for (let c = 0; c < a.itemSize; c++) {
-          const t = a.getComponent(i + 1, c);
-          a.setComponent(i + 1, c, a.getComponent(i + 2, c));
-          a.setComponent(i + 2, c, t);
-        }
-  g.computeVertexNormals();
+}
+
+/**
+ * Cut panels already worked out. The view is rebuilt on every change to the build while the case's panels mostly stay
+ * the same, and cutting hundreds of vent holes is the slow part. Emptied when it gets large.
+ */
+const cuts = new Map<string, THREE.BufferGeometry>();
+
+/** A flat shape made by `make`, laid out with v pointing down, turned to the side's up axis. The caller gets a copy. */
+function cut(key: unknown[], make: () => THREE.BufferGeometry): THREE.BufferGeometry {
+  const k = JSON.stringify(key);
+  let g = cuts.get(k);
+  if (!g) {
+    const raw = make();
+    g = raw.index ? raw.toNonIndexed() : raw;
+    g.scale(1, -1, 1);
+    turnTriangles(g);
+    g.computeVertexNormals();
+    if (cuts.size > 1500) cuts.clear();
+    cuts.set(k, g);
+  }
+  return new THREE.BufferGeometry().copy(g);
 }

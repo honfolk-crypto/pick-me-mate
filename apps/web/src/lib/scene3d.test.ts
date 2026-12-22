@@ -73,6 +73,8 @@ const PAIRS: [string, string][] = [
   ['ram', 'radiator'],
 ];
 
+const USED = new Set(PAIRS.flat());
+
 function partBoxes(s: SceneInput) {
   const m = buildPcModel(s, { airflow: false });
   m.group.updateMatrixWorld(true);
@@ -81,6 +83,8 @@ function partBoxes(s: SceneInput) {
     // Rear and bottom fans are kept apart from the rest: nothing checks yet that a thick card clears them (the A3-mATX
     // review notes a thick card leaves little room for bottom fans), so the test only holds the other fans to it.
     const z = c.userData.zone as string | undefined;
+    // The case's own panels aren't compared with anything here; measuring them is most of the time.
+    if (!USED.has(c.userData.part as string)) continue;
     const k = (c.userData.part as string) + (z === 'rear' || z === 'bottom' ? ':' + z : '');
     // A screen AIO's pump head is one group whose screen can reach out over the memory well above it (the Trofeo
     // Vision's stand), so its pieces are checked one by one rather than as one box round the lot.
@@ -117,8 +121,9 @@ describe('3D view: parts never pass through each other', () => {
           for (const gpu of GPUS.map(by))
             for (const psu of PSUS.map(by)) {
               const b = { case: c, mobo, cpu: by(CPU), cool, ram: by(RAM), gpu, stor: null, psu };
-              if (checkCompat(b).length) continue;
               const radPos = cool.type === 'AIO' ? (c.specs.zones.find((z) => z.rad.includes(cool.specs.r))?.id ?? null) : null;
+              // Checked with the radiator where it is drawn: some limits depend on its position.
+              if (checkCompat({ ...b, radPos } as never).length) continue;
               if (cool.type === 'AIO' && !radPos) continue;
               // Every fan position filled, so fans are checked against the parts too.
               const fans = buildFanState(c.specs);

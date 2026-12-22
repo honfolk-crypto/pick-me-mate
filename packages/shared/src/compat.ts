@@ -1,6 +1,10 @@
 import {
   BOARD_SIZE,
   FORM_FACTOR_LABEL,
+  ITX_SLOT_MM,
+  SLOT1_MM,
+  SLOT_PITCH_MM,
+  SOCKET_TO_SLOT_MM,
   type CaseSpecs,
   type Category,
   type CoolSpecs,
@@ -196,6 +200,12 @@ export const hasShroud = (C: CaseSpecs) => !C.psu.at && (C.lay === 'std' || (C.l
  * the expansion-slot bracket at the rear panel, so the card starts there, not at the motherboard's edge.
  */
 export const GPU_REAR_X = 5;
+/** A vertical card's lower edge sits this far above the bottom fans or shroud, on its riser's connector. */
+export const RISER_GAP_MM = 8;
+/** The board's face stands this far off the tray (spacers and the board itself). */
+const BOARD_FACE_MM = 8;
+/** A vertical card's fans are kept this far from the outside of the glass side. */
+const GLASS_GAP_MM = 22;
 
 /** Top (mm from the case top) of a power supply standing against the front panel ('front-up'). */
 export const PSU_UP_Y = 60;
@@ -211,6 +221,12 @@ export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, ra
     const len = z && cooler.specs.r ? basisLength(z, cooler.specs.r) : cooler.specs.r;
     const reduced = c.specs.gpRad[`${radPos}:${len}`];
     if (reduced !== undefined) limit = Math.min(limit, reduced);
+  }
+  // Cases measured inside (`ft` is set for them): a radiator at the front, with its fans behind the panel, ends the card's
+  // room at its inner face.
+  const front = c.specs.zones.find((q) => q.id === radPos && q.ax === 'v' && q.inw[0] < 0);
+  if (mount !== 'upright' && c.specs.ft !== undefined && front && cooler && isAio(cooler)) {
+    limit = Math.min(limit, front.x - (cooler.specs.t ?? 27) - 1 - GPU_REAR_X - (c.specs.rx ?? 0));
   }
   return limit;
 }
@@ -296,6 +312,29 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
     const th = gpuMountSpec(C, mount)?.th;
     if (th && G.specs.th && G.specs.th > th) {
       bad(['case', 'gpu'], `GPU is ${G.specs.th} mm thick, this case allows ${th} mm when mounted${how}`, `Pick a card up to ${th} mm thick${gpuMounts(C).length > 1 ? ', or mount it another way' : ''}`);
+    }
+  }
+  // Two more checks only for cases measured inside (`ft` is set for them), where the numbers are good enough to say so.
+  if (C && C.specs.ft !== undefined && M && G && L) {
+    const mount = effectiveGpuMount(C, b.gpuMount);
+    const itxCase = C.specs.lay === 'itx';
+    const slotY = C.specs.bd.y + (itxCase ? ITX_SLOT_MM : SLOT1_MM) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+    const low = C.specs.zones.filter((z) => z.ax === 'h' && z.inw[1] < 0);
+    const radZone = low.find((z) => z.id === rp);
+    if (mount === 'flat' && radZone && isAio(L) && !hasShroud(C.specs)) {
+      // The card hangs from its slot; the radiator and its fans stand on the floor under it.
+      const room = Math.round(radZone.y + (radZone.h ?? 25) - (slotY + gpuThickness(G)));
+      if (radiatorStack(L) > room) {
+        bad(['case', 'cool', 'gpu'], `The radiator and its fans are ${radiatorStack(L)} mm thick; this graphics card leaves ${Math.max(0, room)} mm under it for a radiator at the bottom`, 'Move the radiator to another position, or pick a slimmer card');
+      }
+    }
+    if (mount === 'vertical' && !isAio(L) && !gpuMountSpec(C, mount)?.cc && !hasShroud(C.specs) && low.length && G.specs.h && L.specs.air && L.specs.h) {
+      // The card stands on the riser at the floor, in front of the board: a tall one reaches up to a wide, tall cooler.
+      const cardTop = Math.min(...low.map((z) => z.y)) - RISER_GAP_MM - G.specs.h;
+      const coolerBottom = slotY - (M.specs.sd ?? SOCKET_TO_SLOT_MM) + (Math.max(...L.specs.air.fans, 92) + 8) / 2;
+      const deepEnough = trayDepth(C.specs) + BOARD_FACE_MM + L.specs.h > C.specs.W - GLASS_GAP_MM - gpuThickness(G);
+      const over = Math.round(coolerBottom - cardTop);
+      if (deepEnough && over > 1) bad(['case', 'cool', 'gpu'], `This card is ${G.specs.h} mm tall and stands upright in front of the board, about ${over} mm into the CPU cooler`, 'Pick a smaller air cooler, a liquid cooler, or a card that is less tall');
     }
   }
   if (C && L && !isAio(L)) {

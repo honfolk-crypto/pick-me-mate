@@ -1,4 +1,4 @@
-import { caseFloor, effectiveGpuMount, GPU_REAR_X, hasShroud, gpuLimit, gpuMountSpec, gpuThickness, type CaseSpecs, type CoolSpecs, type GpuMountKind, type GpuSpecs, type Part, shroudTop } from '@pcbuilder/shared';
+import { caseFloor, effectiveGpuMount, GPU_REAR_X, hasShroud, gpuLimit, gpuMountSpec, gpuThickness, type CaseSpecs, type CoolSpecs, type GpuMountKind, type GpuSpecs, type Part, RISER_GAP_MM, shroudTop } from '@pcbuilder/shared';
 
 /** Where the graphics card sits, in case mm (x rear to front, y top to bottom), as seen through the glass. */
 export interface GpuPlace {
@@ -40,7 +40,7 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
     // Usually the card stays below the CPU area. Where the maker gives a lower cooler limit for this mount (NR200P:
     // 76 mm), the card sits in front of the board, so it only has to clear what is below it.
     const top = spec?.cc ? C.bd.y : C.bd.y + 120;
-    const y = spec?.y ?? Math.max(top, floor - 8 - cardH);
+    const y = spec?.y ?? Math.max(top, floor - RISER_GAP_MM - cardH);
     return { mount, x: gx, y, w: g.specs.l, h: cardH, th, cardH, lim };
   }
   if (mount === 'upright') {
@@ -58,6 +58,7 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
 
 /** Where the PSU shroud ends towards the front: short of an upright card standing at the front. */
 export function shroudEnd(C: CaseSpecs): number {
+  if (C.sx !== undefined) return C.sx;
   const up = C.gm?.find((m) => m.kind === 'upright');
   // A card that stands on the shroud (its lowest point is above the shroud) leaves the shroud running to the front.
   if (up && up.y !== undefined && up.y <= shroudTop(C)) return C.D - 6;

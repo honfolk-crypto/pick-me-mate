@@ -15,6 +15,7 @@ import {
   SLOT1_MM,
   ITX_SLOT_MM,
   slotFromTop,
+  socketAcross,
   SLOT_PITCH_MM,
   SOCKET_TO_SLOT_MM,
   PCIE_X16_MM,
@@ -557,10 +558,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   if (W_) {
     const atx = W_.specs.ff === 'ATX';
     const len = W_.specs.len;
-    const px = itx || C.psu.at === 'front' ? D - 9 - len : 9 + rx;
+    const px = itx || C.psu.at === 'front' ? (C.psu.x1 ?? D - 9) - len : 9 + rx;
     // Black powder-coated steel, as nearly every power supply is.
     const psuMat = mat({ color: '#1c1e23', metalness: 0.45, roughness: 0.55 });
-    if (C.psu.at === 'front-up') {
+    if (C.psu.at === 'front-up' && C.psu.x !== undefined) {
+      // Flat against the tray beside the board, its fan facing the side panel (NR200P).
+      box(C.psu.x, C.psu.x + (atx ? 150 : 125), C.psu.y ?? PSU_UP_Y, (C.psu.y ?? PSU_UP_Y) + len, trayZ + 2, trayZ + 2 + (atx ? 86 : 64), psuMat);
+    } else if (C.psu.at === 'front-up') {
       // Standing against the front panel, above the graphics card, its length across the case.
       const ph = atx ? 86 : 64;
       const pw = atx ? 150 : 125;
@@ -613,7 +617,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const cardAt = s.gpu && effectiveGpuMount(cp, s.gpuMount);
     const first = (s.mobo?.specs.pcie ?? 1) - 1;
     const L: CaseLayout = {
-      bd,
+      // Openings are placed from an ATX board's top edge; a Mini-ITX case gives its own board's.
+      bd: itx ? { x: bd.x, y: bd.y - (SLOT1_MM - ITX_SLOT_MM) } : bd,
       boardZ,
       rear: rz0 ? { y: rz0.y + fitted / 2, z: Math.min(W - t - rs / 2 - 2, Math.max(trayZ + rs / 2 + 2, rz0.cz ?? midZ)), size: rs } : null,
       psu: C.psu.at ? null : behind ? [th0 + 3, (C.psu.y ?? B - 9 - pw) + 3, th0 + ph - 3, (C.psu.y ?? B - 9 - pw) + pw - 3] : [pz - pw / 2 + 3, B - 9 - ph + 3, pz + pw / 2 - 3, B - 12],
@@ -631,7 +636,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       look,
       { D, H, W, trayZ, floor: B, rx },
       L,
-      { white, side: sidePanel },
+      { white, side: sidePanel, light: () => glow('#ff2d95', 'rainbow') },
       {
         shell,
         trim: std({ color: white ? tone(0).multiplyScalar(0.74) : tone(0.008), metalness: 0.1, roughness: 0.55 }),
@@ -671,14 +676,15 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   if (M) {
     const [bw, bh] = BOARD_SIZE[M.specs.ff];
     b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? SLOT1_MM - ITX_SLOT_MM : 0), w: bw, h: bh };
-    sx = b.x + b.w * 0.4;
+    sx = b.x + b.w * socketAcross(M.specs.ff);
     // Slots sit at fixed ATX positions; the socket sits the measured (or typical) distance above the first x16 slot.
     sy = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
     // The board in its line's own look (moboStyles.ts): socket, VRM heatsinks and chokes, I/O shroud, M.2 shields,
     // the maker's expansion slots, chipset, headers. Placed at the board's top-left corner.
     const slots = M.specs.ram ?? 4;
-    // Memory slots start about 62% across a full-width board; on Mini-ITX they sit by the right-hand edge.
-    const ramX = (i: number) => (M.specs.ff === 'ITX' ? b!.x + b!.w - 18 - (slots - i) * 9 : b!.x + b!.w * 0.62 + i * 9);
+    // Memory slots start about 62% across a full-width board; on Mini-ITX they sit by the right-hand edge
+    // (141 and 150 mm across on the board measured for socketAcross).
+    const ramX = (i: number) => (M.specs.ff === 'ITX' ? b!.x + b!.w - 14 - (slots - i) * 9 : b!.x + b!.w * 0.62 + i * 9);
     const bs = boardSlots(M);
     const top0 = slotFromTop(M.specs.ff);
     const board = styledMobo(
@@ -754,7 +760,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   mark('board');
   if (s.stor && !s.stor.specs.m) {
     // 2.5"/3.5" drive cage under the shroud, at the front.
-    box(D - 150, D - 40, B - 80, B - 54, midZ - 50, midZ + 50, mat({ color: '#3a3f4a', metalness: 0.6, roughness: 0.4 }));
+    // With the power supply at the front (Lancool 207) the drives lie on the floor behind it.
+    if (C.psu.x1 !== undefined) box(rx + 40, rx + 150, B - 30, B - 4, midZ - 50, midZ + 50, mat({ color: '#3a3f4a', metalness: 0.6, roughness: 0.4 }));
+    else box(D - 150, D - 40, B - 80, B - 54, midZ - 50, midZ + 50, mat({ color: '#3a3f4a', metalness: 0.6, roughness: 0.4 }));
   }
   mark('drive');
 
@@ -1208,7 +1216,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // Tubes leave the end tank the user picked (or the recommended one), from the face towards the inside of the case.
     const end = effectiveTubeEnd(rz, s.radTubes);
     const atFar = end === 'bottom' || end === 'front';
-    const along = ((atFar ? t1 : t0)[0] + (atFar ? t1 : t0)[1]) / 2;
+    // Just outside the middle of the tank, so the tubes clear the frame of the fan next to it.
+    const [ta, tb] = atFar ? t1 : t0;
+    const along = (ta + tb) / 2 + (atFar ? 1 : -1) * Math.min(3, Math.max(0, (tb - ta) / 2 - 4));
     let px: number;
     let py: number;
     let pz: number;
@@ -1538,8 +1548,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     for (const o of group.children) if (avoid.has(o.userData.part as string) && !o.userData.guide) obstacles.push(new THREE.Box3().setFromObject(o));
     // The open space of the main chamber: inside the panels, in front of the tray.
     const bounds = new THREE.Box3(P(rx + R + t, B - t, trayZ), P(D - R - t, R + t, W - t - 1));
+    // Out of an upright one they run straight past the fans (25 mm) before turning up in front of them.
     // Out of a flat radiator the tubes hang most of the way down (or up) to the pump's height before turning.
-    const startArm = d.y !== 0 ? Math.abs(a0.y - pumpAt.y) * 0.8 : undefined;
+    const startArm = d.y !== 0 ? Math.abs(a0.y - pumpAt.y) * 0.8 : d.x !== 0 ? 40 : undefined;
     const route = routeTubes({ start: a0, startDir: d, pump: pumpAt, pumpFace: face, startArm, bounds, obstacles });
     let curve: THREE.Curve<THREE.Vector3>;
     let side: THREE.Vector3;

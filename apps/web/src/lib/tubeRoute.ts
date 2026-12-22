@@ -51,12 +51,12 @@ const CLEAR = [15, 11, 7];
 
 export function routeTubes(r: TubeRouteInput): TubeRoute | null {
   const dir = r.startDir.clone().normalize();
-  const blocked = (v: THREE.Vector3) => !r.bounds.containsPoint(v) || r.obstacles.some((b) => b.distanceToPoint(v) < 8);
+  const blocked = (v: THREE.Vector3, reach = 8) => !r.bounds.containsPoint(v) || r.obstacles.some((b) => b.distanceToPoint(v) < reach);
   let arm = Math.max(ARM, r.startArm ?? ARM);
   while (arm > ARM) {
     const end = r.start.clone().addScaledVector(dir, arm);
     let ok = !blocked(end);
-    for (let k = ARM; ok && k < arm; k += 6) ok = !blocked(r.start.clone().addScaledVector(dir, k));
+    for (let k = ARM; ok && k < arm; k += 6) ok = !blocked(r.start.clone().addScaledVector(dir, k), 5); // beside the next fan's frame, a tube almost touches it
     if (ok) break;
     arm -= 10;
   }

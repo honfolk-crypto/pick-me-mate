@@ -38,6 +38,10 @@ export interface BackSpec {
   ventShape?: 'round' | 'square';
   /** Solid or vented slot covers. */
   covers: Pattern | null;
+  /** Width of the covers, where they aren't full height. */
+  slotW?: number;
+  /** Where the upright slots sit [z0, y0, z1, y1], when measured. */
+  vertAt?: Rect;
   /** Vertical slots beside the main ones: how many. */
   vertical?: number;
   /** The slot block is one piece that turns for a vertical card (Lancool 216). */
@@ -66,7 +70,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   holes.push({ r: io });
   const slotV = (i: number) => L.bd.y + SLOT1_MM + i * SLOT_PITCH_MM - 1;
   const z0 = L.boardZ + 2;
-  const z1 = Math.min(W - 14, L.boardZ + 110);
+  const z1 = Math.min(W - 14, L.boardZ + (s.slotW ?? 108) + 2);
   const block: Rect = [z0, slotV(0) - 10.5, z1, slotV(s.slots - 1) + 10.5];
   holes.push({ r: block });
   if (s.vertical) holes.push({ r: vertBlock(k, L, s, z1) });
@@ -111,7 +115,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   if (s.vertical) {
     const b = vertBlock(k, L, s, z1);
     for (let i = 0; i < s.vertical; i++) {
-      if (L.vertical) continue;
+      if (L.vertical && i >= s.vertical - (L.taken ? L.taken[1] - L.taken[0] + 1 : 0)) continue;
       slotCover(k, [b[0] + 1.2 + i * SLOT_PITCH_MM, b[1] + 2, b[0] + 1.2 + i * SLOT_PITCH_MM + 18.2, b[3] - 2], s.covers, cover, true);
     }
   }
@@ -121,6 +125,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   for (const v of s.screws ?? []) for (const u of [5.5, W - 5.5]) thumb(k, 'back', u, v, s.screwLen);
 }
 const vertBlock = (k: CaseKit, L: CaseLayout, s: BackSpec, z1: number): Rect => {
+  if (s.vertAt) return s.vertAt;
   const w = s.vertical! * SLOT_PITCH_MM + 1.5;
   const u1 = Math.min(k.W - 8, z1 + 14 + w);
   const v0 = L.bd.y + SLOT1_MM - 6;
@@ -250,11 +255,11 @@ export function ports(k: CaseKit, f: Face, along: 'u' | 'v', at: number, list: [
 }
 
 /** A glass panel with its printed border (widths left, top, right, bottom), from depth d0 to d1. */
-export function glassPanel(k: CaseKit, f: FaceId, r: Rect, d0: number, d1: number, frit: [number, number, number, number] | null, rad = 1) {
+export function glassPanel(k: CaseKit, f: FaceId, r: Rect, d0: number, d1: number, frit: [number, number, number, number] | null, rad = 1, border = k.m.frit) {
   k.plate(f, r, d0, d1, k.m.glass, [], rad);
   if (frit) {
     const [a, b, c, d] = r;
-    k.plate(f, r, d0 - 0.5, d0 - 0.1, k.m.frit, [{ r: [a + frit[0], b + frit[1], c - frit[2], d - frit[3]], rad: 2 }], rad);
+    k.plate(f, r, d0 - 0.5, d0 - 0.1, border, [{ r: [a + frit[0], b + frit[1], c - frit[2], d - frit[3]], rad: 2 }], rad);
   }
 }
 

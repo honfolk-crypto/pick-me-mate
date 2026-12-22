@@ -176,7 +176,8 @@
    "ft": 12,
    "sh": 364,
    "rx": 13,
-   "tz": 32
+   "tz": 32,
+   "sx": 337
   },
   "image": "/parts/maker/case-lian-li-lancool-216.webp"
  },
@@ -356,7 +357,8 @@
    "ft": 12,
    "sh": 364,
    "rx": 13,
-   "tz": 32
+   "tz": 32,
+   "sx": 337
   },
   "image": "/parts/maker/case-lian-li-lancool-216-white.webp"
  },
@@ -399,7 +401,7 @@
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 401,
+     "x": 402,
      "y": 42,
      "w": 25,
      "from": "t",
@@ -538,8 +540,9 @@
    },
    "ft": 14,
    "sh": 350,
-   "rx": 12,
-   "tz": 29
+   "rx": 11,
+   "tz": 29,
+   "sx": 326
   },
   "image": "/parts/maker/case-nzxt-h5-flow-2024.webp"
  },
@@ -581,7 +584,7 @@
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 401,
+     "x": 402,
      "y": 42,
      "w": 25,
      "from": "t",
@@ -720,8 +723,9 @@
    },
    "ft": 14,
    "sh": 350,
-   "rx": 12,
-   "tz": 29
+   "rx": 11,
+   "tz": 29,
+   "sx": 326
   },
   "image": "/parts/maker/case-nzxt-h5-flow-2024-white.webp"
  },
@@ -879,7 +883,8 @@
     "ref": "maker product page photos"
    },
    "ft": 25,
-   "sh": 343
+   "sh": 343,
+   "sx": 325
   },
   "image": "/parts/maker/case-corsair-4000d-airflow.webp"
  },
@@ -1036,7 +1041,8 @@
     "ref": "maker product page photos"
    },
    "ft": 25,
-   "sh": 343
+   "sh": 343,
+   "sx": 325
   },
   "image": "/parts/maker/case-corsair-4000d-airflow-white.webp"
  },
@@ -1205,7 +1211,8 @@
    "ft": 19,
    "sh": 353,
    "rx": 8,
-   "tz": 18
+   "tz": 18,
+   "sx": 350
   },
   "image": "/parts/maker/case-fractal-design-north.webp"
  },
@@ -1373,7 +1380,8 @@
    "ft": 19,
    "sh": 353,
    "rx": 8,
-   "tz": 18
+   "tz": 18,
+   "sx": 350
   },
   "image": "/parts/maker/case-fractal-design-north-chalk-white.webp"
  },
@@ -1673,19 +1681,20 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray (two PSUs supported)"
+    "pos": "rear chamber, behind the motherboard tray (two PSUs supported)",
+    "y": 246
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 103
    },
    "zones": [
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 40,
      "y": 2,
      "w": 395,
      "h": 25,
@@ -1706,14 +1715,15 @@
      "th": {
       "120": 87,
       "140": 87
-     }
+     },
+     "cz": 187
     },
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 313,
-     "y": 26,
+     "x": 295,
+     "y": 30,
      "from": "t",
      "inw": [
       0,
@@ -1739,7 +1749,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 75,
      "w": 25,
      "from": "t",
      "inw": [
@@ -1750,14 +1760,15 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 215
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 432,
+     "x": 40,
+     "y": 414,
      "w": 395,
      "h": 25,
      "from": "f",
@@ -1776,7 +1787,8 @@
      "th": {
       "120": 87,
       "140": 87
-     }
+     },
+     "cz": 187
     }
    ],
    "stock": [],
@@ -1813,7 +1825,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 18,
+   "tz": 98
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-evo.webp"
  },
@@ -1843,19 +1857,20 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray (two PSUs supported)"
+    "pos": "rear chamber, behind the motherboard tray (two PSUs supported)",
+    "y": 246
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 103
    },
    "zones": [
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 40,
      "y": 2,
      "w": 395,
      "h": 25,
@@ -1876,14 +1891,15 @@
      "th": {
       "120": 87,
       "140": 87
-     }
+     },
+     "cz": 187
     },
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 313,
-     "y": 26,
+     "x": 295,
+     "y": 30,
      "from": "t",
      "inw": [
       0,
@@ -1909,7 +1925,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 75,
      "w": 25,
      "from": "t",
      "inw": [
@@ -1920,14 +1936,15 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 215
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 432,
+     "x": 40,
+     "y": 414,
      "w": 395,
      "h": 25,
      "from": "f",
@@ -1946,7 +1963,8 @@
      "th": {
       "120": 87,
       "140": 87
-     }
+     },
+     "cz": 187
     }
    ],
    "stock": [],
@@ -1983,7 +2001,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 18,
+   "tz": 98
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-evo-white.webp"
  },
@@ -2517,21 +2537,22 @@
     "len": 130,
     "pos": "front of the case",
     "at": "front-up",
-    "y": 30
+    "y": 64,
+    "x": 199
    },
    "lay": "itx",
    "bd": {
-    "x": 34,
-    "y": 24
+    "x": 22,
+    "y": 55
    },
    "zones": [
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 306,
+     "x": 45,
+     "y": 22,
+     "w": 300,
      "h": 25,
      "from": "f",
      "inw": [
@@ -2550,7 +2571,7 @@
      "label": "Left panel (face-on)",
      "ax": "fh",
      "x": 44,
-     "y": 44,
+     "y": 52,
      "from": "l",
      "inw": [
       0,
@@ -2572,7 +2593,7 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
+     "x": 10,
      "y": 44,
      "w": 25,
      "from": "t",
@@ -2586,15 +2607,16 @@
      ],
      "opts": {
       "92": 1
-     }
+     },
+     "cz": 121
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 265,
-     "w": 306,
+     "x": 45,
+     "y": 240,
+     "w": 300,
      "h": 25,
      "from": "f",
      "inw": [
@@ -2659,7 +2681,10 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos; comes with both a glass and a vented side panel"
-   }
+   },
+   "ft": 18,
+   "rx": 8,
+   "tz": 6
   }
  },
  {
@@ -2687,21 +2712,22 @@
     "len": 130,
     "pos": "front of the case",
     "at": "front-up",
-    "y": 30
+    "y": 64,
+    "x": 199
    },
    "lay": "itx",
    "bd": {
-    "x": 34,
-    "y": 24
+    "x": 22,
+    "y": 55
    },
    "zones": [
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 306,
+     "x": 45,
+     "y": 22,
+     "w": 300,
      "h": 25,
      "from": "f",
      "inw": [
@@ -2720,7 +2746,7 @@
      "label": "Left panel (face-on)",
      "ax": "fh",
      "x": 44,
-     "y": 44,
+     "y": 52,
      "from": "l",
      "inw": [
       0,
@@ -2742,7 +2768,7 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
+     "x": 10,
      "y": 44,
      "w": 25,
      "from": "t",
@@ -2756,15 +2782,16 @@
      ],
      "opts": {
       "92": 1
-     }
+     },
+     "cz": 121
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 265,
-     "w": 306,
+     "x": 45,
+     "y": 240,
+     "w": 300,
      "h": 25,
      "from": "f",
      "inw": [
@@ -2829,7 +2856,10 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos; comes with both a glass and a vented side panel"
-   }
+   },
+   "ft": 18,
+   "rx": 8,
+   "tz": 6
   }
  },
  {
@@ -3783,20 +3813,22 @@
     ],
     "len": 160,
     "sfx": 1,
-    "pos": "front bottom, under the shroud, connector facing out (extension cable to the rear included)"
+    "pos": "front bottom, under the shroud, connector facing out (extension cable to the rear included)",
+    "at": "front",
+    "x1": 418
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 61
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 429,
-     "y": 26,
+     "x": 393,
+     "y": 49,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3813,9 +3845,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 20,
      "y": 2,
-     "w": 386,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -3838,7 +3870,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 68,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3849,15 +3881,16 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 141
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 338,
-     "w": 326,
+     "x": 15,
+     "y": 362,
+     "w": 245,
      "h": 25,
      "from": "f",
      "inw": [
@@ -3868,7 +3901,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 117
     }
    ],
    "stock": [
@@ -3897,7 +3931,8 @@
     {
      "kind": "vertical",
      "riser": 0,
-     "kit": "Lian Li Vertical GPU Kit VG4-4-V2X / V2W"
+     "kit": "Lian Li Vertical GPU Kit VG4-4-V2X / V2W",
+     "y": 188
     }
    ],
    "look": {
@@ -3913,7 +3948,9 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 12,
+   "tz": 14
   },
   "image": "/parts/maker/case-lian-li-lancool-207.webp"
  },
@@ -3943,20 +3980,22 @@
     ],
     "len": 160,
     "sfx": 1,
-    "pos": "front bottom, under the shroud, connector facing out (extension cable to the rear included)"
+    "pos": "front bottom, under the shroud, connector facing out (extension cable to the rear included)",
+    "at": "front",
+    "x1": 418
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 61
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 429,
-     "y": 26,
+     "x": 393,
+     "y": 49,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3973,9 +4012,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 20,
      "y": 2,
-     "w": 386,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -3998,7 +4037,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 68,
      "w": 25,
      "from": "t",
      "inw": [
@@ -4009,15 +4048,16 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 141
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 338,
-     "w": 326,
+     "x": 15,
+     "y": 362,
+     "w": 245,
      "h": 25,
      "from": "f",
      "inw": [
@@ -4028,7 +4068,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 117
     }
    ],
    "stock": [
@@ -4057,7 +4098,8 @@
     {
      "kind": "vertical",
      "riser": 0,
-     "kit": "Lian Li Vertical GPU Kit VG4-4-V2X / V2W"
+     "kit": "Lian Li Vertical GPU Kit VG4-4-V2X / V2W",
+     "y": 188
     }
    ],
    "look": {
@@ -4073,7 +4115,9 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 12,
+   "tz": 14
   },
   "image": "/parts/maker/case-lian-li-lancool-207-white.webp"
  },
@@ -4472,16 +4516,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 66
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 423,
-     "y": 26,
+     "x": 409,
+     "y": 27,
      "w": 25,
      "from": "t",
      "inw": [
@@ -4502,7 +4546,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
      "w": 380,
      "h": 25,
@@ -4524,14 +4568,15 @@
      "th": {
       "120": 60,
       "140": 60
-     }
+     },
+     "cz": 116
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 46,
      "w": 25,
      "from": "t",
      "inw": [
@@ -4545,14 +4590,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 153
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 382,
+     "x": 20,
+     "y": 346,
      "w": 360,
      "h": 25,
      "from": "f",
@@ -4610,7 +4656,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 25,
+   "sh": 372,
+   "sx": 404,
+   "tz": 25
   },
   "image": "/parts/maker/case-phanteks-xt-pro-ultra.webp"
  },
@@ -4644,16 +4694,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 66
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 423,
-     "y": 26,
+     "x": 409,
+     "y": 27,
      "w": 25,
      "from": "t",
      "inw": [
@@ -4674,7 +4724,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
      "w": 380,
      "h": 25,
@@ -4696,14 +4746,15 @@
      "th": {
       "120": 60,
       "140": 60
-     }
+     },
+     "cz": 116
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 46,
      "w": 25,
      "from": "t",
      "inw": [
@@ -4717,14 +4768,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 153
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 382,
+     "x": 20,
+     "y": 346,
      "w": 360,
      "h": 25,
      "from": "f",
@@ -4782,7 +4834,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 25,
+   "sh": 372,
+   "sx": 404,
+   "tz": 25
   },
   "image": "/parts/maker/case-phanteks-xt-pro-ultra-white.webp"
  },
@@ -6536,20 +6592,21 @@
     ],
     "len": 235,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 253
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 106
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 318,
-     "y": 26,
+     "x": 309,
+     "y": 48,
      "from": "t",
      "inw": [
       0,
@@ -6577,7 +6634,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
      "w": 400,
      "h": 25,
@@ -6608,7 +6665,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -6623,14 +6680,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 238
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 443,
+     "x": 30,
+     "y": 401,
      "w": 400,
      "h": 25,
      "from": "f",
@@ -6678,7 +6736,9 @@
     "tp": "mesh",
     "cn": "angle",
     "ref": "TechPowerUp review: glass front with a 45° corner like the Y60; also sold in Taro Milk, Strawberry Milk and Blueberry Milk (retailer listings)"
-   }
+   },
+   "ft": 20,
+   "tz": 107
   }
  },
  {
@@ -6707,20 +6767,21 @@
     ],
     "len": 235,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 253
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 106
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 318,
-     "y": 26,
+     "x": 309,
+     "y": 48,
      "from": "t",
      "inw": [
       0,
@@ -6748,7 +6809,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
      "w": 400,
      "h": 25,
@@ -6779,7 +6840,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -6794,14 +6855,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 238
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 443,
+     "x": 30,
+     "y": 401,
      "w": 400,
      "h": 25,
      "from": "f",
@@ -6849,7 +6911,9 @@
     "tp": "mesh",
     "cn": "angle",
     "ref": "TechPowerUp review: glass front with a 45° corner like the Y60; also sold in Taro Milk, Strawberry Milk and Blueberry Milk (retailer listings)"
-   }
+   },
+   "ft": 20,
+   "tz": 107
   }
  },
  {
@@ -6878,20 +6942,21 @@
     ],
     "len": 235,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 253
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 106
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 318,
-     "y": 26,
+     "x": 309,
+     "y": 48,
      "from": "t",
      "inw": [
       0,
@@ -6919,7 +6984,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
      "w": 400,
      "h": 25,
@@ -6950,7 +7015,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -6965,14 +7030,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 238
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 443,
+     "x": 30,
+     "y": 401,
      "w": 400,
      "h": 25,
      "from": "f",
@@ -7020,7 +7086,9 @@
     "tp": "mesh",
     "cn": "angle",
     "ref": "TechPowerUp review: glass front with a 45° corner like the Y60; also sold in Taro Milk, Strawberry Milk and Blueberry Milk (retailer listings)"
-   }
+   },
+   "ft": 20,
+   "tz": 107
   },
   "image": "/parts/maker/case-hyte-y70.webp"
  },
@@ -7050,20 +7118,21 @@
     ],
     "len": 235,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 253
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 106
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 318,
-     "y": 26,
+     "x": 309,
+     "y": 48,
      "from": "t",
      "inw": [
       0,
@@ -7091,7 +7160,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
      "w": 400,
      "h": 25,
@@ -7122,7 +7191,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -7137,14 +7206,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 238
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 443,
+     "x": 30,
+     "y": 401,
      "w": 400,
      "h": 25,
      "from": "f",
@@ -7192,7 +7262,9 @@
     "tp": "mesh",
     "cn": "angle",
     "ref": "TechPowerUp review: glass front with a 45° corner like the Y60; also sold in Taro Milk, Strawberry Milk and Blueberry Milk (retailer listings)"
-   }
+   },
+   "ft": 20,
+   "tz": 107
   }
  },
  {
@@ -7221,20 +7293,21 @@
     ],
     "len": 235,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 253
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 106
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 318,
-     "y": 26,
+     "x": 309,
+     "y": 48,
      "from": "t",
      "inw": [
       0,
@@ -7262,7 +7335,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
      "w": 400,
      "h": 25,
@@ -7293,7 +7366,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -7308,14 +7381,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 238
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 443,
+     "x": 30,
+     "y": 401,
      "w": 400,
      "h": 25,
      "from": "f",
@@ -7363,7 +7437,9 @@
     "tp": "mesh",
     "cn": "angle",
     "ref": "TechPowerUp review: glass front with a 45° corner like the Y60; also sold in Taro Milk, Strawberry Milk and Blueberry Milk (retailer listings)"
-   }
+   },
+   "ft": 20,
+   "tz": 107
   }
  },
  {
