@@ -65,11 +65,17 @@ describe('graphics card looks', () => {
     }
   });
 
-  it('puts a badge on every fan, apart from the lines whose hubs are plain', () => {
-    const plain = new Set(['fe', 'intel-le', 'msi-suprim']);
+  it('puts a mark only on fans whose real hubs carry one', () => {
+    // Plain on the real card, except ZOTAC's Twin Edge and AMP, whose hubs no picture shows.
+    const plain = new Set(['fe', 'intel-le', 'msi-suprim', 'zotac-twin']);
     for (const g of gpus) {
       const look = gpuLookFor(g)!;
-      for (let i = 0; i < (g.specs.fans ?? 3); i++) expect(!!badgeFor(look, i), `${g.brand} ${g.name} fan ${i + 1}`).toBe(!plain.has(look));
+      for (let i = 0; i < (g.specs.fans ?? 3); i++) {
+        const b = badgeFor(look, i);
+        // Nitro+ has its fox on the middle fan only.
+        const none = plain.has(look) || (look.startsWith('sapphire-nitro') && i !== 1);
+        expect(!!b && !b.plain, `${g.brand} ${g.name} fan ${i + 1}`).toBe(!none);
+      }
     }
   });
 

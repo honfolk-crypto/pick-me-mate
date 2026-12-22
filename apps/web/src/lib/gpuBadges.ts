@@ -1,7 +1,7 @@
 /**
  * The badges on graphics card fan hubs: which mark each fan of a line carries, drawn on the hub's disc. Checked against
  * the makers' pictures (docs/GPU_LOOKS.md). The ASUS, ROG and MSI dragon outlines are from Simple Icons (CC0); the
- * others are redrawn by eye, or are the maker's name where the site has no picture of the hub.
+ * others are redrawn by eye. A hub that carries no mark on the real card, or that no picture shows, gets none here.
  *
  * Marks are drawn in a circle of radius 1 about the middle of the disc, x right and y down.
  */
@@ -17,6 +17,8 @@ export interface Badge {
   ink: string;
   /** Colour of the disc behind it where it differs from the look's hub. */
   disc?: string;
+  /** Only the hub's metal finish: the real one has no name or logo. */
+  plain?: 1;
 }
 
 const ASUS = 'M23.904 10.788V9.522h-4.656c-.972 0-1.41.6-1.482 1.182v.018-1.2h-1.368v1.266h1.362zm-6.144.456l-1.368-.078v1.458c0 .456-.228.594-1.02.594H14.28c-.654 0-.93-.186-.93-.594v-1.596l-1.386-.102v1.812h-.03c-.078-.528-.276-1.14-1.596-1.23L6 11.22c0 .666.474 1.062 1.218 1.14l3.024.306c.24.018.414.09.414.288 0 .216-.18.24-.456.24H5.946V11.22l-1.386-.09v3.348h5.646c1.26 0 1.662-.654 1.722-1.2h.03c.156.864.912 1.2 2.19 1.2h1.41c1.494 0 2.202-.456 2.202-1.524zm4.398.258l-4.338-.258c0 .666.438 1.11 1.182 1.17l3.09.24c.24.018.384.078.384.276 0 .186-.168.258-.516.258h-4.212v1.29h4.302c1.356 0 1.95-.474 1.95-1.554 0-.972-.534-1.338-1.842-1.422zm-10.194-1.98h1.386v1.266h-1.386zM3.798 11.07l-1.506-.15L0 14.478h1.686zm7.914-1.548h-4.23c-.984 0-1.416.612-1.518 1.2v-1.2H3.618c-.33 0-.486.102-.642.33l-.648.936h9.384Z';
@@ -154,26 +156,85 @@ const msiTicks: Draw = (g) => {
   for (const a of [0.9, 2.2, 4.4]) circle(g, '#e0662f', 0.06, 0.86, a, a + 0.12);
 };
 
+/** Turned metal: light and dark wedges round the middle of the disc. */
+const spun = (dark: string, light: string): Draw => (g) => {
+  const c = g.createConicGradient(0.4, 0, 0);
+  for (let i = 0; i <= 8; i++) c.addColorStop(i / 8, i % 2 ? light : dark);
+  g.fillStyle = c;
+  g.beginPath();
+  g.arc(0, 0, 0.99, 0, Math.PI * 2);
+  g.fill();
+};
+const silver = spun('#74787e', '#cdd0d4');
+const shift = (x: number, d: Draw): Draw => (g, ink) => {
+  g.save();
+  g.translate(x, 0);
+  d(g, ink);
+  g.restore();
+};
+/** Sapphire's PULSE, a heartbeat for its L, in a red ring. */
+const pulse: Draw = (g, ink) => {
+  circle(g, '#d9202c', 0.07, 0.9);
+  shift(-0.42, word('PU', 0.66, 0, '900'))(g, ink);
+  shift(0.49, word('SE', 0.6, 0, '900'))(g, ink);
+  stroke(g, '#d9202c', 0.09, [[-0.1, 0.13], [-0.02, 0.13], [0.03, -0.06], [0.09, 0.26], [0.13, 0.13], [0.2, 0.13]]);
+  shift(-0.46, word('SAPPHIRE', 0.5, -0.28, '700'))(g, ink);
+};
+const pure: Draw = (g, ink) => {
+  circle(g, '#8d9299', 0.05, 0.8);
+  word('PURE', 1.05, 0.02, '900')(g, ink);
+  shift(-0.26, word('SAPPHIRE', 0.5, -0.3, '700'))(g, ink);
+};
+const both = (p: P[]): P[][] => [p, p.map(([x, y]) => [-x, y])];
+/** The Nitro+ fox. */
+const fox: Draw = (g, ink) => {
+  fill(
+    g,
+    ink,
+    ...both([[-0.56, -0.57], [-0.34, -0.25], [-0.63, -0.37]]),
+    [[-0.77, -0.37], [0, -0.09], [0.77, -0.37], [0.42, 0.2], [0, 0.36], [-0.42, 0.2]],
+    ...both([[-0.73, -0.13], [-0.78, 0.17], [-0.34, 0.46], [-0.5, 0.1]]),
+    [[-0.32, 0.32], [0, 0.46], [0.32, 0.32], [0.16, 0.6], [0, 0.78], [-0.16, 0.6]],
+  );
+  fill(g, '#b9bcc0', ...both([[-0.36, -0.07], [-0.08, 0.1], [-0.24, 0.12]]));
+  stroke(g, '#b9bcc0', 0.035, [[-0.28, 0.46], [0, 0.6], [0.28, 0.46]]);
+};
+/** ZOTAC GAMING's horns. */
+const horns: Draw = (g, ink) =>
+  fill(
+    g,
+    ink,
+    ...both([[-0.36, -0.66], [-0.46, -0.32], [-0.54, -0.18], [-0.45, -0.14], [-0.54, 0.02], [-0.44, 0.2], [0, 0.68], [0, 0.42], [-0.22, 0.12], [-0.3, -0.16]]),
+    ...both([[-0.54, 0.44], [-0.3, 0.48], [-0.1, 0.66], [-0.38, 0.58]]),
+  );
+const falcon: Draw = (g, ink) => fill(g, ink, [[0.56, -0.62], [0.02, -0.22], [0, -0.42], [-0.44, 0.36], [-0.3, 0.66], [0.42, 0.24], [0.22, 0.12], [-0.12, 0.34], [-0.14, 0.2], [0.24, -0.16]]);
+
 const PALE = '#e4e7eb';
 const INK = '#1b1d22';
 const asus: Badge = { draw: icon(ASUS, 1.3), ink: PALE };
 const msi: Badge = { draw: word('msi', 1), ink: PALE };
 const dragon = (ink: string, disc?: string): Badge => ({ draw: icon(DRAGON, 1.45), ink, disc });
 const gigabyte: Badge = { draw: word('GIGABYTE', 1.55, 0, '900'), ink: PALE };
+const plainHub: Badge = { draw: silver, ink: INK, plain: 1 };
 
 /** Badges fan by fan from the bracket; a shorter list repeats. Lines left out have plain hubs. */
 export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'asus-tuf': [{ draw: all(notches, tuf), ink: '#c3c7cd' }, { draw: all(notches, icon(ASUS, 1.2)), ink: '#c3c7cd' }],
   'asus-prime': [{ draw: all(dashRing(3, 0.12, 0.03), word('PRIME', 1.15, 0, '800')), ink: '#b9bdc4' }, { draw: all(dashRing(3, 0.12, 0.03), icon(ASUS, 1.15)), ink: '#b9bdc4' }],
   'asus-dual': [{ ...asus, ink: '#8d929a' }],
+  'asus-dual-silver': [{ draw: all(spun('#1c1d20', '#54575d'), dashRing(4, 0.3, 0.06), icon(ASUS, 1.15)), ink: '#b9bdc4' }],
   'rog-astral': [{ draw: icon(ROG, 1.55), ink: '#d5d8dd' }],
   'msi-gaming': [dragon('#7fc6d6'), dragon(INK, '#c9ccd1'), dragon('#7fc6d6')],
   'msi-ventus': [{ ...msi, ink: INK, disc: '#b9bcc1' }],
   'msi-shadow': [{ ...msi, draw: all(msiTicks, word('msi', 1)) }],
+  'msi-suprim': [plainHub],
   'msi-vanguard': [dragon('#d5d8dd')],
-  'sapphire-pulse': [{ draw: word('SAPPHIRE', 1.5, 0, '700'), ink: INK }],
-  'sapphire-pure': [{ draw: word('SAPPHIRE', 1.5, 0, '700'), ink: INK }],
-  'sapphire-nitro': [{ draw: word('SAPPHIRE', 1.5, 0, '700'), ink: INK }],
+  'sapphire-pulse': [{ draw: all(silver, pulse), ink: INK }],
+  'sapphire-pulse-7': [{ draw: pulse, ink: PALE, disc: '#1d1b1c' }],
+  'sapphire-pure': [{ draw: pure, ink: INK, disc: '#e4e6e9' }],
+  'sapphire-nitro': [plainHub, { draw: all(silver, fox), ink: '#565b66' }, plainHub],
+  'sapphire-nitro-7': [plainHub, { draw: all(silver, fox), ink: '#565b66' }, plainHub],
+  'sapphire-nitro-79': [plainHub, { draw: all(silver, fox), ink: '#565b66' }, plainHub],
   'gb-windforce': [gigabyte],
   'gb-eagle': [{ draw: all(dashRing(4, 0.3), word('EAGLE', 1.3, 0, '900')), ink: INK, disc: '#a4a8af' }, { ...gigabyte, ink: INK, disc: '#a4a8af' }],
   'gb-gaming': [gigabyte, { draw: gigabyteG, ink: '#f2f4f6' }],
@@ -182,8 +243,9 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
     { draw: all(dashRing(2, 0.2, 0.04), eagle), ink: PALE },
     { draw: all(dashRing(2, 0.2, 0.04), globe, orbit), ink: PALE },
   ],
-  'zotac-solid': [{ draw: all(word('ZOTAC', 1.25, -0.1, '900'), word('GAMING', 0.8, 0.3, '700')), ink: INK }],
-  'zotac-twin': [{ draw: all(word('ZOTAC', 1.25, -0.1, '900'), word('GAMING', 0.8, 0.3, '700')), ink: PALE }],
+  'zotac-solid': [{ draw: horns, ink: '#ffffff' }],
+  'aorus-elite': [{ draw: word('AORUS', 1.45, 0, 'italic 900'), ink: PALE }, { draw: falcon, ink: PALE }, { draw: word('AORUS', 1.45, 0, 'italic 900'), ink: PALE }],
+  'intel-le': [{ draw: spun('#3a3c40', '#6d7076'), ink: PALE, plain: 1 }],
   pny: [{ draw: pny, ink: PALE }],
   'pny-slim': [{ draw: pny, ink: '#0e0f12', disc: '#4a4d53' }],
   'pny-argb': [{ draw: pny, ink: PALE }],

@@ -15,6 +15,7 @@ export type GpuLookId =
   | 'asus-tuf'
   | 'asus-prime'
   | 'asus-dual'
+  | 'asus-dual-silver'
   | 'rog-astral'
   | 'msi-gaming'
   | 'msi-ventus'
@@ -22,12 +23,16 @@ export type GpuLookId =
   | 'msi-suprim'
   | 'msi-vanguard'
   | 'sapphire-pulse'
+  | 'sapphire-pulse-7'
   | 'sapphire-pure'
   | 'sapphire-nitro'
+  | 'sapphire-nitro-7'
+  | 'sapphire-nitro-79'
   | 'gb-windforce'
   | 'gb-eagle'
   | 'gb-gaming'
   | 'aorus'
+  | 'aorus-elite'
   | 'zotac-solid'
   | 'zotac-twin'
   | 'pny'
@@ -124,6 +129,17 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     open: true,
     plug: { at: 0.55 },
   },
+  // Dual RTX 5060 / 5060 Ti / 5070: gloss black with silver panels round the lower half of the fans, no lights.
+  'asus-dual-silver': {
+    ring: true,
+    blades: 11,
+    hub: '#2a2d33',
+    lights: [],
+    bp: DARK,
+    cut: 0.25,
+    open: true,
+    plug: { at: 0.55 },
+  },
   // ROG Astral: four fans (three on the front with chrome rings, one on the back over the blow-through), a soft light
   // bar along the top edge above the ROG logo.
   'rog-astral': {
@@ -201,12 +217,25 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   'sapphire-pulse': {
     ring: true,
     blades: 7,
-    hub: '#9ea3ab',
-    hubRing: '#c8102e',
+    hub: '#b9bdc3',
+    hubRing: '#1b1c1f',
     lights: [],
     bp: DARK,
     bpLines: '#c8102e',
     cut: 0.3,
+    open: true,
+    plug: { at: 0.62 },
+  },
+  // Pulse RX 7000: grey rails round a black panel with red marks, dark hubs with a red ring.
+  'sapphire-pulse-7': {
+    ring: true,
+    blades: 9,
+    hub: '#1d1b1c',
+    hubRing: '#1b1c1f',
+    lights: [],
+    bp: DARK,
+    bpLines: '#c8102e',
+    cut: 0.25,
     open: true,
     plug: { at: 0.62 },
   },
@@ -215,14 +244,14 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     ring: true,
     blades: 7,
     hub: '#c9ccd2',
-    hubRing: '#8a9099',
-    lights: [],
+    hubRing: '#c3c6cc',
+    lights: [{ k: 'edge', x0: 0.37, x1: 0.55 }],
     bp: '#e3e5e9',
     cut: 0.3,
     open: true,
     plug: { at: 0.62 },
   },
-  // Nitro+: grey with highlights, an RGB zone along the top edge, a metal backplate cover that hides the power plug.
+  // Nitro+ RX 9000: warm grey perforated metal, an RGB zone along the top edge, a metal backplate cover that hides the power plug.
   'sapphire-nitro': {
     ring: true,
     blades: 7,
@@ -232,6 +261,28 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     cut: 0.22,
     open: false,
     plug: { at: 0.85, hidden: 1 },
+  },
+  // Nitro+ RX 7700 XT / 7800 XT: dark grey metal with silver ends, lights along the top edge.
+  'sapphire-nitro-7': {
+    ring: true,
+    blades: 11,
+    hub: '#b9bdc3',
+    lights: [{ k: 'edge', x0: 0.06, x1: 0.56 }],
+    bp: '#33363d',
+    cut: 0.22,
+    open: false,
+    plug: { at: 0.72 },
+  },
+  // Nitro+ RX 7900: the same card in silver, lit along both long edges.
+  'sapphire-nitro-79': {
+    ring: true,
+    blades: 11,
+    hub: '#b9bdc3',
+    lights: [{ k: 'edge', x0: 0.06, x1: 0.56 }],
+    bp: '#33363d',
+    cut: 0.22,
+    open: false,
+    plug: { at: 0.72 },
   },
   // WINDFORCE: black plastic with grey accents, no lights.
   'gb-windforce': {
@@ -278,11 +329,23 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     open: false,
     plug: { at: 0.55 },
   },
+  // AORUS Elite: dark grey with slanted slots under the fans, lit rings.
+  'aorus-elite': {
+    ring: false,
+    blades: 9,
+    hub: '#2a2d33',
+    lights: [{ k: 'rings' }, { k: 'edge', x0: 0.7, x1: 0.94 }],
+    bp: '#26292f',
+    cut: 0.25,
+    open: false,
+    plug: { at: 0.55 },
+  },
   // SOLID: gunmetal shroud with slits, BladeLink fans (blades joined by an outer ring) with reflective gold centres and
   // gold accents, RGB only in the ZOTAC GAMING logo on the top edge; 12VHPWR in the middle of the card.
   'zotac-solid': {
     ring: true,
-    hub: '#c9a54a',
+    blades: 11,
+    hub: '#b59c7d',
     lights: [{ k: 'logo', x0: 0.7, x1: 0.9 }],
     bp: '#2c2f35',
     cut: 0.25,
@@ -292,6 +355,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Twin Edge (and AMP): two BladeLink fans, grey trim, no lights; white on the White Editions.
   'zotac-twin': {
     ring: true,
+    blades: 11,
     hub: '#3a3d44',
     lights: [],
     bp: DARK,
@@ -404,7 +468,8 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Arc Limited Edition: all matte black, a white-lit Arc logo, blow-through cut-out.
   'intel-le': {
     ring: false,
-    hub: '#1b1d22',
+    blades: 11,
+    hub: '#55585e',
     lights: [{ k: 'logo', x0: 0.42, x1: 0.62 }],
     bp: '#1d1f24',
     cut: 0.3,
@@ -419,15 +484,20 @@ const RULES: [RegExp, GpuLookId][] = [
   [/^ASUS .*TUF/i, 'asus-tuf'],
   [/^ASUS .*ROG Astral/i, 'rog-astral'],
   [/^ASUS .*Prime/i, 'asus-prime'],
+  [/^ASUS .*Dual .*RTX 50[67]0/i, 'asus-dual-silver'],
   [/^ASUS .*Dual/i, 'asus-dual'],
   [/^MSI .*Suprim/i, 'msi-suprim'],
   [/^MSI .*Vanguard/i, 'msi-vanguard'],
   [/^MSI .*Ventus/i, 'msi-ventus'],
   [/^MSI .*Shadow/i, 'msi-shadow'],
   [/^MSI .*Gaming/i, 'msi-gaming'],
+  [/^Sapphire .*Pulse.*RX 7/i, 'sapphire-pulse-7'],
   [/^Sapphire .*Pulse/i, 'sapphire-pulse'],
   [/^Sapphire .*Pure/i, 'sapphire-pure'],
+  [/^Sapphire .*Nitro.*RX 79/i, 'sapphire-nitro-79'],
+  [/^Sapphire .*Nitro.*RX 7/i, 'sapphire-nitro-7'],
   [/^Sapphire .*Nitro/i, 'sapphire-nitro'],
+  [/^Gigabyte .*AORUS.*Elite/i, 'aorus-elite'],
   [/^Gigabyte .*AORUS/i, 'aorus'],
   [/^Gigabyte .*Windforce/i, 'gb-windforce'],
   [/^Gigabyte .*Eagle/i, 'gb-eagle'],
@@ -466,7 +536,7 @@ export function powerPlugs(g: Part<GpuSpecs>, look: GpuLookId | null): PowerPlug
   if (look === 'fe' || look === 'sapphire-nitro' || look === 'asrock-taichi') return '16pin';
   if (/GeForce/i.test(chip)) return w >= 240 ? '16pin' : '1x8';
   if (/Arc/i.test(chip)) return '1x8';
-  if (look === 'sapphire-pulse' || look === 'sapphire-pure' || look === 'asrock-steel-legend') return w <= 160 ? '1x8' : '2x8';
+  if (look === 'sapphire-pulse' || look === 'sapphire-pulse-7' || look === 'sapphire-pure' || look === 'asrock-steel-legend') return w <= 160 ? '1x8' : '2x8';
   if (look === 'gb-gaming' && w >= 300) return '3x8';
   return w <= 160 ? '1x8' : w < 320 ? '2x8' : '3x8';
 }

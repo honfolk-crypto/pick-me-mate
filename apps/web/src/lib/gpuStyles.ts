@@ -125,10 +125,11 @@ const upright = (p: Pt[], y0: number, y1: number, slots?: Pt[][], bevel = 0.4) =
 const quad = (x0: number, x1: number, y0: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
 const GRAINS = new Map<string, Uint8Array<ArrayBuffer>>();
-/** Fine brushed streaks or carbon weave as a small repeating picture. */
-function grain(kind: 'brushed' | 'carbon', reg: GpuRegistry): THREE.Texture {
-  const W = kind === 'carbon' ? 16 : 64;
-  const H = kind === 'carbon' ? 16 : 128;
+/** Fine brushed streaks, carbon weave or a perforated sheet as a small repeating picture. */
+function grain(kind: 'brushed' | 'carbon' | 'mesh', reg: GpuRegistry): THREE.Texture {
+  const small = kind !== 'brushed';
+  const W = small ? 16 : 64;
+  const H = small ? 16 : 128;
   let d = GRAINS.get(kind);
   if (!d) {
     d = new Uint8Array(W * H * 4);
@@ -138,14 +139,15 @@ function grain(kind: 'brushed' | 'carbon', reg: GpuRegistry): THREE.Texture {
     for (let y = 0; y < H; y++) {
       const base = 228 + rnd() * 22;
       for (let x = 0; x < W; x++) {
-        const v = kind === 'carbon' ? (((x >> 2) + (y >> 2)) % 4 < 2 ? 255 : 120) : base + rnd() * 5 - 2;
+        const v = kind === 'mesh' ? (Math.min(Math.hypot(x - 3.5, y - 3.5), Math.hypot(x - 11.5, y - 11.5)) < 2.8 ? 120 : 255) : kind === 'carbon' ? (((x >> 2) + (y >> 2)) % 4 < 2 ? 255 : 120) : base + rnd() * 5 - 2;
         d.set([v, v, v, 255], (y * W + x) * 4);
       }
     }
   }
   const t = reg.tex(new THREE.DataTexture(d, W, H));
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(kind === 'carbon' ? 1 / 7 : 1 / 90, kind === 'carbon' ? 1 / 7 : 1 / 26);
+  if (kind === 'brushed') t.repeat.set(1 / 90, 1 / 26);
+  else t.repeat.setScalar(kind === 'mesh' ? 1 / 2.2 : 1 / 7);
   t.colorSpace = THREE.SRGBColorSpace;
   t.magFilter = THREE.LinearFilter;
   t.minFilter = THREE.LinearMipmapLinearFilter;
@@ -205,13 +207,13 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const key = `${p.col}|${fin}`;
     let m = paints.get(key);
     if (!m) {
-      const kind = fin === 'carbon' ? 'carbon' : fin === 'brushed' || fin === 'coated' ? 'brushed' : null;
+      const kind = fin === 'carbon' || fin === 'mesh' ? fin : fin === 'brushed' || fin === 'coated' ? 'brushed' : null;
       const tex = kind && (grains.get(kind) ?? grain(kind, reg));
       if (kind && tex) grains.set(kind, tex);
       m = reg.mat({
         color: p.col,
-        metalness: { plastic: 0.15, gloss: 0.3, metal: 0.65, brushed: 0.7, coated: 0.25, carbon: 0.4 }[fin],
-        roughness: { plastic: 0.55, gloss: 0.22, metal: 0.38, brushed: 0.36, coated: 0.5, carbon: 0.35 }[fin],
+        metalness: { plastic: 0.15, gloss: 0.3, metal: 0.65, brushed: 0.7, coated: 0.25, carbon: 0.4, mesh: 0.5 }[fin],
+        roughness: { plastic: 0.55, gloss: 0.22, metal: 0.38, brushed: 0.36, coated: 0.5, carbon: 0.35, mesh: 0.45 }[fin],
         ...(tex ? { map: tex } : {}),
         ...(c.over ? { emissive: '#ff0000', emissiveIntensity: 0.35 } : {}),
       });
@@ -549,10 +551,10 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const w = Math.min(88, len * 0.3);
     // Words sit in the clear run of the edge, away from the lights.
     const x = !taken ? len * 0.8 : taken[0] > 0.35 ? len * 0.03 + w / 2 : 1 - taken[1] > w / len ? len - w / 2 - 8 : null;
-    const t = c.family && x !== null && c.look !== 'xfx-mercury' ? lettering(c.family, w, Math.min(8, z1 - z0), c.white ? '#4a4e56' : '#dfe2e6', reg) : null;
+    const t = c.family && x !== null && c.look !== 'xfx-mercury' ? lettering(c.family, w, Math.min(8, z1 - z0), S.ink ?? (c.white ? '#4a4e56' : '#dfe2e6'), reg) : null;
     if (t) {
       t.rotation.x = -Math.PI / 2;
-      t.position.set(x!, h + 0.06, (z0 + z1) / 2);
+      t.position.set(x!, h + (S.raised ? 0.86 : 0.06), (z0 + z1) / 2);
       group.add(t);
     }
   }
