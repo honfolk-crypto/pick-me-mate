@@ -26,7 +26,13 @@ export interface Pattern {
   p: number;
   q?: number;
   open?: number;
+  /** Width (mm) of the bars between triangles. */
+  bar?: number;
+  /** A point (u, v) where a repeat starts, to line the holes up with a cut-out's edge. */
+  at?: [number, number];
 }
+/** One of the case's sides, or any flat plane (CaseKit.slope). */
+export type Face = FaceId | THREE.Matrix4;
 
 export interface CaseRegistry {
   geo<T extends THREE.BufferGeometry>(g: T): T;
@@ -72,23 +78,23 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number): HTMLCanvas
     const s = Math.sqrt(open);
     g.fillRect((w * (1 - s)) / 2, (h * (1 - s)) / 2, w * s, h * s);
   } else if (k === 'tri') {
-    // Triangles pointing up and down in turn.
-    const m = (1 - Math.sqrt(open)) * 0.5;
-    const tri = (x: number, y: number, a: number, b: number, up: boolean) => {
-      const [i, j] = [a * m, b * m];
+    // Upright bars crossed by two diagonals: triangles pointing left and right in turn (`open` is the bar's width here,
+    // as a part of the repeat across).
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#fff';
+    g.lineWidth = open * w;
+    const line = (x0: number, y0: number, x1: number, y1: number) => {
       g.beginPath();
-      if (up) (g.moveTo(x + a / 2, y + j * 1.6), g.lineTo(x + a - i * 1.4, y + b - j * 0.8), g.lineTo(x + i * 1.4, y + b - j * 0.8));
-      else (g.moveTo(x + a / 2, y + b - j * 1.6), g.lineTo(x + a - i * 1.4, y + j * 0.8), g.lineTo(x + i * 1.4, y + j * 0.8));
-      g.closePath();
-      g.fill();
+      g.moveTo(x0, y0);
+      g.lineTo(x1, y1);
+      g.stroke();
     };
-    for (const row of [0, 1])
-      for (let n = -1; n < 2; n++) {
-        const y = (row * h) / 2;
-        const off = row ? w / 2 : 0;
-        tri(n * w + off, y, w, h / 2, true);
-        tri(n * w + off + w / 2, y, w, h / 2, false);
-      }
+    for (const x of [0, w / 2, w]) line(x, -h, x, 2 * h);
+    // Drawn at the canvas's own proportions, so bars stay even when it isn't quite the repeat's shape.
+    for (const y of [-h, 0, h, 2 * h]) {
+      line(-w, y - h, 2 * w, y + 2 * h);
+      line(-w, y + h, 2 * w, y - 2 * h);
+    }
   } else if (k === 'slot') {
     // Round-ended slots standing upright, each row half a step along from the last.
     const sw = w * Math.min(0.72, Math.sqrt(open) * 0.8);
@@ -156,22 +162,31 @@ export interface CaseMats {
   /** USB 3 blue, and small lamps. */
   lamp: THREE.Material;
   wood: THREE.Material;
+  /** The maker's accent colour, for USB tongues and tabs. */
+  accent: THREE.Material;
 }
 
 export class CaseKit {
   readonly group = new THREE.Group();
+  /** The floor (mm below the top) and how far the back panel sits in. */
+  readonly floor: number;
+  readonly rx: number;
   private bins = new Map<THREE.Material, THREE.BufferGeometry[]>();
   private meshMats = new Map<string, THREE.MeshStandardMaterial>();
 
+  readonly D: number;
+  readonly H: number;
+  readonly W: number;
+  /** Case-frame z of the motherboard tray's face. */
+  readonly trayZ: number;
+
   constructor(
-    readonly D: number,
-    readonly H: number,
-    readonly W: number,
-    /** Case-frame z of the motherboard tray's face. */
-    readonly trayZ: number,
+    size: { D: number; H: number; W: number; trayZ: number; floor: number; rx: number },
     readonly m: CaseMats,
     private reg: CaseRegistry,
-  ) {}
+  ) {
+    ({ D: this.D, H: this.H, W: this.W, trayZ: this.trayZ, floor: this.floor, rx: this.rx } = size);
+  }
 
   /** The size [across, down] of a side. */
   size(f: FaceId): [number, number] {
@@ -185,20 +200,57 @@ export class CaseKit {
     // Local axes as model directions: u, then up (v is turned to point down when shapes are made), then outwards.
     const at: Record<FaceId, [THREE.Vector3, THREE.Vector3, THREE.Vector3, THREE.Vector3]> = {
       front: [V(0, 0, -1), V(0, 1, 0), V(1, 0, 0), V(D / 2, H / 2, W / 2)],
-      back: [V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0), V(-D / 2, H / 2, -W / 2)],
+      back: [V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0), V(this.rx - D / 2, H / 2, -W / 2)],
       side: [V(1, 0, 0), V(0, 1, 0), V(0, 0, 1), V(-D / 2, H / 2, W / 2)],
       far: [V(-1, 0, 0), V(0, 1, 0), V(0, 0, -1), V(D / 2, H / 2, -W / 2)],
       tray: [V(1, 0, 0), V(0, 1, 0), V(0, 0, 1), V(-D / 2, H / 2, this.trayZ - W / 2)],
       top: [V(1, 0, 0), V(0, 0, -1), V(0, 1, 0), V(-D / 2, H / 2, -W / 2)],
       // Seen from below; mirrored so u and v match the top's (made right-handed again in put()).
-      bottom: [V(1, 0, 0), V(0, 0, -1), V(0, -1, 0), V(-D / 2, -H / 2, -W / 2)],
+      bottom: [V(1, 0, 0), V(0, 0, -1), V(0, -1, 0), V(-D / 2, H / 2 - this.floor, -W / 2)],
     };
     const [x, y, z, o] = at[f];
     return new THREE.Matrix4().makeBasis(x, y, z).setPosition(o);
   }
 
+  /**
+   * A slanted plane across the front of the case, through two points of its side outline [mm from the back, mm down]:
+   * u runs across from the glass side, v from the first point to the second.
+   */
+  slope([d0, h0]: [number, number], [d1, h1]: [number, number]): THREE.Matrix4 {
+    const down = new THREE.Vector3(d1 - d0, h0 - h1, 0).normalize();
+    const x = new THREE.Vector3(0, 0, -1);
+    const y = down.negate();
+    return new THREE.Matrix4().makeBasis(x, y, new THREE.Vector3().crossVectors(x, y)).setPosition(d0 - this.D / 2, this.H / 2 - h0, this.W / 2);
+  }
+
+  /** A panel on the glass side leaning in: from h0 (mm down), in0 mm inside the case, to h1, in1. */
+  lean(h0: number, in0: number, h1: number, in1: number): THREE.Matrix4 {
+    const x = new THREE.Vector3(1, 0, 0);
+    const y = new THREE.Vector3(0, h1 - h0, in1 - in0).normalize();
+    return new THREE.Matrix4().makeBasis(x, y, new THREE.Vector3().crossVectors(x, y)).setPosition(-this.D / 2, this.H / 2 - h0, this.W / 2 - in0);
+  }
+
+  /** The case's colour, lighter or darker by a part, for lettering pressed into a panel. */
+  shade(by: number): string {
+    const c = (this.m.shell as THREE.MeshStandardMaterial).color;
+    // Dark cases read pressed lettering as a lighter edge.
+    return `#${(c.getHSL({ h: 0, s: 0, l: 0 }).l < 0.2 ? c.clone().lerp(new THREE.Color('#8a8f99'), Math.abs(by)) : c.clone().multiplyScalar(1 + by)).getHexString()}`;
+  }
+
+  /** An upright plane between two points seen from above, [mm from the back, mm from the glass side], left to right. */
+  corner([d0, w0]: [number, number], [d1, w1]: [number, number]): THREE.Matrix4 {
+    const x = new THREE.Vector3(d1 - d0, 0, w0 - w1).normalize();
+    const y = new THREE.Vector3(0, 1, 0);
+    return new THREE.Matrix4().makeBasis(x, y, new THREE.Vector3().crossVectors(x, y)).setPosition(d0 - this.D / 2, this.H / 2, this.W / 2 - w0);
+  }
+
+  /** A material in a colour of its own, for the odd detail (a leather tab, a brass ring). */
+  paint(color: string, o: THREE.MeshStandardMaterialParameters = {}): THREE.Material {
+    return this.reg.mat(new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.1, ...o }));
+  }
+
   /** Add a geometry made in case-frame-like axes (u, -v, d) to a side. */
-  put(f: FaceId | THREE.Matrix4, g: THREE.BufferGeometry, m: THREE.Material) {
+  put(f: Face, g: THREE.BufferGeometry, m: THREE.Material) {
     const mx = typeof f === 'string' ? this.frame(f) : f;
     const h = g.index ? g.toNonIndexed() : g;
     if (h !== g) g.dispose();
@@ -218,7 +270,7 @@ export class CaseKit {
   }
 
   /** A box on a side: its rectangle, from depth d0 to d1. */
-  box(f: FaceId, [a, b, c, d]: Rect, d0: number, d1: number, m: THREE.Material) {
+  box(f: Face, [a, b, c, d]: Rect, d0: number, d1: number, m: THREE.Material) {
     const g = new THREE.BoxGeometry(Math.max(0.2, c - a), Math.max(0.2, d - b), Math.max(0.2, d1 - d0));
     g.translate((a + c) / 2, -(b + d) / 2, (d0 + d1) / 2);
     this.put(f, g, m);
@@ -238,7 +290,7 @@ export class CaseKit {
   }
 
   /** A flat plate with cut-outs, from depth d0 to d1: an outline (rectangle with corner radius, or points). */
-  plate(f: FaceId, o: Rect | [number, number][], d0: number, d1: number, m: THREE.Material, holes: Hole[] = [], rad = 0) {
+  plate(f: Face, o: Rect | [number, number][], d0: number, d1: number, m: THREE.Material, holes: Hole[] = [], rad = 0) {
     const g = new THREE.ExtrudeGeometry(this.shape(o, rad, holes), { depth: d1 - d0, bevelEnabled: false, curveSegments: 8 });
     // Shapes are laid out with v pointing down: flip to the side's up axis.
     g.scale(1, -1, 1);
@@ -248,7 +300,7 @@ export class CaseKit {
   }
 
   /** A perforated sheet at depth d: the holes really let the inside show. */
-  mesh(f: FaceId, o: Rect | [number, number][], d: number, pat: Pattern, holes: Hole[] = [], rad = 0, base: THREE.Material = this.m.shell) {
+  mesh(f: Face, o: Rect | [number, number][], d: number, pat: Pattern, holes: Hole[] = [], rad = 0, base: THREE.Material = this.m.shell) {
     const g = new THREE.ShapeGeometry(this.shape(o, rad, holes), 8);
     g.scale(1, -1, 1);
     flip(g);
@@ -258,14 +310,15 @@ export class CaseKit {
 
   /** The material of a perforated sheet, its holes at their real spacing (shape outlines carry mm as texture units). */
   private perforated(pat: Pattern, base: THREE.Material): THREE.Material {
-    const q = pat.q ?? (pat.k === 'hex' || pat.k === 'round' ? pat.p * Math.sqrt(3) : pat.k === 'tri' ? pat.p * Math.sqrt(3) : pat.p);
+    const q = pat.q ?? (pat.k === 'hex' || pat.k === 'round' ? pat.p * Math.sqrt(3) : pat.k === 'tri' ? pat.p / Math.sqrt(3) : pat.p);
     const key = `${base.uuid}:${JSON.stringify(pat)}`;
     let m = this.meshMats.get(key);
     if (!m) {
-      const t = this.reg.tex(new THREE.CanvasTexture(patternCanvas(pat.k, q / pat.p, pat.open ?? 0.5)));
+      const t = this.reg.tex(new THREE.CanvasTexture(patternCanvas(pat.k, q / pat.p, pat.k === 'tri' ? (pat.bar ?? 2) / pat.p : (pat.open ?? 0.5))));
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.anisotropy = 8;
       t.repeat.set(1 / pat.p, 1 / q);
+      if (pat.at) t.offset.set(-pat.at[0] / pat.p, -pat.at[1] / q);
       m = this.reg.mat((base as THREE.MeshStandardMaterial).clone());
       m.alphaMap = t;
       m.map = null;
@@ -278,20 +331,20 @@ export class CaseKit {
   }
 
   /** A round piece standing on a side: a button, a socket, a foot. */
-  disc(f: FaceId, u: number, v: number, r: number, d0: number, d1: number, m: THREE.Material, r2 = r) {
+  disc(f: Face, u: number, v: number, r: number, d0: number, d1: number, m: THREE.Material, r2 = r) {
     const g = new THREE.CylinderGeometry(r2, r, d1 - d0, 28);
     g.rotateX(Math.PI / 2);
     g.translate(u, -v, (d0 + d1) / 2);
     this.put(f, g, m);
   }
-  ring(f: FaceId, u: number, v: number, r: number, tube: number, d: number, m: THREE.Material) {
+  ring(f: Face, u: number, v: number, r: number, tube: number, d: number, m: THREE.Material) {
     const g = new THREE.TorusGeometry(r, tube, 6, 36);
     g.translate(u, -v, d);
     this.put(f, g, m);
   }
 
   /** Painted or engraved lettering, h mm tall, centred on (u, v). Drawn on a canvas, lying just off the panel. */
-  text(f: FaceId, s: string, u: number, v: number, h: number, d: number, o: { color?: string; weight?: number; spacing?: number; turn?: number } = {}) {
+  text(f: Face, s: string, u: number, v: number, h: number, d: number, o: { color?: string; weight?: number; spacing?: number; turn?: number } = {}) {
     const c = document.createElement('canvas');
     const g = c.getContext('2d')!;
     const px = 64;

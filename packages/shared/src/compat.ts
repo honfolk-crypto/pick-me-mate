@@ -175,6 +175,12 @@ export function trayDepth(C: CaseSpecs): number {
   return C.tz ?? (C.lay === 'dual' ? Math.max(30, C.W - 195) : C.lay === 'itx' ? 18 : Math.min(28, C.W * 0.12));
 }
 
+/** The case's floor (mm below its top): its height, less the feet where the maker's height includes them. */
+export const caseFloor = (C: CaseSpecs) => C.H - (C.ft ?? 0);
+
+/** Top of the power supply shroud (mm below the case top): measured, or 96 mm above the floor. */
+export const shroudTop = (C: CaseSpecs) => C.sh ?? caseFloor(C) - 96;
+
 /** An ATX power supply on its side is 86 mm tall; a rear chamber narrower than this can't hold one. */
 const PSU_ON_SIDE_MM = 90;
 

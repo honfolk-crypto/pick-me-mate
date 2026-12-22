@@ -1,4 +1,4 @@
-import { effectiveGpuMount, GPU_REAR_X, hasShroud, gpuLimit, gpuMountSpec, gpuThickness, type CaseSpecs, type CoolSpecs, type GpuMountKind, type GpuSpecs, type Part } from '@pcbuilder/shared';
+import { caseFloor, effectiveGpuMount, GPU_REAR_X, hasShroud, gpuLimit, gpuMountSpec, gpuThickness, type CaseSpecs, type CoolSpecs, type GpuMountKind, type GpuSpecs, type Part, shroudTop } from '@pcbuilder/shared';
 
 /** Where the graphics card sits, in case mm (x rear to front, y top to bottom), as seen through the glass. */
 export interface GpuPlace {
@@ -30,13 +30,13 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
   const lim = gpuLimit(c, cool, radPos, mount);
   const th = gpuThickness(g);
   const cardH = gpuCardHeight(g);
-  const gx = GPU_REAR_X;
+  const gx = GPU_REAR_X + (C.rx ?? 0);
   if (mount === 'vertical') {
     // Lowest thing the card must clear: the PSU shroud in a standard case, else the bottom fans.
     // A radiator at the bottom pushes its fans up by its thickness.
     const radUp = (id: string) => (cool?.type === 'AIO' && radPos === id ? (cool.specs.t ?? 27) + 1 : 0);
     const bottomFans = C.zones.filter((z) => z.ax === 'h' && z.inw[1] < 0).map((z) => z.y - radUp(z.id));
-    const floor = hasShroud(C) ? C.H - 96 : Math.min(C.H - 12, ...bottomFans);
+    const floor = hasShroud(C) ? shroudTop(C) : Math.min(caseFloor(C) - 12, ...bottomFans);
     // Usually the card stays below the CPU area. Where the maker gives a lower cooler limit for this mount (NR200P:
     // 76 mm), the card sits in front of the board, so it only has to clear what is below it.
     const top = spec?.cc ? C.bd.y : C.bd.y + 120;
@@ -60,6 +60,6 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
 export function shroudEnd(C: CaseSpecs): number {
   const up = C.gm?.find((m) => m.kind === 'upright');
   // A card that stands on the shroud (its lowest point is above the shroud) leaves the shroud running to the front.
-  if (up && up.y !== undefined && up.y <= C.H - 96) return C.D - 6;
+  if (up && up.y !== undefined && up.y <= shroudTop(C)) return C.D - 6;
   return up ? (up.x ?? C.D - 120) - 6 : C.D - 60;
 }

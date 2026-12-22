@@ -3,11 +3,15 @@
  * photos and manuals. Models in caseStyles.ts; sources, measurements and guesses in docs/CASE_LOOKS.md.
  * Every other case is drawn from its general look (specs.look): mesh, glass, wood or solid panels.
  */
-export type CaseLookId = 'lancool-216';
+export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north';
 
 /** Catalogue slug of each look's first colour; its other colours share the look. */
 const SLUGS: Record<string, CaseLookId> = {
   'case-lian-li-lancool-216': 'lancool-216',
+  'case-corsair-4000d-airflow': '4000d-airflow',
+  'case-nzxt-h5-flow-2024': 'h5-flow',
+  'case-nzxt-h6-flow': 'h6-flow',
+  'case-fractal-design-north': 'north',
 };
 const COLOURS = ['white', 'snow-white', 'chalk-white', 'taro-milk', 'strawberry-milk', 'blueberry-milk'];
 

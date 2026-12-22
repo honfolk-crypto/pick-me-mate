@@ -30,16 +30,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 58
+    "x": 28,
+    "y": 54
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 454,
-     "y": 26,
+     "x": 411,
+     "y": 55,
      "w": 25,
      "from": "t",
      "inw": [
@@ -62,7 +62,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 20,
      "y": 2,
      "w": 411,
      "h": 25,
@@ -90,8 +90,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 56,
      "w": 25,
      "from": "t",
      "inw": [
@@ -103,15 +103,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 157
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 374,
-     "w": 351,
+     "x": 28,
+     "y": 338,
+     "w": 300,
      "h": 25,
      "from": "f",
      "inw": [
@@ -171,7 +172,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 12,
+   "sh": 364,
+   "rx": 13,
+   "tz": 32
   },
   "image": "/parts/maker/case-lian-li-lancool-216.webp"
  },
@@ -205,16 +210,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 58
+    "x": 28,
+    "y": 54
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 454,
-     "y": 26,
+     "x": 411,
+     "y": 55,
      "w": 25,
      "from": "t",
      "inw": [
@@ -237,7 +242,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 20,
      "y": 2,
      "w": 411,
      "h": 25,
@@ -265,8 +270,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 56,
      "w": 25,
      "from": "t",
      "inw": [
@@ -278,15 +283,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 157
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 374,
-     "w": 351,
+     "x": 28,
+     "y": 338,
+     "w": 300,
      "h": 25,
      "from": "f",
      "inw": [
@@ -346,7 +352,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 12,
+   "sh": 364,
+   "rx": 13,
+   "tz": 32
   },
   "image": "/parts/maker/case-lian-li-lancool-216-white.webp"
  },
@@ -381,16 +391,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 26,
+    "y": 43
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 403,
-     "y": 26,
+     "x": 401,
+     "y": 42,
      "w": 25,
      "from": "t",
      "inw": [
@@ -414,9 +424,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 20,
      "y": 2,
-     "w": 360,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -440,14 +450,15 @@
      "th": {
       "120": 55,
       "140": 55
-     }
+     },
+     "cz": 146
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 60,
      "w": 25,
      "from": "t",
      "inw": [
@@ -458,14 +469,15 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 146
     },
     {
      "id": "bottom",
      "label": "Bottom (on PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 347,
+     "x": 30,
+     "y": 324,
      "w": 300,
      "h": 25,
      "from": "f",
@@ -523,7 +535,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 14,
+   "sh": 350,
+   "rx": 12,
+   "tz": 29
   },
   "image": "/parts/maker/case-nzxt-h5-flow-2024.webp"
  },
@@ -557,16 +573,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 26,
+    "y": 43
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 403,
-     "y": 26,
+     "x": 401,
+     "y": 42,
      "w": 25,
      "from": "t",
      "inw": [
@@ -590,9 +606,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 20,
      "y": 2,
-     "w": 360,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -616,14 +632,15 @@
      "th": {
       "120": 55,
       "140": 55
-     }
+     },
+     "cz": 146
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 60,
      "w": 25,
      "from": "t",
      "inw": [
@@ -634,14 +651,15 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 146
     },
     {
      "id": "bottom",
      "label": "Bottom (on PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 347,
+     "x": 30,
+     "y": 324,
      "w": 300,
      "h": 25,
      "from": "f",
@@ -699,7 +717,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 14,
+   "sh": 350,
+   "rx": 12,
+   "tz": 29
   },
   "image": "/parts/maker/case-nzxt-h5-flow-2024-white.webp"
  },
@@ -734,16 +756,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 18,
+    "y": 33
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 426,
-     "y": 26,
+     "x": 400,
+     "y": 60,
      "w": 25,
      "from": "t",
      "inw": [
@@ -764,7 +786,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
      "w": 383,
      "h": 25,
@@ -785,14 +807,15 @@
      "rn": {
       "240": "Corsair: check memory clearance under a top radiator",
       "280": "Corsair: a 280 mm top radiator needs low-profile (LPX) memory"
-     }
+     },
+     "cz": 160
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 57,
      "w": 25,
      "from": "t",
      "inw": [
@@ -805,7 +828,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 146
     }
    ],
    "stock": [
@@ -853,7 +877,9 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 25,
+   "sh": 343
   },
   "image": "/parts/maker/case-corsair-4000d-airflow.webp"
  },
@@ -887,16 +913,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 18,
+    "y": 33
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 426,
-     "y": 26,
+     "x": 400,
+     "y": 60,
      "w": 25,
      "from": "t",
      "inw": [
@@ -917,7 +943,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
      "w": 383,
      "h": 25,
@@ -938,14 +964,15 @@
      "rn": {
       "240": "Corsair: check memory clearance under a top radiator",
       "280": "Corsair: a 280 mm top radiator needs low-profile (LPX) memory"
-     }
+     },
+     "cz": 160
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 57,
      "w": 25,
      "from": "t",
      "inw": [
@@ -958,7 +985,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 146
     }
    ],
    "stock": [
@@ -1006,7 +1034,9 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 25,
+   "sh": 343
   },
   "image": "/parts/maker/case-corsair-4000d-airflow-white.webp"
  },
@@ -1043,16 +1073,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 22,
+    "y": 45
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 420,
-     "y": 26,
+     "x": 396,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -1076,9 +1106,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
-     "w": 377,
+     "w": 320,
      "h": 25,
      "from": "f",
      "inw": [
@@ -1099,8 +1129,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 10,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -1113,7 +1143,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 137
     },
     {
      "id": "side",
@@ -1170,7 +1201,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos; walnut on Charcoal Black, oak on Chalk White"
-   }
+   },
+   "ft": 19,
+   "sh": 353,
+   "rx": 8,
+   "tz": 18
   },
   "image": "/parts/maker/case-fractal-design-north.webp"
  },
@@ -1206,16 +1241,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 22,
+    "y": 45
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 420,
-     "y": 26,
+     "x": 396,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -1239,9 +1274,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
-     "w": 377,
+     "w": 320,
      "h": 25,
      "from": "f",
      "inw": [
@@ -1262,8 +1297,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 10,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -1276,7 +1311,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 137
     },
     {
      "id": "side",
@@ -1333,7 +1369,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos; walnut on Charcoal Black, oak on Chalk White"
-   }
+   },
+   "ft": 19,
+   "sh": 353,
+   "rx": 8,
+   "tz": 18
   },
   "image": "/parts/maker/case-fractal-design-north-chalk-white.webp"
  },
@@ -3083,20 +3123,21 @@
     ],
     "len": 200,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 72
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 18,
+    "y": 78
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 287,
-     "y": 26,
+     "x": 292,
+     "y": 13,
      "from": "t",
      "inw": [
       0,
@@ -3107,13 +3148,17 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "turn": {
+      "x": 352,
+      "z": 58
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 47,
+     "x": 40,
      "y": 2,
      "w": 360,
      "h": 25,
@@ -3142,7 +3187,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 58,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3155,15 +3200,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 212
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 408,
-     "w": 345,
+     "x": 62,
+     "y": 383,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -3216,7 +3262,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 24,
+   "tz": 100
   },
   "image": "/parts/maker/case-nzxt-h6-flow.webp"
  },
@@ -3246,20 +3294,21 @@
     ],
     "len": 200,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 72
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 18,
+    "y": 78
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 287,
-     "y": 26,
+     "x": 292,
+     "y": 13,
      "from": "t",
      "inw": [
       0,
@@ -3270,13 +3319,17 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "turn": {
+      "x": 352,
+      "z": 58
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 47,
+     "x": 40,
      "y": 2,
      "w": 360,
      "h": 25,
@@ -3305,7 +3358,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 58,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3318,15 +3371,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 212
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 408,
-     "w": 345,
+     "x": 62,
+     "y": 383,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -3379,7 +3433,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 24,
+   "tz": 100
   },
   "image": "/parts/maker/case-nzxt-h6-flow-white.webp"
  },

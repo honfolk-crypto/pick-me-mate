@@ -25,6 +25,8 @@ import {
   effectiveTubeEnd,
   hasShroud,
   GPU_REAR_X,
+  caseFloor,
+  shroudTop,
   trayDepth,
   PSU_UP_Y,
   radiatorRect,
@@ -226,6 +228,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   }
   const C = cp.specs;
   const { D, H, W } = C;
+  /** The floor: the feet stand below it where the maker's height includes them. */
+  const B = caseFloor(C);
+  /** The rear panel's outer face, where something on it sticks out further in the published depth. */
+  const rx = C.rx ?? 0;
   const itx = C.lay === 'itx';
   const dual = C.lay === 'dual';
   /** The motherboard tray. Dual-chamber cases keep the power supply and cables in a chamber behind it. */
@@ -546,12 +552,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const W_ = s.psu;
   const bl = C.psu.len;
   const vCard = itx && !!s.gpu && effectiveGpuMount(cp, s.gpuMount) === 'vertical';
-  if (shrouded && !ownLook) box(R, shroudEnd(C), H - 96, H - t, trayZ, W - t - 2, shell);
+  if (shrouded && !ownLook) box(R, shroudEnd(C), shroudTop(C), B - t, trayZ, W - t - 2, shell);
   mark('shroud');
   if (W_) {
     const atx = W_.specs.ff === 'ATX';
     const len = W_.specs.len;
-    const px = itx || C.psu.at === 'front' ? D - 9 - len : 9;
+    const px = itx || C.psu.at === 'front' ? D - 9 - len : 9 + rx;
     // Black powder-coated steel, as nearly every power supply is.
     const psuMat = mat({ color: '#1c1e23', metalness: 0.45, roughness: 0.55 });
     if (C.psu.at === 'front-up') {
@@ -568,7 +574,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // On its side in the rear chamber.
       const th = atx ? 86 : 64;
       const z0 = Math.max(3, (trayZ - th) / 2);
-      box(px, px + len, H - 9 - (atx ? 150 : 125), H - 9, z0, z0 + th, psuMat);
+      // Low down, or as high as the case holds it (H6 Flow).
+      const y0 = C.psu.y ?? B - 9 - (atx ? 150 : 125);
+      box(px, px + len, y0, y0 + (atx ? 150 : 125), z0, z0 + th, psuMat);
     } else {
       const ph = atx ? 86 : 64;
       const pw = atx ? 150 : 125;
@@ -576,13 +584,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const pz = Math.min(midZ, W - t - 4 - pw / 2);
       // Drawn as the real unit (psuStyles.ts): fan grille underneath, vent and AC socket on the end against the case
       // wall, cable sockets (or fixed cables) on the end facing into the case, label or lights on the glass side.
+      const rear = !(itx || C.psu.at === 'front');
       const unit = styledPsu(
-        { look: psuLookFor(W_), len, h: ph, w: pw, modular: W_.specs.mod !== 'None', glassAtZ0: px !== 9 },
+        { look: psuLookFor(W_), len, h: ph, w: pw, modular: W_.specs.mod !== 'None', glassAtZ0: !rear },
         { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), light: () => glow('#ff2d95', 'rainbow') },
       );
-      const rear = px === 9;
       unit.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(rear ? 1 : -1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, rear ? 1 : -1)));
-      unit.position.copy(rear ? P(px, H - 9, pz - pw / 2) : P(px + len, H - 9, pz + pw / 2));
+      unit.position.copy(rear ? P(px, B - 9, pz - pw / 2) : P(px + len, B - 9, pz + pw / 2));
       group.add(unit);
     }
   }
@@ -607,23 +615,26 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const L: CaseLayout = {
       bd,
       boardZ,
-      rear: rz0 ? { y: rz0.y + fitted / 2, z: Math.min(W - t - rs / 2 - 2, Math.max(trayZ + rs / 2 + 2, midZ)), size: rs } : null,
-      psu: C.psu.at ? null : behind ? [th0 + 3, H - 9 - pw + 3, th0 + ph - 3, H - 12] : [pz - pw / 2 + 3, H - 9 - ph + 3, pz + pw / 2 - 3, H - 12],
+      rear: rz0 ? { y: rz0.y + fitted / 2, z: Math.min(W - t - rs / 2 - 2, Math.max(trayZ + rs / 2 + 2, rz0.cz ?? midZ)), size: rs } : null,
+      psu: C.psu.at ? null : behind ? [th0 + 3, (C.psu.y ?? B - 9 - pw) + 3, th0 + ph - 3, (C.psu.y ?? B - 9 - pw) + pw - 3] : [pz - pw / 2 + 3, B - 9 - ph + 3, pz + pw / 2 - 3, B - 12],
       taken: s.gpu && s.mobo ? [first, first + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
       vertical: cardAt === 'vertical',
+      board: !!s.mobo,
       trayEnd: Math.min(D - R, ...zones.filter((z) => z.tray).map((z) => z.x - 4)),
-      shroud: shrouded ? { x1: shroudEnd(C), h: 96 } : null,
+      shroud: shrouded ? { x1: shroudEnd(C), y: shroudTop(C) } : null,
     };
     const std = (q: THREE.MeshStandardMaterialParameters) => mat(q);
-    const tone = (dl: number) => new THREE.Color(shellCol).offsetHSL(0, 0, dl);
+    const tone = (dl: number) => new THREE.Color(shellCol).offsetHSL(0, -0.08, dl);
+    // White paint a shade down, or the studio light burns out its vents, seams and corners.
+    if (white) shell.color.multiplyScalar(0.8);
     const st = styledCase(
       look,
-      { D, H, W, trayZ },
+      { D, H, W, trayZ, floor: B, rx },
       L,
       { white, side: sidePanel },
       {
         shell,
-        trim: std({ color: tone(white ? -0.03 : 0.025), metalness: 0.1, roughness: 0.5 }),
+        trim: std({ color: white ? tone(0).multiplyScalar(0.74) : tone(0.008), metalness: 0.1, roughness: 0.55 }),
         inner,
         dark: std({ color: '#0d0e11', metalness: 0.2, roughness: 0.7 }),
         rubber: std({ color: white ? '#3a3c41' : '#08090a', roughness: 0.95 }),
@@ -632,6 +643,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         metal: std({ color: '#a9aeb6', metalness: 0.85, roughness: 0.3 }),
         logo: std({ color: white ? '#8b9098' : '#c4c8cf', metalness: 0.4, roughness: 0.4 }),
         lamp: std({ color: '#2f7de0', roughness: 0.5 }),
+        accent: std({ color: '#ece81a', roughness: 0.5 }),
         wood,
       },
       { geo: (g) => (geos.add(g), g), mat: (m) => (mats.add(m), m), tex: (x) => (textures.add(x), x) },
@@ -648,7 +660,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   let sx = 0;
   let sy = 0;
   let gy = C.bd.y + (itx ? 100 : 92);
-  const gx = GPU_REAR_X;
+  const gx = GPU_REAR_X + rx;
   let b: SlotRect | null = null;
   let slotAt: THREE.Vector3 | null = null;
   /** Where the memory sits and how far it stands off the board, so a cooler's fins and fans can clear it. */
@@ -742,7 +754,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   mark('board');
   if (s.stor && !s.stor.specs.m) {
     // 2.5"/3.5" drive cage under the shroud, at the front.
-    box(D - 150, D - 40, H - 80, H - 54, midZ - 50, midZ + 50, mat({ color: '#3a3f4a', metalness: 0.6, roughness: 0.4 }));
+    box(D - 150, D - 40, B - 80, B - 54, midZ - 50, midZ + 50, mat({ color: '#3a3f4a', metalness: 0.6, roughness: 0.4 }));
   }
   mark('drive');
 
@@ -975,10 +987,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // Brackets just inside a side panel.
     if (z.ax === 'fh' || z.ax === 'fv') return W - t - 1 - r - d / 2;
     // Edge mounts (front, top, rear, bottom) sit across the main chamber.
-    return Math.min(W - t - size / 2 - 2, Math.max(trayZ + size / 2 + 2, midZ));
+    return Math.min(W - t - size / 2 - 2, Math.max(trayZ + size / 2 + 2, z.cz ?? midZ));
   };
   /** Unit vector (model space) pointing into the case from this zone's mount. */
   const inwardOf = (z: Zone) => {
+    // Turned 45 degrees across the front corner (H6 Flow): in towards the back and the glass.
+    if (z.turn) return new THREE.Vector3(-Math.SQRT1_2, 0, Math.SQRT1_2);
     if (z.ax[0] !== 'f') return new THREE.Vector3(z.inw[0], -z.inw[1], 0);
     // Fans behind the tray, and tray brackets, draw from the far side; side-panel brackets from the panel.
     return new THREE.Vector3(0, 0, z.back || z.tray ? 1 : -1);
@@ -986,14 +1000,14 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
 
   /** A box in case mm: [x0, x1, y0, y1, z0, z1]. */
   type Ext = [number, number, number, number, number, number];
-  const shroudTop = H - 96;
+  const shroudY = shroudTop(C);
   /**
    * How far (mm) a floor position's fans and radiator rise to sit on top of the power supply shroud, where the
    * position's outline dips a few mm into it (the shroud's height is typical, not measured, so the two can disagree).
    */
   const lift = (z: Zone) => {
     if (!shrouded || z.ax !== 'h' || z.inw[1] >= 0 || z.x >= shroudEnd(C)) return 0;
-    const dip = z.y + (z.h ?? 25) - shroudTop;
+    const dip = z.y + (z.h ?? 25) - shroudY;
     return dip > 0 && dip <= 6 ? dip : 0;
   };
   /** Along x (top, bottom, flat side brackets) or along y (front, rear, upright side brackets). */
@@ -1046,7 +1060,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       [z0, z1] = [cz - fz.size / 2 - 2, cz + fz.size / 2 + 2];
     }
     const [a0, a1] = long ? [rr.x, rr.x + rr.w] : [rr.y, rr.y + rr.h];
-    const [lo, hi] = long ? [R + 1, D - R - 1] : [R + 1, H - R - 1];
+    const [lo, hi] = long ? [rx + R + 1, D - R - 1] : [R + 1, B - R - 1];
     const tk = radTank(L!);
     const t0: [number, number] = a0 - lo >= 8 ? [Math.max(lo, a0 - tk), a0] : [a0, a0 + tk];
     const t1: [number, number] = hi - a1 >= 8 ? [a1, Math.min(hi, a1 + tk)] : [a1 - tk, a1];
@@ -1103,7 +1117,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       return at;
     };
     const r0 = alongX(rz) ? rz.x : rz.y;
-    const caseEnd = alongX(rz) ? D - R - 1 : H - R - 1;
+    const caseEnd = alongX(rz) ? D - R - 1 : B - R - 1;
     const base = radGeom(rz, 0);
     const [a0, a1] = base.long ? [base.rr.x, base.rr.x + base.rr.w] : [base.rr.y, base.rr.y + base.rr.h];
     const [e0, e1] = base.long ? [base.ext[0]![0], base.ext[0]![1]] : [base.ext[0]![2], base.ext[0]![3]];
@@ -1135,9 +1149,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const along = withRad ? radSlide : z === rz ? 0 : (rowSlide[z.id] ?? 0);
       const { cad, look, seg, d } = slotFan(z, i);
       const ts = thickShift(z, d);
-      const cx = g.x + g.w / 2 + (withRad ? off.dx : 0) + (alongX(z) ? along : 0) + (z.ax === 'v' ? Math.sign(z.inw[0]) * ts : 0);
+      const cx = z.turn ? z.turn.x : g.x + g.w / 2 + (withRad ? off.dx : 0) + (alongX(z) ? along : 0) + (z.ax === 'v' ? Math.sign(z.inw[0]) * ts : 0);
       const cy = g.y + g.h / 2 + (withRad ? off.dy : 0) + (alongX(z) ? 0 : along) - lift(z) + (z.ax === 'h' ? Math.sign(z.inw[1]) * ts : 0);
-      const cz = fanZ(z, zs.size, withRad, d);
+      const cz = z.turn ? z.turn.z : fanZ(z, zs.size, withRad, d);
       const inward = inwardOf(z);
       // Air goes inward for intake, outward for exhaust.
       const flow = zs.dir === 'in' ? inward.clone() : inward.clone().negate();
@@ -1380,14 +1394,14 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const z0 = boardZ + 2;
       put(styled(ht, th, fs), X, Z, Y.clone().negate(), P(gx, p.y, z0));
       // PCIe bracket at the rear.
-      box(1, 4, p.y - 4, p.y + th + 2, z0 + 8, z0 + ht - 10, bracketM);
+      box(rx + 1, rx + 4, p.y - 4, p.y + th + 2, z0 + 8, z0 + ht - 10, bracketM);
     } else if (p.mount === 'vertical') {
       // Fans face the glass, about 20 mm behind it (8 mm in a small case, where the card fills the width); the
       // backplate faces the board and the top edge faces up.
       const zf = W - t - (itx ? 8 : 20);
       const zb = Math.max(boardZ + 12, zf - th);
       put(styled(p.h, zf - zb, Math.round(Math.min(fs, p.h - 20))), X, Y, Z, P(p.x, p.y + p.h, zb));
-      box(1, 4, p.y + 4, p.y + p.h - 4, zb - 2, zf + 2, bracketM);
+      box(rx + 1, rx + 4, p.y + 4, p.y + p.h - 4, zb - 2, zf + 2, bracketM);
       if (slotAt) riser(slotAt, P(p.x + 40, p.y + p.h, zb + 8));
     } else {
       // Standing on its end with fans facing the front panel, centred across the case, the top edge facing the glass.
@@ -1523,7 +1537,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const obstacles: THREE.Box3[] = [];
     for (const o of group.children) if (avoid.has(o.userData.part as string) && !o.userData.guide) obstacles.push(new THREE.Box3().setFromObject(o));
     // The open space of the main chamber: inside the panels, in front of the tray.
-    const bounds = new THREE.Box3(P(R + t, H - t, trayZ), P(D - R - t, R + t, W - t - 1));
+    const bounds = new THREE.Box3(P(rx + R + t, B - t, trayZ), P(D - R - t, R + t, W - t - 1));
     // Out of a flat radiator the tubes hang most of the way down (or up) to the pump's height before turning.
     const startArm = d.y !== 0 ? Math.abs(a0.y - pumpAt.y) * 0.8 : undefined;
     const route = routeTubes({ start: a0, startDir: d, pump: pumpAt, pumpFace: face, startArm, bounds, obstacles });
@@ -1580,7 +1594,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     arrows,
     arrowMat: arrowM,
     lid,
-    size: [D, H + 10, W],
+    size: [D, C.ft === undefined ? H + 10 : H, W],
     dispose: () => {
       geos.forEach((g) => g.dispose());
       mats.forEach((m) => m.dispose());
