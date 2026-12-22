@@ -97,7 +97,6 @@ const KNOWN: string[] = [
    */
   'case-deepcool-ch510 front radiator: fans (top)',
   'case-deepcool-ch510 top radiator: fans (front)',
-  'case-lian-li-lancool-207 top radiator: fans (front)',
   'case-phanteks-eclipse-g360a front radiator: fans (top)',
   'case-phanteks-eclipse-g360a top radiator: fans (front)',
   /*
@@ -110,10 +109,8 @@ const KNOWN: string[] = [
   'case-phanteks-nv7 bottom radiator: psu',
   'case-phanteks-nv7 bottom radiator: shroud',
   /*
-   * Odd ones: a thick card over a bottom 240 (A3-mATX), a rear 240 beside the card (O11 Vision), a side 240 against
-   * the power supply (NR200P). Each needs a look at whether the checks or the model are wrong.
+   * Odd ones: a thick card over a bottom 240 (A3-mATX), a rear 240 beside the card (O11 Vision). Each needs a look at whether the checks or the model are wrong.
    */
-  'case-cooler-master-nr200p left radiator: psu',
   'case-lian-li-a3-matx bottom radiator: gpu',
   'case-lian-li-o11-vision rear radiator: gpu',
 ];
@@ -169,7 +166,9 @@ function thickProblems(thin: boolean) {
     const all = boxes(b.s);
     const rad = all.filter((x) => x.part === 'radiator');
     for (const f of all.filter((x) => x.part === 'fans')) {
-      thickest = Math.max(thickest, Math.min(...f.box.getSize(new THREE.Vector3()).toArray()));
+      // A fan turned across a corner (H6 Flow) has a box around it that says nothing about its thickness.
+      const turned = b.c.specs.zones.some((z) => z.id === f.zone && z.turn);
+      if (!turned) thickest = Math.max(thickest, Math.min(...f.box.getSize(new THREE.Vector3()).toArray()));
       if (!shell.containsBox(f.box)) out.add(`${name(b)}: fan (${f.zone}) pokes out`);
       for (const r of rad) {
         const i = r.box.clone().intersect(f.box);
