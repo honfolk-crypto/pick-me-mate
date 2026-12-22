@@ -666,6 +666,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         // Local x runs down the board, y off it, z across the slot row (mirrored, so the stick fills x to x + 7).
         stick.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0)));
         stick.position.copy(P(x + STICK_T, b.y + 14, boardZ + 4));
+        // Tells the sticks from the slots they sit in, for the part pages (partModel.ts).
+        stick.userData.stick = true;
         group.add(stick);
       }
     }

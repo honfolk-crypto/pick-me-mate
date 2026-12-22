@@ -1,6 +1,6 @@
 import { PriceHistory } from './PriceHistory';
 import { amazonUrl, CATEGORIES, checkCompat, formatPrice, type CaseSpecs, type GpuMountKind, type Offer, type Part, type PartDto } from '@pcbuilder/shared';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
 import { COMPARE, brandInName, daysAgo, isPgrid, partName, specLine } from '../format';
 import { CAD_MODELS, IN_3D, hasCadModel } from '../lib/cadList';
@@ -8,12 +8,16 @@ import { hasPumpLook } from '../lib/pumpLookList';
 import { moboLookFor } from '../lib/moboLookList';
 import { ramLookFor } from '../lib/ramLookList';
 import { gpuLookFor } from '../lib/gpuLookList';
+import { fanLookFor } from '../lib/fanLookList';
 import { useDialog } from '../lib/useDialog';
 import { toResolved, type Parts } from '../store';
 import { CaseFanPositions } from './CaseFanPositions';
 import { FanTags } from './FanTags';
 import { PartImage } from './PartImage';
 import { PartReviews, Stars, useReviews } from './PartReviews';
+
+// three.js is only fetched when a part page is opened.
+const PartViewer3D = lazy(() => import('./PartViewer3D'));
 
 interface Props {
   slug: string;
@@ -147,6 +151,35 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
               </div>
             </div>
 
+            {IN_3D.has(part.category) && (
+              <section>
+                <h3>3D model</h3>
+                <Suspense fallback={<div className="stage three loading pdet-3d-wait">Loading the 3D model…</div>}>
+                  <PartViewer3D part={part} />
+                </Suspense>
+                {hasCadModel(part.slug) ? (
+                  <div><span className="tag model">3D model</span> Shown with the maker's own detailed model ({CAD_MODELS[part.slug]!.name}).</div>
+                ) : hasPumpLook(part.slug) ? (
+                  <div>
+                    <span className="tag model">3D look</span> The pump head is drawn in its own look: block, screen and lighting from the maker's specs and photos
+                    {(part.specs as { pump?: { est?: 1 } }).pump?.est ? ' (the maker doesn\'t publish the pump size, so it is estimated from photos)' : ''}.
+                  </div>
+                ) : part.category === 'mobo' && moboLookFor(part) ? (
+                  <div><span className="tag model">3D look</span> Drawn in its own look: VRM heatsinks, I/O cover, M.2 shields, chipset cover, its slots and colours.</div>
+                ) : part.category === 'ram' && ramLookFor(part) ? (
+                  <div><span className="tag model">3D look</span> Drawn at its real height in its own look: heatspreader outline, finish and light bar.</div>
+                ) : part.category === 'gpu' && gpuLookFor(part) ? (
+                  <div><span className="tag model">3D look</span> Drawn at its real size in its line's own look: shroud trim, fans, lights, backplate cut-out and power plugs, from reviews and the maker's specs.</div>
+                ) : part.category === 'fan' && fanLookFor(part.slug, (part.specs as { size?: number }).size ?? 0) ? (
+                  <div><span className="tag model">3D look</span> Drawn in its own look: frame, blades, hub and lights from the maker's photos and specs.</div>
+                ) : part.category === 'cpu' || part.category === 'stor' ? (
+                  <div className="hint">Drawn to size in a typical shape, with its name in plain type instead of the maker's own label.</div>
+                ) : (
+                  <div><span className="tag nomodel">No model</span> {part.category === 'case' ? 'Drawn to scale from its measurements, without the maker\'s detailed model.' : 'Drawn from simple shapes at its real size. No detailed model yet.'}</div>
+                )}
+              </section>
+            )}
+
             {part.category === 'case' && part.status && (
               <div className="chk bad">
                 {part.status === 'rejected'
@@ -227,29 +260,6 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
               <h3>Reviews</h3>
               <PartReviews slug={part.slug} reviews={reviews} onChange={setReviews} />
             </section>
-
-            <section>
-              <h3>In the 3D view</h3>
-              {!IN_3D.has(part.category) ? (
-                <div className="hint">Not shown in the 3D view.</div>
-              ) : hasCadModel(part.slug) ? (
-                <div><span className="tag model">3D model</span> Shown with the maker's own detailed model ({CAD_MODELS[part.slug]!.name}).</div>
-              ) : hasPumpLook(part.slug) ? (
-                <div>
-                  <span className="tag model">3D look</span> The pump head is drawn in its own look: block, screen and lighting from the maker's specs and photos
-                  {(part.specs as { pump?: { est?: 1 } }).pump?.est ? ' (the maker doesn\'t publish the pump size, so it is estimated from photos)' : ''}.
-                </div>
-              ) : part.category === 'mobo' && moboLookFor(part) ? (
-                <div><span className="tag model">3D look</span> Drawn in its own look: VRM heatsinks, I/O cover, M.2 shields, chipset cover, its slots and colours.</div>
-              ) : part.category === 'ram' && ramLookFor(part) ? (
-                <div><span className="tag model">3D look</span> Drawn at its real height in its own look: heatspreader outline, finish and light bar.</div>
-              ) : part.category === 'gpu' && gpuLookFor(part) ? (
-                <div><span className="tag model">3D look</span> Drawn at its real size in its line's own look: shroud trim, fans, lights, backplate cut-out and power plugs, from reviews and the maker's specs.</div>
-              ) : (
-                <div><span className="tag nomodel">No model</span> {part.category === 'case' ? 'Drawn to scale from its measurements, without the maker\'s detailed model.' : 'Drawn from simple shapes at its real size. No detailed model yet.'}</div>
-              )}
-            </section>
-
           </div>
         )}
       </div>

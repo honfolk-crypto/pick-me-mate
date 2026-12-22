@@ -28,6 +28,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Main builder page | `apps/web/src/Builder.tsx`, state in `apps/web/src/store.ts` |
 | Flat plan drawing | `apps/web/src/lib/renderSvg.ts`, `components/Preview.tsx` |
 | 3D view | `apps/web/src/lib/scene3d.ts` (scene), `components/Viewer3D.tsx`, `lib/fanModel.ts`, `lib/gpuPlace.ts` |
+| One part on its own in 3D (part pages) | `apps/web/src/components/PartViewer3D.tsx` (view), `lib/partModel.ts` (fits the part to an invisible bench in `scene3d.ts` and keeps only the part, so both views always match), `lib/looseParts.ts` (bare CPUs and drives), `lib/stage3d.ts` (renderer and lights shared with the build view); test `partModel.test.ts` |
 | 3D overlap and fit tests | `apps/web/src/lib/scene3d.test.ts` (no part through another), `fit3d.test.ts` (parts inside the case, radiator in every position; known problems listed in it) |
 | AIO tube routing (tubes find their way round parts) | `apps/web/src/lib/tubeRoute.ts`, used by `addTubes` in `scene3d.ts`; test `tubes.test.ts` |
 | Popular fans drawn in their own look (Lian Li, TRYX, Formula V, be quiet!: frame, blades, hub, RGB) | `apps/web/src/lib/fanStyles.ts` (models), `fanLookList.ts` (which fans), test `fanStyles.test.ts`; sources and limits in `docs/FAN_LOOKS.md` |
