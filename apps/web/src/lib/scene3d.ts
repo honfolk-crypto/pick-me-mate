@@ -1216,9 +1216,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // Tubes leave the end tank the user picked (or the recommended one), from the face towards the inside of the case.
     const end = effectiveTubeEnd(rz, s.radTubes);
     const atFar = end === 'bottom' || end === 'front';
-    // Just outside the middle of the tank, so the tubes clear the frame of the fan next to it.
+    // On an upright radiator, just outside the middle of the tank, so the tubes clear the frame of the fan next to it.
     const [ta, tb] = atFar ? t1 : t0;
-    const along = (ta + tb) / 2 + (atFar ? 1 : -1) * Math.min(3, Math.max(0, (tb - ta) / 2 - 4));
+    const along = (ta + tb) / 2 + (rz.ax === 'v' ? (atFar ? 1 : -1) * Math.min(3, Math.max(0, (tb - ta) / 2 - 4)) : 0);
     let px: number;
     let py: number;
     let pz: number;
