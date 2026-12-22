@@ -175,7 +175,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   'msi-suprim': {
     ring: true,
     blades: 7,
-    hub: '#3a3d44',
+    hub: '#b9bcc1',
     lights: [{ k: 'edge', x0: 0.15, x1: 0.75 }, { k: 'logo', x0: 0.78, x1: 0.95 }],
     bp: '#a2a6ad',
     cut: 0.26,

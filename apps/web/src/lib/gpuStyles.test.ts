@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { GpuSpecs, Part } from '@pcbuilder/shared';
+import { badgeFor } from './gpuBadges';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
 import { styledGpu, type GpuRegistry } from './gpuStyles';
 
@@ -61,6 +62,14 @@ describe('graphics card looks', () => {
       const look = gpuLookFor(g)!;
       expect(r.rotors, tag).toBe(r.n + (GPU_LOOKS[look].backFan ? 1 : 0));
       if (!g.specs.led) expect(r.lit, tag).toBe(0);
+    }
+  });
+
+  it('puts a badge on every fan, apart from the lines whose hubs are plain', () => {
+    const plain = new Set(['fe', 'intel-le', 'msi-suprim']);
+    for (const g of gpus) {
+      const look = gpuLookFor(g)!;
+      for (let i = 0; i < (g.specs.fans ?? 3); i++) expect(!!badgeFor(look, i), `${g.brand} ${g.name} fan ${i + 1}`).toBe(!plain.has(look));
     }
   });
 

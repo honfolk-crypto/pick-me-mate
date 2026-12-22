@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
+import { badgeCanvas, badgeFor, type Badge } from './gpuBadges';
 import { GPU_LOOKS, type GpuLook, type GpuLookId, type PowerPlugs } from './gpuLookList';
 import { cutRound, gpuBlades, plate, ribbon, solid, turned, type Pt } from './gpuShapes';
 import { SHROUDS, type Kit, type Paint, type Shroud } from './gpuShrouds';
@@ -40,8 +41,7 @@ export interface GpuInput {
   plugs: PowerPlugs;
   /** Longer than the case allows: shown in red. */
   over: boolean;
-  /** Plain lettering: the maker on the fan hubs, the chip family on the top edge. */
-  maker?: string;
+  /** The chip family, in plain lettering on the top edge. */
   family?: string;
 }
 
@@ -69,11 +69,17 @@ class Pile {
     for (const g of gs) {
       const n = g.index ? g.toNonIndexed() : g;
       if (n !== g) g.dispose();
-      // Textures (brushed metal, carbon) are laid flat over the card in mm.
-      const p = n.getAttribute('position');
-      const uv = new Float32Array(p.count * 2);
-      for (let i = 0; i < p.count; i++) uv.set([p.getX(i), p.getY(i) + p.getZ(i)], i * 2);
-      n.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      // Textures (brushed metal, carbon) are laid flat over the card in mm; plain materials need no map positions.
+      n.deleteAttribute('uv');
+      if ((m as THREE.MeshStandardMaterial).map) {
+        const p = n.getAttribute('position');
+        const uv = new Float32Array(p.count * 2);
+        for (let i = 0; i < p.count; i++) {
+          uv[i * 2] = p.getX(i);
+          uv[i * 2 + 1] = p.getY(i) + p.getZ(i);
+        }
+        n.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      }
       for (const k of Object.keys(n.attributes)) if (!['position', 'normal', 'uv'].includes(k)) n.deleteAttribute(k);
       n.clearGroups();
       list.push(n);
@@ -91,25 +97,50 @@ class Pile {
   }
 }
 
-const cube = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) =>
-  new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+type Box = [x0: number, x1: number, y0: number, y1: number, z0: number, z1: number];
+const UNIT = new THREE.BoxGeometry().toNonIndexed();
+/** Many plain boxes as one piece (fins, contacts), written straight into one buffer since a card has hundreds. */
+function cubes(list: Box[]): THREE.BufferGeometry {
+  const up = UNIT.getAttribute('position').array;
+  const un = UNIT.getAttribute('normal').array;
+  const pos = new Float32Array(list.length * up.length);
+  const nor = new Float32Array(list.length * un.length);
+  list.forEach((b, k) => {
+    const o = k * up.length;
+    nor.set(un, o);
+    for (let i = 0; i < up.length; i++) {
+      const a = (i % 3) * 2;
+      pos[o + i] = up[i]! > 0 ? b[a + 1]! : b[a]!;
+    }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  return g;
+}
+const cube = (...b: Box) => cubes([b]);
 const rod = (r: number, l: number, seg = 14) => new THREE.CylinderGeometry(r, r, l, seg);
 /** A solid drawn in (x, z) standing from height y0 to y1. */
 const upright = (p: Pt[], y0: number, y1: number, slots?: Pt[][], bevel = 0.4) => solid({ outer: p, holes: [] }, 0, y1 - y0, { slots, bevel }).rotateX(Math.PI / 2).translate(0, y1, 0);
 const quad = (x0: number, x1: number, y0: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
+const GRAINS = new Map<string, Uint8Array<ArrayBuffer>>();
 /** Fine brushed streaks or carbon weave as a small repeating picture. */
 function grain(kind: 'brushed' | 'carbon', reg: GpuRegistry): THREE.Texture {
   const W = kind === 'carbon' ? 16 : 64;
   const H = kind === 'carbon' ? 16 : 128;
-  const d = new Uint8Array(W * H * 4);
-  let seed = 7;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let y = 0; y < H; y++) {
-    const base = 228 + rnd() * 22;
-    for (let x = 0; x < W; x++) {
-      const v = kind === 'carbon' ? (((x >> 2) + (y >> 2)) % 4 < 2 ? 255 : 120) : base + rnd() * 5 - 2;
-      d.set([v, v, v, 255], (y * W + x) * 4);
+  let d = GRAINS.get(kind);
+  if (!d) {
+    d = new Uint8Array(W * H * 4);
+    GRAINS.set(kind, d);
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let y = 0; y < H; y++) {
+      const base = 228 + rnd() * 22;
+      for (let x = 0; x < W; x++) {
+        const v = kind === 'carbon' ? (((x >> 2) + (y >> 2)) % 4 < 2 ? 255 : 120) : base + rnd() * 5 - 2;
+        d.set([v, v, v, 255], (y * W + x) * 4);
+      }
     }
   }
   const t = reg.tex(new THREE.DataTexture(d, W, H));
@@ -306,7 +337,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const top = c.fe ? th - 7 : sinkTop;
     const mid = c.fe ? len / 2 : (gaps[0] ?? len * 0.7);
     const half = c.fe ? len * 0.05 : 7;
-    const fins: THREE.BufferGeometry[] = [];
+    const fins: Box[] = [];
     /** The shroud's bottom and top at x, so the fins follow cut and rounded corners. */
     const span = (x: number): Pt => {
       let lo = yt;
@@ -328,11 +359,11 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
         // The Founders fins stop at the fans, which sit down among them.
         const near = xs.find((f) => Math.abs(x - f) < r + 0.5);
         const d = near === undefined ? 0 : Math.sqrt(Math.max(0, (r + 0.5) ** 2 - (x - near) ** 2));
-        fins.push(cube(x - 0.25, x + 0.25, yb + 4, yt - 4, BACK, sinkTop));
-        if (fy - d > yb + 6) fins.push(cube(x - 0.25, x + 0.25, yb + 4, fy - d, sinkTop, top), cube(x - 0.25, x + 0.25, fy + d, yt - 4, sinkTop, top));
-      } else fins.push(cube(x - 0.25, x + 0.25, span(x)[0] + 2.5, span(x)[1] - 2.5, z0, sinkTop));
+        fins.push([x - 0.25, x + 0.25, yb + 4, yt - 4, BACK, sinkTop]);
+        if (fy - d > yb + 6) fins.push([x - 0.25, x + 0.25, yb + 4, fy - d, sinkTop, top], [x - 0.25, x + 0.25, fy + d, yt - 4, sinkTop, top]);
+      } else fins.push([x - 0.25, x + 0.25, span(x)[0] + 2.5, span(x)[1] - 2.5, z0, sinkTop]);
     }
-    pile.add(finM, ...fins);
+    pile.add(finM, cubes(fins));
     if (!c.fe) {
       const pipeM = reg.mat({ color: '#b98a6b', metalness: 0.95, roughness: 0.25 });
       const n = h > 90 ? 6 : 3;
@@ -354,9 +385,9 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const end = Math.min(cutX - 3, len - 8);
     const b: Pt[] = [[2, 6.5], [40, 6.5], [40, 9], [45, 9], [45, 1], [46, 0], [56, 0], [57, 1], [57, 8], [59, 8], [59, 1], [60, 0], [129, 0], [130, 1], [130, 9], [133, 9], [133, 4], [142, 4], [142, 8], [138, 8], [138, yb + 2], [end, yb + 2], [end, yt - 1.8], [2, yt - 1.8]];
     pile.add(pcb, solid({ outer: b, holes: [] }, z0, z1, { bevel: 0.1 }));
-    const pads: THREE.BufferGeometry[] = [];
-    for (let x = 46.2; x < 129; x += 1) if (x < 56 || x > 60) pads.push(cube(x, x + 0.7, 0.6, 7, z0 - 0.08, z1 + 0.08));
-    pile.add(gold, ...pads);
+    const pads: Box[] = [];
+    for (let x = 46.2; x < 129; x += 1) if (x < 56 || x > 60) pads.push([x, x + 0.7, 0.6, 7, z0 - 0.08, z1 + 0.08]);
+    pile.add(gold, cubes(pads));
     // Small parts along the board edge.
     for (let i = 0; i < 9; i++) pile.add(dark, cube(8 + i * 3.4, 10 + i * 3.4, 7.4, 9.2, z1, z1 + 1));
   }
@@ -430,29 +461,45 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   const bladeP = { color: c.white ? '#c9ccd1' : '#24262b', roughness: 0.38, metalness: 0.1, side: THREE.DoubleSide };
   const bladeM = reg.mat(bladeP);
   const clearM = light && lamps.length ? reg.mat({ color: c.white ? '#aeb9c0' : '#5d6470', emissive: '#29b8c8', emissiveIntensity: 0.35, roughness: 0.3, transparent: true, opacity: 0.8, side: THREE.DoubleSide }) : null;
-  const makeRotor = (rad: number, lit: boolean, named: boolean) => {
+  const bladeSets = new Map<number, THREE.BufferGeometry>();
+  const makeRotor = (rad: number, lit: boolean, badge: Badge | null) => {
     const hr = rad * 0.3;
     const rotor = new THREE.Group();
     const p = new Pile();
     const bm = lit && clearM ? clearM : bladeM;
-    const n = L.blades ?? 9;
-    p.add(bm, ...gpuBlades(hr - 0.6, rad - (L.ring ? 0.6 : 0), FAN_D - 3.5, n));
-    if (L.ring) p.add(bm, turned([[rad - 0.9, -2.6], [rad - 0.1, -2.8], [rad - 0.1, 2.2], [rad - 0.9, 2]], 72));
+    // The fans of a card share one set of blades.
+    let bg = bladeSets.get(rad);
+    if (!bg) {
+      const parts = gpuBlades(hr - 0.6, rad - (L.ring ? 0.6 : 0), FAN_D - 3.5, L.blades ?? 9);
+      if (L.ring) {
+        const tip = turned([[rad - 0.9, -2.6], [rad - 0.1, -2.8], [rad - 0.1, 2.2], [rad - 0.9, 2]], 72);
+        tip.deleteAttribute('uv');
+        parts.push(tip.toNonIndexed());
+      }
+      bg = reg.geo(mergeGeometries(parts)!);
+      bladeSets.set(rad, bg);
+    }
+    const bladesMesh = new THREE.Mesh(bg, bm);
+    bladesMesh.castShadow = bladesMesh.receiveShadow = true;
+    rotor.add(bladesMesh);
     // Hub: a cup with a rounded shoulder and a stepped cap, facing the inlet (-z).
     const f = -FAN_D / 2 + 0.6;
     p.add(bladeM, turned([[hr, 4], [hr, f + 2.2], [hr - 0.5, f + 0.9], [hr - 1.6, f + 0.25], [hr * 0.86, f + 0.2], [hr * 0.83, f + 0.9], [0, f + 0.9]], 48));
-    p.add(lit && light ? light : disc, turned([[hr * 0.8, f + 0.9], [hr * 0.79, f + 0.3], [hr * 0.74, f], [0.01, f]], 48));
-    p.add(hubRing ?? steel, turned([[hr * 0.85, f + 0.3], [hr * 0.84, f - 0.05], [hr * 0.81, f - 0.05], [hr * 0.8, f + 0.3]], 48));
+    p.add(badge?.disc ? reg.mat({ color: badge.disc, metalness: 0.6, roughness: 0.35 }) : lit && light ? light : disc, turned([[0.01, f], [hr * 0.74, f], [hr * 0.79, f + 0.3], [hr * 0.8, f + 0.9]], 48));
+    p.add(hubRing ?? steel, turned([[hr * 0.8, f + 0.3], [hr * 0.81, f - 0.05], [hr * 0.84, f - 0.05], [hr * 0.85, f + 0.3]], 48));
     p.into(rotor, reg);
-    if (named && c.maker) {
-      const w = hr * 1.3;
-      const pale = new THREE.Color(L.hub).getHSL({ h: 0, s: 0, l: 0 }).l > 0.5 || c.white;
-      const t = lettering(c.maker.toUpperCase() === 'ASROCK' ? 'ASRock' : c.maker.toUpperCase(), w, w * 0.34, pale ? '#1b1d22' : '#d9dce1', reg);
-      if (t) {
-        t.rotation.x = Math.PI;
-        t.position.z = f - 0.08;
-        rotor.add(t);
-      }
+    const cv = badge && badgeCanvas(badge, c.white && !badge.disc && !L.hubRing ? '#24262b' : badge.ink);
+    if (cv) {
+      const t = reg.tex(new THREE.CanvasTexture(cv));
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8;
+      const plane = new THREE.Mesh(
+        reg.geo(new THREE.PlaneGeometry(hr * 1.46, hr * 1.46)),
+        reg.mat({ map: t, transparent: true, metalness: 0.2, roughness: 0.45, polygonOffset: true, polygonOffsetFactor: -2 }),
+      );
+      plane.rotation.x = Math.PI;
+      plane.position.z = f - 0.08;
+      rotor.add(plane);
     }
     rotor.userData.dir = 1;
     rotors.push(rotor);
@@ -469,7 +516,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const lit = !!clearM && lamps.some((l) => l.only === undefined || l.only === i);
     // Built with its inlet at -z, then turned so the inlet faces out of the card.
     const g = new THREE.Group();
-    g.add(makeRotor(r - 1.6, lit, true));
+    g.add(makeRotor(r - 1.6, lit, badgeFor(c.look, i)));
     g.rotation.x = Math.PI;
     g.position.set(x, fy, th - FAN_D / 2 - 1.6);
     group.add(g);
@@ -479,7 +526,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const br = Math.min(fs, len - 10 - cutX, yt - yb - 10) / 2;
     const bx = (cutX + len - 4) / 2;
     const g = new THREE.Group();
-    g.add(makeRotor(br, false, false));
+    g.add(makeRotor(br, false, badgeFor(c.look, 0)));
     g.position.set(bx, fy, FAN_D / 2 + 0.6);
     group.add(g);
     stator(bx, FAN_D / 2 + 0.6, br, -1);

@@ -230,5 +230,6 @@ export function gpuBlades(rh: number, rt: number, depth: number, n: number): THR
     g.computeVertexNormals();
     return g;
   };
-  return Array.from({ length: n }, (_, i) => one().rotateZ(i * spacing));
+  const first = one().toNonIndexed();
+  return Array.from({ length: n }, (_, i) => first.clone().rotateZ(i * spacing));
 }

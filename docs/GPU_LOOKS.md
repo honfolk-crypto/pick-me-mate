@@ -8,7 +8,7 @@ page. A maker's height takes in the slot contacts (checked against ASUS's straig
 the shroud itself starts about 10 mm above the bottom.
 
 - Models: `apps/web/src/lib/gpuStyles.ts` (the card and its bracket), `gpuShrouds.ts` (each line's front: outline, panels,
-  facets, lines, light bars), `gpuShapes.ts` (shape helpers). Which line each card belongs to, its fans, backplate, plugs
+  facets, lines, light bars), `gpuShapes.ts` (shape helpers), `gpuBadges.ts` (logos on the fan hubs). Which line each card belongs to, its fans, backplate, plugs
   and edge lights: `gpuLookList.ts` (matched on brand and name, so a new card in a known line gets its look).
 - Test: `apps/web/src/lib/gpuStyles.test.ts` (every catalogue card has a look, stays inside its size, leaves its fans open
   to the front, stays under 60,000 triangles, has lights only when the catalogue says it does, and gets the right power
@@ -56,9 +56,19 @@ Cards checked in a review use what the review says. The rest follow the usual ru
 16-pin, under that one 8-pin; Arc one 8-pin; Radeon up to 160 W one 8-pin, under 320 W two, more three. Nitro+ and
 Taichi Radeon cards use a 16-pin (hidden under the cover on the Nitro+).
 
+## Fan badges
+
+`gpuBadges.ts` draws the mark on each fan's hub, fan by fan, as in the makers' pictures (TUF: wings, ASUS, wings; Gaming
+Trio: dragon on black, silver, black). The ASUS, ROG and MSI dragon outlines come from [Simple Icons](https://simpleicons.org)
+(CC0; the marks remain their owners' trademarks). TUF, PNY, XFX, AORUS, Taichi, Steel Legend and Gigabyte's G are redrawn
+by eye. Best guesses: Sapphire and ZOTAC (no picture on the site, so the name in plain type). The Vanguard uses the
+standard MSI dragon in place of its own dragon head, and the Suprim's faint etching is left out. Founders Edition and
+Intel hubs are plain.
+
 ## Known limits
 
-- Maker logos are left out; the hubs carry the maker's name and the top edge the chip family in plain type.
+- The chip family on the top edge is plain type; logos elsewhere on the shroud and backplate are left out.
+
 - RGB is one colour at a time, not a rainbow spread across the card.
 - Screws, small board parts, heat pipes, the number of fins and the backplate's slots are generic, not each card's own.
 - Display outputs are the usual set (three DisplayPort, one HDMI; fewer on low cards), not each card's list.

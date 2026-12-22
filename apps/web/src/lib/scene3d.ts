@@ -1289,7 +1289,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // The card in its line's own look (gpuStyles.ts), built in its own frame and turned into place for the mount.
     const styled = (cardH: number, thick: number, size: number) => {
       const sg = styledGpu(
-        { look, len, h: cardH, th: thick, colour: G.specs.c, white: whiteCard, fans: n, fanSize: size, fe, led: G.specs.led, plugs: powerPlugs(G, look), over, maker: G.brand === 'NVIDIA' || G.brand === 'Intel' ? undefined : G.brand, family },
+        { look, len, h: cardH, th: thick, colour: G.specs.c, white: whiteCard, fans: n, fanSize: size, fe, led: G.specs.led, plugs: powerPlugs(G, look), over, family },
         reg,
       );
       for (const r of sg.rotors) rotors.push(r);
