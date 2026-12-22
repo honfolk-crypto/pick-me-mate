@@ -577,7 +577,8 @@ function hs2oled(g: G, w: number, h: number) {
 
 const ART: Record<PumpLookId, (g: G, w: number, h: number) => void> = {
   holo: holoRock,
-  panorama: (g, w, h) => panoramaX(g, w, h, 0.5),
+  // The Panorama's corner falls a little past the middle: the screen runs to the back edge of the face towards the glass.
+  panorama: (g, w, h) => panoramaX(g, w, h, 0.56),
   'panorama-se': (g, w, h) => panoramaX(g, w, h, 0.5),
   stage: stageTunnel,
   magfloe: ttTemp,
