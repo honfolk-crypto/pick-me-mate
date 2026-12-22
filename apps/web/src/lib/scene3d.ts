@@ -65,7 +65,7 @@ import { styledPsu } from './psuStyles';
 import { ramLookFor } from './ramLookList';
 import { STICK_T, styledRam } from './ramStyles';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
-import { styledGpu } from './gpuStyles';
+import { gpuBracket, styledGpu, type GpuRegistry } from './gpuStyles';
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
 import { styledMobo } from './moboStyles';
@@ -1267,41 +1267,32 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const len = G.specs.l;
     const th = p.th;
     const whiteCard = colourWord(G.specs.c) === 'white';
-    const bracketM = mat({ color: '#9aa0aa', metalness: 0.9, roughness: 0.3 });
-    const finTx = (n: number, kind: 'alu' | 'black' = 'alu') => {
-      const ftx = fins(kind).clone();
-      textures.add(ftx);
-      ftx.repeat.set(n / 6, 1);
-      return mat({ map: ftx, metalness: 0.6, roughness: 0.5 });
-    };
     // The maker's fan count where checked, else a guess from the length. Founders Edition cards have one fan at each
     // end, blowing through the card; the rest spread theirs evenly.
     // A fan on the backplate side (ROG Astral's fourth) is drawn by the card's look, not along the front.
     const look = gpuLookFor(G);
     const n = Math.max(1, (G.specs.fans ?? (len >= 260 ? 3 : 2)) - (look && GPU_LOOKS[look].backFan ? 1 : 0));
     const fe = G.specs.fe === 1;
-    const fs = Math.round(Math.min(fe ? 95 : 100, (fe ? len * 0.34 : (len - 20) / n - 6), p.cardH - 16));
+    const fs = Math.round(Math.min(fe ? 115 : 110, (fe ? len * 0.34 : (len - 8) / n - 8), p.cardH - 16));
     // Lighting only on cards that have it: an RGB bar, or a white-lit logo.
     const lightM = G.specs.led === 'rgb' ? glow('#ff2d95', 'rainbow') : G.specs.led === 'white' ? mat({ color: '#fff', emissive: '#ffffff', emissiveIntensity: 1.4 }) : null;
+    const chip = G.specs.chip ?? G.name;
+    const family = /GeForce/i.test(chip) ? 'GEFORCE RTX' : /Radeon/i.test(chip) ? 'RADEON' : /Arc/i.test(chip) ? 'INTEL ARC' : undefined;
+    const reg: GpuRegistry = {
+      geo: (g) => (geos.add(g), g),
+      mat: (q) => mat(q),
+      tex: (t) => (textures.add(t), t),
+      light: () => lightM ?? mat({ color: '#222' }),
+    };
+    /** The slot bracket, as many slots wide as the card needs, in the card's own frame. */
+    const bracket = (cardH: number, thick: number) => gpuBracket({ z0: -2, z1: Math.min(thick + 2, thick > 56 ? 57 : 37), y0: 8, y1: cardH - 10, black: fe || look === 'pny' || look === 'pny-slim' || look === 'pny-argb' }, reg);
     // The card in its line's own look (gpuStyles.ts), built in its own frame and turned into place for the mount.
     const styled = (cardH: number, thick: number, size: number) => {
       const sg = styledGpu(
-        { look, len, h: cardH, th: thick, colour: G.specs.c, white: whiteCard, fans: n, fanSize: size, fe, led: G.specs.led, plugs: powerPlugs(G, look), over },
-        {
-          geo: (g) => (geos.add(g), g),
-          mat: (q) => mat(q),
-          tex: (t) => (textures.add(t), t),
-          // Fins seen edge-on through the shroud's openings and the cut-out sit in their own shade.
-          fins: (mm) => {
-            const f = finTx(mm);
-            f.color.set('#7a8089');
-            return f;
-          },
-          light: () => lightM ?? mat({ color: '#222' }),
-        },
+        { look, len, h: cardH, th: thick, colour: G.specs.c, white: whiteCard, fans: n, fanSize: size, fe, led: G.specs.led, plugs: powerPlugs(G, look), over, maker: G.brand === 'NVIDIA' || G.brand === 'Intel' ? undefined : G.brand, family },
+        reg,
       );
       for (const r of sg.rotors) rotors.push(r);
-      sg.group.traverse((o) => ((o as THREE.Mesh).isMesh && ((o as THREE.Mesh).castShadow = true)));
       return sg.group;
     };
     /** Place a card group: its x, y, z axes along the given model-space directions, its origin at case point o. */
@@ -1319,21 +1310,21 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const z0 = boardZ + 2;
       put(styled(ht, th, fs), X, Z, Y.clone().negate(), P(gx, p.y, z0));
       // PCIe bracket at the rear.
-      box(1, 4, p.y - 4, p.y + th + 2, z0 + 8, z0 + ht - 10, bracketM);
+      put(bracket(ht, th), X, Z, Y.clone().negate(), P(1, p.y, z0));
     } else if (p.mount === 'vertical') {
       // Fans face the glass, about 20 mm behind it (8 mm in a small case, where the card fills the width); the
       // backplate faces the board and the top edge faces up.
       const zf = W - t - (itx ? 8 : 20);
       const zb = Math.max(boardZ + 12, zf - th);
       put(styled(p.h, zf - zb, Math.round(Math.min(fs, p.h - 20))), X, Y, Z, P(p.x, p.y + p.h, zb));
-      box(1, 4, p.y + 4, p.y + p.h - 4, zb - 2, zf + 2, bracketM);
+      put(bracket(p.h, zf - zb), X, Y, Z, P(1, p.y + p.h, zb));
       if (slotAt) riser(slotAt, P(p.x + 40, p.y + p.h, zb + 8));
     } else {
       // Standing on its end with fans facing the front panel, centred across the case, the top edge facing the glass.
       const ht = Math.min(p.cardH, W - 20);
       const z0 = Math.max(t + 4, (W - ht) / 2);
       put(styled(ht, th, fs), Y, Z, X, P(p.x, p.y + p.h, z0));
-      box(p.x - 2, p.x + th + 2, p.y + p.h, p.y + p.h + 3, z0 + 8, z0 + ht - 10, bracketM);
+      put(bracket(ht, th), Y, Z, X, P(p.x, p.y + p.h + 3, z0));
       if (slotAt) riser(slotAt, P(p.x + th / 2, p.y + p.h - 10, z0 + ht / 2));
     }
   }
