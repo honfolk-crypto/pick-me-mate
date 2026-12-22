@@ -46,6 +46,11 @@ export const slotFromTop = (ff: FormFactor) => (ff === 'ITX' ? ITX_SLOT_MM : SLO
  * HWCooling measured 80 to 105 mm (most 89 to 96) on AM5, LGA 1700 and LGA 1851 boards, ITX included.
  */
 export const SOCKET_TO_SLOT_MM = 92;
+/**
+ * Socket centre from the board's rear edge, as a share of its width. Mini-ITX: measured on ASUS's straight-on photo of
+ * the ROG Strix B650E-I, scaled by its mounting holes (85 of 170 mm). Larger boards keep the preview's earlier 40% until they are measured too.
+ */
+export const socketAcross = (ff: FormFactor) => (ff === 'ITX' ? 0.5 : 0.4);
 export const MAX_SLOTS: Record<FormFactor, number> = { EATX: 7, ATX: 7, mATX: 4, ITX: 1 };
 
 export const BOARD_SIZE: Record<FormFactor, [number, number]> = {
@@ -89,6 +94,10 @@ export interface Zone {
   th?: Record<string, number>;
   /** Tallest memory (mm) that clears a radiator of this length here, keyed by radiator length, where the maker says. */
   rh?: Record<string, number>;
+  /** Fans turned 45 degrees across the front corner, away from the glass (H6 Flow): their centre line, mm from the rear and from the far side panel. */
+  turn?: { x: number; z: number };
+  /** Centre of an edge position across the case (mm from the far side panel), where measured. Left out: mid-chamber. */
+  cz?: number;
   /** 1 for side-panel mounts behind the motherboard tray (the far side, not the glass). Only used with ax 'fh'/'fv'. */
   back?: 1;
   /**
@@ -230,8 +239,15 @@ export interface CaseSpecs {
      * above the graphics card (Lian Li A3-mATX).
      */
     at?: 'front' | 'front-up';
-    /** For 'front-up': how far below the case top the power supply starts (mm); 60 when left out. */
+    /**
+     * How far below the case top the power supply starts (mm): for 'front-up' (60 when left out), or in a rear chamber
+     * that holds it high up (H6 Flow; at the floor when left out).
+     */
     y?: number;
+    /** For 'front-up': set where it lies flat against the tray beside the board instead (NR200P): its rear side, mm from the back. */
+    x?: number;
+    /** For 'front': its front end (mm from the back), where measured. */
+    x1?: number;
   };
   lay: 'std' | 'dual' | 'itx';
   bd: { x: number; y: number };
@@ -240,6 +256,14 @@ export interface CaseSpecs {
    * radiator there (SUP 01: about 100 mm). Left out: the usual cable space, or the dual-chamber rear chamber.
    */
   tz?: number;
+  /** Height (mm) of the feet, where the maker's height H includes them. Left out: the feet are drawn under H. */
+  ft?: number;
+  /** Top of the power supply shroud, mm below the case top, where measured. Left out: 96 mm above the floor. */
+  sh?: number;
+  /** Where the shroud ends towards the front (mm from the back), leaving room for a front radiator. */
+  sx?: number;
+  /** How far (mm) the rear panel sits in from the back of the published depth, where thumbscrews or a lip stick out past it. */
+  rx?: number;
   zones: Zone[];
   /** Starter fans: [zoneId, count, size, style?]. */
   stock: [string, number, number, string?][];

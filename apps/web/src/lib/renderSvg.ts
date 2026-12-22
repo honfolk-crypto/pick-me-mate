@@ -8,11 +8,14 @@ import {
   zoneBlockedByGpu,
   hasShroud,
   GPU_REAR_X,
+  caseFloor,
+  shroudTop,
   PSU_UP_Y,
   gpuThickness,
   SLOT1_MM,
   ITX_SLOT_MM,
   slotFromTop,
+  socketAcross,
   SLOT_PITCH_MM,
   SOCKET_TO_SLOT_MM,
   FAN_COLORS,
@@ -208,6 +211,9 @@ export function renderScene(s: SceneInput): string {
   const { mobo: M, cpu: U, cool: L, ram: R, gpu: G, stor: ST, psu: W } = s;
   const D = C.D;
   const H = C.H;
+  /** The floor: the feet stand below it where the maker's height includes them. */
+  const B = caseFloor(C);
+  const rx = C.rx ?? 0;
   // Drawn at 1 unit per mm. Big cases (and the airflow arrows and labels around them) are shrunk to fit the 580 box.
   const k = Math.min(1, 564 / (D + 40), 564 / (H + 48));
   const tx = Math.round((580 - D * k) / 2);
@@ -225,29 +231,35 @@ export function renderScene(s: SceneInput): string {
   // PSU bay and PSU
   const bl = C.psu.len;
   const up = C.psu.at === 'front-up';
-  const bx = itx || C.psu.at === 'front' ? D - 9 - bl : 9;
+  const bx = itx || C.psu.at === 'front' ? (C.psu.x1 ?? D - 9) - bl : 9 + rx;
   const pH = W && W.specs.ff === 'ATX' ? 86 : 64;
-  if (hasShroud(C)) h += `<rect x="4" y="${H - 96}" width="${shroudEnd(C) - 4}" height="92" fill="var(--shroud)" stroke="#0007"/>`;
+  if (hasShroud(C)) h += `<rect x="4" y="${shroudTop(C)}" width="${shroudEnd(C) - 4}" height="${B - 4 - shroudTop(C)}" fill="var(--shroud)" stroke="#0007"/>`;
   // In a dual-chamber case the power supply sits behind the motherboard tray, so it is drawn faintly.
   const dualPsu = C.lay === 'dual' && !hasShroud(C);
   if (dualPsu) h += `<g opacity=".35">`;
-  if (up) {
+  if (up && C.psu.x !== undefined) {
+    // Flat against the tray beside the board (NR200P).
+    const y = C.psu.y ?? PSU_UP_Y;
+    h += `<rect x="${C.psu.x}" y="${y}" width="125" height="${bl}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${C.psu.x}" y="${y}" width="125" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${C.psu.x + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+  } else if (up) {
     // Standing against the front panel, above the graphics card.
     const pw = W && W.specs.ff !== 'ATX' ? 125 : 150;
     h += `<rect x="${D - 9 - 86}" y="${C.psu.y ?? PSU_UP_Y}" width="86" height="150" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) h += `<rect x="${D - 9 - pH}" y="${C.psu.y ?? PSU_UP_Y}" width="${pH}" height="${pw}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${D - 9 - pH + 6}" y="${(C.psu.y ?? PSU_UP_Y) + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
   } else {
-    h += `<rect x="${bx}" y="${H - 95}" width="${bl}" height="86" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    h += `<rect x="${bx}" y="${dualPsu ? (C.psu.y ?? B - 95) : B - 95}" width="${bl}" height="${dualPsu && C.psu.y !== undefined ? 150 : 86}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) {
-      const px = itx || C.psu.at === 'front' ? D - 9 - W.specs.len : 9;
-      h += `<rect x="${px}" y="${H - 9 - pH}" width="${W.specs.len}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${px + 8}" y="${H - 9 - pH + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
+      const px = itx || C.psu.at === 'front' ? (C.psu.x1 ?? D - 9) - W.specs.len : 9 + rx;
+      if (dualPsu && C.psu.y !== undefined) h += `<rect x="${px}" y="${C.psu.y}" width="${W.specs.len}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${px + 8}" y="${C.psu.y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
+      else h += `<rect x="${px}" y="${B - 9 - pH}" width="${W.specs.len}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${px + 8}" y="${B - 9 - pH + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
     }
   }
   if (dualPsu) h += `</g>`;
 
   // Motherboard, memory, storage, CPU
   let gy = C.bd.y + (itx ? 100 : 92);
-  const gx = GPU_REAR_X;
+  const gx = GPU_REAR_X + rx;
   let b: { x: number; y: number; w: number; h: number } | null = null;
   let sx = 0;
   let sy = 0;
@@ -255,7 +267,7 @@ export function renderScene(s: SceneInput): string {
   if (M) {
     const [bw, bh] = BOARD_SIZE[M.specs.ff];
     b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? SLOT1_MM - ITX_SLOT_MM : 0), w: bw, h: bh };
-    sx = b.x + b.w * 0.4;
+    sx = b.x + b.w * socketAcross(M.specs.ff);
     // Slots sit at fixed ATX positions; the socket sits the measured (or typical) distance above the first x16 slot.
     sy = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
     h += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="5" fill="${M.specs.look?.pcb === 'white' ? '#b8bcc3' : 'var(--board)'}" stroke="#2c3346"/><rect x="${b.x + 6}" y="${b.y + 8}" width="52" height="${Math.min(100, b.h * 0.4)}" rx="3" fill="#232a3c"/>`;

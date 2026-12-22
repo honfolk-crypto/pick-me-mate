@@ -23,15 +23,15 @@ const byId = (s: CaseSpecs) => [...s.zones].sort((a, b) => a.id.localeCompare(b.
 
 describe('case template from facts', () => {
   it('places the positions exactly where the hand-made single-chamber cases have them', () => {
-    const p = caseBySlug('case-lian-li-lancool-216');
+    const p = caseBySlug('case-lian-li-lancool-iii');
     const t = buildCaseTemplate(factsOf(p));
     expect(byId(t)).toEqual(byId(p.specs));
-    expect(t.bd).toEqual({ x: 46, y: 56 }); // most single-chamber cases; the 216 itself is drawn at y 58
+    expect(t.bd).toEqual(p.specs.bd);
     expect(t.lay).toBe('std');
   });
 
   it('places the positions exactly where the hand-made dual-chamber cases have them', () => {
-    const p = parts.find((x) => x.slug === 'case-lian-li-o11-dynamic-evo') as Part<CaseSpecs>;
+    const p = parts.find((x) => x.slug === 'case-antec-c8') as Part<CaseSpecs>;
     const t = buildCaseTemplate(factsOf(p));
     expect(byId(t)).toEqual(byId(p.specs));
     expect(t.bd).toEqual(p.specs.bd);
