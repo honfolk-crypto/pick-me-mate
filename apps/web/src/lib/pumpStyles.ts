@@ -16,7 +16,7 @@
 import * as THREE from 'three';
 import { screenMm, type PumpScreen } from '@pcbuilder/shared';
 
-import { hueStrip, spun } from './fanStyles';
+import { hueStrip, spun } from './fanKit';
 import type { PumpLookId } from './pumpLookList';
 
 export interface PumpRegistry {

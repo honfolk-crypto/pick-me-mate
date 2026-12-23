@@ -6,7 +6,30 @@
 
 import { colourBase } from '@pcbuilder/shared';
 
+/** Fans built from measurements of the maker's straight-on pictures (fanMeasured.ts). */
+export type MeasuredLookId =
+  | 'p14'
+  | 'p12-max'
+  | 'p12-pro'
+  | 'p12-pro-argb'
+  | 'p12-pro-rev'
+  | 'silent-wings-4'
+  | 'silent-wings-pro-4'
+  | 'pure-wings-3'
+  | 'p28'
+  | 'tl-wireless'
+  | 'tl-lcd-wireless'
+  | 'sl-wireless'
+  | 'sl-wireless-lcd'
+  | 't30'
+  | 'rs120'
+  | 'rs140-max'
+  | 'tl-c12c'
+  | 'tl-c12c-s'
+  | 'tl-c12-pro';
+
 export type FanLookId =
+  | MeasuredLookId
   | 'sl-v2'
   | 'sl-inf'
   | 'tl'
@@ -41,6 +64,8 @@ interface LookInfo {
    * of the frame, so they only show as one piece where a position takes exactly that many fans in a row.
    */
   uni?: number;
+  /** The real fan has no lights, so none are drawn whatever the lighting is set to. */
+  unlit?: 1;
 }
 
 export const LOOK_INFO: Record<FanLookId, LookInfo> = {
@@ -50,7 +75,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'tl-lcd': { sizes: [120, 140], depth: { 120: 28, 140: 28 } },
   // TRYX sells the ROTA SL ARGB in 140 too (the PANORAMA 280 comes with them).
   'rota-sl': { sizes: [120, 140] },
-  'rota-pro': { sizes: [120] },
+  'rota-pro': { sizes: [120], unlit: 1 },
   'air-fusion': { sizes: [120], depth: { 120: 28 } },
   'light-wings': { sizes: [120] },
   fobr: { sizes: [120], uni: 3 },
@@ -67,6 +92,25 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'tr-uni': { sizes: [120], uni: 3 },
   'tl-m12q': { sizes: [120] },
   'galahad-rgb': { sizes: [120, 140] },
+  p14: { sizes: [140], depth: { 140: 27 }, unlit: 1 },
+  'p12-max': { sizes: [120], unlit: 1 },
+  'p12-pro': { sizes: [120], unlit: 1 },
+  'p12-pro-argb': { sizes: [120] },
+  'p12-pro-rev': { sizes: [120], depth: { 120: 27 }, unlit: 1 },
+  'silent-wings-4': { sizes: [140], unlit: 1 },
+  'silent-wings-pro-4': { sizes: [120], unlit: 1 },
+  'pure-wings-3': { sizes: [120, 140], unlit: 1 },
+  p28: { sizes: [120], depth: { 120: 28 }, unlit: 1 },
+  'tl-wireless': { sizes: [120], depth: { 120: 28 } },
+  'tl-lcd-wireless': { sizes: [120], depth: { 120: 28 } },
+  'sl-wireless': { sizes: [120], depth: { 120: 28 } },
+  'sl-wireless-lcd': { sizes: [120], depth: { 120: 28 } },
+  t30: { sizes: [120], depth: { 120: 30 }, unlit: 1 },
+  rs120: { sizes: [120] },
+  'rs140-max': { sizes: [140], depth: { 140: 30 }, unlit: 1 },
+  'tl-c12c': { sizes: [120], unlit: 1 },
+  'tl-c12c-s': { sizes: [120] },
+  'tl-c12-pro': { sizes: [120], unlit: 1 },
 };
 
 /**
@@ -97,6 +141,31 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-phanteks-d30-120': 'd30',
   'fan-arctic-p12-pwm-pst-a-rgb-0db': 'p12-argb',
   'fan-arctic-p14-pwm-pst-a-rgb': 'p12-argb',
+  'fan-arctic-p14-pwm-pst': 'p14',
+  'fan-arctic-p12-max': 'p12-max',
+  'fan-arctic-p12-max-5-pack': 'p12-max',
+  'fan-arctic-p12-pro': 'p12-pro',
+  'fan-arctic-p12-pro-a-rgb-ln': 'p12-pro-argb',
+  'fan-arctic-p12-pro-reverse': 'p12-pro-rev',
+  'fan-arctic-p12-pro-reverse-3-pack': 'p12-pro-rev',
+  'fan-be-quiet-silent-wings-4-140mm-pwm-high-speed': 'silent-wings-4',
+  'fan-be-quiet-silent-wings-pro-4-120mm-pwm': 'silent-wings-pro-4',
+  'fan-be-quiet-pure-wings-3-120mm-pwm': 'pure-wings-3',
+  'fan-be-quiet-pure-wings-3-140mm-pwm': 'pure-wings-3',
+  'fan-be-quiet-pure-wings-3-140mm-pwm-high-speed': 'pure-wings-3',
+  'fan-lian-li-uni-fan-p28-120': 'p28',
+  'fan-lian-li-uni-fan-p28-120-3-pack': 'p28',
+  'fan-lian-li-uni-fan-tl-120-wireless-3-pack': 'tl-wireless',
+  'fan-lian-li-uni-fan-tl120-lcd-wireless-3-pack': 'tl-lcd-wireless',
+  'fan-lian-li-uni-fan-sl-wireless-120-3-pack': 'sl-wireless',
+  'fan-lian-li-uni-fan-sl-wireless-lcd-120-3-pack': 'sl-wireless-lcd',
+  'fan-phanteks-t30-120': 't30',
+  'fan-phanteks-t30-120-3-pack': 't30',
+  'fan-corsair-rs120-argb-3-pack': 'rs120',
+  'fan-corsair-rs140-max-2-pack': 'rs140-max',
+  'fan-thermalright-tl-c12c-x3-3-pack': 'tl-c12c',
+  'fan-thermalright-tl-c12c-s': 'tl-c12c-s',
+  'fan-thermalright-tl-c12-pro': 'tl-c12-pro',
 };
 
 /**

@@ -6,7 +6,9 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { FanSlot, Part } from '@pcbuilder/shared';
-import { AIO_FAN_LOOKS, FAN_LOOKS, LOOK_INFO, lookDepth, type FanLookId } from './fanLookList';
+import { hasCadModel } from './cadList';
+import { AIO_FAN_LOOKS, FAN_LOOKS, LOOK_INFO, hasFanLook, lookDepth, type FanLookId } from './fanLookList';
+import { isMeasured } from './fanMeasured';
 import { styledFan, type Registry } from './fanStyles';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
@@ -53,7 +55,7 @@ describe('fan looks', () => {
             expect(box.max.z - box.min.z, 'thickness').toBeLessThanOrEqual(d + 2);
             expect(f.rotor.children.length, "blades and hub").toBeGreaterThanOrEqual(2);
             // Fans with lights show rainbow as a moving hue gradient; unlit fans have none.
-            if (rgb === 'rainbow' && look !== 'rota-pro') expect(f.hueMaps.length, 'rainbow gradient').toBeGreaterThan(0);
+            if (rgb === 'rainbow' && !LOOK_INFO[look].unlit) expect(f.hueMaps.length, 'rainbow gradient').toBeGreaterThan(0);
             else expect(f.hueMaps.length).toBe(0);
           }
         }
@@ -74,5 +76,87 @@ describe('fan looks', () => {
       expect(size.x, look).toBeLessThanOrEqual(361);
       expect(size.y, look).toBeLessThanOrEqual(121);
     }
+  });
+
+  it('draws every catalogue fan in its own look or from its maker model', () => {
+    const plain = parts.filter((p) => p.category === 'fan' && !hasFanLook(p.slug) && !hasCadModel(p.slug)).map((p) => p.slug);
+    expect(plain).toEqual([]);
+  });
+
+  describe('measured fans', () => {
+    const measured = (Object.keys(LOOK_INFO) as FanLookId[]).filter(isMeasured);
+    const build = (look: FanLookId, rev = false) => {
+      const size = LOOK_INFO[look].sizes[0]!;
+      return { size, ...styledFan(look, size, lookDepth(look, size), slot('none'), 0, reg, undefined, rev) };
+    };
+    /** Blade vertices as [radius, angle seen from the front (counter-clockwise +), distance towards the front]. */
+    const bladePoints = (look: FanLookId, rev = false) => {
+      const f = build(look, rev);
+      f.group.updateMatrixWorld(true);
+      const blades = f.rotor.children[0] as THREE.Mesh;
+      const pos = blades.geometry.getAttribute('position');
+      const v = new THREE.Vector3();
+      return Array.from({ length: pos.count }, (_, i) => {
+        v.fromBufferAttribute(pos, i).applyMatrix4(blades.matrixWorld);
+        // The front is at -z, so x reads the other way round from there.
+        return [Math.hypot(v.x, v.y), Math.atan2(v.y, -v.x), -v.z] as const;
+      });
+    };
+    /** How many blades a circle of radius r crosses. */
+    const count = (look: FanLookId, r: number) => {
+      const N = 720;
+      const hit = new Array<boolean>(N).fill(false);
+      const pts = bladePoints(look);
+      // The row of points nearest that radius, so the blade's sweep doesn't blur the gaps.
+      const row = pts.reduce((m, [q]) => (Math.abs(q - r) < Math.abs(m - r) ? q : m), 0);
+      for (const [q, a] of pts) if (Math.abs(q - row) < 0.05) hit[Math.floor(((a + Math.PI) / (Math.PI * 2)) * N) % N] = true;
+      // One gap to each blade, going all the way round.
+      const at = hit.flatMap((h, i) => (h ? [i] : []));
+      return at.filter((x, i) => (i + 1 < at.length ? at[i + 1]! : at[0]! + N) - x > 17).length;
+    };
+
+    it('have the number of blades counted on the maker pictures', () => {
+      // Counted half way out, where the gaps are wide; the P12 Pro's 5 degree slits are too narrow for this check.
+      const want: Partial<Record<FanLookId, number>> = { p14: 5, 'p12-max': 5, 'p12-pro-rev': 5, 'silent-wings-4': 7, 'pure-wings-3': 7, 'rs140-max': 7, 'tl-c12-pro': 9 };
+      for (const [look, n] of Object.entries(want)) expect(count(look as FanLookId, LOOK_INFO[look as FanLookId].sizes[0]! * 0.3), look).toBe(n);
+    });
+
+    it('push air out of the back, and out of the front with reverse blades', () => {
+      // The fan turns counter-clockwise seen from the front, so the leading (counter-clockwise) edge is the front one.
+      const lean = (rev: boolean) => {
+        const n = 5;
+        const pts = bladePoints('p14', rev).filter(([r]) => Math.abs(r - 40) < 1.5);
+        const step = (Math.PI * 2) / n;
+        // Slope of depth against angle within one blade, summed over all of them.
+        let sum = 0;
+        for (let i = 0; i < pts.length; i++)
+          for (let j = i + 1; j < pts.length; j += 7) {
+            const da = pts[j]![1] - pts[i]![1];
+            if (Math.abs(da) > 0.05 && Math.abs(da) < step * 0.3) sum += Math.sign(da) * (pts[j]![2] - pts[i]![2]);
+          }
+        return sum;
+      };
+      expect(lean(false)).toBeGreaterThan(0);
+      expect(lean(true)).toBeLessThan(0);
+    });
+
+    it('show reverse blades without being mirrored, so names read the right way', () => {
+      for (const look of measured) expect(build(look, true).ownReverse, look).toBe(true);
+    });
+
+    it('stay light enough for a phone', () => {
+      for (const look of measured) {
+        let tris = 0;
+        let meshes = 0;
+        build(look).group.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (!m.isMesh) return;
+          meshes++;
+          tris += (m.geometry.index?.count ?? m.geometry.getAttribute('position').count) / 3;
+        });
+        expect(tris, look).toBeLessThan(24_000);
+        expect(meshes, look).toBeLessThan(16);
+      }
+    });
   });
 });

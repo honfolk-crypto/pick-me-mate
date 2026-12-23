@@ -873,7 +873,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         geo: (g) => (geos.add(g), g),
         mat: (m) => (mats.add(m), m),
         screen: fanScreenTex,
-      }, seg);
+      }, seg, !!o.rev);
       for (const t of sf.hueMaps) hueMaps.add(t);
       sf.rotor.userData.dir = 1;
       rotors.push(sf.rotor);
@@ -885,7 +885,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       xA.normalize();
       const yA = new THREE.Vector3().crossVectors(zA, xA);
       sf.group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xA, yA, zA));
-      if (o.rev) {
+      if (o.rev && !sf.ownReverse) {
         sf.group.scale.x = -1;
         sf.rotor.userData.dir = -1;
       }
