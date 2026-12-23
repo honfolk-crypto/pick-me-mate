@@ -7,9 +7,9 @@
  * Local frame: x towards the front of the case, y up, z off the CPU towards the glass, origin on the CPU's top face
  * at the middle of the socket. The head fits the catalogue's pump size (w along x, d along y, h along z).
  *
- * Memory starts about 54 mm in front of the socket's middle on an ATX board, and stands up to 44 mm tall; the rear
+ * Memory starts 48.5 mm or more in front of the socket's middle on the boards measured (moboLayouts.json), and stands up to 44 mm tall; the rear
  * I/O cover and VRM heatsinks behind it stand 14 to 24 mm. Heads wider than the pump block (a curved screen, the
- * HOLO's display box, a screen on a bracket) are laid out so nothing below 46 mm reaches past 52 mm in front, and
+ * HOLO's display box, a screen on a bracket) are laid out so nothing below 46 mm reaches past 48 mm in front, and
  * nothing behind the socket comes lower than 26 mm (16 mm close in), so they clear both. pumpStyles.test.ts holds
  * every look to that.
  */
@@ -51,7 +51,7 @@ export interface StyledPump {
 }
 
 /** Furthest forward (mm from the socket's middle) a head may reach below memory height, and that height. */
-export const RAM_CLEAR_X = 52;
+export const RAM_CLEAR_X = 48;
 export const RAM_CLEAR_Z = 46;
 
 /**
@@ -580,7 +580,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       const th = (41 * Math.PI) / 180;
       const pw = lw + 4;
       const ph = lw + 4;
-      const xc = -7;
+      const xc = -11;
       const zc = H - 2;
       const yb = -D / 2 + 8;
       const reach = pw * Math.cos(th);

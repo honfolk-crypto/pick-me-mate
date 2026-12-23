@@ -2,7 +2,8 @@
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { BOARD_SIZE, SLOT_PITCH_MM, slotFromTop, type MoboSpecs, type Part } from '@pcbuilder/shared';
+import { boardSize, SLOT_PITCH_MM, SLOT1_MM, type MoboSpecs, type Part } from '@pcbuilder/shared';
+import { moboLayoutFor } from './moboLayout';
 import { boardSlots, moboLookFor } from './moboLookList';
 import { styledMobo } from './moboStyles';
 
@@ -45,15 +46,16 @@ describe('motherboard looks', () => {
   });
 
   it('draws every board inside its own outline', () => {
-    for (const m of boards) {
-      const [w, h] = BOARD_SIZE[m.specs.ff];
+    // The rest are drawn from their measured layout: moboTraced.test.ts.
+    for (const m of boards.filter((b) => !moboLayoutFor(b))) {
+      const [w, h] = boardSize(m);
       const n = m.specs.ram ?? 4;
       const g = styledMobo(
         {
           look: moboLookFor(m), ff: m.specs.ff, w, h,
-          socket: { x: w * 0.4, y: slotFromTop(m.specs.ff) - 92, sk: m.specs.sk },
+          socket: { x: w * 0.4, y: SLOT1_MM - 92, sk: m.specs.sk },
           ram: { xs: Array.from({ length: n }, (_, i) => (m.specs.ff === 'ITX' ? w - 18 - (n - i) * 9 : w * 0.62 + i * 9)), y0: 14, y1: 14 + Math.min(133, h * 0.6) },
-          slots: boardSlots(m).slots.map((s) => ({ y: slotFromTop(m.specs.ff) + (s.pos - 1) * SLOT_PITCH_MM, size: s.size })),
+          slots: boardSlots(m).slots.map((s) => ({ y: SLOT1_MM + (s.pos - 1) * SLOT_PITCH_MM, size: s.size })),
           m2: m.specs.m2 ?? 2, sata: boardSlots(m).sata, ssd: true, cpu: true,
         },
         { geo: (x) => x, mat: (p) => new THREE.MeshStandardMaterial(p), tex: (t) => t, light: () => new THREE.MeshStandardMaterial() },

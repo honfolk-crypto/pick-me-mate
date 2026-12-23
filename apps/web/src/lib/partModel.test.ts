@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { BOARD_SIZE, colourBase, type FormFactor, type Part } from '@pcbuilder/shared';
+import { boardSize, colourBase, type FormFactor, type Part } from '@pcbuilder/shared';
 import { IN_3D } from './cadList';
 
 // The models paint a few textures on canvases; tests run without a DOM, so give them a canvas that draws nothing.
@@ -54,7 +54,7 @@ describe('a part on its own in 3D', () => {
   it('power supplies and boards have their real outline', () => {
     for (const p of of('psu')) expect(Math.abs(size(p)[0] - p.specs.len), p.slug).toBeLessThan(8);
     for (const p of of('mobo')) {
-      const [bw, bh] = BOARD_SIZE[p.specs.ff as FormFactor];
+      const [bw, bh] = boardSize(p);
       const [w, h] = size(p);
       expect(Math.abs(w - bw), `${p.slug} width`).toBeLessThan(12);
       expect(Math.abs(h - bh), `${p.slug} height`).toBeLessThan(12);

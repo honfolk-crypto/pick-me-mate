@@ -6,6 +6,7 @@ import { api, ApiError, type AiStatus } from '../api';
 import type { SceneInput } from '../lib/renderSvg';
 import { buildPcModel, caseLook, describeBuild, type PcModel, type Scene3dOptions } from '../lib/scene3d';
 import { cadFanForSize } from '../lib/cadList';
+import { loadBoardPhoto, needsBoardPhoto } from '../lib/boardPhotos';
 import { loadCadModel, needsCadLoad } from '../lib/cadModels';
 import { createStage, driftLights, hasMovingLights, type Stage3d } from '../lib/stage3d';
 import { studioReference, type PhotoLook } from '../lib/studioShot';
@@ -223,6 +224,18 @@ export default function Viewer3D({ scene, below }: Props) {
       live = false;
     };
   }, [cadKey]);
+  // The same for the photo the motherboard wears.
+  const mobo = scene.mobo;
+  useEffect(() => {
+    if (!needsBoardPhoto(mobo)) return;
+    let live = true;
+    loadBoardPhoto(mobo).then((p) => {
+      if (p && live) setCadReady((n) => n + 1);
+    });
+    return () => {
+      live = false;
+    };
+  }, [mobo]);
 
   // Rebuild the model when the build changes.
   useEffect(() => {
