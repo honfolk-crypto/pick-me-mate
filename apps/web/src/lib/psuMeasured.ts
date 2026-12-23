@@ -1407,9 +1407,17 @@ export function measuredPsu(look: MeasuredPsuId, c: { len: number; h: number; w:
   k.acSocket(ac, s.ac.socket, s.ac.ears);
   // The fan is out of the light behind the lowest rows of holes.
   const low: Rect = s.ac.fan === 'fan-up' ? [1, 1, w - 1, 29] : [1, h - 29, w - 1, h - 1];
-  k.flat(ac, [low[0], low[1], s.ac.socket[0] + 2, low[3]], -4, p.dark);
-  k.flat(ac, [s.ac.socket[2] - 2, low[1], low[2], low[3]], -4, p.dark);
-  k.flat(ac, s.ac.fan === 'fan-up' ? [s.ac.socket[0], 1, s.ac.socket[2], s.ac.socket[1] + 2] : [s.ac.socket[0], s.ac.socket[3] - 2, s.ac.socket[2], h - 1], -4, p.dark);
+  const [su0, sv0, su1, sv1] = s.ac.socket;
+  const shade = ([a, b, c, d]: Rect) => {
+    if (d - b < 1) return;
+    k.flat(ac, [a, b, c, d], -4, p.dark);
+    const inner = s.ac.fan === 'fan-up' ? d : b;
+    k.box(ac, [a, inner - 0.5, c, inner + 0.5], -12.5, -4, p.dark);
+  };
+  shade([low[0], low[1], su0 + 2, low[3]]);
+  shade([su1 - 2, low[1], low[2], low[3]]);
+  shade(s.ac.fan === 'fan-up' ? [su0, 1, su1, Math.min(29, sv0 + 2)] : [su0, Math.max(h - 29, sv1 - 2), su1, h - 1]);
+  for (const u of [su0 + 1.5, su1 - 1.5]) k.box(ac, [u - 0.5, low[1], u + 0.5, low[3]], -12.5, -4, p.dark);
   k.rocker(ac, s.ac.sw, s.ac.swColour ? k.paint(s.ac.swColour) : undefined);
   if (s.ac.ink) k.print('ac-ink', ac, end, s.ac.ink);
   s.ac.more?.(k, ac);
