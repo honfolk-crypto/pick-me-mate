@@ -103,15 +103,6 @@ const KNOWN: string[] = [
   'case-phanteks-eclipse-g360a front radiator: fans (top)',
   'case-phanteks-eclipse-g360a top radiator: fans (front)',
   /*
-   * A bottom radiator in the CH780 and NV7 is drawn 26 to 31 mm into a power supply shroud these cases don't have: the
-   * power supply is in the rear chamber and the bottom fans sit on the floor, but the rear chamber is drawn too
-   * shallow to hold it, so the model puts it under a shroud. Needs each case's measured rear-chamber depth.
-   */
-  'case-deepcool-ch780 bottom radiator: psu',
-  'case-deepcool-ch780 bottom radiator: shroud',
-  'case-phanteks-nv7 bottom radiator: psu',
-  'case-phanteks-nv7 bottom radiator: shroud',
-  /*
    * Odd one: a rear 240 beside the card (O11 Vision). It needs a look at whether the checks or the model are wrong.
    */
   'case-lian-li-o11-vision rear radiator: gpu',

@@ -72,6 +72,8 @@ import { gpuBracket, styledGpu, type GpuRegistry } from './gpuStyles';
 import { caseLookFor } from './caseLookList';
 import type { CaseLayout } from './caseParts';
 import { styledCase } from './caseStyles';
+import { CaseKit, type CaseMats, type CaseRegistry, type Rect as FlatRect } from './caseKit';
+import { fanMount, insides, plainShroud, sheet, type FanRow, type PsuBay } from './caseInside';
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
 import { boardPhoto } from './boardPhotos';
@@ -109,8 +111,6 @@ export interface PcModel {
    */
   arrows?: THREE.Object3D[];
   arrowMat?: THREE.MeshStandardMaterial;
-  /** The top panel (and its vents), which the viewer hides when looking straight down so the parts under it show. */
-  lid?: THREE.Object3D[];
   /** Overall size in mm: [depth, height, width]. */
   size: [number, number, number];
   dispose: () => void;
@@ -318,10 +318,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   };
 
   /** A case without a look of its own: its panels, colour and corners from the catalogue's general look. */
+  /** How far the front glass corner is cut back. */
+  const cut = LK.fr === 'glass' && LK.cn === 'angle' ? 45 : LK.fr === 'glass' && LK.cn === 'curve' ? 38 : 0;
+  const corner = { cut, steps: LK.cn === 'curve' ? 4 : 1 };
   const plainCase = () => {
     // Where the front meets the glass side. 'pano' drops the corner pillar; 'angle' and 'curve' cut the corner back.
     const glassFront = LK.fr === 'glass';
-    const cut = glassFront && LK.cn === 'angle' ? 45 : glassFront && LK.cn === 'curve' ? 38 : 0;
     const pillar = !(glassFront && LK.cn);
     const frameTrim = LK.trim ? wood : shell;
     const band = LK.base ?? 0;
@@ -427,30 +429,31 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       if (!atFront || pillar) box(x, x + R, R, H - R, W - R, W, atFront ? frameTrim : shell);
       for (const [y0, y1] of [[0, R], [H - R, H]] as const) box(x, x + R, y0, y1, R, W - R - cut, atFront ? frameTrim : shell);
     }
-    // Far side panel, bottom, motherboard tray
-    box(R, D - R, R, H - R, 0, t, LK.bk === 'mesh' ? perfFor(D, H) : shell);
-    box(R, D - R, H - t, H, R, W - R, shell);
     // The tray stops short of a graphics card standing upright on the shroud at the front (SUP 01), which has the full
     // width of the case to itself.
     const upright = C.gm?.find((m) => m.kind === 'upright');
     // It also stops at a side bracket beside the board, which is set into it.
     const trayBracket = C.zones.filter((z) => z.tray).map((z) => z.x - 4);
     const trayEnd = Math.min(upright?.x !== undefined && upright.y !== undefined && upright.y <= H - 96 ? upright.x - 6 : D - R, ...trayBracket);
-    box(R, trayEnd, R, H - R, trayZ - 2, trayZ, inner);
 
     // Top panel
     const topM = LK.tp === 'glass' ? glass : LK.tp === 'solid' ? shell : perf;
-    const top = box(R, D - R, 0, t, R, W - R, topM);
+    const top = cut ? new THREE.Group() : box(R, D - R, 0, t, R, W - R, topM);
+    if (cut) {
+      // Its corner follows the glass.
+      const o = sheet(plainKit!, [R, R, D - R, W - R], corner);
+      if (topM === perf) plainKit!.mesh('top', o, -0.5, { k: 'round', p: 9 / Math.SQRT2, open: 0.55 });
+      else plainKit!.plate('top', o, -t, 0, topM);
+      plainKit!.flush(top);
+      group.add(top);
+    }
     top.castShadow = LK.tp === 'solid';
-    const lid: THREE.Object3D[] = [top];
+    dustFilter(top);
     if (LK.tp === 'solid') {
       // Closed tops still breathe: a vent slot along each long edge.
-      lid.push(box(R + 20, D - R - 20, -0.5, t + 0.5, R + 4, R + 14, perfFor(D, 10)));
-      lid.push(box(R + 20, D - R - 20, -0.5, t + 0.5, W - R - 14, W - R - 4, perfFor(D, 10)));
+      box(R + 20, D - R - 20, -0.5, t + 0.5, R + 4, R + 14, perfFor(D, 10));
+      box(R + 20, D - R - 20, -0.5, t + 0.5, W - R - 14, W - R - 4, perfFor(D, 10));
     }
-    // Rear: perforated around the slots, as on nearly every case.
-    box(0, t, R, H - R, R, W - R, perfFor(W, H));
-
     // Front panel
     const fz0 = R;
     const fz1 = W - R - cut;
@@ -459,8 +462,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     if (LK.face) {
       drawFace(LK.face, fy1);
     } else if (LK.fr === 'glass') {
-      const f = box(D - t, D, R, fy1, fz0, fz1 + (pillar ? 0 : R), glass);
+      // The glass covers the main chamber; steel closes the space behind the tray, its cables and side fans.
+      const gz0 = Math.max(fz0, trayZ - 2);
+      const f = box(D - t, D, R, fy1, gz0, fz1 + (pillar ? 0 : R), glass);
       f.castShadow = false;
+      if (gz0 > fz0) box(D - t, D, R, fy1, fz0, gz0, shell);
     } else if (LK.fr === 'solid') {
       // A closed panel standing a little proud, with intake slots down its edges when it has them.
       const g = LK.gap ? 12 : 0;
@@ -551,22 +557,42 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       box(R, D, H - R - 6, H - R - 2, W - 1, W + 1, glow('#ff2d95', 'rainbow'));
       box(D - 1, D + 1, H - R - 6, H - R - 2, R, W - R, glow('#ff2d95', 'rainbow'));
     }
-    // Rear expansion-slot covers
-    for (let i = 0; i < 7; i++) box(0.5, t + 1, SLOT1_MM + C.bd.y - 8 + i * SLOT_PITCH_MM, SLOT1_MM + C.bd.y + 6 + i * SLOT_PITCH_MM, midZ - 55, midZ + 15, inner);
     // Feet
     for (const x of [30, D - 60]) for (const z of [20, W - 50]) box(x, x + 30, H, H + 10, z, z + 30, mat({ color: '#0b0c10', roughness: 0.9 }));
-    return lid;
+    // Tray, back, far side and floor, with the openings and the power supply bay every case has.
+    plainAt = { ...caseLayout(), trayEnd };
+    insides(plainKit!, plainAt, {
+      slots: C.ff.some((q) => q === 'ATX' || q === 'EATX') ? 7 : C.ff.includes('mATX') ? 5 : 2,
+      zones: C.zones,
+      rearMore: rearRest(),
+      meshFar: LK.bk === 'mesh',
+      bay: psuBay(),
+      corner,
+      floorFans: floorRows(),
+    });
+    plainKit!.flush();
+    group.add(plainKit!.group);
   };
 
   const ownLook = caseLookFor(cp.slug);
-  const lid: THREE.Object3D[] = ownLook ? ownCase(ownLook) : plainCase();
+  const reg: CaseRegistry = { geo: (g) => (geos.add(g), g), mat: (m) => (mats.add(m), m), tex: (x) => (textures.add(x), x) };
+  const shellSize = { D, H, W, trayZ, floor: B, rx };
+  /** For a case without a look of its own: its inside is drawn with the same tools (caseInside.ts). */
+  const plainKit = ownLook ? null : new CaseKit(shellSize, caseMats(), reg);
+  let plainAt = null as CaseLayout | null;
+  if (ownLook) ownCase(ownLook);
+  else plainCase();
   mark('case');
 
   // ----- PSU shroud and power supply -----
   const W_ = s.psu;
   const bl = C.psu.len;
   const vCard = itx && !!s.gpu && effectiveGpuMount(cp, s.gpuMount) === 'vertical';
-  if (shrouded && !ownLook) box(R, shroudEnd(C), shroudTop(C), B - t, trayZ, W - t - 2, shell);
+  if (plainKit && plainAt?.shroud) {
+    const cover = new THREE.Group();
+    plainShroud(plainKit, plainAt, floorRows(), cover);
+    group.add(cover);
+  }
   mark('shroud');
   if (W_) {
     const atx = W_.specs.ff === 'ATX';
@@ -628,8 +654,29 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   mark('psu');
 
 
-  /** A case drawn in its own look (caseStyles.ts), its openings lined up with this build's parts. */
-  function ownCase(look: NonNullable<ReturnType<typeof caseLookFor>>): THREE.Object3D[] {
+  /**
+   * The dust filter under a perforated top: from above the roof reads as a panel with dark holes, with the fans only
+   * faintly behind it, instead of a window into the case.
+   */
+  function dustFilter(top: THREE.Object3D) {
+    const m = new THREE.MeshBasicMaterial({ color: '#07080a', transparent: true, opacity: 0.8, side: THREE.DoubleSide });
+    mats.add(m);
+    const sheets: THREE.Mesh[] = [];
+    top.traverse((o) => {
+      const q = o as THREE.Mesh;
+      if (q.isMesh && (q.material as THREE.MeshStandardMaterial).alphaMap) sheets.push(q);
+    });
+    for (const q of sheets) {
+      const f = new THREE.Mesh(q.geometry, m);
+      f.position.y = -0.5;
+      // Before the perforated sheet itself, so the sheet blends over it.
+      f.renderOrder = -1;
+      q.add(f);
+    }
+  }
+
+  /** Where this build's parts sit, for the openings of the case round them. */
+  function caseLayout(): CaseLayout {
     const { zones, bd } = C;
     const rz0 = zones.find((z) => z.ax === 'v' && z.inw[0] > 0);
     const rs = rz0 ? Math.max(...Object.keys(rz0.opts).map(Number)) : 0;
@@ -642,7 +689,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const th0 = C.psu.at === 'side' ? 10 : Math.max(3, (trayZ - ph) / 2);
     const cardAt = s.gpu && effectiveGpuMount(cp, s.gpuMount);
     const first = (s.mobo?.specs.pcie ?? 1) - 1;
-    const L: CaseLayout = {
+    return {
       // Openings are placed from an ATX board's top edge; a Mini-ITX case gives its own board's.
       bd: bd,
       boardZ,
@@ -654,36 +701,78 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       trayEnd: Math.min(D - R, ...zones.filter((z) => z.tray).map((z) => z.x - 4)),
       shroud: shrouded ? { x1: shroudEnd(C), y: shroudTop(C) } : null,
     };
+  }
+
+  function caseMats(): CaseMats {
     const std = (q: THREE.MeshStandardMaterialParameters) => mat(q);
     const tone = (dl: number) => new THREE.Color(shellCol).offsetHSL(0, -0.08, dl);
+    return {
+      shell,
+      trim: std({ color: white ? tone(0).multiplyScalar(0.74) : tone(0.008), metalness: 0.1, roughness: 0.55 }),
+      inner,
+      dark: std({ color: '#0d0e11', metalness: 0.2, roughness: 0.7 }),
+      rubber: std({ color: white ? '#3a3c41' : '#08090a', roughness: 0.95 }),
+      glass,
+      frit: std({ color: white ? shellCol : '#08090b', roughness: 0.35, metalness: 0.1 }),
+      metal: std({ color: '#a9aeb6', metalness: 0.85, roughness: 0.3 }),
+      logo: std({ color: white ? '#8b9098' : '#c4c8cf', metalness: 0.4, roughness: 0.4 }),
+      lamp: std({ color: '#2f7de0', roughness: 0.5 }),
+      accent: std({ color: '#ece81a', roughness: 0.5 }),
+      wood,
+    };
+  }
+
+  /** The power supply behind the tray: its place there, for the bay round it. A longer one than usual gets a longer bay. */
+  function psuBay(): PsuBay | null {
+    if (!((dual && !shrouded) || C.psu.at === 'side')) return null;
+    const small = !!s.psu && s.psu.specs.ff !== 'ATX';
+    const [ph, pw] = small ? [64, 125] : [86, 150];
+    const z0 = C.psu.at === 'side' ? 10 : Math.max(3, (trayZ - ph) / 2);
+    const y0 = C.psu.y ?? B - 9 - pw;
+    return { x0: rx + 7, x1: rx + 9 + Math.max(s.psu?.specs.len ?? 0, Math.min(C.psu.len, 160)), y0, y1: y0 + pw, front: z0 + ph };
+  }
+
+  /** Rear fans after the first [z0, y0, z1, y1]: the back's own vent covers that one. */
+  function rearRest(): FlatRect[] {
+    const z = C.zones.find((q) => q.ax === 'v' && q.inw[0] > 0);
+    const zs = z && s.fans[z.id];
+    if (!z || !zs || zs.slots.length < 2) return [];
+    const c = Math.min(W - t - zs.size / 2 - 2, Math.max(trayZ + zs.size / 2 + 2, z.cz ?? midZ));
+    const h = zs.size / 2 - 4;
+    return zs.slots.slice(1).map((_, i) => {
+      const g = slotRect(z, zs.size, i + 1, zs.slots.length, zs.shift);
+      return [c - h, g.y + 4, c + h, g.y + zs.size - 4];
+    });
+  }
+
+  /** Fan rows on the floor or the shroud, seen from above [x0, z0, x1, z1], for the vents under them. */
+  function floorRows(): FlatRect[] {
+    return C.zones.flatMap((z) => {
+      const zs = s.fans[z.id];
+      if (!zs || z.ax !== 'h' || z.inw[1] >= 0) return [];
+      const c = Math.min(W - t - zs.size / 2 - 2, Math.max(trayZ + zs.size / 2 + 2, z.cz ?? midZ));
+      const xs = zs.slots.map((_, i) => slotRect(z, zs.size, i, zs.slots.length, zs.shift).x);
+      return [[Math.min(...xs) + 4, c - zs.size / 2 + 4, Math.max(...xs) + zs.size - 4, c + zs.size / 2 - 4] as FlatRect];
+    });
+  }
+
+  /** A case drawn in its own look (caseStyles.ts), its openings lined up with this build's parts. */
+  function ownCase(look: NonNullable<ReturnType<typeof caseLookFor>>) {
     // White paint a shade down, or the studio light burns out its vents, seams and corners.
     if (white) shell.color.multiplyScalar(0.8);
     const st = styledCase(
       look,
-      { D, H, W, trayZ, floor: B, rx },
-      L,
+      shellSize,
+      caseLayout(),
       { white, side: sidePanel, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), light: () => glow('#ff2d95', 'rainbow') },
-      {
-        shell,
-        trim: std({ color: white ? tone(0).multiplyScalar(0.74) : tone(0.008), metalness: 0.1, roughness: 0.55 }),
-        inner,
-        dark: std({ color: '#0d0e11', metalness: 0.2, roughness: 0.7 }),
-        rubber: std({ color: white ? '#3a3c41' : '#08090a', roughness: 0.95 }),
-        glass,
-        frit: std({ color: white ? shellCol : '#08090b', roughness: 0.35, metalness: 0.1 }),
-        metal: std({ color: '#a9aeb6', metalness: 0.85, roughness: 0.3 }),
-        logo: std({ color: white ? '#8b9098' : '#c4c8cf', metalness: 0.4, roughness: 0.4 }),
-        lamp: std({ color: '#2f7de0', roughness: 0.5 }),
-        accent: std({ color: '#ece81a', roughness: 0.5 }),
-        wood,
-      },
-      { geo: (g) => (geos.add(g), g), mat: (m) => (mats.add(m), m), tex: (x) => (textures.add(x), x) },
+      caseMats(),
+      reg,
     );
     group.add(st.body, st.lid);
+    dustFilter(st.lid);
     mark('case');
     if (st.shroud) group.add(st.shroud);
     mark('shroud');
-    return [st.lid];
   }
 
   // ----- motherboard and what sits on it -----
@@ -1198,22 +1287,31 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     }
   }
 
+  /** Centre (case mm) of a position's fan i. */
+  const fanSpot = (z: Zone, i: number) => {
+    const zs = s.fans[z.id]!;
+    const off = z === rz ? radFanOffset(z, radT) : { dx: 0, dy: 0 };
+    const withRad = z === rz && i < radCount;
+    const g = slotRect(z, zs.size, i, zs.slots.length, zs.shift);
+    // Slid along the rail to clear the radiator (see radSlide), and up onto the shroud (see lift).
+    const along = withRad ? radSlide : z === rz ? 0 : (rowSlide[z.id] ?? 0);
+    const { d } = slotFan(z, i);
+    const ts = thickShift(z, d);
+    const back45 = withRad ? (radT + 1) * Math.SQRT1_2 : 0;
+    const cx = z.turn ? z.turn.x - back45 : g.x + g.w / 2 + (withRad ? off.dx : 0) + (alongX(z) ? along : 0) + (z.ax === 'v' ? Math.sign(z.inw[0]) * ts : 0);
+    const cy = g.y + g.h / 2 + (withRad ? off.dy : 0) + (alongX(z) ? 0 : along) - lift(z) + (z.ax === 'h' ? Math.sign(z.inw[1]) * ts : 0);
+    const cz = z.turn ? z.turn.z + back45 : fanZ(z, zs.size, withRad, d);
+    return { x: cx, y: cy, z: cz };
+  };
+
   for (const z of C.zones) {
     const zs = s.fans[z.id];
     if (!zs || hidden(z)) continue;
-    const off = z === rz ? radFanOffset(z, radT) : { dx: 0, dy: 0 };
     zs.slots.forEach((f, i) => {
       if (!f.on) return;
       const withRad = z === rz && i < radCount;
-      const g = slotRect(z, zs.size, i, zs.slots.length, zs.shift);
-      // Slid along the rail to clear the radiator (see radSlide), and up onto the shroud (see lift).
-      const along = withRad ? radSlide : z === rz ? 0 : (rowSlide[z.id] ?? 0);
       const { cad, look, seg, d } = slotFan(z, i);
-      const ts = thickShift(z, d);
-      const back45 = withRad ? (radT + 1) * Math.SQRT1_2 : 0;
-      const cx = z.turn ? z.turn.x - back45 : g.x + g.w / 2 + (withRad ? off.dx : 0) + (alongX(z) ? along : 0) + (z.ax === 'v' ? Math.sign(z.inw[0]) * ts : 0);
-      const cy = g.y + g.h / 2 + (withRad ? off.dy : 0) + (alongX(z) ? 0 : along) - lift(z) + (z.ax === 'h' ? Math.sign(z.inw[1]) * ts : 0);
-      const cz = z.turn ? z.turn.z + back45 : fanZ(z, zs.size, withRad, d);
+      const { x: cx, y: cy, z: cz } = fanSpot(z, i);
       const inward = inwardOf(z);
       // Air goes inward for intake, outward for exhaust.
       const flow = zs.dir === 'in' ? inward.clone() : inward.clone().negate();
@@ -1235,6 +1333,19 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   }
 
   mark('fans');
+  // What each row is screwed to, in cases without a look of their own.
+  if (plainKit && plainAt) {
+    for (const z of C.zones) {
+      const zs = s.fans[z.id];
+      if (!zs || hidden(z)) continue;
+      const spots = zs.slots.map((f, i) => ({ ...fanSpot(z, i), on: f.on }));
+      fanMount(plainKit, plainAt, { z, spots, size: zs.size, d: Math.max(...zs.slots.map((_, i) => slotFan(z, i).d)), rad: z === rz && L?.specs.r ? radGeom(z, radSlide).ext[0]! : null }, corner);
+    }
+    const mounts = new THREE.Group();
+    plainKit.flush(mounts);
+    group.add(mounts);
+    mark('case');
+  }
 
   // ----- radiator -----
   /** Where the radiator's core and end tanks are drawn, and where the tubes leave it. */
@@ -1719,7 +1830,6 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     hueMaps: [...hueMaps],
     arrows,
     arrowMat: arrowM,
-    lid,
     size: [D, C.ft === undefined ? H + 10 : H, W],
     dispose: () => {
       geos.forEach((g) => g.dispose());

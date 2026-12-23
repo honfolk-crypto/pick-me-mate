@@ -5234,7 +5234,8 @@
     ],
     "len": 210,
     "sfx": 1,
-    "pos": "right-hand chamber, behind the motherboard tray"
+    "pos": "right-hand chamber, behind the motherboard tray",
+    "y": 114
    },
    "lay": "dual",
    "bd": {
@@ -5404,7 +5405,8 @@
     ],
     "len": 210,
     "sfx": 1,
-    "pos": "right-hand chamber, behind the motherboard tray"
+    "pos": "right-hand chamber, behind the motherboard tray",
+    "y": 114
    },
    "lay": "dual",
    "bd": {
@@ -8826,7 +8828,8 @@
     ],
     "len": 185,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 230
    },
    "lay": "dual",
    "bd": {
@@ -8994,7 +8997,8 @@
     ],
     "len": 185,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 230
    },
    "lay": "dual",
    "bd": {
@@ -9162,7 +9166,8 @@
     ],
     "len": 185,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 230
    },
    "lay": "dual",
    "bd": {
@@ -12934,10 +12939,10 @@
     "sfx": 1,
     "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 56
    },
    "zones": [
     {
@@ -12988,7 +12993,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 65,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13047,7 +13052,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 21,
+   "sh": 375
   }
  },
  {
@@ -13077,10 +13084,10 @@
     "sfx": 1,
     "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 56
    },
    "zones": [
     {
@@ -13131,7 +13138,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 65,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13190,7 +13197,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 21,
+   "sh": 375
   }
  },
  {
@@ -14374,7 +14383,8 @@
      "ATX"
     ],
     "len": 190,
-    "pos": "rear chamber, with two mounting positions"
+    "pos": "rear chamber, with two mounting positions",
+    "y": 244
    },
    "lay": "dual",
    "bd": {
@@ -14529,7 +14539,8 @@
      "ATX"
     ],
     "len": 190,
-    "pos": "rear chamber, with two mounting positions"
+    "pos": "rear chamber, with two mounting positions",
+    "y": 244
    },
    "lay": "dual",
    "bd": {
@@ -15006,7 +15017,8 @@
     ],
     "len": 232,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 236
    },
    "lay": "dual",
    "bd": {
@@ -15148,7 +15160,8 @@
     ],
     "len": 232,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 236
    },
    "lay": "dual",
    "bd": {
@@ -17566,12 +17579,12 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "Not stated on the spec page"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 51
    },
    "zones": [
     {
@@ -17644,7 +17657,7 @@
      "label": "Bottom",
      "ax": "h",
      "x": 60,
-     "y": 458,
+     "y": 343,
      "w": 376,
      "h": 25,
      "from": "f",
@@ -17696,7 +17709,9 @@
     ],
     "tp": "mesh",
     "ref": "Lian Li product page: 4 mm glass front and side"
-   }
+   },
+   "tz": 29,
+   "sh": 368
   },
   "image": "/parts/maker/case-lian-li-vector-v100r.webp"
  },
@@ -17725,12 +17740,12 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "Not stated on the spec page"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 51
    },
    "zones": [
     {
@@ -17803,7 +17818,7 @@
      "label": "Bottom",
      "ax": "h",
      "x": 60,
-     "y": 458,
+     "y": 343,
      "w": 376,
      "h": 25,
      "from": "f",
@@ -17855,7 +17870,9 @@
     ],
     "tp": "mesh",
     "ref": "Lian Li product page: 4 mm glass front and side"
-   }
+   },
+   "tz": 29,
+   "sh": 368
   },
   "image": "/parts/maker/case-lian-li-vector-v100r-white.webp"
  },
@@ -18236,12 +18253,12 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "Not stated on the spec page"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 61
    },
    "zones": [
     {
@@ -18308,7 +18325,7 @@
      "label": "Bottom",
      "ax": "h",
      "x": 60,
-     "y": 417,
+     "y": 310,
      "w": 366,
      "h": 25,
      "from": "f",
@@ -18350,7 +18367,8 @@
     ],
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
-   }
+   },
+   "sh": 335
   },
   "image": "/parts/maker/case-lian-li-vector-v100-mini.webp"
  },
@@ -18377,12 +18395,12 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "Not stated on the spec page"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 61
    },
    "zones": [
     {
@@ -18449,7 +18467,7 @@
      "label": "Bottom",
      "ax": "h",
      "x": 60,
-     "y": 417,
+     "y": 310,
      "w": 366,
      "h": 25,
      "from": "f",
@@ -18491,7 +18509,8 @@
     ],
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
-   }
+   },
+   "sh": 335
   }
  },
  {
@@ -18518,12 +18537,12 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "Not stated on the spec page"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 61
    },
    "zones": [
     {
@@ -18590,7 +18609,7 @@
      "label": "Bottom",
      "ax": "h",
      "x": 60,
-     "y": 417,
+     "y": 310,
      "w": 366,
      "h": 25,
      "from": "f",
@@ -18643,7 +18662,8 @@
     ],
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
-   }
+   },
+   "sh": 335
   },
   "image": "/parts/maker/case-lian-li-vector-v100r-mini.webp"
  },
@@ -18670,12 +18690,12 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "Not stated on the spec page"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 61
    },
    "zones": [
     {
@@ -18742,7 +18762,7 @@
      "label": "Bottom",
      "ax": "h",
      "x": 60,
-     "y": 417,
+     "y": 310,
      "w": 366,
      "h": 25,
      "from": "f",
@@ -18795,7 +18815,8 @@
     ],
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
-   }
+   },
+   "sh": 335
   }
  },
  {
@@ -39725,7 +39746,8 @@
     "cn": "angle",
     "ref": "maker product page photos"
    },
-   "tz": 39
+   "tz": 39,
+   "sx": 396
   },
   "image": "/parts/maker/case-hyte-y40.webp"
  },
@@ -39896,7 +39918,8 @@
     "cn": "angle",
     "ref": "maker product page photos"
    },
-   "tz": 39
+   "tz": 39,
+   "sx": 396
   },
   "image": "/parts/maker/case-hyte-y40-snow-white.webp"
  },
@@ -40067,7 +40090,8 @@
     "cn": "angle",
     "ref": "maker product page photos"
    },
-   "tz": 39
+   "tz": 39,
+   "sx": 396
   },
   "image": "/parts/maker/case-hyte-y40-red.webp"
  },
@@ -40097,7 +40121,8 @@
      "ATX"
     ],
     "len": 225,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 222
    },
    "lay": "dual",
    "bd": {
@@ -40260,7 +40285,8 @@
      "ATX"
     ],
     "len": 225,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 222
    },
    "lay": "dual",
    "bd": {
@@ -40424,12 +40450,14 @@
      "ATX"
     ],
     "len": 255,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "top rear, behind the motherboard tray",
+    "at": "side",
+    "y": 20
    },
    "lay": "dual",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 180
    },
    "zones": [
     {
@@ -40437,7 +40465,7 @@
      "label": "Side (beside the motherboard)",
      "ax": "fv",
      "x": 400,
-     "y": 26,
+     "y": 50,
      "from": "t",
      "inw": [
       0,
@@ -40478,7 +40506,8 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 166
     },
     {
      "id": "rear",
@@ -40589,12 +40618,14 @@
      "ATX"
     ],
     "len": 255,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "top rear, behind the motherboard tray",
+    "at": "side",
+    "y": 20
    },
    "lay": "dual",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 180
    },
    "zones": [
     {
@@ -40602,7 +40633,7 @@
      "label": "Side (beside the motherboard)",
      "ax": "fv",
      "x": 400,
-     "y": 26,
+     "y": 50,
      "from": "t",
      "inw": [
       0,
@@ -40643,7 +40674,8 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 166
     },
     {
      "id": "rear",
@@ -42929,7 +42961,8 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 70
    },
    "lay": "dual",
    "bd": {
@@ -43075,7 +43108,8 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 70
    },
    "lay": "dual",
    "bd": {
@@ -43221,7 +43255,8 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 100
    },
    "lay": "dual",
    "bd": {
@@ -43393,7 +43428,8 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 100
    },
    "lay": "dual",
    "bd": {
@@ -43546,7 +43582,7 @@
   "slug": "case-phanteks-evolv-x2",
   "name": "Evolv X2 Black",
   "brand": "Phanteks",
-  "type": "Dual chamber",
+  "type": "Full tower",
   "samplePriceCents": null,
   "mpn": "PH-ES524XTG_DBK01",
   "makerUrl": "https://phanteks.com/product/evolv-x2-black/",
@@ -43567,12 +43603,12 @@
      "ATX"
     ],
     "len": 250,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 96
    },
    "zones": [
     {
@@ -43601,7 +43637,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 110,
      "w": 25,
      "from": "t",
      "inw": [
@@ -43619,7 +43655,7 @@
      "label": "Bottom",
      "ax": "h",
      "x": 60,
-     "y": 561,
+     "y": 397,
      "w": 384,
      "h": 25,
      "from": "f",
@@ -43668,7 +43704,9 @@
     "tp": "solid",
     "led": "edges",
     "ref": "PC Gamer review: glass on three sides, fans hidden under the top"
-   }
+   },
+   "tz": 34,
+   "sh": 422
   },
   "image": "/parts/maker/case-phanteks-evolv-x2.webp"
  },
@@ -43677,7 +43715,7 @@
   "slug": "case-phanteks-evolv-x2-white",
   "name": "Evolv X2 White",
   "brand": "Phanteks",
-  "type": "Dual chamber",
+  "type": "Full tower",
   "samplePriceCents": null,
   "makerUrl": "https://phanteks.com/product/evolv-x2-black/",
   "specs": {
@@ -43697,12 +43735,12 @@
      "ATX"
     ],
     "len": 250,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 96
    },
    "zones": [
     {
@@ -43731,7 +43769,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 110,
      "w": 25,
      "from": "t",
      "inw": [
@@ -43749,7 +43787,7 @@
      "label": "Bottom",
      "ax": "h",
      "x": 60,
-     "y": 561,
+     "y": 397,
      "w": 384,
      "h": 25,
      "from": "f",
@@ -43798,7 +43836,9 @@
     "tp": "solid",
     "led": "edges",
     "ref": "PC Gamer review: glass on three sides, fans hidden under the top"
-   }
+   },
+   "tz": 34,
+   "sh": 422
   },
   "image": "/parts/maker/case-phanteks-evolv-x2-white.webp"
  },
@@ -43828,7 +43868,8 @@
      "ATX"
     ],
     "len": 180,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 290
    },
    "lay": "dual",
    "bd": {
@@ -43841,7 +43882,7 @@
      "label": "Side (beside the motherboard)",
      "ax": "fv",
      "x": 376,
-     "y": 26,
+     "y": 69,
      "from": "t",
      "inw": [
       0,
@@ -43962,7 +44003,8 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "HWCooling review: glass front and side, perforated top"
-   }
+   },
+   "tz": 95
   },
   "image": "/parts/maker/case-deepcool-ch780.webp"
  },
@@ -43991,7 +44033,8 @@
      "ATX"
     ],
     "len": 180,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 290
    },
    "lay": "dual",
    "bd": {
@@ -44004,7 +44047,7 @@
      "label": "Side (beside the motherboard)",
      "ax": "fv",
      "x": 376,
-     "y": 26,
+     "y": 69,
      "from": "t",
      "inw": [
       0,
@@ -44125,7 +44168,8 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "HWCooling review: glass front and side, perforated top"
-   }
+   },
+   "tz": 95
   },
   "image": "/parts/maker/case-deepcool-ch780-white.webp"
  },
@@ -44153,7 +44197,8 @@
      "ATX"
     ],
     "len": 185,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 220
    },
    "lay": "dual",
    "bd": {
@@ -44316,7 +44361,8 @@
      "ATX"
     ],
     "len": 185,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 220
    },
    "lay": "dual",
    "bd": {

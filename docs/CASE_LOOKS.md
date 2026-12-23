@@ -32,6 +32,15 @@ not in this repository or on the site.
 | `nv5-mkii` | Phanteks NV5 MkII | [Product page](https://phanteks.com/product/nv5-mk2-black/) and manual | Underside, hole size of the mesh |
 | `ap201` | ASUS Prime AP201 | [Product page](https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/) and TweakTown review photos | Inside of the glass version |
 
+## Cases without a look of their own
+
+`caseInside.ts` gives every other case (and cases added from photos) an inside from its catalogue sizes: a tray with cable
+holes, the wall, roof or deck each fan row is screwed to, a hollow power supply shroud or an upright bay behind the tray,
+and a rear panel with real openings. The holes and brackets are typical, not measured; fans, tray, shroud and power supply
+sit where the catalogue puts them. `caseInside.test.ts` checks that no fan hangs in the air and the power supply has a place.
+
+A perforated top has a dust filter drawn under it (`dustFilter` in `scene3d.ts`), and the top stays on from every angle.
+
 ## Best guesses
 
 - Undersides marked above are plain panels with the feet and filters the maker's text mentions.
