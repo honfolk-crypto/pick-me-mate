@@ -10322,20 +10322,21 @@
     ],
     "len": 240,
     "sfx": 1,
-    "pos": "right-hand chamber, mounted at the top"
+    "pos": "right-hand chamber, mounted at the top",
+    "y": 82
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 12,
+    "y": 65
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 317,
-     "y": 26,
+     "x": 306,
+     "y": 16,
      "from": "t",
      "inw": [
       0,
@@ -10358,9 +10359,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 399,
+     "x": 40,
+     "y": 7,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10378,14 +10379,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 169
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 63,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10398,15 +10400,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 215
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 373,
-     "w": 399,
+     "x": 37,
+     "y": 354,
+     "w": 366,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10421,7 +10424,8 @@
      ],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 198
     }
    ],
    "stock": [
@@ -10464,7 +10468,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 17,
+   "tz": 99
   },
   "image": "/parts/maker/case-antec-c5-argb.webp"
  },
@@ -10493,20 +10499,21 @@
     ],
     "len": 240,
     "sfx": 1,
-    "pos": "right-hand chamber, mounted at the top"
+    "pos": "right-hand chamber, mounted at the top",
+    "y": 82
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 12,
+    "y": 65
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 317,
-     "y": 26,
+     "x": 306,
+     "y": 16,
      "from": "t",
      "inw": [
       0,
@@ -10529,9 +10536,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 399,
+     "x": 40,
+     "y": 7,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10549,14 +10556,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 169
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 63,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10569,15 +10577,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 215
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 373,
-     "w": 399,
+     "x": 37,
+     "y": 354,
+     "w": 366,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10592,7 +10601,8 @@
      ],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 198
     }
    ],
    "stock": [
@@ -10635,7 +10645,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 17,
+   "tz": 99
   }
  },
  {
@@ -41421,16 +41433,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 12,
+    "y": 84
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 503,
-     "y": 26,
+     "x": 465,
+     "y": 92,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41449,15 +41461,16 @@
       280,
       360,
       420
-     ]
+     ],
+     "cz": 123
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 460,
+     "x": 30,
+     "y": 6,
+     "w": 450,
      "h": 25,
      "from": "f",
      "inw": [
@@ -41476,14 +41489,15 @@
       280,
       360,
       420
-     ]
+     ],
+     "cz": 151
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 83,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41498,15 +41512,16 @@
      "rad": [
       120,
       140
-     ]
+     ],
+     "cz": 161
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 427,
-     "w": 400,
+     "x": 33,
+     "y": 380,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -41521,7 +41536,8 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 150
     }
    ],
    "stock": [
@@ -41563,7 +41579,8 @@
     "col": [
      [
       "Black",
-      "#1a1d24"
+      "#1a1d24",
+      "#8a5d42"
      ]
     ],
     "fr": "mesh",
@@ -41572,7 +41589,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 22,
+   "sh": 405,
+   "sx": 420,
+   "tz": 32
   },
   "image": "/parts/maker/case-antec-flux-pro.webp"
  },
@@ -41583,7 +41604,7 @@
   "brand": "Antec",
   "type": "Full tower",
   "samplePriceCents": null,
-  "makerUrl": "https://www.antec.com/product/case/flux-pro",
+  "makerUrl": "https://www.antec.com/product/case/flux-pro-white",
   "specs": {
    "D": 530,
    "W": 245,
@@ -41605,16 +41626,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 12,
+    "y": 84
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 503,
-     "y": 26,
+     "x": 465,
+     "y": 92,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41633,15 +41654,16 @@
       280,
       360,
       420
-     ]
+     ],
+     "cz": 123
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 460,
+     "x": 30,
+     "y": 6,
+     "w": 450,
      "h": 25,
      "from": "f",
      "inw": [
@@ -41660,14 +41682,15 @@
       280,
       360,
       420
-     ]
+     ],
+     "cz": 151
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 83,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41682,15 +41705,16 @@
      "rad": [
       120,
       140
-     ]
+     ],
+     "cz": 161
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 427,
-     "w": 400,
+     "x": 33,
+     "y": 380,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -41705,7 +41729,8 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 150
     }
    ],
    "stock": [
@@ -41747,7 +41772,8 @@
     "col": [
      [
       "White",
-      "#e7e9ee"
+      "#e7e9ee",
+      "#c9a48a"
      ]
     ],
     "fr": "mesh",
@@ -41756,7 +41782,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 22,
+   "sh": 405,
+   "sx": 420,
+   "tz": 32
   }
  },
  {

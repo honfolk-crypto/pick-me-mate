@@ -1,6 +1,6 @@
 # Case looks
 
-Twenty-eight cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
+Thirty cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
 we list. Models are in `apps/web/src/lib/caseStyles.ts`, built with `caseKit.ts` (plates with real cut-outs, perforated
 sheets at their real hole spacing) and `caseParts.ts` (rear panel, tray, feet, ports, glass). `caseLookList.ts` says
 which case uses which look; the test is `caseStyles.test.ts`. Every other case is still drawn from its general `look`.
@@ -39,6 +39,8 @@ not in this repository or on the site.
 | `o11-evo-xl` | Lian Li O11 Dynamic EVO XL | [Product page](https://lian-li.com/product/o11-dynamic-evo-xl/), manual and Lian Li's CAD file | Which way the drive cages behind the tray sit when shipped |
 | `o11-evo-rgb` | Lian Li O11 Dynamic EVO RGB | [Product page](https://lian-li.com/product/o11d-evo-rgb/), manual and Lian Li's CAD file | Outside of the right panel |
 | `o11-air-mini` | Lian Li O11 Air Mini | [Product page](https://lian-li.com/product/o11-air-mini/), manual and photos | Back (slots, fan vent and the board's rear edge, from an angled photo) |
+| `c5` | Antec C5 ARGB | [Product page](https://antec.com/product/case/c5) and manual | How far the board's rear edge is from the back |
+| `flux-pro` | Antec Flux Pro | Product pages for [black](https://www.antec.com/product/case/flux-pro) and [white](https://www.antec.com/product/case/flux-pro-white), and manual | Order of the small buttons on top, where the shroud ends for a front radiator |
 
 ## Best guesses
 
