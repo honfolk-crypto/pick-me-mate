@@ -2,12 +2,12 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { setCoverCandidate } from '../lib/coverPhoto';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { api, ApiError, type AiStatus } from '../api';
 import type { SceneInput } from '../lib/renderSvg';
 import { buildPcModel, caseLook, describeBuild, type PcModel, type Scene3dOptions } from '../lib/scene3d';
 import { cadFanForSize } from '../lib/cadList';
 import { loadCadModel, needsCadLoad } from '../lib/cadModels';
+import { createStage, driftLights, hasMovingLights, type Stage3d } from '../lib/stage3d';
 import { studioReference, type PhotoLook } from '../lib/studioShot';
 
 type View = 'three-quarter' | 'glass' | 'front' | 'back' | 'top' | 'other-side';
@@ -84,51 +84,14 @@ export default function Viewer3D({ scene, below }: Props) {
   useEffect(() => {
     const el = host.current;
     if (!el) return;
-    let renderer: THREE.WebGLRenderer;
+    let stage: Stage3d;
     try {
-      // No preserveDrawingBuffer: every picture is read straight after its own render() call, and keeping the
-      // buffer costs a copy per frame on phone GPUs.
-      renderer = new THREE.WebGLRenderer({ antialias: true });
+      stage = createStage(el);
     } catch {
       setFailed(true);
       return;
     }
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFShadowMap;
-    el.appendChild(renderer.domElement);
-
-    const root = new THREE.Scene();
-    root.background = new THREE.Color('#0d0f14');
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    root.environment = envTex;
-    // The room light is soft fill only, so dark parts stay dark and lit parts and RGB stand out, as in a photo.
-    root.environmentIntensity = 0.4;
-    root.add(new THREE.HemisphereLight('#dfe6ff', '#1a1c22', 0.6));
-    const key = new THREE.DirectionalLight('#ffffff', 2.2);
-    key.position.set(500, 900, 700);
-    key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048);
-    Object.assign(key.shadow.camera, { left: -500, right: 500, top: 500, bottom: -500, near: 10, far: 3000 });
-    key.shadow.bias = -0.0005;
-    root.add(key);
-    const fill = new THREE.DirectionalLight('#9fb4ff', 0.6);
-    fill.position.set(-600, 200, -400);
-    root.add(fill);
-    // Light inside the case so the parts show through the glass.
-    const inside = new THREE.PointLight('#ffffff', 2.6, 0, 0);
-    inside.name = 'inside';
-    root.add(inside);
-
-    const floorGeo = new THREE.PlaneGeometry(4000, 4000);
-    const floor = new THREE.Mesh(floorGeo, new THREE.ShadowMaterial({ opacity: 0.45 }));
-    floor.rotation.x = -Math.PI / 2;
-    floor.receiveShadow = true;
-    floor.name = 'floor';
-    root.add(floor);
+    const { renderer, root, floor } = stage;
 
     const camera = new THREE.PerspectiveCamera(32, 1, 10, 10000);
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -195,18 +158,8 @@ export default function Viewer3D({ scene, below }: Props) {
         }
         if ((c.spin && c.model.rotors.length) || (c.spin && c.model.arrows?.length && !reduceMotion.matches)) moving = true;
         // Rainbow lighting drifts slowly, so when nothing else moves 15 frames a second is plenty for it.
-        if (c.model.rainbow.length && !reduceMotion.matches && (moving || now - drawn > 66)) {
-          const hue = (now / 4000) % 1;
-          for (const m of c.model.rainbow) m.emissive.setHSL(hue, 1, 0.5);
-          moving = true;
-        }
-        // Styled fans' rainbow gradients drift along their strips and turn round their blade discs.
-        if (c.model.hueMaps?.length && !reduceMotion.matches && (moving || now - drawn > 66)) {
-          const t = now / 4000;
-          for (const m of c.model.hueMaps) {
-            if (m.userData.hue === 'turn') m.rotation = -t * Math.PI * 2;
-            else m.offset.x = -t;
-          }
+        if (hasMovingLights(c.model) && !reduceMotion.matches && (moving || now - drawn > 66)) {
+          driftLights(c.model, now);
           moving = true;
         }
       }
@@ -245,11 +198,7 @@ export default function Viewer3D({ scene, below }: Props) {
       window.removeEventListener('resize', resize);
       controls.dispose();
       ctx.current?.model?.dispose();
-      envTex.dispose();
-      pmrem.dispose();
-      floorGeo.dispose();
-      renderer.dispose();
-      renderer.domElement.remove();
+      stage.dispose();
       ctx.current = null;
     };
   }, []);

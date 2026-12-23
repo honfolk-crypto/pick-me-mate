@@ -1,48 +1,57 @@
 # Graphics card looks
 
-The 3D view draws every graphics card in its line's own look instead of a plain box: the fan side of the shroud with
-round openings and the line's trim, fans with or without an outer ring and the maker's hub, fins showing along the top
-edge between the shroud's wraps (or a closed edge), the backplate with its blow-through cut-out, the power plugs on the
-top edge, and the lights where the card has them. Sizes (length, height, thickness) and fan counts still come from each
-card's catalogue entry, from the maker's spec page.
+The 3D view draws every graphics card as the real thing in its line's own look: a shaped shroud with deep round fan
+wells, swept blades, a heatsink of separate fins with heat pipes, a slotted backplate with screws, the circuit board
+with its gold slot contacts, detailed power sockets, a slot bracket with display outputs, and the lights where the card
+has them. Sizes (length, height, thickness) and fan counts come from each card's catalogue entry, from the maker's spec
+page. A maker's height takes in the slot contacts (checked against ASUS's straight-on pictures of the TUF and Astral), so
+the shroud itself starts about 10 mm above the bottom.
 
-- Models: `apps/web/src/lib/gpuStyles.ts`. Which line each card belongs to, and what each look has:
-  `apps/web/src/lib/gpuLookList.ts` (matched on brand and name, so a new card in a known line gets its look).
-- Test: `apps/web/src/lib/gpuStyles.test.ts` (every catalogue card has a look, stays inside its size, has lights only
-  when the catalogue says it does, and gets the right power plugs for the checked cards).
-- Lights follow the catalogue's `led`: a card the catalogue lists without lighting draws none, even where its look has
-  places for lights.
+- Models: `apps/web/src/lib/gpuStyles.ts` (the card and its bracket), `gpuShrouds.ts` (each line's front: outline, panels,
+  facets, lines, light bars), `gpuShapes.ts` (shape helpers), `gpuBadges.ts` (logos on the fan hubs). Which line each card belongs to, its fans, backplate, plugs
+  and edge lights: `gpuLookList.ts` (matched on brand and name, so a new card in a known line gets its look).
+- Test: `apps/web/src/lib/gpuStyles.test.ts` (every catalogue card has a look, stays inside its size, leaves its fans open
+  to the front, stays under 60,000 triangles, has lights only when the catalogue says it does, and gets the right power
+  plugs for the checked cards).
+- Lights follow the catalogue's `led`: a card the catalogue lists without lighting shows dull lenses.
+- Fan openings must stay clear of each other: panels are cut 2.9 mm outside each opening, so keep fans 8 mm apart.
 
 ## Sources
 
-Maker spec pages give sizes, connectors and slot widths but not the look, so the look is taken from reviews that
-describe the card in words (no shop photos):
+The shape of each line's front follows the makers' own product pictures already on the site (`apps/web/public/parts/`),
+looked at by eye, so panel positions are close but not measured. Sapphire's come from the straight-on pictures on its
+own product pages, ZOTAC SOLID's from the pictures in the maker's brochure, and the Intel Limited Edition's from KitGuru's
+photos. Only ZOTAC's Twin Edge and AMP have no picture we could open: their front is a guess and their hubs are left
+plain. Other details come from reviews
+that describe the card in words:
 
 | Look | Cards | Source | Checked | Best guesses |
 | --- | --- | --- | --- | --- |
-| `fe` | NVIDIA Founders Edition | [LanOC RTX 5080 FE](https://lanoc.org/review/video-cards/nvidia-rtx-5080-founders-edition?start=2) | Dark grey cast frame, both fans on the front with rings (7 blades), fins behind each fan on the back, white V lights and backlit logo, 12V-2x6 in the middle | Shape of the centre X is drawn as a plain dark panel |
+| `fe` | NVIDIA Founders Edition | [LanOC RTX 5080 FE](https://lanoc.org/review/video-cards/nvidia-rtx-5080-founders-edition?start=2) | Dark grey cast frame, both fans on the front with rings (7 blades), fins behind each fan on the back, white V lights and backlit logo, 12V-2x6 in the middle | Exact angles of the centre X |
 | `asus-tuf` | ASUS TUF Gaming | [LanOC TUF RTX 5070 Ti](https://lanoc.org/review/video-cards/asus-tuf-gaming-rtx-5070-ti-oc?start=2), [TechPowerUp](https://techpowerup.com/review/asus-geforce-rtx-5070-ti-tuf-oc/4.html) | Brushed black aluminium, bare aluminium end strips, thick fan rings, backlit TUF logo at the end of the top edge, 16-pin on the top edge, striped grey backplate with blow-through | Blade count |
 | `asus-prime` | ASUS Prime | [LanOC Prime RTX 5070 Ti](https://lanoc.org/review/video-cards/asus-prime-rtx-5070-ti?start=2) | Flat plastic, white accent lines, 11 blades joined by a ring, no lights, recessed 16-pin, blow-through | |
-| `asus-dual` | ASUS Dual | Prime review above (same style) | | Trim colour and ring |
-| `rog-astral` | ROG Astral | [OC3D Astral RTX 5080](https://overclock3d.net/reviews/gpu_displays/asus-rog-rtx-5080-astral-review/2/) | Three front fans with chrome rings, a fourth fan on the back over the cut-out, soft light bar on the top edge | Shroud facets left flat |
+| `asus-dual`, `asus-dual-silver` | ASUS Dual | Maker pictures | RTX 5050: plain black. RTX 5060, 5060 Ti and 5070: gloss black with silver panels round the lower half of the fans | |
+| `rog-astral` | ROG Astral | [OC3D Astral RTX 5080](https://overclock3d.net/reviews/gpu_displays/asus-rog-rtx-5080-astral-review/2/) | Three front fans with chrome rings, a fourth fan on the back over the cut-out, soft light bar on the top edge | |
 | `msi-gaming` | MSI Gaming Trio / Gaming | [HWCooling Gaming Trio RTX 5070 Ti](https://www.hwcooling.net/en/msi-geforce-rtx-5070-ti-gaming-trio-oc-plus-review-for-picky-users/2/) | Metallic grey base, black accents, lit side sections and logo, 16-pin on the edge, cut-out | Light lengths |
-| `msi-ventus` | MSI Ventus, Shadow | [TechPowerUp Ventus 3X](https://techpowerup.com/review/msi-geforce-rtx-5070-ti-ventus-3x/4.html) | Plastic, black with greys, no lights, cut-out | Shadow drawn as Ventus |
+| `msi-ventus` | MSI Ventus, Shadow (`msi-shadow`) | [TechPowerUp Ventus 3X](https://techpowerup.com/review/msi-geforce-rtx-5070-ti-ventus-3x/4.html) | Plastic, black with greys, no lights, cut-out | |
 | `msi-suprim` | MSI Suprim | [TechPowerUp Suprim SOC](https://techpowerup.com/review/msi-geforce-rtx-5090-suprim/4.html) | Silver metal, grey highlights, RGB near the fans, lit logos, cut-out | |
-| `msi-vanguard` | MSI Vanguard | [LanOC Vanguard RTX 5080](https://lanoc.org/review/video-cards/msi-rtx-5080-vanguard-soc-launch-edition?start=2) | Black with dark aluminium panels, full-length recessed lights, lit logo over the third fan, brushed silver backplate | Carbon pattern left out |
-| `sapphire-pulse` | Sapphire Pulse | [LanOC Pulse RX 9070 XT](https://lanoc.org/review/video-cards/sapphire-rx-9070-xt-pulse?start=2) | Black with red lines, 7-blade fans with a ring, red hub ring, grey raised middle of the top edge, no lights, 8-pin plugs on the edge, big cut-out | Pulse RX 7000 cards drawn the same |
-| `sapphire-pure` | Sapphire Pure | Pulse review, [HWCooling Pure](https://www.hwcooling.net/en/?p=226726) | White Pulse cooler, white backplate | Trim colour |
-| `sapphire-nitro` | Sapphire Nitro+ (and Vapor-X) | [TechPowerUp Nitro+ RX 9070 XT](https://techpowerup.com/review/sapphire-radeon-rx-9070-xt-nitro/4.html) | Grey, RGB along the top edge, magnetic backplate cover hiding the power plug | Nitro+ RX 7000 cards drawn the same |
+| `msi-vanguard` | MSI Vanguard | [LanOC Vanguard RTX 5080](https://lanoc.org/review/video-cards/msi-rtx-5080-vanguard-soc-launch-edition?start=2) | Black with dark aluminium panels, full-length recessed lights, lit logo over the third fan, brushed silver backplate | |
+| `sapphire-pulse` | Sapphire Pulse RX 9000 | [Pulse RX 9070 XT](https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-xt-16g-gddr6), [LanOC](https://lanoc.org/review/video-cards/sapphire-rx-9070-xt-pulse?start=2) | Dark grey with red lines and louvres, 7-blade ringed fans, silver hubs with PULSE in a red ring, no lights, 8-pin plugs on the edge, big cut-out | |
+| `sapphire-pulse-7` | Sapphire Pulse RX 7000 | the maker's pages in the catalogue | Two fans: grey rails round a black panel with red outlined bars. Three fans (RX 7900): slate with thin red lines. Dark hubs with PULSE in a red ring | Blade count |
+| `sapphire-pure` | Sapphire Pure | [Pure RX 9070 XT](https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9070-xt-16g-gddr6), [HWCooling](https://www.hwcooling.net/en/?p=226726) | White Pulse cooler with grey seams, PURE on white hubs, white backplate | |
+| `sapphire-nitro` | Sapphire Nitro+ RX 9000 | [Nitro+ RX 9070 XT](https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-9070-xt-16g-gddr6), [TechPowerUp](https://techpowerup.com/review/sapphire-radeon-rx-9070-xt-nitro/4.html) | Warm grey perforated metal, plain silver hubs with the fox on the middle one, RGB along the top edge, backplate cover hiding the power plug | |
+| `sapphire-nitro-7`, `sapphire-nitro-79` | Sapphire Nitro+ RX 7000 | the maker's pages in the catalogue | RX 7700 XT and 7800 XT dark grey with silver ends; RX 7900 all silver; same hubs | Blade count, backplate |
 | `gb-windforce` | Gigabyte WINDFORCE, Low Profile | [The FPS Review EAGLE](https://www.thefpsreview.com/2025/07/10/gigabyte-geforce-rtx-5070-eagle-oc-ice-sff-12g-video-card-review/) | Cut-out ("screen cooling") | Trim; no lights |
 | `gb-eagle` | Gigabyte EAGLE | same | Raised textured areas, LED strip on the top edge, 16-pin | |
 | `gb-gaming` | Gigabyte GAMING (OC) | [HWCooling GAMING OC RX 9070 XT](https://www.hwcooling.net/en/radeon-rx-9070-xt-gaming-oc-gigabytes-affordable-choice/2/) | Black with grey, ARGB strip under a sliding logo near the edge's end, three 8-pin set in | |
-| `aorus` | AORUS Master, Elite | none found in words | | Lit fan rings and edge light; the Master's side screen isn't drawn |
-| `zotac-solid` | ZOTAC SOLID | [ThinkComputers SOLID OC](https://thinkcomputers.org/zotac-gaming-geforce-rtx-5070-solid-oc-graphics-card-review/2/) | Gunmetal with slits, BladeLink ringed fans, gold centres and accents, lit logo the only light, 12VHPWR mid-card, cut-out | |
-| `zotac-twin` | ZOTAC Twin Edge, AMP | none found in words | | Plain dark with ringed fans |
-| `pny`, `pny-argb` | PNY | none found in words | | Grey bars; ARGB bars on the EPIC-X |
+| `aorus`, `aorus-elite` | AORUS Master, Elite | Maker pictures | Lit fan rings; the Elite has slanted slots under the fans and simpler hubs | Edge light; the Master's side screen isn't drawn |
+| `zotac-solid` | ZOTAC SOLID | [ThinkComputers SOLID OC](https://thinkcomputers.org/zotac-gaming-geforce-rtx-5070-solid-oc-graphics-card-review/2/) | Grey metal cut with slanted slits, ringed fans, tan hubs with the white horns, tan strip on the top edge, lit logo the only light, 12VHPWR mid-card, cut-out | |
+| `zotac-twin` | ZOTAC Twin Edge, AMP | none found in words | | All of it: plain dark with ringed fans and bare hubs |
+| `pny`, `pny-slim`, `pny-argb` | PNY | Maker pictures | Facets between the fans; two-tone two-fan Slim; light arcs and bars on the EPIC-X | |
 | `xfx-swift` | XFX Swift | [TechPowerUp Swift RX 9060 XT](https://www.techpowerup.com/review/xfx-radeon-rx-9060-xt-swift-oc-16-gb/4.html) | Mostly black soft plastic, lit XFX logo at the end of the top edge, big cut-out | |
-| `xfx-quicksilver`, `xfx-mercury` | XFX | none found in words | | Silver front; light bars on the Mercury |
+| `xfx-quicksilver`, `xfx-mercury` | XFX | none found in words | | Black fronts from maker pictures; Mercury's light runs along the top edge |
 | `asrock-steel-legend` | ASRock Steel Legend | [LanOC Steel Legend RX 9070 XT](https://lanoc.org/review/video-cards/asrock-rx-9070-xt-steel-legend?start=2) | Grey and white split at an angle, see-through ringed fans lit from the hub, backlit logo between the first two fans, white backplate with cut-outs, two 8-pin set in | |
-| `asrock-challenger`, `asrock-taichi` | ASRock | none found in words | | Challenger plain; Taichi metal trim and an edge light |
+| `asrock-challenger`, `asrock-taichi` | ASRock | none found in words | | From maker pictures |
 | `intel-le` | Intel Arc Limited Edition | [KitGuru B580 LE](https://kitguru.net/components/graphic-cards/dominic-moass/intel-arc-b580-limited-edition-review/2) | All matte black, white-lit Arc logo, cut-out, one 8-pin | |
 
 ## Power plugs
@@ -51,9 +60,21 @@ Cards checked in a review use what the review says. The rest follow the usual ru
 16-pin, under that one 8-pin; Arc one 8-pin; Radeon up to 160 W one 8-pin, under 320 W two, more three. Nitro+ and
 Taichi Radeon cards use a 16-pin (hidden under the cover on the Nitro+).
 
+## Fan badges
+
+`gpuBadges.ts` draws the mark on each fan's hub, fan by fan, as in the makers' pictures (TUF: wings, ASUS, wings; Gaming
+Trio: dragon on black, silver, black). The ASUS, ROG and MSI dragon outlines come from [Simple Icons](https://simpleicons.org)
+(CC0; the marks remain their owners' trademarks). TUF, PNY, XFX, AORUS, Taichi, Steel Legend and Gigabyte's G are redrawn
+by eye, as are Sapphire's PULSE, PURE and fox and ZOTAC's horns. A hub is marked only where a picture shows a mark: the
+Founders Edition, Intel, Suprim and the outer Nitro+ hubs are bare metal on the real cards, and ZOTAC's Twin Edge and AMP
+are left bare because we have no picture. The Vanguard uses the standard MSI dragon in place of its own dragon head, and
+the Suprim's faint etching is left out.
+
 ## Known limits
 
-- Maker logos and printed text are left out.
-- Shroud shapes are flat plates; facets, slits and carbon patterns are not modelled.
-- Display outputs on the bracket aren't drawn.
-- White cards (White Edition, Pure, Steel Legend) take their colours from the catalogue colour.
+- The chip family on the top edge is plain type; logos elsewhere on the shroud and backplate are left out.
+
+- RGB is one colour at a time, not a rainbow spread across the card.
+- Screws, small board parts, heat pipes, the number of fins and the backplate's slots are generic, not each card's own.
+- Display outputs are the usual set (three DisplayPort, one HDMI; fewer on low cards), not each card's list.
+- White cards (White Edition, Pure, Steel Legend) are drawn a little under full white so their edges show.

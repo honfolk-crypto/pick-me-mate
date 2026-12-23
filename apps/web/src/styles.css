@@ -584,6 +584,10 @@ a.btn{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;bo
 a.btn:hover{background:var(--btn-hover)}
 .pdet-specs{width:100%}
 .pdet-specs th{text-align:left;font-weight:500;color:var(--muted);width:40%}
+.pdet-3d .stage.three{touch-action:pan-y}
+.pdet-3d .row{margin-top:10px}
+.pdet-3d>.hint{margin:8px 0}
+.stage.three.pdet-3d-wait{aspect-ratio:auto;height:min(420px,50vh,80vw)}
 .pdet-notes{margin:0;padding-left:18px}
 .pdet-notes li{margin:3px 0}
 @media(max-width:640px){
@@ -727,6 +731,8 @@ h2.prod-title{font-family:var(--font-display);font-size:clamp(26px,3vw,36px);fon
   table.plist.prod-table tr{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"im info info" "im pr ac"}
 }
 /* Three site links plus the theme switch don't fit beside the full logo on a phone: keep the logo mark only. */
+/* The builder's header has the Build and Save buttons, which don't fit on a phone next to the name either. */
+@media(max-width:480px){.top:has(.build-btn) .brand h1{display:none}}
 @media(max-width:480px){.top:has(.sitenav:not(.hide-sm)) .brand h1{display:none}.sitenav .navlink{padding:6px 8px;font-size:13.5px}}
 /* Header buttons ("Log in", "Account") stay on one line; on phones the nav and gaps tighten to make room. */
 header.top .actions a.btn{white-space:nowrap;flex-shrink:0}

@@ -31268,7 +31268,7 @@
    "psu": 750,
    "th": 40,
    "h": 150,
-   "fans": 3
+   "fans": 2
   },
   "image": "/parts/maker/gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc.webp"
  },
@@ -31312,7 +31312,7 @@
    "psu": 850,
    "th": 40,
    "h": 150,
-   "fans": 3
+   "fans": 2
   },
   "image": "/parts/maker/gpu-pny-geforce-rtx-5080-16gb-slim-oc.webp"
  },

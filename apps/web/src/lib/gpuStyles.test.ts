@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { GpuSpecs, Part } from '@pcbuilder/shared';
+import { badgeFor } from './gpuBadges';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
 import { styledGpu, type GpuRegistry } from './gpuStyles';
 
@@ -18,7 +19,6 @@ function build(g: Part<GpuSpecs>) {
     geo: (x) => x,
     mat: (p) => new THREE.MeshStandardMaterial(p),
     tex: (t) => t,
-    fins: () => new THREE.MeshStandardMaterial(),
     light: () => lightM,
   };
   const look = gpuLookFor(g);
@@ -30,7 +30,16 @@ function build(g: Part<GpuSpecs>) {
   s.group.updateMatrixWorld(true);
   let lit = 0;
   s.group.traverse((o) => (o as THREE.Mesh).isMesh && (o as THREE.Mesh).material === lightM && lit++);
-  return { box: new THREE.Box3().setFromObject(s.group), rotors: s.rotors.length, lit, n, h, th };
+  return { group: s.group, spinners: s.rotors, tris: triangles(s.group), box: new THREE.Box3().setFromObject(s.group), rotors: s.rotors.length, lit, n, h, th };
+}
+
+function triangles(g: THREE.Object3D) {
+  let n = 0;
+  g.traverse((o) => {
+    const p = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;
+    if (p) n += (p.index?.count ?? p.getAttribute('position').count) / 3;
+  });
+  return n;
 }
 
 describe('graphics card looks', () => {
@@ -56,6 +65,20 @@ describe('graphics card looks', () => {
     }
   });
 
+  it('puts a mark only on fans whose real hubs carry one', () => {
+    // Plain on the real card, except ZOTAC's Twin Edge and AMP, whose hubs no picture shows.
+    const plain = new Set(['fe', 'intel-le', 'msi-suprim', 'zotac-twin']);
+    for (const g of gpus) {
+      const look = gpuLookFor(g)!;
+      for (let i = 0; i < (g.specs.fans ?? 3); i++) {
+        const b = badgeFor(look, i);
+        // Nitro+ has its fox on the middle fan only.
+        const none = plain.has(look) || (look.startsWith('sapphire-nitro') && i !== 1);
+        expect(!!b && !b.plain, `${g.brand} ${g.name} fan ${i + 1}`).toBe(!none);
+      }
+    }
+  });
+
   it('gives each card the power plugs its chip and maker use', () => {
     const by = (slug: string) => gpus.find((g) => g.slug === slug)!;
     // Reviews: Pulse RX 9070 XT two 8-pin; Steel Legend RX 9070 XT two 8-pin; GAMING OC RX 9070 XT three 8-pin;
@@ -66,5 +89,29 @@ describe('graphics card looks', () => {
     expect(plug('gpu-gigabyte-radeon-rx-9070-xt-gaming-oc-16g')).toBe('3x8');
     expect(plug('gpu-asus-tuf-gaming-geforce-rtx-5070-ti')).toBe('16pin');
     expect(plug('gpu-intel-arc-b580-limited-edition')).toBe('1x8');
+  });
+
+  it('leaves every fan open to the front, on every line', () => {
+    const seen = new Set<string>();
+    for (const g of gpus) {
+      const key = `${gpuLookFor(g)}|${g.specs.fans}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const r = build(g);
+      for (const rotor of r.spinners.slice(0, r.n)) {
+        const hub = rotor.getWorldPosition(new THREE.Vector3());
+        // Looking straight in at eight points round each fan: a blade, the fins or a gap between them, never the shroud.
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          const from = new THREE.Vector3(hub.x + Math.cos(a) * 26, hub.y + Math.sin(a) * 26, r.th + 50);
+          const hit = new THREE.Raycaster(from, new THREE.Vector3(0, 0, -1)).intersectObject(r.group, true)[0];
+          expect(hit ? hit.point.z : 0, `${g.brand} ${g.name}`).toBeLessThan(r.th - 2);
+        }
+      }
+    }
+  });
+
+  it('stays light enough for phones: under 60,000 triangles a card', () => {
+    for (const g of gpus) expect(build(g).tris, `${g.brand} ${g.name}`).toBeLessThan(60000);
   });
 });
