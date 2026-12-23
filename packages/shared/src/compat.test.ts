@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { airCoolerHeight, allDrives, radiatorStack, effectiveGpuMount, gpuMounts, applyRadiatorFans, buildFanState, buildNotes, buildWarnings, caseFanSlots, checkCompat, cpuMemSpeed, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions } from './index';
+import { airCoolerHeight, allDrives, radiatorStack, effectiveGpuMount, gpuMounts, applyRadiatorFans, buildFanState, buildNotes, buildWarnings, caseFanSlots, checkCompat, cpuMemSpeed, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions, zoneBlockedByCooler } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -412,5 +412,24 @@ describe('NR200P vertical graphics card (riser in the box)', () => {
     const vert = checkCompat({ case: nr200p, mobo: itx, cool: aio280, gpu: gpu320 });
     expect(vert.map((p) => p.message).join(' ')).toMatch(/no place for a 280 mm radiator with the graphics card mounted vertically/);
     expect(checkCompat({ case: nr200p, mobo: itx, cool: aio280, gpu: gpu320, gpuMount: 'flat' }).filter((p) => /radiator/.test(p.message))).toEqual([]);
+  });
+});
+
+describe('A3-mATX hanging power supply and side fans', () => {
+  const a3 = by('case-lian-li-a3-matx');
+  const mobo = by('mobo-msi-pro-b650m-a-wifi');
+  const build = (radPos: string | null, cool: Part<any>, gpu: Part<any>) => ({ case: a3, mobo, cpu, cool, ram, gpu, psu: psuAtx, radPos });
+  it('says when a long card meets the power supply lowered under a top radiator', () => {
+    const long = by('gpu-asus-rog-astral-geforce-rtx-5090');
+    const hits = (b: ReturnType<typeof build>) => checkCompat(b).filter((p) => p.message.includes('hanging at the front')).length;
+    expect(hits(build('top', aio360, long))).toBe(1);
+    expect(hits(build(null, by('cool-deepcool-ak400'), long))).toBe(0);
+    expect(hits(build('top', aio360, by('gpu-sapphire-pulse-radeon-rx-9060-xt-16gb')))).toBe(0);
+  });
+  it('leaves the side fans out with a cooler too tall for them', () => {
+    const side = a3.specs.zones.find((z: { id: string }) => z.id === 'side');
+    expect(zoneBlockedByCooler(a3, side, by('cool-deepcool-ak400'))).toBe(true);
+    expect(zoneBlockedByCooler(a3, side, by('cool-noctua-nh-l9a-am5'))).toBe(false);
+    expect(zoneBlockedByCooler(a3, side, aio360)).toBe(false);
   });
 });

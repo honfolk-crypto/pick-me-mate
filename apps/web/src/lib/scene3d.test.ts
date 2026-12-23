@@ -75,6 +75,28 @@ const PAIRS: [string, string][] = [
 
 const USED = new Set(PAIRS.flat());
 
+/**
+ * A fan or radiator turned across a corner (H6 Flow, H9 Flow) fills only the diagonal of its upright box. Its own box,
+ * before turning, says whether something really reaches it.
+ */
+type Turned = THREE.Box3 & { own?: THREE.Box3; toOwn?: THREE.Matrix4 };
+function boxOf(o: THREE.Object3D): THREE.Box3 {
+  const b: Turned = new THREE.Box3().setFromObject(o);
+  const turn = Math.abs(Math.sin(2 * new THREE.Euler().setFromQuaternion(o.quaternion, 'YXZ').y));
+  if (turn > 0.5) {
+    b.toOwn = o.matrixWorld.clone().invert();
+    b.own = new THREE.Box3();
+    const v = new THREE.Vector3();
+    o.traverse((c) => {
+      const pos = (c as THREE.Mesh).isMesh ? (c as THREE.Mesh).geometry.attributes.position : undefined;
+      for (let i = 0; pos && i < pos.count; i++) b.own!.expandByPoint(v.fromBufferAttribute(pos as THREE.BufferAttribute, i).applyMatrix4(c.matrixWorld).applyMatrix4(b.toOwn!));
+    });
+  }
+  return b;
+}
+/** True when `b`, seen along `a`'s own axes, stays clear of `a`. */
+const clearOf = (a: Turned, b: THREE.Box3) => !!a.own && !!a.toOwn && !a.own.intersectsBox(b.clone().applyMatrix4(a.toOwn));
+
 function partBoxes(s: SceneInput) {
   const m = buildPcModel(s, { airflow: false });
   m.group.updateMatrixWorld(true);
@@ -91,8 +113,8 @@ function partBoxes(s: SceneInput) {
     const pieces: THREE.Object3D[] = [];
     if (k === 'pump' && c.type === 'Group') c.traverse((o) => (o as THREE.Mesh).isMesh && pieces.push(o));
     else pieces.push(c);
-    out.set(k, [...(out.get(k) ?? []), ...pieces.map((o) => new THREE.Box3().setFromObject(o))]);
-    if (k !== c.userData.part) out.set('anyfan', [...(out.get('anyfan') ?? []), new THREE.Box3().setFromObject(c)]);
+    out.set(k, [...(out.get(k) ?? []), ...pieces.map(boxOf)]);
+    if (k !== c.userData.part) out.set('anyfan', [...(out.get('anyfan') ?? []), boxOf(c)]);
   }
   m.dispose();
   return out;
@@ -103,7 +125,7 @@ function clash(a: THREE.Box3[] = [], b: THREE.Box3[] = []): string | null {
   for (const x of a)
     for (const y of b) {
       const i = x.clone().intersect(y);
-      if (i.isEmpty()) continue;
+      if (i.isEmpty() || clearOf(x, y) || clearOf(y, x)) continue;
       const s = i.getSize(new THREE.Vector3());
       if (Math.min(s.x, s.y, s.z) > 1) return s.toArray().map(Math.round).join('×');
     }

@@ -2034,21 +2034,22 @@
     ],
     "len": 235,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 230
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 18,
+    "y": 70
    },
    "zones": [
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 386,
+     "x": 30,
+     "y": 20,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -2069,8 +2070,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 304,
-     "y": 26,
+     "x": 295,
+     "y": 64,
      "from": "t",
      "inw": [
       0,
@@ -2092,7 +2093,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -2105,15 +2106,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 216
     },
     {
      "id": "bottom",
-     "label": "Bottom",
+     "label": "Bottom (under the raised floor)",
      "ax": "h",
-     "x": 60,
-     "y": 435,
-     "w": 386,
+     "x": 34,
+     "y": 402,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -2125,7 +2127,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 188
     }
    ],
    "stock": [
@@ -2154,7 +2157,8 @@
    "gm": [
     {
      "kind": "vertical",
-     "riser": 1
+     "riser": 1,
+     "th": 75
     }
    ],
    "noFlat": 1,
@@ -2172,7 +2176,10 @@
     "tp": "mesh",
     "cn": "angle",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 22,
+   "tz": 95,
+   "sh": 380
   }
  },
  {
@@ -2202,21 +2209,22 @@
     ],
     "len": 235,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 230
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 18,
+    "y": 70
    },
    "zones": [
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 386,
+     "x": 30,
+     "y": 20,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -2237,8 +2245,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 304,
-     "y": 26,
+     "x": 295,
+     "y": 64,
      "from": "t",
      "inw": [
       0,
@@ -2260,7 +2268,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -2273,15 +2281,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 216
     },
     {
      "id": "bottom",
-     "label": "Bottom",
+     "label": "Bottom (under the raised floor)",
      "ax": "h",
-     "x": 60,
-     "y": 435,
-     "w": 386,
+     "x": 34,
+     "y": 402,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -2293,7 +2302,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 188
     }
    ],
    "stock": [
@@ -2322,7 +2332,8 @@
    "gm": [
     {
      "kind": "vertical",
-     "riser": 1
+     "riser": 1,
+     "th": 75
     }
    ],
    "noFlat": 1,
@@ -2340,7 +2351,10 @@
     "tp": "mesh",
     "cn": "angle",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 22,
+   "tz": 95,
+   "sh": 380
   },
   "image": "/parts/maker/case-hyte-y60.webp"
  },
@@ -2370,21 +2384,22 @@
     ],
     "len": 235,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 230
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 18,
+    "y": 70
    },
    "zones": [
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 386,
+     "x": 30,
+     "y": 20,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -2405,8 +2420,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 304,
-     "y": 26,
+     "x": 295,
+     "y": 64,
      "from": "t",
      "inw": [
       0,
@@ -2428,7 +2443,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -2441,15 +2456,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 216
     },
     {
      "id": "bottom",
-     "label": "Bottom",
+     "label": "Bottom (under the raised floor)",
      "ax": "h",
-     "x": 60,
-     "y": 435,
-     "w": 386,
+     "x": 34,
+     "y": 402,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -2461,7 +2477,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 188
     }
    ],
    "stock": [
@@ -2490,7 +2507,8 @@
    "gm": [
     {
      "kind": "vertical",
-     "riser": 1
+     "riser": 1,
+     "th": 75
     }
    ],
    "noFlat": 1,
@@ -2508,7 +2526,10 @@
     "tp": "mesh",
     "cn": "angle",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 22,
+   "tz": 95,
+   "sh": 380
   }
  },
  {
@@ -4152,16 +4173,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 19,
+    "y": 48
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 499,
-     "y": 26,
+     "x": 459,
+     "y": 44,
      "w": 25,
      "from": "t",
      "inw": [
@@ -4180,15 +4201,16 @@
      "th": {
       "120": 100,
       "140": 100
-     }
+     },
+     "cz": 119
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 456,
+     "x": 20,
+     "y": 8,
+     "w": 430,
      "h": 25,
      "from": "f",
      "inw": [
@@ -4216,8 +4238,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 1,
+     "y": 57,
      "w": 25,
      "from": "t",
      "inw": [
@@ -4229,15 +4251,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 158
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 405,
-     "w": 396,
+     "x": 20,
+     "y": 349,
+     "w": 366,
      "h": 25,
      "from": "f",
      "inw": [
@@ -4253,7 +4276,8 @@
      },
      "th": {
       "120": 80
-     }
+     },
+     "cz": 154
     }
    ],
    "stock": [
@@ -4299,7 +4323,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 32,
+   "sh": 374,
+   "sx": 387,
+   "tz": 32
   },
   "image": "/parts/maker/case-lian-li-lancool-iii.webp"
  },
@@ -4334,16 +4362,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 19,
+    "y": 48
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 499,
-     "y": 26,
+     "x": 459,
+     "y": 44,
      "w": 25,
      "from": "t",
      "inw": [
@@ -4362,15 +4390,16 @@
      "th": {
       "120": 100,
       "140": 100
-     }
+     },
+     "cz": 119
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 456,
+     "x": 20,
+     "y": 8,
+     "w": 430,
      "h": 25,
      "from": "f",
      "inw": [
@@ -4398,8 +4427,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 1,
+     "y": 57,
      "w": 25,
      "from": "t",
      "inw": [
@@ -4411,15 +4440,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 158
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 405,
-     "w": 396,
+     "x": 20,
+     "y": 349,
+     "w": 366,
      "h": 25,
      "from": "f",
      "inw": [
@@ -4435,7 +4465,8 @@
      },
      "th": {
       "120": 80
-     }
+     },
+     "cz": 154
     }
    ],
    "stock": [
@@ -4481,7 +4512,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 32,
+   "sh": 374,
+   "sx": 387,
+   "tz": 32
   },
   "image": "/parts/maker/case-lian-li-lancool-iii-white.webp"
  },
@@ -5906,20 +5941,21 @@
     ],
     "len": 200,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 123
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 18,
+    "y": 95
    },
    "zones": [
     {
      "id": "side",
-     "label": "Side (beside the motherboard)",
+     "label": "Front corner (angled)",
      "ax": "fv",
-     "x": 329,
-     "y": 26,
+     "x": 359,
+     "y": 13,
      "from": "t",
      "inw": [
       0,
@@ -5934,15 +5970,26 @@
       "120": 3,
       "140": 3
      },
-     "tray": 1
+     "tray": 1,
+     "turn": {
+      "x": 419,
+      "z": 62
+     },
+     "at": {
+      "120": [
+       43,
+       163,
+       283
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 53,
-     "y": 2,
-     "w": 420,
+     "x": 30,
+     "y": 6,
+     "w": 430,
      "h": 25,
      "from": "f",
      "inw": [
@@ -5961,14 +6008,15 @@
      "th": {
       "120": 80,
       "140": 62
-     }
+     },
+     "cz": 210
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 124,
      "w": 25,
      "from": "t",
      "inw": [
@@ -5981,15 +6029,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 245
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
      "x": 60,
-     "y": 479,
-     "w": 411,
+     "y": 421,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -6002,7 +6051,8 @@
      ],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 210
     }
    ],
    "stock": [
@@ -6020,7 +6070,8 @@
    "sv": 1,
    "inc": "3 × F140Q (side intake) and 1 × F120Q (rear)",
    "notes": [
-    "GPU limit drops to 410 mm with a 420 mm radiator and 56 mm thick fans on the intake side."
+    "GPU limit drops to 410 mm with a 420 mm radiator and 56 mm thick fans on the intake side.",
+    "The three intake fans sit in the angled front corner, facing the graphics card and the back."
    ],
    "src": [
     "NZXT support article",
@@ -6047,7 +6098,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 26,
+   "tz": 125
   },
   "image": "/parts/maker/case-nzxt-h9-flow-2025.webp"
  },
@@ -6081,20 +6134,21 @@
     ],
     "len": 200,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 123
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 18,
+    "y": 95
    },
    "zones": [
     {
      "id": "side",
-     "label": "Side (beside the motherboard)",
+     "label": "Front corner (angled)",
      "ax": "fv",
-     "x": 329,
-     "y": 26,
+     "x": 359,
+     "y": 13,
      "from": "t",
      "inw": [
       0,
@@ -6109,15 +6163,26 @@
       "120": 3,
       "140": 3
      },
-     "tray": 1
+     "tray": 1,
+     "turn": {
+      "x": 419,
+      "z": 62
+     },
+     "at": {
+      "120": [
+       43,
+       163,
+       283
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 53,
-     "y": 2,
-     "w": 420,
+     "x": 30,
+     "y": 6,
+     "w": 430,
      "h": 25,
      "from": "f",
      "inw": [
@@ -6136,14 +6201,15 @@
      "th": {
       "120": 80,
       "140": 62
-     }
+     },
+     "cz": 210
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 124,
      "w": 25,
      "from": "t",
      "inw": [
@@ -6156,15 +6222,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 245
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
      "x": 60,
-     "y": 479,
-     "w": 411,
+     "y": 421,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -6177,7 +6244,8 @@
      ],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 210
     }
    ],
    "stock": [
@@ -6195,7 +6263,8 @@
    "sv": 1,
    "inc": "3 × F140Q (side intake) and 1 × F120Q (rear)",
    "notes": [
-    "GPU limit drops to 410 mm with a 420 mm radiator and 56 mm thick fans on the intake side."
+    "GPU limit drops to 410 mm with a 420 mm radiator and 56 mm thick fans on the intake side.",
+    "The three intake fans sit in the angled front corner, facing the graphics card and the back."
    ],
    "src": [
     "NZXT support article",
@@ -6222,7 +6291,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 26,
+   "tz": 125
   },
   "image": "/parts/maker/case-nzxt-h9-flow-2025-white.webp"
  },
@@ -6263,16 +6334,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 30,
+    "y": 85
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 476,
-     "y": 26,
+     "x": 439,
+     "y": 45,
      "w": 25,
      "from": "t",
      "inw": [
@@ -6290,15 +6361,16 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 433,
+     "x": 22,
+     "y": 6,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -6323,8 +6395,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 24,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -6339,14 +6411,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 122
     },
     {
      "id": "sidepanel",
      "label": "Side panel (mesh panel only)",
      "ax": "fv",
      "x": 286,
-     "y": 60,
+     "y": 100,
      "from": "t",
      "inw": [
       -1,
@@ -6392,7 +6465,12 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos; walnut on Charcoal Black, oak on Chalk White"
-   }
+   },
+   "ft": 20,
+   "tz": 37,
+   "rx": 22,
+   "sh": 393,
+   "sx": 404
   },
   "image": "/parts/maker/case-fractal-design-north-xl.webp"
  },
@@ -6432,16 +6510,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 30,
+    "y": 85
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 476,
-     "y": 26,
+     "x": 439,
+     "y": 45,
      "w": 25,
      "from": "t",
      "inw": [
@@ -6459,15 +6537,16 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 433,
+     "x": 22,
+     "y": 6,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -6492,8 +6571,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 24,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -6508,14 +6587,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 122
     },
     {
      "id": "sidepanel",
      "label": "Side panel (mesh panel only)",
      "ax": "fv",
      "x": 286,
-     "y": 60,
+     "y": 100,
      "from": "t",
      "inw": [
       -1,
@@ -6561,7 +6641,12 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos; walnut on Charcoal Black, oak on Chalk White"
-   }
+   },
+   "ft": 20,
+   "tz": 37,
+   "rx": 22,
+   "sh": 393,
+   "sx": 404
   },
   "image": "/parts/maker/case-fractal-design-north-xl-chalk-white.webp"
  },
@@ -7468,21 +7553,23 @@
     "sfx": 1,
     "pos": "front, standing behind the front cover plate (three heights)",
     "at": "front-up",
-    "y": 191
+    "y": 109,
+    "x1": 425,
+    "dn": 1
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 21,
+    "y": 69
    },
    "zones": [
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 390,
+     "x": 30,
+     "y": 6,
+     "w": 395,
      "h": 25,
      "from": "f",
      "inw": [
@@ -7492,20 +7579,23 @@
      "dir": "out",
      "rad": [
       120,
+      140,
       240,
+      280,
       360
      ],
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 124
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 6,
+     "y": 78,
      "w": 25,
      "from": "t",
      "inw": [
@@ -7518,7 +7608,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 129
     }
    ],
    "stock": [
@@ -7551,7 +7642,10 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos; mesh side as standard, glass side on the TG edition"
-   }
+   },
+   "ft": 24,
+   "tz": 21,
+   "rx": 4
   }
  },
  {
@@ -7580,21 +7674,23 @@
     "sfx": 1,
     "pos": "front, standing behind the front cover plate (three heights)",
     "at": "front-up",
-    "y": 191
+    "y": 109,
+    "x1": 425,
+    "dn": 1
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 21,
+    "y": 69
    },
    "zones": [
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 390,
+     "x": 30,
+     "y": 6,
+     "w": 395,
      "h": 25,
      "from": "f",
      "inw": [
@@ -7604,20 +7700,23 @@
      "dir": "out",
      "rad": [
       120,
+      140,
       240,
+      280,
       360
      ],
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 124
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 6,
+     "y": 78,
      "w": 25,
      "from": "t",
      "inw": [
@@ -7630,7 +7729,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 129
     }
    ],
    "stock": [
@@ -7663,7 +7763,10 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos; mesh side as standard, glass side on the TG edition"
-   }
+   },
+   "ft": 24,
+   "tz": 21,
+   "rx": 4
   }
  },
  {
@@ -8007,16 +8110,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 16,
+    "y": 69
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 455,
-     "y": 26,
+     "x": 432,
+     "y": 44,
      "w": 25,
      "from": "t",
      "inw": [
@@ -8029,15 +8132,22 @@
       "120": 3,
       "140": 3,
       "170": 2
+     },
+     "cz": 119,
+     "at": {
+      "170": [
+       82,
+       293
+      ]
      }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 412,
+     "x": 18,
+     "y": 8,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -8059,8 +8169,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 1,
+     "y": 79,
      "w": 25,
      "from": "t",
      "inw": [
@@ -8072,14 +8182,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 158
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 385,
+     "x": 19,
+     "y": 355,
      "w": 360,
      "h": 25,
      "from": "f",
@@ -8091,7 +8202,8 @@
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 142
     }
    ],
    "stock": [
@@ -8144,7 +8256,11 @@
     "tp": "mesh",
     "ref": "Tom's Hardware hands-on: mesh front, wood trim round front and top",
     "trim": 1
-   }
+   },
+   "ft": 14,
+   "sh": 380,
+   "sx": 424,
+   "tz": 41
   },
   "image": "/parts/maker/case-lian-li-lancool-217.webp"
  },
@@ -8179,16 +8295,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 16,
+    "y": 69
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 455,
-     "y": 26,
+     "x": 432,
+     "y": 44,
      "w": 25,
      "from": "t",
      "inw": [
@@ -8201,15 +8317,22 @@
       "120": 3,
       "140": 3,
       "170": 2
+     },
+     "cz": 119,
+     "at": {
+      "170": [
+       82,
+       293
+      ]
      }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 412,
+     "x": 18,
+     "y": 8,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -8231,8 +8354,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 1,
+     "y": 79,
      "w": 25,
      "from": "t",
      "inw": [
@@ -8244,14 +8367,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 158
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 385,
+     "x": 19,
+     "y": 355,
      "w": 360,
      "h": 25,
      "from": "f",
@@ -8263,7 +8387,8 @@
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 142
     }
    ],
    "stock": [
@@ -8316,7 +8441,11 @@
     "tp": "mesh",
     "ref": "Tom's Hardware hands-on: mesh front, wood trim round front and top",
     "trim": 1
-   }
+   },
+   "ft": 14,
+   "sh": 380,
+   "sx": 424,
+   "tz": 41
   },
   "image": "/parts/maker/case-lian-li-lancool-217-white.webp"
  },
@@ -8325,7 +8454,7 @@
   "slug": "case-phanteks-nv5-mkii",
   "name": "NV5 MKII Black",
   "brand": "Phanteks",
-  "type": "Dual chamber",
+  "type": "Mid tower",
   "samplePriceCents": null,
   "mpn": "PH-NV523TG_DBK02",
   "makerUrl": "https://phanteks.com/product/nv5-mk2-black/",
@@ -8347,20 +8476,20 @@
     ],
     "len": 230,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 28,
+    "y": 70
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 345,
-     "y": 26,
+     "x": 326,
+     "y": 54,
      "from": "t",
      "inw": [
       0,
@@ -8384,9 +8513,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 407,
+     "x": 55,
+     "y": 6,
+     "w": 365,
      "h": 25,
      "from": "f",
      "inw": [
@@ -8404,14 +8533,15 @@
      },
      "th": {
       "120": 62
-     }
+     },
+     "cz": 153
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 18,
+     "y": 60,
      "w": 25,
      "from": "t",
      "inw": [
@@ -8424,15 +8554,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "bottom",
-     "label": "Bottom",
+     "label": "Bottom (in front of the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 501,
-     "w": 407,
+     "x": 320,
+     "y": 440,
+     "w": 120,
      "h": 25,
      "from": "f",
      "inw": [
@@ -8443,7 +8574,8 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 127
     }
    ],
    "stock": [],
@@ -8479,7 +8611,12 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 28,
+   "tz": 46,
+   "rx": 16,
+   "sh": 387,
+   "sx": 260
   },
   "image": "/parts/maker/case-phanteks-nv5-mkii.webp"
  },
@@ -8488,7 +8625,7 @@
   "slug": "case-phanteks-nv5-mkii-white",
   "name": "NV5 MKII White",
   "brand": "Phanteks",
-  "type": "Dual chamber",
+  "type": "Mid tower",
   "samplePriceCents": null,
   "makerUrl": "https://phanteks.com/product/nv5-mk2-black/",
   "specs": {
@@ -8509,20 +8646,20 @@
     ],
     "len": 230,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 28,
+    "y": 70
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 345,
-     "y": 26,
+     "x": 326,
+     "y": 54,
      "from": "t",
      "inw": [
       0,
@@ -8546,9 +8683,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 407,
+     "x": 55,
+     "y": 6,
+     "w": 365,
      "h": 25,
      "from": "f",
      "inw": [
@@ -8566,14 +8703,15 @@
      },
      "th": {
       "120": 62
-     }
+     },
+     "cz": 153
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 18,
+     "y": 60,
      "w": 25,
      "from": "t",
      "inw": [
@@ -8586,15 +8724,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "bottom",
-     "label": "Bottom",
+     "label": "Bottom (in front of the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 501,
-     "w": 407,
+     "x": 320,
+     "y": 440,
+     "w": 120,
      "h": 25,
      "from": "f",
      "inw": [
@@ -8605,7 +8744,8 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 127
     }
    ],
    "stock": [],
@@ -8641,7 +8781,12 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 28,
+   "tz": 46,
+   "rx": 16,
+   "sh": 387,
+   "sx": 260
   }
  },
  {
@@ -9175,20 +9320,22 @@
     ],
     "len": 200,
     "sfx": 1,
-    "pos": "bottom rear, under the PSU shroud"
+    "pos": "bottom rear, on its side behind an upright wall (there is no PSU shroud)",
+    "at": "side",
+    "y": 382
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 19,
+    "y": 67
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 441,
-     "y": 26,
+     "x": 412,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9207,15 +9354,16 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 124
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 398,
+     "x": 28,
+     "y": 8,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9236,14 +9384,15 @@
      },
      "th": {
       "140": 57
-     }
+     },
+     "cz": 159
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 8,
+     "y": 60,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9258,14 +9407,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 164
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 426,
+     "x": 45,
+     "y": 447,
      "w": 360,
      "h": 25,
      "from": "f",
@@ -9277,7 +9427,8 @@
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 169
     }
    ],
    "stock": [
@@ -9316,7 +9467,10 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 8,
+   "tz": 37,
+   "rx": 6
   },
   "image": "/parts/maker/case-nzxt-h7-flow-2024.webp"
  },
@@ -9347,20 +9501,22 @@
     ],
     "len": 200,
     "sfx": 1,
-    "pos": "bottom rear, under the PSU shroud"
+    "pos": "bottom rear, on its side behind an upright wall (there is no PSU shroud)",
+    "at": "side",
+    "y": 382
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 19,
+    "y": 67
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 441,
-     "y": 26,
+     "x": 412,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9379,15 +9535,16 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 124
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 398,
+     "x": 28,
+     "y": 8,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9408,14 +9565,15 @@
      },
      "th": {
       "140": 57
-     }
+     },
+     "cz": 159
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 8,
+     "y": 60,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9430,14 +9588,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 164
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 426,
+     "x": 45,
+     "y": 447,
      "w": 360,
      "h": 25,
      "from": "f",
@@ -9449,7 +9608,8 @@
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 169
     }
    ],
    "stock": [
@@ -9488,7 +9648,10 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 8,
+   "tz": 37,
+   "rx": 6
   },
   "image": "/parts/maker/case-nzxt-h7-flow-2024-white.webp"
  },
@@ -9841,20 +10004,21 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 112
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 20,
+    "y": 107
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 316,
-     "y": 26,
+     "x": 299,
+     "y": 36,
      "from": "t",
      "inw": [
       0,
@@ -9874,9 +10038,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 378,
+     "x": 25,
+     "y": 6,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9892,14 +10056,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 172
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 22,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9910,15 +10075,16 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 218
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 419,
-     "w": 378,
+     "x": 45,
+     "y": 397,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9932,7 +10098,8 @@
      ],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 206
     }
    ],
    "stock": [],
@@ -9960,7 +10127,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 24,
+   "tz": 103
   },
   "image": "/parts/maker/case-lian-li-o11-vision-compact.webp"
  },
@@ -9991,20 +10160,21 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 112
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 20,
+    "y": 107
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 316,
-     "y": 26,
+     "x": 299,
+     "y": 36,
      "from": "t",
      "inw": [
       0,
@@ -10024,9 +10194,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 378,
+     "x": 25,
+     "y": 6,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10042,14 +10212,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 172
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 22,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10060,15 +10231,16 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 218
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 419,
-     "w": 378,
+     "x": 45,
+     "y": 397,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10082,7 +10254,8 @@
      ],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 206
     }
    ],
    "stock": [],
@@ -10110,7 +10283,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 24,
+   "tz": 103
   },
   "image": "/parts/maker/case-lian-li-o11-vision-compact-white.webp"
  },
@@ -44911,7 +45086,7 @@
   "slug": "case-lian-li-a3-matx",
   "name": "A3-mATX Black",
   "brand": "Lian Li",
-  "type": "Dual chamber",
+  "type": "Micro tower",
   "samplePriceCents": null,
   "makerUrl": "https://www.kitguru.net/components/cases/james-dawson/lian-li-x-dan-cases-a3-matx-case-review/",
   "specs": {
@@ -44933,21 +45108,23 @@
     "len": 220,
     "pos": "front, against the front panel (five heights), or on a bracket at the front side",
     "at": "front-up",
-    "y": 70
+    "y": 47,
+    "x1": 428,
+    "dn": 1
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 7,
+    "y": 52
    },
    "zones": [
     {
      "id": "side",
-     "label": "Side (beside the motherboard)",
-     "ax": "fv",
-     "x": 294,
-     "y": 26,
-     "from": "t",
+     "label": "Side (just inside the open side panel)",
+     "ax": "fh",
+     "x": 40,
+     "y": 62,
+     "from": "l",
      "inw": [
       0,
       0
@@ -44960,16 +45137,15 @@
      "rad": [
       240,
       280
-     ],
-     "tray": 1
+     ]
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 373,
+     "x": 20,
+     "y": 18,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44985,14 +45161,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 97
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 59,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45005,15 +45182,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 123
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 295,
-     "w": 373,
+     "x": 27,
+     "y": 275,
+     "w": 375,
      "h": 25,
      "from": "f",
      "inw": [
@@ -45028,21 +45206,22 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 104
     }
    ],
    "stock": [],
    "sv": 0,
    "inc": "None listed",
    "notes": [
-    "The side fan and radiator mount sits beside the motherboard.",
-    "The PSU bracket moves to the front or the side of the case; the drawing shows it standing against the front panel, above the graphics card.",
+    "The side fan and radiator bracket hangs just inside the open side panel, in front of the motherboard, so it blows onto the board and limits how tall the CPU cooler can be. The builder leaves the side fans out with a cooler taller than about 149 mm.",
+    "The PSU bracket moves to the front or the side of the case; the drawing shows it hanging behind the front panel near the top of its five positions, with the cables facing down.",
     "No fans come in the box.",
     "A vertical graphics card kit is sold separately."
    ],
    "src": [
-    "KitGuru Lian Li x Dan Cases A3-mATX review spec list",
-    "https://www.kitguru.net/components/cases/james-dawson/lian-li-x-dan-cases-a3-matx-case-review/"
+    "Lian Li product page",
+    "https://lian-li.com/product/a3-matx/"
    ],
    "look": {
     "col": [
@@ -45058,7 +45237,9 @@
     ],
     "tp": "solid",
     "ref": "Tom's Hardware hands-on: closed plastic front, mesh sides, glass side sold separately"
-   }
+   },
+   "ft": 16,
+   "tz": 8
   },
   "image": "/parts/maker/case-lian-li-a3-matx.webp"
  },
@@ -45067,7 +45248,7 @@
   "slug": "case-lian-li-a3-matx-white",
   "name": "A3-mATX White",
   "brand": "Lian Li",
-  "type": "Dual chamber",
+  "type": "Micro tower",
   "samplePriceCents": null,
   "makerUrl": "https://www.kitguru.net/components/cases/james-dawson/lian-li-x-dan-cases-a3-matx-case-review/",
   "specs": {
@@ -45089,21 +45270,23 @@
     "len": 220,
     "pos": "front, against the front panel (five heights), or on a bracket at the front side",
     "at": "front-up",
-    "y": 70
+    "y": 47,
+    "x1": 428,
+    "dn": 1
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 7,
+    "y": 52
    },
    "zones": [
     {
      "id": "side",
-     "label": "Side (beside the motherboard)",
-     "ax": "fv",
-     "x": 294,
-     "y": 26,
-     "from": "t",
+     "label": "Side (just inside the open side panel)",
+     "ax": "fh",
+     "x": 40,
+     "y": 62,
+     "from": "l",
      "inw": [
       0,
       0
@@ -45116,16 +45299,15 @@
      "rad": [
       240,
       280
-     ],
-     "tray": 1
+     ]
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 373,
+     "x": 20,
+     "y": 18,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -45141,14 +45323,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 97
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 59,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45161,15 +45344,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 123
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 295,
-     "w": 373,
+     "x": 27,
+     "y": 275,
+     "w": 375,
      "h": 25,
      "from": "f",
      "inw": [
@@ -45184,21 +45368,22 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 104
     }
    ],
    "stock": [],
    "sv": 0,
    "inc": "None listed",
    "notes": [
-    "The side fan and radiator mount sits beside the motherboard.",
-    "The PSU bracket moves to the front or the side of the case; the drawing shows it standing against the front panel, above the graphics card.",
+    "The side fan and radiator bracket hangs just inside the open side panel, in front of the motherboard, so it blows onto the board and limits how tall the CPU cooler can be. The builder leaves the side fans out with a cooler taller than about 149 mm.",
+    "The PSU bracket moves to the front or the side of the case; the drawing shows it hanging behind the front panel near the top of its five positions, with the cables facing down.",
     "No fans come in the box.",
     "A vertical graphics card kit is sold separately."
    ],
    "src": [
-    "KitGuru Lian Li x Dan Cases A3-mATX review spec list",
-    "https://www.kitguru.net/components/cases/james-dawson/lian-li-x-dan-cases-a3-matx-case-review/"
+    "Lian Li product page",
+    "https://lian-li.com/product/a3-matx/"
    ],
    "look": {
     "col": [
@@ -45214,7 +45399,9 @@
     ],
     "tp": "solid",
     "ref": "Tom's Hardware hands-on: closed plastic front, mesh sides, glass side sold separately"
-   }
+   },
+   "ft": 16,
+   "tz": 8
   },
   "image": "/parts/maker/case-lian-li-a3-matx-white.webp"
  },

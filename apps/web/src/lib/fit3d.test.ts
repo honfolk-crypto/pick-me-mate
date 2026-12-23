@@ -109,9 +109,8 @@ const KNOWN: string[] = [
   'case-phanteks-nv7 bottom radiator: psu',
   'case-phanteks-nv7 bottom radiator: shroud',
   /*
-   * Odd ones: a thick card over a bottom 240 (A3-mATX), a rear 240 beside the card (O11 Vision). Each needs a look at whether the checks or the model are wrong.
+   * Odd one: a rear 240 beside the card (O11 Vision). It needs a look at whether the checks or the model are wrong.
    */
-  'case-lian-li-a3-matx bottom radiator: gpu',
   'case-lian-li-o11-vision rear radiator: gpu',
 ];
 

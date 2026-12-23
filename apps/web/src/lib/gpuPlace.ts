@@ -36,7 +36,7 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
     // A radiator at the bottom pushes its fans up by its thickness.
     const radUp = (id: string) => (cool?.type === 'AIO' && radPos === id ? (cool.specs.t ?? 27) + 1 : 0);
     const bottomFans = C.zones.filter((z) => z.ax === 'h' && z.inw[1] < 0).map((z) => z.y - radUp(z.id));
-    const floor = hasShroud(C) ? shroudTop(C) : Math.min(caseFloor(C) - 12, ...bottomFans);
+    const floor = hasShroud(C) ? shroudTop(C) : Math.min(caseFloor(C) - 12, C.sh ?? Infinity, ...bottomFans);
     // Usually the card stays below the CPU area. Where the maker gives a lower cooler limit for this mount (NR200P:
     // 76 mm), the card sits in front of the board, so it only has to clear what is below it.
     const top = spec?.cc ? C.bd.y : C.bd.y + 120;

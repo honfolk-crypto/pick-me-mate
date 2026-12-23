@@ -278,6 +278,20 @@ export class CaseKit {
     this.put(f, g, m);
   }
 
+  /** A block on a side whose outline changes evenly from r0 at depth d0 to r1 at d1: a foot with sloping sides. */
+  taper(f: Face, r0: Rect, r1: Rect, d0: number, d1: number, m: THREE.Material) {
+    const b = new THREE.BoxGeometry(1, 1, 1);
+    const g = b.toNonIndexed();
+    b.dispose();
+    const p = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) {
+      const r = p.getZ(i) > 0 ? r1 : r0;
+      p.setXYZ(i, p.getX(i) > 0 ? r[2] : r[0], -(p.getY(i) < 0 ? r[3] : r[1]), p.getZ(i) > 0 ? d1 : d0);
+    }
+    g.computeVertexNormals();
+    this.put(f, g, m);
+  }
+
   private shape(o: Rect | [number, number][], rad: number, holes: Hole[]): THREE.Shape {
     const s = typeof o[0] === 'number' ? rrect(new THREE.Shape(), o as Rect, rad) : new THREE.Shape(outline(o as [number, number][]));
     for (const h of holes) {

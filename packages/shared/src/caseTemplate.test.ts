@@ -23,7 +23,7 @@ const byId = (s: CaseSpecs) => [...s.zones].sort((a, b) => a.id.localeCompare(b.
 
 describe('case template from facts', () => {
   it('places the positions exactly where the hand-made single-chamber cases have them', () => {
-    const p = caseBySlug('case-lian-li-lancool-iii');
+    const p = caseBySlug('case-deepcool-ch560');
     const t = buildCaseTemplate(factsOf(p));
     expect(byId(t)).toEqual(byId(p.specs));
     expect(t.bd).toEqual(p.specs.bd);

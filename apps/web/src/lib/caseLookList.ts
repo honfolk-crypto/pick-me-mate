@@ -3,7 +3,8 @@
  * photos and manuals. Models in caseStyles.ts; sources, measurements and guesses in docs/CASE_LOOKS.md.
  * Every other case is drawn from its general look (specs.look): mesh, glass, wood or solid panels.
  */
-export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'nr200p' | 'lancool-207' | 'xt-pro-ultra';
+export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'nr200p' | 'lancool-207' | 'xt-pro-ultra'
+  | 'lancool-iii' | 'lancool-217' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'north-xl' | 'nv5-mkii' | 'ap201';
 
 /** Catalogue slug of each look's first colour; its other colours share the look. */
 const SLUGS: Record<string, CaseLookId> = {
@@ -17,8 +18,18 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-cooler-master-nr200p': 'nr200p',
   'case-lian-li-lancool-207': 'lancool-207',
   'case-phanteks-xt-pro-ultra': 'xt-pro-ultra',
+  'case-lian-li-lancool-iii': 'lancool-iii',
+  'case-lian-li-lancool-217': 'lancool-217',
+  'case-lian-li-o11-vision-compact': 'o11-vision-compact',
+  'case-lian-li-a3-matx': 'a3-matx',
+  'case-nzxt-h9-flow-2025': 'h9-flow',
+  'case-nzxt-h7-flow-2024': 'h7-flow',
+  'case-hyte-y60': 'y60',
+  'case-fractal-design-north-xl': 'north-xl',
+  'case-phanteks-nv5-mkii': 'nv5-mkii',
+  'case-asus-prime-ap201': 'ap201',
 };
-const COLOURS = ['white', 'snow-white', 'chalk-white', 'taro-milk', 'strawberry-milk', 'blueberry-milk'];
+const COLOURS = ['white', 'snow-white', 'chalk-white', 'taro-milk', 'strawberry-milk', 'blueberry-milk', 'red'];
 
 export function caseLookFor(slug: string | null | undefined): CaseLookId | null {
   if (!slug) return null;

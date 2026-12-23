@@ -77,10 +77,12 @@ describe('fan positions match the real cases', () => {
     expect(bad).toEqual([]);
   });
   it('puts side-panel positions behind the tray, beside the board, or on a mesh panel only', () => {
+    // Measured from Lian Li's own CAD file: the A3-mATX hangs its side fans on a bracket just inside the open side.
+    const inside = ['case-lian-li-a3-matx:side', 'case-lian-li-a3-matx-white:side'];
     const bad = cases
       .filter((c) => c.specs.lay !== 'itx')
       .flatMap((c) => c.specs.zones.filter((z) => (z.ax === 'fv' || z.ax === 'fh') && !z.back && !z.tray && z.need !== 'mesh').map((z) => `${c.slug}:${z.id}`));
-    expect(bad).toEqual([]);
+    expect(bad).toEqual(inside);
   });
   it('only asks for a mesh side panel on cases sold with one', () => {
     const bad = cases.filter((c) => c.specs.zones.some((z) => z.need === 'mesh') && !c.specs.look?.sd.includes('mesh')).map((c) => c.slug);
