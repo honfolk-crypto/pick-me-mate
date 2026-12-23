@@ -7,6 +7,7 @@ import type { SceneInput } from '../lib/renderSvg';
 import { buildPcModel, caseLook, describeBuild, type PcModel, type Scene3dOptions } from '../lib/scene3d';
 import { cadFanForSize } from '../lib/cadList';
 import { loadCadModel, needsCadLoad } from '../lib/cadModels';
+import { coolerCadFan } from '../lib/coolerLookList';
 import { createStage, driftLights, hasMovingLights, type Stage3d } from '../lib/stage3d';
 import { studioReference, type PhotoLook } from '../lib/studioShot';
 
@@ -206,8 +207,10 @@ export default function Viewer3D({ scene, below }: Props) {
   // Fetch the maker's 3D models the build uses in the background, then rebuild with them.
   const [cadReady, setCadReady] = useState(0);
   // Each position shows its own choice, else the Case Fans pick or its 120/140 mm partner, so load whichever applies.
-  const cadKey = Object.values(scene.fans ?? {})
-    .map((z) => (z.model === 'none' ? null : (z.model ?? cadFanForSize(scene.fan?.slug, z.size))))
+  const cadKey = [
+    ...Object.values(scene.fans ?? {}).map((z) => (z.model === 'none' ? null : (z.model ?? cadFanForSize(scene.fan?.slug, z.size)))),
+    coolerCadFan(scene.cool?.slug),
+  ]
     .filter((x): x is string => !!x && needsCadLoad(x))
     .sort()
     .join(',');
@@ -370,7 +373,7 @@ export default function Viewer3D({ scene, below }: Props) {
         <button onClick={savePicture}>Save picture</button>
       </div>
       <p className="hint" style={{ margin: '8px 0 0' }}>
-        Drag to turn the build, scroll or pinch to zoom. Built to scale from published sizes; parts makers don't publish (card height, cooler fins) use typical sizes.
+        Drag to turn the build, scroll or pinch to zoom. Built to scale from published sizes; parts makers don't publish (such as card height) use typical sizes.
       </p>
       {below}
       {aiStatus && !aiStatus.ready ? (

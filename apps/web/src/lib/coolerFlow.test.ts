@@ -22,6 +22,9 @@ describe('coolerFlow', () => {
   it('says a low-profile cooler blows down', () => {
     expect(coolerFlow(pc, cool('Air', { h: 47 }), null, fans('out', 'out'))!.text).toMatch(/down/);
   });
+  it('says a taller top-down cooler blows down too', () => {
+    expect(coolerFlow(pc, cool('Air', { h: 142, air: { tw: 'down', fans: [140], col: 'alu', fc: 'noctua' } }), null, fans('out', 'in'))!).toMatchObject({ clash: false, text: expect.stringMatching(/down/) });
+  });
   it('follows the radiator position for a liquid cooler', () => {
     expect(coolerFlow(pc, cool('AIO', { r: 360 }), 'top', fans('out', 'out'))!.text).toMatch(/top radiator is an exhaust/);
     expect(coolerFlow(pc, cool('AIO', { r: 360 }), 'top', fans('in', 'out'))!.text).toMatch(/top radiator is an intake/);

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { loadCadModel, needsCadLoad } from '../lib/cadModels';
+import { coolerCadFan } from '../lib/coolerLookList';
 import { buildPartModel, fansShown, type PartModel } from '../lib/partModel';
 import { createStage, driftLights, hasMovingLights, type Stage3d } from '../lib/stage3d';
 
@@ -183,12 +184,13 @@ export default function PartViewer3D({ part }: { part: Part }) {
     };
   }, []);
 
-  // Fans with a maker's model show drawn shapes until it has loaded.
+  // Fans with a maker's model, and Noctua's coolers with those fans, show drawn shapes until it has loaded.
   const [cadReady, setCadReady] = useState(false);
   useEffect(() => {
-    if (!needsCadLoad(part.slug)) return;
+    const slug = coolerCadFan(part.slug) ?? part.slug;
+    if (!needsCadLoad(slug)) return;
     let alive = true;
-    loadCadModel(part.slug).then((g) => g && alive && setCadReady(true));
+    loadCadModel(slug).then((g) => g && alive && setCadReady(true));
     return () => {
       alive = false;
     };

@@ -11,13 +11,13 @@ type P = [number, number];
 export type Draw = (g: Ctx) => void;
 
 const cache = new Map<string, THREE.CanvasTexture>();
-/** A print `w` x `h` mm as a texture, made once per key and kept. Null where there is no canvas (tests). */
-export function printTexture(key: string, w: number, h: number, draw: Draw): THREE.CanvasTexture | null {
+/** A print `w` x `h` mm as a texture, its longer side `px` pixels, made once per key and kept. Null where there is no canvas (tests). */
+export function printTexture(key: string, w: number, h: number, draw: Draw, px = 512): THREE.CanvasTexture | null {
   if (typeof document === 'undefined' || typeof Path2D === 'undefined') return null;
   const have = cache.get(key);
   if (have) return have;
   const cv = document.createElement('canvas');
-  const k = 512 / Math.max(w, h);
+  const k = px / Math.max(w, h);
   cv.width = Math.round(w * k);
   cv.height = Math.round(h * k);
   const g = cv.getContext('2d');

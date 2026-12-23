@@ -24498,7 +24498,7 @@
     "fans": [
      120
     ],
-    "col": "alu-black",
+    "col": "alu",
     "fc": "black"
    }
   }
@@ -24852,8 +24852,9 @@
     "LGA1851"
    ],
    "air": {
-    "tw": 1,
+    "tw": 2,
     "fans": [
+     120,
      120
     ],
     "col": "alu-black",
@@ -24912,7 +24913,7 @@
      120,
      120
     ],
-    "col": "alu-black",
+    "col": "black",
     "fc": "black"
    }
   },
@@ -24973,7 +24974,7 @@
      120
     ],
     "col": "alu-black",
-    "fc": "black"
+    "fc": "grey"
    }
   }
  },
@@ -25394,7 +25395,7 @@
     "fans": [
      120
     ],
-    "col": "alu-black",
+    "col": "black",
     "fc": "black",
     "scr": 1
    }
@@ -25504,9 +25505,9 @@
     "tw": 2,
     "fans": [
      140,
-     140
+     120
     ],
-    "col": "alu-black",
+    "col": "black",
     "fc": "black"
    }
   },
@@ -25655,7 +25656,7 @@
     "fans": [
      120
     ],
-    "col": "alu-black",
+    "col": "alu",
     "fc": "black"
    }
   },
@@ -25678,7 +25679,16 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu",
+    "fc": "black"
+   }
   },
   "image": "/parts/maker/cool-deepcool-ag400-plus.webp"
  },
@@ -26034,7 +26044,7 @@
      120,
      120
     ],
-    "col": "alu-black",
+    "col": "black",
     "fc": "black",
     "scr": 1
    }
@@ -26346,7 +26356,7 @@
     "tw": 2,
     "fans": [
      135,
-     120
+     135
     ],
     "col": "black",
     "fc": "black"
@@ -26517,7 +26527,7 @@
      120
     ],
     "col": "alu-black",
-    "fc": "black"
+    "fc": "grey"
    }
   },
   "image": "/parts/maker/cool-thermalright-true-spirit-120.webp"
@@ -26665,7 +26675,7 @@
      120,
      120
     ],
-    "col": "alu-black",
+    "col": "black",
     "fc": "black",
     "scr": 1
    }
@@ -27429,7 +27439,7 @@
      120,
      120
     ],
-    "col": "black",
+    "col": "alu-black",
     "fc": "black",
     "scr": 1
    }

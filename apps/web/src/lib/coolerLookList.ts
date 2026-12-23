@@ -1,0 +1,154 @@
+/**
+ * Catalogue air coolers the 3D view draws from measurements of the makers' drawings and pictures (coolerMeasured.ts,
+ * docs/COOLER_LOOKS.md). Kept apart from it so the parts picker can tag them without loading three.js.
+ */
+
+export type CoolerLookId =
+  | 'pa120-se'
+  | 'pa120-white'
+  | 'pa120-digital'
+  | 'pa140'
+  | 'ps120-se'
+  | 'ps120'
+  | 'ps120-evo'
+  | 'ps120-digital'
+  | 'ps120-vision'
+  | 'rp130'
+  | 'rp130-digital'
+  | 'ax120-se'
+  | 'as120-evo'
+  | 'true-spirit'
+  | 'ak400'
+  | 'ak500'
+  | 'ak500-digital'
+  | 'ak620'
+  | 'ag400'
+  | 'ag400-plus'
+  | 'pure-rock-2'
+  | 'pure-rock-3'
+  | 'pure-rock-pro-3'
+  | 'dark-rock-5'
+  | 'dark-rock-pro-5'
+  | 'dark-rock-elite'
+  | 'freezer-36'
+  | 'hyper-212'
+  | 'hyper-212-halo'
+  | 'frozn-a620'
+  | 'se-214'
+  | 'fuma-3'
+  | 'nh-d15'
+  | 'nh-d15s'
+  | 'nh-d15-g2'
+  | 'nh-d12l'
+  | 'nh-d9l'
+  | 'nh-u14s'
+  | 'nh-u12a'
+  | 'nh-u12s'
+  | 'nh-u12s-redux'
+  | 'nh-u9s'
+  | 'nh-l9a'
+  | 'nh-l9i'
+  | 'nh-l9x65'
+  | 'nh-l12s'
+  | 'nh-l12sx77'
+  | 'nh-c14s';
+
+/** The metal's colour where one design is sold in several. */
+export type CoolerFinish = 'silver' | 'black' | 'white';
+
+type Entry = [look: CoolerLookId, finish: CoolerFinish];
+
+export const COOLER_LOOKS: Record<string, Entry> = {
+  'cool-thermalright-peerless-assassin-120-se': ['pa120-se', 'silver'],
+  'cool-thermalright-peerless-assassin-120-white': ['pa120-white', 'white'],
+  'cool-thermalright-peerless-assassin-120-digital-black': ['pa120-digital', 'black'],
+  'cool-thermalright-peerless-assassin-120-digital-white': ['pa120-digital', 'white'],
+  'cool-thermalright-peerless-assassin-140': ['pa140', 'black'],
+  'cool-thermalright-phantom-spirit-120-se': ['ps120-se', 'silver'],
+  'cool-thermalright-phantom-spirit-120': ['ps120', 'silver'],
+  'cool-thermalright-phantom-spirit-120-evo': ['ps120-evo', 'black'],
+  'cool-thermalright-phantom-spirit-120-digital-evo': ['ps120-digital', 'black'],
+  'cool-thermalright-phantom-spirit-120-digital-snow': ['ps120-digital', 'white'],
+  'cool-thermalright-phantom-spirit-120-vision-evo': ['ps120-vision', 'black'],
+  'cool-thermalright-royal-pretor-130': ['rp130', 'silver'],
+  'cool-thermalright-royal-pretor-130-digital-black': ['rp130-digital', 'black'],
+  'cool-thermalright-royal-pretor-130-digital-white': ['rp130-digital', 'white'],
+  'cool-thermalright-assassin-x-120-refined-se': ['ax120-se', 'silver'],
+  'cool-thermalright-assassin-spirit-120-evo-dark': ['as120-evo', 'black'],
+  'cool-thermalright-true-spirit-120': ['true-spirit', 'silver'],
+  'cool-deepcool-ak400': ['ak400', 'silver'],
+  'cool-deepcool-ak500': ['ak500', 'silver'],
+  'cool-deepcool-ak500-digital': ['ak500-digital', 'black'],
+  'cool-deepcool-ak620': ['ak620', 'silver'],
+  'cool-deepcool-ag400': ['ag400', 'silver'],
+  'cool-deepcool-ag400-plus': ['ag400-plus', 'silver'],
+  'cool-be-quiet-pure-rock-2': ['pure-rock-2', 'silver'],
+  'cool-be-quiet-pure-rock-3': ['pure-rock-3', 'silver'],
+  'cool-be-quiet-pure-rock-pro-3': ['pure-rock-pro-3', 'silver'],
+  'cool-be-quiet-dark-rock-5': ['dark-rock-5', 'black'],
+  'cool-be-quiet-dark-rock-pro-5': ['dark-rock-pro-5', 'black'],
+  'cool-be-quiet-dark-rock-elite': ['dark-rock-elite', 'black'],
+  'cool-arctic-freezer-36': ['freezer-36', 'silver'],
+  'cool-cooler-master-hyper-212-black': ['hyper-212', 'black'],
+  'cool-cooler-master-hyper-212-halo-black': ['hyper-212-halo', 'black'],
+  'cool-id-cooling-frozn-a620-pro-se': ['frozn-a620', 'silver'],
+  'cool-id-cooling-se-214-xt': ['se-214', 'silver'],
+  'cool-scythe-fuma-3': ['fuma-3', 'silver'],
+  'cool-noctua-nh-d15': ['nh-d15', 'silver'],
+  'cool-noctua-nh-d15-chromax-black': ['nh-d15', 'black'],
+  'cool-noctua-nh-d15s': ['nh-d15s', 'silver'],
+  'cool-noctua-nh-d15s-chromax-black': ['nh-d15s', 'black'],
+  'cool-noctua-nh-d15-g2': ['nh-d15-g2', 'silver'],
+  'cool-noctua-nh-d15-g2-lbc': ['nh-d15-g2', 'silver'],
+  'cool-noctua-nh-d15-g2-hbc': ['nh-d15-g2', 'silver'],
+  'cool-noctua-nh-d12l': ['nh-d12l', 'silver'],
+  'cool-noctua-nh-d12l-chromax-black': ['nh-d12l', 'black'],
+  'cool-noctua-nh-d9l': ['nh-d9l', 'silver'],
+  'cool-noctua-nh-u14s': ['nh-u14s', 'silver'],
+  'cool-noctua-nh-u12a': ['nh-u12a', 'silver'],
+  'cool-noctua-nh-u12a-chromax-black': ['nh-u12a', 'black'],
+  'cool-noctua-nh-u12s': ['nh-u12s', 'silver'],
+  'cool-noctua-nh-u12s-chromax-black': ['nh-u12s', 'black'],
+  'cool-noctua-nh-u12s-redux': ['nh-u12s-redux', 'silver'],
+  'cool-noctua-nh-u9s': ['nh-u9s', 'silver'],
+  'cool-noctua-nh-u9s-chromax-black': ['nh-u9s', 'black'],
+  'cool-noctua-nh-l9a-am5': ['nh-l9a', 'silver'],
+  'cool-noctua-nh-l9a-am5-chromax-black': ['nh-l9a', 'black'],
+  'cool-noctua-nh-l9i-17xx': ['nh-l9i', 'silver'],
+  'cool-noctua-nh-l9i-17xx-chromax-black': ['nh-l9i', 'black'],
+  'cool-noctua-nh-l9x65': ['nh-l9x65', 'silver'],
+  'cool-noctua-nh-l12s': ['nh-l12s', 'silver'],
+  'cool-noctua-nh-l12sx77': ['nh-l12sx77', 'silver'],
+  'cool-noctua-nh-c14s': ['nh-c14s', 'silver'],
+};
+
+/** Whether an air cooler is drawn from its own measurements. */
+export const hasCoolerLook = (slug: string | null | undefined): boolean => !!slug && slug in COOLER_LOOKS;
+
+/**
+ * Noctua's own fan models (cadList.ts) standing in for the fans on its coolers, loaded in the background. The NF-A9
+ * and NF-A9x14 have no model here, so the same shape in the bigger size is scaled down to them.
+ */
+const CAD: Partial<Record<CoolerLookId, string>> = {
+  'nh-d15': 'fan-noctua-nf-a15-pwm',
+  'nh-d15s': 'fan-noctua-nf-a15-pwm',
+  'nh-d15-g2': 'fan-noctua-nf-a14x25-g2-pwm',
+  'nh-d12l': 'fan-noctua-nf-a12x25-pwm',
+  'nh-d9l': 'fan-noctua-nf-a14-pwm',
+  'nh-u14s': 'fan-noctua-nf-a15-pwm',
+  'nh-u12a': 'fan-noctua-nf-a12x25-pwm',
+  'nh-u12s': 'fan-noctua-nf-f12-pwm',
+  'nh-u12s-redux': 'fan-noctua-nf-p12-redux-1700-pwm',
+  'nh-u9s': 'fan-noctua-nf-a14-pwm',
+  'nh-l9a': 'fan-noctua-nf-a12x15-pwm',
+  'nh-l9i': 'fan-noctua-nf-a12x15-pwm',
+  'nh-l9x65': 'fan-noctua-nf-a12x15-pwm',
+  'nh-l12s': 'fan-noctua-nf-a12x15-pwm',
+  'nh-l12sx77': 'fan-noctua-nf-a12x15-pwm',
+  'nh-c14s': 'fan-noctua-nf-a14-pwm',
+};
+/** The fan model a cooler needs from cadModels.ts, by its catalogue slug. */
+export const coolerCadFan = (slug: string | null | undefined): string | null => {
+  const e = slug ? COOLER_LOOKS[slug] : undefined;
+  return (e && CAD[e[0]]) ?? null;
+};

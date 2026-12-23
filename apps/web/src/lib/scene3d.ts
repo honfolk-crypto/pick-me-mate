@@ -59,7 +59,9 @@ import { paintScreen } from './pumpScreen';
 import { fanGeometry, type FanGeometry } from './fanModel';
 import { FITTING_LEN, routeTubes, smoothPath, tubePair } from './tubeRoute';
 import { cadFanForSize } from './cadList';
-import { cadModel, cadSize } from './cadModels';
+import { cadModel, cadSize, noctuaFan } from './cadModels';
+import { COOLER_LOOKS, coolerCadFan } from './coolerLookList';
+import { measuredCooler } from './coolerMeasured';
 import { LOOK_INFO, aioFanLookFor, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
 import { styledFan } from './fanStyles';
 import { PUMP_LOOK_INFO, measuredPumpFor, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
@@ -1293,7 +1295,46 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   // ----- CPU cooler -----
   // Drawn from the cooler's look in the catalogue: one or two towers of fins (or a top-down cooler), its fans in the
   // maker's sizes and colours, the top cover and any display on it. Coolers without a look get a plain single tower.
-  if (b && L && L.type === 'Air') {
+  const measured = L ? COOLER_LOOKS[L.slug] : undefined;
+  if (b && L && L.type === 'Air' && measured) {
+    // Its frame: x up in the case, y off the board, z towards the front of the case.
+    const at = (x: number, y: number, z: number) => P(sx + z, sy - x, boardZ + y);
+    const turn = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0)).setPosition(at(0, 0, 0));
+    const top = C.zones.find((z) => z.ax === 'h' && z.inw[1] > 0);
+    const topFans = !!top && !!s.fans[top.id]?.slots.some((f) => f.on);
+    const hs = measuredCooler(measured[0], measured[1], {
+      h: Math.min(L.specs.h ?? 155, W - boardZ - 8),
+      ram: ramArea && s.ram ? { z: ramArea.x0 - sx, top: ramArea.top - boardZ } : null,
+      rc: L.specs.rc,
+      ramHt: s.ram?.specs.ht,
+      roof: W - t - 4 - boardZ,
+      above: top ? sy - top.y - (topFans ? 28 : 2) : undefined,
+      floor: (x0, x1, z0, z1) => boardTop(sx + z0, sx + z1, sy - x1, sy - x0),
+    }, { geo: (g) => (geos.add(g), g), mat: (m) => (mats.add(m), m) });
+    for (const m of hs.meshes) {
+      m.applyMatrix4(turn);
+      group.add(m);
+    }
+    for (const h of hs.hueMaps) hueMaps.add(h);
+    const white = measured[1] === 'white';
+    const cad = coolerCadFan(L.slug);
+    for (const f of hs.fans) {
+      const [x, y, z] = f.at;
+      const flow = f.down ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(-1, 0, 0);
+      const o = { depth: f.d, tall: f.tall, row: f.down ? undefined : new THREE.Vector3(0, -1, 0) };
+      const slot = { on: true, color: white ? 'White' : 'Black', rgb: f.look !== 'noctua' && !LOOK_INFO[f.look].unlit ? 'rainbow' : 'none', glow: '#ff2d95' } as FanSlot;
+      if (f.look !== 'noctua') addFan(f.size, slot, sx + z, sy - x, boardZ + y, flow, { ...o, look: f.look });
+      else {
+        const own = cad ? noctuaFan(cad, f.size, f.d, { black: measured[1] === 'black', round: !!f.round }, (m) => (mats.add(m), m)) : null;
+        const plain = measured[1] === 'black' ? {} : cad?.includes('redux') ? { frameColor: '#9a9fa5', bladeColor: '#4b5257' } : { frameColor: '#d9c7a7', bladeColor: '#7b4e3d' };
+        addFan(f.size, slot, sx + z, sy - x, boardZ + y, flow, { ...o, cad: own, ...plain });
+      }
+      if (opt.airflow) {
+        if (f.down) arrow(at(x, y + f.d / 2 + 45, z), flow, 36);
+        else if (f === hs.fans[hs.fans.length - 1]) for (const q of [z + 72, z - 150]) arrow(at(x, y, q), flow, 36);
+      }
+    }
+  } else if (b && L && L.type === 'Air') {
     const h = Math.min(L.specs.h ?? 155, W - boardZ - 8);
     const lk: AirLook = L.specs.air ?? { tw: h <= 70 ? 'down' : 1, fans: [h <= 70 ? 92 : 120], col: 'alu', fc: 'black' };
     const ftx = fins(lk.col === 'black' ? 'black' : lk.col === 'white' ? 'white' : 'alu').clone();
