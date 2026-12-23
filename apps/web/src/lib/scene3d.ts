@@ -7,6 +7,7 @@
  *
  * Sizes that makers don't publish (graphics card height, cooler fin depth, chamber widths) use typical values.
  */
+import type { FanLight } from './fanGlow';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {
@@ -111,6 +112,10 @@ export interface PcModel {
   arrowMat?: THREE.MeshStandardMaterial;
   /** The top panel (and its vents), which the viewer hides when looking straight down so the parts under it show. */
   lid?: THREE.Object3D[];
+  /** Where the case's lit fans are and what colour, for the light they throw on the parts around them (fanGlow.ts). */
+  fanLights?: FanLight[];
+  /** Whether the case is white or light-coloured. */
+  pale?: boolean;
   /** Overall size in mm: [depth, height, width]. */
   size: [number, number, number];
   dispose: () => void;
@@ -205,6 +210,26 @@ export function caseLook(c: Part<CaseSpecs>): CaseLook {
   );
 }
 
+/**
+ * Clear tempered glass. A see-through material normally fades its reflections along with its colour, which leaves a grey
+ * film and no shine; here only the tint is see-through and the studio's reflections stay at full strength.
+ */
+function caseGlass(): THREE.MeshPhysicalMaterial {
+  const m = new THREE.MeshPhysicalMaterial({ color: '#0b0c0e', metalness: 0, roughness: 0.04, transparent: true, opacity: 0.1, envMapIntensity: 0.9, side: THREE.DoubleSide, depthWrite: false });
+  m.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      `float shine = max(totalSpecular.r, max(totalSpecular.g, totalSpecular.b));
+      float cover = clamp(diffuseColor.a + shine, 0.0, 0.85);
+      outgoingLight = (totalDiffuse * diffuseColor.a + totalSpecular) / max(cover, 0.001);
+      diffuseColor.a = cover;
+      #include <opaque_fragment>`,
+    );
+  };
+  m.customProgramCacheKey = () => 'case-glass';
+  return m;
+}
+
 // ---------- builder ----------
 
 export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
@@ -215,6 +240,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const mats = new Set<THREE.Material>();
   const textures = new Set<THREE.Texture>();
   const hueMaps = new Set<THREE.Texture>();
+  const fanLights: FanLight[] = [];
 
   const mat = (p: THREE.MeshStandardMaterialParameters) => {
     const m = new THREE.MeshStandardMaterial(p);
@@ -222,7 +248,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     return m;
   };
   const glow = (color: string, rgb: FanSlot['rgb']) => {
-    const m = mat({ color: '#111', emissive: rgb === 'rainbow' ? '#ff2d95' : color, emissiveIntensity: 2.2, roughness: 0.4 });
+    const m = mat({ color: '#111', emissive: rgb === 'rainbow' ? '#ff2d95' : color, emissiveIntensity: 1.5, roughness: 0.4 });
     if (rgb === 'rainbow') rainbow.push(m);
     return m;
   };
@@ -300,7 +326,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     m.alphaMap = tx;
     return m;
   };
-  const glass = new THREE.MeshPhysicalMaterial({ color: '#151920', metalness: 0, roughness: 0.03, transparent: true, opacity: 0.13, envMapIntensity: 0.35, side: THREE.DoubleSide, depthWrite: false });
+  const glass = caseGlass();
   mats.add(glass);
   const wood = colour[2] ? mat({ color: colour[2], roughness: 0.75, metalness: 0, map: grain() }) : shell;
   const t = 3; // panel thickness
@@ -918,7 +944,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const lit = slot.rgb !== 'none';
     // Black blades are a shade lighter than the frame so their shape reads; RGB fans have milky see-through blades.
     const bladeM = lit
-      ? mat({ color: slot.color === 'Black' ? '#30343d' : fc, roughness: 0.35, transparent: true, opacity: 0.82, side: THREE.DoubleSide })
+      ? mat({ color: slot.color === 'Black' ? '#30343d' : fc, emissive: slot.rgb === 'rainbow' ? '#000000' : slot.glow, emissiveIntensity: 0.55, roughness: 0.35, transparent: true, opacity: 0.82, side: THREE.DoubleSide })
       : mat({ color: o.bladeColor ?? (slot.color === 'Black' ? '#262931' : fc), roughness: 0.5, metalness: 0.05, side: THREE.DoubleSide });
     // The AI photo's reference picture lights translucent blades in the fan's colour, as RGB fans look in photos.
     if (lit) bladeM.userData.glow = slot.rgb === 'rainbow' ? '#ff2d95' : slot.glow;
@@ -1221,6 +1247,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const row = alongX(z) ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, -1, 0);
       // The AIO's own fans are standard-blade; the position's reverse setting is for the fans picked there.
       const rev = !!s.reverse?.[z.id] && !(withRad && !zs.model && aioFanLookFor(L?.slug, zs.size));
+      if (f.rgb !== 'none' && !cad && !(look && LOOK_INFO[look].unlit)) fanLights.push({ row: z.id, at: P(cx, cy, cz), flow: flow.clone(), size: zs.size, depth: d, colour: f.rgb === 'rainbow' ? null : f.glow });
       addFan(zs.size, f, cx, cy, cz, flow, { cad, rev, look, row, phase: (seg?.i ?? i) / 3, seg, depth: d });
       group.children[group.children.length - 1]!.userData.zone = z.id;
       if (opt.airflow) {
@@ -1720,6 +1747,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     arrows,
     arrowMat: arrowM,
     lid,
+    fanLights,
+    pale: white,
     size: [D, C.ft === undefined ? H + 10 : H, W],
     dispose: () => {
       geos.forEach((g) => g.dispose());
