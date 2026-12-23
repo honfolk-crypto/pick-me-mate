@@ -79,3 +79,14 @@ describe('Mini-ITX cases take Mini-ITX boards only', () => {
     expect(t.parts.mobo?.slug).toBe(itx.slug);
   });
 });
+
+describe('starting a new build', () => {
+  it('empties the builder, and undoing it puts back the same parts and fans', () => {
+    let s = reducer(initialState, { type: 'setPart', cat: 'case', part: by('case-lian-li-lancool-216') });
+    s = reducer(s, { type: 'preset', preset: 'airflow' });
+    const cleared = reducer(s, { type: 'clear' });
+    expect(cleared.parts).toEqual({});
+    expect(cleared.fans).toEqual({});
+    expect(reducer(cleared, { type: 'restore', state: s })).toEqual(s);
+  });
+});

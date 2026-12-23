@@ -57,7 +57,7 @@ export function Builder() {
   const restored = useRef<string | null>(kept && slug ? slug : null);
   /** The saved build that has finished loading, so a part added from the Products page lands after it, not under it. */
   const [loadedSlug, setLoadedSlug] = useState<string | null>(null);
-  const [message, setMessage] = useState<{ text: string; bad?: boolean } | null>(null);
+  const [message, setMessage] = useState<{ text: string; bad?: boolean; action?: { label: string; run: () => void } } | null>(null);
   const [loading, setLoading] = useState(false);
   const justSaved = useRef<string | null>(null);
   const sideRef = useStickySide();
@@ -248,7 +248,32 @@ export function Builder() {
   useEffect(() => {
     if (overlayOpen) setMessage((m) => (m && !m.bad ? null : m));
   }, [overlayOpen]);
-  const clearAll = () => { dispatch({ type: 'clear' }); setSaved(null); setSavedBuild(null); setName('My build'); navigate('/'); };
+  /** Start again with an empty build. A saved build stays saved, and Undo puts back what was on screen. */
+  const newBuild = () => {
+    const was = { state, name, saved, savedBuild, slug };
+    dispatch({ type: 'clear' });
+    setSaved(null);
+    setSavedBuild(null);
+    setName('My build');
+    navigate('/');
+    const undo = () => {
+      dispatch({ type: 'restore', state: was.state });
+      setName(was.name);
+      setSaved(was.saved);
+      setSavedBuild(was.savedBuild);
+      if (was.slug) {
+        // Go back to its address without fetching the saved copy over changes made since.
+        restored.current = was.slug;
+        navigate(`/b/${was.slug}`);
+      }
+      setMessage(null);
+    };
+    setMessage(partCount ? { text: 'Started a new build.', action: { label: 'Undo', run: undo } } : { text: 'Started a new build.' });
+    window.scrollTo({ top: 0 });
+  };
+
+  // Nothing to start again from while the builder is already empty.
+  const canStartNew = partCount > 0 || state.extra.length > 0 || !!slug;
 
   const fanCat = useFanCatalog();
   const total = useMemo(() => buildTotal(state, fanCat), [state, fanCat]);
@@ -312,7 +337,7 @@ export function Builder() {
             <button onClick={copyText} disabled={partCount === 0} title="Copy the parts list as a Markdown table"><Icon d="M9 9h10v12H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />Copy parts list</button>
             <GuideSelect onPick={loadPreset} />
             <hr />
-            <button className="danger" onClick={clearAll}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />Clear all parts</button>
+            <button onClick={newBuild} disabled={loading || !canStartNew}><Icon d="M12 5v14M5 12h14" />New build</button>
           </Menu>
           {user ? (
             <Menu label="Account" className="hide-md" icon={<Icon d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />}>
@@ -351,14 +376,14 @@ export function Builder() {
             <Link className="btn menu-link show-sm" to="/price-history"><Icon d="M3 3v18h18M7 15l4-4 3 3 6-7" />Price history</Link>
             <ThemeToggle className="show-xs" inline />
             <hr />
-            <button className="danger" onClick={clearAll}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />Clear all parts</button>
+            <button onClick={newBuild} disabled={loading || !canStartNew}><Icon d="M12 5v14M5 12h14" />New build</button>
           </Menu>
         </div>
       </header>
       <SectionNav items={navItems} total={partCount ? total : null} />
       <VerifyEmailNotice user={user} emailEnabled={emailEnabled} />
       {(message || loading) && (
-        <Toast key={loading ? 'loading' : message!.text} text={loading ? 'Loading build…' : message!.text} bad={!loading && message?.bad} busy={loading} onClose={dismiss} />
+        <Toast key={loading ? 'loading' : message!.text} text={loading ? 'Loading build…' : message!.text} bad={!loading && message?.bad} busy={loading} action={loading ? undefined : message?.action} onClose={dismiss} />
       )}
       <main>
         <div className="col">
@@ -381,7 +406,10 @@ export function Builder() {
             </section>
           )}
           <section className="card" id="parts">
-            <h2>Your build</h2>
+            <div className="build-head">
+              <h2>Your build</h2>
+              <button className="new-build" onClick={newBuild} disabled={loading || !canStartNew} title="Start again with an empty build"><Icon d="M12 5v14M5 12h14" />New build</button>
+            </div>
             <PartsTable
               state={state}
               problems={problems}

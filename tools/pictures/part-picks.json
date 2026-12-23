@@ -466,5 +466,129 @@
  "mobo-gigabyte-b650-aorus-elite-ax-ice": {
   "url": "https://static.gigabyte.com/StaticFile/Image/Global/a6327bfc4eb4fc30a1dd0e34b138ed55/ProductRemoveBg/36993",
   "page": "https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-ICE"
+ },
+ "stor-wd-black-sn7100-1tb": {
+  "url": "https://shop.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn7100-nvme-internal-ssd/gallery/wd-black-sn7100-nvme-internal-ssd-1tb-left.png",
+  "page": "https://shop.sandisk.com/en-ie/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd"
+ },
+ "stor-wd-blue-sn5000-1tb": {
+  "url": "https://www.sandisk.com/content/dam/store/en-us/assets/products/internal-storage/wd-blue-sn5000-nvme-ssd/gallery/wd-blue-sn5000-nvme-ssd-1tb-left.png",
+  "page": "https://www.sandisk.com/en-se/products/ssd/internal-ssd/wd-blue-sn5000-nvme-ssd"
+ },
+ "stor-wd-black-sn7100-2tb": {
+  "url": "https://shop.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn7100-nvme-internal-ssd/gallery/wd-black-sn7100-nvme-internal-ssd-2tb-left.png",
+  "page": "https://shop.sandisk.com/en-ie/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd"
+ },
+ "stor-wd-blue-sn5000-2tb": {
+  "url": "https://www.sandisk.com/content/dam/store/en-us/assets/products/internal-storage/wd-blue-sn5000-nvme-ssd/gallery/wd-blue-sn5000-nvme-ssd-2tb-left.png",
+  "page": "https://www.sandisk.com/en-se/products/ssd/internal-ssd/wd-blue-sn5000-nvme-ssd"
+ },
+ "stor-wd-black-sn7100-4tb": {
+  "url": "https://shop.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn7100-nvme-internal-ssd/gallery/wd-black-sn7100-nvme-internal-ssd-4tb-left.png",
+  "page": "https://shop.sandisk.com/en-ie/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd"
+ },
+ "stor-wd-blue-sn5000-4tb": {
+  "url": "https://www.sandisk.com/content/dam/store/en-us/assets/products/internal-storage/wd-blue-sn5000-nvme-ssd/gallery/wd-blue-sn5000-nvme-ssd-4tb-left.png",
+  "page": "https://www.sandisk.com/en-se/products/ssd/internal-ssd/wd-blue-sn5000-nvme-ssd"
+ },
+ "stor-wd-blue-1tb-7200-rpm": {
+  "url": "https://www.westerndigital.com/content/dam/store/en-us/assets/products/internal-storage/wd-blue-desktop-sata-hdd/gallery/wd-blue-pc-desktop-hard-drive-1tb.png",
+  "page": "https://www.westerndigital.com/en-ie/products/internal-drives/wd-blue-desktop-sata-hdd"
+ },
+ "stor-wd-blue-2tb-7200-rpm": {
+  "url": "https://www.westerndigital.com/content/dam/store/en-us/assets/products/internal-storage/wd-blue-desktop-sata-hdd/gallery/wd-blue-pc-desktop-hard-drive-2tb.png",
+  "page": "https://www.westerndigital.com/en-ie/products/internal-drives/wd-blue-desktop-sata-hdd"
+ },
+ "gpu-msi-geforce-rtx-5080-16g-ventus-3x-white": {
+  "url": "https://pl-store.msi.com/cdn/shop/files/GeForceRTX508016GVENTUS3XOCWHITE1_1024x.png?v=1739868020",
+  "page": "https://us-store.msi.com/GeForce-RTX-5080-16G-VENTUS-3X-OC-WHITE"
+ },
+ "gpu-msi-geforce-rtx-5060-ti-8g-ventus-2x-oc-plus": {
+  "url": "https://cdn.shopify.com/s/files/1/0575/0066/4001/files/1024_2497dbb3-7a1a-42a5-a64f-1b4500dab7f2.png?v=1776244598",
+  "page": "https://pl-store.msi.com/products/geforce-rtx-5060-ti-8g-ventus-2x-oc-plus"
+ },
+ "gpu-msi-geforce-rtx-5090-32g-suprim-soc": {
+  "url": "https://cdn.shopify.com/s/files/1/0575/0066/4001/files/1024_eba80169-0e5b-4f2f-be06-5b89dbb101d3.png?v=1744280507",
+  "page": "https://pl-store.msi.com/products/geforce-rtx-5090-32g-suprim-soc"
+ },
+ "cpu-amd-ryzen-5-5500x3d": {
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/ryzen-5-5500x3d/3398650-ryzen-5-5500x3d-product-left.jpg",
+  "page": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500x3d.html"
+ },
+ "psu-nzxt-c850-gold": {
+  "url": "https://nzxt.com/images/width=1200,format=auto/94609460dd00a8c9faa6fa419b0684d12e605b1d4dc8ba4a1c19ee5d382b769e",
+  "page": "https://nzxt.com/products/c850-gold-atx"
+ },
+ "psu-nzxt-c1000-gold": {
+  "url": "https://nzxt.com/images/width=1200,format=auto/74d421e2d93658810b3772a209209ca781e337b8add6c700769099641a5dcf67",
+  "page": "https://nzxt.com/products/c1000-gold-atx"
+ },
+ "psu-nzxt-c1200-gold": {
+  "url": "https://nzxt.com/images/width=1200,format=auto/2e03e08311c416f4ce211ca22d888ad6b3cd3c8f6e1f3bbc152fbbd4967df76f",
+  "page": "https://nzxt.com/product/c1200-gold-atx"
+ },
+ "stor-seagate-barracuda-12tb": {
+  "url": "https://www.seagate.com/content/dam/seagate/assets/products/hard-drives/barracuda-3-5-hdd/images/barracuda-12TB-front-hi-res.png",
+  "page": "https://www.seagate.com/products/hard-drives/barracuda-hard-drive/"
+ },
+ "psu-thermaltake-smart-bx1-650w": {
+  "url": "https://thermaltake.com/cdn/shop/files/PS-SPD-0650NNSABx-1_193021c81a5b4d19bb3e0184e1285daf_9fcf9d29-2ca7-40bc-8806-99f886313243.jpg?v=1786504028",
+  "page": "https://thermaltake.com/products/smart-bx1-650w-230v"
+ },
+ "cpu-amd-ryzen-7-8700f": {
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2608523-amd-ryzen-8000-series-processor-product.jpg",
+  "page": "https://www.amd.com/en/products/processors/desktops/ryzen.html"
+ },
+ "cpu-amd-ryzen-5-8400f": {
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2608523-amd-ryzen-8000-series-processor-product.jpg",
+  "page": "https://www.amd.com/en/products/processors/desktops/ryzen.html"
+ },
+ "cpu-amd-ryzen-3-8300g": {
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2608523-amd-ryzen-8000-series-processor-product.jpg",
+  "page": "https://www.amd.com/en/products/processors/desktops/ryzen.html"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-amp": {
+  "url": "https://www.zotacstore.com/media/catalog/product/cache/fa34b3bbf726772b4d7f981c75b0238c/z/t/zt-b50620f-10m-image02_1.jpg",
+  "page": "https://www.zotacstore.com/us/gaming-geforce-rtx-5060-ti-16gb-amp"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition": {
+  "url": "https://www.zotacstore.com/media/catalog/product/cache/fa34b3bbf726772b4d7f981c75b0238c/z/t/zt-b50620q-10m-image02.jpg",
+  "page": "https://www.zotacstore.com/us/geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition": {
+  "url": "https://www.zotacstore.com/media/catalog/product/cache/fa34b3bbf726772b4d7f981c75b0238c/z/t/zt-b50610q-10m-image02.jpg",
+  "page": "https://www.zotacstore.com/us/geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5070-twin-edge-oc": {
+  "url": "https://www.zotacstore.com/media/catalog/product/cache/fa34b3bbf726772b4d7f981c75b0238c/z/t/zt-b50700h-10p-image02_3_1.jpg",
+  "page": "https://www.zotacstore.com/us/gaming-geforce-rtx-5070-twin-edge-oc"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5070-solid-oc": {
+  "url": "https://www.zotacstore.com/media/catalog/product/z/t/zt-b50700j-10p-image02.jpg",
+  "page": "https://www.zotacstore.com/us/geforce-rtx-5070-solid-open-box"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5070-ti-solid-sff": {
+  "url": "https://www.zotacstore.com/media/catalog/product/cache/fa34b3bbf726772b4d7f981c75b0238c/z/t/zt-b50710d3-10p-image02_1.jpg",
+  "page": "https://www.zotacstore.com/us/geforce-rtx-5070-ti-solid-sff-open-box"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5050-twin-edge-oc": {
+  "url": "https://www.zotacstore.com/media/catalog/product/cache/fa34b3bbf726772b4d7f981c75b0238c/z/t/zt-b50500h-10m-image02_1.jpg",
+  "page": "https://www.zotacstore.com/us/geforce-rtx-5050-twin-edge-oc"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5080-solid-core-oc": {
+  "url": "https://www.zotacstore.com/media/catalog/product/z/t/zt-b50800j2-10p-image05.jpg",
+  "page": "https://www.zotacstore.com/us/brand-new-geforce-rtx-5080-solid-core-oc-graphics-card-1000w-power-supply"
+ },
+ "ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34": {
+  "url": "https://americas.lexar.com/wp-content/uploads/2023/11/ARESRGBDDR56400NA_slider_32GB_1.png",
+  "page": "https://americas.lexar.com/product/lexar-ares-rgb-ddr5-desktop-memory/"
+ },
+ "stor-sk-hynix-platinum-p41-1tb": {
+  "url": "https://d18r0a86za96sg.cloudfront.net/wp-content/uploads/2026/05/27175150/SK-hynix_Platinum-P41-Launch_Thumbnail.png",
+  "page": "https://news.skhynix.com/en/sk-hynix-launches-pcie-4-0-platinum-p41-ssd/"
+ },
+ "stor-sk-hynix-platinum-p41-2tb": {
+  "url": "https://d18r0a86za96sg.cloudfront.net/wp-content/uploads/2026/05/27175150/SK-hynix_Platinum-P41-Launch_Thumbnail.png",
+  "page": "https://news.skhynix.com/en/sk-hynix-launches-pcie-4-0-platinum-p41-ssd/"
  }
 }
