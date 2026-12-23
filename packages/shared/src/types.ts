@@ -28,19 +28,13 @@ export const FORM_FACTOR_LABEL: Record<FormFactor, string> = {
 /**
  * Expansion slots sit at fixed ATX positions 20.32 mm (0.8 in) apart. microATX keeps positions 1-4 and Mini-ITX keeps
  * position 1, so a slot is at the same height on every board size. SLOT1_MM is the distance from the
- * board's top edge to the position-1 slot.
+ * board's top edge to the position-1 slot: 161 to 164 mm on over 100 boards measured on their maker's photos, Mini-ITX
+ * ones included (docs/MOBO_LOOKS.md).
  */
 export const SLOT_PITCH_MM = 20.32;
 /** Length of a PCIe x16 slot connector on the board (PCI Express CEM spec). */
 export const PCIE_X16_MM = 89;
 export const SLOT1_MM = 162.5;
-/**
- * A Mini-ITX board's one slot sits about 15 mm above its bottom edge (155 mm below its top). In an ATX case that slot
- * lines up with the case's first slot opening, so the board sits SLOT1_MM - ITX_SLOT_MM below the ATX top edge.
- */
-export const ITX_SLOT_MM = 155;
-/** Distance from a board's top edge to its first x16 slot position. */
-export const slotFromTop = (ff: FormFactor) => (ff === 'ITX' ? ITX_SLOT_MM : SLOT1_MM);
 /**
  * Typical socket-centre to first-x16-slot distance (mm) on current boards whose first x16 slot is at position 1:
  * HWCooling measured 80 to 105 mm (most 89 to 96) on AM5, LGA 1700 and LGA 1851 boards, ITX included.
@@ -287,6 +281,8 @@ export interface MoboSpecs {
   mem: string;
   /** Memory slots. */
   ram: number;
+  /** Board size [depth, height] in mm where it is smaller than its form factor's (some budget microATX boards). */
+  dim?: [number, number];
   /** Optional detail, shown in lists. */
   chipset?: string;
   /** M.2 slots for SSDs. */
@@ -299,8 +295,8 @@ export interface MoboSpecs {
    */
   pcie?: number;
   /**
-   * Measured distance (mm) from the centre of the CPU socket to the centre of the first x16 slot, from a review that
-   * measured it. Slots sit at fixed ATX positions, so the preview moves the socket to match. Leave it out when unknown.
+   * Measured distance (mm) from the centre of the CPU socket to the centre of the first x16 slot, on the maker's
+   * straight-on photo (docs/MOBO_LOOKS.md) or by a review. Slots sit at fixed ATX positions, so the preview moves the socket to match. Leave it out when unknown.
    */
   sd?: number;
   /**

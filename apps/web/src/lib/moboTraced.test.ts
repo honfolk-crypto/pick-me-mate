@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { BOARD_SIZE, type MoboSpecs, type Part } from '@pcbuilder/shared';
+import { boardSize, type MoboSpecs, type Part } from '@pcbuilder/shared';
 import { boardPhotoFor, boardPlace, moboLayoutFor, slotPos } from './moboLayout';
 import layouts from './moboLayouts.json';
 import { tracedMobo } from './moboTraced';
@@ -39,7 +39,7 @@ describe('measured motherboards', () => {
 
   it('are drawn inside their own outline and under the rear I/O height', () => {
     for (const m of boards) {
-      const [w, h] = BOARD_SIZE[m.specs.ff];
+      const [w, h] = boardSize(m);
       const g = tracedMobo(
         { layout: moboLayoutFor(m)!, photo: null, w, h, sk: m.specs.sk, cpu: true, ssd: true },
         { geo: (x) => x, mat: (p) => new THREE.MeshStandardMaterial(p), tex: (t) => t, light: () => new THREE.MeshStandardMaterial() },

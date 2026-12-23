@@ -27,6 +27,9 @@ KIND = {'io': 'io', 'vrmTop': 'vrm', 'vrmSide': 'vrm', 'm2': 'm2', 'chipset': 'c
 # Heights off the board (mm) of plugs and headers, by what the research calls them; 7 for anything else.
 HEADER_Z = [('usb3', 9), ('usbc', 7), ('pcie-8pin', 12.6), ('qcode', 3), ('debug', 1), ('button', 5), ('chip', 1.5)]
 
+# Nothing stands taller than the opening for the rear I/O.
+TOP = 43.8
+
 r1 = lambda v: round(float(v), 1)
 pts = lambda p: [[r1(x), r1(y)] for x, y in p]
 
@@ -34,6 +37,14 @@ pts = lambda p: [[r1(x), r1(y)] for x, y in p]
 def margin(d):
     """Room round the board in its photo, mm."""
     return 40 if d.get('photoWide') else 8
+
+
+def camera(d, w, h):
+    """How the photo spreads things that stand off the board: how much per mm of height, and seen from which point."""
+    if d.get('photoCamera'):
+        x, y, height = d['photoCamera']
+        return 1 / height, x, y
+    return d.get('perspectiveRemoved') or 0, w / 2, h / 2
 
 
 def right_edge(img, d, w, h):
@@ -65,13 +76,13 @@ def fill_background(img, d, board, w, h):
     """Paints the white behind the board in the board's colour, so no white rim shows on parts at its edge."""
     a = np.asarray(img).copy()
     white = Image.fromarray(((a.min(axis=2) >= 248) * 255).astype('uint8'))
-    k = board['k']
+    k, cx, cy = camera(d, w, h)
     sx, sy = board.get('shift', (0, 0))
     draw = ImageDraw.Draw(white)
     m = margin(d)
     for c in d['covers']:
         s = 1 / (1 - k * c['h'])
-        at = [(((x - w / 2) * s + w / 2 + sx * c['h'] + m) * 4, ((y - h / 2) * s + h / 2 + sy * c['h'] + m) * 4) for x, y in c['poly']]
+        at = [(((x - cx) * s + cx + sx * c['h'] + m) * 4, ((y - cy) * s + cy + sy * c['h'] + m) * 4) for x, y in c['poly']]
         draw.polygon(at, fill=0, outline=0)
     W, H = white.size
     # From every white spot on the picture's rim.
@@ -112,12 +123,12 @@ def outline(o):
 def reader(img, d, w, h):
     """Reads the colour a part's sides should have: the middle colour of its picture, a shade darker."""
     a = np.asarray(img)
-    k = d.get('perspectiveRemoved') or 0
+    k, cx, cy = camera(d, w, h)
     sx, sy = d.get('photoShiftPerMm') or (0, 0)
     m = margin(d)
 
     def colour(x0, y0, x1, y1, z, dark=0.8):
-        at = lambda x, y: (int(((x - w / 2) / (1 - k * z) + w / 2 + sx * z + m) * 4), int(((y - h / 2) / (1 - k * z) + h / 2 + sy * z + m) * 4))
+        at = lambda x, y: (int(((x - cx) / (1 - k * z) + cx + sx * z + m) * 4), int(((y - cy) / (1 - k * z) + cy + sy * z + m) * 4))
         (u0, v0), (u1, v1) = at(x0, y0), at(x1, y1)
         q = a[max(0, v0):max(0, v1) + 1, max(0, u0):max(0, u1) + 1].reshape(-1, 3)
         return '#' + ''.join(f'{int(v * dark):02x}' for v in np.median(q, axis=0)) if len(q) else '#17181b'
@@ -131,8 +142,8 @@ def compact(d, w, h, img):
     edge_at = lambda y: float(np.interp(y, [p[1] for p in edge], [p[0] for p in edge])) if edge else w
     covers = []
     for c in d['covers']:
-        q = {'k': KIND.get(c['kind'], 'other'), 'p': pts(c['poly']), 'h': r1(c['h']), 'c': cover_colour(c, colour)}
-        steps = [{'p': pts(s['poly']), 'h': r1(s['h'])} for s in c.get('steps') or []]
+        q = {'k': KIND.get(c['kind'], 'other'), 'p': pts(c['poly']), 'h': r1(min(c['h'], TOP)), 'c': cover_colour(c, colour)}
+        steps = [{'p': pts(s['poly']), 'h': r1(min(s['h'], TOP))} for s in c.get('steps') or []]
         if steps:
             q['steps'] = steps
         light = c.get('light')
@@ -167,7 +178,7 @@ def compact(d, w, h, img):
     if d.get('battery') and not under(*d['battery']):
         rounds.append([*d['battery'], 10, 4.6])
     out = {
-        'k': round(d.get('perspectiveRemoved') or 0, 5),
+        'k': round(camera(d, w, h)[0], 5),
         'pcb': colour(0, 0, w, h, 0, 1) if d.get('pcb') is None else d['pcb'],
         'covers': covers,
         'socket': [r1(v) for v in d['socket']],
@@ -175,13 +186,15 @@ def compact(d, w, h, img):
         'dimmY': [r1(v) for v in d['dimmY']],
         'dimmC': colour(min(d['dimm']), d['dimmY'][0] + 9, max(d['dimm']), d['dimmY'][1] - 9, 4),
         'slots': [{'y': r1(s['y']), 'x': r1(s['x0']), 's': s['size'], **({'a': 1} if s.get('armour') else {'c': colour(s['x0'] + 2, s['y'] - 3, s['x0'] + 22, s['y'] + 3, 11)})} for s in d['slots']],
-        'boxes': [[*(r1(v) for v in b), colour(b[0] + 0.8, b[1] + 0.8, b[0] + b[2] - 0.8, b[1] + b[3] - 0.8, b[4])] for b in boxes],
+        'boxes': [[*(r1(v) for v in b), colour(b[0] + 0.8, b[1] + 0.8, b[0] + b[2] - 0.8, b[1] + b[3] - 0.8, b[4])] for b in boxes if 1 - b[2] < b[0] < w - 1 and 1 - b[3] < b[1] < h - 1 and min(b[2:4]) > 0.5],
         'rounds': [[*(r1(v) for v in b), colour(b[0] - 2, b[1] - 2, b[0] + 2, b[1] + 2, b[3], 0.9)] for b in rounds if not under(b[0], b[1])],
     }
     if margin(d) != 8:
         out['m'] = margin(d)
     if edge:
         out['edge'] = edge
+    if d.get('photoCamera'):
+        out['cam'] = [r1(v) for v in d['photoCamera'][:2]]
     if d.get('photoShiftPerMm'):
         out['shift'] = [round(v, 4) for v in d['photoShiftPerMm']]
     if d.get('io'):
@@ -194,7 +207,7 @@ def compact(d, w, h, img):
     return out
 
 
-def set_specs(slug, board, specs):
+def set_specs(slug, board, specs, dim):
     """Puts what the fit checks use into parts.json, changing only this board's line of it."""
     slot = next((s for s in board['slots'] if s['s'] == 16), None)
     if not slot:
@@ -205,10 +218,14 @@ def set_specs(slug, board, specs):
     end = text.index('"slug":', at + 8) if '"slug":' in text[at + 8:] else len(text)
     part = text[at:end]
     new = {} if specs['ff'] == 'ITX' else {'pcie': max(1, round((slot['y'] - 162.5) / 20.32) + 1)}
-    if 'sd' not in specs:
-        new['sd'] = round(slot['y'] - board['socket'][1])
+    # The checks use the distance as drawn; a figure that is there already stays when it is as good as the same.
+    sd = slot['y'] - board['socket'][1]
+    if abs(specs.get('sd', 0) - sd) > 1.6:
+        new['sd'] = round(sd)
+    if dim:
+        new['dim'] = dim
     for k, v in new.items():
-        if re.search(rf'"{k}": \d+', part):
+        if k in specs:
             part = re.sub(rf'"{k}": \d+', f'"{k}": {v}', part)
         else:
             part = re.sub(r'( *)("ram": \d+),', rf'\1\2,\n\1"{k}": {v},', part, count=1)
@@ -228,10 +245,14 @@ def main(src):
         if twin and 'covers' not in d:
             d = {**read(twin), **d}
         w, h = SIZE[part['specs']['ff']]
+        # Some budget microATX boards are smaller than the standard.
+        small = 'size' in d and w - d['size'][0] > 3
+        if small:
+            w, h = d['size']
         photo = (d.get('photo') or f'photos/{slug}/top.jpg').split('/')[1]
         img = Image.open(os.path.join(src, 'photos', photo, 'top-wide.jpg' if d.get('photoWide') else 'top.jpg')).convert('RGB')
         old[slug] = compact(d, w, h, img)
-        set_specs(slug, old[slug], part['specs'])
+        set_specs(slug, old[slug], part['specs'], [round(w), round(h)] if small else None)
         if photo != slug:
             old[slug]['photo'] = photo
         to = os.path.join(PHOTOS, photo + '.webp')

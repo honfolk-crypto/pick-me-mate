@@ -417,12 +417,15 @@ describe('NR200P vertical graphics card (riser in the box)', () => {
 
 describe('A3-mATX hanging power supply and side fans', () => {
   const a3 = by('case-lian-li-a3-matx');
-  const mobo = by('mobo-msi-pro-b650m-a-wifi');
+  // First x16 slot at position 1, right under the socket; the MSI has it one lower, which lets the card pass underneath.
+  const mobo = by('mobo-gigabyte-b650m-gaming-x-ax');
+  const lower = by('mobo-msi-pro-b650m-a-wifi');
   const build = (radPos: string | null, cool: Part<any>, gpu: Part<any>) => ({ case: a3, mobo, cpu, cool, ram, gpu, psu: psuAtx, radPos });
   it('says when a long card meets the power supply lowered under a top radiator', () => {
     const long = by('gpu-asus-rog-astral-geforce-rtx-5090');
     const hits = (b: ReturnType<typeof build>) => checkCompat(b).filter((p) => p.message.includes('hanging at the front')).length;
     expect(hits(build('top', aio360, long))).toBe(1);
+    expect(hits({ ...build('top', aio360, long), mobo: lower })).toBe(0);
     expect(hits(build(null, by('cool-deepcool-ak400'), long))).toBe(0);
     expect(hits(build('top', aio360, by('gpu-sapphire-pulse-radeon-rx-9060-xt-16gb')))).toBe(0);
   });

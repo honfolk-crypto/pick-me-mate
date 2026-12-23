@@ -4,10 +4,10 @@
  * the top edge. Drawn by moboTraced.ts; how it was measured, and what is a guess, is in docs/MOBO_LOOKS.md.
  */
 import {
-  BOARD_SIZE,
+  boardSize,
   MAX_SLOTS,
   SLOT_PITCH_MM,
-  slotFromTop,
+  SLOT1_MM,
   socketAcross,
   SOCKET_TO_SLOT_MM,
   type FormFactor,
@@ -51,8 +51,9 @@ export interface MoboPort {
 export interface MoboLayout {
   /** Whose photo is shown on it, when not its own (a board that looks the same). */
   photo?: string;
-  /** How much the camera spread things out per mm of height, seen from the board's centre. */
+  /** How much the camera spread things out per mm of height, seen from the board's centre, or from `cam` on angled photos. */
   k: number;
+  cam?: Pt;
   /** On photos taken from an angle: how far things lean, in mm per mm of height. */
   shift?: Pt;
   /** Room round the board in its photo, mm, when it isn't 8. */
@@ -93,7 +94,7 @@ export function boardPhotoFor(m: Pick<Part, 'slug'> | null | undefined): string 
 
 /** Expansion slots sit at fixed positions, 20.32 mm apart: the position a measured slot is nearest to. */
 export const slotPos = (y: number, ff: FormFactor) =>
-  ff === 'ITX' ? 1 : Math.max(1, Math.min(MAX_SLOTS[ff], Math.round((y - slotFromTop(ff)) / SLOT_PITCH_MM) + 1));
+  ff === 'ITX' ? 1 : Math.max(1, Math.min(MAX_SLOTS[ff], Math.round((y - SLOT1_MM) / SLOT_PITCH_MM) + 1));
 
 export interface BoardPlace {
   /** Socket centre. */
@@ -109,10 +110,10 @@ export interface BoardPlace {
 
 /** Where a board's socket, memory slots and first x16 slot are, in mm from its top rear corner: measured, or else the usual places. */
 export function boardPlace(m: Part<MoboSpecs>): BoardPlace {
-  const [w, h] = BOARD_SIZE[m.specs.ff];
+  const [w, h] = boardSize(m);
   const L = moboLayoutFor(m);
   const first = L?.slots.find((s) => s.s === 16);
-  const slotY = slotFromTop(m.specs.ff) + ((m.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+  const slotY = SLOT1_MM + ((m.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
   if (L) return { sx: L.socket[0], sy: L.socket[1], ram: L.dimm.map((x) => x - 3), ramY: L.dimmY, slotX: first?.x ?? 41.5, slotY: first?.y ?? slotY };
   const n = m.specs.ram ?? 4;
   // About 62% across a full-width board; by the right-hand edge on Mini-ITX.

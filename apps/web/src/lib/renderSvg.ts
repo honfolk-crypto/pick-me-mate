@@ -3,7 +3,7 @@ import { placeGpu, shroudEnd } from './gpuPlace';
 import { screenSvg } from './pumpScreen';
 import { pumpLookFor } from './pumpLookList';
 import {
-  BOARD_SIZE,
+  boardSize,
   PCIE_X16_MM,
   effectiveGpuMount,
   zoneBlockedByCooler,
@@ -15,8 +15,6 @@ import {
   PSU_UP_Y,
   gpuThickness,
   SLOT1_MM,
-  ITX_SLOT_MM,
-  slotFromTop,
   SLOT_PITCH_MM,
   FAN_COLORS,
   gpuLimit,
@@ -271,8 +269,8 @@ export function renderScene(s: SceneInput): string {
   let sy = 0;
   let slot: { x: number; y: number } | null = null;
   if (M) {
-    const [bw, bh] = BOARD_SIZE[M.specs.ff];
-    b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? SLOT1_MM - ITX_SLOT_MM : 0), w: bw, h: bh };
+    const [bw, bh] = boardSize(M);
+    b = { x: C.bd.x, y: C.bd.y, w: bw, h: bh };
     // The socket and memory slots where the 3D view has them.
     const at = boardPlace(M);
     sx = b.x + at.sx;
@@ -290,7 +288,7 @@ export function renderScene(s: SceneInput): string {
     if (U) h += `<rect x="${sx - 14}" y="${sy - 14}" width="28" height="28" rx="3" fill="#7d8597"/>`;
     // The card plugs into the board's first x16 slot. Its backplate sits just above the slot line and the cooler hangs below.
     {
-      const slotY = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+      const slotY = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
       gy = Math.round(slotY - 6);
       h += `<rect x="${b.x + at.slotX}" y="${slotY - 3}" width="${PCIE_X16_MM}" height="6" rx="1" fill="#0b0d12" stroke="#4a5166"/>`;
       slot = { x: b.x + at.slotX + PCIE_X16_MM / 2, y: slotY };

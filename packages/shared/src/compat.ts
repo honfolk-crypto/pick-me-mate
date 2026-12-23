@@ -1,7 +1,6 @@
 import {
   BOARD_SIZE,
   FORM_FACTOR_LABEL,
-  ITX_SLOT_MM,
   SLOT1_MM,
   SLOT_PITCH_MM,
   SOCKET_TO_SLOT_MM,
@@ -338,8 +337,7 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
   // Two more checks only for cases measured inside (`ft` is set for them), where the numbers are good enough to say so.
   if (C && C.specs.ft !== undefined && M && G && L) {
     const mount = effectiveGpuMount(C, b.gpuMount);
-    const itxCase = C.specs.lay === 'itx';
-    const slotY = C.specs.bd.y + (itxCase ? ITX_SLOT_MM : SLOT1_MM) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+    const slotY = C.specs.bd.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
     const low = C.specs.zones.filter((z) => z.ax === 'h' && z.inw[1] < 0);
     const radZone = low.find((z) => z.id === rp);
     if (mount === 'flat' && radZone && isAio(L) && !hasShroud(C.specs)) {
@@ -360,7 +358,7 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
   }
   if (C && C.specs.ft !== undefined && C.specs.psu.dn && M && G && W && effectiveGpuMount(C, b.gpuMount) === 'flat') {
     // The power supply hangs behind the front panel: a card longer than the space behind it has to pass under it.
-    const slotY = C.specs.bd.y + (C.specs.lay === 'itx' ? ITX_SLOT_MM : SLOT1_MM) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+    const slotY = C.specs.bd.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
     const room = (C.specs.psu.x1 ?? C.specs.D - 9) - (W.specs.ff === 'ATX' ? 86 : 64) - GPU_REAR_X - (C.specs.rx ?? 0);
     if (G.specs.l > room && hungPsuTop(C.specs, L, rp, false) + W.specs.len > slotY - GPU_ABOVE_SLOT_MM) {
       bad(['case', 'gpu', 'psu'], `GPU is ${G.specs.l} mm long and meets the power supply hanging at the front; there is ${Math.round(room)} mm behind it`, `Pick a card up to ${Math.round(room)} mm long or a shorter power supply${L && isAio(L) ? ', or move the radiator away from the top' : ''}`);
@@ -578,4 +576,4 @@ export function buildWarnings(b: ResolvedBuild): Problem[] {
 }
 
 /** Board footprint for drawing. */
-export const boardSize = (m: Part<MoboSpecs>): [number, number] => BOARD_SIZE[m.specs.ff];
+export const boardSize = (m: Part<MoboSpecs>): [number, number] => m.specs.dim ?? BOARD_SIZE[m.specs.ff];

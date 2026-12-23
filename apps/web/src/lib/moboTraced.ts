@@ -71,13 +71,14 @@ function boardFace(img: HTMLImageElement, L: MoboLayout, w: number, h: number): 
   g.fillStyle = g.strokeStyle = L.pcb;
   g.lineWidth = 1.5 * px;
   g.lineJoin = 'round';
+  const [cx, cy] = L.cam ?? [w / 2, h / 2];
   const hide = (p: Pt[], z: number) => {
     // Swept from the board up to its top.
     for (let i = 0; i <= 4; i++) {
       const s = 1 / (1 - (L.k * z * i) / 4);
       const [kx, ky] = [((L.shift?.[0] ?? 0) * z * i) / 4, ((L.shift?.[1] ?? 0) * z * i) / 4];
       g.beginPath();
-      for (const [x, y] of p) g.lineTo(((x - w / 2) * s + w / 2 + kx + M) * px, ((y - h / 2) * s + h / 2 + ky + M) * px);
+      for (const [x, y] of p) g.lineTo(((x - cx) * s + cx + kx + M) * px, ((y - cy) * s + cy + ky + M) * px);
       g.closePath();
       g.fill();
       g.stroke();
@@ -88,19 +89,64 @@ function boardFace(img: HTMLImageElement, L: MoboLayout, w: number, h: number): 
   return cv;
 }
 
+/** Each photo's worked-out copies, kept with it: the viewer redraws the board on every change to the build. */
+const copies = new WeakMap<HTMLImageElement, { lit?: HTMLCanvasElement; face?: HTMLCanvasElement }>();
+const kept = (img: HTMLImageElement, k: 'lit' | 'face', make: () => HTMLCanvasElement) => {
+  const c = copies.get(img) ?? {};
+  copies.set(img, c);
+  return (c[k] ??= make());
+};
+
+/** What a piece of the board wears: the photo, the photo without its tall parts, the light, or a plain "colour:metalness:roughness". */
+type Skin = 'photo' | 'face' | 'lit' | `#${string}`;
+type Rows = [x0: number, x1: number, y0: number, y1: number][];
+type Tall = { x0: number; x1: number; y0: number; y1: number; z: number };
+interface Shapes {
+  /** `rows`: what the piece really covers, where it isn't a plain rectangle. */
+  pieces: { g: THREE.BufferGeometry; m: Skin; shadow: boolean; rows?: Rows }[];
+  tall: Tall[];
+}
+/** An outline as rows of rectangles, 5 mm high at most: a cover with a cut-off corner doesn't fill its whole box. */
+function rowsOf(p: Pt[]): Rows {
+  const b = bbox(p);
+  const n = Math.ceil((b.y1 - b.y0) / 5);
+  const out: Rows = [];
+  for (let i = 0; i < n; i++) {
+    const [ya, yb] = [b.y0 + ((b.y1 - b.y0) * i) / n, b.y0 + ((b.y1 - b.y0) * (i + 1)) / n];
+    const xs: number[] = [];
+    p.forEach(([x0, y0], j) => {
+      const [x1, y1] = p[(j + 1) % p.length]!;
+      if (Math.max(y0, y1) < ya || Math.min(y0, y1) > yb) return;
+      const at = (y: number) => (y0 === y1 ? x0 : x0 + ((x1 - x0) * (y - y0)) / (y1 - y0));
+      const [lo, hi] = [Math.max(ya, Math.min(y0, y1)), Math.min(yb, Math.max(y0, y1))];
+      xs.push(...(y0 === y1 ? [x0, x1] : [at(lo), at(hi)]));
+    });
+    if (xs.length) out.push([Math.min(...xs), Math.max(...xs), ya, yb]);
+  }
+  return out;
+}
+
+/** The space a part of the board takes up, as boxes: its measured outline where it has one, or else its own box. */
+export function boardBoxes(o: THREE.Object3D): THREE.Box3[] {
+  const b = new THREE.Box3().setFromObject(o);
+  const rows = o.userData.rows as Rows | undefined;
+  if (!rows) return [b];
+  const at = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld);
+  return rows.map(([x0, x1, y0, y1]) => new THREE.Box3(new THREE.Vector3(at.x + x0, at.y - y1, b.min.z), new THREE.Vector3(at.x + x1, at.y - y0, b.max.z)));
+}
+
+/** Each board's shapes, worked out once: the same board is drawn again on every change to the build. */
+const shapes = new WeakMap<MoboLayout, Map<string, Shapes>>();
+
 export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
   const L = c.layout;
-  const { w, h } = c;
-  const M = L.m ?? MARGIN;
+  const key = `${c.w}:${c.h}:${c.sk}:${c.cpu}:${c.ssd}:${!!c.photo}`;
+  const known = shapes.get(L) ?? new Map<string, Shapes>();
+  shapes.set(L, known);
+  const s = known.get(key) ?? shape(c);
+  known.set(key, s);
+
   const group = new THREE.Group();
-  const tall: { x0: number; x1: number; y0: number; y1: number; z: number }[] = [];
-  const plain = new Map<string, THREE.MeshStandardMaterial>();
-  const mat = (color: string, metalness = 0.1, roughness = 0.6) => {
-    const k = `${color}:${metalness}:${roughness}`;
-    let m = plain.get(k);
-    if (!m) plain.set(k, (m = reg.mat({ color, metalness, roughness })));
-    return m;
-  };
   const picture = (src: TexImageSource & (HTMLImageElement | HTMLCanvasElement)) => {
     const t = reg.tex(new THREE.Texture(src));
     t.colorSpace = THREE.SRGBColorSpace;
@@ -108,21 +154,54 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
     t.needsUpdate = true;
     return t;
   };
-  const photo = c.photo ? reg.mat({ map: picture(c.photo), metalness: 0, roughness: 0.55 }) : null;
-  /** What a part wears: the photo, or its own colour while there is none. */
-  const skin = (col: string) => photo ?? mat(col, 0.3, 0.55);
+  const made = new Map<Skin, THREE.Material>();
+  const material = (m: Skin): THREE.Material => {
+    const img = c.photo;
+    if (m === 'photo') return reg.mat({ map: picture(img!), metalness: 0, roughness: 0.55 });
+    if (m === 'face') return reg.mat({ map: picture(kept(img!, 'face', () => boardFace(img!, L, c.w, c.h))), metalness: 0, roughness: 0.6 });
+    if (m === 'lit') {
+      const lit = reg.light() as THREE.MeshStandardMaterial;
+      if (img) {
+        lit.transparent = true;
+        lit.emissiveMap = lit.map = picture(kept(img, 'lit', () => litCopy(img)));
+      }
+      return lit;
+    }
+    const [color, metalness, roughness] = m.split(':');
+    return reg.mat({ color, metalness: Number(metalness), roughness: Number(roughness) });
+  };
+  for (const { g, m, shadow, rows } of s.pieces) {
+    if (!made.has(m)) made.set(m, material(m));
+    const o = new THREE.Mesh(reg.geo(g), made.get(m));
+    o.castShadow = shadow;
+    o.receiveShadow = true;
+    if (rows) o.userData.rows = rows;
+    group.add(o);
+  }
+  const heightAt = (x0: number, x1: number, y0: number, y1: number) =>
+    s.tall.reduce((z, t) => (t.x1 > x0 && t.x0 < x1 && t.y1 > y0 && t.y0 < y1 ? Math.max(z, t.z) : z), 0);
+  return { group, heightAt };
+}
 
-  const merged = new Map<THREE.Material, THREE.BufferGeometry[]>();
-  const put = (m: THREE.Material, g: THREE.BufferGeometry) => {
+/** Works out the board's shapes, and what each wears. */
+function shape(c: TracedInput): Shapes {
+  const L = c.layout;
+  const { w, h } = c;
+  const M = L.m ?? MARGIN;
+  const pieces: Shapes['pieces'] = [];
+  const tall: Tall[] = [];
+  const mat = (color: string, metalness = 0.1, roughness = 0.6) => `${color}:${metalness}:${roughness}` as Skin;
+  /** What a part wears: the photo, or its own colour while there is none. */
+  const skin = (col: string): Skin => (c.photo ? 'photo' : mat(col, 0.3, 0.55));
+
+  const merged = new Map<Skin, THREE.BufferGeometry[]>();
+  const put = (m: Skin, g: THREE.BufferGeometry) => {
     const q = g.index ? g.toNonIndexed() : g;
     if (q !== g) g.dispose();
     merged.set(m, [...(merged.get(m) ?? []), q]);
   };
-  const mesh = (g: THREE.BufferGeometry, m: THREE.Material) => {
-    const o = new THREE.Mesh(reg.geo(g), m);
-    o.castShadow = true;
-    o.receiveShadow = true;
-    group.add(o);
+  const mesh = (g: THREE.BufferGeometry, m: Skin, rows?: Rows) => {
+    pieces.push({ g, m, shadow: true, rows });
   };
   /**
    * Lay the photo over a shape whose top is at height z. Things nearer the camera look spread out from the photo's
@@ -132,16 +211,17 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
     const pos = g.attributes.position!;
     const uv = new Float32Array(pos.count * 2);
     const s = 1 / (1 - L.k * z);
+    const [cx, cy] = L.cam ?? [w / 2, h / 2];
     const [kx, ky] = [(L.shift?.[0] ?? 0) * z, (L.shift?.[1] ?? 0) * z];
     for (let i = 0; i < pos.count; i++) {
-      uv[i * 2] = ((pos.getX(i) - w / 2) * s + w / 2 + kx + M) / (w + M * 2);
-      uv[i * 2 + 1] = 1 - ((-pos.getY(i) - h / 2) * s + h / 2 + ky + M) / (h + M * 2);
+      uv[i * 2] = ((pos.getX(i) - cx) * s + cx + kx + M) / (w + M * 2);
+      uv[i * 2 + 1] = 1 - ((-pos.getY(i) - cy) * s + cy + ky + M) / (h + M * 2);
     }
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     return g;
   };
   /** Split a shape into what a camera above it sees, which wears the photo, and its sides in their own colour. */
-  const dress = (g0: THREE.BufferGeometry, z: number, col: string, solo: boolean) => {
+  const dress = (g0: THREE.BufferGeometry, z: number, col: string, solo: boolean, rows?: Rows) => {
     const g = g0.index ? g0.toNonIndexed() : g0;
     if (g !== g0) g0.dispose();
     const pos = g.attributes.position!.array;
@@ -160,7 +240,7 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
       q.setAttribute('position', new THREE.Float32BufferAttribute(t.p, 3));
       q.setAttribute('normal', new THREE.Float32BufferAttribute(t.n, 3));
       wear(q, z);
-      if (solo) mesh(q, m);
+      if (solo) mesh(q, m, rows);
       else put(m, q);
     }
   };
@@ -172,10 +252,11 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
     // Press the bevel at the foot flat, and leave out what lies on the board.
     const pos = g.attributes.position!;
     for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.max(0, pos.getZ(i)) + z0);
-    if (z1 > 8) tall.push({ ...bbox(p), z: z1 });
-    dress(g, z1, col, solo);
+    const rows = solo ? rowsOf(p) : undefined;
+    if (z1 > 8) for (const [x0, x1, y0, y1] of rows ?? rowsOf(p)) tall.push({ x0, x1, y0, y1, z: z1 });
+    dress(g, z1, col, solo, rows);
   };
-  const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, col: string, own?: THREE.Material) => {
+  const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, col: string, own?: Skin) => {
     const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
     g.translate((x0 + x1) / 2, -(y0 + y1) / 2, (z0 + z1) / 2);
     if (z1 > 8) tall.push({ x0, x1, y0, y1, z: z1 });
@@ -194,16 +275,9 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
   const outline: Pt[] = [[0, 0], ...(L.edge ?? [[w, 0], [w, h]]), [0, h]];
   const pcb = new THREE.ExtrudeGeometry(new THREE.Shape(outline.map(([x, y]) => new THREE.Vector2(x, -y))), { depth: 2, bevelEnabled: false });
   pcb.translate(0, 0, -2);
-  const board = new THREE.Mesh(reg.geo(wear(pcb, 0)), c.photo ? reg.mat({ map: picture(boardFace(c.photo, L, w, h)), metalness: 0, roughness: 0.6 }) : skin(L.pcb));
-  board.receiveShadow = true;
-  group.add(board);
+  pieces.push({ g: wear(pcb, 0), m: c.photo ? 'face' : skin(L.pcb), shadow: false });
 
   // ----- heatsinks and covers -----
-  const lit = reg.light() as THREE.MeshStandardMaterial;
-  if (c.photo) {
-    lit.transparent = true;
-    lit.emissiveMap = lit.map = picture(litCopy(c.photo));
-  }
   for (const v of L.covers) {
     // Kept to the board: a real I/O cover reaches a few mm past its edge, into the case's rear opening.
     const onBoard = (p: Pt[]) => p.map(([x, y]) => [Math.min(w, Math.max(0, x)), Math.min(h, Math.max(0, y))] as Pt);
@@ -216,7 +290,7 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
       const z = Math.max(v.h, ...over);
       const g = new THREE.ShapeGeometry(new THREE.Shape(p.map(([x, y]) => new THREE.Vector2(Math.max(0.5, x), -Math.max(0.5, y)))));
       g.translate(0, 0, z + 0.15);
-      put(lit, wear(g, z));
+      put('lit', wear(g, z));
     }
   }
 
@@ -264,7 +338,7 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
 
   // ----- plugs, headers, chokes, capacitors -----
   for (const [x, y, a, b, z, col] of L.boxes) box(Math.max(0, x), Math.min(w + 0.5, x + a), Math.max(0, y), Math.min(h, y + b), 0, z, col);
-  for (const [x, y, r, z, col] of L.rounds) round(x, y, r, z, col);
+  for (const [x, y, r, z, col] of L.rounds) round(Math.min(w - r, Math.max(r, x)), Math.min(h - r, Math.max(r, y)), r, z, col);
 
   if (c.ssd && L.ssd) {
     const [x, y] = L.ssd;
@@ -277,9 +351,7 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
     list.forEach((q) => q.dispose());
     if (g) mesh(g, m);
   }
-  const heightAt = (x0: number, x1: number, y0: number, y1: number) =>
-    tall.reduce((z, t) => (t.x1 > x0 && t.x0 < x1 && t.y1 > y0 && t.y0 < y1 ? Math.max(z, t.z) : z), 0);
-  return { group, heightAt };
+  return { pieces, tall };
 }
 
 function inside(p: Pt[], x: number, y: number) {
