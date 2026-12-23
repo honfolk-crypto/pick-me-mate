@@ -270,6 +270,8 @@ export interface TraySpec {
   bar?: { x: [number, number]; y: [number, number]; d: number; m: 'shell' | 'dark' | 'inner' };
   /** A raised cover plate with rubber grommets in it, standing d off the tray. */
   plate?: { r: Rect; d: number; holes: Rect[] };
+  /** Where the tray ends downwards, when it stops above a chamber for the power supply (H7 Flow). */
+  bottom?: number;
   /** Outlines pressed into the tray (SSD mounts). */
   marks?: Rect[];
   /** Perforated areas of the tray. */
@@ -277,7 +279,7 @@ export interface TraySpec {
 }
 export function tray(k: CaseKit, L: CaseLayout, s: TraySpec) {
   const { m } = k;
-  const y1 = k.floor - 3;
+  const y1 = s.bottom ?? k.floor - 3;
   const inside = ({ r }: { r: Rect }) => r[0] > 5 && r[2] < L.trayEnd - 2 && r[1] > 5 && r[3] < y1 - 2;
   const hs = s.holes.filter(inside);
   const as = (s.areas ?? []).filter(inside);

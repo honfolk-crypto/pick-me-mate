@@ -5,6 +5,7 @@ import {
   BOARD_SIZE,
   PCIE_X16_MM,
   effectiveGpuMount,
+  zoneBlockedByCooler,
   zoneBlockedByGpu,
   hasShroud,
   GPU_REAR_X,
@@ -235,9 +236,15 @@ export function renderScene(s: SceneInput): string {
   const pH = W && W.specs.ff === 'ATX' ? 86 : 64;
   if (hasShroud(C)) h += `<rect x="4" y="${shroudTop(C)}" width="${shroudEnd(C) - 4}" height="${B - 4 - shroudTop(C)}" fill="var(--shroud)" stroke="#0007"/>`;
   // In a dual-chamber case the power supply sits behind the motherboard tray, so it is drawn faintly.
-  const dualPsu = C.lay === 'dual' && !hasShroud(C);
+  const dualPsu = (C.lay === 'dual' && !hasShroud(C)) || C.psu.at === 'side';
   if (dualPsu) h += `<g opacity=".35">`;
-  if (up && C.psu.x !== undefined) {
+  if (up && C.psu.dn) {
+    // Hanging behind the front panel, its length running down (A3-mATX).
+    const y = C.psu.y ?? PSU_UP_Y;
+    const x1 = C.psu.x1 ?? D - 9;
+    h += `<rect x="${x1 - 86}" y="${y}" width="86" height="${Math.min(bl, B - y - 6)}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${x1 - pH}" y="${y}" width="${pH}" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x1 - pH + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+  } else if (up && C.psu.x !== undefined) {
     // Flat against the tray beside the board (NR200P).
     const y = C.psu.y ?? PSU_UP_Y;
     h += `<rect x="${C.psu.x}" y="${y}" width="125" height="${bl}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
@@ -429,7 +436,7 @@ export function renderScene(s: SceneInput): string {
   // Fans (clickable slots)
   for (const z of C.zones) {
     const zs = s.fans[z.id];
-    if (!zs || zoneBlockedByGpu(cp, z, s.gpuMount)) continue;
+    if (!zs || zoneBlockedByGpu(cp, z, s.gpuMount) || zoneBlockedByCooler(cp, z, s.cool, s.ram)) continue;
     const front = h;
     if (z.back) h = '';
     // The radiator takes the spot against the wall, so the fans on it sit on its inner side.

@@ -40,9 +40,9 @@ const AVOID = ['gpu', 'ram', 'fans', 'psu', 'shroud'];
 const FITTING = 45;
 /**
  * Tube ends that have no clear way in the real case either, so the builder would pick the other end: in the A3-mATX
- * the front-top corner holds the power supply, and a card over a bottom radiator covers its rear tank.
+ * the front-top corner holds the power supply.
  */
-const TIGHT = ['case-lian-li-a3-matx top front', 'case-lian-li-a3-matx bottom rear'];
+const TIGHT = ['case-lian-li-a3-matx top front'];
 
 describe('3D view: AIO tubes', () => {
   it('route around the other parts from the radiator to the pump', () => {

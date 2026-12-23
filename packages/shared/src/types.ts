@@ -94,6 +94,8 @@ export interface Zone {
   th?: Record<string, number>;
   /** Tallest memory (mm) that clears a radiator of this length here, keyed by radiator length, where the maker says. */
   rh?: Record<string, number>;
+  /** Where each fan of a size starts (mm below the case top) where an upright row's sizes don't all start at y, or it has gaps between its fans (Lancool 217: 170 mm). */
+  at?: Record<string, number[]>;
   /** Fans turned 45 degrees across the front corner, away from the glass (H6 Flow): their centre line, mm from the rear and from the far side panel. */
   turn?: { x: number; z: number };
   /** Centre of an edge position across the case (mm from the far side panel), where measured. Left out: mid-chamber. */
@@ -236,9 +238,10 @@ export interface CaseSpecs {
     /**
      * Where the preview draws the power supply when it isn't at the bottom rear (under a shroud or behind the tray):
      * 'front' lies flat at the bottom front with no shroud (ASUS AP201); 'front-up' stands against the front panel,
-     * above the graphics card (Lian Li A3-mATX).
+     * above the graphics card (Lian Li A3-mATX); 'side' stands on its side at the bottom rear, against the far side
+     * panel and behind an upright wall instead of under a shroud (H7 Flow).
      */
-    at?: 'front' | 'front-up';
+    at?: 'front' | 'front-up' | 'side';
     /**
      * How far below the case top the power supply starts (mm): for 'front-up' (60 when left out), or in a rear chamber
      * that holds it high up (H6 Flow; at the floor when left out).
@@ -246,7 +249,9 @@ export interface CaseSpecs {
     y?: number;
     /** For 'front-up': set where it lies flat against the tray beside the board instead (NR200P): its rear side, mm from the back. */
     x?: number;
-    /** For 'front': its front end (mm from the back), where measured. */
+    /** For 'front-up': 1 where it hangs behind the front panel with its length running down, its AC socket at the top (A3-mATX). */
+    dn?: 1;
+    /** For 'front', or 'front-up' with `dn`: its front end (mm from the back), where measured. */
     x1?: number;
   };
   lay: 'std' | 'dual' | 'itx';
@@ -258,7 +263,10 @@ export interface CaseSpecs {
   tz?: number;
   /** Height (mm) of the feet, where the maker's height H includes them. Left out: the feet are drawn under H. */
   ft?: number;
-  /** Top of the power supply shroud, mm below the case top, where measured. Left out: 96 mm above the floor. */
+  /**
+   * Top of the power supply shroud, mm below the case top, where measured. Left out: 96 mm above the floor. In a case
+   * with no shroud: the raised floor over the bottom fans that a vertical card stands on (Y60).
+   */
   sh?: number;
   /** Where the shroud ends towards the front (mm from the back), leaving room for a front radiator. */
   sx?: number;

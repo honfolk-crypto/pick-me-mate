@@ -60,6 +60,23 @@ export function effectiveGpuMount(c: Part<CaseSpecs> | null | undefined, want?: 
 export const zoneBlockedByGpu = (c: Part<CaseSpecs> | null | undefined, z: Zone, gpuMount?: GpuMountKind | null): boolean =>
   !!z.nv && effectiveGpuMount(c, gpuMount) === 'vertical';
 
+/**
+ * True when a tower cooler is too tall for the fan bracket hanging in front of the board, just inside the open side
+ * (A3-mATX, NR200P). Only said of cases measured inside (`ft` is set for them).
+ */
+export function zoneBlockedByCooler(c: Part<CaseSpecs> | null | undefined, z: Zone, cool?: Part<CoolSpecs> | null, ram?: Part<RamSpecs> | null): boolean {
+  if (!c || c.specs.ft === undefined || z.ax !== 'fh' || z.back || z.tray || !cool || isAio(cool)) return false;
+  return trayDepth(c.specs) + BOARD_FACE_MM + airCoolerHeight(cool, ram) > c.specs.W - SIDE_PANEL_MM - (z.h ?? 25);
+}
+
+/** Top (mm from the case top) of a power supply hung behind the front panel: below any radiator and fans under the roof. */
+export function hungPsuTop(C: CaseSpecs, cool: Part<CoolSpecs> | null | undefined, radPos: string | null | undefined, roofFans: boolean): number {
+  const roof = C.zones.find((z) => z.ax === 'h' && z.inw[1] > 0);
+  const rad = !!roof && radPos === roof.id && !!cool && isAio(cool);
+  const stack = roof && (roofFans || rad) ? roof.y + 27 + (rad ? (cool.specs.t ?? 27) + 1 : 0) : 0;
+  return Math.max(C.psu.y ?? PSU_UP_Y, stack);
+}
+
 /** The case's details for a non-standard mount, if it has one. */
 export const gpuMountSpec = (c: Part<CaseSpecs> | null | undefined, kind: GpuMountKind): GpuMountSpec | undefined =>
   kind === 'flat' ? undefined : c?.specs.gm?.find((m) => m.kind === kind);
@@ -204,6 +221,10 @@ export const GPU_REAR_X = 5;
 export const RISER_GAP_MM = 8;
 /** The board's face stands this far off the tray (spacers and the board itself). */
 const BOARD_FACE_MM = 8;
+/** Side panel and the gap behind it, in front of a fan bracket on that side. */
+const SIDE_PANEL_MM = 4;
+/** A card in the slot reaches this far above the slot's line. */
+const GPU_ABOVE_SLOT_MM = 6;
 /** A vertical card's fans are kept this far from the outside of the glass side. */
 const GLASS_GAP_MM = 22;
 
@@ -330,11 +351,19 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
     }
     if (mount === 'vertical' && !isAio(L) && !gpuMountSpec(C, mount)?.cc && !hasShroud(C.specs) && low.length && G.specs.h && L.specs.air && L.specs.h) {
       // The card stands on the riser at the floor, in front of the board: a tall one reaches up to a wide, tall cooler.
-      const cardTop = Math.min(...low.map((z) => z.y)) - RISER_GAP_MM - G.specs.h;
+      const cardTop = Math.min(C.specs.sh ?? Infinity, ...low.map((z) => z.y)) - RISER_GAP_MM - G.specs.h;
       const coolerBottom = slotY - (M.specs.sd ?? SOCKET_TO_SLOT_MM) + (Math.max(...L.specs.air.fans, 92) + 8) / 2;
       const deepEnough = trayDepth(C.specs) + BOARD_FACE_MM + L.specs.h > C.specs.W - GLASS_GAP_MM - gpuThickness(G);
       const over = Math.round(coolerBottom - cardTop);
       if (deepEnough && over > 1) bad(['case', 'cool', 'gpu'], `This card is ${G.specs.h} mm tall and stands upright in front of the board, about ${over} mm into the CPU cooler`, 'Pick a smaller air cooler, a liquid cooler, or a card that is less tall');
+    }
+  }
+  if (C && C.specs.ft !== undefined && C.specs.psu.dn && M && G && W && effectiveGpuMount(C, b.gpuMount) === 'flat') {
+    // The power supply hangs behind the front panel: a card longer than the space behind it has to pass under it.
+    const slotY = C.specs.bd.y + (C.specs.lay === 'itx' ? ITX_SLOT_MM : SLOT1_MM) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+    const room = (C.specs.psu.x1 ?? C.specs.D - 9) - (W.specs.ff === 'ATX' ? 86 : 64) - GPU_REAR_X - (C.specs.rx ?? 0);
+    if (G.specs.l > room && hungPsuTop(C.specs, L, rp, false) + W.specs.len > slotY - GPU_ABOVE_SLOT_MM) {
+      bad(['case', 'gpu', 'psu'], `GPU is ${G.specs.l} mm long and meets the power supply hanging at the front; there is ${Math.round(room)} mm behind it`, `Pick a card up to ${Math.round(room)} mm long or a shorter power supply${L && isAio(L) ? ', or move the radiator away from the top' : ''}`);
     }
   }
   if (C && L && !isAio(L)) {

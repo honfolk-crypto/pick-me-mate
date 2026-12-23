@@ -134,13 +134,13 @@ const rowStart = (z: Zone, size: number, n: number, shift = 0.5) => z.x + railSl
 
 /** Rectangle (case mm) of fan slot i of n in a zone. Top and bottom rows slide along the rail by shift (default centred). */
 export function slotRect(z: Zone, size: number, i: number, n = 1, shift?: number): SlotRect {
-  if (z.ax === 'v') return { x: z.x, y: z.y + size * i, w: z.w ?? 25, h: size };
+  if (z.ax === 'v') return { x: z.x, y: z.at?.[size]?.[i] ?? z.y + size * i, w: z.w ?? 25, h: size };
   if (z.ax === 'h') {
     const x0 = rowStart(z, size, n, shift);
     return { x: z.from === 'f' ? x0 + size * (n - i - 1) : x0 + size * i, y: z.y, w: size, h: z.h ?? 25 };
   }
   if (z.ax === 'fh') return { x: z.x + size * i, y: z.y, w: size, h: size };
-  return { x: z.x, y: z.y + size * i, w: size, h: size };
+  return { x: z.x, y: z.at?.[size]?.[i] ?? z.y + size * i, w: size, h: size };
 }
 
 /**
@@ -165,9 +165,10 @@ export const effectiveTubeEnd = (z: Zone, t: TubeEnd | null | undefined): TubeEn
  * you see the fans rather than the bare radiator. See radFanOffset for where the fans move to.
  */
 export function radiatorRect(z: Zone, len: number, fanSize: number, n = 1, shift?: number, t = 27): SlotRect {
+  const y0 = z.at?.[fanSize]?.[0] ?? z.y;
   if (z.ax === 'fh') return { x: z.x - 5, y: z.y - 5, w: len + 10, h: fanSize + 10 };
-  if (z.ax === 'fv') return { x: z.x - 5, y: z.y - 5, w: fanSize + 10, h: len + 10 };
-  if (z.ax === 'v') return { x: z.inw[0] < 0 ? z.x + (z.w ?? 25) - t : z.x, y: z.y, w: t, h: len };
+  if (z.ax === 'fv') return { x: z.x - 5, y: y0 - 5, w: fanSize + 10, h: len + 10 };
+  if (z.ax === 'v') return { x: z.inw[0] < 0 ? z.x + (z.w ?? 25) - t : z.x, y: y0, w: t, h: len };
   // Lined up with the first fans of the row, which are the ones the radiator uses.
   const x0 = rowStart(z, fanSize, n, shift);
   return { x: z.from === 'f' ? x0 + fanSize * n - len : x0, y: z.inw[1] > 0 ? z.y : z.y + (z.h ?? 25) - t, w: len, h: t };
