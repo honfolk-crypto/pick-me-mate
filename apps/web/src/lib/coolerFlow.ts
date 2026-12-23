@@ -7,7 +7,7 @@ export interface CoolerFlow {
   clash: boolean;
 }
 
-/** Air coolers this low (mm) have the fan on top, blowing down at the board. */
+/** Air coolers this low (mm) blow down at the board, as do taller ones whose look says so (NH-L12S, NH-C14S). */
 export const LOW_PROFILE_MM = 70;
 
 const short = (label: string) => label.replace(/ \(.*\)/, '');
@@ -30,7 +30,7 @@ export function coolerFlow(c: Part<CaseSpecs> | null, L: Part<CoolSpecs> | null,
       ? { text: `Liquid cooler: the ${short(z.label).toLowerCase()} radiator is an intake, pulling outside air in through it. The CPU runs coolest this way, but the air it lets in is a little warmer.`, clash: false }
       : { text: `Liquid cooler: the ${short(z.label).toLowerCase()} radiator is an exhaust, pushing the CPU's heat straight out of the case.`, clash: false };
   }
-  if ((L.specs.h ?? 150) <= LOW_PROFILE_MM) return { text: 'CPU cooler: the fan on top blows down onto the CPU and the board around it.', clash: false };
+  if (L.specs.air?.tw === 'down' || (L.specs.h ?? 150) <= LOW_PROFILE_MM) return { text: 'CPU cooler: the fan blows down onto the CPU and the board around it.', clash: false };
   const rear = c?.specs.zones.find(isRear);
   const rz = rear ? fans[rear.id] : undefined;
   const on = rz?.slots.some((f) => f.on);

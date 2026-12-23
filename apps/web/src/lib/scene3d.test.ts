@@ -43,6 +43,7 @@ const COOLERS = [
   'cool-noctua-nh-d15-g2',
   'cool-thermalright-peerless-assassin-120-se',
   'cool-deepcool-ak400',
+  'cool-noctua-nh-c14s',
   'cool-noctua-nh-l9a-am5',
   'cool-arctic-liquid-freezer-iii-360',
   'cool-tryx-holo-argb-360',

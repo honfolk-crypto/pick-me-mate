@@ -36,7 +36,23 @@ export type MeasuredLookId =
   | 'tl-e12b-s'
   | 'msi-argb'
   | 'rs120-black'
-  | 'galahad-p28';
+  | 'galahad-p28'
+  // Fans that come on an air cooler (coolerMeasured.ts):
+  | 'tl-c12w'
+  | 'tl-c12c-x28'
+  | 'tl-k12'
+  | 'tl-k12-r9'
+  | 'tl-h12-x28'
+  | 'tl-h12-r9'
+  | 'tl-e12b-v2'
+  | 'hyper-212'
+  | 'mf120-halo2'
+  | 'id-a620'
+  | 'id-214'
+  | 'cg-t12'
+  | 'pure-wings-2'
+  | 'kaze-flex'
+  | 'silent-wings-elite';
 
 export type FanLookId =
   | MeasuredLookId
@@ -133,6 +149,21 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'tl-c12c': { sizes: [120], unlit: 1 },
   'tl-c12c-s': { sizes: [120] },
   'tl-c12-pro': { sizes: [120], unlit: 1 },
+  'tl-c12w': { sizes: [120], unlit: 1 },
+  'tl-c12c-x28': { sizes: [120], depth: { 120: 28 }, unlit: 1 },
+  'tl-k12': { sizes: [120] },
+  'tl-k12-r9': { sizes: [120], depth: { 120: 28 } },
+  'tl-h12-x28': { sizes: [120, 130], depth: { 120: 28, 130: 28 }, unlit: 1 },
+  'tl-h12-r9': { sizes: [120], depth: { 120: 28 }, unlit: 1 },
+  'tl-e12b-v2': { sizes: [120], unlit: 1 },
+  'hyper-212': { sizes: [120], unlit: 1 },
+  'mf120-halo2': { sizes: [120] },
+  'id-a620': { sizes: [120], unlit: 1 },
+  'id-214': { sizes: [120], unlit: 1 },
+  'cg-t12': { sizes: [120], unlit: 1 },
+  'pure-wings-2': { sizes: [120], unlit: 1 },
+  'kaze-flex': { sizes: [120], unlit: 1 },
+  'silent-wings-elite': { sizes: [135], unlit: 1 },
 };
 
 /**

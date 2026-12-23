@@ -7,7 +7,7 @@
  * mm. The finished fan is then turned round to the frame fanStyles.ts and the scene use (front at -z, air towards +z).
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { FanSlot } from '@pcbuilder/shared';
 
 import { RAD, arcPts, band, block, edgePath, hueStrip, hueWheel, octagon, plate, ribbon, shapeOf, sideLine, smooth, spun, turnPts, turned, whiteDisc, withHole, type P } from './fanKit';
@@ -306,6 +306,19 @@ const LWLX: Blades = { n: 9, r: [22, 30, 38, 46, 55], sweep: [0, 9, 18, 27, 36],
 const C12C: Blades = { n: 9, r: [22, 27, 31, 36, 40, 45, 49, 54], sweep: [0, -6, -12, -17, -21, -25, -29, -33], gap: [5, 8, 9, 10, 11, 11, 11, 12], point: 0 };
 const C12PRO: Blades = { n: 9, r: [21.5, 33, 44, 55.5], sweep: [0, 12, 23, 33], gap: [14, 14, 15, 15], point: 0.25 };
 
+// ---------- fans on air coolers ----------
+/** Thermalright TL-K12: nine curved blades. */
+const K12: Blades = { n: 9, r: [22, 30, 38, 46, 55], sweep: [0, 13, 24, 33, 41], gap: [14, 13, 13, 14, 16], point: 0.3 };
+/** TL-K12-X28-R9 and TL-H12-X28-R9: narrow curved blades. */
+const R9: Blades = { n: 9, r: [21, 30, 38, 46, 55], sweep: [0, 17, 31, 43, 54], gap: [18, 16, 15, 15, 17], point: 0.3 };
+/** TL-H12-X28 and TL-HD13-X28: seven wide blades. */
+const H12: Blades = { n: 7, r: [21, 30, 38, 46, 55], sweep: [0, 13, 25, 35, 44], gap: [16, 14, 13, 13, 15], point: 0.3 };
+const E12: Blades = { n: 7, r: [21, 28, 36, 45, 55], sweep: [0, 4, 9, 15, 21], gap: [22, 20, 18, 18, 24], point: 0.3 };
+const HYPER: Blades = { n: 7, r: [21, 30, 38, 46, 55], sweep: [0, 12, 23, 32, 40], gap: [14, 13, 13, 14, 16], point: 0.3 };
+const A620: Blades = { n: 5, r: [21, 30, 38, 46, 55], sweep: [0, 14, 27, 38, 48], gap: [16, 16, 17, 18, 20], point: 0.3 };
+const PW2: Blades = { n: 9, r: [22, 30, 38, 46, 55], sweep: [0, 5, 10, 14, 18], gap: [12, 13, 14, 15, 16], ridges: 9 };
+const KAZE: Blades = { n: 11, r: [18, 27, 36, 46, 55], sweep: [0, 6, 12, 17, 22], gap: [8, 9, 10, 11, 13], point: 0.15 };
+
 // ---------- frames ----------
 
 /** ARCTIC P12 Pro and P12 Pro Reverse: a round ring held by a V-shaped wedge in each corner, open beside it. */
@@ -456,6 +469,81 @@ function deepcoolBody(k: Kit) {
   k.blind(7.5, 2.4, 0.36);
   k.screws(7.5, 2.4, 4.2, 'pad', 0.4);
 }
+
+/** Thermalright's X28 and K12 frames: closed sides, plain flanges with rubber corners. */
+function closedBody(k: Kit, ribs: boolean) {
+  const { h, f, b } = k;
+  k.duct(1.6, 2);
+  k.put('frame', block(withHole(roundedSquare(h - 0.9, 3), k.open + 1.4), b + 0.3, f - 0.3, 48, 0.4));
+  const pad = k.corner([[4, 0.4], [21, 0.4], [16, 6], [11.5, 11.5], [6, 16], [0.4, 21], [0.4, 4], [1.6, 1.6]]);
+  k.piece('pad', pad, f - 4, f + 0.2);
+  k.piece('pad', pad, b - 0.2, b + 4);
+  k.blind(7.5, 2.4, 0.26);
+  k.screws(7.5, 2.4, 4, 'pad', 0.3);
+  // Slanted facets on the sides, or a run of chevrons.
+  const at = (g: THREE.BufferGeometry, i: number) => g.rotateX(-Math.PI / 2).translate(0, h - 0.9, 0).rotateZ((i * Math.PI) / 2);
+  for (let i = 0; i < 4; i++) {
+    if (ribs) for (let j = -4; j <= 4; j++) k.put('frame', at(plate(band([[j * 6 - 3, b + 2.5], [j * 6 + 3, 0], [j * 6 - 3, f - 2.5]], 2), 0, 0.8, 0.2), i));
+    else k.put('frame', at(plate([[-30, b + 1], [-6, b + 1], [12, f - 1], [-22, f - 1]], 0, 0.8, 0.3), i), at(plate([[2, b + 1], [34, b + 1], [40, f - 1], [20, f - 1]], 0, 0.6, 0.3), i));
+  }
+}
+/** Four lit arcs beside the round opening, one towards each corner. */
+const cornerArcs = (k: Kit) => {
+  for (let i = 0; i < 4; i++) k.light(ribbon(arcPts(k.open + 2.6, 31 + i * 90, 59 + i * 90, 14), 1.3, k.f + 0.14, k.phase + i * 0.25, 1 / 260));
+};
+/** The thin cube drawn on Thermalright's TL-H12 hub, a brass dot in the middle. */
+const cube: Draw = (g) => {
+  dot(19, '#1a1b1e')(g);
+  g.strokeStyle = '#8f939a';
+  g.lineWidth = 0.7;
+  const p = (a: number, r: number): P => [r * Math.sin(a * RAD), -r * Math.cos(a * RAD)];
+  for (let i = 0; i < 6; i++) {
+    g.beginPath();
+    g.moveTo(...p(i * 60, 11));
+    g.lineTo(...p(i * 60 + 60, 11));
+    if (i % 2 === 0) {
+      g.moveTo(...p(i * 60, 11));
+      g.lineTo(...p(i * 60, 3.4));
+      g.moveTo(...p(i * 60 + 60, 5.5));
+      g.lineTo(...p(i * 60, 5.5));
+    }
+    g.stroke();
+  }
+  dot(2.7, '#b8935a')(g);
+};
+/** Cooler Master's hexagon as an outline. */
+const hexagon = (w: number, ink: string): Draw => (g) => {
+  g.strokeStyle = ink;
+  g.lineWidth = 0.9;
+  g.beginPath();
+  for (const [x, y] of [[-1, 0.4], [-1, -0.4], [0, -0.76], [1, -0.4], [1, 0.4], [0, 0.76]] as P[]) g.lineTo((x * w) / 2, (y * w) / 2);
+  g.closePath();
+  g.stroke();
+};
+/** ID-COOLING's folded diamond. */
+const idCooling = (w: number, ink: string): Draw => (g) => {
+  g.fillStyle = ink;
+  for (const s of [1, -1]) {
+    g.beginPath();
+    for (const [x, y] of [[0.12, -1], [1, 0], [0.12, 1], [0.12, 0.45], [0.5, 0], [0.12, -0.45]] as P[]) g.lineTo((s * x * w) / 2, (s * y * w) / 2);
+    g.closePath();
+    g.fill();
+  }
+};
+/** Words set round a ring, tops outwards, or inwards along its lower half (`step` below 0). */
+const ringWord = (text: string, r: number, h: number, ink: string, from: number, step: number): Draw => (g) => {
+  g.save();
+  g.rotate(from * RAD);
+  for (const ch of text) {
+    g.save();
+    g.translate(0, -r);
+    if (step < 0) g.rotate(Math.PI);
+    word(ch, h * (ch === 'I' ? 0.3 : 0.72), 0, ink, '600')(g);
+    g.restore();
+    g.rotate(step * RAD);
+  }
+  g.restore();
+};
 
 const LOOKS: Record<MeasuredLookId, Look> = {
   // ----- fans that only come on an AIO's radiator -----
@@ -885,6 +973,211 @@ const LOOKS: Record<MeasuredLookId, Look> = {
       sideWedges(k, fl, 26, 40, 1.4);
     },
   },
+
+  // ----- fans that come on air coolers -----
+  'tl-c12w': {
+    blades: C12C, hub: 21, cap: 20.2, open: 56.5, back: 20, struts: { n: 4, w: 5, a: 60, bend: 55 },
+    // Sold in white only; the logo is white on white.
+    frame: ['#e9ebee', '#e9ebee'], blade: ['#eef0f2', '#eef0f2'], capCol: ['#eef0f2', '#eef0f2'],
+    print: () => both(thinRing(15.5, 1.1, '#9ea2a8'), thermalright(0.95, '#dde0e4')),
+    body: c12cBody,
+  },
+  'tl-c12c-x28': {
+    blades: C12C, hub: 21, cap: 20.2, open: 56.5, back: 20, struts: { n: 4, w: 5, a: 60, bend: 55 },
+    frame: ['#2b2b2e', '#e9ebee'], blade: ['#34353a', '#eef0f2'], capCol: ['#2b2b2e', '#eef0f2'],
+    print: (w) => (w ? thermalrightBlocks(15, '#cfd3d8') : both(dot(15, '#212225'), thinRing(15.5, 0.7, '#a9acb2'), thermalright(1, '#f2f3f5'))),
+    body: c12cBody,
+  },
+  'tl-k12': {
+    blades: K12, hub: 22, cap: 20, open: 56, back: 21, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#2b2c30', '#e6e8eb'], blade: ['#303136', '#e9ebee'], capCol: ['#26272b', '#e3e5e8'],
+    // Nine short slots round a brass-coloured centre, no name.
+    print: (w) => (g) => {
+      g.strokeStyle = w ? '#a9adb4' : '#0b0c0d';
+      g.lineWidth = 2;
+      for (let i = 0; i < 9; i++) {
+        g.beginPath();
+        g.arc(0, 0, 15, (i / 9) * Math.PI * 2, ((i + 0.45) / 9) * Math.PI * 2);
+        g.stroke();
+      }
+      dot(3.6, '#b8935a')(g);
+      thinRing(8.2, 0.4, w ? '#a9adb4' : '#111214')(g);
+    },
+    body: (k) => {
+      closedBody(k, true);
+      cornerArcs(k);
+    },
+  },
+  'tl-k12-r9': {
+    blades: R9, hub: 21, cap: 19.5, open: 56, back: 21, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#2b2c30', '#e6e8eb'], blade: ['#34363c', '#e9ebee'], capCol: ['#5a5d64', '#c9ccd1'],
+    body: (k) => {
+      closedBody(k, true);
+      cornerArcs(k);
+    },
+  },
+  'tl-h12-x28': {
+    blades: H12, hub: 21, cap: 19.4, open: 56, back: 21, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#2a2b2e', '#e6e8eb'], blade: ['#303236', '#e9ebee'], capCol: ['#1d1e21', '#d6d8dc'],
+    print: () => cube,
+    body: (k) => closedBody(k, false),
+  },
+  'tl-h12-r9': {
+    blades: R9, hub: 21, cap: 19.5, open: 56, back: 21, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#2a2b2e', '#e6e8eb'], blade: ['#34363a', '#e9ebee'], capCol: ['#5a5d64', '#c9ccd1'],
+    body: (k) => closedBody(k, false),
+  },
+  'tl-e12b-v2': {
+    blades: E12, hub: 21, cap: 19.8, open: 56, back: 21, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#29292c', '#29292c'], blade: ['#313236', '#313236'], capCol: ['#1d1d20', '#1d1d20'],
+    print: () => both(ringWord('THERMALRIGHT', 13.4, 2.6, '#d9dbdf', -52, 9.4), ringWord('THERMALRIGHT', 13.4, 2.6, '#d9dbdf', 232, -9.4), thinRing(10.8, 0.3, '#a9acb2'), dot(4, '#8a6a22'), dot(1.6, '#c9a24a')),
+    body: (k) => {
+      plainBody(k, 4);
+      k.piece('pad', k.corner([[4, 0.6], [24, 0.6], [17, 7], [11, 11], [7, 17], [0.6, 24], [0.6, 4], [1.6, 1.6]]), k.f - 0.2, k.f + 0.3);
+      k.blind(7.5, 2.4, 0.36);
+      sideWedges(k, 4.2, 17, 31, 1.2);
+    },
+  },
+  'hyper-212': {
+    blades: HYPER, hub: 20.5, cap: 18.5, open: 56.5, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#2a2b2e', '#2a2b2e'], blade: ['#2f3034', '#2f3034'], capCol: ['#232427', '#232427'],
+    print: () => hexagon(17, '#b9bcc2'),
+    body: (k) => {
+      plainBody(k, 5);
+      k.piece('pad', k.corner([[5, 0.4], [26, 0.4], [18, 7], [12, 12], [7, 18], [0.4, 26], [0.4, 5], [2, 2]]), k.f - 0.2, k.f + 0.4);
+      k.blind(7.5, 2.4, 0.46);
+      sideWedges(k, 4.2, 14, 34, 1);
+    },
+  },
+  'mf120-halo2': {
+    blades: HYPER, hub: 21, cap: 19, open: 55, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#232427', '#232427'], blade: ['#e9ebee', '#e9ebee'], milky: 1, capCol: ['#17181a', '#17181a'],
+    print: () => hexagon(17, '#85888f'),
+    body: (k) => {
+      const { h, f, b } = k;
+      k.duct(1.6, 4);
+      // An X-shaped frame: the corners stand out, the sides are cut back to the ring.
+      for (const [z0, z1] of [[f - 5, f - 0.4], [b + 0.4, b + 5]] as const) k.piece('frame', k.corner([[8, 0.4], [20, 6], [31, 7], [27, 19], [19, 27], [7, 31], [6, 20], [0.4, 8], [0.4, 0.4]]), z0, z1, 0.4);
+      k.posts(7.5, 5);
+      k.blind(7.5, 2.4, 0.1);
+      // A lit ring round the opening on both faces.
+      for (const z of [f + 0.15, b - 0.15]) k.light(ribbon(arcPts(k.open + 2, 0, 360, 72), 2.6, z, k.phase, 1 / (2 * Math.PI * (k.open + 2)), true));
+      k.put('frame', k.turned([[h - 1, f - 4], [h - 1, b + 4]]));
+    },
+  },
+  'id-a620': {
+    blades: A620, hub: 21, cap: 19, open: 56.5, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#26272a', '#26272a'], blade: ['#2d2e32', '#2d2e32'], capCol: ['#1e1f22', '#1e1f22'],
+    print: () => idCooling(13, '#9a9da4'),
+    body: (k) => plainBody(k, 4),
+  },
+  'id-214': {
+    blades: { ...FK120, point: 0.2 }, hub: 21, cap: 19, open: 56.5, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#232427', '#232427'], blade: ['#85888e', '#85888e'], capCol: ['#17181a', '#17181a'], hubCol: ['#17181a', '#17181a'],
+    print: () => both(thinRing(15, 0.8, '#f2f3f5'), idCooling(11, '#f2f3f5')),
+    body: (k) => {
+      plainBody(k, 4);
+      k.piece('pad', k.corner([[4, 0.4], [16, 0.4], [16, 8], [8, 16], [0.4, 16], [0.4, 4], [1.6, 1.6]]), k.f - 0.1, k.f + 0.4);
+      k.piece('pad', k.corner([[4, 0.4], [16, 0.4], [16, 8], [8, 16], [0.4, 16], [0.4, 4], [1.6, 1.6]]), k.b - 0.4, k.b + 0.1);
+      k.blind(7.5, 2.4, 0.46);
+    },
+  },
+  'cg-t12': {
+    blades: C12C, hub: 21, cap: 20, open: 56.5, back: 20, struts: { n: 4, w: 5, a: 60, bend: 55 },
+    frame: ['#45484e', '#45484e'], blade: ['#b9bdc3', '#b9bdc3'], capCol: ['#141517', '#141517'], hubCol: ['#141517', '#141517'],
+    print: () => both(word('COGAGE', 22, 0, '#f2f3f5', '700'), (g) => {
+      g.strokeStyle = '#f2f3f5';
+      g.fillStyle = '#f2f3f5';
+      g.lineWidth = 1.1;
+      for (const a of [0, Math.PI]) {
+        g.save();
+        g.rotate(a);
+        g.beginPath();
+        g.arc(0, 0, 13.5, 1.25 * Math.PI, 1.72 * Math.PI);
+        g.stroke();
+        g.beginPath();
+        g.moveTo(10.6, -10.8);
+        g.lineTo(6.6, -9.8);
+        g.lineTo(9.6, -13.2);
+        g.fill();
+        g.restore();
+      }
+    }),
+    body: c12cBody,
+  },
+  'pure-wings-2': {
+    blades: PW2, hub: 22, cap: 18.5, open: 56.5, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#232427', '#232427'], blade: ['#2d2e32', '#2d2e32'], capCol: ['#17181a', '#17181a'],
+    print: () => (g) => {
+      // "be" is white, "quiet!" orange, as on the maker's black label.
+      g.save();
+      g.translate(-8.6, 0);
+      word('be', 6.4, 0, '#f2f3f5', '800', 1.05)(g);
+      g.translate(12, 0);
+      word('quiet!', 16.5, 0, '#f08a24', '800', 1.05)(g);
+      g.restore();
+    },
+    body: (k) => plainBody(k, 4),
+  },
+  'kaze-flex': {
+    blades: KAZE, hub: 18.5, cap: 17, open: 56.5, back: 19, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#26272a', '#26272a'], blade: ['#2b2c30', '#2b2c30'], capCol: ['#1b1c1f', '#1b1c1f'],
+    print: () => both(word('SCYTHE', 15, 8.4, '#8d9197', '600'), (g) => {
+      g.strokeStyle = '#8d9197';
+      g.lineWidth = 0.9;
+      for (const s of [1, -1]) {
+        g.beginPath();
+        g.moveTo(s * 6.5, -10);
+        g.quadraticCurveTo(s * 1.5, -3, -s * 7, 4.6);
+        g.stroke();
+      }
+    }),
+    body: (k) => {
+      plainBody(k, 4);
+      k.piece('pad', k.corner([[4, 0.4], [18, 0.4], [18, 9], [9, 18], [0.4, 18], [0.4, 4], [1.6, 1.6]]), k.f - 0.1, k.f + 0.4);
+      k.blind(7.5, 2.4, 0.46);
+    },
+  },
+  'silent-wings-elite': {
+    blades: { ...SW4, r: SW4.r.map((r) => r * 0.955) }, hub: 24, cap: 21, open: 61.5, back: 24, struts: { n: 4, w: 5.5, a: 165, bend: -42 },
+    frame: ['#26282b', '#26282b'], blade: ['#303236', '#303236'],
+    print: () => beQuiet(32, FAINT[0]),
+    // One big cover over the fan with its corners cut, thicker in the middle than at the edges.
+    body: (k) => {
+      const { h, f, b } = k;
+      k.duct(1.6, 1.8);
+      const cut = 22;
+      k.put('frame', block(withHole(octagon(h - 0.8, cut), k.open + 1.4), b, f - 7, 48, 0.8));
+      const front = octagon(h, cut).getPoints();
+      const rim = Array.from({ length: 96 }, (_, i) => (i / 96) * Math.PI * 2);
+      const edge = (a: number): P => {
+        const [c, s] = [Math.cos(a), Math.sin(a)];
+        let t = Infinity;
+        front.forEach((p, i) => {
+          const q = front[(i + 1) % front.length]!;
+          const det = c * (p.y - q.y) - s * (p.x - q.x);
+          if (Math.abs(det) < 1e-9) return;
+          const r = (p.x * (p.y - q.y) - p.y * (p.x - q.x)) / det;
+          const m = (c * p.y - s * p.x) / det;
+          if (r > 0 && m >= -1e-6 && m <= 1 + 1e-6) t = Math.min(t, r);
+        });
+        return [t * c, t * s];
+      };
+      const pos: number[] = [];
+      rim.forEach((a, i) => {
+        const e = rim[(i + 1) % rim.length]!;
+        const o: P = [(k.open + 1.4) * Math.cos(a), (k.open + 1.4) * Math.sin(a)];
+        const q: P = [(k.open + 1.4) * Math.cos(e), (k.open + 1.4) * Math.sin(e)];
+        const [oa, qa] = [edge(a), edge(e)];
+        pos.push(...o, f, ...oa, f - 7, ...qa, f - 7, ...o, f, ...qa, f - 7, ...q, f);
+      });
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      const joined = mergeVertices(g, 1e-3);
+      joined.computeVertexNormals();
+      k.put('frame', joined);
+    },
+  },
 };
 
 export const isMeasured = (look: FanLookId): look is MeasuredLookId => look in LOOKS;
@@ -1012,10 +1305,10 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     k.spin('hub', new THREE.TorusGeometry(l.cap + 1.4, 1.3, 8, 56).translate(0, 0, zf - 0.6));
   }
   if (l.print) print(`${look} hub ${size} ${white}`, l.cap * 2, l.cap * 2, l.print(white), new THREE.Matrix4().makeTranslation(0, 0, zf + 0.06), rotor);
-  const metalCap = look === 'tl-wireless' || look === 'sl-wireless';
+  const metalCap = look === 'tl-wireless' || look === 'sl-wireless' || look === 'tl-k12-r9' || look === 'tl-h12-r9';
   if (metalCap) {
     const g = new THREE.CircleGeometry(l.cap - 0.2, 56).translate(0, 0, zf + 0.03);
-    mesh(g, std({ map: spun(look === 'tl-wireless' && !white ? 'dark' : 'light'), metalness: 0.6, roughness: 0.32 }), rotor);
+    mesh(g, std({ map: spun(look !== 'sl-wireless' && !white ? 'dark' : 'light'), metalness: 0.6, roughness: 0.32 }), rotor);
   }
   if (look === 'tl-lcd-wireless' || look === 'sl-wireless-lcd') {
     // The round 1.6" screen stands still while the blades turn.
@@ -1035,6 +1328,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
   const PADS: Partial<Record<MeasuredLookId, Two>> = {
     'p12-max': ['#5a5d62', '#b9bdc3'],
     t30: ['#7b7e83', '#7b7e83'],
+    'id-214': ['#85888e', '#85888e'],
     'rs140-max': ['#18191b', '#18191b'],
     'tl-wireless': ['#17181b', '#d9dbdf'],
     'tl-lcd-wireless': ['#17181b', '#d9dbdf'],
