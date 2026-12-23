@@ -78,11 +78,19 @@ Each picture is checked by eye before it goes in: same model, same colour (a whi
 makers only show the card or board next to its retail box (ASRock, MSI, Gigabyte); those are kept, as they are the
 maker's own main picture.
 
-**Still without a picture** (no maker photo we may fetch): G.Skill RAM (robots.txt says no), Sapphire cards (its
-picture server's robots.txt says no), ZOTAC cards (the site refuses automated visits), Crucial RAM and SSDs (the site
-refuses automated visits), SK hynix P41 (robots.txt says no), Seagate BarraCuda, Super Flower Leadex III white,
-Thermaltake Smart BX1, Patriot Viper Venom and Lexar ARES RGB (only photos of another version or colour), and the
-Intel Arc B580 Limited Edition (only a launch banner).
+**Still without a picture** (102 of 1,062 parts, December 2026; they show the drawn icon rather than a similar model):
+
+- G.Skill RAM, Sapphire cards and SK hynix P41 (robots.txt says no); ZOTAC cards, Crucial RAM and SSDs, and most Montech
+  cases (the sites refuse automated visits).
+- White cases whose maker now only shows black, or no page: Fractal Meshify 2, Meshify 2 Compact and Define 7 (all
+  sizes), Antec C8, C5 and Flux Pro, Phanteks Eclipse G360A and XT Pro, Lian Li V100 Mini and V100R Mini.
+- Super Flower Leadex III white, Patriot Viper Venom, Lexar ARES RGB, NZXT H9 Flow (2023) black, SilverStone FLP02,
+  Intel Arc B580 Limited Edition, be quiet! Pure Rock 2, ID-Cooling SE-214-XT, Scythe Fuma 3 and Thermalright Frozen
+  Warframe 240 red/black (no maker photo of that exact version found, or the site couldn't be reached).
+
+**Never reuse a photo across sizes or colours.** A 240 mm cooler must not show the 360 mm one. Give each part its own
+file named after its slug; `catalog.test.ts` fails if a case, cooler or fan borrows a picture from another colour or
+radiator size. It can't see what is in a picture, so still look at each one.
 
 ## Free-licence photos from Wikimedia Commons (CPUs)
 
@@ -100,7 +108,7 @@ maker's own site or the maker's own image store (for example Corsair's and be qu
 showing that item in its own colour. Never use a shop's or a review site's picture. Items with no official photo in
 their colour are listed under `skipped` instead. Write `maker-picks.mjs apply` into `tools/pictures/request.txt` on a
 `claude/*` branch and the "Picture tools" workflow downloads them to `apps/web/public/parts/maker/` (600 px WebP) and
-sets each part's `image`. They are credited like the other maker pictures.
+sets each part's `image` (add part slugs to do only those). They are credited like the other maker pictures.
 
 ## CPU retail box pictures
 
@@ -117,8 +125,9 @@ every CPU in it):
 `claude/*` branch and the "Picture tools" workflow saves them to `tools/pictures/raw/` to cut out and crop. amd.com
 doesn't answer GitHub's servers, so its pictures were downloaded from a Claude session with www.amd.com allowed.
 
-A few CPUs have no official box picture and keep a Wikimedia Commons chip photo (below): Ryzen 3 8300G, Ryzen 5 8400F,
-Ryzen 7 8700F and Ryzen 5 5500X3D.
+Ryzen 5 5500X3D uses its own box picture, and Ryzen 3 8300G, Ryzen 5 8400F and Ryzen 7 8700F use AMD's Ryzen 8000
+Series chip picture (all in `part-picks.json`). The Core i9-12900 and 12900F show the 12th gen i9 "Unlocked" box, the
+only 12th gen i9 box picture Intel published.
 
 ## Part pages
 

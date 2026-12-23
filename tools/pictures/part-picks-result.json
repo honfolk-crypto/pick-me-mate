@@ -1,8 +1,9 @@
 {
  "saved": [
-  "gpu-gigabyte-geforce-rtx-5070-ti-eagle-sff-16g-ice",
-  "mobo-gigabyte-b850m-ds3h-ice",
-  "mobo-gigabyte-b650-aorus-elite-ax-ice"
+  "cpu-amd-ryzen-5-5500x3d",
+  "cpu-amd-ryzen-7-8700f",
+  "cpu-amd-ryzen-5-8400f",
+  "cpu-amd-ryzen-3-8300g"
  ],
  "failed": []
 }
