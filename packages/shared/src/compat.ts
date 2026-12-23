@@ -224,6 +224,8 @@ const BOARD_FACE_MM = 8;
 const SIDE_PANEL_MM = 4;
 /** A card in the slot reaches this far above the slot's line. */
 const GPU_ABOVE_SLOT_MM = 6;
+/** The underside of a card's cooler starts about this far off the board's face (the slot's height, with a little to spare). */
+const GPU_OFF_BOARD_MM = 12;
 /** A vertical card's fans are kept this far from the outside of the glass side. */
 const GLASS_GAP_MM = 22;
 
@@ -247,6 +249,13 @@ export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, ra
   const front = c.specs.zones.find((q) => q.id === radPos && q.ax === 'v' && q.inw[0] < 0);
   if (mount !== 'upright' && c.specs.ft !== undefined && front && cooler && isAio(cooler)) {
     limit = Math.min(limit, front.x - (cooler.specs.t ?? 27) - 1 - GPU_REAR_X - (c.specs.rx ?? 0));
+  }
+  // The same cases, with a radiator on the bracket beside the board: where there isn't depth for it behind the tray
+  // (3500X), a thick one pushes its fans out into the card's way, and the card has to end before them.
+  const side = c.specs.zones.find((q) => q.id === radPos && q.tray);
+  if (mount !== 'upright' && c.specs.ft !== undefined && side && cooler && isAio(cooler)) {
+    const out = SIDE_PANEL_MM + radiatorStack(cooler);
+    if (out > trayDepth(c.specs) + BOARD_FACE_MM + GPU_OFF_BOARD_MM) limit = Math.min(limit, side.x - 1 - GPU_REAR_X - (c.specs.rx ?? 0));
   }
   return limit;
 }

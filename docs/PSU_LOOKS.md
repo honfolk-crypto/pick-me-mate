@@ -1,17 +1,55 @@
 # Power supply looks
 
-The 3D view draws every power supply as a unit rather than a plain box. Each one has:
+The 3D view draws every power supply as a unit rather than a plain box. Lengths come from each unit's catalogue entry.
+Height and width are the ATX (86 × 150 mm) and SFX (64 × 125 mm) standard sizes.
 
-- the casing;
-- the fan grille underneath;
-- the vent, AC socket and switch on the end against the case wall;
-- the cable sockets on the end facing into the case, or a cable grommet on non-modular units;
-- the maker's label on the glass-facing side.
+## Measured units
 
-Lengths still come from each unit's catalogue entry. Height and width are the ATX (86 × 150 mm) and SFX (64 × 125 mm)
-standard sizes.
+Fifty units, 27 designs, are drawn side by side from pictures measured in mm: the fan side with its real hole pattern and
+the fan behind it, the AC end, the cable sockets where they sit, and the print on the long sides.
 
-Some lines have their own look (`apps/web/src/lib/psuLookList.ts`, models in `psuStyles.ts`, test `psuStyles.test.ts`):
+- `psuLookList.ts` says which catalogue entry gets which design.
+- `psuMeasured.ts` holds the designs. Numbers are mm from the top left corner of each side's picture.
+- `psuKit.ts` has the shared parts: hole patterns, fan, wire grille, AC socket, switch, cable sockets, print.
+- `psuStyles.test.ts` checks that each stays inside its own size and that every unit has a look.
+
+The holes are painted at 7 pixels a mm and cut out of the sheet by the picture, so the fan shows through them. The photos
+were only measured; none is in the repo. The names and logos are redrawn by eye and remain their owners' trademarks (the
+Corsair and MSI dragon outlines are from Simple Icons, CC0).
+
+| Design | Units | Measured from |
+| --- | --- | --- |
+| `corsair-rme` | RM650e, RM750e, RM850e, RM1000e | [Hardware Busters](https://hwbusters.com/psus/), [Corsair](https://www.corsair.com/) |
+| `corsair-rmx` | RM750x, RM850x, RM1000x (2024) | [Hardware Busters](https://hwbusters.com/psus/corsair-rm850x-atx-v3-1-psu-review/2/), [KitGuru](https://www.kitguru.net/components/power-supplies/zardon/corsair-rm850x-atx-v3-1-3rd-gen-2024-review/all/1/) |
+| `corsair-sf` | SF750, SF850 and SF1000 Platinum | [Hardware Busters](https://hwbusters.com/psus/corsair-sf750-atx-v3-1-psu-review/2/), [KitGuru](https://www.kitguru.net/components/power-supplies/zardon/corsair-sf850-platinum-2024-psu-review/all/1/) |
+| `corsair-cx` | CX650 | [Corsair](https://www.corsair.com/ww/en/p/psu/cp-9020278-na/cx-series-cx650-650-watt-80-plus-bronze-atx-power-supply-cp-9020278-na) |
+| `msi-agl` | MAG A750GL, A850GL PCIE5 | [MSI datasheet](https://storage-asset.msi.com/datasheet/power-supply/au/MAG-A850GL-PCIE5.pdf), [Hardware Busters](https://hwbusters.com/psus/) |
+| `msi-a1000gl` | MAG A1000GL PCIE5, and II | MSI datasheets ([first](https://storage-asset.msi.com/datasheet/power-supply/tr/MAG-A1000GL-PCIE5.pdf), [II](https://storage-asset.msi.com/datasheet/power-supply/id/MAG-A1000GL-PCIE5-II.pdf)) |
+| `msi-gls` | MAG A1000GLS PCIE5 | [Hardware Busters](https://hwbusters.com/psus/msi-mag-a1000gls-pcie5-atx-v3-1-psu-review/2/), [MSI datasheet](https://storage-asset.msi.com/datasheet/power-supply/es/MAG-A1000GLS-PCIE5.pdf) |
+| `msi-bn` | MAG A650BN, A750BN PCIE5 III | [MSI datasheet](https://storage-asset.msi.com/datasheet/power-supply/us/MAG-A750BN-PCIE5-III.pdf) |
+| `msi-mpg` | MPG A850G, A1000G PCIE5 | [Tom's Hardware](https://www.tomshardware.com/pc-components/power-supplies/msi-mpg-a1000g-pcie-5-psu-review), [MSI datasheet](https://storage-asset.msi.com/datasheet/power-supply/us/MPG-A850G-PCIE5.pdf) |
+| `msi-meg` | MEG Ai1300P PCIE5 | [KitGuru](https://www.kitguru.net/components/power-supplies/zardon/msi-meg-ai1300p-pcie5-power-supply-review/all/1/) |
+| `tt-gfa3` | Toughpower GF A3 850W | [Tom's Hardware](https://www.tomshardware.com/pc-components/power-supplies/thermaltake-toughpower-gf-a3-750w-psu-review) (the 750W) |
+| `tt-bx1` | Smart BX1 650W | [Computer Lounge](https://computerlounge.co.nz/products/thermaltake-smart-bx1-650w-80-bronze-psu) |
+| `asus-tuf` | TUF Gaming 850W Gold | [Tom's Hardware](https://www.tomshardware.com/pc-components/power-supplies/asus-tuf-gaming-850w-gold-power-supply-review) |
+| `giga-ud` | UD850GM PG5 V2 | [Hardware Busters](https://hwbusters.com/psus/gigabyte-ud850gm-pg5-v2-850w-atx-v3-1-psu-review/2/) |
+| `deepcool-pn` | PN850M | [Hardware Busters](https://hwbusters.com/psus/deepcool-pn850m-atx-v3-1-psu-review/2/) |
+| `seasonic-focus` | Focus GX-750, 850, 1000 | [Hardware Busters](https://hwbusters.com/psus/seasonic-focus-gx-850-v4-atx-v3-1-psu-review/2/), [KitGuru](https://www.kitguru.net/components/power-supplies/zardon/seasonic-focus-gx-1000-v4-2024-atx-3-review/all/1/) |
+| `seasonic-core` | Core GX-650, 750, 850, 1000 ATX 3.1 | [KitGuru](https://www.kitguru.net/components/power-supplies/zardon/seasonic-core-gx-850-atx-3-review/all/1/), [Tom's Hardware](https://www.tomshardware.com/pc-components/power-supplies/seasonic-core-atx-3-gx-850-power-supply-review) (the ATX 3.0 one) |
+| `seasonic-vertex` | Vertex GX-1000, 1200 | [Hardware Busters](https://hwbusters.com/psus/seasonic-vertex-gx-1200-psu-review/2/), [KitGuru](https://www.kitguru.net/components/power-supplies/zardon/seasonic-vertex-gx-1200-psu-review/all/1/) |
+| `cm-mwe-gold-v3` | MWE Gold 750, 850 V3 | [Cooler Master](https://www.coolermaster.com/) |
+| `cm-mwe-1050` | MWE Gold 1050 V2 | [Cooler Master](https://www.coolermaster.com/au/products/mwe-gold-1050-v2-atx-3-1.html) |
+| `cm-v-sfx` | V850 SFX Gold | [TweakTown](https://www.tweaktown.com/reviews/10699/cooler-master-v850-gold-sfx-atx-3-0-80-plus-psu/index.html), [Tom's Hardware](https://www.tomshardware.com/pc-components/power-supplies/cooler-master-v-850-sfx-gold-atx-3-0-power-supply-review) (the ATX 3.0 one) |
+| `cm-bronze-v3` | MWE Bronze 650 V3 230V | [Cooler Master](https://www.coolermaster.com/) |
+| `bq-pp13` | Pure Power 13 M 750W, 850W, 1000W | [Hardware Busters](https://hwbusters.com/psus/be-quiet-pure-power-13-m-850w-atx-v3-1-psu-review/2/), [be quiet!](https://www.bequiet.com/en/powersupply/5933) |
+| `bq-pp12` | Pure Power 12 850W | [OC3D](https://overclock3d.net/reviews/psus/be-quiet-pure-power-12-1000w-psu-review/2/) (the 1000W), [be quiet!](https://www.bequiet.com/en/powersupply/5253) |
+| `nzxt-c` | C850, C1000, C1200 Gold | [Hardware Busters](https://hwbusters.com/psus/nzxt-c1000-atx-v3-1-psu-review/2/), [KitGuru](https://www.kitguru.net/components/power-supplies/zardon/nzxt-c1000-atx-3-1-psu-white-review/all/1/) |
+| `nzxt-c750-core` | C750 Gold Core | [NZXT](https://nzxt.com/) |
+| `lianli-sp` | SP750, SP850 | [Hardware Busters](https://hwbusters.com/psus/lian-li-sp850-sfx-psu-review-high-performance-through-fire/2/), [Lian Li](https://lian-li.com/product/sp850/) |
+
+## Units drawn from the standard shape
+
+These have the standard casing, grille, vent, sockets and label, with something of their own (models in `psuStyles.ts`):
 
 | Look | Units | What it shows | Source |
 | --- | --- | --- | --- |
@@ -23,7 +61,19 @@ Some lines have their own look (`apps/web/src/lib/psuLookList.ts`, models in `ps
 
 ## Best guesses
 
+- **No picture of the AC end was found** for the CX650, MAG A1000GL and II, MWE Gold 1050 V2 and Pure Power 12. They borrow a
+  sister model's (MAG A850GL, MWE Gold V3, Pure Power 13 M). The Smart BX1's was only seen at an angle.
+- One wattage was measured per design. The others in the line have the same sockets here, which isn't confirmed. The SF750
+  has one 8-pin socket fewer than the SF850, as in its pictures.
+- Where only one long side was seen, the other has a specification label, or the same print on both sides where the
+  label is known to be elsewhere. Specification labels are bars and boxes, not the real small print.
+- The Pure Power 13 M's label side is taken from the Pure Power 12.
+- Units with fixed cables end in a collar with cut cables; the cable bundle isn't drawn. Its place is a guess on the MAG
+  BN III, Pure Power 12 and Smart BX1.
+- The MSI MPG and MEG slots follow the real angle, width and spacing, but not each slot's length.
+- The insides behind the holes are dark. Real units show parts of their coils and capacitors there.
+- In a small case where the unit stands beside the board (NR200P), its AC end is drawn at the top. In a chamber behind the
+  tray, its fan is drawn facing the panel behind the tray.
+- Units standing across the front of a small case, above the graphics card, are still plain boxes.
 - The ROG strip's position and the EDGE step's depth (about 32 mm) are read from what the sources say, not measured.
 - The insides of the SHIFT Crystal are typical parts, not that unit's layout.
-- Units in the rear chamber of dual-chamber cases, and units standing at the front of small cases, are still drawn as
-  plain boxes. They are behind the tray or hidden by the card there.

@@ -1,5 +1,6 @@
 /**
- * Power supplies drawn as the real thing rather than a plain box: the casing, the fan grille underneath, the vent,
+ * Power supplies drawn as the real thing rather than a plain box. Units measured side by side are in psuMeasured.ts; the
+ * rest are drawn here: the casing, the fan grille underneath, the vent,
  * AC socket and switch on the outer end, the cable sockets (on the inner end, on the glass-facing side for Corsair
  * SHIFT units, or on the step of Lian Li's L-shaped EDGE), a fixed cable grommet on non-modular units, the side label,
  * and per line a see-through casing or a light strip (psuLookList.ts).
@@ -9,10 +10,11 @@
  */
 import * as THREE from 'three';
 
-import { PSU_LOOKS, type PsuLook, type PsuLookId } from './psuLookList';
+import type { PsuKitRegistry } from './psuKit';
+import { isMeasured, PSU_LOOKS, type PsuLook, type PsuLookId } from './psuLookList';
+import { measuredPsu } from './psuMeasured';
 
-export interface PsuRegistry {
-  geo<T extends THREE.BufferGeometry>(g: T): T;
+export interface PsuRegistry extends PsuKitRegistry {
   mat(p: THREE.MeshStandardMaterialParameters): THREE.MeshStandardMaterial;
   light(): THREE.Material;
 }
@@ -23,12 +25,16 @@ export interface PsuInput {
   h: number;
   w: number;
   modular: boolean;
+  /** Rated power, as printed on the unit. */
+  watts: number;
   glassAtZ0?: boolean;
 }
 
 const STD: PsuLook = { sockets: 'end' };
 
 export function styledPsu(c: PsuInput, reg: PsuRegistry): THREE.Group {
+  // A measured unit is the same whichever way it faces: its two long sides each carry their own print.
+  if (isMeasured(c.look)) return measuredPsu(c.look, c, reg);
   const L = (c.look && PSU_LOOKS[c.look]) || STD;
   const { len, h, w } = c;
   const g = new THREE.Group();
