@@ -113,8 +113,9 @@ export function createStage(el: HTMLElement, { fanGlow = false } = {}): Stage3d 
   key.shadow.normalBias = 0.6;
   key.shadow.radius = 3;
   root.add(key);
-  const fill = new THREE.DirectionalLight('#eef2ff', 0.7);
-  fill.position.set(-600, 200, -400);
+  // From behind, so the back and far side of a black case can still be made out.
+  const fill = new THREE.DirectionalLight('#eef2ff', 1.8);
+  fill.position.set(-500, 60, -700);
   root.add(fill);
   // Light inside the case so the parts show through the glass.
   const inside = new THREE.PointLight('#ffffff', 1.1, 0, 0);
