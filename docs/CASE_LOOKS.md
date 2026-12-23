@@ -1,8 +1,9 @@
 # Case looks
 
-Seventy-one cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
+Seventy-seven cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
 we list. Models are in `apps/web/src/lib/caseStyles.ts` (the Fractal cases in `caseFractal.ts`, the newer Lian Li ones in `caseLianLi.ts`, most
-Phanteks, Montech, be quiet!, Antec and others in `caseMakers.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
+Phanteks, Montech, be quiet!, Antec and others in
+`caseMakers.ts`, DeepCool in `caseDeepCool.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
 sheets at their real hole spacing) and `caseParts.ts` (rear panel, tray, feet, ports, glass). `caseLookList.ts` says
 which case uses which look; the test is `caseStyles.test.ts`. Every other case is still drawn from its general `look`.
 
@@ -80,6 +81,12 @@ not in this repository or on the site.
 | `v100` | Lian Li Vector V100R | [Product page](https://lian-li.com/product/vector-v100/), manual and Lian Li's CAD file | Exact outline of the L-shaped mesh on the right panel |
 | `v100-mini` | Lian Li Vector V100 Mini and V100R Mini | [Product page](https://lian-li.com/product/vector-v100-mini/), manual and square-on pictures | Depth behind the tray and the board's rear edge; Lian Li's page lists black only, our white ones follow the V100R's |
 | `sup-01` | Lian Li SUP01 | [Product page](https://lian-li.com/product/sup-01/), manual and Lian Li's CAD file | Which small button is reset and which is the light |
+| `cc560-v2` | DeepCool CC560 V2 | DeepCool's product page pictures | Underside, exact distances between the ports |
+| `ch510` | DeepCool CH510 | DeepCool's product page pictures, HWCooling's review of the CH510 Mesh Digital | Back and underside (from the Mesh Digital, same frame), exact place of the mark on the front |
+| `ch560` | DeepCool CH560 | DeepCool's product page pictures | Underside (from the CH510, same frame), where the door's glass meets its mesh |
+| `ch780` | DeepCool CH780 | DeepCool's product page pictures | Underside, where the upright card's bracket sits |
+| `montech-xr` | Montech XR | Maker's pictures on Micro Center's page; KitGuru and Tom's Hardware reviews of the XR Wood (same frame) for the inside | The white one (from the white XR Wood), published size, about 4 mm either way elsewhere |
+| `g360a` | Phanteks Eclipse G360A | Basic Tutorials, Tom's Hardware and Overclocking.com reviews | Size of the opening behind the CPU, heights of the front fans, which button does what |
 
 ## Cases without a look of their own
 
@@ -114,6 +121,8 @@ A perforated top has a dust filter drawn under it (`dustFilter` in `scene3d.ts`)
   ATX board; the real case has five, one place lower.
 - The SUP01's power supply is drawn about 20 mm further from the far side than measured, and the shelf under the
   upright card is left out, because it moves with the card's length.
+- The front fans of the CC560 V2, CH560 and G360A are drawn between the frame and the front panel, where the makers' pictures show them.
+- The CH780's side fans are one three-fan unit in the real case and are drawn as three fans.
 
 ## Measured fields
 

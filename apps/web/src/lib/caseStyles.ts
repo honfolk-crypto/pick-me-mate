@@ -10,6 +10,7 @@ import { across, flap, openBracket, sails, sideFans, sideFrame, type CaseOptions
 import { FRACTAL } from './caseFractal';
 import { LIAN_LI } from './caseLianLi';
 import { MAKERS } from './caseMakers';
+import { DEEPCOOL } from './caseDeepCool';
 
 /** The long rounded edges of a roof (`low` 0) or base rail (`low` 1), R mm in radius (the North: 10), on both sides, `on` mm further than the curve. */
 function roundEdges(k: CaseKit, d0: number, d1: number, low: 0 | 1, R = 10, on = low ? 4 : 2) {
@@ -302,6 +303,7 @@ function pureBase501(dx: boolean): CaseStyle {
 const STYLES: Record<CaseLookId, CaseStyle> = {
   ...FRACTAL,
   ...MAKERS,
+  ...DEEPCOOL,
   ...LIAN_LI,
   'lancool-216': {
     front1: 438,

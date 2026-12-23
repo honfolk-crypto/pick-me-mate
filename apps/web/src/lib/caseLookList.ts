@@ -1,6 +1,6 @@
 /**
  * Cases the 3D view draws in their own look: front, top, bottom, both sides, back and inside, measured from the maker's
- * photos and manuals. Models in caseStyles.ts, caseFractal.ts, caseLianLi.ts and caseMakers.ts; sources, measurements and guesses in docs/CASE_LOOKS.md.
+ * photos and manuals. Models in caseStyles.ts, caseFractal.ts, caseLianLi.ts, caseMakers.ts and caseDeepCool.ts; sources, measurements and guesses in docs/CASE_LOOKS.md.
  * Every other case is drawn from its general look (specs.look): mesh, glass, wood or solid panels.
  */
 export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'nr200p' | 'lancool-207' | 'xt-pro-ultra'
@@ -11,7 +11,8 @@ export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow'
   | 'define-7' | 'define-7-compact' | 'define-7-xl' | 'meshify-2' | 'meshify-2-compact' | 'meshify-3'
   | 'pop-air' | 'pop-mini-air' | 'pop-xl-air' | 'pop-2-air' | 'pop-2-vision' | 'epoch'
   | 'g400a' | 'nv7' | 'evolv-x2' | 'light-base-600' | 'y40' | '6500x' | 'td500-mesh' | 'lancool-205' | 'air-903' | 'king-95' | 'king-65' | 'sky-two' | 'air-100' | 'c8'
-  | 'o11-vision' | 'o11-mini-v2' | 'v100' | 'v100-mini' | 'sup-01';
+  | 'o11-vision' | 'o11-mini-v2' | 'v100' | 'v100-mini' | 'sup-01'
+  | 'cc560-v2' | 'ch510' | 'ch560' | 'ch780' | 'montech-xr' | 'g360a';
 
 /** Catalogue slug of each look's first colour; its other colours share the look. */
 const SLUGS: Record<string, CaseLookId> = {
@@ -87,6 +88,12 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-lian-li-vector-v100-mini': 'v100-mini',
   'case-lian-li-vector-v100r-mini': 'v100-mini',
   'case-lian-li-sup-01': 'sup-01',
+  'case-deepcool-cc560-v2': 'cc560-v2',
+  'case-deepcool-ch510': 'ch510',
+  'case-deepcool-ch560': 'ch560',
+  'case-deepcool-ch780': 'ch780',
+  'case-montech-xr': 'montech-xr',
+  'case-phanteks-eclipse-g360a': 'g360a',
 };
 const COLOURS = ['white', 'snow-white', 'chalk-white', 'taro-milk', 'strawberry-milk', 'blueberry-milk', 'red'];
 
