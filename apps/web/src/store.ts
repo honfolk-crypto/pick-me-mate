@@ -61,7 +61,9 @@ export type Action =
   | { type: 'preset'; preset: FanPreset }
   | { type: 'spin' }
   | { type: 'load'; parts: Parts; extra?: PartDto[]; radPos: string | null; radTubes?: TubeEnd | null; gpuMount?: GpuMountKind | null; fans?: BuildData['fans']; lcd?: LcdChoice | null }
-  | { type: 'clear' };
+  | { type: 'clear' }
+  /** Put back a build exactly as it was (undoing "New build"). */
+  | { type: 'restore'; state: BuilderState };
 
 export const toResolved = (parts: Parts, radPos: string | null, extra: PartDto[] = [], gpuMount: GpuMountKind | null = null): ResolvedBuild =>
   ({ ...(parts as Record<string, Part | null>), extraStor: extra, radPos, gpuMount }) as unknown as ResolvedBuild;
@@ -183,6 +185,8 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
     }
     case 'clear':
       return { ...initialState, spin: s.spin };
+    case 'restore':
+      return a.state;
   }
 }
 

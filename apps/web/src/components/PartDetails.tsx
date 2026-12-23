@@ -35,7 +35,7 @@ export function pictureCredit(part: Pick<Part, 'image' | 'brand'>): string | nul
   return null;
 }
 
-interface CommonsCredit { file: string; author: string; licence: string; page: string; shows: string }
+interface CommonsCredit { file: string; author: string; licence: string; page: string; shows: string; changes?: string }
 let commonsCredits: Promise<Record<string, CommonsCredit>> | null = null;
 /** Credits for free-licence photos from Wikimedia Commons, loaded once when a part page needs one. */
 function useCommonsCredit(image: string | null | undefined): CommonsCredit | null {
@@ -95,6 +95,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
   const cs = part?.category === 'case' ? (part.specs as unknown as CaseSpecs) : null;
   const credit = part ? pictureCredit(part) : null;
   const commons = useCommonsCredit(part?.image);
+  const exactPhoto = !!part && !!commons && `${part.brand} ${part.name}`.includes(commons.shows);
   const maker = https(part?.makerUrl);
   const offers = data?.offers ?? [];
   const lowest = offers.find((o) => o.stock !== 'out');
@@ -119,7 +120,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                 <PartImage part={part} size={260} />
                 <figcaption className="hint">
                   {commons ? (
-                    <>Photo of a {commons.shows}, from the same family. By {commons.author || 'unknown'}, <a href={https(commons.page) ?? undefined} target="_blank" rel="noopener noreferrer">{commons.licence}</a>, via Wikimedia Commons, background removed</>
+                    <>Photo{exactPhoto ? '' : ` of a ${commons.shows}, from the same family.`} {exactPhoto ? 'by' : 'By'} {commons.author || 'unknown'}, <a href={https(commons.page) ?? undefined} target="_blank" rel="noopener noreferrer">{commons.licence}</a>, via Wikimedia Commons, {commons.changes ?? 'background removed'}</>
                   ) : (credit ?? 'No picture yet')}
                 </figcaption>
               </figure>

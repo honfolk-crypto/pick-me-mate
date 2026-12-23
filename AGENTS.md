@@ -42,7 +42,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Popular screen AIOs drawn in their own pump-head look (TRYX HOLO / Panorama / Stage, Thermaltake, Thermalright, Lian Li: block, curved or flat screen, lights, colour) | `apps/web/src/lib/pumpStyles.ts` (models), `pumpLookList.ts` (which coolers, colours), test `pumpStyles.test.ts`; sources and limits in `docs/AIO_LOOKS.md` |
 | AIO pumps without a screen (block shape, RGB ring or infinity mirror, unlit with logo) | `apps/web/src/lib/plainPump.ts`, test `plainPump.test.ts`; notes in `docs/AIO_LOOKS.md` |
 | Case from photos | `apps/api/src/caseVision.ts`, `apps/api/src/routes/cases.ts`, `apps/web/src/components/AddCaseDialog.tsx`, `packages/shared/src/caseTemplate.ts`; docs in `docs/CASE_UPLOADS.md` |
-| AI photo | `apps/api/src/routes/render.ts`; docs in `docs/AI_RENDER.md` |
+| AI photo (hidden for now: `apps/web/src/lib/features.ts`) | `apps/api/src/routes/render.ts`; docs in `docs/AI_RENDER.md` |
 | Build gallery and shared build pages | `apps/api/src/routes/gallery.ts` (share, likes, cover picture), `buildPrice.ts`, `migrations/0008_build_gallery.sql`; `apps/web/src/Gallery.tsx`, `BuildPage.tsx`, `components/ShareDialog.tsx`; tests in `apps/api/test/gallery.test.ts` |
 | Part reviews (star ratings on part pages) | `apps/api/src/routes/reviews.ts`, `migrations/0009_part_reviews.sql`; `apps/web/src/components/PartReviews.tsx`; tests in `apps/api/test/reviews.test.ts` |
 | Products pages (browse by category) | `apps/web/src/Products.tsx`, category names and addresses in `apps/web/src/lib/productCats.ts`; "Add to build" goes to the builder as `?add=<slug>`, and `lib/draft.ts` keeps the build on screen while visitors look at other pages |

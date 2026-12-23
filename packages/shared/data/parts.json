@@ -2180,7 +2180,8 @@
    "ft": 22,
    "tz": 95,
    "sh": 380
-  }
+  },
+  "image": "/parts/maker/case-hyte-y60.webp"
  },
  {
   "category": "case",
@@ -2356,7 +2357,7 @@
    "tz": 95,
    "sh": 380
   },
-  "image": "/parts/maker/case-hyte-y60.webp"
+  "image": "/parts/maker/case-hyte-y60-snow-white.webp"
  },
  {
   "category": "case",
@@ -2530,7 +2531,8 @@
    "ft": 22,
    "tz": 95,
    "sh": 380
-  }
+  },
+  "image": "/parts/maker/case-hyte-y60-red.webp"
  },
  {
   "category": "case",
@@ -2706,7 +2708,8 @@
    "ft": 18,
    "rx": 8,
    "tz": 6
-  }
+  },
+  "image": "/parts/maker/case-cooler-master-nr200p.webp"
  },
  {
   "category": "case",
@@ -2881,7 +2884,8 @@
    "ft": 18,
    "rx": 8,
    "tz": 6
-  }
+  },
+  "image": "/parts/maker/case-cooler-master-nr200p-white.webp"
  },
  {
   "category": "case",
@@ -5541,7 +5545,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-antec-c8-white.webp"
  },
  {
   "category": "case",
@@ -6824,7 +6829,8 @@
    },
    "ft": 20,
    "tz": 107
-  }
+  },
+  "image": "/parts/maker/case-hyte-y70.webp"
  },
  {
   "category": "case",
@@ -6999,7 +7005,8 @@
    },
    "ft": 20,
    "tz": 107
-  }
+  },
+  "image": "/parts/maker/case-hyte-y70-snow-white.webp"
  },
  {
   "category": "case",
@@ -7175,7 +7182,7 @@
    "ft": 20,
    "tz": 107
   },
-  "image": "/parts/maker/case-hyte-y70.webp"
+  "image": "/parts/maker/case-hyte-y70-taro-milk.webp"
  },
  {
   "category": "case",
@@ -7350,7 +7357,8 @@
    },
    "ft": 20,
    "tz": 107
-  }
+  },
+  "image": "/parts/maker/case-hyte-y70-strawberry-milk.webp"
  },
  {
   "category": "case",
@@ -7525,7 +7533,8 @@
    },
    "ft": 20,
    "tz": 107
-  }
+  },
+  "image": "/parts/maker/case-hyte-y70-blueberry-milk.webp"
  },
  {
   "category": "case",
@@ -7646,7 +7655,8 @@
    "ft": 24,
    "tz": 21,
    "rx": 4
-  }
+  },
+  "image": "/parts/maker/case-asus-prime-ap201.webp"
  },
  {
   "category": "case",
@@ -7767,7 +7777,8 @@
    "ft": 24,
    "tz": 21,
    "rx": 4
-  }
+  },
+  "image": "/parts/maker/case-asus-prime-ap201-white.webp"
  },
  {
   "category": "case",
@@ -8787,7 +8798,8 @@
    "rx": 16,
    "sh": 387,
    "sx": 260
-  }
+  },
+  "image": "/parts/maker/case-phanteks-nv5-mkii-white.webp"
  },
  {
   "category": "case",
@@ -10628,7 +10640,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-antec-c5-argb-white.webp"
  },
  {
   "category": "case",
@@ -14062,7 +14075,7 @@
     "ref": "maker product page photos"
    }
   },
-  "image": "/parts/maker/case-phanteks-eclipse-g400a.webp"
+  "image": "/parts/maker/case-phanteks-eclipse-g400a-white.webp"
  },
  {
   "category": "case",
@@ -17525,7 +17538,7 @@
     "ref": "maker product page photos"
    }
   },
-  "image": "/parts/maker/case-lian-li-o11-dynamic-evo-xl.webp"
+  "image": "/parts/maker/case-lian-li-o11-dynamic-evo-xl-white.webp"
  },
  {
   "category": "case",
@@ -18197,7 +18210,7 @@
     "ref": "maker product page photos"
    }
   },
-  "image": "/parts/maker/case-nzxt-h5-flow-rgb-2024.webp"
+  "image": "/parts/maker/case-nzxt-h5-flow-rgb-2024-white.webp"
  },
  {
   "category": "case",
@@ -23163,7 +23176,7 @@
    "l3": 16,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/cpu-amd-ryzen-5-8400f.webp"
  },
  {
   "category": "cpu",
@@ -23225,7 +23238,7 @@
    "l3": 16,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/cpu-amd-ryzen-7-8700f.webp"
  },
  {
   "category": "cpu",
@@ -24548,7 +24561,7 @@
    "l3": 8,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/cpu-amd-ryzen-3-8300g.webp"
  },
  {
   "category": "cpu",
@@ -24611,7 +24624,7 @@
    "l3": 96,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/cpu-amd-ryzen-5-5500x3d.webp"
  },
  {
   "category": "cpu",
@@ -24744,7 +24757,8 @@
     "col": "black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-noctua-nh-l9a-am5-chromax-black.webp"
  },
  {
   "category": "cool",
@@ -24990,7 +25004,8 @@
     "w": 74.7,
     "h": 56
    }
-  }
+  },
+  "image": "/parts/maker/cool-nzxt-kraken-360.webp"
  },
  {
   "category": "cool",
@@ -25204,7 +25219,7 @@
   "brand": "ID-Cooling",
   "type": "Air",
   "samplePriceCents": null,
-  "makerUrl": "https://www.idcooling.com/product/detail?id=187&name=SE-214-XT",
+  "makerUrl": "https://www.idcooling.com/product/detail?id=271&name=SE-214-XT",
   "specs": {
    "h": 154,
    "tdp": 180,
@@ -25222,7 +25237,8 @@
     "col": "alu-black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-id-cooling-se-214-xt.webp"
  },
  {
   "category": "cool",
@@ -25277,7 +25293,8 @@
     "col": "black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-cooler-master-hyper-212-black.webp"
  },
  {
   "category": "cool",
@@ -25400,7 +25417,8 @@
    ],
    "t": 27,
    "fin": "white"
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-360-white.webp"
  },
  {
   "category": "cool",
@@ -25479,7 +25497,8 @@
     "col": "black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-noctua-nh-u12a-chromax-black.webp"
  },
  {
   "category": "cool",
@@ -25562,7 +25581,8 @@
     "col": "black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-noctua-nh-u9s-chromax-black.webp"
  },
  {
   "category": "cool",
@@ -25976,7 +25996,8 @@
     "col": "black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-noctua-nh-d15s-chromax-black.webp"
  },
  {
   "category": "cool",
@@ -26044,7 +26065,8 @@
    ],
    "t": 27,
    "fin": "white"
-  }
+  },
+  "image": "/parts/maker/cool-thermalright-aqua-elite-360-v3-white.webp"
  },
  {
   "category": "cool",
@@ -26475,7 +26497,8 @@
     "col": "black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-noctua-nh-d12l-chromax-black.webp"
  },
  {
   "category": "cool",
@@ -26634,7 +26657,8 @@
     "fc": "white",
     "scr": 1
    }
-  }
+  },
+  "image": "/parts/maker/cool-thermalright-royal-pretor-130-digital-white.webp"
  },
  {
   "category": "cool",
@@ -26898,7 +26922,8 @@
     "col": "black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-noctua-nh-u12s-chromax-black.webp"
  },
  {
   "category": "cool",
@@ -26949,7 +26974,8 @@
     "col": "black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-noctua-nh-l9i-17xx-chromax-black.webp"
  },
  {
   "category": "cool",
@@ -27101,7 +27127,8 @@
    ],
    "t": 27,
    "fin": "white"
-  }
+  },
+  "image": "/parts/maker/cool-thermalright-aqua-elite-240-v3-white.webp"
  },
  {
   "category": "cool",
@@ -27393,7 +27420,8 @@
     "col": "black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-noctua-nh-d15-chromax-black.webp"
  },
  {
   "category": "cool",
@@ -27562,7 +27590,8 @@
     "fc": "white",
     "scr": 1
    }
-  }
+  },
+  "image": "/parts/maker/cool-thermalright-peerless-assassin-120-digital-white.webp"
  },
  {
   "category": "cool",
@@ -27873,7 +27902,8 @@
    ],
    "t": 27,
    "fin": "white"
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-360-sl-inf-white.webp"
  },
  {
   "category": "cool",
@@ -27922,7 +27952,8 @@
     "col": "alu-black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-id-cooling-frozn-a620-pro-se.webp"
  },
  {
   "category": "cool",
@@ -27950,7 +27981,8 @@
     "col": "alu-black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-scythe-fuma-3.webp"
  },
  {
   "category": "cool",
@@ -30532,7 +30564,8 @@
    "speed": 6000,
    "cas": 34,
    "ht": 44.5
-  }
+  },
+  "image": "/parts/maker/ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34.webp"
  },
  {
   "category": "gpu",
@@ -30621,7 +30654,8 @@
    "th": 61.6,
    "h": 120.25,
    "fans": 3
-  }
+  },
+  "image": "/parts/commons/sapphire-pulse-rx-9070-xt.webp"
  },
  {
   "category": "gpu",
@@ -30756,7 +30790,7 @@
    "h": 126,
    "fans": 2
   },
-  "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-ti-8g-ventus-2x-oc-plus.webp"
+  "image": "/parts/maker/gpu-msi-geforce-rtx-5060-ti-8g-ventus-2x-oc-plus.webp"
  },
  {
   "category": "gpu",
@@ -30915,7 +30949,7 @@
    "fans": 3,
    "led": "rgb"
   },
-  "image": "/parts/icecat/gpu-msi-geforce-rtx-5090-32g-suprim-soc.webp"
+  "image": "/parts/maker/gpu-msi-geforce-rtx-5090-32g-suprim-soc.webp"
  },
  {
   "category": "gpu",
@@ -31266,7 +31300,8 @@
    "h": 115,
    "fans": 2,
    "led": "white"
-  }
+  },
+  "image": "/parts/maker/gpu-intel-arc-b580-limited-edition.webp"
  },
  {
   "category": "gpu",
@@ -31816,7 +31851,8 @@
    "th": 41.6,
    "h": 120.25,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-amp.webp"
  },
  {
   "category": "gpu",
@@ -31837,7 +31873,8 @@
    "th": 41.6,
    "h": 120.25,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition.webp"
  },
  {
   "category": "gpu",
@@ -31858,7 +31895,8 @@
    "th": 41.6,
    "h": 120.25,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition.webp"
  },
  {
   "category": "gpu",
@@ -31879,7 +31917,8 @@
    "th": 40.6,
    "h": 120.1,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5070-twin-edge-oc.webp"
  },
  {
   "category": "gpu",
@@ -31900,7 +31939,8 @@
    "th": 41.6,
    "h": 115.8,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5070-solid-oc.webp"
  },
  {
   "category": "gpu",
@@ -31924,7 +31964,8 @@
    "notes": [
     "Also sold as GAMING GeForce RTX 5070 Ti SOLID SFF OC (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5070-ti-solid-sff.webp"
  },
  {
   "category": "gpu",
@@ -32454,7 +32495,8 @@
    "th": 41.6,
    "h": 120.25,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5050-twin-edge-oc.webp"
  },
  {
   "category": "gpu",
@@ -32475,7 +32517,8 @@
    "th": 55.7,
    "h": 115.8,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5080-solid-core-oc.webp"
  },
  {
   "category": "gpu",
@@ -32853,7 +32896,7 @@
     "Also sold as GeForce RTX 5080 16G Ventus 3X OC (same size and specs; factory overclock differs)."
    ]
   },
-  "image": "/parts/maker/gpu-msi-geforce-rtx-5080-16g-ventus-3x.webp"
+  "image": "/parts/maker/gpu-msi-geforce-rtx-5080-16g-ventus-3x-white.webp"
  },
  {
   "category": "gpu",
@@ -33526,7 +33569,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-sk-hynix-platinum-p41-2tb.webp"
  },
  {
   "category": "stor",
@@ -34043,7 +34087,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-sk-hynix-platinum-p41-1tb.webp"
  },
  {
   "category": "stor",
@@ -34138,7 +34183,8 @@
    "cap": "12TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/maker/stor-seagate-barracuda-12tb.webp"
  },
  {
   "category": "stor",
@@ -34955,7 +35001,8 @@
    "w": 650,
    "len": 140,
    "eff": "Bronze"
-  }
+  },
+  "image": "/parts/maker/psu-thermaltake-smart-bx1-650w.webp"
  },
  {
   "category": "psu",
@@ -35501,7 +35548,8 @@
    "notes": [
     "30 D-RGB LEDs in a lighting ring round the frame, seen from every side; seven blades."
    ]
-  }
+  },
+  "image": "/parts/maker/fan-phanteks-d30-120.webp"
  },
  {
   "category": "fan",
@@ -35522,7 +35570,8 @@
    "notes": [
     "30 D-RGB LEDs in a lighting ring round the frame, seen from every side; seven blades."
    ]
-  }
+  },
+  "image": "/parts/maker/fan-phanteks-d30-120-white.webp"
  },
  {
   "category": "fan",
@@ -36645,7 +36694,7 @@
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
-  "image": "/parts/maker/fan-lian-li-uni-fan-tl-lcd-120-3-pack.webp",
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl-lcd-120-3-pack-white.webp",
   "makerUrl": "https://lian-li.com/product/uni-fan-tl-lcd/",
   "specs": {
    "size": 120,
@@ -36690,7 +36739,7 @@
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
-  "image": "/parts/maker/fan-lian-li-uni-fan-tl-lcd-120.webp",
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl-lcd-120-white.webp",
   "makerUrl": "https://lian-li.com/product/uni-fan-tl-lcd/",
   "specs": {
    "size": 120,
@@ -36734,7 +36783,7 @@
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
-  "image": "/parts/maker/fan-lian-li-uni-fan-p28-120.webp",
+  "image": "/parts/maker/fan-lian-li-uni-fan-p28-120-white.webp",
   "makerUrl": "https://lian-li.com/product/uni-fan-p28/",
   "specs": {
    "size": 120,
@@ -36777,7 +36826,7 @@
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
-  "image": "/parts/maker/fan-lian-li-uni-fan-p28-120-3-pack.webp",
+  "image": "/parts/maker/fan-lian-li-uni-fan-p28-120-3-pack-white.webp",
   "makerUrl": "https://lian-li.com/product/uni-fan-p28/",
   "specs": {
    "size": 120,
@@ -36881,7 +36930,7 @@
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
-  "image": "/parts/maker/fan-lian-li-uni-fan-tl-120-wireless-3-pack.webp",
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl-120-wireless-3-pack-white.webp",
   "makerUrl": "https://lian-li.com/product/uni-fan-tl-wireless/",
   "specs": {
    "size": 120,
@@ -36926,7 +36975,7 @@
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
-  "image": "/parts/maker/fan-lian-li-uni-fan-tl120-lcd-wireless-3-pack.webp",
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl120-lcd-wireless-3-pack-white.webp",
   "makerUrl": "https://lian-li.com/product/uni-fan-tl-wireless/",
   "specs": {
    "size": 120,
@@ -39464,7 +39513,8 @@
     "ref": "maker product page photos"
    },
    "tz": 39
-  }
+  },
+  "image": "/parts/maker/case-hyte-y40.webp"
  },
  {
   "category": "case",
@@ -39635,7 +39685,7 @@
    },
    "tz": 39
   },
-  "image": "/parts/maker/case-hyte-y40.webp"
+  "image": "/parts/maker/case-hyte-y40-snow-white.webp"
  },
  {
   "category": "case",
@@ -39805,7 +39855,8 @@
     "ref": "maker product page photos"
    },
    "tz": 39
-  }
+  },
+  "image": "/parts/maker/case-hyte-y40-red.webp"
  },
  {
   "category": "case",
@@ -40462,7 +40513,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-phanteks-nv7-white.webp"
  },
  {
   "category": "case",
@@ -41070,7 +41122,7 @@
     "ref": "maker product page photos; glass front, side and top"
    }
   },
-  "image": "/parts/maker/case-nzxt-h9-elite.webp"
+  "image": "/parts/maker/case-nzxt-h9-elite-white.webp"
  },
  {
   "category": "case",
@@ -41715,7 +41767,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-antec-flux-pro-white.webp"
  },
  {
   "category": "case",
@@ -42190,7 +42243,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-asus-tuf-gaming-gt502.webp"
  },
  {
   "category": "case",
@@ -42327,7 +42381,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-asus-tuf-gaming-gt502-white.webp"
  },
  {
   "category": "case",
@@ -43531,7 +43586,8 @@
     "led": "edges",
     "ref": "PC Gamer review: glass on three sides, fans hidden under the top"
    }
-  }
+  },
+  "image": "/parts/maker/case-phanteks-evolv-x2-white.webp"
  },
  {
   "category": "case",
@@ -44183,7 +44239,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-montech-king-65-pro-white.webp"
  },
  {
   "category": "case",
@@ -44512,7 +44569,7 @@
     "ref": "maker product page photos"
    }
   },
-  "image": "/parts/maker/case-nzxt-h9-flow-2023.webp"
+  "image": "/parts/maker/case-nzxt-h9-flow-2023-white.webp"
  },
  {
   "category": "case",
@@ -45353,7 +45410,8 @@
     "ref": "maker product page photos",
     "fold": 1
    }
-  }
+  },
+  "image": "/parts/maker/case-cooler-master-td500-mesh-v2-white.webp"
  },
  {
   "category": "case",
