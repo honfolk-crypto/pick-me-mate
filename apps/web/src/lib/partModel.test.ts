@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { boardSize, colourBase, type FormFactor, type Part } from '@pcbuilder/shared';
 import { IN_3D } from './cadList';
+import { CPU_SOCKETS } from './cpuLooks';
 import { m2LineFor } from './m2LookList';
 
 // The models paint a few textures on canvases; tests run without a DOM, so give them a canvas that draws nothing.
@@ -74,6 +75,13 @@ describe('a part on its own in 3D', () => {
       const [w, h] = shape === '3.5' ? size(p).slice(0, 2).reverse() as [number, number] : size(p);
       expect(Math.abs(w - l), `${p.slug} length`).toBeLessThan(1.5);
       expect(Math.abs(h - wd), `${p.slug} width`).toBeLessThan(1);
+    }
+  });
+
+  it('every CPU has its socket\'s own body, and a name its lid can print', () => {
+    for (const p of of('cpu')) {
+      expect(CPU_SOCKETS, p.slug).toContain(p.specs.sk);
+      expect(p.name, p.slug).toMatch(p.specs.sk === 'LGA1851' ? /^Core Ultra \d \d/ : p.specs.sk === 'LGA1700' ? /^Core i\d-\d/ : /^Ryzen \d \d/);
     }
   });
 

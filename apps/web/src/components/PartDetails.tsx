@@ -181,7 +181,9 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                   <div><span className="tag model">3D look</span> Drawn as the real drive, from photos of one in the same line. Hard drives look plainer than the maker's picture: a steel lid with a paper label. Codes and small print are stand-ins.</div>
                 ) : part.category === 'stor' && m2LineFor(part.slug) ? (
                   <div><span className="tag model">3D look</span> Drawn as the real drive with its own label, from pictures of it. Small parts on the board, codes and fine print are stand-ins.</div>
-                ) : part.category === 'cpu' || part.category === 'stor' ? (
+                ) : part.category === 'cpu' ? (
+                  <div><span className="tag model">3D look</span> Drawn as the real processor for its socket, measured from photos: lid, board, contacts and printing. Batch and square codes are stand-ins.</div>
+                ) : part.category === 'stor' ? (
                   <div className="hint">Drawn to size in a typical shape, with its name in plain type instead of the maker's own label.</div>
                 ) : (
                   <div><span className="tag nomodel">No model</span> {part.category === 'case' ? 'Drawn to scale from its measurements, without the maker\'s detailed model.' : 'Drawn from simple shapes at its real size. No detailed model yet.'}</div>
