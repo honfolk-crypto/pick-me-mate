@@ -17,7 +17,7 @@ import re
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 OUT = os.path.join(ROOT, 'apps/web/src/lib/moboLayouts.json')
@@ -31,10 +31,78 @@ r1 = lambda v: round(float(v), 1)
 pts = lambda p: [[r1(x), r1(y)] for x, y in p]
 
 
+def margin(d):
+    """Room round the board in its photo, mm."""
+    return 40 if d.get('photoWide') else 8
+
+
+def right_edge(img, d, w, h):
+    """Many boards step in on the right for the SATA ports. The board's right edge as x, y points, or None if straight."""
+    a = np.asarray(img).min(axis=2)
+    top = left = margin(d) * 4
+    ins = []
+    for y in range(int(h)):
+        # White background, unbroken from the board's nominal edge inwards.
+        row = a[top + y * 4 + 2, left + int(w * 4) - 160:left + int(w * 4) - 2][::-1]
+        stop = np.argmax(row < 250) if (row < 250).any() else 0
+        ins.append(stop / 4)
+    ins = np.array([np.median(ins[max(0, i - 2):i + 3]) for i in range(len(ins))])
+    if ins[8:-8].max() < 3:
+        return None
+    ins[:8], ins[-8:] = ins[8], ins[-9]
+    ins[ins < 1.2] = 0
+
+    def simplify(i, j):
+        t = np.linspace(ins[i], ins[j], j - i + 1)
+        d = np.abs(ins[i:j + 1] - t)
+        k = int(d.argmax())
+        return [i, j] if d[k] < 1 else simplify(i, i + k)[:-1] + simplify(i + k, j)
+
+    return [[r1(w - ins[i]), float(h if i == len(ins) - 1 else i)] for i in simplify(0, len(ins) - 1)]
+
+
+def fill_background(img, d, board, w, h):
+    """Paints the white behind the board in the board's colour, so no white rim shows on parts at its edge."""
+    a = np.asarray(img).copy()
+    white = Image.fromarray(((a.min(axis=2) >= 248) * 255).astype('uint8'))
+    k = board['k']
+    sx, sy = board.get('shift', (0, 0))
+    draw = ImageDraw.Draw(white)
+    m = margin(d)
+    for c in d['covers']:
+        s = 1 / (1 - k * c['h'])
+        at = [(((x - w / 2) * s + w / 2 + sx * c['h'] + m) * 4, ((y - h / 2) * s + h / 2 + sy * c['h'] + m) * 4) for x, y in c['poly']]
+        draw.polygon(at, fill=0, outline=0)
+    W, H = white.size
+    # From every white spot on the picture's rim.
+    for x, y in [(x, y) for x in range(0, W, 12) for y in (0, H - 1)] + [(x, y) for y in range(0, H, 12) for x in (0, W - 1)]:
+        if white.getpixel((x, y)) == 255:
+            ImageDraw.floodfill(white, (x, y), 128)
+    bg = np.asarray(white) == 128
+    for _ in range(2):
+        g = bg.copy()
+        g[1:] |= bg[:-1]
+        g[:-1] |= bg[1:]
+        g[:, 1:] |= bg[:, :-1]
+        g[:, :-1] |= bg[:, 1:]
+        bg = g
+    a[bg] = [int(board['pcb'][i:i + 2], 16) for i in (1, 3, 5)]
+    return Image.fromarray(a)
+
+
 def cover_colour(c, colour):
-    xs, ys = [p[0] for p in c['poly']], [p[1] for p in c['poly']]
-    dx, dy = (max(xs) - min(xs)) / 6, (max(ys) - min(ys)) / 6
-    return colour(min(xs) + dx, min(ys) + dy, max(xs) - dx, max(ys) - dy, c['h'], 0.9)
+    """The colour near a cover's own edge (its middle may hold a lit logo), with most of any tint taken out."""
+    q = c['poly']
+    mx, my = sum(p[0] for p in q) / len(q), sum(p[1] for p in q) / len(q)
+    seen = []
+    for (x0, y0), (x1, y1) in zip(q, q[1:] + q[:1]):
+        for t in (0.25, 0.5, 0.75):
+            x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+            x, y = x + (mx - x) * 0.12, y + (my - y) * 0.12
+            seen.append(colour(x - 1, y - 1, x + 1, y + 1, c['h'], 0.9))
+    r, g, b = np.median([[int(v[i:i + 2], 16) for i in (1, 3, 5)] for v in seen], axis=0)
+    grey = (r + g + b) / 3
+    return '#' + ''.join(f'{int(grey + (v - grey) * 0.35):02x}' for v in (r, g, b))
 
 
 def outline(o):
@@ -46,9 +114,10 @@ def reader(img, d, w, h):
     a = np.asarray(img)
     k = d.get('perspectiveRemoved') or 0
     sx, sy = d.get('photoShiftPerMm') or (0, 0)
+    m = margin(d)
 
     def colour(x0, y0, x1, y1, z, dark=0.8):
-        at = lambda x, y: (int(((x - w / 2) / (1 - k * z) + w / 2 + sx * z + 8) * 4), int(((y - h / 2) / (1 - k * z) + h / 2 + sy * z + 8) * 4))
+        at = lambda x, y: (int(((x - w / 2) / (1 - k * z) + w / 2 + sx * z + m) * 4), int(((y - h / 2) / (1 - k * z) + h / 2 + sy * z + m) * 4))
         (u0, v0), (u1, v1) = at(x0, y0), at(x1, y1)
         q = a[max(0, v0):max(0, v1) + 1, max(0, u0):max(0, u1) + 1].reshape(-1, 3)
         return '#' + ''.join(f'{int(v * dark):02x}' for v in np.median(q, axis=0)) if len(q) else '#17181b'
@@ -58,6 +127,8 @@ def reader(img, d, w, h):
 
 def compact(d, w, h, img):
     colour = reader(img, d, w, h)
+    edge = right_edge(img, d, w, h)
+    edge_at = lambda y: float(np.interp(y, [p[1] for p in edge], [p[0] for p in edge])) if edge else w
     covers = []
     for c in d['covers']:
         q = {'k': KIND.get(c['kind'], 'other'), 'p': pts(c['poly']), 'h': r1(c['h']), 'c': cover_colour(c, colour)}
@@ -85,7 +156,7 @@ def compact(d, w, h, img):
         elif 'bottom' in s.get('side', ''):
             boxes.append([s['x'], s['y'], sw or 16 * ((s['n'] + 1) // 2), h - s['y'], 14 if s['n'] > 1 else 7])
         else:
-            boxes.append([s['x'], s['y'], w + 0.5 - s['x'], sh or 16 * ((s['n'] + 1) // 2), 14 if s['n'] > 1 else 7])
+            boxes.append([s['x'], s['y'], max(6, edge_at(s['y'] + 8) + 0.5 - s['x']), sh or 16 * ((s['n'] + 1) // 2), 14 if s['n'] > 1 else 7])
     for q in d.get('headers') or []:
         z = next((z for k, z in HEADER_Z if k in q['t'].lower()), 7)
         boxes.append([q['x'], q['y'], q['w'], q['h'], z])
@@ -105,8 +176,12 @@ def compact(d, w, h, img):
         'dimmC': colour(min(d['dimm']), d['dimmY'][0] + 9, max(d['dimm']), d['dimmY'][1] - 9, 4),
         'slots': [{'y': r1(s['y']), 'x': r1(s['x0']), 's': s['size'], **({'a': 1} if s.get('armour') else {'c': colour(s['x0'] + 2, s['y'] - 3, s['x0'] + 22, s['y'] + 3, 11)})} for s in d['slots']],
         'boxes': [[*(r1(v) for v in b), colour(b[0] + 0.8, b[1] + 0.8, b[0] + b[2] - 0.8, b[1] + b[3] - 0.8, b[4])] for b in boxes],
-        'rounds': [[r1(v) for v in b] for b in rounds if not under(b[0], b[1])],
+        'rounds': [[*(r1(v) for v in b), colour(b[0] - 2, b[1] - 2, b[0] + 2, b[1] + 2, b[3], 0.9)] for b in rounds if not under(b[0], b[1])],
     }
+    if margin(d) != 8:
+        out['m'] = margin(d)
+    if edge:
+        out['edge'] = edge
     if d.get('photoShiftPerMm'):
         out['shift'] = [round(v, 4) for v in d['photoShiftPerMm']]
     if d.get('io'):
@@ -152,14 +227,14 @@ def main(src):
             d = {**read(twin), **d}
         w, h = SIZE[part['specs']['ff']]
         photo = (d.get('photo') or f'photos/{slug}/top.jpg').split('/')[1]
-        img = Image.open(os.path.join(src, 'photos', photo, 'top.jpg')).convert('RGB')
+        img = Image.open(os.path.join(src, 'photos', photo, 'top-wide.jpg' if d.get('photoWide') else 'top.jpg')).convert('RGB')
         old[slug] = compact(d, w, h, img)
         set_specs(slug, old[slug], part['specs'])
         if photo != slug:
             old[slug]['photo'] = photo
         to = os.path.join(PHOTOS, photo + '.webp')
         if not os.path.exists(to):
-            img.save(to, quality=74, method=5)
+            fill_background(img, d, old[slug], w, h).save(to, quality=74, method=5)
     lines = ',\n'.join(f'{json.dumps(k)}:{json.dumps(old[k], separators=(",", ":"))}' for k in sorted(old))
     open(OUT, 'w').write('{\n' + lines + '\n}\n')
     print(f'{len(old)} of {len(boards)} boards measured; missing:', *[s for s in boards if s not in old])

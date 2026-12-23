@@ -25,7 +25,7 @@ export interface TracedInput {
   ssd: boolean;
 }
 
-/** Room round the board in the photo, mm. */
+/** Room round the board in the photo, mm (layouts can say otherwise). */
 const MARGIN = 8;
 export const SLOT_LEN = { 16: 89, 4: 39, 1: 25 } as const;
 
@@ -50,8 +50,11 @@ const PORTS: [RegExp, { d: number; z: number; c?: string }][] = [
   [/button|bios|cmos|flash/i, { d: 8, z: 7, c: '#1b1c20' }],
 ];
 
-/** The photo in black and white with its darks pushed down, so a lit logo keeps its drawing in any colour. */
-function greyCopy(img: HTMLImageElement): HTMLCanvasElement {
+/**
+ * The photo in black and white with its darks pushed down, so a lit logo keeps its drawing in any colour. Plain white
+ * (a white cover round the logo) is left see-through.
+ */
+function litCopy(img: HTMLImageElement): HTMLCanvasElement {
   const cv = document.createElement('canvas');
   cv.width = Math.round(img.naturalWidth / 2);
   cv.height = Math.round(img.naturalHeight / 2);
@@ -61,7 +64,9 @@ function greyCopy(img: HTMLImageElement): HTMLCanvasElement {
   const d = g.getImageData(0, 0, cv.width, cv.height);
   for (let i = 0; i < d.data.length; i += 4) {
     const v = Math.max(d.data[i]!, d.data[i + 1]!, d.data[i + 2]!) / 255;
+    const sat = v ? 1 - Math.min(d.data[i]!, d.data[i + 1]!, d.data[i + 2]!) / 255 / v : 0;
     d.data[i] = d.data[i + 1] = d.data[i + 2] = 255 * v * v;
+    d.data[i + 3] = 255 * (1 - THREE.MathUtils.smoothstep(v, 0.55, 0.8) * (1 - THREE.MathUtils.smoothstep(sat, 0.1, 0.35)));
   }
   g.putImageData(d, 0, 0);
   return cv;
@@ -75,7 +80,8 @@ function boardFace(img: HTMLImageElement, L: MoboLayout, w: number, h: number): 
   const g = cv.getContext('2d');
   if (!g) return cv;
   g.drawImage(img, 0, 0);
-  const px = cv.width / (w + MARGIN * 2);
+  const M = L.m ?? MARGIN;
+  const px = cv.width / (w + M * 2);
   g.fillStyle = g.strokeStyle = L.pcb;
   g.lineWidth = 1.5 * px;
   g.lineJoin = 'round';
@@ -85,7 +91,7 @@ function boardFace(img: HTMLImageElement, L: MoboLayout, w: number, h: number): 
       const s = 1 / (1 - (L.k * z * i) / 4);
       const [kx, ky] = [((L.shift?.[0] ?? 0) * z * i) / 4, ((L.shift?.[1] ?? 0) * z * i) / 4];
       g.beginPath();
-      for (const [x, y] of p) g.lineTo(((x - w / 2) * s + w / 2 + kx + MARGIN) * px, ((y - h / 2) * s + h / 2 + ky + MARGIN) * px);
+      for (const [x, y] of p) g.lineTo(((x - w / 2) * s + w / 2 + kx + M) * px, ((y - h / 2) * s + h / 2 + ky + M) * px);
       g.closePath();
       g.fill();
       g.stroke();
@@ -99,6 +105,7 @@ function boardFace(img: HTMLImageElement, L: MoboLayout, w: number, h: number): 
 export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
   const L = c.layout;
   const { w, h } = c;
+  const M = L.m ?? MARGIN;
   const group = new THREE.Group();
   const tall: { x0: number; x1: number; y0: number; y1: number; z: number }[] = [];
   const plain = new Map<string, THREE.MeshStandardMaterial>();
@@ -141,8 +148,8 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
     const s = 1 / (1 - L.k * z);
     const [kx, ky] = [(L.shift?.[0] ?? 0) * z, (L.shift?.[1] ?? 0) * z];
     for (let i = 0; i < pos.count; i++) {
-      uv[i * 2] = ((pos.getX(i) - w / 2) * s + w / 2 + kx + MARGIN) / (w + MARGIN * 2);
-      uv[i * 2 + 1] = 1 - ((-pos.getY(i) - h / 2) * s + h / 2 + ky + MARGIN) / (h + MARGIN * 2);
+      uv[i * 2] = ((pos.getX(i) - w / 2) * s + w / 2 + kx + M) / (w + M * 2);
+      uv[i * 2 + 1] = 1 - ((-pos.getY(i) - h / 2) * s + h / 2 + ky + M) / (h + M * 2);
     }
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     return g;
@@ -198,15 +205,19 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
   };
 
   // ----- circuit board -----
-  const pcb = new THREE.BoxGeometry(w, h, 2);
-  pcb.translate(w / 2, -h / 2, -1);
+  const outline: Pt[] = [[0, 0], ...(L.edge ?? [[w, 0], [w, h]]), [0, h]];
+  const pcb = new THREE.ExtrudeGeometry(new THREE.Shape(outline.map(([x, y]) => new THREE.Vector2(x, -y))), { depth: 2, bevelEnabled: false });
+  pcb.translate(0, 0, -2);
   const board = new THREE.Mesh(reg.geo(wear(pcb, 0)), c.photo ? reg.mat({ map: picture(boardFace(c.photo, L, w, h)), metalness: 0, roughness: 0.6 }) : skin(L.pcb));
   board.receiveShadow = true;
   group.add(board);
 
   // ----- heatsinks and covers -----
   const lit = reg.light() as THREE.MeshStandardMaterial;
-  if (c.photo) lit.emissiveMap = picture(greyCopy(c.photo));
+  if (c.photo) {
+    lit.transparent = true;
+    lit.emissiveMap = lit.map = picture(litCopy(c.photo));
+  }
   for (const v of L.covers) {
     // Kept to the board: a real I/O cover reaches a few mm past its edge, into the case's rear opening.
     const own = v.p.map(([x, y]) => [Math.max(0, x), Math.max(0, y)] as Pt);
@@ -267,7 +278,7 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
 
   // ----- plugs, headers, chokes, capacitors -----
   for (const [x, y, a, b, z, col] of L.boxes) box(Math.max(0, x), Math.min(w + 0.5, x + a), Math.max(0, y), Math.min(h, y + b), 0, z, col);
-  for (const [x, y, r, z] of L.rounds) round(x, y, r, z, steel);
+  for (const [x, y, r, z, col] of L.rounds) round(x, y, r, z, col);
 
   if (c.ssd && L.ssd) {
     const [x, y] = L.ssd;

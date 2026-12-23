@@ -53,7 +53,11 @@ export interface MoboLayout {
   k: number;
   /** On photos taken from an angle: how far things lean, in mm per mm of height. */
   shift?: Pt;
+  /** Room round the board in its photo, mm, when it isn't 8. */
+  m?: number;
   pcb: string;
+  /** The board's right-hand edge from top to bottom, where it steps in (often at the SATA ports). */
+  edge?: Pt[];
   covers: MoboCover[];
   socket: Pt;
   /** Centre line of each memory slot, and where they start and end. */
@@ -64,7 +68,7 @@ export interface MoboLayout {
   /** Plugs, headers, ports and chips: a box and its height. */
   boxes: [...Box, z: number, colour: string][];
   /** Round parts (capacitors, the battery): centre, radius, height. */
-  rounds: [x: number, y: number, r: number, z: number][];
+  rounds: [x: number, y: number, r: number, z: number, colour: string][];
   ports?: MoboPort[];
   /** The first M.2 slot, when it has no cover: where a drive starts and its middle line. */
   ssd?: Pt;
