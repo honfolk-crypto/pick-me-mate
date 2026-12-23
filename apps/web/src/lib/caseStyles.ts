@@ -5,48 +5,9 @@
 import * as THREE from 'three';
 import type { CaseLookId } from './caseLookList';
 import { CaseKit, type CaseMats, type CaseRegistry, type Face, type Hole, type Pattern, type Rect } from './caseKit';
-import { back, feet, frame, glassPanel, ports, shroud, thumb, tray, type BackSpec, type CaseLayout, type FootSpec, type Port, type ShroudSpec, type TraySpec } from './caseParts';
-
-export interface CaseOptions {
-  white: boolean;
-  /** Which side panel is on the glass side. */
-  side: 'glass' | 'mesh' | 'solid';
-  /** Whether a fan position (its id) has any fans switched on, for panels that change with it. */
-  fans: (zone: string) => boolean;
-  /** Built-in lighting, made only where the case has it. */
-  light: () => THREE.Material;
-}
-type Draw = (k: CaseKit, L: CaseLayout, o: CaseOptions) => void;
-interface CaseStyle {
-  back: BackSpec;
-  /** Left out where the feet are drawn with the bottom. */
-  feet?: FootSpec;
-  /** The maker's accent colour (USB tongues, tabs). */
-  accent?: string;
-  /** Colour of the inside, where every version has the same one. */
-  inner?: string;
-  /** 1 where coloured versions keep a black frame, back and inside (Y60). */
-  twoTone?: 1;
-  /** Where the tray ends, when it stops short of the front. */
-  trayEnd?: number;
-  tray: TraySpec;
-  shroud?: ShroudSpec;
-  /** Where the front panel starts (mm from the back): the tray and shroud end there. */
-  front1: number;
-  front: Draw;
-  /** Extra details inside. */
-  inside?: Draw;
-  /** Hidden when looking straight down, so the parts show. */
-  top: Draw;
-  bottom: Draw;
-  /** Both side panels. */
-  sides: Draw;
-}
-
-/** Points given from the glass side, as case-frame depth (from the far side panel). */
-const across = (k: CaseKit, w: number) => k.W - w;
-/** The steel frame seen behind a side panel: its opening [from the back, from the top, ..]. */
-const sideFrame = (k: CaseKit, x1: number, open: Rect, rad = 3) => k.plate('side', [k.rx, 0, x1, k.floor], -6, -4.6, k.m.inner, [{ r: open, rad }]);
+import { back, feet, frame, glassPanel, ports, shroud, thumb, tray, type CaseLayout, type Port } from './caseParts';
+import { across, sideFrame, type CaseOptions, type CaseStyle, type Draw } from './caseStyle';
+import { FRACTAL } from './caseFractal';
 
 /** Corsair's sails, h mm tall, centred on (u, v). */
 function sails(k: CaseKit, f: Face, u: number, v: number, h: number, d: number) {
@@ -368,6 +329,7 @@ function pureBase501(dx: boolean): CaseStyle {
 }
 
 const STYLES: Record<CaseLookId, CaseStyle> = {
+  ...FRACTAL,
   'lancool-216': {
     front1: 438,
     back: {
@@ -3328,7 +3290,8 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   let cover: THREE.Group | null = null;
   if (L.shroud && s.shroud) {
     cover = new THREE.Group();
-    shroud(k, L, s.shroud, cover);
+    const open = !s.shroudTo || o.rad === 'front' || o.rad === 'bottom';
+    shroud(k, open ? L : { ...L, shroud: { ...L.shroud, x1: s.shroudTo![0], side: s.shroudTo![1] } }, s.shroud, cover);
   }
   s.front(k, L, o);
   s.sides(k, L, o);

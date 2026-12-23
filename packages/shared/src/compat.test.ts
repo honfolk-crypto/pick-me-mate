@@ -451,7 +451,12 @@ describe('a card against the shroud below it and the cooler above it', () => {
   it('says when a very thick card in the second slot reaches a low shroud, and that the case is not measured', () => {
     const pop = by('case-fractal-design-pop-mini-air-rgb');
     const second = by('mobo-msi-pro-b650m-a-wifi');
-    expect(says({ case: pop, mobo: second, gpu: astral }, 'power supply shroud')[0]?.message).toContain("Check with the case's maker");
+    // This case has since been measured; the same case without its floor height counts as not measured.
+    const { ft: _floor, ...unmeasured } = pop.specs as Record<string, unknown>;
+    expect(says({ case: { ...pop, specs: unmeasured }, mobo: second, gpu: astral }, 'power supply shroud')[0]?.message).toContain("Check with the case's maker");
+    const known = says({ case: pop, mobo: second, gpu: astral }, 'power supply shroud');
+    expect(known.length).toBe(1);
+    expect(known[0]!.message).not.toContain("Check with the case's maker");
     expect(says({ case: pop, mobo: by('mobo-gigabyte-b650m-gaming-x-ax'), gpu: astral }, 'power supply shroud')).toEqual([]);
     expect(says({ case: pop, mobo: second, gpu: by('gpu-sapphire-pulse-radeon-rx-9060-xt-16gb') }, 'power supply shroud')).toEqual([]);
   });

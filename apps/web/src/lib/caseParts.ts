@@ -26,8 +26,8 @@ export interface CaseLayout {
   board: { top: number; ports: MoboPort[]; shield: string } | null;
   /** Where the tray ends towards the front. */
   trayEnd: number;
-  /** Where the shroud ends towards the front, when the case has one, and its top. */
-  shroud: { x1: number; y: number } | null;
+  /** Where the shroud ends towards the front, when the case has one, and its top; `side` where its side runs on further. */
+  shroud: { x1: number; y: number; side?: number } | null;
 }
 
 const inset = ([a, b, c, d]: Rect, n: number): Rect => [a + n, b + n, c - n, d - n];
@@ -60,6 +60,8 @@ export interface BackSpec {
   rad?: number;
   /** Cut short at the top and bottom, where the case's edges slope (GT502). */
   cut?: number;
+  /** Where the panel starts (mm down), where a sloping roof ends above it (Meshify 3). */
+  from?: number;
   /** Covers in the case's colour or black. */
   coverMat?: 'shell' | 'dark' | 'inner';
 }
@@ -106,7 +108,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
     holes.push({ r: a.r, rad: a.rad ?? 2 });
     k.mesh('back', a.r, -0.8, a.p, [], a.rad ?? 2);
   }
-  k.plate('back', [0, s.cut ?? 0, W, k.floor - (s.cut ?? 0)], -1.5, 0, m[s.mat ?? 'shell'], holes, s.rad ?? 2);
+  k.plate('back', [0, s.from ?? s.cut ?? 0, W, k.floor - (s.cut ?? 0)], -1.5, 0, m[s.mat ?? 'shell'], holes, s.rad ?? 2);
   // A folded lip round the I/O and slot openings.
   frame(k, 'back', block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
   if (L.board) ioShield(k, io, L.boardZ, L.board);
@@ -361,17 +363,17 @@ export interface ShroudSpec {
 export function shroud(k: CaseKit, L: CaseLayout, s: ShroudSpec, into: THREE.Object3D) {
   if (!L.shroud) return;
   const { W, m, trayZ } = k;
-  const { x1, y: y0 } = L.shroud;
+  const { x1, y: y0, side: x2 = x1 } = L.shroud;
   const y1 = k.floor - 3;
   const x0 = k.rx + 6;
   const z1 = W - 5;
   const mt = m[s.mat ?? 'shell'];
   const fits = (r: Rect, lim: Rect) => r[0] > lim[0] && r[1] > lim[1] && r[2] < lim[2] && r[3] < lim[3];
   const tops = s.top.filter((q) => fits(q.r, [x0, trayZ, x1, z1]));
-  const sides = s.side.filter((q) => fits(q.r, [x0, y0, x1 + 1, y1 + 1]));
+  const sides = s.side.filter((q) => fits(q.r, [x0, y0, x2 + 1, y1 + 1]));
   // Drawn on the case's outer faces' axes, set back to where the shroud is.
   k.plate('top', [x0, trayZ, x1, z1], -y0 - 1.5, -y0, mt, tops.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
-  if (!s.open) k.plate('side', [x0, y0, x1, y1], z1 - W - 1.5, z1 - W, mt, sides.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
+  if (!s.open) k.plate('side', [x0, y0, x2, y1], z1 - W - 1.5, z1 - W, mt, sides.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
   for (const q of tops) if (q.p) k.mesh('top', q.r, -y0 - 0.7, q.p, [], q.rad ?? 2, mt);
   for (const q of sides) if (q.p) k.mesh('side', q.r, z1 - W - 0.7, q.p, [], q.rad ?? 2, mt);
   if (s.end) k.box('front', [W - z1, y0, W - trayZ, y1], x1 - k.D - 1.5, x1 - k.D, mt);
