@@ -60,6 +60,7 @@ import { cadModel, cadSize, noctuaFan } from './cadModels';
 import { COOLER_LOOKS, coolerCadFan } from './coolerLookList';
 import { measuredCooler } from './coolerMeasured';
 import { LOOK_INFO, aioFanLookFor, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
+import { hueStrip } from './fanKit';
 import { styledFan } from './fanStyles';
 import { PUMP_LOOK_INFO, measuredPumpFor, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
 import { screenCanvas, styledPump } from './pumpStyles';
@@ -67,7 +68,7 @@ import { measuredPump } from './pumpMeasured';
 import { psuLookFor } from './psuLookList';
 import { styledPsu } from './psuStyles';
 import { ramLookFor } from './ramLookList';
-import { STICK_T, styledRam } from './ramStyles';
+import { SEAT, STICK_T, styledRam } from './ramStyles';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
 import { gpuBracket, styledGpu, type GpuRegistry } from './gpuStyles';
 import { caseLookFor } from './caseLookList';
@@ -794,13 +795,16 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const len = Math.min(133, ram1 - ram0);
       // Height off the board from the maker where known; typical sticks are 34 mm, or 44 mm with a light bar.
       const ht = Rm.specs.ht ?? (Rm.specs.rgb ? 44 : 34);
-      const ramLight = Rm.specs.rgb ? glow('#ff2d95', 'rainbow') : null;
+      // Frosted plastic lit from inside, the colours running along it and drifting like the styled fans' strips.
+      const ramLight = Rm.specs.rgb ? mat({ color: '#2a2d33', emissive: '#ffffff', emissiveMap: hueStrip(), emissiveIntensity: 1, roughness: 0.4 }) : null;
+      if (ramLight) hueMaps.add(hueStrip());
+      const first = styledRam(
+        { look, len, h: ht - SEAT, colour: Rm.specs.c, rgb: !!Rm.specs.rgb },
+        { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), light: () => ramLight! },
+      );
       for (const i of order) {
         const x = ramX(i) - 0.5;
-        const stick = styledRam(
-          { look, len, h: ht - 4, colour: Rm.specs.c, rgb: !!Rm.specs.rgb },
-          { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), light: () => ramLight ?? mat({ color: '#222' }) },
-        );
+        const stick = first.clone();
         // Local x runs down the board, y off it, z across the slot row (mirrored, so the stick fills x to x + 7).
         stick.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0)));
         stick.position.copy(P(x + STICK_T, ram0, boardZ + 4));
