@@ -5,7 +5,7 @@
  */
 export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'nr200p' | 'lancool-207' | 'xt-pro-ultra'
   | 'lancool-iii' | 'lancool-217' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'north-xl' | 'nv5-mkii' | 'ap201'
-  | '3000d-airflow' | '5000d-core';
+  | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x';
 
 /** Catalogue slug of each look's first colour; its other colours share the look. */
 const SLUGS: Record<string, CaseLookId> = {
@@ -31,6 +31,9 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-asus-prime-ap201': 'ap201',
   'case-corsair-3000d-airflow': '3000d-airflow',
   'case-corsair-5000d-core-airflow': '5000d-core',
+  'case-corsair-frame-4000d': 'frame-4000d',
+  'case-corsair-3500x-argb': '3500x',
+  'case-corsair-2500x': '2500x',
 };
 const COLOURS = ['white', 'snow-white', 'chalk-white', 'taro-milk', 'strawberry-milk', 'blueberry-milk', 'red'];
 

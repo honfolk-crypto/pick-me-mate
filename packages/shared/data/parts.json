@@ -5573,16 +5573,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 10,
+    "y": 42
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 460,
-     "y": 26,
+     "x": 402,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -5605,9 +5605,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 417,
+     "x": 40,
+     "y": 6,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -5631,7 +5631,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 55,
      "w": 25,
      "from": "t",
      "inw": [
@@ -5645,15 +5645,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 161
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 368,
-     "w": 357,
+     "x": 25,
+     "y": 332,
+     "w": 245,
      "h": 25,
      "from": "f",
      "inw": [
@@ -5670,8 +5671,8 @@
      "id": "sidepanel",
      "label": "Side (behind the motherboard tray)",
      "ax": "fv",
-     "x": 317,
-     "y": 60,
+     "x": 277,
+     "y": 57,
      "from": "t",
      "inw": [
       0,
@@ -5723,7 +5724,10 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    },
-   "tz": 48
+   "tz": 36,
+   "ft": 26,
+   "sh": 358,
+   "sx": 270
   },
   "image": "/parts/maker/case-corsair-frame-4000d.webp"
  },
@@ -5757,16 +5761,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 10,
+    "y": 42
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 460,
-     "y": 26,
+     "x": 402,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -5789,9 +5793,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 417,
+     "x": 40,
+     "y": 6,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -5815,7 +5819,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 55,
      "w": 25,
      "from": "t",
      "inw": [
@@ -5829,15 +5833,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 161
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 368,
-     "w": 357,
+     "x": 25,
+     "y": 332,
+     "w": 245,
      "h": 25,
      "from": "f",
      "inw": [
@@ -5854,8 +5859,8 @@
      "id": "sidepanel",
      "label": "Side (behind the motherboard tray)",
      "ax": "fv",
-     "x": 317,
-     "y": 60,
+     "x": 277,
+     "y": 57,
      "from": "t",
      "inw": [
       0,
@@ -5907,7 +5912,10 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    },
-   "tz": 48
+   "tz": 36,
+   "ft": 26,
+   "sh": 358,
+   "sx": 270
   },
   "image": "/parts/maker/case-corsair-frame-4000d-white.webp"
  },
@@ -11540,7 +11548,7 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
+    "x": 11,
     "y": 66
    },
    "zones": [
@@ -11548,8 +11556,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 308,
-     "y": 26,
+     "x": 317,
+     "y": 68,
      "from": "t",
      "inw": [
       0,
@@ -11571,8 +11579,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 35,
+     "y": 6,
      "w": 390,
      "h": 25,
      "from": "f",
@@ -11589,14 +11597,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 128
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 72,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11609,7 +11618,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 168
     }
    ],
    "stock": [
@@ -11651,7 +11661,11 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 26,
+   "sh": 377,
+   "sx": 278,
+   "tz": 39
   },
   "image": "/parts/maker/case-corsair-3500x-argb.webp"
  },
@@ -11685,7 +11699,7 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
+    "x": 11,
     "y": 66
    },
    "zones": [
@@ -11693,8 +11707,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 308,
-     "y": 26,
+     "x": 317,
+     "y": 68,
      "from": "t",
      "inw": [
       0,
@@ -11716,8 +11730,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 35,
+     "y": 6,
      "w": 390,
      "h": 25,
      "from": "f",
@@ -11734,14 +11748,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 128
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 72,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11754,7 +11769,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 168
     }
    ],
    "stock": [
@@ -11796,7 +11812,11 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 26,
+   "sh": 377,
+   "sx": 278,
+   "tz": 39
   },
   "image": "/parts/maker/case-corsair-3500x-argb-white.webp"
  },
@@ -13327,7 +13347,8 @@
     "ref": "maker product page photos"
    },
    "ft": 23,
-   "sh": 342
+   "sh": 342,
+   "sx": 335
   },
   "image": "/parts/maker/case-corsair-3000d-airflow.webp"
  },
@@ -13470,7 +13491,8 @@
     "ref": "maker product page photos"
    },
    "ft": 23,
-   "sh": 342
+   "sh": 342,
+   "sx": 335
   },
   "image": "/parts/maker/case-corsair-3000d-airflow-white.webp"
  },
@@ -40473,20 +40495,21 @@
      "SFX"
     ],
     "len": 225,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 158
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 5,
+    "y": 71
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 347,
-     "y": 26,
+     "x": 324,
+     "y": 60,
      "from": "t",
      "inw": [
       0,
@@ -40505,9 +40528,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 409,
+     "x": 45,
+     "y": 6,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40523,14 +40546,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 206
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 45,
      "w": 25,
      "from": "t",
      "inw": [
@@ -40543,15 +40567,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 227
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 349,
-     "w": 409,
+     "x": 45,
+     "y": 324,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40567,7 +40592,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 206
     }
    ],
    "stock": [],
@@ -40596,7 +40622,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 24,
+   "tz": 107
   },
   "image": "/parts/maker/case-corsair-2500x.webp"
  },
@@ -40624,20 +40652,21 @@
      "SFX"
     ],
     "len": 225,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 158
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 5,
+    "y": 71
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 347,
-     "y": 26,
+     "x": 324,
+     "y": 60,
      "from": "t",
      "inw": [
       0,
@@ -40656,9 +40685,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 409,
+     "x": 45,
+     "y": 6,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40674,14 +40703,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 206
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 45,
      "w": 25,
      "from": "t",
      "inw": [
@@ -40694,15 +40724,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 227
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 349,
-     "w": 409,
+     "x": 45,
+     "y": 324,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40718,7 +40749,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 206
     }
    ],
    "stock": [],
@@ -40747,7 +40779,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 24,
+   "tz": 107
   },
   "image": "/parts/maker/case-corsair-2500x-white.webp"
  },
