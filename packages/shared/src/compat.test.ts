@@ -436,3 +436,21 @@ describe('A3-mATX hanging power supply and side fans', () => {
     expect(zoneBlockedByCooler(a3, side, aio360)).toBe(false);
   });
 });
+
+describe('a card against the shroud below it and the cooler above it', () => {
+  const by = (slug: string) => parts.find((p) => p.slug === slug)!;
+  const astral = by('gpu-asus-rog-astral-geforce-rtx-5090');
+  const says = (b: object, words: string) => checkCompat({ cpu: null, cool: null, ram: null, psu: null, ...b } as any).filter((p) => p.message.includes(words));
+  it('says when a very thick card in the second slot reaches a low shroud, and that the case is not measured', () => {
+    const pop = by('case-fractal-design-pop-mini-air-rgb');
+    const second = by('mobo-msi-pro-b650m-a-wifi');
+    expect(says({ case: pop, mobo: second, gpu: astral }, 'power supply shroud')[0]?.message).toContain("Check with the case's maker");
+    expect(says({ case: pop, mobo: by('mobo-gigabyte-b650m-gaming-x-ax'), gpu: astral }, 'power supply shroud')).toEqual([]);
+    expect(says({ case: pop, mobo: second, gpu: by('gpu-sapphire-pulse-radeon-rx-9060-xt-16gb') }, 'power supply shroud')).toEqual([]);
+  });
+  it('says when an upright card on the shroud reaches a wide cooler', () => {
+    const b = { case: by('case-hyte-y40'), mobo: by('mobo-msi-mag-b650-tomahawk-wifi'), gpu: astral };
+    expect(says({ ...b, cool: by('cool-noctua-nh-d15-g2') }, 'into the CPU cooler').length).toBe(1);
+    expect(says({ ...b, cool: by('cool-deepcool-ak400') }, 'into the CPU cooler')).toEqual([]);
+  });
+});

@@ -73,7 +73,8 @@ import { styledCase } from './caseStyles';
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
 import { boardPhoto } from './boardPhotos';
-import { boardPlace, moboLayoutFor } from './moboLayout';
+import { boardPlace } from './boardPlace';
+import { moboLayoutFor } from './moboLayout';
 import { styledMobo, type MoboModel } from './moboStyles';
 import { boardBoxes, tracedMobo } from './moboTraced';
 

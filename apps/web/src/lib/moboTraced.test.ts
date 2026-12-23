@@ -3,7 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { boardSize, type MoboSpecs, type Part } from '@pcbuilder/shared';
-import { boardPhotoFor, boardPlace, moboLayoutFor, slotPos } from './moboLayout';
+import { boardPlace } from './boardPlace';
+import { boardPhotoFor, moboLayoutFor, slotPos } from './moboLayout';
 import layouts from './moboLayouts.json';
 import { tracedMobo } from './moboTraced';
 

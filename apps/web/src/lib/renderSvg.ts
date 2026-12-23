@@ -1,4 +1,4 @@
-import { boardPlace } from './moboLayout';
+import { boardPlace } from './boardPlace';
 import { placeGpu, shroudEnd } from './gpuPlace';
 import { screenSvg } from './pumpScreen';
 import { pumpLookFor } from './pumpLookList';

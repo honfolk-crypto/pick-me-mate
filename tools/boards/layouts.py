@@ -4,6 +4,7 @@ Turns the motherboard research (one traced JSON and one straightened photo per b
     python3 tools/boards/layouts.py <research folder>
 
 - apps/web/src/lib/moboLayouts.json: the numbers the 3D view needs, small and in one file
+- apps/web/src/lib/moboPlaces.json: the few of them the flat plan needs too
 - apps/web/public/boards/<board>.webp: the photo each measured board wears
 - packages/shared/data/parts.json: which slot position the first x16 slot is in (`pcie`), and the distance from the
   socket to it (`sd`) where no review's figure is there already
@@ -21,6 +22,7 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 OUT = os.path.join(ROOT, 'apps/web/src/lib/moboLayouts.json')
+PLACES = os.path.join(ROOT, 'apps/web/src/lib/moboPlaces.json')
 PHOTOS = os.path.join(ROOT, 'apps/web/public/boards')
 SIZE = {'EATX': (277, 305), 'ATX': (244, 305), 'mATX': (244, 244), 'ITX': (170, 170)}
 KIND = {'io': 'io', 'vrmTop': 'vrm', 'vrmSide': 'vrm', 'm2': 'm2', 'chipset': 'chipset', 'plate': 'plate'}
@@ -199,8 +201,8 @@ def compact(d, w, h, img):
         out['shift'] = [round(v, 4) for v in d['photoShiftPerMm']]
     if d.get('io'):
         out['ports'] = [{'t': p['t'], **{k: r1(p[k]) for k in ('y', 'h', 'z0', 'z1')}, **({'c': p['colour']} if p.get('colour') else {})} for p in d['io'] if all(k in p for k in ('y', 'h', 'z0', 'z1'))]
-        if d.get('ioShield'):
-            out['shield'] = d['ioShield']
+        # Boards without a plate of their own come with a plain steel one to clip into the case.
+        out['shield'] = (d.get('ioShield') or {}).get('colour', '#c3c5c9')
     bare = next((m for m in d.get('m2') or [] if not m.get('cover') and 'x' in m), None)
     if bare and bare is d['m2'][0]:
         out['ssd'] = [r1(bare['x']), r1(bare['y'])]
@@ -232,6 +234,17 @@ def set_specs(slug, board, specs, dim):
     open(path, 'w').write(text[:at] + part + text[end:])
 
 
+def place(b):
+    """The few positions the flat plan needs, kept apart so that the page doesn't load every layout."""
+    slot = next((s for s in b['slots'] if s['s'] == 16), None)
+    return {'s': b['socket'], 'r': b['dimm'], 'y': b['dimmY'], **({'x': [slot['x'], slot['y']]} if slot else {})}
+
+
+def write(path, boards):
+    lines = ',\n'.join(f'{json.dumps(k)}:{json.dumps(boards[k], separators=(",", ":"))}' for k in sorted(boards))
+    open(path, 'w').write('{\n' + lines + '\n}\n')
+
+
 def main(src):
     boards = {p['slug'][5:]: p for p in json.load(open(os.path.join(ROOT, 'packages/shared/data/parts.json'))) if p['category'] == 'mobo'}
     old = json.load(open(OUT)) if os.path.exists(OUT) else {}
@@ -258,8 +271,8 @@ def main(src):
         to = os.path.join(PHOTOS, photo + '.webp')
         if not os.path.exists(to):
             fill_background(img, d, old[slug], w, h).save(to, quality=74, method=5)
-    lines = ',\n'.join(f'{json.dumps(k)}:{json.dumps(old[k], separators=(",", ":"))}' for k in sorted(old))
-    open(OUT, 'w').write('{\n' + lines + '\n}\n')
+    write(OUT, old)
+    write(PLACES, {k: place(b) for k, b in old.items()})
     print(f'{len(old)} of {len(boards)} boards measured; missing:', *[s for s in boards if s not in old])
 
 
