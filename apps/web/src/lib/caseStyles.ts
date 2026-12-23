@@ -2398,8 +2398,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       k.plate('top', [0, 0, 448, W], -2, 0, m.shell, [{ r, rad: 4 }], 2);
       k.mesh('top', r, -0.8, { k: 'hex', p: 2.8, open: 0.5 }, [], 4);
       const s: Hole[] = [];
-      for (let d = 30; d < 400; d += 66) for (const v of [48, 184]) s.push({ r: [d, v, d + 56, v + 5], rad: 2.5 });
-      k.plate('top', [4, 6, 446, W - 6], -5, -3.8, m.inner, [{ r: [30, 62, 420, 176], rad: 6 }, ...s]);
+      for (let d = 30; d < 400; d += 66) for (const v of [76, 212]) s.push({ r: [d, v, d + 56, v + 5], rad: 2.5 });
+      k.plate('top', [4, 6, 446, W - 6], -5, -3.8, m.inner, [{ r: [30, 90, 420, 204], rad: 6 }, ...s]);
     },
     bottom(k) {
       const { W, D, m } = k;
