@@ -2,6 +2,7 @@ import type { FanSpecs, Part } from '@pcbuilder/shared';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { loadBoardPhoto, needsBoardPhoto } from '../lib/boardPhotos';
 import { loadCadModel, needsCadLoad } from '../lib/cadModels';
 import { buildPartModel, fansShown, type PartModel } from '../lib/partModel';
 import { createStage, driftLights, hasMovingLights, type Stage3d } from '../lib/stage3d';
@@ -183,16 +184,17 @@ export default function PartViewer3D({ part }: { part: Part }) {
     };
   }, []);
 
-  // Fans with a maker's model show drawn shapes until it has loaded.
-  const [cadReady, setCadReady] = useState(false);
+  // Fans with a maker's model show drawn shapes until it has loaded, and boards plain colours until their photo has.
+  const [cadReady, setCadReady] = useState(0);
   useEffect(() => {
-    if (!needsCadLoad(part.slug)) return;
+    const fan = needsCadLoad(part.slug);
+    if (!fan && !needsBoardPhoto(part)) return;
     let alive = true;
-    loadCadModel(part.slug).then((g) => g && alive && setCadReady(true));
+    (fan ? loadCadModel(part.slug) : loadBoardPhoto(part)).then((g) => g && alive && setCadReady((n) => n + 1));
     return () => {
       alive = false;
     };
-  }, [part.slug]);
+  }, [part]);
 
   useEffect(() => {
     const l = live.current;
