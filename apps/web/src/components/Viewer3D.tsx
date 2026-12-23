@@ -10,6 +10,7 @@ import { cadFanForSize } from '../lib/cadList';
 import { loadBoardPhoto, needsBoardPhoto } from '../lib/boardPhotos';
 import { loadCadModel, needsCadLoad } from '../lib/cadModels';
 import { coolerCadFan } from '../lib/coolerLookList';
+import type { FanGlow } from '../lib/fanGlow';
 import { createStage, driftLights, hasMovingLights, type Stage3d } from '../lib/stage3d';
 import { studioReference, type PhotoLook } from '../lib/studioShot';
 
@@ -37,6 +38,8 @@ export default function Viewer3D({ scene, below }: Props) {
     camera: THREE.PerspectiveCamera;
     controls: OrbitControls;
     root: THREE.Scene;
+    glow: FanGlow | null;
+    ground: Stage3d['ground'];
     model: PcModel | null;
     goal: THREE.Vector3 | null;
     /** Where the camera looks while gliding to a view (the top view looks at the top of the case). */
@@ -90,7 +93,7 @@ export default function Viewer3D({ scene, below }: Props) {
     if (!el) return;
     let stage: Stage3d;
     try {
-      stage = createStage(el);
+      stage = createStage(el, { fanGlow: true });
     } catch {
       setFailed(true);
       return;
@@ -109,7 +112,7 @@ export default function Viewer3D({ scene, below }: Props) {
     controls.addEventListener('change', () => {
       if (ctx.current) ctx.current.dirty = true;
     });
-    ctx.current = { renderer, camera, controls, root, model: null, goal: null, aim: null, spin: false, dist: 1500, dirty: true };
+    ctx.current = { renderer, camera, controls, root, glow: stage.glow, ground: stage.ground, model: null, goal: null, aim: null, spin: false, dist: 1500, dirty: true };
 
     const resize = () => {
       const w = el.clientWidth;
@@ -164,6 +167,7 @@ export default function Viewer3D({ scene, below }: Props) {
         // Rainbow lighting drifts slowly, so when nothing else moves 15 frames a second is plenty for it.
         if (hasMovingLights(c.model) && !reduceMotion.matches && (moving || now - drawn > 66)) {
           driftLights(c.model, now);
+          c.glow?.drift(now);
           moving = true;
         }
       }
@@ -251,10 +255,9 @@ export default function Viewer3D({ scene, below }: Props) {
     };
     c.root.add(m.group);
     const [D, H, W] = m.size;
-    c.root.getObjectByName('floor')!.position.y = -H / 2 - 0.5;
+    c.ground(m.size);
     c.root.getObjectByName('inside')!.position.set(0, H * 0.15, W * 0.1);
-    const glow = scene.fans && Object.values(scene.fans).flatMap((z) => z.slots).find((f) => f.on && f.rgb === 'static');
-    (c.root.getObjectByName('inside') as THREE.PointLight).color.set(glow ? glow.glow : '#ffffff').lerp(new THREE.Color('#ffffff'), 0.6);
+    c.glow?.set(m.fanLights ?? [], m.pale);
     c.dist = Math.hypot(D, H, W) * 1.9;
     if (first) {
       c.controls.target.set(0, 0, 0);

@@ -29,7 +29,7 @@ function dataTex(w: number, h: number, px: (x: number, y: number) => [number, nu
   return t;
 }
 
-const hue = (h: number): [number, number, number] => {
+export const hue = (h: number): [number, number, number] => {
   const c = new THREE.Color().setHSL(((h % 1) + 1) % 1, 1, 0.55);
   return [c.r * 255, c.g * 255, c.b * 255];
 };

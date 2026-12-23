@@ -16,6 +16,7 @@ interface Live {
   camera: THREE.PerspectiveCamera;
   controls: OrbitControls;
   root: THREE.Scene;
+  ground: Stage3d['ground'];
   model: PartModel | null;
   goal: THREE.Vector3 | null;
   spin: boolean;
@@ -77,7 +78,7 @@ export default function PartViewer3D({ part }: { part: Part }) {
     const { renderer, root, floor } = stage;
     const backdrop = studioBackdrop();
     root.background = backdrop;
-    root.environmentIntensity = 0.55;
+    root.environmentIntensity = 0.85;
     // The back of a part gets looked at too, so light it as well.
     const behind = new THREE.DirectionalLight('#ffffff', 1.6);
     behind.position.set(-400, 500, -900);
@@ -100,7 +101,7 @@ export default function PartViewer3D({ part }: { part: Part }) {
     const leave = () => delete canvas.dataset.active;
     el.addEventListener('wheel', wheel, { capture: true });
     canvas.addEventListener('pointerleave', leave);
-    const l: Live = { camera, controls, root, model: null, goal: null, spin: false, dirty: true };
+    const l: Live = { camera, controls, root, ground: stage.ground, model: null, goal: null, spin: false, dirty: true };
     live.current = l;
     controls.addEventListener('start', () => {
       canvas.dataset.active = '1';
@@ -211,12 +212,12 @@ export default function PartViewer3D({ part }: { part: Part }) {
     const k = RADIUS / (Math.hypot(...m.size) / 2);
     m.group.scale.setScalar(k);
     l.root.add(m.group);
-    l.root.getObjectByName('floor')!.position.y = (-m.size[1] / 2) * k - 0.5;
+    l.ground([m.size[0] * k, m.size[1] * k, m.size[2] * k], 0.6);
     // Cases are lit from inside, so the fans show through the glass; other parts softly from the front.
     const lamp = l.root.getObjectByName('inside') as THREE.PointLight;
     if (part.category === 'case') lamp.position.set(0, m.size[1] * k * 0.15, m.size[2] * k * 0.1);
     else lamp.position.set(0, 200, 700);
-    lamp.intensity = part.category === 'case' ? 2.6 : 0.6;
+    lamp.intensity = part.category === 'case' ? 1.1 : 0.6;
     l.model = m;
     if (first) {
       const from = new THREE.Vector3(...m.from);

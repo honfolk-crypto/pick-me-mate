@@ -1,6 +1,6 @@
 /** The renderer, lights and floor shared by the build's 3D view (Viewer3D) and the single-part view (PartViewer3D). */
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { createFanGlow, type FanGlow } from './fanGlow';
 import type { PcModel } from './scene3d';
 
 export interface Stage3d {
@@ -8,43 +8,120 @@ export interface Stage3d {
   root: THREE.Scene;
   /** Catches the shadow; named 'floor'. */
   floor: THREE.Mesh;
+  /** The light lit fans throw into the case; null on a stage made without it. */
+  glow: FanGlow | null;
+  /** Put the floor under a model of this size (mm, [x, y, z]) and fit the soft dark patch beneath it. */
+  ground: (size: [number, number, number], strength?: number) => void;
   dispose: () => void;
 }
 
-/** Add a lit, empty stage to an element. Throws when the browser can't show WebGL. */
-export function createStage(el: HTMLElement): Stage3d {
+/**
+ * How brightness becomes screen colour. Everything up to 80% is shown as it is, so red light stays red instead of turning
+ * pink, dark grey stays grey and white paint stays white; only brighter highlights are rolled off, softly, towards white.
+ * (The same shoulder as the Khronos neutral tone mapper, without its darkening of the shadows, which turned black cases
+ * navy; here near-blacks only deepen a little, keeping their colour.)
+ */
+const TONE = /* glsl */ `vec3 CustomToneMapping( vec3 color ) {
+  color *= toneMappingExposure;
+  float peak = max( color.r, max( color.g, color.b ) );
+  color *= peak / ( peak + 0.012 );
+  if ( peak < 0.8 ) return color;
+  float d = 0.2;
+  float to = 1.0 - d * d / ( peak + d - 0.8 );
+  color *= to / peak;
+  return mix( color, vec3( to ), 1.0 - 1.0 / ( 0.04 * ( peak - to ) + 1.0 ) );
+}`;
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', TONE);
+
+/** How bright the picture is drawn. The colours are chosen so a part comes out the colour its maker sells it in. */
+const EXPOSURE = 1;
+
+/**
+ * The studio that metal, paint and glass reflect: a dark room with a big soft light overhead, a tall strip light either
+ * side and a low one behind, the way product photos are lit. Only ever seen in reflections.
+ */
+function studio(): THREE.Scene {
+  const s = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.24, 0.24, 0.25), side: THREE.BackSide }));
+  s.add(room);
+  const light = (w: number, h: number, v: number, x: number, y: number, z: number) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(v, v, v), side: THREE.DoubleSide }));
+    m.position.set(x, y, z);
+    m.lookAt(0, 0, 0);
+    s.add(m);
+  };
+  light(11, 7, 5, 1, 5.8, 1);
+  light(2.2, 9, 5, 9, 1, 5);
+  light(2.2, 9, 3.5, -8, 1, 7);
+  light(9, 2, 2.5, 0, 2, -9);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.07, 0.07, 0.075) }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -5.9;
+  s.add(ground);
+  return s;
+}
+
+/** A picture fading from `stops`' first colour in the middle to its last at the edge. */
+function radial(stops: [number, string][], cy = 0.5): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d')!;
+  const f = g.createRadialGradient(128, 256 * cy, 0, 128, 256 * cy, cy === 0.5 ? 128 : 190);
+  for (const [at, col] of stops) f.addColorStop(at, col);
+  g.fillStyle = f;
+  g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/**
+ * Add a lit, empty stage to an element. Throws when the browser can't show WebGL. `fanGlow` adds the lamps that lit fans
+ * tint the case with, for views that show a case.
+ */
+export function createStage(el: HTMLElement, { fanGlow = false } = {}): Stage3d {
   // No preserveDrawingBuffer: every picture is read straight after its own render() call, and keeping the
   // buffer costs a copy per frame on phone GPUs.
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  renderer.toneMapping = THREE.CustomToneMapping;
+  renderer.toneMappingExposure = EXPOSURE;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   el.appendChild(renderer.domElement);
 
   const root = new THREE.Scene();
-  root.background = new THREE.Color('#0d0f14');
+  const backdrop = radial([[0, '#24262b'], [0.55, '#15161a'], [1, '#0b0b0e']], 0.55);
+  root.background = backdrop;
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  root.environment = envTex;
-  // The room light is soft fill only, so dark parts stay dark and lit parts and RGB stand out, as in a photo.
-  root.environmentIntensity = 0.4;
-  root.add(new THREE.HemisphereLight('#dfe6ff', '#1a1c22', 0.6));
-  const key = new THREE.DirectionalLight('#ffffff', 2.2);
-  key.position.set(500, 900, 700);
+  const room = studio();
+  const env = pmrem.fromScene(room, 0.02);
+  room.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    m.geometry.dispose();
+    (m.material as THREE.Material).dispose();
+  });
+  root.environment = env.texture;
+  root.environmentIntensity = 0.55;
+  const key = new THREE.DirectionalLight('#fffaf4', 2.4);
+  key.position.set(500, 900, 800);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   Object.assign(key.shadow.camera, { left: -500, right: 500, top: 500, bottom: -500, near: 10, far: 3000 });
   key.shadow.bias = -0.0005;
+  key.shadow.normalBias = 0.6;
+  key.shadow.radius = 3;
   root.add(key);
-  const fill = new THREE.DirectionalLight('#9fb4ff', 0.6);
-  fill.position.set(-600, 200, -400);
+  // From behind, so the back and far side of a black case can still be made out.
+  const fill = new THREE.DirectionalLight('#eef2ff', 1.8);
+  fill.position.set(-500, 60, -700);
   root.add(fill);
   // Light inside the case so the parts show through the glass.
-  const inside = new THREE.PointLight('#ffffff', 2.6, 0, 0);
+  const inside = new THREE.PointLight('#ffffff', 1.1, 0, 0);
   inside.name = 'inside';
   root.add(inside);
+  const glow = fanGlow ? createFanGlow(root) : null;
 
   const floorGeo = new THREE.PlaneGeometry(4000, 4000);
   const floorMat = new THREE.ShadowMaterial({ opacity: 0.45 });
@@ -53,13 +130,42 @@ export function createStage(el: HTMLElement): Stage3d {
   floor.receiveShadow = true;
   floor.name = 'floor';
   root.add(floor);
+  // The soft dark patch where the case meets the ground, and a pool of light around it. Both move with the floor.
+  const poolTex = radial([[0, 'rgba(255,255,255,0.16)'], [0.45, 'rgba(255,255,255,0.05)'], [1, 'rgba(255,255,255,0)']]);
+  const patchTex = radial([[0, 'rgba(0,0,0,0.85)'], [0.5, 'rgba(0,0,0,0.6)'], [1, 'rgba(0,0,0,0)']]);
+  const flat = new THREE.PlaneGeometry(1, 1);
+  const layer = (map: THREE.Texture, size: number, order: number) => {
+    const m = new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false });
+    const o = new THREE.Mesh(flat, m);
+    o.scale.setScalar(size);
+    o.position.z = 0.1 * order;
+    o.renderOrder = order - 5;
+    floor.add(o);
+    return { m, o };
+  };
+  const pool = layer(poolTex, 2600, 1);
+  const patch = layer(patchTex, 900, 2);
 
   return {
     renderer,
     root,
     floor,
+    glow,
+    ground: ([x, y, z], strength = 1) => {
+      floor.position.y = -y / 2 - 0.5;
+      patch.o.scale.set(x * 1.7, z * 1.9, 1);
+      patch.m.opacity = strength;
+      pool.m.opacity = strength;
+    },
     dispose: () => {
-      envTex.dispose();
+      glow?.dispose();
+      backdrop.dispose();
+      poolTex.dispose();
+      patchTex.dispose();
+      flat.dispose();
+      pool.m.dispose();
+      patch.m.dispose();
+      env.dispose();
       pmrem.dispose();
       floorGeo.dispose();
       floorMat.dispose();

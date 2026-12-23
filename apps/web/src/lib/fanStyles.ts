@@ -325,7 +325,8 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
   }
   const blade = reg.geo(merge(blades));
   const bladeM = sp.milky
-    ? std({ color: '#e9ecf1', roughness: 0.3, transparent: true, opacity: 0.8, emissive: lit && !rainbow ? glowCol : new THREE.Color('#ffffff'), emissiveIntensity: lit ? (rainbow ? 0.12 : 0.35) : 0 })
+    ? // Lit from the hub, milky plastic takes on the light's colour rather than showing white with a tint over it.
+      std({ color: !lit ? '#e9ecf1' : rainbow ? '#8f939b' : new THREE.Color('#e9ecf1').lerp(glowCol, 0.97).multiplyScalar(0.7), roughness: 0.3, transparent: true, opacity: 0.85, emissive: lit && !rainbow ? glowCol : new THREE.Color('#ffffff'), emissiveIntensity: lit ? (rainbow ? 0.05 : 0.6) : 0 })
     : std({ color: sp.bladeCol ? sp.bladeCol[white ? 1 : 0] : white ? frameCol : '#262931', roughness: 0.5, metalness: 0.05 });
   if (sp.milky && lit) bladeM.userData.glow = rainbow ? '#ff2d95' : slot.glow;
   rotor.add(new THREE.Mesh(blade, bladeM));
