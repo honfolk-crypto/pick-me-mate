@@ -7,6 +7,7 @@ import { CAD_MODELS, IN_3D, hasCadModel } from '../lib/cadList';
 import { hasCoolerLook } from '../lib/coolerLookList';
 import { hasPumpLook } from '../lib/pumpLookList';
 import { moboLookFor } from '../lib/moboLookList';
+import { m2LineFor } from '../lib/m2LookList';
 import { ramLookFor } from '../lib/ramLookList';
 import { gpuLookFor } from '../lib/gpuLookList';
 import { fanLookFor } from '../lib/fanLookList';
@@ -178,6 +179,8 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                   <div><span className="tag model">3D look</span> Drawn in its own look: frame, blades, hub and lights from the maker's photos and specs.</div>
                 ) : part.category === 'stor' && !(part.specs as { m?: number }).m ? (
                   <div><span className="tag model">3D look</span> Drawn as the real drive, from photos of one in the same line. Hard drives look plainer than the maker's picture: a steel lid with a paper label. Codes and small print are stand-ins.</div>
+                ) : part.category === 'stor' && m2LineFor(part.slug) ? (
+                  <div><span className="tag model">3D look</span> Drawn as the real drive with its own label, from pictures of it. Small parts on the board, codes and fine print are stand-ins.</div>
                 ) : part.category === 'cpu' || part.category === 'stor' ? (
                   <div className="hint">Drawn to size in a typical shape, with its name in plain type instead of the maker's own label.</div>
                 ) : (
