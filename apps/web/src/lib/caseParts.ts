@@ -58,6 +58,8 @@ export interface BackSpec {
   screwLen?: number;
   /** Corner radius of the panel. */
   rad?: number;
+  /** Cut short at the top and bottom, where the case's edges slope (GT502). */
+  cut?: number;
   /** Covers in the case's colour or black. */
   coverMat?: 'shell' | 'dark' | 'inner';
 }
@@ -104,7 +106,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
     holes.push({ r: a.r, rad: a.rad ?? 2 });
     k.mesh('back', a.r, -0.8, a.p, [], a.rad ?? 2);
   }
-  k.plate('back', [0, 0, W, k.floor], -1.5, 0, m[s.mat ?? 'shell'], holes, s.rad ?? 2);
+  k.plate('back', [0, s.cut ?? 0, W, k.floor - (s.cut ?? 0)], -1.5, 0, m[s.mat ?? 'shell'], holes, s.rad ?? 2);
   // A folded lip round the I/O and slot openings.
   frame(k, 'back', block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
   if (L.board) ioShield(k, io, L.boardZ, L.board);
@@ -299,6 +301,8 @@ export interface TraySpec {
   plate?: { r: Rect; d: number; holes: Rect[] };
   /** Where the tray ends downwards, when it stops above a chamber for the power supply (H7 Flow). */
   bottom?: number;
+  /** Its rear corners cut off, where the case's edges slope (GT502). */
+  cut?: number;
   /** Outlines pressed into the tray (SSD mounts). */
   marks?: Rect[];
   /** Perforated areas of the tray. */
@@ -310,7 +314,8 @@ export function tray(k: CaseKit, L: CaseLayout, s: TraySpec) {
   const inside = ({ r }: { r: Rect }) => r[0] > 5 && r[2] < L.trayEnd - 2 && r[1] > 5 && r[3] < y1 - 2;
   const hs = s.holes.filter(inside);
   const as = (s.areas ?? []).filter(inside);
-  k.plate('tray', [k.rx + 3, 3, L.trayEnd, y1], -2, 0, m.inner, [...hs.map((h) => ({ r: h.r, rad: h.rad ?? 4 })), ...as.map((a) => ({ r: a.r, rad: 3 }))]);
+  const [x0, c] = [k.rx + 3, s.cut ?? 0];
+  k.plate('tray', c ? [[x0 + c, 3], [L.trayEnd, 3], [L.trayEnd, y1], [x0 + c, y1], [x0, y1 - c], [x0, 3 + c]] : [x0, 3, L.trayEnd, y1], -2, 0, m.inner, [...hs.map((h) => ({ r: h.r, rad: h.rad ?? 4 })), ...as.map((a) => ({ r: a.r, rad: 3 }))]);
   for (const a of as) k.mesh('tray', a.r, -1, a.p, [], 3, m.inner);
   for (const h of hs) {
     if (!h.grommet) continue;

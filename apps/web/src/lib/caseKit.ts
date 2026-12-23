@@ -21,7 +21,7 @@ export type FaceId = 'front' | 'back' | 'side' | 'far' | 'top' | 'bottom' | 'tra
 export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: number } | { pts: [number, number][] };
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
-  k: 'round' | 'hex' | 'square' | 'tri' | 'slot' | 'diag' | 'bars' | 'brick';
+  k: 'round' | 'hex' | 'square' | 'tri' | 'slot' | 'diag' | 'bars' | 'brick' | 'y';
   /** Spacing across, and down where it differs. */
   p: number;
   q?: number;
@@ -83,6 +83,26 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number): HTMLCanvas
     // Two rows a repeat, every other one shifted by half a brick.
     const [bw, bh] = [w * 0.82, (h / 2) * 0.62];
     for (const [x, y] of [[w / 2, h / 4], [0, (h * 3) / 4], [w, (h * 3) / 4]] as [number, number][]) g.fillRect(x - bw / 2, y - bh / 2, bw, bh);
+  } else if (k === 'y') {
+    // Corsair's three-armed holes, each arm bending the same way round, in staggered rows (`open` is the arm's width here,
+    // as a part of the spacing).
+    g.strokeStyle = '#000';
+    g.lineWidth = open * w;
+    g.lineCap = g.lineJoin = 'round';
+    for (const [x, y] of spots) {
+      g.save();
+      g.translate(x, y);
+      g.scale(1, h / (w * Math.sqrt(3)));
+      for (let i = 0; i < 3; i++) {
+        g.rotate((Math.PI * 2) / 3);
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(0, w * 0.27);
+        g.lineTo(w * 0.09, w * 0.36);
+        g.stroke();
+      }
+      g.restore();
+    }
   } else if (k === 'tri') {
     // Upright bars crossed by two diagonals: triangles pointing left and right in turn (`open` is the bar's width here,
     // as a part of the repeat across).
@@ -322,7 +342,7 @@ export class CaseKit {
 
   /** The material of a perforated sheet, its holes at their real spacing (shape outlines carry mm as texture units). */
   private perforated(pat: Pattern, base: THREE.Material): THREE.Material {
-    const q = pat.q ?? (pat.k === 'hex' || pat.k === 'round' ? pat.p * Math.sqrt(3) : pat.k === 'tri' ? pat.p / Math.sqrt(3) : pat.p);
+    const q = pat.q ?? (pat.k === 'hex' || pat.k === 'round' || pat.k === 'y' ? pat.p * Math.sqrt(3) : pat.k === 'tri' ? pat.p / Math.sqrt(3) : pat.p);
     const key = `${base.uuid}:${JSON.stringify(pat)}`;
     let m = this.meshMats.get(key);
     if (!m) {

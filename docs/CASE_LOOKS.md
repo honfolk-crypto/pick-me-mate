@@ -1,6 +1,6 @@
 # Case looks
 
-Twenty cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
+Thirty-seven cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
 we list. Models are in `apps/web/src/lib/caseStyles.ts`, built with `caseKit.ts` (plates with real cut-outs, perforated
 sheets at their real hole spacing) and `caseParts.ts` (rear panel, tray, feet, ports, glass). `caseLookList.ts` says
 which case uses which look; the test is `caseStyles.test.ts`. Every other case is still drawn from its general `look`.
@@ -31,6 +31,23 @@ not in this repository or on the site.
 | `north-xl` | Fractal Design North XL | [Product page](https://www.fractal-design.com/products/cases/north/north-xl/) and user guide | Underside |
 | `nv5-mkii` | Phanteks NV5 MkII | [Product page](https://phanteks.com/product/nv5-mk2-black/) and manual | Underside, hole size of the mesh |
 | `ap201` | ASUS Prime AP201 | [Product page](https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/) and TweakTown review photos | Inside of the glass version |
+| `3000d-airflow` | Corsair 3000D Airflow | [Product page](https://www.corsair.com/ww/en/p/pc-cases/cc-9011251-ww/3000d-tempered-glass-mid-tower-black-cc-9011251-ww) | Underside, where the shroud's top ends at the front |
+| `5000d-core` | Corsair 5000D Core Airflow | [Product page](https://www.corsair.com/us/en/p/pc-cases/cc-9011261-ww/5000d-core-airflow-mid-tower-atx-pc-case-black-cc-9011261-ww) and KitGuru's 5000D Airflow review | Back (follows the older 5000D), underside, outline of the right panel's mesh |
+| `frame-4000d` | Corsair FRAME 4000D | [Corsair's guide](https://www.corsair.com/ca/en/explorer/diy-builder/cases/frame-4000d-series-everything-you-need-to-know/), KitGuru and Tom's Hardware reviews | Height of the front fans on their rails, size of the top mesh, how far the roof fans sit towards the glass, where the shroud's top ends (read off a review photo) |
+| `3500x` | Corsair 3500X ARGB | [Product page](https://corsair.com/us/en/p/pc-cases/cc-9011278-ww/3500x-argb-mid-tower-pc-case-cc-9011278-ww) and KitGuru's review | Outline of the right panel's mesh |
+| `2500x` | Corsair 2500X | [Corsair's guide](https://www.corsair.com/explorer/diy-builder/cases/corsair-2500-series-cases-everything-you-need-to-know/), Tom's Hardware and Tech4Gamers on the 2500D | Back and right panel (from the 2500D, same body), underside |
+| `o11-evo-xl` | Lian Li O11 Dynamic EVO XL | [Product page](https://lian-li.com/product/o11-dynamic-evo-xl/), manual and Lian Li's CAD file | Which way the drive cages behind the tray sit when shipped |
+| `o11-evo-rgb` | Lian Li O11 Dynamic EVO RGB | [Product page](https://lian-li.com/product/o11d-evo-rgb/), manual and Lian Li's CAD file | Outside of the right panel |
+| `o11-air-mini` | Lian Li O11 Air Mini | [Product page](https://lian-li.com/product/o11-air-mini/), manual and photos | Back (slots, fan vent and the board's rear edge, from an angled photo) |
+| `c5` | Antec C5 ARGB | [Product page](https://antec.com/product/case/c5) and manual | How far the board's rear edge is from the back |
+| `flux-pro` | Antec Flux Pro | Product pages for [black](https://www.antec.com/product/case/flux-pro) and [white](https://www.antec.com/product/case/flux-pro-white), and manual | Order of the small buttons on top, where the shroud ends for a front radiator |
+| `h9-2023` | NZXT H9 Flow (2023) | NZXT pictures and manual | How deep the tray sits, underside |
+| `h9-elite` | NZXT H9 Elite | The H9 Flow (2023) body, with the Elite's glass roof from NZXT pictures | Same as the H9 Flow (2023) |
+| `focus-2` | Fractal Design Focus 2 (glass side) | [Product page](https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-tg-clear-tint/) | Rear edge of the roof filter, underside |
+| `view-270` | Thermaltake View 270 TG ARGB | Thermaltake pictures and review photos | Heights (6 mm; the board is drawn 5 mm lower than measured, so tall coolers clear the roof fans), order of the ports, underside |
+| `pb501` | be quiet! Pure Base 501 Airflow, with a steel or a glass side | [Product page](https://www.bequiet.com/en/case/5322) and manual | Height of the front fan, where the shroud ends for a front radiator, underside |
+| `pb501-dx` | be quiet! Pure Base 501 DX | [Product page](https://www.bequiet.com/en/case/5753); same body | Where the light strips flare at the corners |
+| `gt502` | ASUS TUF Gaming GT502 | [Product page](https://www.asus.com/uk/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502/techspec/) and Overclock3D's review photos, all at an angle | Everything by 8 mm; widths on the front; underside. The cloth straps are drawn nearly flat, because ASUS's height doesn't seem to count them |
 
 ## Best guesses
 

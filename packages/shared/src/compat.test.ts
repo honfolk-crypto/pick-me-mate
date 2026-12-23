@@ -38,6 +38,13 @@ describe('checkCompat', () => {
     const p = checkCompat({ case: north, cool: air168 });
     expect(p[0]?.message).toMatch(/168 mm tall.*145 mm/);
   });
+  it('ends the card before the side fans in the 3500X when a thick radiator pushes them out, but not for a usual one', () => {
+    const c = parts.find((p) => p.slug === 'case-corsair-3500x-argb') as Part<CaseSpecs>;
+    const aio = (t: number) => ({ slug: 'x', category: 'cool', name: 'x', brand: 'x', type: 'AIO', specs: { r: 360, t } }) as any;
+    expect(gpuLimit(c, aio(27), 'side')).toBe(410);
+    expect(gpuLimit(c, aio(38), 'side')).toBe(311);
+    expect(gpuLimit(c, aio(38), 'top')).toBe(410);
+  });
   it('lowers the GPU limit with a 360 mm front radiator in the North', () => {
     const b = { case: north, mobo: atx, cpu, cool: aio360, gpu: gpu320 };
     expect(effectiveRadPos(b)).toBe('front');
