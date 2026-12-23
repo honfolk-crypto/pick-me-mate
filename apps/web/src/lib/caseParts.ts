@@ -3,6 +3,7 @@
  * opening, expansion slots, fan vent and power supply opening, the motherboard tray with cable holes, the power supply
  * shroud, feet, front ports and glass panels.
  */
+import type { MoboPort } from './moboLayout';
 import { SLOT1_MM, SLOT_PITCH_MM } from '@pcbuilder/shared';
 import type * as THREE from 'three';
 import type { CaseKit, Face, FaceId, Hole, Pattern, Rect } from './caseKit';
@@ -21,8 +22,8 @@ export interface CaseLayout {
   taken: [number, number] | null;
   /** Whether the card stands on edge facing the glass. */
   vertical: boolean;
-  /** Whether a motherboard is in, filling the I/O opening. */
-  board: boolean;
+  /** The motherboard filling the I/O opening: its ports where they have been read, and how far down the case it starts. */
+  board: { top: number; ports: MoboPort[]; shield: string } | null;
   /** Where the tray ends towards the front. */
   trayEnd: number;
   /** Where the shroud ends towards the front, when the case has one, and its top. */
@@ -67,10 +68,12 @@ export interface BackSpec {
 export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   const { W, m } = k;
   const holes: Hole[] = [];
-  // Rear I/O opening: 158.75 x 44.45 mm (ATX), ending just above the first slot.
-  const io: Rect = [L.boardZ - 3, L.bd.y - 6, L.boardZ + 41.5, L.bd.y + 152.7];
-  holes.push({ r: io });
   const slotV = (i: number) => L.bd.y + SLOT1_MM + i * SLOT_PITCH_MM - 1;
+  // Rear I/O opening: 158.75 x 44.45 mm (ATX), ending just above the first slot. The two must not touch: a plate with
+  // overlapping holes is drawn with neither.
+  const ioEnd = slotV(0) - 12.5;
+  const io: Rect = [L.boardZ - 3, ioEnd - 158.75, L.boardZ + 41.5, ioEnd];
+  holes.push({ r: io });
   const z0 = L.boardZ + 2;
   const z1 = Math.min(W - 14, L.boardZ + (s.slotW ?? 108) + 2);
   const block: Rect = [z0, slotV(0) - 10.5, z1, slotV(s.slots - 1) + 10.5];
@@ -106,7 +109,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   k.plate('back', [0, s.cut ?? 0, W, k.floor - (s.cut ?? 0)], -1.5, 0, m[s.mat ?? 'shell'], holes, s.rad ?? 2);
   // A folded lip round the I/O and slot openings.
   frame(k, 'back', block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
-  if (L.board) ioShield(k, io);
+  if (L.board) ioShield(k, io, L.boardZ, L.board);
 
   const cover = m[s.coverMat ?? 'shell'];
   for (let i = 0; i < s.slots; i++) {
@@ -134,10 +137,34 @@ const vertBlock = (k: CaseKit, L: CaseLayout, s: BackSpec, z1: number): Rect => 
   return [u1 - w, v0, u1, v0 + 116];
 };
 
-/** The motherboard's own shield in the I/O opening, with a typical spread of ports (boards differ; not each maker's). */
-function ioShield(k: CaseKit, [a, b, c, d]: Rect) {
+/** The motherboard's own shield in the I/O opening, with its ports, or a typical spread where they have not been read. */
+function ioShield(k: CaseKit, [a, b, c, d]: Rect, z: number, board: NonNullable<CaseLayout['board']>) {
   const { m } = k;
   const u = (a + c) / 2;
+  if (board.ports.length) {
+    k.plate('back', [a + 0.6, b + 0.6, c - 0.6, d - 0.6], -2.4, -1.7, k.paint(board.shield));
+    for (const p of board.ports) {
+      const [w, h] = [p.z1 - p.z0, p.h];
+      // Moved a little where the reading puts it over the opening's edge.
+      const u0 = Math.max(a + 1.2, Math.min(c - 1.2 - w, z + p.z0));
+      const v0 = Math.max(b + 1.2, Math.min(d - 1.2 - h, board.top + p.y));
+      const r: Rect = [u0, v0, u0 + w, v0 + h];
+      const [x, y] = [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2];
+      const inner = p.c ? k.paint(p.c) : m.rubber;
+      if (/audio|jack|wifi|antenna|ps\/?2|button/i.test(p.t)) {
+        const rad = Math.min(w, h) / 2;
+        k.disc('back', x, y, rad, -1.7, /wifi|antenna/i.test(p.t) ? 5 : -1.2, /wifi|antenna/i.test(p.t) ? k.paint('#b08a3c') : /button/i.test(p.t) ? inner : m.metal);
+        if (!/button/i.test(p.t)) k.disc('back', x, y, rad * 0.5, -1.2, /wifi|antenna/i.test(p.t) ? 5.1 : -1.1, inner);
+        continue;
+      }
+      // A metal shell with its mouth, and the coloured tongue in it.
+      const round = /usb-?c|type-?c|thunderbolt|usb4/i.test(p.t) ? Math.min(w, h) / 2 - 0.1 : 0.6;
+      k.plate('back', r, -1.7, -1.2, m.metal, [], round);
+      k.plate('back', inset(r, 0.9), -1.2, -1.1, m.rubber, [], Math.max(0.3, round - 0.9));
+      if (/usb/i.test(p.t) && round < 1) k.box('back', w > h ? [r[0] + 1.6, y - 0.4, r[2] - 1.6, y + 1.2] : [x - 0.4, r[1] + 1.6, x + 1.2, r[3] - 1.6], -1.1, -1, inner);
+    }
+    return;
+  }
   k.plate('back', [a + 0.6, b + 0.6, c - 0.6, d - 0.6], -2.4, -1.7, m.dark);
   const at = (v: number, h: number, w: number, mt: THREE.Material, du = 0) => k.box('back', [u + du - w / 2, b + v, u + du + w / 2, b + v + h], -1.7, -1.2, mt);
   // Down the opening: video, four USB, USB and network, more USB, Wi-Fi and audio.

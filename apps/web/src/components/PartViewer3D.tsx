@@ -2,6 +2,7 @@ import type { FanSpecs, Part } from '@pcbuilder/shared';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { loadBoardPhoto, needsBoardPhoto } from '../lib/boardPhotos';
 import { loadCadModel, needsCadLoad } from '../lib/cadModels';
 import { coolerCadFan } from '../lib/coolerLookList';
 import { buildPartModel, fansShown, type PartModel } from '../lib/partModel';
@@ -184,17 +185,19 @@ export default function PartViewer3D({ part }: { part: Part }) {
     };
   }, []);
 
-  // Fans with a maker's model, and Noctua's coolers with those fans, show drawn shapes until it has loaded.
-  const [cadReady, setCadReady] = useState(false);
+  // Fans with a maker's model, and Noctua's coolers with those fans, show drawn shapes until it has loaded, and boards
+  // plain colours until their photo has.
+  const [cadReady, setCadReady] = useState(0);
   useEffect(() => {
     const slug = coolerCadFan(part.slug) ?? part.slug;
-    if (!needsCadLoad(slug)) return;
+    const fan = needsCadLoad(slug);
+    if (!fan && !needsBoardPhoto(part)) return;
     let alive = true;
-    loadCadModel(slug).then((g) => g && alive && setCadReady(true));
+    (fan ? loadCadModel(slug) : loadBoardPhoto(part)).then((g) => g && alive && setCadReady((n) => n + 1));
     return () => {
       alive = false;
     };
-  }, [part.slug]);
+  }, [part]);
 
   useEffect(() => {
     const l = live.current;

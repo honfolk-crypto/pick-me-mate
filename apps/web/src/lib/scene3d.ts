@@ -10,14 +10,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {
-  BOARD_SIZE,
+  boardSize,
   FAN_COLORS,
   SLOT1_MM,
-  ITX_SLOT_MM,
-  slotFromTop,
-  socketAcross,
   SLOT_PITCH_MM,
-  SOCKET_TO_SLOT_MM,
   PCIE_X16_MM,
   describeLcdContent,
   describeScreen,
@@ -78,7 +74,11 @@ import type { CaseLayout } from './caseParts';
 import { styledCase } from './caseStyles';
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
-import { styledMobo } from './moboStyles';
+import { boardPhoto } from './boardPhotos';
+import { boardPlace } from './boardPlace';
+import { moboLayoutFor } from './moboLayout';
+import { styledMobo, type MoboModel } from './moboStyles';
+import { boardBoxes, tracedMobo } from './moboTraced';
 
 /** Lian Li UNI FAN TL LCD: a round 1.6" 400 x 400 screen in the hub (maker spec). */
 const FAN_LCD = { sh: 'round', in: 1.6, px: [400, 400] } as const satisfies { sh: 'round'; in: number; px: [number, number] };
@@ -245,6 +245,15 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const shrouded = hasShroud(C);
   const boardZ = trayZ + 8;
   const midZ = (trayZ + W) / 2;
+  /**
+   * Middle of a power supply on the floor, off the far side: centred in the main chamber, but kept inside the glass
+   * where the tray sits far over (SUP 01), and clear of the board's plugs and covers in a case low enough for the board
+   * to reach down beside it (Lancool 205 Mesh).
+   */
+  const psuMid = (ph: number, pw: number) => {
+    const beside = !!s.mobo && C.bd.y + boardSize(s.mobo)[1] > B - 9 - ph;
+    return Math.min(beside ? Math.max(midZ, boardZ + 15 + pw / 2) : midZ, W - t - 4 - pw / 2);
+  };
 
   /** A box given by its case-frame extents (mm). */
   const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, m: THREE.Material, parent: THREE.Object3D = group) => {
@@ -602,8 +611,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     } else {
       const ph = atx ? 86 : 64;
       const pw = atx ? 150 : 125;
-      // Centred in the main chamber, but kept inside the glass where the tray sits far over (SUP 01).
-      const pz = Math.min(midZ, W - t - 4 - pw / 2);
+      const pz = psuMid(ph, pw);
       // Drawn as the real unit (psuStyles.ts): fan grille underneath, vent and AC socket on the end against the case
       // wall, cable sockets (or fixed cables) on the end facing into the case, label or lights on the glass side.
       const rear = !(itx || C.psu.at === 'front');
@@ -629,20 +637,20 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const fitted = rz0 ? (s.fans[rz0.id]?.size ?? rs) : 0;
     const psuW = s.psu ? (s.psu.specs.ff === 'ATX' ? [86, 150] : [64, 125]) : [86, 150];
     const [ph, pw] = psuW as [number, number];
-    const pz = Math.min(midZ, W - t - 4 - pw / 2);
+    const pz = psuMid(ph, pw);
     const behind = (dual && !shrouded) || C.psu.at === 'side';
     const th0 = C.psu.at === 'side' ? 10 : Math.max(3, (trayZ - ph) / 2);
     const cardAt = s.gpu && effectiveGpuMount(cp, s.gpuMount);
     const first = (s.mobo?.specs.pcie ?? 1) - 1;
     const L: CaseLayout = {
       // Openings are placed from an ATX board's top edge; a Mini-ITX case gives its own board's.
-      bd: itx ? { x: bd.x, y: bd.y - (SLOT1_MM - ITX_SLOT_MM) } : bd,
+      bd: bd,
       boardZ,
       rear: rz0 ? { y: rz0.y + fitted / 2, z: Math.min(W - t - rs / 2 - 2, Math.max(trayZ + rs / 2 + 2, rz0.cz ?? midZ)), size: rs } : null,
       psu: C.psu.at && C.psu.at !== 'side' ? null : behind ? [th0 + 3, (C.psu.y ?? B - 9 - pw) + 3, th0 + ph - 3, (C.psu.y ?? B - 9 - pw) + pw - 3] : [pz - pw / 2 + 3, B - 9 - ph + 3, pz + pw / 2 - 3, B - 12],
       taken: s.gpu && s.mobo ? [first, first + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
       vertical: cardAt === 'vertical',
-      board: !!s.mobo,
+      board: s.mobo ? { top: bd.y, ports: moboLayoutFor(s.mobo)?.ports ?? [], shield: moboLayoutFor(s.mobo)?.shield ?? '#1b1c20' } : null,
       trayEnd: Math.min(D - R, ...zones.filter((z) => z.tray).map((z) => z.x - 4)),
       shroud: shrouded ? { x1: shroudEnd(C), y: shroudTop(C) } : null,
     };
@@ -692,36 +700,39 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   let boardTop = (_x0: number, _x1: number, _y0: number, _y1: number) => 0;
   const boardLight = glow('#ff2d95', 'rainbow');
   if (M) {
-    const [bw, bh] = BOARD_SIZE[M.specs.ff];
-    b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? SLOT1_MM - ITX_SLOT_MM : 0), w: bw, h: bh };
-    sx = b.x + b.w * socketAcross(M.specs.ff);
+    const [bw, bh] = boardSize(M);
+    b = { x: C.bd.x, y: C.bd.y, w: bw, h: bh };
     // Slots sit at fixed ATX positions; the socket sits the measured (or typical) distance above the first x16 slot.
-    sy = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
-    // The board in its line's own look (moboStyles.ts): socket, VRM heatsinks and chokes, I/O shroud, M.2 shields,
-    // the maker's expansion slots, chipset, headers. Placed at the board's top-left corner.
-    const slots = M.specs.ram ?? 4;
-    // Memory slots start about 62% across a full-width board; on Mini-ITX they sit by the right-hand edge
-    // (141 and 150 mm across on the board measured for socketAcross).
-    const ramX = (i: number) => (M.specs.ff === 'ITX' ? b!.x + b!.w - 14 - (slots - i) * 9 : b!.x + b!.w * 0.62 + i * 9);
+    const at = boardPlace(M);
+    sx = b.x + at.sx;
+    sy = b.y + at.sy;
+    const slots = at.ram.length;
+    const ramX = (i: number) => b!.x + at.ram[i]!;
+    const [ram0, ram1] = [b.y + at.ramY[0], b.y + at.ramY[1]];
+    // The board as measured from the maker's photo (moboTraced.ts), or in its line's look (moboStyles.ts), placed at
+    // its top rear corner.
+    const layout = moboLayoutFor(M);
+    const reg = { geo: <T extends THREE.BufferGeometry>(g: T) => (geos.add(g), g), mat: (q: THREE.MeshStandardMaterialParameters) => mat(q), tex: <T extends THREE.Texture>(t: T) => (textures.add(t), t), light: () => boardLight };
     const bs = boardSlots(M);
-    const top0 = slotFromTop(M.specs.ff);
-    const board = styledMobo(
-      {
-        look: moboLookFor(M),
-        ff: M.specs.ff,
-        w: b.w,
-        h: b.h,
-        socket: { x: sx - b.x, y: sy - b.y, sk: M.specs.sk },
-        ram: { xs: Array.from({ length: slots }, (_, i) => ramX(i) - b!.x), y0: 14, y1: 14 + Math.min(133, b.h * 0.6) },
-        slots: bs.slots.map((q) => ({ y: top0 + (q.pos - 1) * SLOT_PITCH_MM, size: q.size })),
-        m2: M.specs.m2 ?? 2,
-        sata: bs.sata,
-        pcbWhite: M.specs.look?.pcb === 'white',
-        ssd: !!s.stor?.specs.m,
-        cpu: !!s.cpu,
-      },
-      { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), tex: (t) => (textures.add(t), t), light: () => boardLight },
-    );
+    const board = layout
+      ? tracedMobo({ layout, photo: boardPhoto(M), w: b.w, h: b.h, sk: M.specs.sk, ssd: !!s.stor?.specs.m, cpu: !!s.cpu }, reg)
+      : styledMobo(
+          {
+            look: moboLookFor(M),
+            ff: M.specs.ff,
+            w: b.w,
+            h: b.h,
+            socket: { x: at.sx, y: at.sy, sk: M.specs.sk },
+            ram: { xs: at.ram, y0: at.ramY[0], y1: at.ramY[1] },
+            slots: bs.slots.map((q) => ({ y: SLOT1_MM + (q.pos - 1) * SLOT_PITCH_MM, size: q.size })),
+            m2: M.specs.m2 ?? 2,
+            sata: bs.sata,
+            pcbWhite: M.specs.look?.pcb === 'white',
+            ssd: !!s.stor?.specs.m,
+            cpu: !!s.cpu,
+          },
+          reg,
+        );
     boardTop = (x0, x1, y0, y1) => board.heightAt(x0 - b!.x, x1 - b!.x, y0 - b!.y, y1 - b!.y);
     const bx = b.x;
     const by = b.y;
@@ -729,30 +740,32 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       ch.position.add(P(bx, by, boardZ));
       group.add(ch);
     }
-    const slotCol = board.look.slot;
+    const slotCol = layout ? null : (board as MoboModel).look.slot;
     mark('board');
     // Memory: sticks 133 mm long.
     const Rm = s.ram;
     {
       const ht = Rm ? (Rm.specs.ht ?? (Rm.specs.rgb ? 44 : 34)) : 4;
-      ramArea = { x0: Math.min(ramX(0), ramX(slots - 1)) - 1, x1: Math.max(ramX(0), ramX(slots - 1)) + 7, y0: b.y + 14, y1: b.y + 14 + Math.min(133, b.h * 0.6), top: boardZ + ht };
+      ramArea = { x0: Math.min(ramX(0), ramX(slots - 1)) - 1, x1: Math.max(ramX(0), ramX(slots - 1)) + 7, y0: ram0, y1: ram1, top: boardZ + ht };
     }
-    const slotMat = mat({ color: slotCol, roughness: 0.6 });
-    const latch = mat({ color: slotCol === '#121317' ? '#3a3f49' : '#d9dbde', roughness: 0.5 });
-    for (let i = 0; i < slots; i++) {
-      const x = ramX(i);
-      const y1 = b.y + 14 + Math.min(133, b.h * 0.6);
-      box(x, x + 6, b.y + 14, y1, boardZ, boardZ + 4, slotMat);
-      // Clips at each end of the slot.
-      box(x, x + 6, b.y + 9, b.y + 14, boardZ, boardZ + 8, latch);
-      if (y1 + 5 < b.y + b.h) box(x, x + 6, y1, y1 + 5, boardZ, boardZ + 8, latch);
+    // A measured board draws its own memory slots.
+    if (slotCol) {
+      const slotMat = mat({ color: slotCol, roughness: 0.6 });
+      const latch = mat({ color: slotCol === '#121317' ? '#3a3f49' : '#d9dbde', roughness: 0.5 });
+      for (let i = 0; i < slots; i++) {
+        const x = ramX(i);
+        box(x, x + 6, ram0, ram1, boardZ, boardZ + 4, slotMat);
+        // Clips at each end of the slot.
+        box(x, x + 6, ram0 - 5, ram0, boardZ, boardZ + 8, latch);
+        if (ram1 + 5 < b.y + b.h) box(x, x + 6, ram1, ram1 + 5, boardZ, boardZ + 8, latch);
+      }
     }
     if (Rm) {
       // Fill slots 2 and 4 first, as boards recommend for two sticks.
       const order = Rm.specs.k === 2 && slots >= 4 ? [1, 3] : Array.from({ length: Rm.specs.k }, (_, i) => i);
       // Each stick in its line's own look (ramStyles.ts), turned so it runs down the board and stands off it.
       const look = ramLookFor(Rm);
-      const len = Math.min(133, b.h * 0.6);
+      const len = Math.min(133, ram1 - ram0);
       // Height off the board from the maker where known; typical sticks are 34 mm, or 44 mm with a light bar.
       const ht = Rm.specs.ht ?? (Rm.specs.rgb ? 44 : 34);
       const ramLight = Rm.specs.rgb ? glow('#ff2d95', 'rainbow') : null;
@@ -764,7 +777,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         );
         // Local x runs down the board, y off it, z across the slot row (mirrored, so the stick fills x to x + 7).
         stick.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0)));
-        stick.position.copy(P(x + STICK_T, b.y + 14, boardZ + 4));
+        stick.position.copy(P(x + STICK_T, ram0, boardZ + 4));
         // Tells the sticks from the slots they sit in, for the part pages (partModel.ts).
         stick.userData.stick = true;
         group.add(stick);
@@ -773,9 +786,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     mark('ram');
     // The card plugs into the first x16 slot, below the socket, in small cases too (it used to be drawn at a fixed
     // height there, which put it through the CPU cooler).
-    const slotY = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+    const slotY = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
     gy = Math.round(slotY - 6);
-    slotAt = P(b.x + 50 + PCIE_X16_MM / 2, slotY, boardZ + 10);
+    slotAt = P(b.x + at.slotX + PCIE_X16_MM / 2, slotY, boardZ + 10);
   }
   mark('board');
   if (s.stor && !s.stor.specs.m) {
@@ -1061,10 +1074,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     if (z.ax === 'h') return [cx - e, cx + e, cy - f, cy + f, cz - e, cz + e];
     return [cx - e, cx + e, cy - e, cy + e, cz - f, cz + f];
   };
-  /** Overlap volume of two boxes, counting only overlaps over 1 mm every way (as the fit tests do). */
+  /** Overlap volume of two boxes, counting only overlaps over 0.5 mm every way (as the fit tests do). */
   const hit = (a: Ext, b: Ext) => {
     const d = [0, 2, 4].map((k) => Math.min(a[k + 1]!, b[k + 1]!) - Math.max(a[k]!, b[k]!));
-    return d.every((v) => v > 1) ? d[0]! * d[1]! * d[2]! : 0;
+    return d.every((v) => v > 0.5) ? d[0]! * d[1]! * d[2]! : 0;
   };
   /** Length (mm) of a position's rail: top and bottom as measured, others as long as the longest fan row it takes. */
   const railLen = (z: Zone) => (z.ax === 'h' && z.w ? z.w : Math.max(...Object.entries(z.opts).map(([k, n]) => Number(k) * n)));
@@ -1144,7 +1157,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const toCase = (b: THREE.Box3): Ext => [b.min.x + D / 2, b.max.x + D / 2, H / 2 - b.max.y, H / 2 - b.min.y, b.min.z + W / 2, b.max.z + W / 2];
     const parts: Ext[] = group.children
       .filter((o) => ['board', 'ram', 'psu', 'shroud'].includes(o.userData.part as string))
-      .map((o) => toCase(new THREE.Box3().setFromObject(o)));
+      .flatMap((o) => (o.updateMatrixWorld(), boardBoxes(o)).map(toCase));
     /** Fans of a position, its row slid d mm. Spare fans in the radiator's own row are left to the user. */
     const rowExts = (z: Zone, d: number) => {
       const zs = s.fans[z.id];

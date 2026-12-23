@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { buildFanState, checkCompat, colourBase, gpuMounts, zoneBlockedByGpu, type CaseSpecs, type GpuMountKind, type Part } from '@pcbuilder/shared';
+import { boardBoxes } from './moboTraced';
 import type { SceneInput } from './renderSvg';
 
 // The model paints a few textures on canvases; tests run without a DOM, so give them a canvas that draws nothing.
@@ -72,7 +73,9 @@ function boxes(s: SceneInput) {
   const m = buildPcModel(s, { airflow: false });
   m.group.updateMatrixWorld(true);
   const out: { part: string; zone?: string; box: THREE.Box3 }[] = [];
-  for (const o of m.group.children) if (!o.userData.guide) out.push({ part: o.userData.part as string, zone: o.userData.zone as string | undefined, box: new THREE.Box3().setFromObject(o) });
+  // Board covers count in their measured outline (rows of boxes), not as one box round a shape with a cut-off corner.
+  for (const o of m.group.children)
+    if (!o.userData.guide) for (const box of boardBoxes(o)) out.push({ part: o.userData.part as string, zone: o.userData.zone as string | undefined, box });
   m.dispose();
   return out;
 }
