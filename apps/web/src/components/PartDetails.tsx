@@ -176,6 +176,8 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                   <div><span className="tag model">3D look</span> Drawn at its real size in its line's own look: shroud trim, fans, lights, backplate cut-out and power plugs, from reviews and the maker's specs.</div>
                 ) : part.category === 'fan' && fanLookFor(part.slug, (part.specs as { size?: number }).size ?? 0) ? (
                   <div><span className="tag model">3D look</span> Drawn in its own look: frame, blades, hub and lights from the maker's photos and specs.</div>
+                ) : part.category === 'stor' && !(part.specs as { m?: number }).m ? (
+                  <div><span className="tag model">3D look</span> Drawn as the real drive, from photos of one in the same line. Hard drives look plainer than the maker's picture: a steel lid with a paper label. Codes and small print are stand-ins.</div>
                 ) : part.category === 'cpu' || part.category === 'stor' ? (
                   <div className="hint">Drawn to size in a typical shape, with its name in plain type instead of the maker's own label.</div>
                 ) : (
