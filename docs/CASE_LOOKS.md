@@ -44,7 +44,7 @@ not in this repository or on the site.
 | `h9-2023` | NZXT H9 Flow (2023) | NZXT pictures and manual | How deep the tray sits, underside |
 | `h9-elite` | NZXT H9 Elite | The H9 Flow (2023) body, with the Elite's glass roof from NZXT pictures | Same as the H9 Flow (2023) |
 | `focus-2` | Fractal Design Focus 2 (glass side) | [Product page](https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-tg-clear-tint/) | Rear edge of the roof filter, underside |
-| `view-270` | Thermaltake View 270 TG ARGB | Thermaltake pictures and review photos | Heights (6 mm), order of the ports, underside |
+| `view-270` | Thermaltake View 270 TG ARGB | Thermaltake pictures and review photos | Heights (6 mm; the board is drawn 5 mm lower than measured, so tall coolers clear the roof fans), order of the ports, underside |
 | `pb501` | be quiet! Pure Base 501 Airflow, with a steel or a glass side | [Product page](https://www.bequiet.com/en/case/5322) and manual | Height of the front fan, where the shroud ends for a front radiator, underside |
 | `pb501-dx` | be quiet! Pure Base 501 DX | [Product page](https://www.bequiet.com/en/case/5753); same body | Where the light strips flare at the corners |
 | `gt502` | ASUS TUF Gaming GT502 | [Product page](https://www.asus.com/uk/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502/techspec/) and Overclock3D's review photos, all at an angle | Everything by 8 mm; widths on the front; underside. The cloth straps are drawn nearly flat, because ASUS's height doesn't seem to count them |

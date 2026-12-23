@@ -68,13 +68,13 @@ const PAIRS: [string, string][] = [
   ['cooler', 'anyfan'],
   ['ram', 'anyfan'],
   ['psu', 'fans'],
-  ['gpu', 'fans'],
+  ['gpu pieces', 'fans'],
   ['cooler', 'radiator'],
   ['gpu', 'radiator'],
   ['ram', 'radiator'],
 ];
 
-const USED = new Set(PAIRS.flat());
+const USED = new Set([...PAIRS.flat(), 'gpu']);
 
 /**
  * A fan or radiator turned across a corner (H6 Flow, H9 Flow) fills only the diagonal of its upright box. Its own box,
@@ -115,6 +115,9 @@ function partBoxes(s: SceneInput) {
     if (k === 'pump' && c.type === 'Group') c.traverse((o) => (o as THREE.Mesh).isMesh && pieces.push(o));
     else pieces.push(c);
     out.set(k, [...(out.get(k) ?? []), ...pieces.map(boxOf)]);
+    // Fans pushed out by a radiator beside the board can reach under a card's cooler, next to its slot contacts (3500X):
+    // the card's own pieces say whether they touch, where one box round the lot would fill that gap.
+    if (k === 'gpu') c.traverse((o) => (o as THREE.Mesh).isMesh && out.set('gpu pieces', [...(out.get('gpu pieces') ?? []), new THREE.Box3().setFromObject(o)]));
     if (k !== c.userData.part) out.set('anyfan', [...(out.get('anyfan') ?? []), boxOf(c)]);
   }
   m.dispose();

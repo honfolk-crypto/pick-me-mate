@@ -2759,7 +2759,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   },
 
   'o11-air-mini': {
-    front1: 380,
+    front1: 394,
     trayEnd: 236,
     back: {
       slots: 7,
@@ -2784,9 +2784,9 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       const r: Rect = [13, 7, 212, 358];
       k.plate('front', [0, 0, 224.5, 363], -2, 0, m.shell, [{ r, rad: 1 }], 1);
       k.mesh('front', r, -0.8, { k: 'round', p: 3.6, open: 0.45 });
-      k.box('front', [0, 0, 2, 363], 380 - D, -2, m.shell);
-      k.box('front', [225.5, 0, W, 363], 380 - D, 0, m.trim);
-      k.plate('front', [4, 4, 224, 359], 378.5 - D, 380 - D, m.inner, [{ c: [112, 113], rad: 67 }, { c: [112, 253], rad: 67 }]);
+      k.box('front', [0, 0, 2, 363], 394 - D, -2, m.shell);
+      k.box('front', [225.5, 0, W, 363], 394 - D, 0, m.trim);
+      k.plate('front', [4, 4, 224, 359], 392.5 - D, 394 - D, m.inner, [{ c: [112, 113], rad: 67 }, { c: [112, 253], rad: 67 }]);
     },
     top(k) {
       const { W, D, m } = k;
@@ -2817,7 +2817,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     },
     sides(k) {
       const { D, m } = k;
-      sideFrame(k, 380, [22, 27, 376, 337], 3);
+      sideFrame(k, 394, [22, 27, 376, 337], 3);
       glassPanel(k, 'side', [0, 1, D - 1, 362], -4, 0, [25, 28, 24, 27]);
       const [a, b]: [Rect, Rect] = [[D - 368, 7, D - 243, 358], [D - 160, 7, D - 38, 358]];
       k.plate('far', [1, 1, D, 362], -2, 0, m.shell, [{ r: a, rad: 1 }, { r: b, rad: 1 }], 1);
