@@ -27,13 +27,13 @@ export const FORM_FACTOR_LABEL: Record<FormFactor, string> = {
 /** Board footprint in mm as drawn from the glass side: [depth, height]. */
 /**
  * Expansion slots sit at fixed ATX positions 20.32 mm (0.8 in) apart. microATX keeps positions 1-4 and Mini-ITX keeps
- * position 1, so a slot is at the same height on every board size. SLOT1_MM is the approximate distance from the
+ * position 1, so a slot is at the same height on every board size. SLOT1_MM is the distance from the
  * board's top edge to the position-1 slot.
  */
 export const SLOT_PITCH_MM = 20.32;
 /** Length of a PCIe x16 slot connector on the board (PCI Express CEM spec). */
 export const PCIE_X16_MM = 89;
-export const SLOT1_MM = 165;
+export const SLOT1_MM = 162.5;
 /**
  * A Mini-ITX board's one slot sits about 15 mm above its bottom edge (155 mm below its top). In an ATX case that slot
  * lines up with the case's first slot opening, so the board sits SLOT1_MM - ITX_SLOT_MM below the ATX top edge.

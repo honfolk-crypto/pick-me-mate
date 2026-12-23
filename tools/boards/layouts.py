@@ -5,12 +5,15 @@ Turns the motherboard research (one traced JSON and one straightened photo per b
 
 - apps/web/src/lib/moboLayouts.json: the numbers the 3D view needs, small and in one file
 - apps/web/public/boards/<board>.webp: the photo each measured board wears
+- packages/shared/data/parts.json: which slot position the first x16 slot is in (`pcie`), and the distance from the
+  socket to it (`sd`) where no review's figure is there already
 
 The research folder has boards/<board>.json and photos/<board>/top.jpg; see docs/MOBO_LOOKS.md. Boards whose research
 file is missing are left as they are.
 """
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -114,6 +117,27 @@ def compact(d, w, h, img):
     return out
 
 
+def set_specs(slug, board, specs):
+    """Puts what the fit checks use into parts.json, changing only this board's line of it."""
+    slot = next((s for s in board['slots'] if s['s'] == 16), None)
+    if not slot:
+        return
+    path = os.path.join(ROOT, 'packages/shared/data/parts.json')
+    text = open(path).read()
+    at = text.index(f'"slug": "mobo-{slug}"')
+    end = text.index('"slug":', at + 8) if '"slug":' in text[at + 8:] else len(text)
+    part = text[at:end]
+    new = {} if specs['ff'] == 'ITX' else {'pcie': max(1, round((slot['y'] - 162.5) / 20.32) + 1)}
+    if 'sd' not in specs:
+        new['sd'] = round(slot['y'] - board['socket'][1])
+    for k, v in new.items():
+        if re.search(rf'"{k}": \d+', part):
+            part = re.sub(rf'"{k}": \d+', f'"{k}": {v}', part)
+        else:
+            part = re.sub(r'( *)("ram": \d+),', rf'\1\2,\n\1"{k}": {v},', part, count=1)
+    open(path, 'w').write(text[:at] + part + text[end:])
+
+
 def main(src):
     boards = {p['slug'][5:]: p for p in json.load(open(os.path.join(ROOT, 'packages/shared/data/parts.json'))) if p['category'] == 'mobo'}
     old = json.load(open(OUT)) if os.path.exists(OUT) else {}
@@ -130,6 +154,7 @@ def main(src):
         photo = (d.get('photo') or f'photos/{slug}/top.jpg').split('/')[1]
         img = Image.open(os.path.join(src, 'photos', photo, 'top.jpg')).convert('RGB')
         old[slug] = compact(d, w, h, img)
+        set_specs(slug, old[slug], part['specs'])
         if photo != slug:
             old[slug]['photo'] = photo
         to = os.path.join(PHOTOS, photo + '.webp')
