@@ -1,48 +1,36 @@
 /**
- * Power supply lines the 3D view draws in their own look. Most are measured side by side (psuMeasured.ts). A few get the
- * standard shape with something of their own: where the cable sockets are (end, glass-facing side, or the step of an
- * L-shaped case), see-through panels, lights and the casing colour (psuStyles.ts). Any other unit gets the plain
- * standard shape. Sources in docs/PSU_LOOKS.md.
+ * Power supply lines the 3D view draws in their own look. Nearly all are measured side by side (psuMeasured.ts). White
+ * units with no measured pictures get the standard shape in white (psuStyles.ts). Any other unit gets the plain standard
+ * shape. Sources in docs/PSU_LOOKS.md.
  */
 import type { Part, PsuSpecs } from '@pcbuilder/shared';
 
 /** Units drawn side by side from measured pictures (psuMeasured.ts). */
 export type MeasuredPsuId =
-  | 'corsair-rme' | 'corsair-rmx' | 'corsair-sf' | 'corsair-cx'
+  | 'corsair-rme' | 'corsair-rmx' | 'corsair-sf' | 'corsair-cx' | 'corsair-shift' | 'corsair-shift-crystal'
   | 'msi-agl' | 'msi-a1000gl' | 'msi-gls' | 'msi-bn' | 'msi-mpg' | 'msi-meg'
-  | 'tt-gfa3' | 'tt-bx1' | 'asus-tuf' | 'giga-ud' | 'deepcool-pn'
+  | 'tt-gfa3' | 'tt-bx1' | 'asus-tuf' | 'rog-aura' | 'giga-ud' | 'deepcool-pn'
   | 'seasonic-focus' | 'seasonic-core' | 'seasonic-vertex'
   | 'cm-mwe-gold-v3' | 'cm-mwe-1050' | 'cm-v-sfx' | 'cm-bronze-v3'
-  | 'bq-pp13' | 'bq-pp12' | 'nzxt-c' | 'nzxt-c750-core' | 'lianli-sp';
+  | 'bq-pp13' | 'bq-pp12' | 'nzxt-c' | 'nzxt-c750-core' | 'lianli-sp' | 'lianli-edge-gold' | 'lianli-edge-platinum';
 /** Units drawn as the standard shape with something of their own (psuStyles.ts). */
-export type SimplePsuId = 'shift' | 'shift-crystal' | 'edge' | 'rog-aura' | 'white';
+export type SimplePsuId = 'white';
 export type PsuLookId = SimplePsuId | MeasuredPsuId;
 
 export interface PsuLook {
-  /** Where the modular sockets are: the inner end (usual), the side facing the glass (SHIFT), or an L-shaped step (EDGE). */
-  sockets: 'end' | 'side' | 'step';
-  /** Clear panels showing the insides (SHIFT Crystal). */
-  window?: 1;
-  /** A light strip along the glass-facing side (ROG Strix Aura). */
-  light?: 1;
   /** Casing colour, where not black. */
   colour?: string;
-  /** Brushed aluminium casing. */
-  alu?: 1;
 }
 
 export const PSU_LOOKS: Record<SimplePsuId, PsuLook> = {
-  shift: { sockets: 'side' },
-  'shift-crystal': { sockets: 'side', window: 1 },
-  edge: { sockets: 'step' },
-  'rog-aura': { sockets: 'end', light: 1, alu: 1, colour: '#3a3e45' },
-  white: { sockets: 'end', colour: '#e8e9ec' },
+  white: { colour: '#e8e9ec' },
 };
 
 const RULES: [RegExp, PsuLookId][] = [
-  [/Corsair .*Shift Crystal/i, 'shift-crystal'],
-  [/Corsair .*Shift/i, 'shift'],
-  [/Lian Li Edge/i, 'edge'],
+  [/Corsair .*Shift Crystal/i, 'corsair-shift-crystal'],
+  [/Corsair .*Shift/i, 'corsair-shift'],
+  [/Lian Li Edge Platinum/i, 'lianli-edge-platinum'],
+  [/Lian Li Edge/i, 'lianli-edge-gold'],
   [/ASUS ROG Strix .*Aura/i, 'rog-aura'],
   [/\bWhite\b/i, 'white'],
   [/Corsair RM\d+e$/, 'corsair-rme'],

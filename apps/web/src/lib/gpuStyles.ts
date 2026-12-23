@@ -436,6 +436,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const z0 = BACK + 3.4;
     const pins = reg.mat({ color: '#c9a357', metalness: 0.9, roughness: 0.35 });
     const plastic = reg.mat({ color: c.white ? '#e4e6ea' : '#191a1e', roughness: 0.5 });
+    // Where the power cables plug in, in the card's own frame (cables.ts).
+    group.userData.plug = { at: new THREE.Vector3(plugX, h - 0.4, z0 + 5), kind: c.plugs };
     for (let i = 0; i < n; i++) {
       const x = plugX - ((n - 1) * 24) / 2 + i * 24;
       const small = c.plugs === '16pin';
