@@ -10,5 +10,12 @@
   "slugs": "^cpu-amd-ryzen-5-5500x3d$",
   "shows": "Ryzen 9 5900X",
   "file": "File:AMD Ryzen 9 5900X by BugWarp 02.jpg"
+ },
+ {
+  "key": "sapphire-pulse-rx-9070-xt",
+  "slugs": "^gpu-sapphire-pulse-radeon-rx-9070-xt$",
+  "shows": "Sapphire Pulse Radeon RX 9070 XT",
+  "file": "File:Sapphire Pulse Radeon RX 9070 XT - Lüfter 1.jpg",
+  "changes": "made smaller"
  }
 ]

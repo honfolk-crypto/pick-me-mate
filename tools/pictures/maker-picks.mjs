@@ -5,13 +5,14 @@
 //   apply   reads maker-picks.json ({ "<part slug>": { "url": "<maker image>", "page": "<maker page it is on>" } }),
 //           saves each picture under apps/web/public/parts/maker/<slug>.webp (600 px) and sets the part's image.
 //           Parts that already have a picture are left alone unless their slug is listed in "replace".
+//           Add part slugs after "apply" to do only those.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const here = fileURLToPath(new URL('./', import.meta.url));
 const UA = 'PickMeMatePictures/1.0 (private PC part catalogue; fetches one product picture per part)';
-const MAKER_HOSTS = /(^|\.)(lian-li\.com|tryx\.com|thermalright\.com|thermaltake(usa)?\.com(\.au)?|thermaltake\.com|noctua\.at|fractal-design\.com|corsair\.com|nzxt\.com|bequiet\.com|arctic\.de|hyte\.com|phanteks\.com|antec\.com|asus\.com|coolermaster\.com|deepcool\.com|montechpc\.com|formulav-line\.com|idcooling\.com|scythe-eu\.com|scythe\.com|silverstonetek\.com|cdn\.shopify\.com|shopify\.com|ctfassets\.net|sanity\.io|cloudfront\.net|amazonaws\.com|akamaized\.net|imgix\.net|bigcommerce\.com)$/i;
+const MAKER_HOSTS = /(^|\.)(lian-li\.com|tryx\.com|thermalright\.com|thermaltake(usa)?\.com(\.au)?|thermaltake\.com|noctua\.at|fractal-design\.com|corsair\.com|nzxt\.com|bequiet\.com|arctic\.de|hyte\.com|phanteks\.com|antec\.com|asus\.com|coolermaster\.com|deepcool\.com|montechpc\.com|formulav-line\.com|idcooling\.com|scythe\.co\.jp|scythe-eu\.com|scythe\.com|silverstonetek\.com|cdn\.shopify\.com|shopify\.com|ctfassets\.net|sanity\.io|cloudfront\.net|amazonaws\.com|akamaized\.net|imgix\.net|bigcommerce\.com)$/i;
 
 let sharp = null;
 try { sharp = (await import('sharp')).default; } catch { /* keep originals without sharp */ }
@@ -38,7 +39,7 @@ async function allowed(url) {
   return best ? best.allow : true;
 }
 
-async function apply() {
+async function apply(only) {
   const picks = JSON.parse(readFileSync(here + 'maker-picks.json', 'utf8'));
   const replace = new Set(picks.replace ?? []);
   const partsFile = root + 'packages/shared/data/parts.json';
@@ -47,6 +48,7 @@ async function apply() {
   mkdirSync(root + 'apps/web/public/parts/maker/', { recursive: true });
   let ok = 0, failed = 0;
   for (const [slug, pick] of Object.entries(picks.picks)) {
+    if (only.length && !only.includes(slug)) continue;
     const part = bySlug.get(slug);
     try {
       if (!part) throw new Error('not in parts.json');
@@ -83,6 +85,6 @@ async function apply() {
   console.log(`\nSaved ${ok} picture(s), ${failed} failed.`);
 }
 
-const mode = process.argv[2];
-if (mode === 'apply') await apply();
-else { console.error('usage: maker-picks.mjs apply'); process.exit(1); }
+const [mode, ...only] = process.argv.slice(2);
+if (mode === 'apply') await apply(only);
+else { console.error('usage: maker-picks.mjs apply [slug ...]'); process.exit(1); }

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, buildPhotoUrl, type SavedBuild } from '../api';
 import { shrinkPicture, useCoverCandidate } from '../lib/coverPhoto';
+import { AI_PHOTOS } from '../lib/features';
 import { useDialog } from '../lib/useDialog';
 
 type Cover = { kind: 'keep' } | { kind: 'none' } | { kind: 'new'; image: string; from: 'ai' | 'upload' };
@@ -87,7 +88,7 @@ export function ShareDialog({ build, onClose, onShared }: { build: SavedBuild; o
                   <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => upload(e.target.files?.[0])} hidden />
                 </label>
                 <button className={cover.kind === 'none' ? 'on' : ''} onClick={() => setCover({ kind: 'none' })}>No picture</button>
-                {!ai && !was.hasPhoto && <p className="hint small" style={{ margin: 0 }}>Tip: make an AI photo in the 3D view first and it shows up here.</p>}
+                {AI_PHOTOS && !ai && !was.hasPhoto && <p className="hint small" style={{ margin: 0 }}>Tip: make an AI photo in the 3D view first and it shows up here.</p>}
               </div>
             </div>
             {error && <div className="chk bad">{error}</div>}

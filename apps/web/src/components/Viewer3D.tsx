@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { setCoverCandidate } from '../lib/coverPhoto';
+import { AI_PHOTOS } from '../lib/features';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { api, ApiError, type AiStatus } from '../api';
@@ -69,6 +70,7 @@ export default function Viewer3D({ scene, below }: Props) {
 
   // Ask once whether AI photos are switched on, so the button can say so before anyone waits for it.
   useEffect(() => {
+    if (!AI_PHOTOS) return;
     let live = true;
     api.aiRenderStatus().then((s) => live && setAiStatus(s), () => {});
     return () => {
@@ -389,7 +391,7 @@ export default function Viewer3D({ scene, below }: Props) {
         Drag to turn the build, scroll or pinch to zoom. Built to scale from published sizes; parts makers don't publish (such as card height) use typical sizes.
       </p>
       {below}
-      {aiStatus && !aiStatus.ready ? (
+      {!AI_PHOTOS ? null : aiStatus && !aiStatus.ready ? (
         <details className="ai-off">
           <summary>✨ AI photos are not set up yet</summary>
           <p className="hint">{aiMessage(aiStatus.problem ?? 'ai_not_configured')}</p>

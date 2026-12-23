@@ -4,7 +4,8 @@
 //   fetch  downloads every picture in part-picks.json ({ "<part slug>": { "url": "<image>", "page": "<maker page>" } })
 //          that the part doesn't have yet, puts it on white, shrinks it to 600 px, saves it as
 //          apps/web/public/parts/maker/<slug>.webp and sets the part's "image". Results go to part-picks-result.json.
-//          Add "--force" after fetch to download again pictures that were already saved.
+//          Add "--force" after fetch to download again pictures that were already saved, and part slugs to do
+//          only those.
 //   check-robots  takes away saved picks whose picture the maker's robots.txt asks robots not to fetch.
 //   candidates  reads part-candidates.json ({ "<part slug>": ["<maker page>", ...] }), opens each page and saves small
 //          previews of the product pictures it shows into part-candidates/ with part-candidates/list.json, so the right one can be
@@ -15,9 +16,10 @@ import sharp from 'sharp';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const here = fileURLToPath(new URL('./', import.meta.url));
-const UA = 'PickMeMatePictures/1.0 (private PC part catalogue; fetches one product picture per part)';
+// Just the name: amd.com doesn't answer the longer description the other tools send.
+const UA = 'PickMeMatePictures/1.0';
 
-async function fetchAll(force) {
+async function fetchAll(force, only) {
   const picks = JSON.parse(readFileSync(here + 'part-picks.json', 'utf8'));
   const partsPath = root + 'packages/shared/data/parts.json';
   const parts = JSON.parse(readFileSync(partsPath, 'utf8'));
@@ -26,6 +28,7 @@ async function fetchAll(force) {
   mkdirSync(dir, { recursive: true });
   const result = { saved: [], failed: [] };
   for (const [slug, pick] of Object.entries(picks)) {
+    if (only.length && !only.includes(slug)) continue;
     const part = bySlug.get(slug);
     if (!part) { result.failed.push({ slug, reason: 'not in parts.json' }); continue; }
     const name = `${slug}.webp`;
@@ -155,8 +158,8 @@ async function checkRobots() {
   writeFileSync(partsPath, JSON.stringify(parts, null, 1) + '\n');
 }
 
-const [mode, flag] = process.argv.slice(2);
-if (mode === 'fetch') await fetchAll(flag === '--force');
+const [mode, ...args] = process.argv.slice(2);
+if (mode === 'fetch') await fetchAll(args.includes('--force'), args.filter((a) => a !== '--force'));
 else if (mode === 'candidates') await candidates();
 else if (mode === 'check-robots') await checkRobots();
-else { console.error('Use: node tools/pictures/part-picks.mjs fetch [--force] | candidates'); process.exit(1); }
+else { console.error('Use: node tools/pictures/part-picks.mjs fetch [--force] [slug ...] | candidates'); process.exit(1); }

@@ -1309,6 +1309,366 @@
    "url": "https://www.formulav-line.com/wp-content/uploads/2025/06/Air-Fusion-3-WH-Reverse-2.png.webp",
    "page": "https://www.formulav-line.com/production/air-fusion-3/",
    "colour": "white"
+  },
+  "cool-lian-li-galahad-ii-lcd-280": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/11/280_lcd_b_c.jpg",
+   "page": "https://lian-li.com/product/galahad-ii-lcd/",
+   "colour": "black"
+  },
+  "cool-lian-li-galahad-ii-lcd-360": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/11/360_lcd_b_c.jpg",
+   "page": "https://lian-li.com/product/galahad-ii-lcd/",
+   "colour": "black"
+  },
+  "cool-lian-li-galahad-ii-lcd-360-sl-inf": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/11/360_lcd_inf_b_c.jpg",
+   "page": "https://lian-li.com/product/galahad-ii-lcd/",
+   "colour": "black"
+  },
+  "cool-lian-li-galahad-ii-trinity-240": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/07/240_t_b.jpg",
+   "page": "https://lian-li.com/product/galahad-ii-trinity/",
+   "colour": "black"
+  },
+  "cool-lian-li-galahad-ii-trinity-240-sl-inf": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/07/240inf_b.jpg",
+   "page": "https://lian-li.com/product/galahad-ii-trinity/",
+   "colour": "black"
+  },
+  "cool-lian-li-galahad-ii-trinity-360": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/07/360_t_b.jpg",
+   "page": "https://lian-li.com/product/galahad-ii-trinity/",
+   "colour": "black"
+  },
+  "cool-lian-li-galahad-ii-trinity-360-sl-inf": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/07/360inf_b.jpg",
+   "page": "https://lian-li.com/product/galahad-ii-trinity/",
+   "colour": "black"
+  },
+  "cool-lian-li-galahad-ii-trinity-360-white": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/07/360_t_w.jpg",
+   "page": "https://lian-li.com/product/galahad-ii-trinity/",
+   "colour": "white"
+  },
+  "cool-lian-li-galahad-ii-trinity-360-sl-inf-white": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/07/360inf_w.jpg",
+   "page": "https://lian-li.com/product/galahad-ii-trinity/",
+   "colour": "white"
+  },
+  "cool-lian-li-galahad-ii-trinity-performance-360": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/06/360gal_t_p_b.jpg",
+   "page": "https://lian-li.com/product/galahad-ii-trinity-performance/",
+   "colour": "black"
+  },
+  "cool-lian-li-hydroshift-ii-lcd-c-360tl": {
+   "url": "https://lian-li.com/wp-content/uploads/2025/05/01-HydroShift-II-LCD-C-360TL_Black.jpg",
+   "page": "https://lian-li.com/product/hydroshift-ii-lcd/",
+   "colour": "black"
+  },
+  "cool-lian-li-hydroshift-ii-lcd-c-360cl": {
+   "url": "https://lian-li.com/wp-content/uploads/2025/05/04-HydroShift-II-LCD-C-360CL_Black.jpg",
+   "page": "https://lian-li.com/product/hydroshift-ii-lcd/",
+   "colour": "black"
+  },
+  "cool-lian-li-hydroshift-ii-lcd-s-360tl": {
+   "url": "https://lian-li.com/wp-content/uploads/2025/10/hs2_s_tl_b_02-1.jpg",
+   "page": "https://lian-li.com/product/hydroshift-ii-lcd-s/",
+   "colour": "black"
+  },
+  "cool-lian-li-hydroshift-ii-lcd-s-360cl": {
+   "url": "https://lian-li.com/wp-content/uploads/2025/10/hs2_s_cl_b_02-1.jpg",
+   "page": "https://lian-li.com/product/hydroshift-ii-lcd-s/",
+   "colour": "black"
+  },
+  "case-lian-li-o11-dynamic-evo-xl-white": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/09/O11DEXLX-002.jpg",
+   "page": "https://lian-li.com/product/o11-dynamic-evo-xl/",
+   "colour": "white"
+  },
+  "case-lian-li-a3-matx": {
+   "url": "https://lian-li.com/wp-content/uploads/2024/05/a3-001.jpg",
+   "page": "https://lian-li.com/product/a3-matx/",
+   "colour": "black"
+  },
+  "case-lian-li-vector-v100-mini": {
+   "url": "https://lian-li.com/wp-content/uploads/2025/12/v100mini_009.jpg",
+   "page": "https://lian-li.com/product/vector-v100-mini/",
+   "colour": "black"
+  },
+  "fan-lian-li-uni-fan-p28-120-white": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/05/p28-04.jpg",
+   "page": "https://lian-li.com/product/uni-fan-p28/",
+   "colour": "white"
+  },
+  "fan-lian-li-uni-fan-p28-120-3-pack-white": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/05/p28-03.jpg",
+   "page": "https://lian-li.com/product/uni-fan-p28/",
+   "colour": "white"
+  },
+  "fan-lian-li-uni-fan-tl-lcd-120-white": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/12/r002-01_c.jpg",
+   "page": "https://lian-li.com/product/uni-fan-tl-lcd/",
+   "colour": "white"
+  },
+  "fan-lian-li-uni-fan-tl-lcd-120-3-pack-white": {
+   "url": "https://lian-li.com/wp-content/uploads/2023/12/r006-1_c.jpg",
+   "page": "https://lian-li.com/product/uni-fan-tl-lcd/",
+   "colour": "white"
+  },
+  "fan-lian-li-uni-fan-tl-120-wireless-3-pack-white": {
+   "url": "https://lian-li.com/wp-content/uploads/2024/12/tl_w_008.jpg",
+   "page": "https://lian-li.com/product/uni-fan-tl-wireless/",
+   "colour": "white"
+  },
+  "fan-lian-li-uni-fan-tl120-lcd-wireless-3-pack-white": {
+   "url": "https://lian-li.com/wp-content/uploads/2024/12/tl_w_006.jpg",
+   "page": "https://lian-li.com/product/uni-fan-tl-wireless/",
+   "colour": "white"
+  },
+  "fan-lian-li-uni-fan-sl-wireless-120-3-pack": {
+   "url": "https://lian-li.com/wp-content/uploads/2024/10/sl_w_10_a.jpg",
+   "page": "https://lian-li.com/product/uni-fan-sl-wireless/",
+   "colour": "black"
+  },
+  "fan-lian-li-uni-fan-sl-wireless-lcd-120-3-pack": {
+   "url": "https://lian-li.com/wp-content/uploads/2024/10/sl_w_06_a.jpg",
+   "page": "https://lian-li.com/product/uni-fan-sl-wireless/",
+   "colour": "black"
+  },
+  "fan-lian-li-uni-fan-sl-v2-120": {
+   "url": "https://lian-li.com/wp-content/uploads/2022/11/sl120v2_a06.jpg",
+   "page": "https://lian-li.com/product/uni-fan-sl-v2/",
+   "colour": "black"
+  },
+  "fan-lian-li-uni-fan-sl-v2-120-3-pack": {
+   "url": "https://lian-li.com/wp-content/uploads/2022/11/sl120v2_a07.jpg",
+   "page": "https://lian-li.com/product/uni-fan-sl-v2/",
+   "colour": "black"
+  },
+  "fan-lian-li-uni-fan-sl-inf-120-3-pack": {
+   "url": "https://lian-li.com/wp-content/uploads/2022/06/uni_fan_inf-photo-07.jpg",
+   "page": "https://lian-li.com/product/uni-fan-sl-infinity/",
+   "colour": "black"
+  },
+  "case-nzxt-h5-flow-rgb-2024-white": {
+   "url": "https://nzxt.com/images/width=1200,format=auto/6590dd6adf51bc0ee6887a6b87cea1e38166a281ed881c90c3b93d1d8ccb15e0",
+   "page": "https://nzxt.com/en-intl/products/h5-flow-rgb?Color=White",
+   "colour": "white"
+  },
+  "case-nzxt-h9-elite-white": {
+   "url": "https://nzxt.com/images/width=1200,format=auto/4537b545756c5bdd3fbdbf1822906964935b04a175d5cd5992706923b9b1d65e",
+   "page": "https://nzxt.com/en-intl/products/h9-elite?Color=White",
+   "colour": "white"
+  },
+  "case-phanteks-eclipse-g400a-white": {
+   "url": "https://phanteks.com/wp-content/uploads/2024/12/G400A_White_01.webp",
+   "page": "https://phanteks.com/product/eclipse-g400a/",
+   "colour": "white"
+  },
+  "case-hyte-y60-snow-white": {
+   "url": "https://cdn.sanity.io/images/mqc7p4g4/production/97f34b278f6bb2d0c382618a87299a4d4dcc3924-3480x2460.jpg?w=3840&q=100&fit=clip&auto=format",
+   "page": "https://hyte.com/store/y60/cs-hyte-y60-ww",
+   "colour": "white"
+  },
+  "case-hyte-y60": {
+   "url": "https://cdn.sanity.io/images/mqc7p4g4/production/82d0db796ef76ffa52ade9761ca1bee0b4b9a9ec-3480x2460.jpg?w=1200&q=100&fit=clip&auto=format",
+   "page": "https://hyte.com/store/y60/cs-hyte-y60-b",
+   "colour": "black"
+  },
+  "case-hyte-y60-red": {
+   "url": "https://cdn.sanity.io/images/mqc7p4g4/production/5d81248a70175c49d7d4f461ef35c080865e050c-3480x2460.jpg?w=1200&q=100&fit=clip&auto=format",
+   "page": "https://hyte.com/store/y60/cs-hyte-y60-br",
+   "colour": "red"
+  },
+  "case-hyte-y70": {
+   "url": "https://cdn.sanity.io/images/mqc7p4g4/production/967a8395e0caab06adb05baa45fcd676ec12c078-3480x2460.jpg?w=1200&q=100&fit=clip&auto=format",
+   "page": "https://hyte.com/store/y70/cs-hyte-y70-b",
+   "colour": "black"
+  },
+  "case-hyte-y70-snow-white": {
+   "url": "https://cdn11.bigcommerce.com/s-k28u1tc9ki/product_images/attribute_rule_images/82_source_1708009941.jpg",
+   "page": "https://hyte.com/store/y70",
+   "colour": "white"
+  },
+  "case-hyte-y70-strawberry-milk": {
+   "url": "https://cdn.sanity.io/images/mqc7p4g4/production/b114ccf48ba47816c9450e5cb05ef49600dedfd8-3480x2460.jpg?w=1200&q=100&fit=clip&auto=format",
+   "page": "https://hyte.com/store/y70/cs-hyte-y70-sm",
+   "colour": "pink"
+  },
+  "case-hyte-y70-blueberry-milk": {
+   "url": "https://cdn.sanity.io/images/mqc7p4g4/production/96d96ed403c9f065c56328cf5117f8c02ada3a8f-3480x2460.jpg?w=1200&q=100&fit=clip&auto=format",
+   "page": "https://hyte.com/store/y70/cs-hyte-y70-bm",
+   "colour": "blue"
+  },
+  "case-hyte-y40": {
+   "url": "https://cdn.sanity.io/images/mqc7p4g4/production/d943dc7022cc9c770bf91198cd5b7e964267537a-3480x2460.jpg?w=1200&q=100&fit=clip&auto=format",
+   "page": "https://hyte.com/store/y40/cs-hyte-y40-b",
+   "colour": "black"
+  },
+  "case-hyte-y40-red": {
+   "url": "https://cdn.sanity.io/images/mqc7p4g4/production/14d1828f3d8408e8bd4bc099674691518ccda19a-3480x2460.jpg?w=1200&q=100&fit=clip&auto=format",
+   "page": "https://hyte.com/store/y40/cs-hyte-y40-br",
+   "colour": "red"
+  },
+  "case-phanteks-nv5-mkii-white": {
+   "url": "https://phanteks.com/wp-content/uploads/2024/07/NV5-MKII-0-1.webp",
+   "page": "https://phanteks.com/product/nv5-mk2-white/",
+   "colour": "white"
+  },
+  "case-phanteks-evolv-x2-white": {
+   "url": "https://phanteks.com/wp-content/uploads/2024/12/Evolv-X2_White_11.webp",
+   "page": "https://phanteks.com/product/evolv-x2-white/",
+   "colour": "white"
+  },
+  "fan-phanteks-d30-120": {
+   "url": "https://phanteks.com/wp-content/uploads/2024/02/02_PH-F120D30_DRGB_PWM_BK01_Regular.webp",
+   "page": "https://phanteks.com/product/d30-120-black/",
+   "colour": "black"
+  },
+  "fan-phanteks-d30-120-white": {
+   "url": "https://phanteks.com/wp-content/uploads/2024/04/02_PH-F120D30_DRGB_PWM_WT01_Regular.webp",
+   "page": "https://phanteks.com/product/d30-120-black/",
+   "colour": "white"
+  },
+  "case-cooler-master-nr200p": {
+   "url": "https://www.coolermaster.com/on/demandware.static/-/Sites-cooler-master-main/default/dw38b6aeff/Assets/masterbox-nr200p/large/nr200p-gallery-6.png",
+   "page": "https://www.coolermaster.com/en-global/products/masterbox-nr200p/",
+   "colour": "black"
+  },
+  "case-cooler-master-nr200p-white": {
+   "url": "https://www.coolermaster.com/on/demandware.static/-/Sites-cooler-master-main/default/dw978ee61e/Assets/masterbox-nr200p/large/nr200p-gallery-5.png",
+   "page": "https://www.coolermaster.com/en-global/products/masterbox-nr200p/",
+   "colour": "white"
+  },
+  "case-cooler-master-td500-mesh-v2-white": {
+   "url": "https://www.coolermaster.com/on/demandware.static/-/Sites-cooler-master-main/default/dwa8fa157c/Assets/masterbox-td500-mesh-v2/large/td500-mesh-v2-white-gallery-8-0110.png",
+   "page": "https://www.coolermaster.com/en-global/products/masterbox-td500-mesh-v2/",
+   "colour": "white"
+  },
+  "cool-cooler-master-hyper-212-black": {
+   "url": "https://www.coolermaster.com/on/demandware.static/-/Sites-cooler-master-main/default/dw219443ed/Assets/hyper-212-black/large/hyper-212-black-01-gallery-01.png",
+   "page": "https://www.coolermaster.com/en-global/products/hyper-212-black.html",
+   "colour": "black"
+  },
+  "case-asus-prime-ap201-white": {
+   "url": "https://dlcdnwebimgs.asus.com/files/media/fcec6d39-7c2c-407e-8fd1-e32a6fbb36f1/v1/img/ASUS-Prime-AP201-Case.png",
+   "page": "https://www.asus.com/us/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/",
+   "colour": "white"
+  },
+  "cool-nzxt-kraken-360": {
+   "url": "https://nzxt.com/images/width=1200,format=auto/26eb7a3fabbf5ca7fa368d3f4c789a90be73cada7a85cfaeb8a6c8bda1d7befc",
+   "page": "https://nzxt.com/product/kraken-360",
+   "colour": "black"
+  },
+  "cool-thermalright-aqua-elite-360-v3-white": {
+   "url": "https://www.thermalright.com/wp-content/uploads/2023/08/1-3.jpg",
+   "page": "https://www.thermalright.com/product/aqua-elite-360-white-v3/",
+   "colour": "white"
+  },
+  "cool-thermalright-aqua-elite-240-v3-white": {
+   "url": "https://www.thermalright.com/wp-content/uploads/2023/08/1-4.jpg",
+   "page": "https://www.thermalright.com/product/aqua-elite-240-white-v3/",
+   "colour": "white"
+  },
+  "cool-thermalright-royal-pretor-130-digital-white": {
+   "url": "https://www.thermalright.com/wp-content/uploads/2026/07/ROYAL-PRETOR-130-DIGITAL-WHITE.png",
+   "page": "https://www.thermalright.com/product/royal-pretor-130-digital-white/",
+   "colour": "white"
+  },
+  "cool-thermalright-peerless-assassin-120-digital-white": {
+   "url": "https://www.thermalright.com/wp-content/uploads/2026/08/peerless-assassin-120-digital-white.png",
+   "page": "https://www.thermalright.com/product/peerless-assassin-120-digital-white/",
+   "colour": "white"
+  },
+  "cool-id-cooling-frozn-a620-pro-se": {
+   "url": "https://static.idcooling.com/qn/20240621/1_1gpo9r.jpg",
+   "page": "https://www.idcooling.com/product/detail?id=496",
+   "colour": "black"
+  },
+  "case-asus-tuf-gaming-gt502": {
+   "url": "https://dlcdnwebimgs.asus.com/gain/02bb5dbe-02f1-44dd-b304-611c76ea739b/w800",
+   "page": "https://www.asus.com/uk/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502/",
+   "colour": "black"
+  },
+  "case-asus-tuf-gaming-gt502-white": {
+   "url": "https://dlcdnwebimgs.asus.com/gain/5f4029fe-c330-429f-8936-f2a02c1bdf0f/w800",
+   "page": "https://www.asus.com/uk/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502/",
+   "colour": "white"
+  },
+  "case-asus-prime-ap201": {
+   "url": "https://dlcdnwebimgs.asus.com/gain/cbb5f850-21cb-40a2-8974-662dd232f6ab/w800",
+   "page": "https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/",
+   "colour": "black"
+  },
+  "case-phanteks-nv7-white": {
+   "url": "https://phanteks.com/wp-content/uploads/2024/03/01_NV7_White.webp",
+   "page": "https://phanteks.com/product/nv7-white/",
+   "colour": "white"
+  },
+  "cool-noctua-nh-d15-chromax-black": {
+   "url": "https://cdn.noctua.at/media/nh_d15_chromax_black_1.jpg",
+   "page": "https://noctua.at/en/nh-d15-chromax-black",
+   "colour": "black"
+  },
+  "cool-noctua-nh-l9i-17xx-chromax-black": {
+   "url": "https://cdn.noctua.at/media/nh_l9i_17xx_chromax_black_1.jpg",
+   "page": "https://noctua.at/en/nh-l9i-17xx-chromax-black",
+   "colour": "black"
+  },
+  "cool-noctua-nh-u9s-chromax-black": {
+   "url": "https://cdn.noctua.at/media/nh_u9s_chromax_black_1.jpg",
+   "page": "https://noctua.at/en/nh-u9s-chromax-black",
+   "colour": "black"
+  },
+  "cool-noctua-nh-u12a-chromax-black": {
+   "url": "https://cdn.noctua.at/media/nh_u12a_chromax_black_1.jpg",
+   "page": "https://noctua.at/en/nh-u12a-chromax-black",
+   "colour": "black"
+  },
+  "cool-noctua-nh-u12s-chromax-black": {
+   "url": "https://cdn.noctua.at/media/nh_u12s_chromax_black_1.jpg",
+   "page": "https://noctua.at/en/nh-u12s-chromax-black",
+   "colour": "black"
+  },
+  "cool-noctua-nh-d15s-chromax-black": {
+   "url": "https://cdn.noctua.at/media/nh_d15s_chromax_black_1.jpg",
+   "page": "https://noctua.at/en/nh-d15s-chromax-black",
+   "colour": "black"
+  },
+  "cool-noctua-nh-d12l-chromax-black": {
+   "url": "https://cdn.noctua.at/media/noctua_nh_d12l_chromax_black_1.jpg",
+   "page": "https://noctua.at/en/nh-d12l-chromax-black",
+   "colour": "black"
+  },
+  "cool-noctua-nh-l9a-am5-chromax-black": {
+   "url": "https://cdn.noctua.at/media/nh_l9a_am5_chromax_black_1.jpg",
+   "page": "https://noctua.at/en/nh-l9a-am5-chromax-black",
+   "colour": "black"
+  },
+  "case-antec-c8-white": {
+   "url": "https://www.antec.com/product/case/images/gallery-c8-white-03.jpg",
+   "page": "https://www.antec.com/product/case/c8-white",
+   "colour": "white"
+  },
+  "case-antec-c5-argb-white": {
+   "url": "https://antec.com/product/case/images/gallery-c5-argb-white-03.jpg",
+   "page": "https://antec.com/product/case/c5-white",
+   "colour": "white"
+  },
+  "case-antec-flux-pro-white": {
+   "url": "https://www.antec.com/product/case/images/gallery-flux-pro-white-01.jpg",
+   "page": "https://www.antec.com/product/case/flux-pro-white",
+   "colour": "white"
+  },
+  "cool-scythe-fuma-3": {
+   "url": "https://www.scythe.co.jp/wp-content/uploads/2023/08/scfm-3000_1.jpg",
+   "page": "https://www.scythe.co.jp/category/product/cpu-cooler/air-cooling/high-end/scfm-3000/",
+   "colour": "black"
+  },
+  "cool-id-cooling-se-214-xt": {
+   "url": "https://static.idcooling.com/file/image/20211026/20211026164714_76523.jpg",
+   "page": "https://www.idcooling.com/product/detail?id=271&name=SE-214-XT",
+   "colour": "black"
   }
  },
  "skipped": {
@@ -1317,37 +1677,12 @@
   "case-fractal-design-define-7-white": "white variant no longer on maker site",
   "case-fractal-design-define-7-compact-white": "white variant no longer on maker site (old white URL shows black)",
   "case-fractal-design-define-7-xl-white": "white variant no longer on maker site",
-  "case-phanteks-nv5-mkii-white": "white page's only product photo (NV5-MKII-0-1-scaled.webp) has no colour in its name; colour not confirmed",
-  "case-antec-c8-white": "maker C8 page shows black only; white variant page not found/checked",
-  "case-antec-c5-argb-white": "maker C5 page shows black only; no white product page found",
-  "case-antec-flux-pro-white": "maker Flux Pro page shows no white variant",
-  "case-hyte-y70": "HYTE Y70 page only showed Taro Milk photos; per-colour pages not checked (fetch budget ran out)",
-  "case-hyte-y70-snow-white": "HYTE Y70 page only showed Taro Milk photos; per-colour pages not checked (fetch budget ran out)",
-  "case-hyte-y70-strawberry-milk": "HYTE Y70 page only showed Taro Milk photos; per-colour pages not checked (fetch budget ran out)",
-  "case-hyte-y70-blueberry-milk": "HYTE Y70 page only showed Taro Milk photos; per-colour pages not checked (fetch budget ran out)",
   "case-phanteks-eclipse-g360a-white": "WebFetch budget ran out (shared 100/hour quota) before the maker page could be checked",
-  "case-hyte-y60": "WebFetch budget ran out (shared 100/hour quota) before the maker page could be checked",
-  "case-hyte-y60-red": "WebFetch budget ran out (shared 100/hour quota) before the maker page could be checked",
-  "case-asus-prime-ap201": "WebFetch budget ran out (shared 100/hour quota) before the maker page could be checked",
-  "case-asus-prime-ap201-white": "WebFetch budget ran out (shared 100/hour quota) before the maker page could be checked",
   "case-phanteks-xt-pro-white": "WebFetch budget ran out (shared 100/hour quota) before the maker page could be checked",
-  "case-hyte-y40": "WebFetch budget ran out (shared 100/hour quota) before the maker page could be checked",
-  "case-hyte-y40-red": "WebFetch budget ran out (shared 100/hour quota) before the maker page could be checked",
-  "case-phanteks-nv7-white": "WebFetch budget ran out (shared 100/hour quota) before the maker page could be checked",
-  "case-asus-tuf-gaming-gt502": "WebFetch budget ran out (shared 100/hour quota) before the maker page could be checked",
-  "case-asus-tuf-gaming-gt502-white": "WebFetch budget ran out (shared 100/hour quota) before the maker page could be checked",
-  "case-phanteks-evolv-x2-white": "WebFetch budget ran out (shared 100/hour quota) before the maker page could be checked",
   "case-lian-li-vector-v100-mini-white": "maker page lists V100 MINI in black only; no white photo",
   "case-lian-li-vector-v100r-mini-white": "maker page lists V100R MINI in black only; no white photo",
   "case-silverstone-flp02": "silverstonetek.com unreachable from sandbox (WebFetch client error, then fetch budget exhausted); also FLP02 is beige-only, not black",
   "cool-be-quiet-pure-rock-2": "no current maker product page (old /cpucooler/1842 redirects to a BK007 downloads page; product dropped from be quiet! store), and black-vs-silver edition unclear",
-  "cool-thermalright-frozen-warframe-240-red-black": "Thermalright has no 240 red/black Warframe page (only 360 and Pro 360 RB variants)",
-  "case-cooler-master-nr200p": "not researched: WebFetch budget for the session ran out (shared limit) and this maker host is not curl-reachable",
-  "case-cooler-master-nr200p-white": "not researched: WebFetch budget for the session ran out (shared limit) and this maker host is not curl-reachable",
-  "cool-id-cooling-se-214-xt": "not researched: WebFetch budget for the session ran out (shared limit) and this maker host is not curl-reachable",
-  "cool-cooler-master-hyper-212-black": "not researched: WebFetch budget for the session ran out (shared limit) and this maker host is not curl-reachable",
-  "cool-id-cooling-frozn-a620-pro-se": "not researched: WebFetch budget for the session ran out (shared limit) and this maker host is not curl-reachable",
-  "cool-scythe-fuma-3": "not researched: WebFetch budget for the session ran out (shared limit) and this maker host is not curl-reachable",
-  "case-cooler-master-td500-mesh-v2-white": "not researched: WebFetch budget for the session ran out (shared limit) and this maker host is not curl-reachable"
+  "cool-thermalright-frozen-warframe-240-red-black": "Thermalright has no 240 red/black Warframe page (only 360 and Pro 360 RB variants)"
  }
 }
