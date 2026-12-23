@@ -41,6 +41,8 @@ not in this repository or on the site.
 - The Lancool 207's 30 mm front fans are drawn 25 mm thick, and the mesh-side fan brackets of the North and North XL aren't drawn.
 - The NV5 MkII's depth behind the tray (`tz`) is worked out from Phanteks' own limits for the CPU cooler, side radiator and
   graphics card, because no photo shows it.
+- The A3-mATX's top fans and radiator sit 111 mm from the far side. Its roof opening is centred at 107.5 mm (CAD), with slots to
+  slide them further from the board; owners report a 38 mm thick Liquid Freezer III 360 fits there, which takes that slide.
 - The power supplies hung behind the front of the A3-mATX and AP201 have several heights to choose from. They are drawn just
   below the top fans or radiator.
 

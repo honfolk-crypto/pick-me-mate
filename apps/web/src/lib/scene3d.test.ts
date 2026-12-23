@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { buildFanState, checkCompat, colourBase, type CaseSpecs, type FormFactor, type Part } from '@pcbuilder/shared';
+import { boardBoxes } from './moboTraced';
 import type { SceneInput } from './renderSvg';
 
 // The model paints a few textures on canvases; tests run without a DOM, so give them a canvas that draws nothing.
@@ -114,7 +115,7 @@ function partBoxes(s: SceneInput) {
     const pieces: THREE.Object3D[] = [];
     if (k === 'pump' && c.type === 'Group') c.traverse((o) => (o as THREE.Mesh).isMesh && pieces.push(o));
     else pieces.push(c);
-    out.set(k, [...(out.get(k) ?? []), ...pieces.map(boxOf)]);
+    out.set(k, [...(out.get(k) ?? []), ...pieces.flatMap((o) => (o.userData.rows ? boardBoxes(o) : [boxOf(o)]))]);
     if (k !== c.userData.part) out.set('anyfan', [...(out.get('anyfan') ?? []), boxOf(c)]);
   }
   m.dispose();
