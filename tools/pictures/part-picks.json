@@ -546,5 +546,49 @@
  "cpu-amd-ryzen-3-8300g": {
   "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2608523-amd-ryzen-8000-series-processor-product.jpg",
   "page": "https://www.amd.com/en/products/processors/desktops/ryzen.html"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-amp": {
+  "url": "https://www.zotacstore.com/media/catalog/product/cache/fa34b3bbf726772b4d7f981c75b0238c/z/t/zt-b50620f-10m-image02_1.jpg",
+  "page": "https://www.zotacstore.com/us/gaming-geforce-rtx-5060-ti-16gb-amp"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition": {
+  "url": "https://www.zotacstore.com/media/catalog/product/cache/fa34b3bbf726772b4d7f981c75b0238c/z/t/zt-b50620q-10m-image02.jpg",
+  "page": "https://www.zotacstore.com/us/geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition": {
+  "url": "https://www.zotacstore.com/media/catalog/product/cache/fa34b3bbf726772b4d7f981c75b0238c/z/t/zt-b50610q-10m-image02.jpg",
+  "page": "https://www.zotacstore.com/us/geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5070-twin-edge-oc": {
+  "url": "https://www.zotacstore.com/media/catalog/product/cache/fa34b3bbf726772b4d7f981c75b0238c/z/t/zt-b50700h-10p-image02_3_1.jpg",
+  "page": "https://www.zotacstore.com/us/gaming-geforce-rtx-5070-twin-edge-oc"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5070-solid-oc": {
+  "url": "https://www.zotacstore.com/media/catalog/product/z/t/zt-b50700j-10p-image02.jpg",
+  "page": "https://www.zotacstore.com/us/geforce-rtx-5070-solid-open-box"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5070-ti-solid-sff": {
+  "url": "https://www.zotacstore.com/media/catalog/product/cache/fa34b3bbf726772b4d7f981c75b0238c/z/t/zt-b50710d3-10p-image02_1.jpg",
+  "page": "https://www.zotacstore.com/us/geforce-rtx-5070-ti-solid-sff-open-box"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5050-twin-edge-oc": {
+  "url": "https://www.zotacstore.com/media/catalog/product/cache/fa34b3bbf726772b4d7f981c75b0238c/z/t/zt-b50500h-10m-image02_1.jpg",
+  "page": "https://www.zotacstore.com/us/geforce-rtx-5050-twin-edge-oc"
+ },
+ "gpu-zotac-gaming-geforce-rtx-5080-solid-core-oc": {
+  "url": "https://www.zotacstore.com/media/catalog/product/z/t/zt-b50800j2-10p-image05.jpg",
+  "page": "https://www.zotacstore.com/us/brand-new-geforce-rtx-5080-solid-core-oc-graphics-card-1000w-power-supply"
+ },
+ "ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34": {
+  "url": "https://americas.lexar.com/wp-content/uploads/2023/11/ARESRGBDDR56400NA_slider_32GB_1.png",
+  "page": "https://americas.lexar.com/product/lexar-ares-rgb-ddr5-desktop-memory/"
+ },
+ "stor-sk-hynix-platinum-p41-1tb": {
+  "url": "https://d18r0a86za96sg.cloudfront.net/wp-content/uploads/2026/05/27175150/SK-hynix_Platinum-P41-Launch_Thumbnail.png",
+  "page": "https://news.skhynix.com/en/sk-hynix-launches-pcie-4-0-platinum-p41-ssd/"
+ },
+ "stor-sk-hynix-platinum-p41-2tb": {
+  "url": "https://d18r0a86za96sg.cloudfront.net/wp-content/uploads/2026/05/27175150/SK-hynix_Platinum-P41-Launch_Thumbnail.png",
+  "page": "https://news.skhynix.com/en/sk-hynix-launches-pcie-4-0-platinum-p41-ssd/"
  }
 }

@@ -78,21 +78,26 @@ Each picture is checked by eye before it goes in: same model, same colour (a whi
 makers only show the card or board next to its retail box (ASRock, MSI, Gigabyte); those are kept, as they are the
 maker's own main picture.
 
-**Still without a picture** (102 of 1,062 parts, December 2026; they show the drawn icon rather than a similar model):
+**Still without a picture** (84 of 1,062 parts, December 2026; they show the drawn icon rather than a similar model):
 
-- G.Skill RAM, Sapphire cards and SK hynix P41 (robots.txt says no); ZOTAC cards, Crucial RAM and SSDs, and most Montech
-  cases (the sites refuse automated visits).
-- White cases whose maker now only shows black, or no page: Fractal Meshify 2, Meshify 2 Compact and Define 7 (all
-  sizes), Antec C8, C5 and Flux Pro, Phanteks Eclipse G360A and XT Pro, Lian Li V100 Mini and V100R Mini.
-- Super Flower Leadex III white, Patriot Viper Venom, Lexar ARES RGB, NZXT H9 Flow (2023) black, SilverStone FLP02,
-  Intel Arc B580 Limited Edition, be quiet! Pure Rock 2, ID-Cooling SE-214-XT, Scythe Fuma 3 and Thermalright Frozen
-  Warframe 240 red/black (no maker photo of that exact version found, or the site couldn't be reached).
+- G.Skill RAM (16) and Sapphire cards (21): robots.txt says no. Crucial RAM and SSDs (20) and Montech cases (11): the
+  sites refuse automated visits.
+- White cases whose maker now only shows black, or that couldn't be reached: Fractal Meshify 2, Meshify 2 Compact and
+  Define 7 (all sizes), Phanteks Eclipse G360A and XT Pro, Lian Li V100 Mini and V100R Mini.
+- Super Flower Leadex III white, Patriot Viper Venom, NZXT H9 Flow (2023) black, SilverStone FLP02, ZOTAC RTX 5060
+  Twin Edge Plus, be quiet! Pure Rock 2 and Thermalright Frozen Warframe 240 red/black (no maker photo of that exact
+  version found, or the site couldn't be reached).
+
+**Where the hard ones came from:** ZOTAC cards from ZOTAC's own store (zotacstore.com; zotac.com refuses scripts), SK
+hynix P41 from its newsroom, and the Sapphire Pulse RX 9070 XT from Wikimedia Commons (credited below). The Intel Arc
+B580 Limited Edition was cut by hand out of page 53 of Intel's own B-Series launch briefing PDF, so no picks file can
+download it again.
 
 **Never reuse a photo across sizes or colours.** A 240 mm cooler must not show the 360 mm one. Give each part its own
 file named after its slug; `catalog.test.ts` fails if a case, cooler or fan borrows a picture from another colour or
 radiator size. It can't see what is in a picture, so still look at each one.
 
-## Free-licence photos from Wikimedia Commons (CPUs)
+## Free-licence photos from Wikimedia Commons
 
 Neither source above had CPU photos, so CPU families without a retail box picture (below) use one free-licence photo from Wikimedia Commons (CC0,
 CC BY or CC BY-SA), credited on the part page with its author and licence. `tools/pictures/commons-searches.json` lists

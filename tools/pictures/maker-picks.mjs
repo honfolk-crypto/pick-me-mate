@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const here = fileURLToPath(new URL('./', import.meta.url));
 const UA = 'PickMeMatePictures/1.0 (private PC part catalogue; fetches one product picture per part)';
-const MAKER_HOSTS = /(^|\.)(lian-li\.com|tryx\.com|thermalright\.com|thermaltake(usa)?\.com(\.au)?|thermaltake\.com|noctua\.at|fractal-design\.com|corsair\.com|nzxt\.com|bequiet\.com|arctic\.de|hyte\.com|phanteks\.com|antec\.com|asus\.com|coolermaster\.com|deepcool\.com|montechpc\.com|formulav-line\.com|idcooling\.com|scythe-eu\.com|scythe\.com|silverstonetek\.com|cdn\.shopify\.com|shopify\.com|ctfassets\.net|sanity\.io|cloudfront\.net|amazonaws\.com|akamaized\.net|imgix\.net|bigcommerce\.com)$/i;
+const MAKER_HOSTS = /(^|\.)(lian-li\.com|tryx\.com|thermalright\.com|thermaltake(usa)?\.com(\.au)?|thermaltake\.com|noctua\.at|fractal-design\.com|corsair\.com|nzxt\.com|bequiet\.com|arctic\.de|hyte\.com|phanteks\.com|antec\.com|asus\.com|coolermaster\.com|deepcool\.com|montechpc\.com|formulav-line\.com|idcooling\.com|scythe\.co\.jp|scythe-eu\.com|scythe\.com|silverstonetek\.com|cdn\.shopify\.com|shopify\.com|ctfassets\.net|sanity\.io|cloudfront\.net|amazonaws\.com|akamaized\.net|imgix\.net|bigcommerce\.com)$/i;
 
 let sharp = null;
 try { sharp = (await import('sharp')).default; } catch { /* keep originals without sharp */ }

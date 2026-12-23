@@ -5545,7 +5545,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-antec-c8-white.webp"
  },
  {
   "category": "case",
@@ -10639,7 +10640,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-antec-c5-argb-white.webp"
  },
  {
   "category": "case",
@@ -25217,7 +25219,7 @@
   "brand": "ID-Cooling",
   "type": "Air",
   "samplePriceCents": null,
-  "makerUrl": "https://www.idcooling.com/product/detail?id=187&name=SE-214-XT",
+  "makerUrl": "https://www.idcooling.com/product/detail?id=271&name=SE-214-XT",
   "specs": {
    "h": 154,
    "tdp": 180,
@@ -25235,7 +25237,8 @@
     "col": "alu-black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-id-cooling-se-214-xt.webp"
  },
  {
   "category": "cool",
@@ -27978,7 +27981,8 @@
     "col": "alu-black",
     "fc": "black"
    }
-  }
+  },
+  "image": "/parts/maker/cool-scythe-fuma-3.webp"
  },
  {
   "category": "cool",
@@ -30560,7 +30564,8 @@
    "speed": 6000,
    "cas": 34,
    "ht": 44.5
-  }
+  },
+  "image": "/parts/maker/ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34.webp"
  },
  {
   "category": "gpu",
@@ -30649,7 +30654,8 @@
    "th": 61.6,
    "h": 120.25,
    "fans": 3
-  }
+  },
+  "image": "/parts/commons/sapphire-pulse-rx-9070-xt.webp"
  },
  {
   "category": "gpu",
@@ -31294,7 +31300,8 @@
    "h": 115,
    "fans": 2,
    "led": "white"
-  }
+  },
+  "image": "/parts/maker/gpu-intel-arc-b580-limited-edition.webp"
  },
  {
   "category": "gpu",
@@ -31844,7 +31851,8 @@
    "th": 41.6,
    "h": 120.25,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-amp.webp"
  },
  {
   "category": "gpu",
@@ -31865,7 +31873,8 @@
    "th": 41.6,
    "h": 120.25,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition.webp"
  },
  {
   "category": "gpu",
@@ -31886,7 +31895,8 @@
    "th": 41.6,
    "h": 120.25,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition.webp"
  },
  {
   "category": "gpu",
@@ -31907,7 +31917,8 @@
    "th": 40.6,
    "h": 120.1,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5070-twin-edge-oc.webp"
  },
  {
   "category": "gpu",
@@ -31928,7 +31939,8 @@
    "th": 41.6,
    "h": 115.8,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5070-solid-oc.webp"
  },
  {
   "category": "gpu",
@@ -31952,7 +31964,8 @@
    "notes": [
     "Also sold as GAMING GeForce RTX 5070 Ti SOLID SFF OC (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5070-ti-solid-sff.webp"
  },
  {
   "category": "gpu",
@@ -32482,7 +32495,8 @@
    "th": 41.6,
    "h": 120.25,
    "fans": 2
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5050-twin-edge-oc.webp"
  },
  {
   "category": "gpu",
@@ -32503,7 +32517,8 @@
    "th": 55.7,
    "h": 115.8,
    "fans": 3
-  }
+  },
+  "image": "/parts/maker/gpu-zotac-gaming-geforce-rtx-5080-solid-core-oc.webp"
  },
  {
   "category": "gpu",
@@ -33554,7 +33569,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-sk-hynix-platinum-p41-2tb.webp"
  },
  {
   "category": "stor",
@@ -34071,7 +34087,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-sk-hynix-platinum-p41-1tb.webp"
  },
  {
   "category": "stor",
@@ -41750,7 +41767,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-antec-flux-pro-white.webp"
  },
  {
   "category": "case",
