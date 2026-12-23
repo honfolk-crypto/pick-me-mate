@@ -5,7 +5,8 @@
  */
 export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'nr200p' | 'lancool-207' | 'xt-pro-ultra'
   | 'lancool-iii' | 'lancool-217' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'north-xl' | 'nv5-mkii' | 'ap201'
-  | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x';
+  | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x'
+  | 'o11-evo-xl' | 'o11-evo-rgb' | 'o11-air-mini';
 
 /** Catalogue slug of each look's first colour; its other colours share the look. */
 const SLUGS: Record<string, CaseLookId> = {
@@ -34,6 +35,9 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-corsair-frame-4000d': 'frame-4000d',
   'case-corsair-3500x-argb': '3500x',
   'case-corsair-2500x': '2500x',
+  'case-lian-li-o11-dynamic-evo-xl': 'o11-evo-xl',
+  'case-lian-li-o11-dynamic-evo-rgb': 'o11-evo-rgb',
+  'case-lian-li-o11-air-mini': 'o11-air-mini',
 };
 const COLOURS = ['white', 'snow-white', 'chalk-white', 'taro-milk', 'strawberry-milk', 'blueberry-milk', 'red'];
 

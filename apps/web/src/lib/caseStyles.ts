@@ -134,6 +134,25 @@ function sideFans(k: CaseKit, [x0, y0, x1, y1]: Rect, x: number, at: number[], d
   k.plate('tray', [x0, y0, x1, y1], -deep, 1.5 - deep, k.m.inner, holes);
   k.box('tray', [x0 - 1.5, y0, x0, y1], -deep, 0, k.m.inner);
 }
+/** Lian Li's rubber cable flap: a sheet over an opening, slit across every 24 mm. */
+function flap(k: CaseKit, r: Rect, d = 0) {
+  k.plate('tray', r, d, d + 1.4, k.m.rubber, [], 5);
+  for (let v = r[1] + 16; v < r[3] - 6; v += 24) k.box('tray', [r[0] + 3, v - 0.5, r[2] - 3, v + 0.5], d + 1.4, d + 1.7, k.m.dark);
+}
+/** Lian Li's open fan bracket beside the board, set back behind the tray: its outline, its opening, and upright slots either side. */
+function openBracket(k: CaseKit, r: Rect, open: Rect, deep = 31) {
+  const s: Hole[] = [];
+  const n = Math.floor((r[3] - r[1] - 30) / 76);
+  for (let i = 0; i < n; i++) for (const u of [open[0] - 14, open[2] + 8]) s.push({ r: [u, r[1] + 24 + i * 76, u + 6, r[1] + 86 + i * 76], rad: 3 });
+  k.plate('tray', r, -deep, 1.5 - deep, k.m.inner, [{ r: open, rad: 8 }, ...s]);
+  k.box('tray', [r[0] - 1.5, r[1], r[0], r[3]], -deep, 0, k.m.inner);
+}
+/** The fan plate under a mesh roof: one long opening, [w0, w1] from the glass side, slots along both sides. */
+function roofPlate(k: CaseKit, [a, b, c, d]: Rect, [w0, w1]: [number, number]) {
+  const s: Hole[] = [];
+  for (let x = a + 40; x < c - 60; x += 62) for (const w of [w0 - 13, w1 + 7]) s.push({ r: [x, k.W - w - 6, x + 48, k.W - w], rad: 3 });
+  k.plate('top', [a, b, c, d], -6, -5, k.m.inner, [{ r: [a + 32, k.W - w1, c - 26, k.W - w0], rad: 6 }, ...s]);
+}
 /** An open metal loop seen from the side (Corsair's 2500 feet): u0 to u1 at the floor, narrower at the desk, set `w` from the glass side. */
 function loopFoot(k: CaseKit, u0: number, u1: number, h: number, w: number, wide: number) {
   const y = k.floor;
@@ -2373,6 +2392,254 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       sideFans(k, [304, 34, D - 10, 330], 384, [120, 240]);
       // The rounded cable cover beside the fans.
       for (let i = 0; i < 5; i++) k.plate('tray', [276, 40 + i * 56, 300, 92 + i * 56], 0, 5, m.trim, [], 7);
+    },
+  },
+  'o11-evo-xl': {
+    front1: 500,
+    trayEnd: 300,
+    back: {
+      slots: 8,
+      vent: { k: 'hex', p: 7.5, open: 0.68 },
+      ventPts: [[183, 97], [273, 97], [273, 130], [284, 130], [284, 212], [273, 212], [273, 245], [183, 245], [183, 212], [171, 212], [171, 130], [183, 130]],
+      covers: { k: 'hex', p: 5.6, open: 0.6 },
+      areas: [{ r: [102, 57, 293, 84], p: { k: 'hex', p: 9.5, open: 0.6 }, rad: 3 }, { r: [102, 441, 293, 468], p: { k: 'hex', p: 9.5, open: 0.6 }, rad: 3 }],
+      screws: [10, 485],
+      screwLen: 6,
+    },
+    tray: {
+      holes: [
+        { r: [48, 112, 218, 252], rad: 6 },
+        { r: [48, 28, 112, 74], rad: 8, grommet: 1 }, { r: [168, 28, 232, 74], rad: 8, grommet: 1 },
+        { r: [40, 446, 180, 470], rad: 6, grommet: 1 }, { r: [212, 420, 246, 470], rad: 6, grommet: 1 },
+        ...[160, 262, 384].map((v) => ({ r: [262, v, 272, v + 20] as Rect, rad: 1 })),
+      ],
+    },
+    front(k, _L, o) {
+      const { W, D, m } = k;
+      glassPanel(k, 'front', [0.5, 2, 234, 496], -5, -1, [1, 26, 30, 22]);
+      k.box('front', [235, 2, 243, 496], -3, -0.4, o.light());
+      k.plate('front', [244, 2, W, 496], -4, 0, m.trim, [], 2);
+      k.box('far', [0, 2, 22, 496], -3, 0, m.trim);
+      // The power button wraps the corner, the small ones sit on the far side.
+      k.box('front', [280, 88, W, 99], 0, 0.8, m.metal);
+      k.box('far', [0, 88, 14, 99], 0, 0.8, m.metal);
+      for (const v of [108, 122, 136]) k.plate('far', [8, v, 15, v + 10], 0, 0.8, m.dark, [], 1.5);
+      // The port block under the front.
+      k.plate('front', [[80, 499], [249, 499], [241, 529], [88, 529]], -74, -1, m.shell);
+      ports(k, 'front', 'u', 517, [['c', 116], ['usb3', 133], ['usb3', 153], ['usb3', 173], ['usb3', 193], ['jack', 212]], -1);
+      // The steel post behind the glass corner.
+      k.box('side', [501, 4, 516, 492], -21, -6, m.inner);
+      void D;
+    },
+    top(k) {
+      const { W, D, m } = k;
+      const r: Rect = [5, W - 231, D - 5, W - 5];
+      k.plate('top', [0, W - 236, D, W], -2, 0, m.shell, [{ r, rad: 1 }], 1);
+      k.mesh('top', r, -1, { k: 'hex', p: 2.6, open: 0.45 });
+      k.plate('top', [0, 0, D, W - 237], -5, 0, m.trim, [], 1);
+      roofPlate(k, [4, W - 232, D - 6, W - 4], [38, 166]);
+    },
+    bottom(k) {
+      const { W, D, m } = k;
+      const wins = [0, 1, 2].map((i) => [28 + i * 153, W - 180, 172 + i * 153, W - 26] as Rect);
+      k.plate('bottom', [0, 0, D, W], -3, 0, m.shell, wins.map((r) => ({ r, rad: 4 })), 1);
+      for (const r of wins) k.mesh('bottom', r, -1.5, { k: 'hex', p: 7.5, open: 0.68 });
+      k.plate('bottom', [20, W - 190, 486, W - 16], 0, 4, m.dark, wins.map((r) => ({ r, rad: 4 })), 3);
+      for (const r of wins) k.mesh('bottom', r, 2, { k: 'square', p: 1.6, open: 0.5 }, [], 4, m.dark);
+      // Feet: tall blocks sloping in towards the middle, joined by a low rail.
+      for (const v of [1, W - 60]) for (const [a, b, c, e] of [[1, 59, 1, 48], [463, D - 1, 474, D - 1]] as const) {
+        k.taper('bottom', [a, v, b, v + 59], [c, v, e, v + 59], 0, 30, m.shell);
+        k.box('bottom', [c + 6, v + 6, e - 6, v + 53], 30, 33, m.rubber);
+      }
+    },
+    sides(k) {
+      const { D, m } = k;
+      sideFrame(k, 500, [18, 22, 499, 478], 4);
+      glassPanel(k, 'side', [0, 2, D - 0.5, 496], -4, 0, [16, 20, 1, 18]);
+      const fine = { k: 'hex', p: 3, open: 0.45 } as const;
+      const [a, b]: [Rect, Rect] = [[D - 483, 19, D - 303, 479], [D - 195, 19, D - 15, 479]];
+      k.plate('far', [22.5, 2, D, 496], -2, 0, m.shell, [{ r: a, rad: 2 }, { r: b, rad: 2 }]);
+      for (const r of [a, b]) k.mesh('far', r, -1, fine, [], 2);
+    },
+    inside(k) {
+      const { m } = k;
+      flap(k, [276, 128, 296, 258]);
+      flap(k, [276, 276, 296, 420]);
+      openBracket(k, [302, 22, 487, 478], [334, 48, 462, 462]);
+      // The vented plate seen through the cut-out behind the CPU.
+      k.plate('tray', [56, 116, 210, 248], -14, -12.5, m.inner, [{ r: [68, 172, 172, 240], rad: 2 }], 3);
+      k.mesh('tray', [68, 172, 172, 240], -13, { k: 'hex', p: 7.5, open: 0.65 }, [], 2, m.inner);
+      // Behind the tray: a drive cage plate above and below the power supply, and the cable grommet on the back.
+      for (const v of [36, 345]) {
+        k.plate('back', [14, v, 86, v + 120], 0, 1.2, m.shell, [{ r: [20, v + 8, 80, v + 112], rad: 2 }], 3);
+        k.plate('back', [20, v + 8, 80, v + 112], 0, 0.1, m.dark);
+        k.mesh('back', [20, v + 8, 80, v + 112], 0.6, { k: 'hex', p: 7.5, open: 0.6 });
+      }
+      k.plate('back', [110, 22, 164, 50], 0, 1.4, m.rubber, [], 6);
+      k.box('back', [116, 35.6, 158, 36.4], 1.4, 1.6, m.dark);
+    },
+  },
+
+  'o11-evo-rgb': {
+    front1: 457,
+    trayEnd: 262,
+    back: {
+      slots: 7,
+      vent: { k: 'hex', p: 8.2, open: 0.7 },
+      ventPts: [[168, 65], [255, 65], [255, 108], [263, 108], [263, 180], [255, 180], [255, 227], [168, 227], [168, 180], [157, 180], [157, 108], [168, 108]],
+      covers: { k: 'hex', p: 5.6, open: 0.6 },
+      areas: [{ r: [225, 265, 264, 415], p: { k: 'hex', p: 8.2, open: 0.7 }, rad: 3 }],
+      screws: [12, 436],
+      screwLen: 6,
+    },
+    tray: {
+      holes: [
+        { r: [40, 110, 206, 240], rad: 8 },
+        { r: [35, 28, 108, 88], rad: 8, grommet: 1 }, { r: [168, 28, 240, 88], rad: 8, grommet: 1 },
+        { r: [215, 122, 230, 160], rad: 7 }, { r: [215, 212, 230, 250], rad: 7 },
+        { r: [50, 416, 172, 434], rad: 5, grommet: 1 }, { r: [184, 416, 258, 434], rad: 5, grommet: 1 },
+      ],
+    },
+    front(k, _L, o) {
+      const { W, D, m } = k;
+      const lit = o.light();
+      glassPanel(k, 'front', [0.5, 4, 224, 447], -5, -1, [1, 22, 24, 22]);
+      // Lit edges over and under the glass, running round onto the side.
+      for (const [a, b] of [[0.8, 3.8], [447.2, 450.2]] as const) {
+        k.box('front', [0, a, W, b], -3, -0.2, lit);
+        k.box('side', [3, a, D - 0.5, b], -3, -0.2, lit);
+      }
+      k.plate('front', [225, 4, W, 447], -4, 0, m.trim, [], 2);
+      k.box('far', [0, 4, 21, 447], -3, 0, m.trim);
+      k.box('front', [266, 84, W, 94], 0, 0.8, m.metal);
+      k.box('far', [0, 84, 14, 94], 0, 0.8, m.metal);
+      for (const [a, b] of [[104, 140], [153, 175]] as const) k.plate('far', [8, a, 14, b], 0, 0.8, m.dark, [], 2);
+      k.plate('front', [[110, 450], [236, 450], [229, 469], [117, 469]], -60, -1, m.shell);
+      ports(k, 'front', 'u', 460, [['c', 145], ['usb3', 163], ['usb3', 183], ['jack', 201]], -1);
+    },
+    top(k) {
+      const { W, D, m } = k;
+      const r: Rect = [6, W - 218, D - 8, W - 6];
+      k.plate('top', [0, W - 224, D - 3, W - 3], -2, 0, m.shell, [{ r, rad: 1 }], 1);
+      k.mesh('top', r, -1, { k: 'hex', p: 2.6, open: 0.45 });
+      k.plate('top', [0, 0, D - 3, W - 225], -5, 0, m.trim, [], 1);
+      roofPlate(k, [6, W - 220, D - 12, W - 6], [42, 170]);
+    },
+    bottom(k) {
+      const { W, D, m } = k;
+      // The hex floor and the stepped filter with four windows under it.
+      const z = (w: number) => W - w;
+      const out: [number, number][] = [[28, z(212)], [420, z(212)], [420, z(76)], [410, z(76)], [410, z(42)], [70, z(42)], [70, z(76)], [28, z(76)]];
+      k.plate('bottom', [0, 0, D, W], -3, 0, m.shell, [{ pts: out }], 1);
+      k.mesh('bottom', out, -1.5, { k: 'hex', p: 9.5, open: 0.72 });
+      const wins = [0, 1, 2, 3].map((i) => [44 + i * 94, z(178), 130 + i * 94, z(54)] as Rect);
+      k.plate('bottom', [36, z(186), 420, z(46)], 0, 3, m.dark, wins.map((r) => ({ r, rad: 3 })), 4);
+      for (const r of wins) k.mesh('bottom', r, 1.5, { k: 'square', p: 1.6, open: 0.5 }, [], 3, m.dark);
+      for (const v of [1, W - 66]) for (const [a, b, c, e] of [[0, 56, 0, 46], [422, D, 432, D]] as const) {
+        k.taper('bottom', [a, v, b, v + 65], [c, v, e, v + 65], 0, 20, m.shell);
+        k.box('bottom', [c + 6, v + 6, e - 6, v + 59], 20, 23, m.rubber);
+      }
+    },
+    sides(k) {
+      const { D, m } = k;
+      sideFrame(k, 457, [16, 24, 456, 430], 4);
+      glassPanel(k, 'side', [3, 4, D - 0.5, 447], -4, 0, [14, 20, 1, 18]);
+      const v: Rect = [D - 450, 30, D - 291, 430];
+      k.plate('far', [21.5, 2, D - 1, 448], -2, 0, m.shell, [{ r: v, rad: 2 }]);
+      k.mesh('far', v, -1, { k: 'hex', p: 3, open: 0.45 }, [], 2);
+    },
+    inside(k) {
+      const { m } = k;
+      flap(k, [240, 93, 260, 266]);
+      flap(k, [240, 271, 260, 380]);
+      openBracket(k, [264, 30, 459, 434], [308, 56, 432, 418]);
+      k.plate('tray', [48, 114, 130, 200], -14, -12.5, m.inner, [{ r: [54, 120, 118, 176], rad: 2 }], 3);
+      k.mesh('tray', [54, 120, 118, 176], -13, { k: 'hex', p: 7.5, open: 0.65 }, [], 2, m.inner);
+      k.box('back', [103, 83, 147, 97], 0, 0.8, m.shell);
+      // Behind the tray: the drive cage's vented end, and the bracket the power supply screws to.
+      k.plate('back', [6, 49, 98, 224], 0, 8, m.shell, [{ r: [16, 62, 88, 210], rad: 2 }], 2);
+      k.plate('back', [16, 62, 88, 210], 0, 0.1, m.dark);
+      k.mesh('back', [16, 62, 88, 210], 7, { k: 'hex', p: 8.2, open: 0.65 });
+      frame(k, 'back', [12, 250, 95, 412], 5, 0, 8, m.shell);
+      k.plate('back', [30, 22, 74, 44], 0, 1.4, m.rubber, [], 5);
+    },
+  },
+
+  'o11-air-mini': {
+    front1: 380,
+    trayEnd: 236,
+    back: {
+      slots: 7,
+      vent: { k: 'hex', p: 8, open: 0.68 },
+      ventPts: [[152, 14], [278, 14], [278, 160], [152, 160]],
+      covers: { k: 'hex', p: 5.6, open: 0.6 },
+      areas: [{ r: [238, 188, 268, 262], p: { k: 'hex', p: 8, open: 0.68 }, rad: 3 }, { r: [238, 270, 268, 296], p: { k: 'hex', p: 8, open: 0.68 }, rad: 3 }, { r: [238, 304, 268, 330], p: { k: 'hex', p: 8, open: 0.68 }, rad: 3 }, { r: [14, 26, 82, 180], p: { k: 'hex', p: 8, open: 0.6 }, rad: 3 }],
+      screws: [12, 46, 330],
+      screwLen: 9,
+    },
+    tray: {
+      holes: [
+        { r: [55, 70, 153, 212], rad: 5 },
+        { r: [57, 29, 104, 46], rad: 3 }, { r: [122, 29, 153, 46], rad: 3 },
+        { r: [55, 324, 136, 336], rad: 2 }, { r: [150, 324, 226, 336], rad: 2 },
+        { r: [208, 100, 226, 184], rad: 5, grommet: 1 }, { r: [208, 242, 226, 302], rad: 5, grommet: 1 },
+      ],
+    },
+    front(k) {
+      const { W, D, m } = k;
+      // No glass here: fine mesh, then a smooth brushed strip past the seam.
+      const r: Rect = [13, 7, 212, 358];
+      k.plate('front', [0, 0, 224.5, 363], -2, 0, m.shell, [{ r, rad: 1 }], 1);
+      k.mesh('front', r, -0.8, { k: 'round', p: 3.6, open: 0.45 });
+      k.box('front', [0, 0, 2, 363], 380 - D, -2, m.shell);
+      k.box('front', [225.5, 0, W, 363], 380 - D, 0, m.trim);
+      k.plate('front', [4, 4, 224, 359], 378.5 - D, 380 - D, m.inner, [{ c: [112, 113], rad: 67 }, { c: [112, 253], rad: 67 }]);
+    },
+    top(k) {
+      const { W, D, m } = k;
+      const r: Rect = [10, W - 212, D - 10, W - 13];
+      k.plate('top', [0, W - 224.5, D, W], -2, 0, m.shell, [{ r, rad: 1 }], 1);
+      k.mesh('top', r, -0.8, { k: 'round', p: 3.6, open: 0.45 });
+      k.box('top', [0, 0, D, W - 225.5], -5, 0, m.trim);
+      const at = W - 254;
+      ports(k, 'top', 'u', at, [['usb', 304], ['usb', 318], ['c', 331], ['jack', 342]], 0, true);
+      k.plate('top', [352, at - 7, 372, at + 7], 0, 0.9, m.shell, [], 7);
+      k.ring('top', 362, at, 3, 0.35, 0.9, m.logo);
+      // The roof frame under the mesh, two bars across it.
+      k.plate('top', [4, W - 220, 378, W - 6], -6, -4.5, m.inner, [[20, 130], [138, 248], [256, 366]].map(([a, b]) => ({ r: [a!, W - 190, b!, W - 34] as Rect, rad: 3 })));
+    },
+    bottom(k) {
+      const { W, D, m } = k;
+      const r: Rect = [24, W - 184, 356, W - 30];
+      k.plate('bottom', [0, 0, D, W], -3, 0, m.shell, [{ r, rad: 4 }], 1);
+      k.mesh('bottom', r, -1.5, { k: 'slot', p: 9, q: 30, open: 0.45 });
+      k.plate('bottom', [18, W - 190, 362, W], 0, 3, m.dark, [{ r: [26, W - 182, 186, W - 32], rad: 3 }, { r: [194, W - 182, 354, W - 32], rad: 3 }], 3);
+      k.mesh('bottom', [26, W - 182, 354, W - 32], 1.5, { k: 'square', p: 1.6, open: 0.5 }, [], 3, m.dark);
+      k.box('side', [158, k.floor, 238, k.floor + 7], -10, 0, m.shell);
+      // Feet cut back towards the middle, both ways.
+      for (const [v, e] of [[2, 0], [W - 62, 1]] as const) for (const [a, b, c, f] of [[8, 60, 8, 46], [340, D - 8, 354, D - 8]] as const) {
+        k.taper('bottom', [a, v, b, v + 60], [c, e ? v + 22 : v, f, e ? v + 60 : v + 38], 0, 18, m.shell);
+        k.box('bottom', [c + 3, (e ? v + 22 : v) + 3, f - 3, (e ? v + 60 : v + 38) - 3], 18, 21, m.rubber);
+      }
+    },
+    sides(k) {
+      const { D, m } = k;
+      sideFrame(k, 380, [22, 27, 376, 337], 3);
+      glassPanel(k, 'side', [0, 1, D - 1, 362], -4, 0, [25, 28, 24, 27]);
+      const [a, b]: [Rect, Rect] = [[D - 368, 7, D - 243, 358], [D - 160, 7, D - 38, 358]];
+      k.plate('far', [1, 1, D, 362], -2, 0, m.shell, [{ r: a, rad: 1 }, { r: b, rad: 1 }], 1);
+      for (const r of [a, b]) k.mesh('far', r, -1, { k: 'round', p: 3.6, open: 0.45 }, [], 1);
+    },
+    inside(k) {
+      const { m } = k;
+      // The side bracket, its two blank drive plates in place.
+      k.plate('tray', [236, 8, 378, 354], -28, -26.5, m.inner, [], 2);
+      k.box('tray', [234.5, 8, 236, 354], -28, 0, m.inner);
+      for (const v of [58, 194]) {
+        frame(k, 'tray', [268, v, 336, v + 126], 1.2, -26.5, -25.7, m.inner);
+        for (const u of [274, 330]) for (const q of [28, 96]) k.disc('tray', u, v + q, 3, -26.5, -25.6, m.dark);
+      }
+      for (const v of [20, 100, 180, 260]) k.plate('tray', [250, v, 254, v + 66], -26.5, -26.3, m.dark, [], 2);
     },
   },
 };

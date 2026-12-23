@@ -14729,20 +14729,21 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 258
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 104
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 326,
-     "y": 26,
+     "x": 310,
+     "y": 24,
      "from": "t",
      "inw": [
       0,
@@ -14764,8 +14765,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 50,
-     "y": 2,
+     "x": 20,
+     "y": 7,
      "w": 420,
      "h": 25,
      "from": "f",
@@ -14786,14 +14787,15 @@
      "th": {
       "120": 83,
       "140": 63
-     }
+     },
+     "cz": 184
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 86,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14804,14 +14806,15 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 210
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 50,
-     "y": 444,
+     "x": 20,
+     "y": 418,
      "w": 420,
      "h": 25,
      "from": "f",
@@ -14828,12 +14831,13 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 184
     }
    ],
    "stock": [],
-   "sv": 0,
-   "inc": "None listed",
+   "sv": 1,
+   "inc": "None: Lian Li lists no included fans (sold separately)",
    "notes": [
     "E-ATX boards under 280 mm wide.",
     "A 420 mm top radiator needs a separate bracket.",
@@ -14858,7 +14862,9 @@
     "cn": "pano",
     "ref": "maker product page photos",
     "led": "edges"
-   }
+   },
+   "ft": 23,
+   "tz": 101
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-evo-rgb.webp"
  },
@@ -14889,20 +14895,21 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 258
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 104
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 326,
-     "y": 26,
+     "x": 310,
+     "y": 24,
      "from": "t",
      "inw": [
       0,
@@ -14924,8 +14931,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 50,
-     "y": 2,
+     "x": 20,
+     "y": 7,
      "w": 420,
      "h": 25,
      "from": "f",
@@ -14946,14 +14953,15 @@
      "th": {
       "120": 83,
       "140": 63
-     }
+     },
+     "cz": 184
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 86,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14964,14 +14972,15 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 210
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 50,
-     "y": 444,
+     "x": 20,
+     "y": 418,
      "w": 420,
      "h": 25,
      "from": "f",
@@ -14988,12 +14997,13 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 184
     }
    ],
    "stock": [],
-   "sv": 0,
-   "inc": "None listed",
+   "sv": 1,
+   "inc": "None: Lian Li lists no included fans (sold separately)",
    "notes": [
     "E-ATX boards under 280 mm wide.",
     "A 420 mm top radiator needs a separate bracket.",
@@ -15018,7 +15028,9 @@
     "cn": "pano",
     "ref": "maker product page photos",
     "led": "edges"
-   }
+   },
+   "ft": 23,
+   "tz": 101
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-evo-rgb-white.webp"
  },
@@ -17245,20 +17257,21 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 168
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 94
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 370,
-     "y": 26,
+     "x": 348,
+     "y": 40,
      "from": "t",
      "inw": [
       0,
@@ -17285,9 +17298,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 452,
+     "x": 43,
+     "y": 7,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17308,14 +17321,15 @@
      "th": {
       "120": 81,
       "140": 81
-     }
+     },
+     "cz": 202
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 13,
      "w": 25,
      "from": "t",
      "inw": [
@@ -17326,15 +17340,16 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 227
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 505,
-     "w": 452,
+     "x": 43,
+     "y": 466,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17355,12 +17370,13 @@
      "th": {
       "120": 81,
       "140": 81
-     }
+     },
+     "cz": 202
     }
    ],
    "stock": [],
-   "sv": 0,
-   "inc": "Not listed on the spec page used",
+   "sv": 1,
+   "inc": "None: Lian Li lists no included fans (sold separately)",
    "notes": [
     "E-ATX boards up to 280 mm wide.",
     "The side mount position is drawn approximately.",
@@ -17397,7 +17413,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 33,
+   "tz": 106
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-evo-xl.webp"
  },
@@ -17427,20 +17445,21 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 168
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 94
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 370,
-     "y": 26,
+     "x": 348,
+     "y": 40,
      "from": "t",
      "inw": [
       0,
@@ -17467,9 +17486,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 452,
+     "x": 43,
+     "y": 7,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17490,14 +17509,15 @@
      "th": {
       "120": 81,
       "140": 81
-     }
+     },
+     "cz": 202
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 13,
      "w": 25,
      "from": "t",
      "inw": [
@@ -17508,15 +17528,16 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 227
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 505,
-     "w": 452,
+     "x": 43,
+     "y": 466,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17537,12 +17558,13 @@
      "th": {
       "120": 81,
       "140": 81
-     }
+     },
+     "cz": 202
     }
    ],
    "stock": [],
-   "sv": 0,
-   "inc": "Not listed on the spec page used",
+   "sv": 1,
+   "inc": "None: Lian Li lists no included fans (sold separately)",
    "notes": [
     "E-ATX boards up to 280 mm wide.",
     "The side mount position is drawn approximately.",
@@ -17579,7 +17601,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 33,
+   "tz": 106
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-evo-xl.webp"
  },
@@ -41765,16 +41789,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 10,
+    "y": 30
    },
    "zones": [
     {
      "id": "side",
      "label": "Front",
      "ax": "v",
-     "x": 373,
-     "y": 26,
+     "x": 350,
+     "y": 43,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41789,14 +41813,15 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 176
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 30,
+     "y": 7,
      "w": 330,
      "h": 25,
      "from": "f",
@@ -41812,14 +41837,15 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 176
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 28,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41832,14 +41858,15 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 215
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 357,
+     "x": 30,
+     "y": 334,
      "w": 330,
      "h": 25,
      "from": "f",
@@ -41855,7 +41882,8 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 176
     }
    ],
    "stock": [
@@ -41871,7 +41899,7 @@
     ]
    ],
    "sv": 1,
-   "inc": "2×140 mm side + 1×120 mm rear",
+   "inc": "2×140 mm front + 1×120 mm rear",
    "notes": [
     "Extra side mount for 2 × 120 mm fans or a 240 mm radiator.",
     "Optional vertical GPU kit: top mode leaves 60 mm and room for two 120 mm fans underneath; bottom mode leaves 20 mm and no fans."
@@ -41900,7 +41928,9 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 21,
+   "tz": 94
   },
   "image": "/parts/maker/case-lian-li-o11-air-mini.webp"
  },
@@ -41934,16 +41964,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 10,
+    "y": 30
    },
    "zones": [
     {
      "id": "side",
      "label": "Front",
      "ax": "v",
-     "x": 373,
-     "y": 26,
+     "x": 350,
+     "y": 43,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41958,14 +41988,15 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 176
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 30,
+     "y": 7,
      "w": 330,
      "h": 25,
      "from": "f",
@@ -41981,14 +42012,15 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 176
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 28,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42001,14 +42033,15 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 215
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 357,
+     "x": 30,
+     "y": 334,
      "w": 330,
      "h": 25,
      "from": "f",
@@ -42024,7 +42057,8 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 176
     }
    ],
    "stock": [
@@ -42040,7 +42074,7 @@
     ]
    ],
    "sv": 1,
-   "inc": "2×140 mm side + 1×120 mm rear",
+   "inc": "2×140 mm front + 1×120 mm rear",
    "notes": [
     "Extra side mount for 2 × 120 mm fans or a 240 mm radiator.",
     "Optional vertical GPU kit: top mode leaves 60 mm and room for two 120 mm fans underneath; bottom mode leaves 20 mm and no fans."
@@ -42069,7 +42103,9 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 21,
+   "tz": 94
   },
   "image": "/parts/maker/case-lian-li-o11-air-mini-white.webp"
  },
