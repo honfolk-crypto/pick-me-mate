@@ -29,7 +29,7 @@ import { aioFanLookFor, LOOK_INFO } from './fanLookList';
 import { cpuModel, driveModel } from './looseParts';
 import { aioWhite, buildPcModel, caseLook, type PcModel } from './scene3d';
 
-export interface PartModel extends Pick<PcModel, 'rotors' | 'rainbow' | 'hueMaps' | 'lid'> {
+export interface PartModel extends Pick<PcModel, 'rotors' | 'rainbow' | 'hueMaps'> {
   /** The part, turned the way it is shown and centred on the origin, in mm. */
   group: THREE.Group;
   /** Size as shown, in mm: [width, height, depth]. */
@@ -166,12 +166,12 @@ export function buildPartModel(part: Part): PartModel | null {
 }
 
 /** Turn the model, centre it and measure it. */
-function finish(inner: THREE.Group, m: Pick<PcModel, 'rotors' | 'rainbow' | 'hueMaps' | 'lid' | 'dispose'>, from: PartModel['from'], turn?: THREE.Matrix4): PartModel {
+function finish(inner: THREE.Group, m: Pick<PcModel, 'rotors' | 'rainbow' | 'hueMaps' | 'dispose'>, from: PartModel['from'], turn?: THREE.Matrix4): PartModel {
   const group = new THREE.Group();
   if (turn) inner.quaternion.setFromRotationMatrix(turn);
   group.add(inner);
   const b = new THREE.Box3().setFromObject(group, true);
   inner.position.sub(b.getCenter(new THREE.Vector3()));
   const s = b.getSize(new THREE.Vector3());
-  return { group, rotors: m.rotors, rainbow: m.rainbow, hueMaps: m.hueMaps, lid: m.lid, size: [s.x, s.y, s.z], from, dispose: m.dispose };
+  return { group, rotors: m.rotors, rainbow: m.rainbow, hueMaps: m.hueMaps, size: [s.x, s.y, s.z], from, dispose: m.dispose };
 }

@@ -95,7 +95,7 @@ export default function Viewer3D({ scene, below }: Props) {
       setFailed(true);
       return;
     }
-    const { renderer, root, floor } = stage;
+    const { renderer, root } = stage;
 
     const camera = new THREE.PerspectiveCamera(32, 1, 10, 10000);
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -170,13 +170,6 @@ export default function Viewer3D({ scene, below }: Props) {
       // update() is true while the camera still moves (damping after a drag, or the turntable).
       if (controls.update()) moving = true;
       if (moving) {
-        // Looking straight down, the top panel would hide everything under it and the floor shadow would show as a
-        // big dark shape beside the case, so both are left out of that view.
-        const fromAbove = camera.position.clone().sub(controls.target).normalize().y > 0.85;
-        floor.visible = !fromAbove;
-        for (const o of c.model?.lid ?? []) o.visible = !fromAbove;
-        // Mostly dark radiators and fan frames face up, so let a little more light in.
-        renderer.toneMappingExposure = fromAbove ? 1.7 : 1.25;
         renderer.render(root, camera);
         drawn = now;
       }
@@ -314,9 +307,6 @@ export default function Viewer3D({ scene, below }: Props) {
       if (photoLook !== 'view' && c.model) {
         const lit = Object.values(scene.fans ?? {}).flatMap((z) => z.slots).filter((f) => f.on && f.rgb !== 'none');
         const one = lit.length && lit.every((f) => f.rgb === 'static' && f.glow === lit[0]!.glow) ? lit[0]!.glow : undefined;
-        // The studio shot is taken from its own angle, so put back anything the top view leaves out.
-        for (const o of c.model.lid ?? []) o.visible = true;
-        c.root.getObjectByName('floor')!.visible = true;
         cv = studioReference(c.renderer, c.root, c.model.group, photoLook, one ? { colour: one, strips: c.model.rainbow } : undefined);
       } else {
         const guides: THREE.Object3D[] = [];

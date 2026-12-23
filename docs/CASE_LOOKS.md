@@ -67,6 +67,15 @@ not in this repository or on the site.
 | `v100-mini` | Lian Li Vector V100 Mini and V100R Mini | [Product page](https://lian-li.com/product/vector-v100-mini/), manual and square-on pictures | Depth behind the tray and the board's rear edge; Lian Li's page lists black only, our white ones follow the V100R's |
 | `sup-01` | Lian Li SUP01 | [Product page](https://lian-li.com/product/sup-01/), manual and Lian Li's CAD file | Which small button is reset and which is the light |
 
+## Cases without a look of their own
+
+`caseInside.ts` gives every other case (and cases added from photos) an inside from its catalogue sizes: a tray with cable
+holes, the wall, roof or deck each fan row is screwed to, a hollow power supply shroud or an upright bay behind the tray,
+and a rear panel with real openings. The holes and brackets are typical, not measured; fans, tray, shroud and power supply
+sit where the catalogue puts them. `caseInside.test.ts` checks that no fan hangs in the air and the power supply has a place.
+
+A perforated top has a dust filter drawn under it (`dustFilter` in `scene3d.ts`), and the top stays on from every angle.
+
 ## Best guesses
 
 - Undersides marked above are plain panels with the feet and filters the maker's text mentions.
