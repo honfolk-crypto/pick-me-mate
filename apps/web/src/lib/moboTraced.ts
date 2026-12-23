@@ -103,7 +103,7 @@ type Rows = [x0: number, x1: number, y0: number, y1: number][];
 type Tall = { x0: number; x1: number; y0: number; y1: number; z: number };
 interface Shapes {
   /** `rows`: what the piece really covers, where it isn't a plain rectangle. */
-  pieces: { g: THREE.BufferGeometry; m: Skin; shadow: boolean; rows?: Rows }[];
+  pieces: { g: THREE.BufferGeometry; m: Skin; rows?: Rows }[];
   tall: Tall[];
 }
 /** An outline as rows of rectangles, 5 mm high at most: a cover with a cut-off corner doesn't fill its whole box. */
@@ -170,10 +170,10 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
     const [color, metalness, roughness] = m.split(':');
     return reg.mat({ color, metalness: Number(metalness), roughness: Number(roughness) });
   };
-  for (const { g, m, shadow, rows } of s.pieces) {
+  for (const { g, m, rows } of s.pieces) {
     if (!made.has(m)) made.set(m, material(m));
     const o = new THREE.Mesh(reg.geo(g), made.get(m));
-    o.castShadow = shadow;
+    o.castShadow = true;
     o.receiveShadow = true;
     if (rows) o.userData.rows = rows;
     group.add(o);
@@ -201,7 +201,7 @@ function shape(c: TracedInput): Shapes {
     merged.set(m, [...(merged.get(m) ?? []), q]);
   };
   const mesh = (g: THREE.BufferGeometry, m: Skin, rows?: Rows) => {
-    pieces.push({ g, m, shadow: true, rows });
+    pieces.push({ g, m, rows });
   };
   /**
    * Lay the photo over a shape whose top is at height z. Things nearer the camera look spread out from the photo's
@@ -275,7 +275,7 @@ function shape(c: TracedInput): Shapes {
   const outline: Pt[] = [[0, 0], ...(L.edge ?? [[w, 0], [w, h]]), [0, h]];
   const pcb = new THREE.ExtrudeGeometry(new THREE.Shape(outline.map(([x, y]) => new THREE.Vector2(x, -y))), { depth: 2, bevelEnabled: false });
   pcb.translate(0, 0, -2);
-  pieces.push({ g: wear(pcb, 0), m: c.photo ? 'face' : skin(L.pcb), shadow: false });
+  pieces.push({ g: wear(pcb, 0), m: c.photo ? 'face' : skin(L.pcb) });
 
   // ----- heatsinks and covers -----
   for (const v of L.covers) {

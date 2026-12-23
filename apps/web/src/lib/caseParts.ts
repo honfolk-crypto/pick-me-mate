@@ -66,10 +66,12 @@ export interface BackSpec {
 export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   const { W, m } = k;
   const holes: Hole[] = [];
-  // Rear I/O opening: 158.75 x 44.45 mm (ATX), ending just above the first slot.
-  const io: Rect = [L.boardZ - 3, L.bd.y - 6, L.boardZ + 41.5, L.bd.y + 152.7];
-  holes.push({ r: io });
   const slotV = (i: number) => L.bd.y + SLOT1_MM + i * SLOT_PITCH_MM - 1;
+  // Rear I/O opening: 158.75 x 44.45 mm (ATX), ending just above the first slot. The two must not touch: a plate with
+  // overlapping holes is drawn with neither.
+  const ioEnd = slotV(0) - 12.5;
+  const io: Rect = [L.boardZ - 3, ioEnd - 158.75, L.boardZ + 41.5, ioEnd];
+  holes.push({ r: io });
   const z0 = L.boardZ + 2;
   const z1 = Math.min(W - 14, L.boardZ + (s.slotW ?? 108) + 2);
   const block: Rect = [z0, slotV(0) - 10.5, z1, slotV(s.slots - 1) + 10.5];
@@ -140,9 +142,11 @@ function ioShield(k: CaseKit, [a, b, c, d]: Rect, z: number, board: NonNullable<
   if (board.ports.length) {
     k.plate('back', [a + 0.6, b + 0.6, c - 0.6, d - 0.6], -2.4, -1.7, k.paint(board.shield));
     for (const p of board.ports) {
-      const r: Rect = [Math.max(a + 1.5, z + p.z0), Math.max(b + 1.5, board.top + p.y), Math.min(c - 1.5, z + p.z1), Math.min(d - 1.5, board.top + p.y + p.h)];
-      const [w, h] = [r[2] - r[0], r[3] - r[1]];
-      if (w < 1 || h < 1) continue;
+      const [w, h] = [p.z1 - p.z0, p.h];
+      // Moved a little where the reading puts it over the opening's edge.
+      const u0 = Math.max(a + 1.2, Math.min(c - 1.2 - w, z + p.z0));
+      const v0 = Math.max(b + 1.2, Math.min(d - 1.2 - h, board.top + p.y));
+      const r: Rect = [u0, v0, u0 + w, v0 + h];
       const [x, y] = [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2];
       const inner = p.c ? k.paint(p.c) : m.rubber;
       if (/audio|jack|wifi|antenna|ps\/?2|button/i.test(p.t)) {
