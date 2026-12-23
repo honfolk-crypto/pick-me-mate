@@ -12411,16 +12411,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 39
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 423,
-     "y": 26,
+     "x": 396,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12444,9 +12444,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 38,
+     "y": 5,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -12461,14 +12461,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 115
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 33,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12483,7 +12484,8 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 152
     }
    ],
    "stock": [
@@ -12501,7 +12503,8 @@
    "sv": 1,
    "inc": "1 × Pure Wings 3 140 mm PWM (front) and 1 × Pure Wings 3 140 mm PWM (rear)",
    "notes": [
-    "Height includes the feet (449 mm without)."
+    "Height includes the feet (449 mm without).",
+    "Pure Base 501 Airflow has a solid steel side (BG074); the same case with a glass side is sold as Airflow Window (BGW74)."
    ],
    "src": [
     "be quiet! product page",
@@ -12516,11 +12519,16 @@
     ],
     "fr": "mesh",
     "sd": [
-     "glass"
+     "glass",
+     "solid"
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 28,
+   "ft": 14,
+   "sh": 325,
+   "sx": 352
   },
   "image": "/parts/icecat/case-be-quiet-pure-base-501-airflow.webp"
  },
@@ -12553,16 +12561,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 39
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 423,
-     "y": 26,
+     "x": 396,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12586,9 +12594,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 38,
+     "y": 5,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -12603,14 +12611,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 115
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 33,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12625,7 +12634,8 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 152
     }
    ],
    "stock": [
@@ -12643,7 +12653,8 @@
    "sv": 1,
    "inc": "1 × Pure Wings 3 140 mm PWM (front) and 1 × Pure Wings 3 140 mm PWM (rear)",
    "notes": [
-    "Height includes the feet (449 mm without)."
+    "Height includes the feet (449 mm without).",
+    "Pure Base 501 Airflow has a solid steel side (BG075); the same case with a glass side is sold as Airflow Window (BGW75)."
    ],
    "src": [
     "be quiet! product page",
@@ -12658,11 +12669,16 @@
     ],
     "fr": "mesh",
     "sd": [
-     "glass"
+     "glass",
+     "solid"
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 28,
+   "ft": 14,
+   "sh": 325,
+   "sx": 352
   },
   "image": "/parts/maker/case-be-quiet-pure-base-501-airflow-white.webp"
  },
@@ -15360,16 +15376,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 39
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 423,
-     "y": 26,
+     "x": 396,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15393,9 +15409,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 38,
+     "y": 5,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15410,14 +15426,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 115
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 33,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15432,7 +15449,8 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 152
     }
    ],
    "stock": [
@@ -15475,7 +15493,11 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "led": "edges"
-   }
+   },
+   "tz": 28,
+   "ft": 14,
+   "sh": 325,
+   "sx": 352
   },
   "image": "/parts/icecat/case-be-quiet-pure-base-501-dx.webp"
  },
@@ -15508,16 +15530,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 39
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 423,
-     "y": 26,
+     "x": 396,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15541,9 +15563,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 38,
+     "y": 5,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15558,14 +15580,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 115
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 33,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15580,7 +15603,8 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 152
     }
    ],
    "stock": [
@@ -15623,7 +15647,11 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "led": "edges"
-   }
+   },
+   "tz": 28,
+   "ft": 14,
+   "sh": 325,
+   "sx": 352
   },
   "image": "/parts/maker/case-be-quiet-pure-base-501-dx-white.webp"
  },
@@ -15980,8 +16008,8 @@
   "brand": "Fractal Design",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "mpn": "FD-C-FOC2A-07",
-  "makerUrl": "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-solid/",
+  "mpn": "FD-C-FOC2A-01",
+  "makerUrl": "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-tg-clear-tint/",
   "specs": {
    "D": 472,
    "W": 215,
@@ -15999,20 +16027,20 @@
     ],
     "len": 250,
     "sfx": 1,
-    "pos": "bottom rear, under the PSU shroud"
+    "pos": "bottom rear, in the open (no shroud)"
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 48
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 445,
-     "y": 26,
+     "x": 410,
+     "y": 42,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16036,9 +16064,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 402,
+     "x": 16,
+     "y": 5,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16092,7 +16120,7 @@
    ],
    "src": [
     "Fractal Design product page",
-    "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-solid/"
+    "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-tg-clear-tint/"
    ],
    "look": {
     "col": [
@@ -16107,7 +16135,8 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 14
   },
   "image": "/parts/maker/case-fractal-design-focus-2.webp"
  },
@@ -16118,7 +16147,7 @@
   "brand": "Fractal Design",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "makerUrl": "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-solid/",
+  "makerUrl": "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-white-tg-clear-tint/",
   "specs": {
    "D": 472,
    "W": 215,
@@ -16136,20 +16165,20 @@
     ],
     "len": 250,
     "sfx": 1,
-    "pos": "bottom rear, under the PSU shroud"
+    "pos": "bottom rear, in the open (no shroud)"
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 48
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 445,
-     "y": 26,
+     "x": 410,
+     "y": 42,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16173,9 +16202,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 402,
+     "x": 16,
+     "y": 5,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16229,7 +16258,7 @@
    ],
    "src": [
     "Fractal Design product page",
-    "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-solid/"
+    "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-tg-clear-tint/"
    ],
    "look": {
     "col": [
@@ -16244,7 +16273,8 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 14
   },
   "image": "/parts/maker/case-fractal-design-focus-2-white.webp"
  },
@@ -40846,20 +40876,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 117
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 94
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 334,
-     "y": 26,
+     "x": 331,
+     "y": 82,
      "from": "t",
      "inw": [
       0,
@@ -40880,8 +40911,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 30,
+     "y": 10,
      "w": 396,
      "h": 25,
      "from": "f",
@@ -40898,14 +40929,15 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 178
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 99,
      "w": 25,
      "from": "t",
      "inw": [
@@ -40918,14 +40950,15 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 223
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 468,
+     "x": 35,
+     "y": 438,
      "w": 396,
      "h": 25,
      "from": "f",
@@ -40942,14 +40975,25 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 178
     }
    ],
-   "stock": [],
-   "sv": 0,
-   "inc": "None listed",
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × F120 RGB Duo (side) + 1 × F120Q (rear)",
    "notes": [
-    "Comes with three 120 mm F120 RGB Duo fans and one 120 mm F120Q rear fan; the starter layout shows a typical arrangement.",
     "Side intake beside the motherboard: 3 × 120 mm fans or up to a 360 mm radiator."
    ],
    "src": [
@@ -40970,7 +41014,9 @@
     "tp": "glass",
     "cn": "pano",
     "ref": "maker product page photos; glass front, side and top"
-   }
+   },
+   "tz": 103,
+   "ft": 31
   },
   "image": "/parts/maker/case-nzxt-h9-elite.webp"
  },
@@ -40998,20 +41044,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 117
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 94
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 334,
-     "y": 26,
+     "x": 331,
+     "y": 82,
      "from": "t",
      "inw": [
       0,
@@ -41032,8 +41079,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 30,
+     "y": 10,
      "w": 396,
      "h": 25,
      "from": "f",
@@ -41050,14 +41097,15 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 178
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 99,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41070,14 +41118,15 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 223
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 468,
+     "x": 35,
+     "y": 438,
      "w": 396,
      "h": 25,
      "from": "f",
@@ -41094,14 +41143,25 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 178
     }
    ],
-   "stock": [],
-   "sv": 0,
-   "inc": "None listed",
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × F120 RGB Duo (side) + 1 × F120Q (rear)",
    "notes": [
-    "Comes with three 120 mm F120 RGB Duo fans and one 120 mm F120Q rear fan; the starter layout shows a typical arrangement.",
     "Side intake beside the motherboard: 3 × 120 mm fans or up to a 360 mm radiator."
    ],
    "src": [
@@ -41122,7 +41182,9 @@
     "tp": "glass",
     "cn": "pano",
     "ref": "maker product page photos; glass front, side and top"
-   }
+   },
+   "tz": 103,
+   "ft": 31
   },
   "image": "/parts/maker/case-nzxt-h9-elite.webp"
  },
@@ -42163,20 +42225,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 228
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 18,
+    "y": 71
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 318,
-     "y": 26,
+     "x": 292,
+     "y": 28,
      "from": "t",
      "inw": [
       0,
@@ -42196,9 +42259,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 40,
+     "y": 5,
+     "w": 372,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42216,14 +42279,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 188
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42236,7 +42300,28 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 217
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 36,
+     "y": 390,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 186
     }
    ],
    "stock": [],
@@ -42244,7 +42329,6 @@
    "inc": "None listed",
    "notes": [
     "No fans included.",
-    "No bottom fan or radiator mount.",
     "Vertical mounting uses the three vertical slots and needs a riser cable bought separately."
    ],
    "src": [
@@ -42273,7 +42357,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 100,
+   "ft": 30
   }
  },
  {
@@ -42300,20 +42386,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 228
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 18,
+    "y": 71
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 318,
-     "y": 26,
+     "x": 292,
+     "y": 28,
      "from": "t",
      "inw": [
       0,
@@ -42333,9 +42420,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 40,
+     "y": 5,
+     "w": 372,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42353,14 +42440,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 188
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42373,7 +42461,28 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 217
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 36,
+     "y": 390,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 186
     }
    ],
    "stock": [],
@@ -42381,7 +42490,6 @@
    "inc": "None listed",
    "notes": [
     "No fans included.",
-    "No bottom fan or radiator mount.",
     "Vertical mounting uses the three vertical slots and needs a riser cable bought separately."
    ],
    "src": [
@@ -42410,7 +42518,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 100,
+   "ft": 30
   }
  },
  {
@@ -42443,16 +42553,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 30
    },
    "zones": [
     {
      "id": "front",
      "label": "Right side (beside the motherboard)",
      "ax": "fv",
-     "x": 322,
-     "y": 26,
+     "x": 285,
+     "y": 52,
      "from": "t",
      "inw": [
       0,
@@ -42469,9 +42579,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 384,
+     "x": 26,
+     "y": 5,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42487,14 +42597,15 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 130
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 40,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42508,15 +42619,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 150
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 338,
-     "w": 324,
+     "x": 24,
+     "y": 305,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42563,7 +42675,9 @@
     "cn": "pano",
     "ref": "maker product page photos"
    },
-   "tz": 32
+   "tz": 32,
+   "ft": 25,
+   "sh": 330
   },
   "image": "/parts/maker/case-thermaltake-view-270-tg-argb.webp"
  },
@@ -42596,16 +42710,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 30
    },
    "zones": [
     {
      "id": "front",
      "label": "Right side (beside the motherboard)",
      "ax": "fv",
-     "x": 322,
-     "y": 26,
+     "x": 285,
+     "y": 52,
      "from": "t",
      "inw": [
       0,
@@ -42622,9 +42736,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 384,
+     "x": 26,
+     "y": 5,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42640,14 +42754,15 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 130
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 40,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42661,15 +42776,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 150
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 338,
-     "w": 324,
+     "x": 24,
+     "y": 305,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42716,7 +42832,9 @@
     "cn": "pano",
     "ref": "maker product page photos"
    },
-   "tz": 32
+   "tz": 32,
+   "ft": 25,
+   "sh": 330
   },
   "image": "/parts/maker/case-thermaltake-view-270-tg-argb-white.webp"
  },
@@ -44279,9 +44397,9 @@
   "mpn": "CM-H91FB-01",
   "makerUrl": "https://techpowerup.com/review/nzxt-h9-flow",
   "specs": {
-   "D": 495,
+   "D": 466,
    "W": 290,
-   "H": 466,
+   "H": 495,
    "ff": [
     "ATX",
     "mATX",
@@ -44294,20 +44412,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 117
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 94
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 363,
-     "y": 26,
+     "x": 331,
+     "y": 82,
      "from": "t",
      "inw": [
       0,
@@ -44328,9 +44447,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 425,
+     "x": 30,
+     "y": 10,
+     "w": 396,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44346,14 +44465,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 178
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 99,
      "w": 25,
      "from": "t",
      "inw": [
@@ -44366,15 +44486,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 223
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 439,
-     "w": 425,
+     "x": 35,
+     "y": 438,
+     "w": 396,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44390,7 +44511,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 178
     }
    ],
    "stock": [
@@ -44430,7 +44552,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 103,
+   "ft": 31
   }
  },
  {
@@ -44443,9 +44567,9 @@
   "mpn": "CM-H91FW-01",
   "makerUrl": "https://techpowerup.com/review/nzxt-h9-flow",
   "specs": {
-   "D": 495,
+   "D": 466,
    "W": 290,
-   "H": 466,
+   "H": 495,
    "ff": [
     "ATX",
     "mATX",
@@ -44458,20 +44582,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 117
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 94
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 363,
-     "y": 26,
+     "x": 331,
+     "y": 82,
      "from": "t",
      "inw": [
       0,
@@ -44492,9 +44617,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 425,
+     "x": 30,
+     "y": 10,
+     "w": 396,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44510,14 +44635,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 178
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 99,
      "w": 25,
      "from": "t",
      "inw": [
@@ -44530,15 +44656,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 223
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 439,
-     "w": 425,
+     "x": 35,
+     "y": 438,
+     "w": 396,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44554,7 +44681,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 178
     }
    ],
    "stock": [
@@ -44594,7 +44722,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 103,
+   "ft": 31
   },
   "image": "/parts/maker/case-nzxt-h9-flow-2023.webp"
  },

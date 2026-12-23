@@ -7,7 +7,7 @@ export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow'
   | 'lancool-iii' | 'lancool-217' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'north-xl' | 'nv5-mkii' | 'ap201'
   | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x'
   | 'o11-evo-xl' | 'o11-evo-rgb' | 'o11-air-mini'
-  | 'c5' | 'flux-pro';
+  | 'c5' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'pb501' | 'pb501-dx' | 'gt502';
 
 /** Catalogue slug of each look's first colour; its other colours share the look. */
 const SLUGS: Record<string, CaseLookId> = {
@@ -41,6 +41,13 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-lian-li-o11-air-mini': 'o11-air-mini',
   'case-antec-c5-argb': 'c5',
   'case-antec-flux-pro': 'flux-pro',
+  'case-nzxt-h9-flow-2023': 'h9-2023',
+  'case-nzxt-h9-elite': 'h9-elite',
+  'case-fractal-design-focus-2': 'focus-2',
+  'case-thermaltake-view-270-tg-argb': 'view-270',
+  'case-be-quiet-pure-base-501-airflow': 'pb501',
+  'case-be-quiet-pure-base-501-dx': 'pb501-dx',
+  'case-asus-tuf-gaming-gt502': 'gt502',
 };
 const COLOURS = ['white', 'snow-white', 'chalk-white', 'taro-milk', 'strawberry-milk', 'blueberry-milk', 'red'];
 
