@@ -67,8 +67,10 @@ describe('a part on its own in 3D', () => {
       expect([w, h].map((v) => Math.round(v * 2) / 2), p.slug).toEqual(/^LGA/.test(p.specs.sk) ? [37.5, 45] : [40, 40]);
     }
     for (const p of of('stor')) {
-      const [l, wd] = driveSize(p).mm;
-      const [w, h] = size(p);
+      const { shape, mm } = driveSize(p);
+      const [l, wd] = mm;
+      // Hard drives stand on end, the way their labels read.
+      const [w, h] = shape === '3.5' ? size(p).slice(0, 2).reverse() as [number, number] : size(p);
       expect(Math.abs(w - l), `${p.slug} length`).toBeLessThan(1.5);
       expect(Math.abs(h - wd), `${p.slug} width`).toBeLessThan(1);
     }
