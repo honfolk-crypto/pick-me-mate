@@ -1,7 +1,8 @@
 # Case looks
 
-Forty-nine cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
-we list. Models are in `apps/web/src/lib/caseStyles.ts` (the Fractal cases in `caseFractal.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
+Fifty-five cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
+we list. Models are in `apps/web/src/lib/caseStyles.ts` (the Fractal cases in `caseFractal.ts`, the newer Lian Li ones in
+`caseLianLi.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
 sheets at their real hole spacing) and `caseParts.ts` (rear panel, tray, feet, ports, glass). `caseLookList.ts` says
 which case uses which look; the test is `caseStyles.test.ts`. Every other case is still drawn from its general `look`.
 
@@ -60,6 +61,11 @@ not in this repository or on the site.
 | `pop-2-air` | Fractal Design Pop 2 Air | [Product page](https://www.fractal-design.com/products/cases/pop/pop-2-air/black-tg/) and manual | Height of the front fans, underside |
 | `pop-2-vision` | Fractal Design Pop 2 Vision | [Product sheet](https://assets.fractal-design.com/files/uxzbxy2o/production/8a13731754d395764b440f1eaa4317e7e464a2e9.pdf) and manual | Where the bottom fans sit across the width, underside |
 | `epoch` | Fractal Design Epoch | [Product page](https://www.fractal-design.com/products/cases/epoch/epoch/black-solid/) and manual | Height and depth of the front fans, underside |
+| `o11-vision` | Lian Li O11 Vision | [Product page](https://lian-li.com/product/o11-vision/), manual and Lian Li's CAD file | Outline of the mesh on the right panel |
+| `o11-mini-v2` | Lian Li O11 Dynamic Mini V2 | [Product page](https://lian-li.com/product/o11-dynamic-mini-v2/), manual and Lian Li's CAD file | Height the side fans ship at |
+| `v100` | Lian Li Vector V100R | [Product page](https://lian-li.com/product/vector-v100/), manual and Lian Li's CAD file | Exact outline of the L-shaped mesh on the right panel |
+| `v100-mini` | Lian Li Vector V100 Mini and V100R Mini | [Product page](https://lian-li.com/product/vector-v100-mini/), manual and square-on pictures | Depth behind the tray and the board's rear edge; Lian Li's page lists black only, our white ones follow the V100R's |
+| `sup-01` | Lian Li SUP01 | [Product page](https://lian-li.com/product/sup-01/), manual and Lian Li's CAD file | Which small button is reset and which is the light |
 
 ## Best guesses
 
@@ -77,6 +83,10 @@ not in this repository or on the site.
 - On the Define 7 and Meshify 2 the three front fan places are drawn 15 to 25 mm higher than they look in the photos, so all
   three fit above the floor. Roof fans on the Fractal cases sit towards the glass, clear of the board.
 - The Pop 2 Air's rear fan is drawn 6 mm lower on its slots than in Fractal's pictures, so a thick radiator clears it.
+- The O11 Dynamic Mini V2's bottom fans tilt 10 degrees in the real case and are drawn level. Its slots are placed for an
+  ATX board; the real case has five, one place lower.
+- The SUP01's power supply is drawn about 20 mm further from the far side than measured, and the shelf under the
+  upright card is left out, because it moves with the card's length.
 
 ## Measured fields
 

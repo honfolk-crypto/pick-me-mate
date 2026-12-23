@@ -6,8 +6,9 @@ import * as THREE from 'three';
 import type { CaseLookId } from './caseLookList';
 import { CaseKit, type CaseMats, type CaseRegistry, type Face, type Hole, type Pattern, type Rect } from './caseKit';
 import { back, feet, frame, glassPanel, ports, shroud, thumb, tray, type CaseLayout, type Port } from './caseParts';
-import { across, sideFrame, type CaseOptions, type CaseStyle, type Draw } from './caseStyle';
+import { across, flap, openBracket, sideFrame, type CaseOptions, type CaseStyle, type Draw } from './caseStyle';
 import { FRACTAL } from './caseFractal';
+import { LIAN_LI } from './caseLianLi';
 
 /** Corsair's sails, h mm tall, centred on (u, v). */
 function sails(k: CaseKit, f: Face, u: number, v: number, h: number, d: number) {
@@ -94,19 +95,6 @@ function sideFans(k: CaseKit, [x0, y0, x1, y1]: Rect, x: number, at: number[], d
   for (const v of at) for (const u of [x - 66, x + 63]) if (u > x0 + 1 && u + 4 < x1) holes.push({ r: [u, v - 42, u + 3.5, v + 42], rad: 1.7 });
   k.plate('tray', [x0, y0, x1, y1], -deep, 1.5 - deep, k.m.inner, holes);
   k.box('tray', [x0 - 1.5, y0, x0, y1], -deep, 0, k.m.inner);
-}
-/** Lian Li's rubber cable flap: a sheet over an opening, slit across every 24 mm. */
-function flap(k: CaseKit, r: Rect, d = 0) {
-  k.plate('tray', r, d, d + 1.4, k.m.rubber, [], 5);
-  for (let v = r[1] + 16; v < r[3] - 6; v += 24) k.box('tray', [r[0] + 3, v - 0.5, r[2] - 3, v + 0.5], d + 1.4, d + 1.7, k.m.dark);
-}
-/** Lian Li's open fan bracket beside the board, set back behind the tray: its outline, its opening, and upright slots either side. */
-function openBracket(k: CaseKit, r: Rect, open: Rect, deep = 31) {
-  const s: Hole[] = [];
-  const n = Math.floor((r[3] - r[1] - 30) / 76);
-  for (let i = 0; i < n; i++) for (const u of [open[0] - 14, open[2] + 8]) s.push({ r: [u, r[1] + 24 + i * 76, u + 6, r[1] + 86 + i * 76], rad: 3 });
-  k.plate('tray', r, -deep, 1.5 - deep, k.m.inner, [{ r: open, rad: 8 }, ...s]);
-  k.box('tray', [r[0] - 1.5, r[1], r[0], r[3]], -deep, 0, k.m.inner);
 }
 /** The fan plate under a mesh roof: one long opening, [w0, w1] from the glass side, slots along both sides. */
 function roofPlate(k: CaseKit, [a, b, c, d]: Rect, [w0, w1]: [number, number]) {
@@ -330,6 +318,7 @@ function pureBase501(dx: boolean): CaseStyle {
 
 const STYLES: Record<CaseLookId, CaseStyle> = {
   ...FRACTAL,
+  ...LIAN_LI,
   'lancool-216': {
     front1: 438,
     back: {

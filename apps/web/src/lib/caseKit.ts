@@ -21,11 +21,16 @@ export type FaceId = 'front' | 'back' | 'side' | 'far' | 'top' | 'bottom' | 'tra
 export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: number } | { pts: [number, number][] };
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
-  k: 'round' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'brick' | 'y';
+  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'brick' | 'y';
   /** Spacing across, and down where it differs. */
   p: number;
   q?: number;
   open?: number;
+  /** 'cut': how many long slots a repeat holds, side by side ('u', running down) or one under the other ('v', running across). */
+  n?: number;
+  side?: 'u' | 'v';
+  /** 'cut': how the thin bar crossing the slots leans, once a repeat: 1 down to the right, -1 up. */
+  lean?: 1 | -1;
   /** Width (mm) of the bars between triangles. */
   bar?: number;
   /** A point (u, v) where a repeat starts, to line the holes up with a cut-out's edge. */
@@ -42,13 +47,14 @@ export interface CaseRegistry {
 
 const patternCache = new Map<string, HTMLCanvasElement>();
 /** One repeat of a perforation as an alpha map: white metal, black holes. */
-function patternCanvas(k: Pattern['k'], ratio: number, open: number): HTMLCanvasElement {
-  const key = `${k}:${ratio.toFixed(2)}:${open}`;
+function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n: number; side: 'u' | 'v'; lean: 1 | -1 }): HTMLCanvasElement {
+  const key = `${k}:${ratio.toFixed(2)}:${open}${k === 'cut' ? Object.values(slots).join() : ''}`;
   const hit = patternCache.get(key);
   if (hit) return hit;
   const c = document.createElement('canvas');
-  const w = k === 'weave' ? 256 : 64;
-  const h = Math.max(16, Math.min(k === 'weave' ? 512 : 256, 2 ** Math.round(Math.log2(w * ratio))));
+  const fine = k === 'weave' || k === 'cut';
+  const w = fine ? 256 : 64;
+  const h = Math.max(16, Math.min(fine ? 512 : 256, 2 ** Math.round(Math.log2(w * ratio))));
   c.width = w;
   c.height = h;
   const g = c.getContext('2d')!;
@@ -77,6 +83,28 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number): HTMLCanvas
   } else if (k === 'square') {
     const s = Math.sqrt(open);
     g.fillRect((w * (1 - s)) / 2, (h * (1 - s)) / 2, w * s, h * s);
+  } else if (k === 'dots') {
+    // One round hole a repeat, in straight rows.
+    g.beginPath();
+    g.ellipse(w / 2, h / 2, w * Math.sqrt(open / Math.PI), h * Math.sqrt(open / Math.PI), 0, 0, Math.PI * 2);
+    g.fill();
+  } else if (k === 'cut') {
+    // Lian Li's long slots with thin bars leaning across them.
+    const [a, b] = slots.side === 'v' ? [h, w] : [w, h];
+    for (let i = 0; i < slots.n; i++) {
+      const at = ((i + (1 - open) / 2) * a) / slots.n;
+      const wide = (a * open) / slots.n;
+      if (slots.side === 'v') g.fillRect(0, at, b, wide);
+      else g.fillRect(at, 0, wide, b);
+    }
+    g.strokeStyle = '#fff';
+    g.lineWidth = Math.min(w, h) * 0.1;
+    for (const o of [-1, 0, 1]) {
+      g.beginPath();
+      g.moveTo(-w, slots.lean > 0 ? (o - 1) * h : (o + 2) * h);
+      g.lineTo(2 * w, slots.lean > 0 ? (o + 2) * h : (o - 1) * h);
+      g.stroke();
+    }
   } else if (k === 'bars') {
     g.fillRect((w * (1 - open)) / 2, 0, w * open, h);
   } else if (k === 'brick') {
@@ -429,7 +457,7 @@ export class CaseKit {
     const key = `${base.uuid}:${JSON.stringify(pat)}`;
     let m = this.meshMats.get(key);
     if (!m) {
-      const t = this.reg.tex(new THREE.CanvasTexture(patternCanvas(pat.k, q / pat.p, pat.k.startsWith('tri') ? (pat.bar ?? 2) / pat.p : (pat.open ?? 0.5))));
+      const t = this.reg.tex(new THREE.CanvasTexture(patternCanvas(pat.k, q / pat.p, pat.k.startsWith('tri') ? (pat.bar ?? 2) / pat.p : (pat.open ?? 0.5), { n: pat.n ?? 4, side: pat.side ?? 'u', lean: pat.lean ?? 1 })));
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.anisotropy = 8;
       t.repeat.set(1 / pat.p, 1 / q);
