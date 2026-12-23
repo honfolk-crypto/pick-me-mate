@@ -10930,16 +10930,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 15,
+    "y": 91
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 493,
-     "y": 26,
+     "x": 463,
+     "y": 82,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10961,9 +10961,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 450,
+     "x": 45,
+     "y": 14,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10984,7 +10984,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 100,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10997,14 +10997,15 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "sidepanel",
      "label": "Side (behind the motherboard tray)",
      "ax": "fv",
-     "x": 350,
-     "y": 60,
+     "x": 332,
+     "y": 91,
      "from": "t",
      "inw": [
       0,
@@ -11055,7 +11056,10 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    },
-   "tz": 54
+   "tz": 54,
+   "ft": 21,
+   "sh": 400,
+   "sx": 325
   },
   "image": "/parts/maker/case-corsair-5000d-core-airflow.webp"
  },
@@ -11089,16 +11093,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 15,
+    "y": 91
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 493,
-     "y": 26,
+     "x": 463,
+     "y": 82,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11120,9 +11124,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 450,
+     "x": 45,
+     "y": 14,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -11143,7 +11147,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 100,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11156,14 +11160,15 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "sidepanel",
      "label": "Side (behind the motherboard tray)",
      "ax": "fv",
-     "x": 350,
-     "y": 60,
+     "x": 332,
+     "y": 91,
      "from": "t",
      "inw": [
       0,
@@ -11214,7 +11219,10 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    },
-   "tz": 54
+   "tz": 54,
+   "ft": 21,
+   "sh": 400,
+   "sx": 325
   },
   "image": "/parts/maker/case-corsair-5000d-core-airflow-white.webp"
  },
@@ -13209,16 +13217,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 30
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 435,
-     "y": 26,
+     "x": 398,
+     "y": 57,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13240,9 +13248,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
-     "w": 392,
+     "w": 383,
      "h": 25,
      "from": "f",
      "inw": [
@@ -13264,7 +13272,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 35,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13277,17 +13285,28 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 149
     }
    ],
-   "stock": [],
-   "sv": 0,
-   "inc": "2 × SP120 Elite (position not stated)",
+   "stock": [
+    [
+     "front",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × SP120 Elite (front middle + rear)",
    "notes": [
     "PSU up to 220 mm with the drive cage removed.",
     "The PSU shroud takes 2 × 120 mm fans.",
-    "Corsair calls it an ATX mid-tower without listing smaller boards; Micro-ATX and Mini-ITX use the standard ATX mounting holes.",
-    "Corsair lists the two included fans but not where they are fitted, so the diagram starts empty."
+    "Corsair calls it an ATX mid-tower without listing smaller boards; Micro-ATX and Mini-ITX use the standard ATX mounting holes."
    ],
    "src": [
     "Corsair 3000D Airflow manual",
@@ -13306,7 +13325,9 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 23,
+   "sh": 342
   },
   "image": "/parts/maker/case-corsair-3000d-airflow.webp"
  },
@@ -13339,16 +13360,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 30
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 435,
-     "y": 26,
+     "x": 398,
+     "y": 57,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13370,9 +13391,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
-     "w": 392,
+     "w": 383,
      "h": 25,
      "from": "f",
      "inw": [
@@ -13394,7 +13415,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 35,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13407,17 +13428,28 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 149
     }
    ],
-   "stock": [],
-   "sv": 0,
-   "inc": "2 × SP120 Elite (position not stated)",
+   "stock": [
+    [
+     "front",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × SP120 Elite (front middle + rear)",
    "notes": [
     "PSU up to 220 mm with the drive cage removed.",
     "The PSU shroud takes 2 × 120 mm fans.",
-    "Corsair calls it an ATX mid-tower without listing smaller boards; Micro-ATX and Mini-ITX use the standard ATX mounting holes.",
-    "Corsair lists the two included fans but not where they are fitted, so the diagram starts empty."
+    "Corsair calls it an ATX mid-tower without listing smaller boards; Micro-ATX and Mini-ITX use the standard ATX mounting holes."
    ],
    "src": [
     "Corsair 3000D Airflow manual",
@@ -13436,7 +13468,9 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 23,
+   "sh": 342
   },
   "image": "/parts/maker/case-corsair-3000d-airflow-white.webp"
  },

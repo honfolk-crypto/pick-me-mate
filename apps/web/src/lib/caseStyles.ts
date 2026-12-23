@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import type { CaseLookId } from './caseLookList';
 import { CaseKit, type CaseMats, type CaseRegistry, type Face, type Hole, type Pattern, type Rect } from './caseKit';
-import { back, feet, frame, glassPanel, ports, shroud, thumb, tray, type BackSpec, type CaseLayout, type FootSpec, type ShroudSpec, type TraySpec } from './caseParts';
+import { back, feet, frame, glassPanel, ports, shroud, thumb, tray, type BackSpec, type CaseLayout, type FootSpec, type Port, type ShroudSpec, type TraySpec } from './caseParts';
 
 export interface CaseOptions {
   white: boolean;
@@ -95,6 +95,33 @@ function ridged(k: CaseKit, f: Face, [a, b, c, d]: Rect, run: 'u' | 'v', p: numb
     k.mesh(f, strip(s + w * 0.5, s + w), d0 - deep, pat);
     for (const e of [s, s + w * 0.5]) k.box(f, strip(e - 0.4, e + 0.4), d0 - deep, d0, k.m.shell);
   }
+}
+
+/**
+ * Corsair's triangle vents: a field `n` repeats of `p` mm wide from (u0, v0) down to about v1, its top and bottom edges
+ * ending in half hexagons. Gives the outline to cut out of the panel and draws the triangles in it.
+ */
+function triField(k: CaseKit, f: Face, [u0, v0, u1, v1]: Rect, n: number, bar: number, d: number): Hole {
+  const p = (u1 - u0) / n;
+  const q = p / Math.sqrt(3);
+  // Whole rows only, so the bottom edge ends like the top.
+  const end = v0 + Math.round((v1 - v0) / q) * q;
+  const pts: [number, number][] = [];
+  for (let i = 0; i < n; i++) pts.push([u0 + i * p, v0 + q / 2], [u0 + (i + 0.5) * p, v0]);
+  pts.push([u1, v0 + q / 2]);
+  for (let i = n - 1; i >= 0; i--) pts.push([u0 + (i + 1) * p, end - q / 2], [u0 + (i + 0.5) * p, end]);
+  pts.push([u0, end - q / 2]);
+  k.mesh(f, pts, d, { k: 'tri', p, bar, at: [u0, v0 + q / 2] });
+  return { pts };
+}
+/** Corsair's strip of ports across the top at `at` mm from the back: a square power button, [port, mm from the glass side], a square reset button. */
+function corsairPorts(k: CaseKit, at: number, power: number, list: [Port, number][], reset: number) {
+  const { m } = k;
+  k.plate('top', [at - 6, across(k, power + 7), at + 6, across(k, power - 7)], 0, 0.9, m.trim, [], 2);
+  k.ring('top', at, across(k, power), 3, 0.35, 0.9, m.logo);
+  ports(k, 'top', 'v', at, list.map(([t, w]) => [t, across(k, w)]), 0, true);
+  k.plate('top', [at - 3.5, across(k, reset + 3.5), at + 3.5, across(k, reset - 3.5)], 0, 0.8, m.trim, [], 1);
+  for (const [, w] of list) k.box('top', [at + 11, across(k, w + 1.6), at + 11.8, across(k, w - 1.6)], 0, 0.15, m.logo);
 }
 
 const STYLES: Record<CaseLookId, CaseStyle> = {
@@ -1960,6 +1987,133 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       for (const v of [30, 37, 44]) k.box('back', [27, v - 0.9, 33, v + 0.9], 2, 2.2, m.metal);
       frame(k, 'back', [10, 8, W - 10, 318], 3, 0, 1.6, m.shell);
       k.text('back', 'ASUS CASE', 112, 208, 5, 0.1, { weight: 700, spacing: 0.08, color: k.shade(-0.2) });
+    },
+  },
+  '3000d-airflow': {
+    front1: 425,
+    accent: '#ece81a',
+    back: { slots: 7, vent: { k: 'tri', p: 12, bar: 1.4 }, ventShape: 'square', covers: { k: 'tri', p: 9, bar: 1.2 }, screws: [31, 402], screwLen: 10 },
+    feet: { len: 38, wid: 41, h: 23, rear: 0, front: 0, side: 5, slope: [3, 8], cap: 'shell' },
+    tray: {
+      holes: [{ r: [43, 62, 233, 185], rad: 8 }, { r: [295, 75, 330, 330], rad: 3 }, { r: [70, 32, 100, 42] }, { r: [150, 32, 180, 42] }, { r: [240, 32, 270, 42] }, { r: [365, 135, 384, 160], rad: 2 }, { r: [365, 232, 384, 257], rad: 2 }],
+      marks: [[43, 194, 208, 312]],
+    },
+    shroud: { top: [{ r: [30, 50, 400, 205], p: { k: 'tri', p: 15, bar: 1.8 } }], side: [] },
+    front(k) {
+      const { W, D, m } = k;
+      // A deep steel panel, its sheet folded back all round.
+      for (const u of [0, W - 2]) k.box('front', [u, 0, u + 2, 443], 425 - D, 0, m.shell);
+      for (const v of [0, 441]) k.box('front', [0, v, W, v + 2], 425 - D, 0, m.shell);
+      const field = triField(k, 'front', [10, 8, 220, 435], 14, 1.9, -0.6);
+      k.plate('front', [1, 1, W - 1, 442], -1.6, 0, m.shell, [field]);
+      k.plate('front', [[105, 436], [105, 429], [110, 423], [120, 423], [125, 429], [125, 436]], -0.6, -0.2, m.shell);
+      sails(k, 'front', 115, 429, 10, -0.2);
+      k.mesh('front', [6, 6, W - 6, 437], -9, { k: 'square', p: 1.5, open: 0.5 }, [], 0, m.dark);
+      // The steel frame behind it, with three round fan openings and slots down both sides.
+      const holes: Hole[] = [117, 236, 355].map((v) => ({ c: [115, v], rad: 57 }));
+      for (const v of [64, 170, 289, 408]) for (const u of [52, 178]) holes.push({ r: [u - 2, v - 14, u + 2, v + 14], rad: 2 });
+      k.plate('front', [3, 3, W - 3, 440], 423.5 - D, 425 - D, m.inner, holes);
+    },
+    top(k) {
+      const { W, D, m } = k;
+      const r: Rect = [16, 20, 405, W - 20];
+      k.plate('top', [0, 0, 425, W], -2, 0, m.shell, [{ r, rad: 10 }], 2);
+      k.plate('top', r, -1, 0.4, m.trim, [{ r: [r[0] + 4, r[1] + 4, r[2] - 4, r[3] - 4], rad: 7 }], 10);
+      k.mesh('top', [r[0] + 4, r[1] + 4, r[2] - 4, r[3] - 4], 0, { k: 'square', p: 1.7, open: 0.45 }, [], 7, m.trim);
+      frame(k, 'top', [431, across(k, 175), 451, across(k, 57)], 0.5, -0.1, 0.1, m.dark);
+      corsairPorts(k, 440, 81, [['usbY', 103], ['usbY', 118], ['jack', 134]], 150);
+      void D;
+    },
+    bottom(k) {
+      const { W, m } = k;
+      const r: Rect = [24, 48, 190, W - 42];
+      k.plate('bottom', [0, 0, 425, W], -2, 0, m.shell, [{ r, rad: 3 }]);
+      k.mesh('bottom', r, -1, { k: 'tri', p: 15, bar: 2 });
+      k.plate('bottom', [0, 44, 196, W - 38], 0, 3, m.dark, [{ r: [18, 50, 190, W - 44], rad: 2 }], 2);
+      k.mesh('bottom', [18, 50, 190, W - 44], 1.5, { k: 'square', p: 1.6, open: 0.5 }, [], 2, m.dark);
+      k.box('back', [102, k.floor, 130, k.floor + 4], 0, 4, m.dark);
+    },
+    sides(k) {
+      sideFrame(k, 425, [22, 22, 403, 424]);
+      glassPanel(k, 'side', [0, 1, 424, 439], -4, 0, [25, 20, 25, 20]);
+      k.plate('far', [k.D - 424, 1, k.D, 441], -2, 0, k.m.shell, [], 1);
+    },
+    inside(k) {
+      const { m } = k;
+      // Drive cage under the shroud: two black trays.
+      for (const v of [360, 393]) {
+        k.box('tray', [232, v, 340, v + 26], -14, 88, m.dark);
+        k.box('tray', [240, v + 10, 332, v + 14], 88, 89, m.trim);
+      }
+    },
+  },
+
+  '5000d-core': {
+    front1: 490,
+    accent: '#ece81a',
+    back: { slots: 7, vent: { k: 'tri', p: 12, bar: 1.4 }, ventShape: 'square', covers: { k: 'tri', p: 9, bar: 1.2 }, vertical: 2, screws: [30, 470], screwLen: 8 },
+    feet: { len: 42, wid: 40, h: 21, rear: 0, front: 0, side: 2, slope: [3, 9], cap: 'shell' },
+    tray: {
+      holes: [
+        { r: [40, 127, 240, 243], rad: 8 },
+        { r: [60, 72, 95, 84] }, { r: [150, 72, 185, 84] }, { r: [240, 72, 275, 84] },
+        // Three round fan openings to the side panel's mesh.
+        { r: [335, 94, 449, 208], rad: 57 }, { r: [335, 213, 449, 327], rad: 57 }, { r: [335, 328, 449, 442], rad: 57 },
+      ],
+      plate: { r: [294, 98, 328, 356], d: 1, holes: [[300, 107, 322, 208], [300, 247, 322, 348]] },
+      marks: [[70, 262, 230, 372]],
+    },
+    shroud: { top: [{ r: [30, 70, 285, 215], p: { k: 'tri', p: 15, bar: 1.8 } }], side: [], end: 1 },
+    front(k) {
+      const { W, D, m } = k;
+      // The raised centre panel between two deep upright channels, in a frame the full size.
+      for (const g of [0, 1]) {
+        const z = (w: number) => (g ? w : W - w);
+        k.plate('top', [[490, z(0)], [D, z(0)], [D, z(6)], [500, z(20)], [490, z(20)]], -498, -8, m.trim);
+        k.box('front', g ? [W - 33, 8, W - 20, 495] : [20, 8, 33, 495], -26, -22, m.trim);
+        k.box('front', g ? [W - 34, 8, W - 32.5, 495] : [32.5, 8, 34, 495], -24, -1, m.shell);
+      }
+      k.box('front', [0, 0, W, 8], -30, 0, m.trim);
+      k.plate('front', [[0, 495], [W, 495], [W, 521], [W - 26, 521], [W - 48, 503], [48, 503], [26, 521], [0, 521]], -26, 0, m.trim);
+      const field = triField(k, 'front', [51, 32, 196, 470], 8, 2, -0.6);
+      k.plate('front', [33, 8, W - 33, 495], -2, 0, m.shell, [field]);
+      k.plate('front', [[113, 471], [113, 459], [118, 454], [129, 454], [134, 459], [134, 471]], -0.6, -0.2, m.shell);
+      sails(k, 'front', 123.5, 462, 11, -0.2);
+      k.mesh('front', [36, 12, W - 36, 492], -10, { k: 'square', p: 1.5, open: 0.5 }, [], 0, m.dark);
+      k.plate('front', [4, 4, W - 4, 497], 489 - D, 490 - D, m.inner, [{ r: [50, 60, W - 50, 470], rad: 8 }]);
+    },
+    top(k) {
+      const { W, D, m } = k;
+      const [a, b] = [33, W - 33];
+      for (const v of [[0, 6], [W - 6, W]] as const) k.box('top', [0, v[0], 490, v[1]], -8, 0, m.shell);
+      for (const v of [[6, a], [b, W - 6]] as const) k.box('top', [0, v[0], 490, v[1]], -10, -7, m.trim);
+      const field = triField(k, 'top', [20, 52, 435, W - 52], 23, 2, -0.6);
+      k.plate('top', [0, a, 490, b], -7, 0, m.shell, [field]);
+      k.mesh('top', [14, a + 6, 442, b - 6], -7.5, { k: 'square', p: 1.5, open: 0.5 }, [], 0, m.dark);
+      corsairPorts(k, 465, 84, [['usbY', 104], ['usbY', 119], ['c', 134], ['jack', 148]], 163);
+      void D;
+    },
+    bottom(k) {
+      const { W, m } = k;
+      const r: Rect = [24, 50, 230, W - 45];
+      k.plate('bottom', [0, 0, 490, W], -2, 0, m.shell, [{ r, rad: 3 }]);
+      k.mesh('bottom', r, -1, { k: 'tri', p: 15, bar: 2 });
+      k.plate('bottom', [0, 46, 236, W - 41], 0, 3, m.dark, [{ r: [18, 52, 230, W - 47], rad: 2 }], 2);
+      k.mesh('bottom', [18, 52, 230, W - 47], 1.5, { k: 'square', p: 1.6, open: 0.5 }, [], 2, m.dark);
+    },
+    sides(k) {
+      const { D, m } = k;
+      sideFrame(k, 490, [22, 26, 468, 478]);
+      glassPanel(k, 'side', [0, 1, 489, 499], -4, 0, [20, 22, 20, 22]);
+      const field = triField(k, 'far', [D - 456, 70, D - 336, 470], 7, 2, -0.6);
+      k.plate('far', [D - 489, 1, D, 499], -2, 0, m.shell, [field], 1);
+    },
+    inside(k) {
+      const { m, trayZ } = k;
+      // In front of the tall shroud the floor cover steps down.
+      k.box('top', [327, trayZ, 486, k.W - 7], -472, -470, m.shell);
+      k.box('side', [327, 470, 486, k.floor - 3], -7, -5.5, m.shell);
+      void trayZ;
     },
   },
 };

@@ -4,7 +4,8 @@
  * Every other case is drawn from its general look (specs.look): mesh, glass, wood or solid panels.
  */
 export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'nr200p' | 'lancool-207' | 'xt-pro-ultra'
-  | 'lancool-iii' | 'lancool-217' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'north-xl' | 'nv5-mkii' | 'ap201';
+  | 'lancool-iii' | 'lancool-217' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'north-xl' | 'nv5-mkii' | 'ap201'
+  | '3000d-airflow' | '5000d-core';
 
 /** Catalogue slug of each look's first colour; its other colours share the look. */
 const SLUGS: Record<string, CaseLookId> = {
@@ -28,6 +29,8 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-fractal-design-north-xl': 'north-xl',
   'case-phanteks-nv5-mkii': 'nv5-mkii',
   'case-asus-prime-ap201': 'ap201',
+  'case-corsair-3000d-airflow': '3000d-airflow',
+  'case-corsair-5000d-core-airflow': '5000d-core',
 };
 const COLOURS = ['white', 'snow-white', 'chalk-white', 'taro-milk', 'strawberry-milk', 'blueberry-milk', 'red'];
 
