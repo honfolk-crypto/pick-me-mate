@@ -27,8 +27,9 @@ function bare(c: Part<CaseSpecs>) {
 }
 
 describe('cases drawn in their own look', () => {
-  it('covers sixty-three cases, each with all its colours', () => {
-    expect(new Set(styled.map((c) => caseLookFor(c.slug))).size).toBe(63);
+  it('covers seventy-one cases, each with all its colours', () => {
+    // The Vector V100 Mini and V100R Mini share one look: the same case without and with fans.
+    expect(new Set(styled.map((c) => caseLookFor(c.slug))).size).toBe(68);
     for (const c of cases) expect(caseLookFor(c.slug), c.slug).toBe(caseLookFor(colourBase(c.slug)));
   });
 

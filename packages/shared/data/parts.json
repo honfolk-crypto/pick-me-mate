@@ -15547,16 +15547,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 15,
+    "y": 59
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 328,
-     "y": 26,
+     "x": 313,
+     "y": 42,
      "from": "t",
      "inw": [
       0,
@@ -15572,14 +15572,25 @@
       "120": 3,
       "140": 2
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       42,
+       162,
+       282
+      ],
+      "140": [
+       80,
+       222
+      ]
+     }
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 58,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15593,15 +15604,16 @@
      ],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 228
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 52,
-     "y": 438,
-     "w": 420,
+     "x": 24,
+     "y": 396,
+     "w": 430,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15617,7 +15629,8 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 207
     }
    ],
    "stock": [],
@@ -15625,8 +15638,7 @@
    "inc": "None listed",
    "notes": [
     "E-ATX boards under 280 mm wide.",
-    "Glass top, front and side: no top fan mounts.",
-    "The side mount position is drawn approximately."
+    "Glass top, front and side: no top fan mounts."
    ],
    "src": [
     "Lian Li product page",
@@ -15654,7 +15666,10 @@
     "tp": "glass",
     "cn": "pano",
     "ref": "maker product page photos; glass front, side and top with no pillars"
-   }
+   },
+   "tz": 106,
+   "ft": 30,
+   "rx": 0
   },
   "image": "/parts/maker/case-lian-li-o11-vision.webp"
  },
@@ -15690,16 +15705,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 15,
+    "y": 59
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 328,
-     "y": 26,
+     "x": 313,
+     "y": 42,
      "from": "t",
      "inw": [
       0,
@@ -15715,14 +15730,25 @@
       "120": 3,
       "140": 2
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       42,
+       162,
+       282
+      ],
+      "140": [
+       80,
+       222
+      ]
+     }
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 58,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15736,15 +15762,16 @@
      ],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 228
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 52,
-     "y": 438,
-     "w": 420,
+     "x": 24,
+     "y": 396,
+     "w": 430,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15760,7 +15787,8 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 207
     }
    ],
    "stock": [],
@@ -15768,8 +15796,7 @@
    "inc": "None listed",
    "notes": [
     "E-ATX boards under 280 mm wide.",
-    "Glass top, front and side: no top fan mounts.",
-    "The side mount position is drawn approximately."
+    "Glass top, front and side: no top fan mounts."
    ],
    "src": [
     "Lian Li product page",
@@ -15797,7 +15824,10 @@
     "tp": "glass",
     "cn": "pano",
     "ref": "maker product page photos; glass front, side and top with no pillars"
-   }
+   },
+   "tz": 106,
+   "ft": 30,
+   "rx": 0
   },
   "image": "/parts/maker/case-lian-li-o11-vision-white.webp"
  },
@@ -18258,7 +18288,7 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
+    "x": 11,
     "y": 51
    },
    "zones": [
@@ -18266,8 +18296,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 314,
-     "y": 26,
+     "x": 303,
+     "y": 43,
      "from": "t",
      "inw": [
       0,
@@ -18284,8 +18314,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 34,
+     "y": 14,
      "w": 376,
      "h": 25,
      "from": "f",
@@ -18306,14 +18336,15 @@
      "th": {
       "120": 60,
       "140": 60
-     }
+     },
+     "cz": 154
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 93,
      "w": 25,
      "from": "t",
      "inw": [
@@ -18325,15 +18356,24 @@
      "opts": {
       "120": 1,
       "140": 1
+     },
+     "cz": 155,
+     "at": {
+      "120": [
+       93
+      ],
+      "140": [
+       83
+      ]
      }
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
+     "x": 32,
      "y": 343,
-     "w": 376,
+     "w": 250,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18344,7 +18384,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 151
     }
    ],
    "stock": [
@@ -18364,8 +18405,7 @@
    "notes": [
     "Top radiators up to 360 mm and under 60 mm thick.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
-    "Supports back-connect ATX and mATX boards.",
-    "The side mount position is drawn approximately."
+    "Supports back-connect ATX and mATX boards."
    ],
    "src": [
     "Lian Li spec page",
@@ -18386,7 +18426,10 @@
     "ref": "Lian Li product page: 4 mm glass front and side"
    },
    "tz": 29,
-   "sh": 368
+   "ft": 15,
+   "rx": 0,
+   "sh": 368,
+   "sx": 284
   },
   "image": "/parts/maker/case-lian-li-vector-v100r.webp"
  },
@@ -18419,7 +18462,7 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
+    "x": 11,
     "y": 51
    },
    "zones": [
@@ -18427,8 +18470,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 314,
-     "y": 26,
+     "x": 303,
+     "y": 43,
      "from": "t",
      "inw": [
       0,
@@ -18445,8 +18488,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 34,
+     "y": 14,
      "w": 376,
      "h": 25,
      "from": "f",
@@ -18467,14 +18510,15 @@
      "th": {
       "120": 60,
       "140": 60
-     }
+     },
+     "cz": 154
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 93,
      "w": 25,
      "from": "t",
      "inw": [
@@ -18486,15 +18530,24 @@
      "opts": {
       "120": 1,
       "140": 1
+     },
+     "cz": 155,
+     "at": {
+      "120": [
+       93
+      ],
+      "140": [
+       83
+      ]
      }
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
+     "x": 32,
      "y": 343,
-     "w": 376,
+     "w": 250,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18505,7 +18558,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 151
     }
    ],
    "stock": [
@@ -18525,8 +18579,7 @@
    "notes": [
     "Top radiators up to 360 mm and under 60 mm thick.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
-    "Supports back-connect ATX and mATX boards.",
-    "The side mount position is drawn approximately."
+    "Supports back-connect ATX and mATX boards."
    ],
    "src": [
     "Lian Li spec page",
@@ -18547,7 +18600,10 @@
     "ref": "Lian Li product page: 4 mm glass front and side"
    },
    "tz": 29,
-   "sh": 368
+   "ft": 15,
+   "rx": 0,
+   "sh": 368,
+   "sx": 284
   },
   "image": "/parts/maker/case-lian-li-vector-v100r-white.webp"
  },
@@ -18946,7 +19002,7 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
+    "x": 11,
     "y": 61
    },
    "zones": [
@@ -18954,8 +19010,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 304,
-     "y": 26,
+     "x": 300,
+     "y": 32,
      "from": "t",
      "inw": [
       0,
@@ -18966,15 +19022,22 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       32,
+       151,
+       271
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 366,
+     "x": 30,
+     "y": 14,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18989,14 +19052,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 142
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -19007,15 +19071,16 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 152
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 310,
-     "w": 366,
+     "w": 250,
      "h": 25,
      "from": "f",
      "inw": [
@@ -19026,7 +19091,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 137
     }
    ],
    "stock": [],
@@ -19036,8 +19102,7 @@
     "Top radiators up to 360 mm.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
     "Supports back-connect mATX boards.",
-    "PSUs longer than 150 mm leave room for only one drive in the bottom bay.",
-    "The side mount position is drawn approximately."
+    "PSUs longer than 150 mm leave room for only one drive in the bottom bay."
    ],
    "src": [
     "Lian Li spec page",
@@ -19057,7 +19122,11 @@
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
    },
-   "sh": 335
+   "tz": 27,
+   "ft": 14,
+   "rx": 0,
+   "sh": 335,
+   "sx": 290
   },
   "image": "/parts/maker/case-lian-li-vector-v100-mini.webp"
  },
@@ -19088,7 +19157,7 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
+    "x": 11,
     "y": 61
    },
    "zones": [
@@ -19096,8 +19165,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 304,
-     "y": 26,
+     "x": 300,
+     "y": 32,
      "from": "t",
      "inw": [
       0,
@@ -19108,15 +19177,22 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       32,
+       151,
+       271
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 366,
+     "x": 30,
+     "y": 14,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -19131,14 +19207,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 142
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -19149,15 +19226,16 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 152
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 310,
-     "w": 366,
+     "w": 250,
      "h": 25,
      "from": "f",
      "inw": [
@@ -19168,7 +19246,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 137
     }
    ],
    "stock": [],
@@ -19178,8 +19257,7 @@
     "Top radiators up to 360 mm.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
     "Supports back-connect mATX boards.",
-    "PSUs longer than 150 mm leave room for only one drive in the bottom bay.",
-    "The side mount position is drawn approximately."
+    "PSUs longer than 150 mm leave room for only one drive in the bottom bay."
    ],
    "src": [
     "Lian Li spec page",
@@ -19199,7 +19277,11 @@
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
    },
-   "sh": 335
+   "tz": 27,
+   "ft": 14,
+   "rx": 0,
+   "sh": 335,
+   "sx": 290
   }
  },
  {
@@ -19230,7 +19312,7 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
+    "x": 11,
     "y": 61
    },
    "zones": [
@@ -19238,8 +19320,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 304,
-     "y": 26,
+     "x": 300,
+     "y": 32,
      "from": "t",
      "inw": [
       0,
@@ -19250,15 +19332,22 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       32,
+       151,
+       271
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 366,
+     "x": 30,
+     "y": 14,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -19273,14 +19362,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 142
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -19291,15 +19381,16 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 152
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 310,
-     "w": 366,
+     "w": 250,
      "h": 25,
      "from": "f",
      "inw": [
@@ -19310,7 +19401,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 137
     }
    ],
    "stock": [
@@ -19331,8 +19423,7 @@
     "Top radiators up to 360 mm.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
     "Supports back-connect mATX boards.",
-    "PSUs longer than 150 mm leave room for only one drive in the bottom bay.",
-    "The side mount position is drawn approximately."
+    "PSUs longer than 150 mm leave room for only one drive in the bottom bay."
    ],
    "src": [
     "Lian Li spec page",
@@ -19352,7 +19443,11 @@
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
    },
-   "sh": 335
+   "tz": 27,
+   "ft": 14,
+   "rx": 0,
+   "sh": 335,
+   "sx": 290
   },
   "image": "/parts/maker/case-lian-li-vector-v100r-mini.webp"
  },
@@ -19383,7 +19478,7 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
+    "x": 11,
     "y": 61
    },
    "zones": [
@@ -19391,8 +19486,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 304,
-     "y": 26,
+     "x": 300,
+     "y": 32,
      "from": "t",
      "inw": [
       0,
@@ -19403,15 +19498,22 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       32,
+       151,
+       271
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 366,
+     "x": 30,
+     "y": 14,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -19426,14 +19528,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 142
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -19444,15 +19547,16 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 152
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 310,
-     "w": 366,
+     "w": 250,
      "h": 25,
      "from": "f",
      "inw": [
@@ -19463,7 +19567,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 137
     }
    ],
    "stock": [
@@ -19484,8 +19589,7 @@
     "Top radiators up to 360 mm.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
     "Supports back-connect mATX boards.",
-    "PSUs longer than 150 mm leave room for only one drive in the bottom bay.",
-    "The side mount position is drawn approximately."
+    "PSUs longer than 150 mm leave room for only one drive in the bottom bay."
    ],
    "src": [
     "Lian Li spec page",
@@ -19505,7 +19609,11 @@
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
    },
-   "sh": 335
+   "tz": 27,
+   "ft": 14,
+   "rx": 0,
+   "sh": 335,
+   "sx": 290
   }
  },
  {
@@ -40046,16 +40154,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 40,
-    "y": 40
+    "x": 4,
+    "y": 43
    },
    "zones": [
     {
      "id": "side2",
      "label": "Side 2 (behind the tray)",
      "ax": "fv",
-     "x": 40,
-     "y": 60,
+     "x": 22,
+     "y": 34,
      "from": "t",
      "inw": [
       0,
@@ -40076,8 +40184,8 @@
      "id": "side1",
      "label": "Side 1 (behind the tray)",
      "ax": "fv",
-     "x": 170,
-     "y": 60,
+     "x": 164,
+     "y": 42,
      "from": "t",
      "inw": [
       0,
@@ -40094,8 +40202,8 @@
      "id": "rear",
      "label": "Rear (outside bracket)",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": -30,
+     "y": 238,
      "w": 25,
      "from": "t",
      "inw": [
@@ -40106,7 +40214,8 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 119
     }
    ],
    "stock": [
@@ -40145,7 +40254,10 @@
     "base": 100,
     "bk": "mesh"
    },
-   "tz": 100
+   "tz": 102,
+   "ft": 0,
+   "rx": 0,
+   "sh": 420
   },
   "image": "/parts/maker/case-lian-li-sup-01.webp"
  },
@@ -40188,16 +40300,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 40,
-    "y": 40
+    "x": 4,
+    "y": 43
    },
    "zones": [
     {
      "id": "side2",
      "label": "Side 2 (behind the tray)",
      "ax": "fv",
-     "x": 40,
-     "y": 60,
+     "x": 22,
+     "y": 34,
      "from": "t",
      "inw": [
       0,
@@ -40218,8 +40330,8 @@
      "id": "side1",
      "label": "Side 1 (behind the tray)",
      "ax": "fv",
-     "x": 170,
-     "y": 60,
+     "x": 164,
+     "y": 42,
      "from": "t",
      "inw": [
       0,
@@ -40236,8 +40348,8 @@
      "id": "rear",
      "label": "Rear (outside bracket)",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": -30,
+     "y": 238,
      "w": 25,
      "from": "t",
      "inw": [
@@ -40248,7 +40360,8 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 119
     }
    ],
    "stock": [
@@ -40287,7 +40400,10 @@
     "base": 100,
     "bk": "mesh"
    },
-   "tz": 100
+   "tz": 102,
+   "ft": 0,
+   "rx": 0,
+   "sh": 420
   },
   "image": "/parts/maker/case-lian-li-sup-01-white.webp"
  },
@@ -43853,16 +43969,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 11,
+    "y": 48
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 294,
-     "y": 26,
+     "x": 290,
+     "y": 60,
      "from": "t",
      "inw": [
       0,
@@ -43881,9 +43997,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 354,
+     "x": 22,
+     "y": 9,
+     "w": 380,
      "h": 25,
      "from": "f",
      "inw": [
@@ -43892,20 +44008,22 @@
      ],
      "dir": "out",
      "opts": {
-      "120": 2,
+      "120": 3,
       "140": 2
      },
      "rad": [
       240,
-      280
-     ]
+      280,
+      360
+     ],
+     "cz": 196
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 66,
      "w": 25,
      "from": "t",
      "inw": [
@@ -43916,15 +44034,16 @@
      "opts": {
       "120": 1
      },
-     "rad": []
+     "rad": [],
+     "cz": 199
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 365,
-     "w": 354,
+     "x": 16,
+     "y": 340,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -43933,9 +44052,10 @@
      ],
      "dir": "in",
      "opts": {
-      "120": 2
+      "120": 3
      },
-     "rad": []
+     "rad": [],
+     "cz": 196
     }
    ],
    "stock": [],
@@ -43966,7 +44086,9 @@
     "cn": "pano",
     "ref": "maker product page photos"
    },
-   "tz": 90
+   "tz": 93,
+   "ft": 24,
+   "rx": 0
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-mini-v2.webp"
  },
@@ -44000,16 +44122,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 11,
+    "y": 48
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 294,
-     "y": 26,
+     "x": 290,
+     "y": 60,
      "from": "t",
      "inw": [
       0,
@@ -44028,9 +44150,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 354,
+     "x": 22,
+     "y": 9,
+     "w": 380,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44039,20 +44161,22 @@
      ],
      "dir": "out",
      "opts": {
-      "120": 2,
+      "120": 3,
       "140": 2
      },
      "rad": [
       240,
-      280
-     ]
+      280,
+      360
+     ],
+     "cz": 196
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 66,
      "w": 25,
      "from": "t",
      "inw": [
@@ -44063,15 +44187,16 @@
      "opts": {
       "120": 1
      },
-     "rad": []
+     "rad": [],
+     "cz": 199
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 365,
-     "w": 354,
+     "x": 16,
+     "y": 340,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44080,9 +44205,10 @@
      ],
      "dir": "in",
      "opts": {
-      "120": 2
+      "120": 3
      },
-     "rad": []
+     "rad": [],
+     "cz": 196
     }
    ],
    "stock": [],
@@ -44113,7 +44239,9 @@
     "cn": "pano",
     "ref": "maker product page photos"
    },
-   "tz": 90
+   "tz": 93,
+   "ft": 24,
+   "rx": 0
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-mini-v2-white.webp"
  },

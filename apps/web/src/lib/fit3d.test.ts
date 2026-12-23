@@ -194,7 +194,13 @@ describe('3D view: parts fit in the case', () => {
       const shell = new THREE.Box3(new THREE.Vector3(-D / 2 - 1, -H / 2 - 1, -W / 2 - 1), new THREE.Vector3(D / 2 + 1, H / 2 + 1, W / 2 + 1));
       checked++;
       for (const { part, zone, box } of boxes(b.s)) {
-        if (!INSIDE.includes(part) || shell.containsBox(box)) continue;
+        if (!INSIDE.includes(part)) continue;
+        // A fan bracket the maker puts outside the back (SUP 01): its fan has to be behind the case, not in the panel.
+        if (part === 'fans' && b.c.specs.zones.some((z) => z.id === zone && z.x < 0)) {
+          if (box.max.x > shell.min.x) bad.set(`${b.c.slug}: ${part} (${zone}) pokes in`, `${name(b)}: the outside fan reaches into the case`);
+          continue;
+        }
+        if (shell.containsBox(box)) continue;
         const out = ['x', 'y', 'z']
           .map((k) => {
             const a = k as 'x' | 'y' | 'z';

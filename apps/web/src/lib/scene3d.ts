@@ -694,7 +694,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       boardZ,
       rear: rz0 ? { y: rz0.y + fitted / 2, z: Math.min(W - t - rs / 2 - 2, Math.max(trayZ + rs / 2 + 2, rz0.cz ?? midZ)), size: rs } : null,
       psu: C.psu.at && C.psu.at !== 'side' ? null : behind ? [th0 + 3, (C.psu.y ?? B - 9 - pw) + 3, th0 + ph - 3, (C.psu.y ?? B - 9 - pw) + pw - 3] : [pz - pw / 2 + 3, B - 9 - ph + 3, pz + pw / 2 - 3, B - 12],
-      taken: s.gpu && s.mobo ? [first, first + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
+      // A card standing upright at the front leaves the slots at the back closed.
+      taken: s.gpu && s.mobo && cardAt !== 'upright' ? [first, first + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
       vertical: cardAt === 'vertical',
       board: s.mobo ? { top: bd.y, ports: moboLayoutFor(s.mobo)?.ports ?? [], shield: moboLayoutFor(s.mobo)?.shield ?? '#1b1c20' } : null,
       trayEnd: Math.min(D - R, ...zones.filter((z) => z.tray).map((z) => z.x - 4)),
@@ -1119,6 +1120,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     if (z.tray) return Math.max(trayZ - 2 - d / 2, t + 1 + (C.ft != null ? r : 0) + d / 2);
     // Brackets just inside a side panel.
     if (z.ax === 'fh' || z.ax === 'fv') return W - t - 1 - r - d / 2;
+    // A bracket outside the back (SUP 01) isn't held in by the sides.
+    if (z.x < 0) return z.cz ?? midZ;
     // Edge mounts (front, top, rear, bottom) sit across the main chamber.
     return Math.min(W - t - size / 2 - 2, Math.max(trayZ + size / 2 + 2, z.cz ?? midZ));
   };

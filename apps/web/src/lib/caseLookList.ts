@@ -1,6 +1,6 @@
 /**
  * Cases the 3D view draws in their own look: front, top, bottom, both sides, back and inside, measured from the maker's
- * photos and manuals. Models in caseStyles.ts, caseFractal.ts and caseMakers.ts; sources, measurements and guesses in docs/CASE_LOOKS.md.
+ * photos and manuals. Models in caseStyles.ts, caseFractal.ts, caseLianLi.ts and caseMakers.ts; sources, measurements and guesses in docs/CASE_LOOKS.md.
  * Every other case is drawn from its general look (specs.look): mesh, glass, wood or solid panels.
  */
 export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'nr200p' | 'lancool-207' | 'xt-pro-ultra'
@@ -10,7 +10,8 @@ export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow'
   | 'c5' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'pb501' | 'pb501-dx' | 'gt502'
   | 'define-7' | 'define-7-compact' | 'define-7-xl' | 'meshify-2' | 'meshify-2-compact' | 'meshify-3'
   | 'pop-air' | 'pop-mini-air' | 'pop-xl-air' | 'pop-2-air' | 'pop-2-vision' | 'epoch'
-  | 'g400a' | 'nv7' | 'evolv-x2' | 'light-base-600' | 'y40' | '6500x' | 'td500-mesh' | 'lancool-205' | 'air-903' | 'king-95' | 'king-65' | 'sky-two' | 'air-100' | 'c8';
+  | 'g400a' | 'nv7' | 'evolv-x2' | 'light-base-600' | 'y40' | '6500x' | 'td500-mesh' | 'lancool-205' | 'air-903' | 'king-95' | 'king-65' | 'sky-two' | 'air-100' | 'c8'
+  | 'o11-vision' | 'o11-mini-v2' | 'v100' | 'v100-mini' | 'sup-01';
 
 /** Catalogue slug of each look's first colour; its other colours share the look. */
 const SLUGS: Record<string, CaseLookId> = {
@@ -80,6 +81,12 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-montech-sky-two': 'sky-two',
   'case-montech-air-100-argb': 'air-100',
   'case-antec-c8': 'c8',
+  'case-lian-li-o11-vision': 'o11-vision',
+  'case-lian-li-o11-dynamic-mini-v2': 'o11-mini-v2',
+  'case-lian-li-vector-v100r': 'v100',
+  'case-lian-li-vector-v100-mini': 'v100-mini',
+  'case-lian-li-vector-v100r-mini': 'v100-mini',
+  'case-lian-li-sup-01': 'sup-01',
 };
 const COLOURS = ['white', 'snow-white', 'chalk-white', 'taro-milk', 'strawberry-milk', 'blueberry-milk', 'red'];
 

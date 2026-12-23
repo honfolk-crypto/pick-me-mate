@@ -1,7 +1,7 @@
 # Case looks
 
-Sixty-three cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
-we list. Models are in `apps/web/src/lib/caseStyles.ts` (the Fractal cases in `caseFractal.ts`, most
+Seventy-one cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
+we list. Models are in `apps/web/src/lib/caseStyles.ts` (the Fractal cases in `caseFractal.ts`, the newer Lian Li ones in `caseLianLi.ts`, most
 Phanteks, Montech, be quiet!, Antec and others in `caseMakers.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
 sheets at their real hole spacing) and `caseParts.ts` (rear panel, tray, feet, ports, glass). `caseLookList.ts` says
 which case uses which look; the test is `caseStyles.test.ts`. Every other case is still drawn from its general `look`.
@@ -67,14 +67,19 @@ not in this repository or on the site.
 | `light-base-600` | be quiet! Light Base 600 LX | [Product page](https://www.bequiet.com/en/case/5294), data sheet and manual, KitGuru and TweakTown reviews | Underside |
 | `y40` | HYTE Y40 | [Product page](https://hyte.com/store/y40), manual and Tom's Hardware review | Bottom fan places, back (read off an angled picture, about 5 mm either way) |
 | `6500x` | Corsair 6500X | [Product page](https://www.corsair.com/tw/en/p/pc-cases/CC-9011257-WW/6500x-mid-tower-dual-chamber-pc-case-black-cc-9011257-ww), KitGuru and TweakTown reviews | Hole size of the fine mesh |
-| `td500-mesh` | Cooler Master MasterBox TD500 Mesh V2 | [Product page](https://www.kitguru.net/components/cases/james-dawson/cooler-master-masterbox-td500-mesh-v2-case-review/), KitGuru and TweakTown reviews | Depth of the folds in the front mesh |
-| `lancool-205` | Lian Li Lancool 205 Mesh | [Product page](https://www.windowscentral.com/lian-li-lancool-205-mesh-review), one review | Back (from what shows through the glass), underside |
+| `td500-mesh` | Cooler Master MasterBox TD500 Mesh V2 | [KitGuru](https://www.kitguru.net/components/cases/james-dawson/cooler-master-masterbox-td500-mesh-v2-case-review/) and TweakTown reviews | Depth of the folds in the front mesh |
+| `lancool-205` | Lian Li Lancool 205 Mesh | Lian Li product page, [one review](https://www.windowscentral.com/lian-li-lancool-205-mesh-review) | Back (from what shows through the glass), underside |
 | `air-903` | Montech AIR 903 MAX | [Product page](https://montechpc.com/air-903-max), KitGuru, TweakTown and Tom's Hardware reviews | Exact distances between the ports |
 | `king-95` | Montech KING 95 PRO | [Product page](https://www.montechpc.com/king-95-pro), KitGuru and TweakTown reviews | Which inside parts are red on the red one |
-| `king-65` | Montech KING 65 PRO | [Product page](https://techpowerup.com/review/montech-king-65-pro), KitGuru and Tom's Hardware reviews | Height (442 mm on the box, 453 mm in one review) |
+| `king-65` | Montech KING 65 PRO | KitGuru and Tom's Hardware reviews | Height (442 mm on the box, 453 mm in one review) |
 | `sky-two` | Montech SKY TWO | [Product page](https://www.montechpc.com/sky-two), KitGuru and one more review | Exact place of the fan on the shroud |
 | `air-100` | Montech AIR 100 ARGB | [Product page](https://www.montechpc.com/air-100-ARGB), KitGuru and Tom's Hardware reviews | Exact distances between the ports, underside, colour of the name on the white one |
 | `c8` | Antec C8 | [Product page](https://antec.com/product/case/c8), manual | Order of the ports |
+| `o11-vision` | Lian Li O11 Vision | [Product page](https://lian-li.com/product/o11-vision/), manual and Lian Li's CAD file | Outline of the mesh on the right panel |
+| `o11-mini-v2` | Lian Li O11 Dynamic Mini V2 | [Product page](https://lian-li.com/product/o11-dynamic-mini-v2/), manual and Lian Li's CAD file | Height the side fans ship at |
+| `v100` | Lian Li Vector V100R | [Product page](https://lian-li.com/product/vector-v100/), manual and Lian Li's CAD file | Exact outline of the L-shaped mesh on the right panel |
+| `v100-mini` | Lian Li Vector V100 Mini and V100R Mini | [Product page](https://lian-li.com/product/vector-v100-mini/), manual and square-on pictures | Depth behind the tray and the board's rear edge; Lian Li's page lists black only, our white ones follow the V100R's |
+| `sup-01` | Lian Li SUP01 | [Product page](https://lian-li.com/product/sup-01/), manual and Lian Li's CAD file | Which small button is reset and which is the light |
 
 ## Cases without a look of their own
 
@@ -105,6 +110,10 @@ A perforated top has a dust filter drawn under it (`dustFilter` in `scene3d.ts`)
 - White cases with rubber cable grommets have white ones, as photos of the Montech cases show. On the white TD500 Mesh and C8 that is a guess.
 - The Y40's roof fans are drawn 12 mm further forward than centred, so a radiator clears the rear fan.
 - The Lancool 205 Mesh had its depth and height swapped in the catalogue; it is 415 mm deep and 485 mm high.
+- The O11 Dynamic Mini V2's bottom fans tilt 10 degrees in the real case and are drawn level. Its slots are placed for an
+  ATX board; the real case has five, one place lower.
+- The SUP01's power supply is drawn about 20 mm further from the far side than measured, and the shelf under the
+  upright card is left out, because it moves with the card's length.
 
 ## Measured fields
 
