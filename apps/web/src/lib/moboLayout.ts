@@ -39,11 +39,13 @@ export interface MoboSlot {
   /** Colour of its plastic. */
   c?: string;
 }
-/** A rear port: type, and its top edge and height (y). */
+/** A rear port: its kind, where it is down the board (y, h) and off it (z0 to z1), and the colour inside. */
 export interface MoboPort {
   t: string;
   y: number;
   h: number;
+  z0: number;
+  z1: number;
   c?: string;
 }
 export interface MoboLayout {
@@ -70,6 +72,8 @@ export interface MoboLayout {
   /** Round parts (capacitors, the battery): centre, radius, height. */
   rounds: [x: number, y: number, r: number, z: number, colour: string][];
   ports?: MoboPort[];
+  /** Colour of the rear I/O plate. */
+  shield?: string;
   /** The first M.2 slot, when it has no cover: where a drive starts and its middle line. */
   ssd?: Pt;
 }

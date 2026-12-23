@@ -36,20 +36,6 @@ const bbox = (p: Pt[]) => {
 };
 const rect = (x0: number, x1: number, y0: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
-/** Rear ports: how far they reach in from the edge and how tall they stand (mm), and their colour. */
-const PORTS: [RegExp, { d: number; z: number; c?: string }][] = [
-  [/lan|rj45|ethernet/i, { d: 21, z: 13.5 }],
-  [/usb-?c|type-?c|thunderbolt|usb4/i, { d: 12, z: 5 }],
-  [/usb/i, { d: 18, z: 15.6 }],
-  [/hdmi|display|dp/i, { d: 13, z: 7 }],
-  [/vga|dvi|com/i, { d: 14, z: 12, c: '#2456a8' }],
-  [/audio|jack/i, { d: 15, z: 26, c: '#1b1c20' }],
-  [/s\/?pdif|optical/i, { d: 12, z: 11, c: '#1b1c20' }],
-  [/ps\/?2/i, { d: 13, z: 14, c: '#5b3f8c' }],
-  [/wifi|antenna/i, { d: 12, z: 12, c: '#b08a3c' }],
-  [/button|bios|cmos|flash/i, { d: 8, z: 7, c: '#1b1c20' }],
-];
-
 /**
  * The photo in black and white with its darks pushed down, so a lit logo keeps its drawing in any colour. Plain white
  * (a white cover round the logo) is left see-through.
@@ -220,9 +206,9 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
   }
   for (const v of L.covers) {
     // Kept to the board: a real I/O cover reaches a few mm past its edge, into the case's rear opening.
-    const own = v.p.map(([x, y]) => [Math.max(0, x), Math.max(0, y)] as Pt);
-    block(own, 0, v.h, v.c, true);
-    for (const s of v.steps ?? []) if (s.h > v.h) block(s.p.map(([x, y]) => [Math.max(0, x), Math.max(0, y)] as Pt), v.h - 0.1, s.h, v.c, true);
+    const onBoard = (p: Pt[]) => p.map(([x, y]) => [Math.min(w, Math.max(0, x)), Math.min(h, Math.max(0, y))] as Pt);
+    block(onBoard(v.p), 0, v.h, v.c, true);
+    for (const s of v.steps ?? []) if (s.h > v.h) block(onBoard(s.p), v.h - 0.1, s.h, v.c, true);
     for (const p of v.light ?? []) {
       const b = bbox(p);
       const [mx, my] = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
@@ -284,14 +270,6 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
     const [x, y] = L.ssd;
     box(x, x + 80, y - 11, y + 11, 2, 2.8, '', mat('#101114', 0, 0.6));
     box(x + 8, x + 70, y - 9.5, y + 9.5, 2.8, 4.2, '', mat('#24272d', 0.1, 0.5));
-  }
-
-  // ----- rear ports, facing out of the back of the case -----
-  for (const q of L.ports ?? []) {
-    const t = PORTS.find(([re]) => re.test(q.t))?.[1] ?? { d: 14, z: 13 };
-    box(0.02, t.d, q.y, q.y + q.h, 0, t.z, '', t.c ? mat(t.c, 0, 0.55) : mat('#b9bec5', 0.85, 0.32));
-    // Its mouth, in the colour of the tongue inside.
-    box(0, 0.06, q.y + 1, q.y + q.h - 1, 1.2, t.z - 1.2, '', mat(q.c ?? '#07080a', 0, 0.6));
   }
 
   for (const [m, list] of merged) {

@@ -641,7 +641,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       psu: C.psu.at && C.psu.at !== 'side' ? null : behind ? [th0 + 3, (C.psu.y ?? B - 9 - pw) + 3, th0 + ph - 3, (C.psu.y ?? B - 9 - pw) + pw - 3] : [pz - pw / 2 + 3, B - 9 - ph + 3, pz + pw / 2 - 3, B - 12],
       taken: s.gpu && s.mobo ? [first, first + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
       vertical: cardAt === 'vertical',
-      board: !!s.mobo,
+      board: s.mobo ? { top: bd.y + (!itx && s.mobo.specs.ff === 'ITX' ? SLOT1_MM - ITX_SLOT_MM : 0), ports: moboLayoutFor(s.mobo)?.ports ?? [], shield: moboLayoutFor(s.mobo)?.shield ?? '#1b1c20' } : null,
       trayEnd: Math.min(D - R, ...zones.filter((z) => z.tray).map((z) => z.x - 4)),
       shroud: shrouded ? { x1: shroudEnd(C), y: shroudTop(C) } : null,
     };
@@ -1061,10 +1061,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     if (z.ax === 'h') return [cx - e, cx + e, cy - f, cy + f, cz - e, cz + e];
     return [cx - e, cx + e, cy - e, cy + e, cz - f, cz + f];
   };
-  /** Overlap volume of two boxes, counting only overlaps over 1 mm every way (as the fit tests do). */
+  /** Overlap volume of two boxes, counting only overlaps over 0.5 mm every way (as the fit tests do). */
   const hit = (a: Ext, b: Ext) => {
     const d = [0, 2, 4].map((k) => Math.min(a[k + 1]!, b[k + 1]!) - Math.max(a[k]!, b[k]!));
-    return d.every((v) => v > 1) ? d[0]! * d[1]! * d[2]! : 0;
+    return d.every((v) => v > 0.5) ? d[0]! * d[1]! * d[2]! : 0;
   };
   /** Length (mm) of a position's rail: top and bottom as measured, others as long as the longest fan row it takes. */
   const railLen = (z: Zone) => (z.ax === 'h' && z.w ? z.w : Math.max(...Object.entries(z.opts).map(([k, n]) => Number(k) * n)));

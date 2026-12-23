@@ -158,7 +158,7 @@ def compact(d, w, h, img):
         else:
             boxes.append([s['x'], s['y'], max(6, edge_at(s['y'] + 8) + 0.5 - s['x']), sh or 16 * ((s['n'] + 1) // 2), 14 if s['n'] > 1 else 7])
     for q in d.get('headers') or []:
-        z = next((z for k, z in HEADER_Z if k in q['t'].lower()), 7)
+        z = q.get('z') or next((z for k, z in HEADER_Z if k in q['t'].lower()), 7)
         boxes.append([q['x'], q['y'], q['w'], q['h'], z])
     for x, y in d.get('chokes') or []:
         boxes.append([x - 4.6, y - 4.6, 9.2, 9.2, 6])
@@ -185,7 +185,9 @@ def compact(d, w, h, img):
     if d.get('photoShiftPerMm'):
         out['shift'] = [round(v, 4) for v in d['photoShiftPerMm']]
     if d.get('io'):
-        out['ports'] = [{'t': p.get('t') or p.get('type'), 'y': r1(p['y']), 'h': r1(p['h']), **({'c': p['colour']} if p.get('colour') else {})} for p in d['io'] if 'y' in p and 'h' in p]
+        out['ports'] = [{'t': p['t'], **{k: r1(p[k]) for k in ('y', 'h', 'z0', 'z1')}, **({'c': p['colour']} if p.get('colour') else {})} for p in d['io'] if all(k in p for k in ('y', 'h', 'z0', 'z1'))]
+        if d.get('ioShield'):
+            out['shield'] = d['ioShield']
     bare = next((m for m in d.get('m2') or [] if not m.get('cover') and 'x' in m), None)
     if bare and bare is d['m2'][0]:
         out['ssd'] = [r1(bare['x']), r1(bare['y'])]
