@@ -2917,16 +2917,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 17,
+    "y": 29
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 454,
-     "y": 26,
+     "x": 426,
+     "y": 20,
      "w": 25,
      "from": "t",
      "inw": [
@@ -2937,15 +2937,16 @@
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 108
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 411,
+     "x": 28,
+     "y": 5,
+     "w": 385,
      "h": 25,
      "from": "f",
      "inw": [
@@ -2964,14 +2965,15 @@
      },
      "rn": {
       "360": "Fractal: with RAM up to 47 mm tall, a top radiator can be up to 121 mm wide and 407 mm long"
-     }
+     },
+     "cz": 140
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 17,
+     "y": 46,
      "w": 25,
      "from": "t",
      "inw": [
@@ -2984,7 +2986,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     }
    ],
    "stock": [
@@ -3016,7 +3019,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 24,
+   "ft": 25,
+   "rx": 15,
+   "sh": 338
   },
   "image": "/parts/maker/case-fractal-design-pop-2-air.webp"
  },
@@ -3049,16 +3056,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 17,
+    "y": 29
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 454,
-     "y": 26,
+     "x": 426,
+     "y": 20,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3069,15 +3076,16 @@
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 108
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 411,
+     "x": 28,
+     "y": 5,
+     "w": 385,
      "h": 25,
      "from": "f",
      "inw": [
@@ -3096,14 +3104,15 @@
      },
      "rn": {
       "360": "Fractal: with RAM up to 47 mm tall, a top radiator can be up to 121 mm wide and 407 mm long"
-     }
+     },
+     "cz": 140
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 17,
+     "y": 46,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3116,7 +3125,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     }
    ],
    "stock": [
@@ -3148,7 +3158,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 24,
+   "ft": 25,
+   "rx": 15,
+   "sh": 338
   },
   "image": "/parts/maker/case-fractal-design-pop-2-air-white.webp"
  },
@@ -9707,16 +9721,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 27,
+    "y": 45
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 397,
-     "y": 26,
+     "x": 352,
+     "y": 40,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9734,15 +9748,22 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "140": [
+       52,
+       192
+      ]
+     },
+     "cz": 105
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 354,
+     "x": 30,
+     "y": 8,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9757,14 +9778,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 132
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 53,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9777,15 +9799,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 357,
-     "w": 294,
+     "x": 200,
+     "y": 424,
+     "w": 130,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9798,7 +9821,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 108
     }
    ],
    "stock": [
@@ -9835,7 +9859,12 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "fold": 1
-   }
+   },
+   "tz": 17,
+   "ft": 23,
+   "rx": 12,
+   "sh": 350,
+   "sx": 196
   },
   "image": "/parts/maker/case-fractal-design-meshify-2-compact.webp"
  },
@@ -9868,16 +9897,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 27,
+    "y": 45
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 397,
-     "y": 26,
+     "x": 352,
+     "y": 40,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9895,15 +9924,22 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "140": [
+       52,
+       192
+      ]
+     },
+     "cz": 105
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 354,
+     "x": 30,
+     "y": 8,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9918,14 +9954,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 132
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 53,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9938,15 +9975,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 357,
-     "w": 294,
+     "x": 200,
+     "y": 424,
+     "w": 130,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9959,7 +9997,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 108
     }
    ],
    "stock": [
@@ -9996,7 +10035,12 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "fold": 1
-   }
+   },
+   "tz": 17,
+   "ft": 23,
+   "rx": 12,
+   "sh": 350,
+   "sx": 196
   }
  },
  {
@@ -10694,16 +10738,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 31
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 405,
-     "y": 26,
+     "x": 382,
+     "y": 23,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10718,15 +10762,25 @@
      "opts": {
       "120": 2,
       "140": 1
-     }
+     },
+     "at": {
+      "120": [
+       23,
+       152
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 110
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 362,
+     "x": 28,
+     "y": 4,
+     "w": 275,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10741,14 +10795,15 @@
      "opts": {
       "120": 2,
       "140": 1
-     }
+     },
+     "cz": 122
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 47,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10761,7 +10816,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 145
     }
    ],
    "stock": [
@@ -10796,7 +10852,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 23,
+   "ft": 17,
+   "rx": 13,
+   "sh": 276
   },
   "image": "/parts/maker/case-fractal-design-pop-mini-air-rgb.webp"
  },
@@ -10828,16 +10888,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 31
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 405,
-     "y": 26,
+     "x": 382,
+     "y": 23,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10852,15 +10912,25 @@
      "opts": {
       "120": 2,
       "140": 1
-     }
+     },
+     "at": {
+      "120": [
+       23,
+       152
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 110
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 362,
+     "x": 28,
+     "y": 4,
+     "w": 275,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10875,14 +10945,15 @@
      "opts": {
       "120": 2,
       "140": 1
-     }
+     },
+     "cz": 122
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 47,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10895,7 +10966,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 145
     }
    ],
    "stock": [
@@ -10930,7 +11002,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 23,
+   "ft": 17,
+   "rx": 13,
+   "sh": 276
   },
   "image": "/parts/maker/case-fractal-design-pop-mini-air-rgb-white.webp"
  },
@@ -11878,16 +11954,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 23,
+    "y": 75
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 406,
-     "y": 26,
+     "x": 359,
+     "y": 48,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11904,15 +11980,28 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       38,
+       175,
+       313
+      ],
+      "120": [
+       48,
+       185,
+       323
+      ]
+     },
+     "cz": 114
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 363,
+     "x": 30,
+     "y": 26,
+     "w": 325,
      "h": 25,
      "from": "f",
      "inw": [
@@ -11929,14 +12018,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 140
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 21,
+     "y": 87,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11949,7 +12039,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 157
     }
    ],
    "stock": [
@@ -11979,7 +12070,12 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 34,
+   "ft": 27,
+   "rx": 19,
+   "sh": 376,
+   "sx": 204
   },
   "image": "/parts/maker/case-fractal-design-meshify-3-rgb.webp"
  },
@@ -12013,16 +12109,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 23,
+    "y": 75
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 406,
-     "y": 26,
+     "x": 359,
+     "y": 48,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12039,15 +12135,28 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       38,
+       175,
+       313
+      ],
+      "120": [
+       48,
+       185,
+       323
+      ]
+     },
+     "cz": 114
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 363,
+     "x": 30,
+     "y": 26,
+     "w": 325,
      "h": 25,
      "from": "f",
      "inw": [
@@ -12064,14 +12173,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 140
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 21,
+     "y": 87,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12084,7 +12194,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 157
     }
    ],
    "stock": [
@@ -12114,7 +12225,12 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 34,
+   "ft": 27,
+   "rx": 19,
+   "sh": 376,
+   "sx": 204
   },
   "image": "/parts/maker/case-fractal-design-meshify-3-rgb-white.webp"
  },
@@ -13569,16 +13685,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 74
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 495,
-     "y": 26,
+     "x": 469,
+     "y": 24,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13595,15 +13711,27 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "120": [
+       24,
+       153,
+       282
+      ],
+      "140": [
+       50,
+       195
+      ]
+     },
+     "cz": 115
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 452,
+     "x": 28,
+     "y": 5,
+     "w": 300,
      "h": 25,
      "from": "f",
      "inw": [
@@ -13620,14 +13748,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 125
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 85,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13642,7 +13771,8 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 148
     }
    ],
    "stock": [
@@ -13679,7 +13809,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 14,
+   "ft": 17,
+   "rx": 13,
+   "sh": 402
   },
   "image": "/parts/maker/case-fractal-design-pop-xl-air-rgb.webp"
  },
@@ -13712,16 +13846,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 74
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 495,
-     "y": 26,
+     "x": 469,
+     "y": 24,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13738,15 +13872,27 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "120": [
+       24,
+       153,
+       282
+      ],
+      "140": [
+       50,
+       195
+      ]
+     },
+     "cz": 115
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 452,
+     "x": 28,
+     "y": 5,
+     "w": 300,
      "h": 25,
      "from": "f",
      "inw": [
@@ -13763,14 +13909,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 125
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 85,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13785,7 +13932,8 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 148
     }
    ],
    "stock": [
@@ -13822,7 +13970,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 14,
+   "ft": 17,
+   "rx": 13,
+   "sh": 402
   },
   "image": "/parts/maker/case-fractal-design-pop-xl-air-rgb-white.webp"
  },
@@ -14192,16 +14344,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 24,
+    "y": 44
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 420,
-     "y": 26,
+     "x": 380,
+     "y": 25,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14218,15 +14370,22 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "140": [
+       40,
+       182
+      ]
+     },
+     "cz": 108
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 377,
+     "x": 20,
+     "y": 9,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14242,14 +14401,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 126
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 12,
+     "y": 53,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14262,7 +14422,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     }
    ],
    "stock": [
@@ -14295,7 +14456,12 @@
     ],
     "tp": "mesh",
     "ref": "Club386 review: flat mesh front, glass or solid steel side"
-   }
+   },
+   "tz": 18,
+   "ft": 19,
+   "rx": 10,
+   "sh": 350,
+   "sx": 340
   },
   "image": "/parts/maker/case-fractal-design-epoch.webp"
  },
@@ -14327,16 +14493,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 24,
+    "y": 44
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 420,
-     "y": 26,
+     "x": 380,
+     "y": 25,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14353,15 +14519,22 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "140": [
+       40,
+       182
+      ]
+     },
+     "cz": 108
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 377,
+     "x": 20,
+     "y": 9,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14377,14 +14550,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 126
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 12,
+     "y": 53,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14397,7 +14571,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     }
    ],
    "stock": [
@@ -14430,7 +14605,12 @@
     ],
     "tp": "mesh",
     "ref": "Club386 review: flat mesh front, glass or solid steel side"
-   }
+   },
+   "tz": 18,
+   "ft": 19,
+   "rx": 10,
+   "sh": 350,
+   "sx": 340
   },
   "image": "/parts/maker/case-fractal-design-epoch-white.webp"
  },
@@ -14460,20 +14640,21 @@
      "ATX"
     ],
     "len": 190,
-    "pos": "rear chamber, with two mounting positions"
+    "pos": "rear chamber, with two mounting positions",
+    "y": 244
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 17,
+    "y": 72
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 302,
-     "y": 26,
+     "x": 299,
+     "y": 97,
      "from": "t",
      "inw": [
       0,
@@ -14484,15 +14665,21 @@
      "opts": {
       "120": 2
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       97,
+       239
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 364,
+     "x": 36,
+     "y": 6,
+     "w": 374,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14507,14 +14694,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 170
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 82,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14527,15 +14715,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 215
     },
     {
      "id": "bottom",
-     "label": "Bottom",
+     "label": "Bottom (under the raised floor)",
      "ax": "h",
-     "x": 60,
-     "y": 414,
-     "w": 364,
+     "x": 62,
+     "y": 381,
+     "w": 245,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14546,7 +14735,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 202
     }
    ],
    "stock": [
@@ -14586,7 +14776,11 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 102,
+   "ft": 24,
+   "rx": 12,
+   "sh": 372
   },
   "image": "/parts/maker/case-fractal-design-pop-2-vision.webp"
  },
@@ -14615,20 +14809,21 @@
      "ATX"
     ],
     "len": 190,
-    "pos": "rear chamber, with two mounting positions"
+    "pos": "rear chamber, with two mounting positions",
+    "y": 244
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 17,
+    "y": 72
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 302,
-     "y": 26,
+     "x": 299,
+     "y": 97,
      "from": "t",
      "inw": [
       0,
@@ -14639,15 +14834,21 @@
      "opts": {
       "120": 2
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       97,
+       239
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 364,
+     "x": 36,
+     "y": 6,
+     "w": 374,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14662,14 +14863,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 170
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 82,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14682,15 +14884,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 215
     },
     {
      "id": "bottom",
-     "label": "Bottom",
+     "label": "Bottom (under the raised floor)",
      "ax": "h",
-     "x": 60,
-     "y": 414,
-     "w": 364,
+     "x": 62,
+     "y": 381,
+     "w": 245,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14701,7 +14904,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 202
     }
    ],
    "stock": [
@@ -14741,7 +14945,11 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 102,
+   "ft": 24,
+   "rx": 12,
+   "sh": 372
   },
   "image": "/parts/maker/case-fractal-design-pop-2-vision-white.webp"
  },
@@ -15701,16 +15909,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 46
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 515,
-     "y": 26,
+     "x": 469,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15728,15 +15936,23 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       34,
+       176,
+       309
+      ]
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 472,
+     "x": 28,
+     "y": 8,
+     "w": 435,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15755,14 +15971,15 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 150
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 13,
+     "y": 45,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15776,15 +15993,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 356,
-     "w": 412,
+     "x": 189,
+     "y": 423,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15801,7 +16019,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 128
     }
    ],
    "stock": [
@@ -15840,7 +16059,12 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "fold": 1
-   }
+   },
+   "tz": 32,
+   "ft": 23,
+   "rx": 11,
+   "sh": 348,
+   "sx": 188
   },
   "image": "/parts/maker/case-fractal-design-meshify-2.webp"
  },
@@ -15874,16 +16098,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 46
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 515,
-     "y": 26,
+     "x": 469,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15901,15 +16125,23 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       34,
+       176,
+       309
+      ]
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 472,
+     "x": 28,
+     "y": 8,
+     "w": 435,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15928,14 +16160,15 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 150
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 13,
+     "y": 45,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15949,15 +16182,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 356,
-     "w": 412,
+     "x": 189,
+     "y": 423,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15974,7 +16208,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 128
     }
    ],
    "stock": [
@@ -16013,7 +16248,12 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "fold": 1
-   }
+   },
+   "tz": 32,
+   "ft": 23,
+   "rx": 11,
+   "sh": 348,
+   "sx": 188
   }
  },
  {
@@ -16324,16 +16564,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 31,
+    "y": 46
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 520,
-     "y": 26,
+     "x": 474,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16351,15 +16591,23 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       34,
+       176,
+       309
+      ]
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 477,
+     "x": 30,
+     "y": 12,
+     "w": 440,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16378,14 +16626,15 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 150
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 16,
+     "y": 43,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16399,15 +16648,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 357,
-     "w": 417,
+     "x": 192,
+     "y": 424,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16424,7 +16674,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 128
     }
    ],
    "stock": [
@@ -16463,7 +16714,12 @@
     "tp": "solid",
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
-   }
+   },
+   "tz": 32,
+   "ft": 23,
+   "rx": 14,
+   "sh": 352,
+   "sx": 188
   },
   "image": "/parts/maker/case-fractal-design-define-7.webp"
  },
@@ -16497,16 +16753,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 31,
+    "y": 46
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 520,
-     "y": 26,
+     "x": 474,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16524,15 +16780,23 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       34,
+       176,
+       309
+      ]
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 477,
+     "x": 30,
+     "y": 12,
+     "w": 440,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16551,14 +16815,15 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 150
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 16,
+     "y": 43,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16572,15 +16837,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 357,
-     "w": 417,
+     "x": 192,
+     "y": 424,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16597,7 +16863,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 128
     }
    ],
    "stock": [
@@ -16636,7 +16903,12 @@
     "tp": "solid",
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
-   }
+   },
+   "tz": 32,
+   "ft": 23,
+   "rx": 14,
+   "sh": 352,
+   "sx": 188
   }
  },
  {
@@ -16669,16 +16941,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 27,
+    "y": 46
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 400,
-     "y": 26,
+     "x": 354,
+     "y": 40,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16696,15 +16968,22 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "140": [
+       32,
+       150
+      ]
+     },
+     "cz": 105
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 357,
+     "x": 30,
+     "y": 12,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16720,14 +16999,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 132
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 53,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16740,7 +17020,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     }
    ],
    "stock": [
@@ -16782,7 +17063,12 @@
     "tp": "solid",
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
-   }
+   },
+   "tz": 17,
+   "ft": 23,
+   "rx": 12,
+   "sh": 352,
+   "sx": 196
   },
   "image": "/parts/maker/case-fractal-design-define-7-compact.webp"
  },
@@ -16815,16 +17101,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 27,
+    "y": 46
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 400,
-     "y": 26,
+     "x": 354,
+     "y": 40,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16842,15 +17128,22 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "140": [
+       32,
+       150
+      ]
+     },
+     "cz": 105
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 357,
+     "x": 30,
+     "y": 12,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16866,14 +17159,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 132
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 53,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16886,7 +17180,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     }
    ],
    "stock": [
@@ -16928,7 +17223,12 @@
     "tp": "solid",
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
-   }
+   },
+   "tz": 17,
+   "ft": 23,
+   "rx": 12,
+   "sh": 352,
+   "sx": 196
   }
  },
  {
@@ -16962,16 +17262,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 31,
+    "y": 97
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 577,
-     "y": 26,
+     "x": 519,
+     "y": 42,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16991,15 +17291,23 @@
      "opts": {
       "120": 4,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       100,
+       241,
+       382
+      ]
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 534,
+     "x": 28,
+     "y": 12,
+     "w": 485,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17019,14 +17327,15 @@
      "opts": {
       "120": 4,
       "140": 3
-     }
+     },
+     "cz": 150
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 16,
+     "y": 93,
      "w": 25,
      "from": "t",
      "inw": [
@@ -17040,15 +17349,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 162
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 448,
-     "w": 474,
+     "x": 192,
+     "y": 516,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17065,7 +17375,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 128
     }
    ],
    "stock": [
@@ -17106,7 +17417,12 @@
     "tp": "solid",
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
-   }
+   },
+   "tz": 32,
+   "ft": 22,
+   "rx": 14,
+   "sh": 445,
+   "sx": 188
   },
   "image": "/parts/maker/case-fractal-design-define-7-xl.webp"
  },
@@ -17140,16 +17456,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 31,
+    "y": 97
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 577,
-     "y": 26,
+     "x": 519,
+     "y": 42,
      "w": 25,
      "from": "t",
      "inw": [
@@ -17169,15 +17485,23 @@
      "opts": {
       "120": 4,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       100,
+       241,
+       382
+      ]
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 534,
+     "x": 28,
+     "y": 12,
+     "w": 485,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17197,14 +17521,15 @@
      "opts": {
       "120": 4,
       "140": 3
-     }
+     },
+     "cz": 150
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 16,
+     "y": 93,
      "w": 25,
      "from": "t",
      "inw": [
@@ -17218,15 +17543,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 162
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 448,
-     "w": 474,
+     "x": 192,
+     "y": 516,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17243,7 +17569,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 128
     }
    ],
    "stock": [
@@ -17284,7 +17611,12 @@
     "tp": "solid",
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
-   }
+   },
+   "tz": 32,
+   "ft": 22,
+   "rx": 14,
+   "sh": 445,
+   "sx": 188
   }
  },
  {
@@ -45384,16 +45716,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 30
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 447,
-     "y": 26,
+     "x": 424,
+     "y": 41,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45410,15 +45742,26 @@
       140,
       240,
       280
-     ]
+     ],
+     "at": {
+      "120": [
+       41,
+       183
+      ],
+      "140": [
+       30,
+       172
+      ]
+     },
+     "cz": 110
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 404,
+     "x": 28,
+     "y": 4,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -45433,14 +45776,15 @@
      "rad": [
       120,
       240
-     ]
+     ],
+     "cz": 122
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 55,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45453,7 +45797,8 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 145
     }
    ],
    "stock": [
@@ -45491,7 +45836,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 23,
+   "ft": 17,
+   "rx": 13,
+   "sh": 336
   },
   "image": "/parts/maker/case-fractal-pop-air-rgb.webp"
  },
@@ -45523,16 +45872,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 30
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 447,
-     "y": 26,
+     "x": 424,
+     "y": 41,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45549,15 +45898,26 @@
       140,
       240,
       280
-     ]
+     ],
+     "at": {
+      "120": [
+       41,
+       183
+      ],
+      "140": [
+       30,
+       172
+      ]
+     },
+     "cz": 110
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 404,
+     "x": 28,
+     "y": 4,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -45572,14 +45932,15 @@
      "rad": [
       120,
       240
-     ]
+     ],
+     "cz": 122
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 55,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45592,7 +45953,8 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 145
     }
    ],
    "stock": [
@@ -45630,7 +45992,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 23,
+   "ft": 17,
+   "rx": 13,
+   "sh": 336
   },
   "image": "/parts/maker/case-fractal-pop-air-rgb-white.webp"
  },

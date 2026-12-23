@@ -27,8 +27,8 @@ function bare(c: Part<CaseSpecs>) {
 }
 
 describe('cases drawn in their own look', () => {
-  it('covers thirty-seven cases, each with all its colours', () => {
-    expect(new Set(styled.map((c) => caseLookFor(c.slug))).size).toBe(37);
+  it('covers forty-nine cases, each with all its colours', () => {
+    expect(new Set(styled.map((c) => caseLookFor(c.slug))).size).toBe(49);
     for (const c of cases) expect(caseLookFor(c.slug), c.slug).toBe(caseLookFor(colourBase(c.slug)));
   });
 

@@ -1,7 +1,7 @@
 # Case looks
 
-Thirty-seven cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
-we list. Models are in `apps/web/src/lib/caseStyles.ts`, built with `caseKit.ts` (plates with real cut-outs, perforated
+Forty-nine cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
+we list. Models are in `apps/web/src/lib/caseStyles.ts` (the Fractal cases in `caseFractal.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
 sheets at their real hole spacing) and `caseParts.ts` (rear panel, tray, feet, ports, glass). `caseLookList.ts` says
 which case uses which look; the test is `caseStyles.test.ts`. Every other case is still drawn from its general `look`.
 
@@ -48,6 +48,18 @@ not in this repository or on the site.
 | `pb501` | be quiet! Pure Base 501 Airflow, with a steel or a glass side | [Product page](https://www.bequiet.com/en/case/5322) and manual | Height of the front fan, where the shroud ends for a front radiator, underside |
 | `pb501-dx` | be quiet! Pure Base 501 DX | [Product page](https://www.bequiet.com/en/case/5753); same body | Where the light strips flare at the corners |
 | `gt502` | ASUS TUF Gaming GT502 | [Product page](https://www.asus.com/uk/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502/techspec/) and Overclock3D's review photos, all at an angle | Everything by 8 mm; widths on the front; underside. The cloth straps are drawn nearly flat, because ASUS's height doesn't seem to count them |
+| `define-7` | Fractal Design Define 7 | [Product page](https://www.fractal-design.com/products/cases/define-series/define-7/black/) and manual | Height of the front fans, underside |
+| `define-7-compact` | Fractal Design Define 7 Compact | [Product sheet](https://assets.fractal-design.com/files/uxzbxy2o/production/9469a1a218e61563c36ec487d1401fc21f583103.pdf) and manual | Height of the front fans, underside |
+| `define-7-xl` | Fractal Design Define 7 XL | [Product sheet](https://assets.fractal-design.com/files/uxzbxy2o/production/5132765576dd5fff6c58e2e7fe06d7ff98f78ef7.pdf) and manual | Height of the front fans, underside |
+| `meshify-2` | Fractal Design Meshify 2 | [Product page](https://www.fractal-design.com/products/cases/meshify/meshify-2/black-tg-dark-tint) and manual | Exact shapes of the front folds, underside |
+| `meshify-2-compact` | Fractal Design Meshify 2 Compact | [Product page](https://www.fractal-design.com/products/cases/meshify-series/meshify-2-compact/meshify-2-compact-black-tg/) and manual | Exact shapes of the front folds, underside |
+| `meshify-3` | Fractal Design Meshify 3 RGB | [Product page](https://www.fractal-design.com/products/cases/meshify/meshify-3/black-rgb-tg-light-tint/) and manual | Exact shapes of the front folds, rear fan height, underside |
+| `pop-air` | Fractal Design Pop Air RGB | Fractal product sheet, manual and pictures | Height of the front fans, underside |
+| `pop-mini-air` | Fractal Design Pop Mini Air RGB | [Product page](https://www.fractal-design.com/products/cases/pop/pop-mini-air/black-tg-clear-tint/) and manual | Height of the front fans, underside |
+| `pop-xl-air` | Fractal Design Pop XL Air RGB | [Product page](https://www.fractal-design.com/products/cases/pop/pop-xl-air/rgb-white-tg-clear/) and manual | Height of the front fans, underside |
+| `pop-2-air` | Fractal Design Pop 2 Air | [Product page](https://www.fractal-design.com/products/cases/pop/pop-2-air/black-tg/) and manual | Height of the front fans, underside |
+| `pop-2-vision` | Fractal Design Pop 2 Vision | [Product sheet](https://assets.fractal-design.com/files/uxzbxy2o/production/8a13731754d395764b440f1eaa4317e7e464a2e9.pdf) and manual | Where the bottom fans sit across the width, underside |
+| `epoch` | Fractal Design Epoch | [Product page](https://www.fractal-design.com/products/cases/epoch/epoch/black-solid/) and manual | Height and depth of the front fans, underside |
 
 ## Best guesses
 
@@ -62,6 +74,9 @@ not in this repository or on the site.
   slide them further from the board; owners report a 38 mm thick Liquid Freezer III 360 fits there, which takes that slide.
 - The power supplies hung behind the front of the A3-mATX and AP201 have several heights to choose from. They are drawn just
   below the top fans or radiator.
+- On the Define 7 and Meshify 2 the three front fan places are drawn 15 to 25 mm higher than they look in the photos, so all
+  three fit above the floor. Roof fans on the Fractal cases sit towards the glass, clear of the board.
+- The Pop 2 Air's rear fan is drawn 6 mm lower on its slots than in Fractal's pictures, so a thick radiator clears it.
 
 ## Measured fields
 

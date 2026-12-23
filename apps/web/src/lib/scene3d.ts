@@ -661,7 +661,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       look,
       { D, H, W, trayZ, floor: B, rx },
       L,
-      { white, side: sidePanel, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), light: () => glow('#ff2d95', 'rainbow') },
+      { white, side: sidePanel, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, light: () => glow('#ff2d95', 'rainbow') },
       {
         shell,
         trim: std({ color: white ? tone(0).multiplyScalar(0.74) : tone(0.008), metalness: 0.1, roughness: 0.55 }),
