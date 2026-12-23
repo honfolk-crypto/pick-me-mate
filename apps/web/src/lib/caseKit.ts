@@ -21,7 +21,7 @@ export type FaceId = 'front' | 'back' | 'side' | 'far' | 'top' | 'bottom' | 'tra
 export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: number } | { pts: [number, number][] };
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
-  k: 'round' | 'hex' | 'square' | 'tri' | 'slot' | 'diag' | 'bars' | 'brick';
+  k: 'round' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'brick' | 'y';
   /** Spacing across, and down where it differs. */
   p: number;
   q?: number;
@@ -47,8 +47,8 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number): HTMLCanvas
   const hit = patternCache.get(key);
   if (hit) return hit;
   const c = document.createElement('canvas');
-  const w = 64;
-  const h = Math.max(16, Math.min(256, 2 ** Math.round(Math.log2(64 * ratio))));
+  const w = k === 'weave' ? 256 : 64;
+  const h = Math.max(16, Math.min(k === 'weave' ? 512 : 256, 2 ** Math.round(Math.log2(w * ratio))));
   c.width = w;
   c.height = h;
   const g = c.getContext('2d')!;
@@ -83,6 +83,26 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number): HTMLCanvas
     // Two rows a repeat, every other one shifted by half a brick.
     const [bw, bh] = [w * 0.82, (h / 2) * 0.62];
     for (const [x, y] of [[w / 2, h / 4], [0, (h * 3) / 4], [w, (h * 3) / 4]] as [number, number][]) g.fillRect(x - bw / 2, y - bh / 2, bw, bh);
+  } else if (k === 'y') {
+    // Corsair's three-armed holes, each arm bending the same way round, in staggered rows (`open` is the arm's width here,
+    // as a part of the spacing).
+    g.strokeStyle = '#000';
+    g.lineWidth = open * w;
+    g.lineCap = g.lineJoin = 'round';
+    for (const [x, y] of spots) {
+      g.save();
+      g.translate(x, y);
+      g.scale(1, h / (w * Math.sqrt(3)));
+      for (let i = 0; i < 3; i++) {
+        g.rotate((Math.PI * 2) / 3);
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(0, w * 0.27);
+        g.lineTo(w * 0.09, w * 0.36);
+        g.stroke();
+      }
+      g.restore();
+    }
   } else if (k === 'tri') {
     // Upright bars crossed by two diagonals: triangles pointing left and right in turn (`open` is the bar's width here,
     // as a part of the repeat across).
@@ -101,6 +121,51 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number): HTMLCanvas
       line(-w, y - h, 2 * w, y + 2 * h);
       line(-w, y + h, 2 * w, y - 2 * h);
     }
+  } else if (k === 'tri-up') {
+    // The same turned: level bars, triangles pointing up and down in turn, two rows a repeat.
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#fff';
+    g.lineWidth = open * w;
+    const line = (x0: number, y0: number, x1: number, y1: number) => {
+      g.beginPath();
+      g.moveTo(x0, y0);
+      g.lineTo(x1, y1);
+      g.stroke();
+    };
+    for (const y of [0, h / 2, h]) line(-w, y, 2 * w, y);
+    for (const x of [-w, 0, w, 2 * w]) {
+      line(x - w, -h, x + w, h);
+      line(x, 0, x + w, h);
+      line(x + w, -h, x - w, h);
+      line(x + w, 0, x, h);
+    }
+  } else if (k === 'weave') {
+    // Fractal's slanted slots: a lattice of diamonds, some joined to the next one along either slant. Four across and
+    // eight half-rows down a repeat (`open` is how much of its cell each diamond fills across).
+    const [dx, dy] = [w / 4, h / 8];
+    const [rx, ry] = [(open * dx) / 2, open * dy];
+    /** Diamonds joined to one in the next half-row: [column, half-row, which way]. */
+    const joins = [[0, 0, 1], [2, 0, 1], [3, 0, 1], [1, 1, 1], [0, 2, 0], [3, 2, 1], [1, 3, 0], [2, 3, 1], [0, 4, 1], [2, 4, 0], [3, 5, 1], [1, 5, 1], [2, 6, 0], [0, 6, 1], [3, 7, 0], [1, 7, 1]];
+    for (const ox of [-w, 0, w])
+      for (const oy of [-h, 0, h]) {
+        const at = (c: number, r: number): [number, number] => [(c + (r % 2 ? 0.5 : 0)) * dx + ox, r * dy + oy];
+        const fill = (p: [number, number][]) => {
+          g.beginPath();
+          for (const [x, y] of p) g.lineTo(x, y);
+          g.closePath();
+          g.fill();
+        };
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) {
+          const [x, y] = at(c, r);
+          fill([[x, y - ry], [x + rx, y], [x, y + ry], [x - rx, y]]);
+        }
+        for (const [c, r, right] of joins as [number, number, number][]) {
+          const [x, y] = at(c, r);
+          const e = right ? 1 : -1;
+          const [u, v] = [x + (e * dx) / 2, y + dy];
+          fill([[x + e * rx, y], [x, y + ry], [u - e * rx, v], [u, v - ry]]);
+        }
+      }
   } else if (k === 'slot') {
     // Round-ended slots standing upright, each row half a step along from the last.
     const sw = w * Math.min(0.72, Math.sqrt(open) * 0.8);
@@ -320,13 +385,51 @@ export class CaseKit {
     this.put(f, g, this.perforated(pat, base));
   }
 
+  /**
+   * A perforated sheet pressed into flat facets: polygons of [u, v, d] points, cut to a convex outline (its points
+   * clockwise as seen, v down). Each facet catches the light on its own.
+   */
+  facets(f: Face, polys: [number, number, number][][], pat: Pattern, to: [number, number][], base: THREE.Material = this.m.shell) {
+    const pos: number[] = [];
+    const uv: number[] = [];
+    for (const p0 of polys) {
+      let p = p0;
+      to.forEach(([ax, ay], i) => {
+        const [bx, by] = to[(i + 1) % to.length]!;
+        const side = (q: number[]) => (bx - ax) * (q[1]! - ay) - (by - ay) * (q[0]! - ax);
+        const out: [number, number, number][] = [];
+        p.forEach((a, j) => {
+          const b = p[(j + 1) % p.length]!;
+          const [sa, sb] = [side(a), side(b)];
+          if (sa >= 0) out.push(a);
+          if (sa * sb < 0) {
+            const t = sa / (sa - sb);
+            out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]);
+          }
+        });
+        p = out;
+      });
+      for (let i = 1; i + 1 < p.length; i++) {
+        const [a, b, c] = [p[0]!, p[i]!, p[i + 1]!];
+        // Facing out of the case.
+        const turned = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0;
+        for (const [x, y, z] of turned ? [a, c, b] : [a, b, c]) (pos.push(x, -y, z), uv.push(x, y));
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.computeVertexNormals();
+    this.put(f, g, this.perforated(pat, base));
+  }
+
   /** The material of a perforated sheet, its holes at their real spacing (shape outlines carry mm as texture units). */
   private perforated(pat: Pattern, base: THREE.Material): THREE.Material {
-    const q = pat.q ?? (pat.k === 'hex' || pat.k === 'round' ? pat.p * Math.sqrt(3) : pat.k === 'tri' ? pat.p / Math.sqrt(3) : pat.p);
+    const q = pat.q ?? (pat.k === 'hex' || pat.k === 'round' || pat.k === 'y' ? pat.p * Math.sqrt(3) : pat.k === 'tri' ? pat.p / Math.sqrt(3) : pat.k === 'tri-up' ? pat.p * Math.sqrt(3) : pat.p);
     const key = `${base.uuid}:${JSON.stringify(pat)}`;
     let m = this.meshMats.get(key);
     if (!m) {
-      const t = this.reg.tex(new THREE.CanvasTexture(patternCanvas(pat.k, q / pat.p, pat.k === 'tri' ? (pat.bar ?? 2) / pat.p : (pat.open ?? 0.5))));
+      const t = this.reg.tex(new THREE.CanvasTexture(patternCanvas(pat.k, q / pat.p, pat.k.startsWith('tri') ? (pat.bar ?? 2) / pat.p : (pat.open ?? 0.5))));
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.anisotropy = 8;
       t.repeat.set(1 / pat.p, 1 / q);
@@ -342,11 +445,11 @@ export class CaseKit {
     return m;
   }
 
-  /** A flat four-sided face through points [mm from the back, mm down, mm from the far side], facing out of the case. */
-  quad(pts: [number, number, number][], m: THREE.Material) {
+  /** A flat four-sided face through points [mm from the back, mm down, mm from the far side], facing out of the case, or into it. */
+  quad(pts: [number, number, number][], m: THREE.Material, into = false) {
     const v = pts.map(([x, y, z]) => new THREE.Vector3(x - this.D / 2, this.H / 2 - y, z - this.W / 2));
     const n = new THREE.Vector3().crossVectors(v[1]!.clone().sub(v[0]!), v[2]!.clone().sub(v[0]!));
-    const [a, b, c, d] = n.dot(v[0]!) < 0 ? [v[0]!, v[3]!, v[2]!, v[1]!] : [v[0]!, v[1]!, v[2]!, v[3]!];
+    const [a, b, c, d] = n.dot(v[0]!) < 0 !== into ? [v[0]!, v[3]!, v[2]!, v[1]!] : [v[0]!, v[1]!, v[2]!, v[3]!];
     const g = new THREE.BufferGeometry().setFromPoints([a, b, c, a, c, d]);
     g.setAttribute('uv', new THREE.Float32BufferAttribute(new Array(12).fill(0), 2));
     g.computeVertexNormals();

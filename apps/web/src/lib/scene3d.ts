@@ -64,7 +64,7 @@ import { PUMP_LOOK_INFO, measuredPumpFor, pumpColour, pumpFinish, pumpLookFor } 
 import { screenCanvas, styledPump } from './pumpStyles';
 import { measuredPump } from './pumpMeasured';
 import { psuLookFor } from './psuLookList';
-import { styledPsu } from './psuStyles';
+import { styledPsu, type PsuRegistry } from './psuStyles';
 import { ramLookFor } from './ramLookList';
 import { STICK_T, styledRam } from './ramStyles';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
@@ -600,23 +600,26 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const px = itx || C.psu.at === 'front' ? (C.psu.x1 ?? D - 9) - len : 9 + rx;
     // Black powder-coated steel, as nearly every power supply is.
     const psuMat = mat({ color: '#1c1e23', metalness: 0.45, roughness: 0.55 });
+    const psuReg: PsuRegistry = { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), own: (m) => (mats.add(m), m), tex: (t) => (textures.add(t), t), light: () => glow('#ff2d95', 'rainbow') };
+    /** The unit (psuStyles.ts), its length running along `x` from the AC end and `y` pointing away from its fan, from corner `at`. */
+    const placePsu = (x: [number, number, number], y: [number, number, number], at: THREE.Vector3, glassAtZ0 = false) => {
+      const unit = styledPsu({ look: psuLookFor(W_), len, h: atx ? 86 : 64, w: atx ? 150 : 125, modular: W_.specs.mod !== 'None', watts: W_.specs.w, glassAtZ0 }, psuReg);
+      const [vx, vy] = [new THREE.Vector3(...x), new THREE.Vector3(...y)];
+      unit.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(vx, vy, new THREE.Vector3().crossVectors(vx, vy)));
+      unit.position.copy(at);
+      group.add(unit);
+    };
     if (C.psu.at === 'front-up' && C.psu.dn) {
       // Hanging behind the front panel, its length running down: AC socket at the top, fan facing the back (A3-mATX).
       const ph = atx ? 86 : 64;
       const pw = atx ? 150 : 125;
-      const unit = styledPsu(
-        { look: psuLookFor(W_), len, h: ph, w: pw, modular: W_.specs.mod !== 'None', glassAtZ0: false },
-        { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), light: () => glow('#ff2d95', 'rainbow') },
-      );
-      unit.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)));
       // Its bracket has several heights: it goes down far enough to clear fans, and a radiator, fitted under the roof.
       const roof = C.zones.find((z) => z.ax === 'h' && z.inw[1] > 0);
       const top = hungPsuTop(C, s.cool, s.radPos, !!roof && !!s.fans[roof.id]?.slots.some((f) => f.on));
-      unit.position.copy(P((C.psu.x1 ?? D - 9) - ph, Math.min(top, B - 12 - len), (W - pw) / 2));
-      group.add(unit);
+      placePsu([0, -1, 0], [1, 0, 0], P((C.psu.x1 ?? D - 9) - ph, Math.min(top, B - 12 - len), (W - pw) / 2));
     } else if (C.psu.at === 'front-up' && C.psu.x !== undefined) {
       // Flat against the tray beside the board, its fan facing the side panel (NR200P).
-      box(C.psu.x, C.psu.x + (atx ? 150 : 125), C.psu.y ?? PSU_UP_Y, (C.psu.y ?? PSU_UP_Y) + len, trayZ + 2, trayZ + 2 + (atx ? 86 : 64), psuMat);
+      placePsu([0, -1, 0], [0, 0, -1], P(C.psu.x, C.psu.y ?? PSU_UP_Y, trayZ + 2 + (atx ? 86 : 64)));
     } else if (C.psu.at === 'front-up') {
       // Standing against the front panel, above the graphics card, its length across the case.
       const ph = atx ? 86 : 64;
@@ -633,7 +636,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const z0 = C.psu.at === 'side' ? 10 : Math.max(3, (trayZ - th) / 2);
       // Low down, or as high as the case holds it (H6 Flow).
       const y0 = C.psu.y ?? B - 9 - (atx ? 150 : 125);
-      box(px, px + len, y0, y0 + (atx ? 150 : 125), z0, z0 + th, psuMat);
+      // Its fan breathes through the panel behind the tray; the AC end is at the wall it is screwed to.
+      if (C.psu.at === 'front') placePsu([-1, 0, 0], [0, 0, 1], P(px + len, y0 + (atx ? 150 : 125), z0));
+      else placePsu([1, 0, 0], [0, 0, 1], P(px, y0, z0));
     } else {
       const ph = atx ? 86 : 64;
       const pw = atx ? 150 : 125;
@@ -641,13 +646,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // Drawn as the real unit (psuStyles.ts): fan grille underneath, vent and AC socket on the end against the case
       // wall, cable sockets (or fixed cables) on the end facing into the case, label or lights on the glass side.
       const rear = !(itx || C.psu.at === 'front');
-      const unit = styledPsu(
-        { look: psuLookFor(W_), len, h: ph, w: pw, modular: W_.specs.mod !== 'None', glassAtZ0: !rear },
-        { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), light: () => glow('#ff2d95', 'rainbow') },
-      );
-      unit.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(rear ? 1 : -1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, rear ? 1 : -1)));
-      unit.position.copy(rear ? P(px, B - 9, pz - pw / 2) : P(px + len, B - 9, pz + pw / 2));
-      group.add(unit);
+      placePsu([rear ? 1 : -1, 0, 0], [0, 1, 0], rear ? P(px, B - 9, pz - pw / 2) : P(px + len, B - 9, pz + pw / 2), !rear);
     }
   }
   void bl;
@@ -764,7 +763,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       look,
       shellSize,
       caseLayout(),
-      { white, side: sidePanel, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), light: () => glow('#ff2d95', 'rainbow') },
+      { white, side: sidePanel, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, light: () => glow('#ff2d95', 'rainbow') },
       caseMats(),
       reg,
     );
