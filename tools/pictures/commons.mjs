@@ -79,7 +79,7 @@ async function apply() {
     let name = `${pick.key}.jpg`;
     if (sharp) { bytes = await sharp(bytes).resize({ width: 600, height: 600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toBuffer(); name = `${pick.key}.webp`; }
     writeFileSync(dir + name, bytes);
-    credits[name] = { file: p.file, author: p.author, licence: p.licence, page: p.page, shows: pick.shows };
+    credits[name] = { file: p.file, author: p.author, licence: p.licence, page: p.page, shows: pick.shows, ...(pick.changes ? { changes: pick.changes } : {}) };
     const re = new RegExp(pick.slugs);
     for (const part of parts) {
       if (re.test(part.slug) && (!part.image || part.image.startsWith('/parts/commons/'))) { part.image = `/parts/commons/${name}`; given++; }

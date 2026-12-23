@@ -14,6 +14,9 @@ the one that shows the exact clearances.
 
 ## AI photo of the current view (optional, free tier)
 
+**Hidden for now** (23 December 2026). Set `AI_PHOTOS` to `true` in `apps/web/src/lib/features.ts` to show it again.
+The server side and its settings are unchanged.
+
 ### Photo looks
 
 Above the button, **White studio** (the default) and **Dark studio** stage the build as a product shot, the way PC
