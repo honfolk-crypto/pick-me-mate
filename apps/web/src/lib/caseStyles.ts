@@ -6,16 +6,9 @@ import * as THREE from 'three';
 import type { CaseLookId } from './caseLookList';
 import { CaseKit, type CaseMats, type CaseRegistry, type Face, type Hole, type Pattern, type Rect } from './caseKit';
 import { back, feet, frame, glassPanel, ports, shroud, thumb, tray, type CaseLayout, type Port } from './caseParts';
-import { across, sideFrame, type CaseOptions, type CaseStyle, type Draw } from './caseStyle';
+import { across, sails, sideFans, sideFrame, type CaseOptions, type CaseStyle, type Draw } from './caseStyle';
 import { FRACTAL } from './caseFractal';
-
-/** Corsair's sails, h mm tall, centred on (u, v). */
-function sails(k: CaseKit, f: Face, u: number, v: number, h: number, d: number) {
-  const s = h / 12;
-  for (const [x, top, w] of [[-5.6, 1.5, 3.4], [-2.2, -2, 3.8], [1.8, -5.6, 4.4]] as const) {
-    k.plate(f, ([[x, 5.4], [x + 0.3, top + 3], [x + w * 0.75, top], [x + w * 0.6, top + 4], [x + w * 0.95, 5.4]] as [number, number][]).map(([a, b]) => [u + a * s, v + b * s]), d, d + 0.3, k.m.logo);
-  }
-}
+import { MAKERS } from './caseMakers';
 
 /** The long rounded edges of a roof (`low` 0) or base rail (`low` 1), R mm in radius (the North: 10), on both sides, `on` mm further than the curve. */
 function roundEdges(k: CaseKit, d0: number, d1: number, low: 0 | 1, R = 10, on = low ? 4 : 2) {
@@ -85,16 +78,6 @@ function corsairPorts(k: CaseKit, at: number, power: number, list: [Port, number
   for (const [, w] of list) k.box('top', [at + 11, across(k, w + 1.6), at + 11.8, across(k, w - 1.6)], 0, 0.15, m.logo);
 }
 
-/**
- * The frame of side fans beside the board, `deep` mm behind the tray's face: a panel [x0, y0, x1, y1] with a round opening
- * for each fan (heights of their centres, all `x` mm from the back) and screw slots down both sides.
- */
-function sideFans(k: CaseKit, [x0, y0, x1, y1]: Rect, x: number, at: number[], deep = 28) {
-  const holes: Hole[] = at.map((v) => ({ c: [x, v], rad: 57 }));
-  for (const v of at) for (const u of [x - 66, x + 63]) if (u > x0 + 1 && u + 4 < x1) holes.push({ r: [u, v - 42, u + 3.5, v + 42], rad: 1.7 });
-  k.plate('tray', [x0, y0, x1, y1], -deep, 1.5 - deep, k.m.inner, holes);
-  k.box('tray', [x0 - 1.5, y0, x0, y1], -deep, 0, k.m.inner);
-}
 /** Lian Li's rubber cable flap: a sheet over an opening, slit across every 24 mm. */
 function flap(k: CaseKit, r: Rect, d = 0) {
   k.plate('tray', r, d, d + 1.4, k.m.rubber, [], 5);
@@ -330,6 +313,7 @@ function pureBase501(dx: boolean): CaseStyle {
 
 const STYLES: Record<CaseLookId, CaseStyle> = {
   ...FRACTAL,
+  ...MAKERS,
   'lancool-216': {
     front1: 438,
     back: {

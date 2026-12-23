@@ -1,6 +1,6 @@
 /**
  * Cases the 3D view draws in their own look: front, top, bottom, both sides, back and inside, measured from the maker's
- * photos and manuals. Models in caseStyles.ts and caseFractal.ts; sources, measurements and guesses in docs/CASE_LOOKS.md.
+ * photos and manuals. Models in caseStyles.ts, caseFractal.ts and caseMakers.ts; sources, measurements and guesses in docs/CASE_LOOKS.md.
  * Every other case is drawn from its general look (specs.look): mesh, glass, wood or solid panels.
  */
 export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'nr200p' | 'lancool-207' | 'xt-pro-ultra'
@@ -9,7 +9,8 @@ export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow'
   | 'o11-evo-xl' | 'o11-evo-rgb' | 'o11-air-mini'
   | 'c5' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'pb501' | 'pb501-dx' | 'gt502'
   | 'define-7' | 'define-7-compact' | 'define-7-xl' | 'meshify-2' | 'meshify-2-compact' | 'meshify-3'
-  | 'pop-air' | 'pop-mini-air' | 'pop-xl-air' | 'pop-2-air' | 'pop-2-vision' | 'epoch';
+  | 'pop-air' | 'pop-mini-air' | 'pop-xl-air' | 'pop-2-air' | 'pop-2-vision' | 'epoch'
+  | 'g400a' | 'nv7' | 'evolv-x2' | 'light-base-600' | 'y40' | '6500x' | 'td500-mesh' | 'lancool-205' | 'air-903' | 'king-95' | 'king-65' | 'sky-two' | 'air-100' | 'c8';
 
 /** Catalogue slug of each look's first colour; its other colours share the look. */
 const SLUGS: Record<string, CaseLookId> = {
@@ -62,6 +63,23 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-fractal-design-pop-2-air': 'pop-2-air',
   'case-fractal-design-pop-2-vision': 'pop-2-vision',
   'case-fractal-design-epoch': 'epoch',
+  // The same body as a sister above, with other fans.
+  'case-phanteks-xt-pro': 'xt-pro-ultra',
+  'case-nzxt-h5-flow-rgb-2024': 'h5-flow',
+  'case-phanteks-eclipse-g400a': 'g400a',
+  'case-phanteks-nv7': 'nv7',
+  'case-phanteks-evolv-x2': 'evolv-x2',
+  'case-be-quiet-light-base-600-lx': 'light-base-600',
+  'case-hyte-y40': 'y40',
+  'case-corsair-6500x': '6500x',
+  'case-cooler-master-td500-mesh-v2': 'td500-mesh',
+  'case-lian-li-lancool-205-mesh': 'lancool-205',
+  'case-montech-air-903-max': 'air-903',
+  'case-montech-king-95-pro': 'king-95',
+  'case-montech-king-65-pro': 'king-65',
+  'case-montech-sky-two': 'sky-two',
+  'case-montech-air-100-argb': 'air-100',
+  'case-antec-c8': 'c8',
 };
 const COLOURS = ['white', 'snow-white', 'chalk-white', 'taro-milk', 'strawberry-milk', 'blueberry-milk', 'red'];
 

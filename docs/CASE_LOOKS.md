@@ -1,7 +1,8 @@
 # Case looks
 
-Forty-nine cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
-we list. Models are in `apps/web/src/lib/caseStyles.ts` (the Fractal cases in `caseFractal.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
+Sixty-three cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
+we list. Models are in `apps/web/src/lib/caseStyles.ts` (the Fractal cases in `caseFractal.ts`, most
+Phanteks, Montech, be quiet!, Antec and others in `caseMakers.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
 sheets at their real hole spacing) and `caseParts.ts` (rear panel, tray, feet, ports, glass). `caseLookList.ts` says
 which case uses which look; the test is `caseStyles.test.ts`. Every other case is still drawn from its general `look`.
 
@@ -60,6 +61,20 @@ not in this repository or on the site.
 | `pop-2-air` | Fractal Design Pop 2 Air | [Product page](https://www.fractal-design.com/products/cases/pop/pop-2-air/black-tg/) and manual | Height of the front fans, underside |
 | `pop-2-vision` | Fractal Design Pop 2 Vision | [Product sheet](https://assets.fractal-design.com/files/uxzbxy2o/production/8a13731754d395764b440f1eaa4317e7e464a2e9.pdf) and manual | Where the bottom fans sit across the width, underside |
 | `epoch` | Fractal Design Epoch | [Product page](https://www.fractal-design.com/products/cases/epoch/epoch/black-solid/) and manual | Height and depth of the front fans, underside |
+| `g400a` | Phanteks Eclipse G400A | [Product page](https://phanteks.com/product/eclipse-g400a/), manual | Which small round port is audio and which the light button |
+| `nv7` | Phanteks NV7 | [Product page](https://phanteks.com/product/nv7/), manual | Underside, how far forward the board sits (from the cut-out behind the CPU) |
+| `evolv-x2` | Phanteks Evolv X2 | [Product page](https://phanteks.com/product/evolv-x2-black/), manual | Which of the two top buttons is power |
+| `light-base-600` | be quiet! Light Base 600 LX | [Product page](https://www.bequiet.com/en/case/5294), data sheet and manual, KitGuru and TweakTown reviews | Underside |
+| `y40` | HYTE Y40 | [Product page](https://hyte.com/store/y40), manual and Tom's Hardware review | Bottom fan places, back (read off an angled picture, about 5 mm either way) |
+| `6500x` | Corsair 6500X | [Product page](https://www.corsair.com/tw/en/p/pc-cases/CC-9011257-WW/6500x-mid-tower-dual-chamber-pc-case-black-cc-9011257-ww), KitGuru and TweakTown reviews | Hole size of the fine mesh |
+| `td500-mesh` | Cooler Master MasterBox TD500 Mesh V2 | [Product page](https://www.kitguru.net/components/cases/james-dawson/cooler-master-masterbox-td500-mesh-v2-case-review/), KitGuru and TweakTown reviews | Depth of the folds in the front mesh |
+| `lancool-205` | Lian Li Lancool 205 Mesh | [Product page](https://www.windowscentral.com/lian-li-lancool-205-mesh-review), one review | Back (from what shows through the glass), underside |
+| `air-903` | Montech AIR 903 MAX | [Product page](https://montechpc.com/air-903-max), KitGuru, TweakTown and Tom's Hardware reviews | Exact distances between the ports |
+| `king-95` | Montech KING 95 PRO | [Product page](https://www.montechpc.com/king-95-pro), KitGuru and TweakTown reviews | Which inside parts are red on the red one |
+| `king-65` | Montech KING 65 PRO | [Product page](https://techpowerup.com/review/montech-king-65-pro), KitGuru and Tom's Hardware reviews | Height (442 mm on the box, 453 mm in one review) |
+| `sky-two` | Montech SKY TWO | [Product page](https://www.montechpc.com/sky-two), KitGuru and one more review | Exact place of the fan on the shroud |
+| `air-100` | Montech AIR 100 ARGB | [Product page](https://www.montechpc.com/air-100-ARGB), KitGuru and Tom's Hardware reviews | Exact distances between the ports, underside, colour of the name on the white one |
+| `c8` | Antec C8 | [Product page](https://antec.com/product/case/c8), manual | Order of the ports |
 
 ## Cases without a look of their own
 
@@ -86,6 +101,10 @@ A perforated top has a dust filter drawn under it (`dustFilter` in `scene3d.ts`)
 - On the Define 7 and Meshify 2 the three front fan places are drawn 15 to 25 mm higher than they look in the photos, so all
   three fit above the floor. Roof fans on the Fractal cases sit towards the glass, clear of the board.
 - The Pop 2 Air's rear fan is drawn 6 mm lower on its slots than in Fractal's pictures, so a thick radiator clears it.
+- The XT Pro uses the XT Pro Ultra's look and the H5 Flow RGB the H5 Flow's: their makers use the same body for both.
+- White cases with rubber cable grommets have white ones, as photos of the Montech cases show. On the white TD500 Mesh and C8 that is a guess.
+- The Y40's roof fans are drawn 12 mm further forward than centred, so a radiator clears the rear fan.
+- The Lancool 205 Mesh had its depth and height swapped in the catalogue; it is 415 mm deep and 485 mm high.
 
 ## Measured fields
 

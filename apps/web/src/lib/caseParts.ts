@@ -62,6 +62,8 @@ export interface BackSpec {
   cut?: number;
   /** Where the panel starts (mm down), where a sloping roof ends above it (Meshify 3). */
   from?: number;
+  /** How much higher (mm) the lower edge is on the far side, where the case's floor slopes (NV7). */
+  tilt?: number;
   /** Covers in the case's colour or black. */
   coverMat?: 'shell' | 'dark' | 'inner';
 }
@@ -108,7 +110,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
     holes.push({ r: a.r, rad: a.rad ?? 2 });
     k.mesh('back', a.r, -0.8, a.p, [], a.rad ?? 2);
   }
-  k.plate('back', [0, s.from ?? s.cut ?? 0, W, k.floor - (s.cut ?? 0)], -1.5, 0, m[s.mat ?? 'shell'], holes, s.rad ?? 2);
+  k.plate('back', s.tilt ? [[0, 0], [W, 0], [W, k.floor], [0, k.floor - s.tilt]] : [0, s.from ?? s.cut ?? 0, W, k.floor - (s.cut ?? 0)], -1.5, 0, m[s.mat ?? 'shell'], holes, s.rad ?? 2);
   // A folded lip round the I/O and slot openings.
   frame(k, 'back', block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
   if (L.board) ioShield(k, io, L.boardZ, L.board);

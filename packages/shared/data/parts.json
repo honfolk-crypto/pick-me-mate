@@ -3538,16 +3538,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 57
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 451,
-     "y": 26,
+     "x": 420,
+     "y": 25,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3565,15 +3565,22 @@
      "opts": {
       "120": 3,
       "140": 3
+     },
+     "at": {
+      "140": [
+       25,
+       167,
+       309
+      ]
      }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 408,
+     "x": 25,
+     "y": 3,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -3591,14 +3598,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 145
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 65,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3610,15 +3618,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 152
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 375,
-     "w": 348,
+     "x": 20,
+     "y": 339,
+     "w": 320,
      "h": 25,
      "from": "f",
      "inw": [
@@ -3664,7 +3673,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 23,
+   "tz": 25,
+   "sh": 365,
+   "sx": 345
   }
  },
  {
@@ -3697,16 +3710,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 57
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 451,
-     "y": 26,
+     "x": 420,
+     "y": 25,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3724,15 +3737,22 @@
      "opts": {
       "120": 3,
       "140": 3
+     },
+     "at": {
+      "140": [
+       25,
+       167,
+       309
+      ]
      }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 408,
+     "x": 25,
+     "y": 3,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -3750,14 +3770,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 145
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 65,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3769,15 +3790,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 152
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 375,
-     "w": 348,
+     "x": 20,
+     "y": 339,
+     "w": 320,
      "h": 25,
      "from": "f",
      "inw": [
@@ -3823,7 +3845,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 23,
+   "tz": 25,
+   "sh": 365,
+   "sx": 345
   }
  },
  {
@@ -5253,16 +5279,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 89
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 312,
-     "y": 26,
+     "x": 292,
+     "y": 55,
      "from": "t",
      "inw": [
       0,
@@ -5286,8 +5312,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 36,
-     "y": 2,
+     "x": 22,
+     "y": 3,
      "w": 420,
      "h": 25,
      "from": "f",
@@ -5307,14 +5333,15 @@
       "120": 3,
       "140": 3,
       "160": 2
-     }
+     },
+     "cz": 193
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 85,
      "w": 25,
      "from": "t",
      "inw": [
@@ -5328,14 +5355,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 224
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 36,
-     "y": 449,
+     "x": 22,
+     "y": 422,
      "w": 420,
      "h": 25,
      "from": "f",
@@ -5355,7 +5383,8 @@
       "120": 3,
       "140": 3,
       "160": 2
-     }
+     },
+     "cz": 193
     }
    ],
    "stock": [],
@@ -5389,7 +5418,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 26,
+   "tz": 99
   },
   "image": "/parts/maker/case-antec-c8.webp"
  },
@@ -5424,16 +5455,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 89
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 312,
-     "y": 26,
+     "x": 292,
+     "y": 55,
      "from": "t",
      "inw": [
       0,
@@ -5457,8 +5488,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 36,
-     "y": 2,
+     "x": 22,
+     "y": 3,
      "w": 420,
      "h": 25,
      "from": "f",
@@ -5478,14 +5509,15 @@
       "120": 3,
       "140": 3,
       "160": 2
-     }
+     },
+     "cz": 193
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 85,
      "w": 25,
      "from": "t",
      "inw": [
@@ -5499,14 +5531,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 224
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 36,
-     "y": 449,
+     "x": 22,
+     "y": 422,
      "w": 420,
      "h": 25,
      "from": "f",
@@ -5526,7 +5559,8 @@
       "120": 3,
       "140": 3,
       "160": 2
-     }
+     },
+     "cz": 193
     }
    ],
    "stock": [],
@@ -5560,7 +5594,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 26,
+   "tz": 99
   },
   "image": "/parts/maker/case-antec-c8-white.webp"
  },
@@ -8857,16 +8893,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 72
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 323,
-     "y": 26,
+     "x": 290,
+     "y": 91,
      "from": "t",
      "inw": [
       0,
@@ -8892,9 +8928,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 405,
+     "x": 30,
+     "y": 3,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -8912,14 +8948,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 195
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 75,
      "w": 25,
      "from": "t",
      "inw": [
@@ -8932,15 +8969,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 232
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 415,
-     "w": 405,
+     "x": 30,
+     "y": 400,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -8952,7 +8990,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 195
     }
    ],
    "stock": [
@@ -8993,7 +9032,9 @@
     "tp": "mesh",
     "cn": "curve",
     "ref": "TechPowerUp review: curved front glass; sold in black, white and red"
-   }
+   },
+   "ft": 14,
+   "tz": 99
   }
  },
  {
@@ -9026,16 +9067,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 72
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 323,
-     "y": 26,
+     "x": 290,
+     "y": 91,
      "from": "t",
      "inw": [
       0,
@@ -9061,9 +9102,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 405,
+     "x": 30,
+     "y": 3,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9081,14 +9122,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 195
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 75,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9101,15 +9143,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 232
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 415,
-     "w": 405,
+     "x": 30,
+     "y": 400,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9121,7 +9164,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 195
     }
    ],
    "stock": [
@@ -9162,7 +9206,9 @@
     "tp": "mesh",
     "cn": "curve",
     "ref": "TechPowerUp review: curved front glass; sold in black, white and red"
-   }
+   },
+   "ft": 14,
+   "tz": 99
   }
  },
  {
@@ -9195,16 +9241,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 72
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 323,
-     "y": 26,
+     "x": 290,
+     "y": 91,
      "from": "t",
      "inw": [
       0,
@@ -9230,9 +9276,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 405,
+     "x": 30,
+     "y": 3,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9250,14 +9296,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 195
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 75,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9270,15 +9317,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 232
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 415,
-     "w": 405,
+     "x": 30,
+     "y": 400,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9290,7 +9338,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 195
     }
    ],
    "stock": [
@@ -9331,7 +9380,9 @@
     "tp": "mesh",
     "cn": "curve",
     "ref": "TechPowerUp review: curved front glass; sold in black, white and red"
-   }
+   },
+   "ft": 14,
+   "tz": 99
   }
  },
  {
@@ -12267,16 +12318,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 47
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 378,
-     "y": 26,
+     "x": 340,
+     "y": 20,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12299,9 +12350,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 335,
+     "x": 22,
+     "y": 3,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -12317,14 +12368,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 142
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 48,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12337,7 +12389,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 138
     }
    ],
    "stock": [
@@ -12375,7 +12428,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 20,
+   "tz": 23,
+   "sh": 302,
+   "sx": 318
   }
  },
  {
@@ -12406,16 +12463,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 47
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 378,
-     "y": 26,
+     "x": 340,
+     "y": 20,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12438,9 +12495,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 335,
+     "x": 22,
+     "y": 3,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -12456,14 +12513,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 142
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 48,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12476,7 +12534,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 138
     }
    ],
    "stock": [
@@ -12514,7 +12573,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 20,
+   "tz": 23,
+   "sh": 302,
+   "sx": 318
   }
  },
  {
@@ -12849,16 +12912,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 66
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 423,
-     "y": 26,
+     "x": 409,
+     "y": 27,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12879,7 +12942,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
      "w": 380,
      "h": 25,
@@ -12901,14 +12964,15 @@
      "th": {
       "120": 60,
       "140": 60
-     }
+     },
+     "cz": 116
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 46,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12922,15 +12986,40 @@
      "opts": {
       "120": 1,
       "140": 1
+     },
+     "cz": 153
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 20,
+     "y": 346,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
      }
     }
    ],
-   "stock": [],
-   "sv": 0,
-   "inc": "1 × M25-120 (position not stated)",
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "1 × M25-120 (rear)",
    "notes": [
-    "The midplate also takes 3 × 120 mm fans.",
-    "Phanteks lists the included M25-120 fan but not where it is fitted, so the diagram starts empty."
+    "The bottom position is the midplate above the PSU."
    ],
    "src": [
     "Phanteks product page",
@@ -12949,7 +13038,19 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 61,
+     "kit": "Phanteks Premium Vertical GPU Bracket or a riser cable (sold separately), 3-slot cards"
+    }
+   ],
+   "ft": 25,
+   "sh": 372,
+   "sx": 404,
+   "tz": 25
   },
   "image": "/parts/maker/case-phanteks-xt-pro.webp"
  },
@@ -12983,16 +13084,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 66
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 423,
-     "y": 26,
+     "x": 409,
+     "y": 27,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13013,7 +13114,7 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
      "w": 380,
      "h": 25,
@@ -13035,14 +13136,15 @@
      "th": {
       "120": 60,
       "140": 60
-     }
+     },
+     "cz": 116
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 46,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13056,15 +13158,40 @@
      "opts": {
       "120": 1,
       "140": 1
+     },
+     "cz": 153
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 20,
+     "y": 346,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
      }
     }
    ],
-   "stock": [],
-   "sv": 0,
-   "inc": "1 × M25-120 (position not stated)",
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "1 × M25-120 (rear)",
    "notes": [
-    "The midplate also takes 3 × 120 mm fans.",
-    "Phanteks lists the included M25-120 fan but not where it is fitted, so the diagram starts empty."
+    "The bottom position is the midplate above the PSU."
    ],
    "src": [
     "Phanteks product page",
@@ -13083,7 +13210,19 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 61,
+     "kit": "Phanteks Premium Vertical GPU Bracket or a riser cable (sold separately), 3-slot cards"
+    }
+   ],
+   "ft": 25,
+   "sh": 372,
+   "sx": 404,
+   "tz": 25
   }
  },
  {
@@ -13115,7 +13254,7 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
+    "x": 14,
     "y": 56
    },
    "zones": [
@@ -13123,8 +13262,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 298,
-     "y": 26,
+     "x": 283,
+     "y": 88,
      "from": "t",
      "inw": [
       0,
@@ -13141,9 +13280,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 360,
+     "x": 25,
+     "y": 3,
+     "w": 380,
      "h": 25,
      "from": "f",
      "inw": [
@@ -13160,7 +13299,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 140
     },
     {
      "id": "rear",
@@ -13180,13 +13320,39 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 110,
+     "y": 349,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 110
     }
    ],
    "stock": [
     [
      "side",
      2,
+     120
+    ],
+    [
+     "bottom",
+     1,
      120
     ],
     [
@@ -13199,7 +13365,7 @@
    "inc": "2 × RX120 ARGB PWM (side), 1 × RX120 ARGB PWM (PSU shroud) and 1 × AX120 ARGB PWM (rear)",
    "notes": [
     "There is no front fan mount; intake fans go on the side.",
-    "The PSU shroud takes 2 × 120 mm fans (one included, not drawn)."
+    "The PSU shroud takes 2 × 120 mm fans (one included)."
    ],
    "src": [
     "Montech product page",
@@ -13228,7 +13394,8 @@
     "ref": "maker product page photos"
    },
    "tz": 21,
-   "sh": 375
+   "sh": 375,
+   "ft": 15
   }
  },
  {
@@ -13260,7 +13427,7 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
+    "x": 14,
     "y": 56
    },
    "zones": [
@@ -13268,8 +13435,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 298,
-     "y": 26,
+     "x": 283,
+     "y": 88,
      "from": "t",
      "inw": [
       0,
@@ -13286,9 +13453,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 360,
+     "x": 25,
+     "y": 3,
+     "w": 380,
      "h": 25,
      "from": "f",
      "inw": [
@@ -13305,7 +13472,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 140
     },
     {
      "id": "rear",
@@ -13325,13 +13493,39 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 110,
+     "y": 349,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 110
     }
    ],
    "stock": [
     [
      "side",
      2,
+     120
+    ],
+    [
+     "bottom",
+     1,
      120
     ],
     [
@@ -13344,7 +13538,7 @@
    "inc": "2 × RX120 ARGB PWM (side), 1 × RX120 ARGB PWM (PSU shroud) and 1 × AX120 ARGB PWM (rear)",
    "notes": [
     "There is no front fan mount; intake fans go on the side.",
-    "The PSU shroud takes 2 × 120 mm fans (one included, not drawn)."
+    "The PSU shroud takes 2 × 120 mm fans (one included)."
    ],
    "src": [
     "Montech product page",
@@ -13373,7 +13567,8 @@
     "ref": "maker product page photos"
    },
    "tz": 21,
-   "sh": 375
+   "sh": 375,
+   "ft": 15
   }
  },
  {
@@ -14017,16 +14212,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 70
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 468,
-     "y": 26,
+     "x": 423,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14037,15 +14232,22 @@
      "rad": [],
      "opts": {
       "140": 3
+     },
+     "at": {
+      "140": [
+       50,
+       187,
+       326
+      ]
      }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 22,
      "y": 2,
-     "w": 425,
+     "w": 395,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14065,14 +14267,15 @@
      "th": {
       "120": 60,
       "140": 65
-     }
+     },
+     "cz": 112
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14086,14 +14289,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 154
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 404,
+     "x": 20,
+     "y": 362,
      "w": 365,
      "h": 25,
      "from": "f",
@@ -14152,7 +14356,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 32,
+   "tz": 27,
+   "sh": 388,
+   "sx": 416
   },
   "image": "/parts/maker/case-phanteks-eclipse-g400a.webp"
  },
@@ -14185,16 +14393,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 70
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 468,
-     "y": 26,
+     "x": 423,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14205,15 +14413,22 @@
      "rad": [],
      "opts": {
       "140": 3
+     },
+     "at": {
+      "140": [
+       50,
+       187,
+       326
+      ]
      }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 22,
      "y": 2,
-     "w": 425,
+     "w": 395,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14233,14 +14448,15 @@
      "th": {
       "120": 60,
       "140": 65
-     }
+     },
+     "cz": 112
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14254,14 +14470,15 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 154
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 404,
+     "x": 20,
+     "y": 362,
      "w": 365,
      "h": 25,
      "from": "f",
@@ -14320,7 +14537,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 32,
+   "tz": 27,
+   "sh": 388,
+   "sx": 416
   },
   "image": "/parts/maker/case-phanteks-eclipse-g400a-white.webp"
  },
@@ -18361,16 +18582,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 26,
+    "y": 43
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 403,
-     "y": 26,
+     "x": 402,
+     "y": 42,
      "w": 25,
      "from": "t",
      "inw": [
@@ -18394,9 +18615,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 20,
      "y": 2,
-     "w": 360,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18420,14 +18641,15 @@
      "th": {
       "120": 55,
       "140": 55
-     }
+     },
+     "cz": 146
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 60,
      "w": 25,
      "from": "t",
      "inw": [
@@ -18438,14 +18660,15 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 146
     },
     {
      "id": "bottom",
      "label": "Bottom (on PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 347,
+     "x": 30,
+     "y": 324,
      "w": 300,
      "h": 25,
      "from": "f",
@@ -18503,7 +18726,12 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 14,
+   "sh": 350,
+   "sx": 326,
+   "rx": 11,
+   "tz": 29
   },
   "image": "/parts/maker/case-nzxt-h5-flow-rgb-2024.webp"
  },
@@ -18537,16 +18765,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 26,
+    "y": 43
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 403,
-     "y": 26,
+     "x": 402,
+     "y": 42,
      "w": 25,
      "from": "t",
      "inw": [
@@ -18570,9 +18798,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 20,
      "y": 2,
-     "w": 360,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18596,14 +18824,15 @@
      "th": {
       "120": 55,
       "140": 55
-     }
+     },
+     "cz": 146
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 60,
      "w": 25,
      "from": "t",
      "inw": [
@@ -18614,14 +18843,15 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 146
     },
     {
      "id": "bottom",
      "label": "Bottom (on PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 347,
+     "x": 30,
+     "y": 324,
      "w": 300,
      "h": 25,
      "from": "f",
@@ -18679,7 +18909,12 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 14,
+   "sh": 350,
+   "sx": 326,
+   "rx": 11,
+   "tz": 29
   },
   "image": "/parts/maker/case-nzxt-h5-flow-rgb-2024-white.webp"
  },
@@ -40082,7 +40317,7 @@
     }
    ],
    "noFlat": 1,
-   "cc": 180,
+   "cc": 183,
    "psu": {
     "t": [
      "ATX"
@@ -40092,16 +40327,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 31
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 291,
-     "y": 26,
+     "x": 278,
+     "y": 46,
      "from": "t",
      "inw": [
       0,
@@ -40126,9 +40361,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 360,
+     "x": 42,
+     "y": 3,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40143,14 +40378,15 @@
      ],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 170
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 38,
      "w": 25,
      "from": "t",
      "inw": [
@@ -40163,14 +40399,15 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 157
     },
     {
      "id": "bottom",
      "label": "Bottom (under the shroud)",
      "ax": "h",
      "x": 250,
-     "y": 442,
+     "y": 434,
      "w": 150,
      "h": 25,
      "from": "f",
@@ -40224,8 +40461,10 @@
     "cn": "angle",
     "ref": "maker product page photos"
    },
-   "tz": 39,
-   "sx": 396
+   "tz": 34,
+   "sx": 396,
+   "ft": 10,
+   "sh": 349
   },
   "image": "/parts/maker/case-hyte-y40.webp"
  },
@@ -40254,7 +40493,7 @@
     }
    ],
    "noFlat": 1,
-   "cc": 180,
+   "cc": 183,
    "psu": {
     "t": [
      "ATX"
@@ -40264,16 +40503,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 31
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 291,
-     "y": 26,
+     "x": 278,
+     "y": 46,
      "from": "t",
      "inw": [
       0,
@@ -40298,9 +40537,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 360,
+     "x": 42,
+     "y": 3,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40315,14 +40554,15 @@
      ],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 170
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 38,
      "w": 25,
      "from": "t",
      "inw": [
@@ -40335,14 +40575,15 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 157
     },
     {
      "id": "bottom",
      "label": "Bottom (under the shroud)",
      "ax": "h",
      "x": 250,
-     "y": 442,
+     "y": 434,
      "w": 150,
      "h": 25,
      "from": "f",
@@ -40396,8 +40637,10 @@
     "cn": "angle",
     "ref": "maker product page photos"
    },
-   "tz": 39,
-   "sx": 396
+   "tz": 34,
+   "sx": 396,
+   "ft": 10,
+   "sh": 349
   },
   "image": "/parts/maker/case-hyte-y40-snow-white.webp"
  },
@@ -40426,7 +40669,7 @@
     }
    ],
    "noFlat": 1,
-   "cc": 180,
+   "cc": 183,
    "psu": {
     "t": [
      "ATX"
@@ -40436,16 +40679,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 31
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 291,
-     "y": 26,
+     "x": 278,
+     "y": 46,
      "from": "t",
      "inw": [
       0,
@@ -40470,9 +40713,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 360,
+     "x": 42,
+     "y": 3,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40487,14 +40730,15 @@
      ],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 170
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 38,
      "w": 25,
      "from": "t",
      "inw": [
@@ -40507,14 +40751,15 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 157
     },
     {
      "id": "bottom",
      "label": "Bottom (under the shroud)",
      "ax": "h",
      "x": 250,
-     "y": 442,
+     "y": 434,
      "w": 150,
      "h": 25,
      "from": "f",
@@ -40568,8 +40813,10 @@
     "cn": "angle",
     "ref": "maker product page photos"
    },
-   "tz": 39,
-   "sx": 396
+   "tz": 34,
+   "sx": 396,
+   "ft": 10,
+   "sh": 349
   },
   "image": "/parts/maker/case-hyte-y40-red.webp"
  },
@@ -40604,16 +40851,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 82
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 349,
-     "y": 26,
+     "x": 318,
+     "y": 65,
      "from": "t",
      "inw": [
       0,
@@ -40633,9 +40880,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 411,
+     "x": 35,
+     "y": 3,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40651,14 +40898,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 222
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -40673,15 +40921,16 @@
      "rad": [
       120,
       140
-     ]
+     ],
+     "cz": 246
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 469,
-     "w": 411,
+     "x": 35,
+     "y": 442,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40697,7 +40946,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 222
     }
    ],
    "stock": [],
@@ -40734,7 +40984,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 26,
+   "tz": 108
   },
   "image": "/parts/maker/case-corsair-6500x.webp"
  },
@@ -40768,16 +41020,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 82
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 349,
-     "y": 26,
+     "x": 318,
+     "y": 65,
      "from": "t",
      "inw": [
       0,
@@ -40797,9 +41049,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 411,
+     "x": 35,
+     "y": 3,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40815,14 +41067,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 222
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -40837,15 +41090,16 @@
      "rad": [
       120,
       140
-     ]
+     ],
+     "cz": 246
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 469,
-     "w": 411,
+     "x": 35,
+     "y": 442,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40861,7 +41115,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 222
     }
    ],
    "stock": [],
@@ -40898,7 +41153,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 26,
+   "tz": 108
   },
   "image": "/parts/maker/case-corsair-6500x-white.webp"
  },
@@ -40934,7 +41191,7 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
+    "x": 62,
     "y": 180
    },
    "zones": [
@@ -40942,7 +41199,7 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 400,
+     "x": 371,
      "y": 50,
      "from": "t",
      "inw": [
@@ -40967,9 +41224,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 462,
+     "x": 70,
+     "y": 8,
+     "w": 440,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40991,8 +41248,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 50,
+     "y": 43,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41005,15 +41262,22 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "at": {
+      "120": [
+       43,
+       175
+      ]
+     },
+     "cz": 174
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 559,
-     "w": 462,
+     "x": 75,
+     "y": 501,
+     "w": 430,
      "h": 25,
      "from": "f",
      "inw": [
@@ -41030,7 +41294,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 176
     }
    ],
    "stock": [],
@@ -41067,7 +41332,10 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 18,
+   "tz": 52,
+   "rx": 48
   },
   "image": "/parts/maker/case-phanteks-nv7.webp"
  },
@@ -41102,7 +41370,7 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
+    "x": 62,
     "y": 180
    },
    "zones": [
@@ -41110,7 +41378,7 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 400,
+     "x": 371,
      "y": 50,
      "from": "t",
      "inw": [
@@ -41135,9 +41403,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 462,
+     "x": 70,
+     "y": 8,
+     "w": 440,
      "h": 25,
      "from": "f",
      "inw": [
@@ -41159,8 +41427,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 50,
+     "y": 43,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41173,15 +41441,22 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "at": {
+      "120": [
+       43,
+       175
+      ]
+     },
+     "cz": 174
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 559,
-     "w": 462,
+     "x": 75,
+     "y": 501,
+     "w": 430,
      "h": 25,
      "from": "f",
      "inw": [
@@ -41198,7 +41473,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 176
     }
    ],
    "stock": [],
@@ -41235,7 +41511,10 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 18,
+   "tz": 52,
+   "rx": 48
   },
   "image": "/parts/maker/case-phanteks-nv7-white.webp"
  },
@@ -43868,16 +44147,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 77
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 318,
-     "y": 26,
+     "x": 285,
+     "y": 31,
      "from": "t",
      "inw": [
       0,
@@ -43897,9 +44176,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 30,
+     "y": 3,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -43915,14 +44194,15 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 205
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 88,
      "w": 25,
      "from": "t",
      "inw": [
@@ -43935,15 +44215,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 227
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 428,
-     "w": 380,
+     "x": 30,
+     "y": 408,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -43959,7 +44240,8 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 205
     }
    ],
    "stock": [
@@ -44008,7 +44290,9 @@
     "cn": "pano",
     "ref": "maker product page photos",
     "led": "base"
-   }
+   },
+   "ft": 19,
+   "tz": 101
   },
   "image": "/parts/icecat/case-be-quiet-light-base-600-lx.webp"
  },
@@ -44041,16 +44325,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 77
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 318,
-     "y": 26,
+     "x": 285,
+     "y": 31,
      "from": "t",
      "inw": [
       0,
@@ -44070,9 +44354,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 30,
+     "y": 3,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44088,14 +44372,15 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 205
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 88,
      "w": 25,
      "from": "t",
      "inw": [
@@ -44108,15 +44393,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 227
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 428,
-     "w": 380,
+     "x": 30,
+     "y": 408,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44132,7 +44418,8 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 205
     }
    ],
    "stock": [
@@ -44181,7 +44468,9 @@
     "cn": "pano",
     "ref": "maker product page photos",
     "led": "base"
-   }
+   },
+   "ft": 19,
+   "tz": 101
   },
   "image": "/parts/maker/case-be-quiet-light-base-600-lx-white.webp"
  },
@@ -44215,7 +44504,7 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
+    "x": 59,
     "y": 96
    },
    "zones": [
@@ -44223,9 +44512,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 384,
+     "x": 64,
+     "y": 14,
+     "w": 368,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44238,13 +44527,14 @@
      },
      "rad": [
       360
-     ]
+     ],
+     "cz": 118
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
+     "x": 47,
      "y": 110,
      "w": 25,
      "from": "t",
@@ -44256,15 +44546,16 @@
      "opts": {
       "120": 1
      },
-     "rad": []
+     "rad": [],
+     "cz": 153
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 397,
-     "w": 384,
+     "x": 64,
+     "y": 396,
+     "w": 364,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44275,7 +44566,8 @@
      "opts": {
       "120": 3
      },
-     "rad": []
+     "rad": [],
+     "cz": 118
     }
    ],
    "stock": [],
@@ -44314,7 +44606,10 @@
     "ref": "PC Gamer review: glass on three sides, fans hidden under the top"
    },
    "tz": 34,
-   "sh": 422
+   "sh": 422,
+   "ft": 36,
+   "rx": 45,
+   "sx": 430
   },
   "image": "/parts/maker/case-phanteks-evolv-x2.webp"
  },
@@ -44347,7 +44642,7 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
+    "x": 59,
     "y": 96
    },
    "zones": [
@@ -44355,9 +44650,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 384,
+     "x": 64,
+     "y": 14,
+     "w": 368,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44370,13 +44665,14 @@
      },
      "rad": [
       360
-     ]
+     ],
+     "cz": 118
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
+     "x": 47,
      "y": 110,
      "w": 25,
      "from": "t",
@@ -44388,15 +44684,16 @@
      "opts": {
       "120": 1
      },
-     "rad": []
+     "rad": [],
+     "cz": 153
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 397,
-     "w": 384,
+     "x": 64,
+     "y": 396,
+     "w": 364,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44407,7 +44704,8 @@
      "opts": {
       "120": 3
      },
-     "rad": []
+     "rad": [],
+     "cz": 118
     }
    ],
    "stock": [],
@@ -44446,7 +44744,10 @@
     "ref": "PC Gamer review: glass on three sides, fans hidden under the top"
    },
    "tz": 34,
-   "sh": 422
+   "sh": 422,
+   "ft": 36,
+   "rx": 45,
+   "sx": 430
   },
   "image": "/parts/maker/case-phanteks-evolv-x2-white.webp"
  },
@@ -44810,16 +45111,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 60
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 323,
-     "y": 26,
+     "x": 280,
+     "y": 80,
      "from": "t",
      "inw": [
       0,
@@ -44841,9 +45142,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 405,
+     "x": 30,
+     "y": 3,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44861,14 +45162,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 212
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 60,
      "w": 25,
      "from": "t",
      "inw": [
@@ -44881,15 +45183,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 232
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 415,
-     "w": 405,
+     "x": 30,
+     "y": 400,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44901,7 +45204,8 @@
       "120": 3,
       "140": 2
      },
-     "rad": []
+     "rad": [],
+     "cz": 195
     }
    ],
    "stock": [
@@ -44941,7 +45245,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 14,
+   "tz": 100
   },
   "image": "/parts/maker/case-montech-king-65-pro.webp"
  },
@@ -44974,16 +45280,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 60
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 323,
-     "y": 26,
+     "x": 280,
+     "y": 80,
      "from": "t",
      "inw": [
       0,
@@ -45005,9 +45311,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 405,
+     "x": 30,
+     "y": 3,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -45025,14 +45331,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 212
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 60,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45045,15 +45352,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 232
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 415,
-     "w": 405,
+     "x": 30,
+     "y": 400,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -45065,7 +45373,8 @@
       "120": 3,
       "140": 2
      },
-     "rad": []
+     "rad": [],
+     "cz": 195
     }
    ],
    "stock": [
@@ -45105,7 +45414,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 14,
+   "tz": 100
   },
   "image": "/parts/maker/case-montech-king-65-pro-white.webp"
  },
@@ -45459,9 +45770,9 @@
   "samplePriceCents": null,
   "makerUrl": "https://www.windowscentral.com/lian-li-lancool-205-mesh-review",
   "specs": {
-   "D": 485,
+   "D": 415,
    "W": 205,
-   "H": 415,
+   "H": 485,
    "ff": [
     "ATX",
     "mATX",
@@ -45478,16 +45789,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 63
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 458,
-     "y": 26,
+     "x": 363,
+     "y": 73,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45510,9 +45821,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 415,
+     "x": 30,
+     "y": 3,
+     "w": 325,
      "h": 25,
      "from": "f",
      "inw": [
@@ -45529,14 +45840,15 @@
       140,
       240,
       280
-     ]
+     ],
+     "cz": 133
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 75,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45549,7 +45861,8 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 133
     }
    ],
    "stock": [
@@ -45587,7 +45900,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 17,
+   "tz": 17,
+   "sh": 372,
+   "sx": 330
   },
   "image": "/parts/maker/case-lian-li-lancool-205-mesh.webp"
  },
@@ -45600,9 +45917,9 @@
   "samplePriceCents": null,
   "makerUrl": "https://www.windowscentral.com/lian-li-lancool-205-mesh-review",
   "specs": {
-   "D": 485,
+   "D": 415,
    "W": 205,
-   "H": 415,
+   "H": 485,
    "ff": [
     "ATX",
     "mATX",
@@ -45619,16 +45936,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 63
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 458,
-     "y": 26,
+     "x": 363,
+     "y": 73,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45651,9 +45968,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 415,
+     "x": 30,
+     "y": 3,
+     "w": 325,
      "h": 25,
      "from": "f",
      "inw": [
@@ -45670,14 +45987,15 @@
       140,
       240,
       280
-     ]
+     ],
+     "cz": 133
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 75,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45690,7 +46008,8 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 133
     }
    ],
    "stock": [
@@ -45728,7 +46047,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 17,
+   "tz": 17,
+   "sh": 372,
+   "sx": 330
   },
   "image": "/parts/maker/case-lian-li-lancool-205-mesh-white.webp"
  },
@@ -46073,16 +46396,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 60
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 472,
-     "y": 26,
+     "x": 421,
+     "y": 62,
      "w": 25,
      "from": "t",
      "inw": [
@@ -46100,15 +46423,22 @@
       240,
       280,
       360
-     ]
+     ],
+     "at": {
+      "120": [
+       62,
+       195,
+       328
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 429,
+     "x": 22,
+     "y": 4,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -46126,14 +46456,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 143
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 70,
      "w": 25,
      "from": "t",
      "inw": [
@@ -46146,7 +46477,8 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 140
     }
    ],
    "stock": [
@@ -46181,7 +46513,11 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "fold": 1
-   }
+   },
+   "ft": 20,
+   "tz": 19,
+   "sh": 368,
+   "sx": 380
   },
   "image": "/parts/maker/case-cooler-master-td500-mesh-v2.webp"
  },
@@ -46214,16 +46550,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 60
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 472,
-     "y": 26,
+     "x": 421,
+     "y": 62,
      "w": 25,
      "from": "t",
      "inw": [
@@ -46241,15 +46577,22 @@
       240,
       280,
       360
-     ]
+     ],
+     "at": {
+      "120": [
+       62,
+       195,
+       328
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 429,
+     "x": 22,
+     "y": 4,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -46267,14 +46610,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 143
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 70,
      "w": 25,
      "from": "t",
      "inw": [
@@ -46287,7 +46631,8 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 140
     }
    ],
    "stock": [
@@ -46322,7 +46667,11 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "fold": 1
-   }
+   },
+   "ft": 20,
+   "tz": 19,
+   "sh": 368,
+   "sx": 380
   },
   "image": "/parts/maker/case-cooler-master-td500-mesh-v2-white.webp"
  },
