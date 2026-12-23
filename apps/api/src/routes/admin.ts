@@ -96,7 +96,7 @@ export const specSchemas = {
   mobo: z.object({
     ff, sk: z.string().min(1), mem: z.string().min(1), ram: z.number().int().min(1).max(8),
     chipset: z.string().min(1).max(10).optional(), m2: z.number().int().min(0).max(10).optional(), wifi: flag.optional(),
-    pcie: z.number().int().min(1).max(7).optional(), sd: z.number().min(60).max(160).optional(), notes,
+    pcie: z.number().int().min(1).max(7).optional(), sd: z.number().min(60).max(160).optional(), dim: z.tuple([num(150, 340), num(150, 340)]).optional(), notes,
     look: z.object({ pcb: z.enum(['black', 'white']), hs: z.enum(['black', 'grey', 'silver', 'white']) }).optional(),
   }),
   cpu: z.object({

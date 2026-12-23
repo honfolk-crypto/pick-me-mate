@@ -1,64 +1,49 @@
 # Motherboard looks
 
-The 3D view draws every motherboard in its line's own look instead of a black slab with three boxes. Every catalogue
-board (143) is covered by one of 35 looks.
+Every catalogue board (145) is drawn from its own measurements and wears its own photo: covers, sockets, slots, plugs,
+headers, chokes and capacitors sit where they are on the real board, in their real outline.
 
-- Models: `apps/web/src/lib/moboStyles.ts`. Which line each board belongs to, what each look has, and each board's
-  slots: `apps/web/src/lib/moboLookList.ts` (matched on brand and name, so a new board in a known line gets its look).
-- Test: `apps/web/src/lib/moboStyles.test.ts` (every board has a look, slots sit at real positions with the first x16
-  where the graphics card goes, and every board stays inside its own outline and under the I/O shield's height).
+- **Layouts:** `apps/web/src/lib/moboLayouts.json`, one line per board, explained in `moboLayout.ts`. Millimetres from
+  the board's top rear corner: x from the rear I/O edge, y down.
+- **Model:** `apps/web/src/lib/moboTraced.ts`. Each part is extruded in its outline to its height. What faces the
+  camera wears the photo; the sides are plain, in a colour read from the photo near the cover's edge. A tall part's
+  picture is spread or leaning in the photo, and the model takes that back out (`k`, `cam`, `shift`).
+- **Photos:** `apps/web/public/boards/<board>.webp`, 4 px per mm with 8 mm of room round the board (`boardPhotos.ts`
+  loads one when its board is shown; until then the shapes show in plain colours).
+- **Rear ports:** `ports` in the layout, drawn in the case's I/O opening by `ioShield` in `caseParts.ts`.
+- **Lights:** only the areas marked `light` in the layout, which glow in the build's RGB colour.
+- **Test:** `moboTraced.test.ts` (every board has a layout and a photo, its socket sits between the I/O and the memory,
+  its first x16 slot matches the catalogue's `pcie`, and nothing leaves the outline or stands over the I/O opening).
 
-## What every board gets
+`moboStyles.ts` and `moboLookList.ts` are the older look, one per product line. They are used only for a board with
+no layout yet, so a new catalogue board still gets drawn.
 
-- Circuit board with faint traces and silkscreen, plated mounting holes with standoff screws.
-- CPU socket: AM5 and Intel boards get the steel load plate with its window, lever and hinge, the pin field (or the
-  CPU's lid when a CPU is picked); AM4 gets the cream PGA socket, lever and the black cooler retention brackets.
-- VRM: grey chokes along the top and down the side of the socket, solid capacitors, and the line's heatsinks
-  (finned, solid block or bare).
-- Rear I/O: a tall shroud, a low cover, or bare port stacks and audio jacks on budget boards.
-- CPU power: one 8-pin plug, two on boards built for overclocking.
-- Expansion slots in their real sizes (x16 89 mm, x4 39 mm, x1 25 mm), with metal armour where the line has it and
-  the x16 retention clip.
-- M.2: the first slot between the socket and the graphics slot, the rest in the gaps between slots. Shields, a big
-  lower plate, a stacked Mini-ITX heatsink, or bare slots. A picked M.2 drive shows in the first slot when it isn't
-  under a shield.
-- Chipset cover, CMOS battery, SATA ports (count from the spec page) at the right edge, 24-pin, USB 3 and USB-C
-  headers, debug lights, fan headers, the row of headers along the bottom edge, and the audio codec and gold audio
-  capacitors.
-- Lights only where the line has them (I/O shroud panel, strip or logo; chipset strip). Q-code display and
-  power button on high-end boards.
+## Adding a board
 
-## Sources
+1. Find the maker's straight-on photo, straighten it so the board's edges are square, and save it at 4 px per mm with
+   8 mm of room round the board as `photos/<board>/top.jpg`.
+2. Trace it into `boards/<board>.json` in the same folder (field list: the README in the project files folder
+   `motherboard-research/`).
+3. Run `python3 tools/boards/layouts.py <folder>`. It writes the layout, the webp, and the board's `pcie`, `sd` and `dim` in
+   `parts.json`. A webp that exists already is kept; delete it to make it again.
 
-Looks come from the maker product photos already in `apps/web/public/parts/` (105 of 143 boards have one). Boards
-without a photo take their line's look. Slot sizes and SATA counts were read from each board's maker spec page (the
-page in `makerUrl`) for 108 boards; the other 35 use their size's usual slots until their page is read.
+## Where the numbers come from
 
-| Look | Lines | Checked from photos |
-| --- | --- | --- |
-| `msi-tomahawk`, `-neon`, `-rgb` | MAG Tomahawk (neon marks on X870/B850/Z890/B860, RGB on B550/X570S) | Black covers, grey panels, tall shroud joined to the VRM sink, big lower plate |
-| `msi-mortar`, `-neon`, `-b550` | MAG Mortar | Same as Tomahawk; B550M with a silver I/O cover |
-| `msi-pro`, `msi-pro-basic`, `msi-pro-silver` | PRO | Black finned (older), budget bare boards, brushed silver (B840 to Z890) |
-| `msi-gaming-plus`, `-white` | Gaming Plus | Black and grey (B650); white with cyan print (B850, B760M) |
-| `msi-carbon`, `msi-meg`, `msi-godlike` | MPG Carbon, MEG Ace, Godlike | Lit dragon or dashboard on the shroud, gold lines on MEG |
-| `msi-edge` | MPG Edge ITX | White and silver |
-| `rog-strix`, `-white`, `-itx`, `rog-hero` | ROG Strix, Strix -A/-G, Strix -I, Crosshair/Maximus Hero | Lit shroud panel, big STRIX plate, white editions |
-| `asus-tuf`, `-b550` | TUF Gaming | Dark grey, TUF marks; yellow stripes on B550 |
-| `asus-prime`, `-white` | Prime | Dark with white stripes (B550M, B650M); white and silver (newer) |
-| `aorus-elite`, `-master`, `-white`, `-itx` | AORUS | Black with grey fins and lit strip; Master/Pro bigger plates; white Pro X and ICE |
-| `gb-gaming-x`, `-white`, `gb-eagle`, `gb-ds3h` | Gigabyte GAMING X, EAGLE, DS3H | Grey (white on B860M), silver with cyan, small grey sinks |
-| `asrock-steel-legend`, `-pro-rs`, `-taichi`, `-basic` | ASRock | White with camo, black with silver stripes, bronze Taichi, budget bare |
+- **Outlines and positions:** measured on the photos, scaled by the board's edges and checked against the ATX
+  mounting holes. Straight-on photos are good to about 1 mm.
+- **The first slot position** is 162.5 mm below the board's top edge on every size, Mini-ITX too (161 to 164 mm across the
+  boards), so `SLOT1_MM` is that. `sd`, the socket to slot distance, is from the same photo; a reviewer's figure
+  stays where the two agree within 1.6 mm.
+- **Smaller boards** (`dim`): some budget microATX boards are narrower than 244 mm, and the X870E Taichi is 267 mm wide.
+- **Photos:** nearly all from Open Icecat, the same source as the site's part pictures (`docs/PICTURES.md`); the rest
+  from the maker's product page.
 
 ## Best guesses (flagged)
 
-- **Heights:** makers don't publish heatsink heights. Shrouds are drawn 26 to 40 mm, VRM sinks 14 to 30 mm, M.2
-  shields 8 mm, chipset covers 10 to 11 mm. Nothing stands over 44 mm (the I/O shield opening).
-- **Slot positions:** spec pages give sizes and counts but list slots by where their lanes come from, not top to
-  bottom. The first x16 sits at the catalogue's `pcie` position (1 if not checked); further x16 slots are spaced for
-  a thick card and short slots fill the gaps. Reading each board's layout picture would make these exact.
-- **Spec pages read automatically:** sizes were read by a tool from the maker page. A few look high (some MSI PRO
-  boards list five x16 slots) and should be spot-checked.
-- **Positions of the small parts** (headers, SATA, audio, battery, mounting holes) are the usual places, not each
-  board's own.
-- Text on the covers is the line name only; maker logos are left out.
-- A top-down cooler (e.g. NH-L9a) sits its fins on top of tall VRM heatsinks rather than through them.
+- **Heights.** Makers don't publish how tall heatsinks and covers are. They were judged from side photos and from how far
+  each part leans in its picture. Nothing is drawn over 43.8 mm, the height of the case's I/O opening.
+- **ASRock boards (18)** have no straight-on photo. Theirs are angled product photos flattened by the mounting holes, with plugs
+  and headers from the layout drawing in each manual: allow 2 to 4 mm.
+- **AORUS B860 Elite WiFi7 ICE and B860M Elite WiFi6E** are measured from angled photos too.
+- **B850M DS3H ICE, Z890 Eagle WiFi7 Plus and PRO B760M-A DDR4 II** borrow their socket, slots and headers from a sister board.
+- The sides of covers are plain: a photo from above doesn't show them.
