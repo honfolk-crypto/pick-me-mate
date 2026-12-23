@@ -12,5 +12,13 @@
   "licence": "CC0",
   "page": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_9_5900X_by_BugWarp_02.jpg",
   "shows": "Ryzen 9 5900X"
+ },
+ "sapphire-pulse-rx-9070-xt.webp": {
+  "file": "File:Sapphire Pulse Radeon RX 9070 XT - Lüfter 1.jpg",
+  "author": "Chaddy",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sapphire_Pulse_Radeon_RX_9070_XT_-_L%C3%BCfter_1.jpg",
+  "shows": "Sapphire Pulse Radeon RX 9070 XT",
+  "changes": "made smaller"
  }
 }

@@ -49,7 +49,7 @@ function store(d: Draft) {
   try {
     const data = toBuildData(d.state);
     if (!hasParts(data)) {
-      // An empty builder (after "Clear all parts") leaves nothing to come back to.
+      // An empty builder (after "New build") leaves nothing to come back to.
       if (lastSig !== 'empty') localStorage.removeItem(KEY);
       lastSig = 'empty';
       return;

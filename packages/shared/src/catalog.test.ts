@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, itemColour, MAX_SLOTS, screenFaceMm, type FormFactor, type Part } from './index';
 
@@ -271,5 +271,24 @@ describe('parts.json', () => {
       .filter((p) => !boards.some((b) => (p.category === 'cpu' ? b.specs.sk === p.specs.sk : b.specs.mem === p.specs.mem)))
       .map((p) => p.slug);
     expect(lonely).toEqual([]);
+  });
+});
+
+describe('part pictures', () => {
+  const COLOURS = /(white|black|red|blue|pink|silver|grey|taro|strawberry|blueberry|snow)/g;
+  const colours = (slug: string) => [...new Set(slug.match(COLOURS) ?? [])].sort().join(' ');
+  const radiator = (slug: string) => slug.match(/(?<!\d)(120|140|240|280|360|420)(?!\d)/)?.[1] ?? '';
+
+  it('points at a picture file that exists', () => {
+    expect(parts.filter((p) => p.image && !existsSync(new URL(`../../../apps/web/public${p.image}`, import.meta.url))).map((p) => p.slug)).toEqual([]);
+  });
+
+  it("never borrows a case, cooler or fan picture from another colour or radiator size", () => {
+    const wrong = parts.filter((p) => {
+      const from = p.image?.match(/^\/parts\/maker\/((?:case|cool|fan)-.+)\.\w+$/)?.[1];
+      if (!from || from === p.slug) return false;
+      return colours(from) !== colours(p.slug) || (p.category === 'cool' && radiator(from) !== radiator(p.slug));
+    });
+    expect(wrong.map((p) => `${p.slug} <- ${p.image}`)).toEqual([]);
   });
 });
