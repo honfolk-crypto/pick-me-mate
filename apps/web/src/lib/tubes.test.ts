@@ -40,9 +40,10 @@ const AVOID = ['gpu', 'ram', 'fans', 'psu', 'shroud'];
 const FITTING = 45;
 /**
  * Tube ends that have no clear way in the real case either, so the builder would pick the other end: in the A3-mATX
- * the front-top corner holds the power supply.
+ * the front-top corner holds the power supply; in the CH780 the card only mounts upright at the rear, 8 mm over the
+ * bottom radiator, so it covers the rear end tank.
  */
-const TIGHT = ['case-lian-li-a3-matx top front'];
+const TIGHT = ['case-lian-li-a3-matx top front', 'case-deepcool-ch780 bottom rear'];
 
 describe('3D view: AIO tubes', () => {
   it('route around the other parts from the radiator to the pump', () => {

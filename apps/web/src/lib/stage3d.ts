@@ -34,7 +34,7 @@ const TONE = /* glsl */ `vec3 CustomToneMapping( vec3 color ) {
 THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', TONE);
 
 /** How bright the picture is drawn. The colours are chosen so a part comes out the colour its maker sells it in. */
-export const EXPOSURE = 1;
+const EXPOSURE = 1;
 
 /**
  * The studio that metal, paint and glass reflect: a dark room with a big soft light overhead, a tall strip light either

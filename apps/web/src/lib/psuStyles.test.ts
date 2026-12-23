@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { Part, PsuSpecs } from '@pcbuilder/shared';
-import { psuLookFor } from './psuLookList';
+import { isMeasured, psuLookFor } from './psuLookList';
 import { styledPsu } from './psuStyles';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
@@ -17,7 +17,7 @@ describe('power supply looks', () => {
         const h = atx ? 86 : 64;
         const w = atx ? 150 : 125;
         const lm = new THREE.MeshStandardMaterial();
-        const g = styledPsu({ look: psuLookFor(p), len: p.specs.len, h, w, modular: p.specs.mod !== 'None', glassAtZ0 }, { geo: (x) => x, mat: (q) => new THREE.MeshStandardMaterial(q), light: () => lm });
+        const g = styledPsu({ look: psuLookFor(p), len: p.specs.len, h, w, modular: p.specs.mod !== 'None', watts: p.specs.w, glassAtZ0 }, { geo: (x) => x, own: (x) => x, tex: (x) => x, mat: (q) => new THREE.MeshStandardMaterial(q), light: () => lm });
         const b = new THREE.Box3().setFromObject(g);
         const tag = `${p.brand} ${p.name}`;
         expect(b.min.x, tag).toBeGreaterThanOrEqual(-1.5);
@@ -36,6 +36,12 @@ describe('power supply looks', () => {
     expect(look(/Edge Gold 850/)).toBe('edge');
     expect(look(/ROG Strix 1000W/)).toBe('rog-aura');
     expect(look(/Leadex III Gold 850W White/)).toBe('white');
-    expect(look(/RM850e/)).toBeNull();
+  });
+
+  it('gives every other unit its own measured look, twenty-seven designs in all', () => {
+    const looks = psus.map((p) => psuLookFor(p));
+    for (const [i, p] of psus.entries()) expect(looks[i], `${p.brand} ${p.name}`).not.toBeNull();
+    expect(new Set(looks.filter(isMeasured)).size).toBe(27);
+    expect(looks.filter(isMeasured)).toHaveLength(50);
   });
 });

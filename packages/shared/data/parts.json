@@ -2917,16 +2917,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 17,
+    "y": 29
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 454,
-     "y": 26,
+     "x": 426,
+     "y": 20,
      "w": 25,
      "from": "t",
      "inw": [
@@ -2937,15 +2937,16 @@
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 108
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 411,
+     "x": 28,
+     "y": 5,
+     "w": 385,
      "h": 25,
      "from": "f",
      "inw": [
@@ -2964,14 +2965,15 @@
      },
      "rn": {
       "360": "Fractal: with RAM up to 47 mm tall, a top radiator can be up to 121 mm wide and 407 mm long"
-     }
+     },
+     "cz": 140
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 17,
+     "y": 46,
      "w": 25,
      "from": "t",
      "inw": [
@@ -2984,7 +2986,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     }
    ],
    "stock": [
@@ -3016,7 +3019,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 24,
+   "ft": 25,
+   "rx": 15,
+   "sh": 338
   },
   "image": "/parts/maker/case-fractal-design-pop-2-air.webp"
  },
@@ -3049,16 +3056,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 17,
+    "y": 29
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 454,
-     "y": 26,
+     "x": 426,
+     "y": 20,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3069,15 +3076,16 @@
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 108
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 411,
+     "x": 28,
+     "y": 5,
+     "w": 385,
      "h": 25,
      "from": "f",
      "inw": [
@@ -3096,14 +3104,15 @@
      },
      "rn": {
       "360": "Fractal: with RAM up to 47 mm tall, a top radiator can be up to 121 mm wide and 407 mm long"
-     }
+     },
+     "cz": 140
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 17,
+     "y": 46,
      "w": 25,
      "from": "t",
      "inw": [
@@ -3116,7 +3125,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     }
    ],
    "stock": [
@@ -3148,7 +3158,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 24,
+   "ft": 25,
+   "rx": 15,
+   "sh": 338
   },
   "image": "/parts/maker/case-fractal-design-pop-2-air-white.webp"
  },
@@ -5234,7 +5248,8 @@
     ],
     "len": 210,
     "sfx": 1,
-    "pos": "right-hand chamber, behind the motherboard tray"
+    "pos": "right-hand chamber, behind the motherboard tray",
+    "y": 114
    },
    "lay": "dual",
    "bd": {
@@ -5404,7 +5419,8 @@
     ],
     "len": 210,
     "sfx": 1,
-    "pos": "right-hand chamber, behind the motherboard tray"
+    "pos": "right-hand chamber, behind the motherboard tray",
+    "y": 114
    },
    "lay": "dual",
    "bd": {
@@ -5578,16 +5594,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 10,
+    "y": 42
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 460,
-     "y": 26,
+     "x": 402,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -5610,9 +5626,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 417,
+     "x": 40,
+     "y": 6,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -5629,14 +5645,15 @@
       "120": 3,
       "140": 2,
       "160": 2
-     }
+     },
+     "cz": 147
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 55,
      "w": 25,
      "from": "t",
      "inw": [
@@ -5650,15 +5667,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 161
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 368,
-     "w": 357,
+     "x": 25,
+     "y": 332,
+     "w": 245,
      "h": 25,
      "from": "f",
      "inw": [
@@ -5675,8 +5693,8 @@
      "id": "sidepanel",
      "label": "Side (behind the motherboard tray)",
      "ax": "fv",
-     "x": 317,
-     "y": 60,
+     "x": 277,
+     "y": 57,
      "from": "t",
      "inw": [
       0,
@@ -5728,7 +5746,10 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    },
-   "tz": 48
+   "tz": 36,
+   "ft": 26,
+   "sh": 358,
+   "sx": 270
   },
   "image": "/parts/maker/case-corsair-frame-4000d.webp"
  },
@@ -5762,16 +5783,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 10,
+    "y": 42
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 460,
-     "y": 26,
+     "x": 402,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -5794,9 +5815,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 417,
+     "x": 40,
+     "y": 6,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -5813,14 +5834,15 @@
       "120": 3,
       "140": 2,
       "160": 2
-     }
+     },
+     "cz": 147
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 55,
      "w": 25,
      "from": "t",
      "inw": [
@@ -5834,15 +5856,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 161
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 368,
-     "w": 357,
+     "x": 25,
+     "y": 332,
+     "w": 245,
      "h": 25,
      "from": "f",
      "inw": [
@@ -5859,8 +5882,8 @@
      "id": "sidepanel",
      "label": "Side (behind the motherboard tray)",
      "ax": "fv",
-     "x": 317,
-     "y": 60,
+     "x": 277,
+     "y": 57,
      "from": "t",
      "inw": [
       0,
@@ -5912,7 +5935,10 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    },
-   "tz": 48
+   "tz": 36,
+   "ft": 26,
+   "sh": 358,
+   "sx": 270
   },
   "image": "/parts/maker/case-corsair-frame-4000d-white.webp"
  },
@@ -8826,7 +8852,8 @@
     ],
     "len": 185,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 230
    },
    "lay": "dual",
    "bd": {
@@ -8994,7 +9021,8 @@
     ],
     "len": 185,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 230
    },
    "lay": "dual",
    "bd": {
@@ -9162,7 +9190,8 @@
     ],
     "len": 185,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 230
    },
    "lay": "dual",
    "bd": {
@@ -9697,16 +9726,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 27,
+    "y": 45
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 397,
-     "y": 26,
+     "x": 352,
+     "y": 40,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9724,15 +9753,22 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "140": [
+       52,
+       192
+      ]
+     },
+     "cz": 105
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 354,
+     "x": 30,
+     "y": 8,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9747,14 +9783,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 132
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 53,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9767,15 +9804,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 357,
-     "w": 294,
+     "x": 200,
+     "y": 424,
+     "w": 130,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9788,7 +9826,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 108
     }
    ],
    "stock": [
@@ -9825,7 +9864,12 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "fold": 1
-   }
+   },
+   "tz": 17,
+   "ft": 23,
+   "rx": 12,
+   "sh": 350,
+   "sx": 196
   },
   "image": "/parts/maker/case-fractal-design-meshify-2-compact.webp"
  },
@@ -9858,16 +9902,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 27,
+    "y": 45
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 397,
-     "y": 26,
+     "x": 352,
+     "y": 40,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9885,15 +9929,22 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "140": [
+       52,
+       192
+      ]
+     },
+     "cz": 105
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 354,
+     "x": 30,
+     "y": 8,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9908,14 +9959,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 132
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 53,
      "w": 25,
      "from": "t",
      "inw": [
@@ -9928,15 +9980,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 357,
-     "w": 294,
+     "x": 200,
+     "y": 424,
+     "w": 130,
      "h": 25,
      "from": "f",
      "inw": [
@@ -9949,7 +10002,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 108
     }
    ],
    "stock": [
@@ -9986,7 +10040,12 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "fold": 1
-   }
+   },
+   "tz": 17,
+   "ft": 23,
+   "rx": 12,
+   "sh": 350,
+   "sx": 196
   }
  },
  {
@@ -10326,20 +10385,21 @@
     ],
     "len": 240,
     "sfx": 1,
-    "pos": "right-hand chamber, mounted at the top"
+    "pos": "right-hand chamber, mounted at the top",
+    "y": 82
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 12,
+    "y": 65
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 317,
-     "y": 26,
+     "x": 306,
+     "y": 16,
      "from": "t",
      "inw": [
       0,
@@ -10362,9 +10422,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 399,
+     "x": 40,
+     "y": 7,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10382,14 +10442,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 169
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 63,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10402,15 +10463,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 215
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 373,
-     "w": 399,
+     "x": 37,
+     "y": 354,
+     "w": 366,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10425,7 +10487,8 @@
      ],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 198
     }
    ],
    "stock": [
@@ -10468,7 +10531,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 17,
+   "tz": 99
   },
   "image": "/parts/maker/case-antec-c5-argb.webp"
  },
@@ -10497,20 +10562,21 @@
     ],
     "len": 240,
     "sfx": 1,
-    "pos": "right-hand chamber, mounted at the top"
+    "pos": "right-hand chamber, mounted at the top",
+    "y": 82
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 12,
+    "y": 65
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 317,
-     "y": 26,
+     "x": 306,
+     "y": 16,
      "from": "t",
      "inw": [
       0,
@@ -10533,9 +10599,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 399,
+     "x": 40,
+     "y": 7,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10553,14 +10619,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 169
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 63,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10573,15 +10640,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 215
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 373,
-     "w": 399,
+     "x": 37,
+     "y": 354,
+     "w": 366,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10596,7 +10664,8 @@
      ],
      "opts": {
       "120": 3
-     }
+     },
+     "cz": 198
     }
    ],
    "stock": [
@@ -10639,7 +10708,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 17,
+   "tz": 99
   },
   "image": "/parts/maker/case-antec-c5-argb-white.webp"
  },
@@ -10672,16 +10743,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 31
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 405,
-     "y": 26,
+     "x": 382,
+     "y": 23,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10696,15 +10767,25 @@
      "opts": {
       "120": 2,
       "140": 1
-     }
+     },
+     "at": {
+      "120": [
+       23,
+       152
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 110
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 362,
+     "x": 28,
+     "y": 4,
+     "w": 275,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10719,14 +10800,15 @@
      "opts": {
       "120": 2,
       "140": 1
-     }
+     },
+     "cz": 122
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 47,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10739,7 +10821,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 145
     }
    ],
    "stock": [
@@ -10774,7 +10857,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 23,
+   "ft": 17,
+   "rx": 13,
+   "sh": 276
   },
   "image": "/parts/maker/case-fractal-design-pop-mini-air-rgb.webp"
  },
@@ -10806,16 +10893,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 31
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 405,
-     "y": 26,
+     "x": 382,
+     "y": 23,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10830,15 +10917,25 @@
      "opts": {
       "120": 2,
       "140": 1
-     }
+     },
+     "at": {
+      "120": [
+       23,
+       152
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 110
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 362,
+     "x": 28,
+     "y": 4,
+     "w": 275,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10853,14 +10950,15 @@
      "opts": {
       "120": 2,
       "140": 1
-     }
+     },
+     "cz": 122
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 47,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10873,7 +10971,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 145
     }
    ],
    "stock": [
@@ -10908,7 +11007,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 23,
+   "ft": 17,
+   "rx": 13,
+   "sh": 276
   },
   "image": "/parts/maker/case-fractal-design-pop-mini-air-rgb-white.webp"
  },
@@ -10943,16 +11046,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 15,
+    "y": 91
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 493,
-     "y": 26,
+     "x": 463,
+     "y": 82,
      "w": 25,
      "from": "t",
      "inw": [
@@ -10974,9 +11077,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 450,
+     "x": 45,
+     "y": 14,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -10997,7 +11100,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 100,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11010,14 +11113,15 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "sidepanel",
      "label": "Side (behind the motherboard tray)",
      "ax": "fv",
-     "x": 350,
-     "y": 60,
+     "x": 332,
+     "y": 91,
      "from": "t",
      "inw": [
       0,
@@ -11068,7 +11172,10 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    },
-   "tz": 54
+   "tz": 54,
+   "ft": 21,
+   "sh": 400,
+   "sx": 325
   },
   "image": "/parts/maker/case-corsair-5000d-core-airflow.webp"
  },
@@ -11102,16 +11209,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 15,
+    "y": 91
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 493,
-     "y": 26,
+     "x": 463,
+     "y": 82,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11133,9 +11240,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 450,
+     "x": 45,
+     "y": 14,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -11156,7 +11263,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 100,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11169,14 +11276,15 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "sidepanel",
      "label": "Side (behind the motherboard tray)",
      "ax": "fv",
-     "x": 350,
-     "y": 60,
+     "x": 332,
+     "y": 91,
      "from": "t",
      "inw": [
       0,
@@ -11227,7 +11335,10 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    },
-   "tz": 54
+   "tz": 54,
+   "ft": 21,
+   "sh": 400,
+   "sx": 325
   },
   "image": "/parts/maker/case-corsair-5000d-core-airflow-white.webp"
  },
@@ -11545,7 +11656,7 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
+    "x": 11,
     "y": 66
    },
    "zones": [
@@ -11553,8 +11664,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 308,
-     "y": 26,
+     "x": 317,
+     "y": 68,
      "from": "t",
      "inw": [
       0,
@@ -11576,8 +11687,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 35,
+     "y": 6,
      "w": 390,
      "h": 25,
      "from": "f",
@@ -11594,14 +11705,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 128
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 72,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11614,7 +11726,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 168
     }
    ],
    "stock": [
@@ -11656,7 +11769,11 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 26,
+   "sh": 377,
+   "sx": 278,
+   "tz": 39
   },
   "image": "/parts/maker/case-corsair-3500x-argb.webp"
  },
@@ -11690,7 +11807,7 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
+    "x": 11,
     "y": 66
    },
    "zones": [
@@ -11698,8 +11815,8 @@
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 308,
-     "y": 26,
+     "x": 317,
+     "y": 68,
      "from": "t",
      "inw": [
       0,
@@ -11721,8 +11838,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 35,
+     "y": 6,
      "w": 390,
      "h": 25,
      "from": "f",
@@ -11739,14 +11856,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 128
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 72,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11759,7 +11877,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 168
     }
    ],
    "stock": [
@@ -11801,7 +11920,11 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 26,
+   "sh": 377,
+   "sx": 278,
+   "tz": 39
   },
   "image": "/parts/maker/case-corsair-3500x-argb-white.webp"
  },
@@ -11836,16 +11959,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 23,
+    "y": 75
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 406,
-     "y": 26,
+     "x": 359,
+     "y": 48,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11862,15 +11985,28 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       38,
+       175,
+       313
+      ],
+      "120": [
+       48,
+       185,
+       323
+      ]
+     },
+     "cz": 114
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 363,
+     "x": 30,
+     "y": 26,
+     "w": 325,
      "h": 25,
      "from": "f",
      "inw": [
@@ -11887,14 +12023,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 140
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 21,
+     "y": 87,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11907,7 +12044,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 157
     }
    ],
    "stock": [
@@ -11937,7 +12075,12 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 34,
+   "ft": 27,
+   "rx": 19,
+   "sh": 376,
+   "sx": 204
   },
   "image": "/parts/maker/case-fractal-design-meshify-3-rgb.webp"
  },
@@ -11971,16 +12114,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 23,
+    "y": 75
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 406,
-     "y": 26,
+     "x": 359,
+     "y": 48,
      "w": 25,
      "from": "t",
      "inw": [
@@ -11997,15 +12140,28 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       38,
+       175,
+       313
+      ],
+      "120": [
+       48,
+       185,
+       323
+      ]
+     },
+     "cz": 114
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 363,
+     "x": 30,
+     "y": 26,
+     "w": 325,
      "h": 25,
      "from": "f",
      "inw": [
@@ -12022,14 +12178,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 140
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 21,
+     "y": 87,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12042,7 +12199,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 157
     }
    ],
    "stock": [
@@ -12072,7 +12230,12 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 34,
+   "ft": 27,
+   "rx": 19,
+   "sh": 376,
+   "sx": 204
   },
   "image": "/parts/maker/case-fractal-design-meshify-3-rgb-white.webp"
  },
@@ -12384,16 +12547,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 39
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 423,
-     "y": 26,
+     "x": 396,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12417,9 +12580,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 38,
+     "y": 5,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -12434,14 +12597,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 115
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 33,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12456,7 +12620,8 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 152
     }
    ],
    "stock": [
@@ -12474,7 +12639,8 @@
    "sv": 1,
    "inc": "1 × Pure Wings 3 140 mm PWM (front) and 1 × Pure Wings 3 140 mm PWM (rear)",
    "notes": [
-    "Height includes the feet (449 mm without)."
+    "Height includes the feet (449 mm without).",
+    "Pure Base 501 Airflow has a solid steel side (BG074); the same case with a glass side is sold as Airflow Window (BGW74)."
    ],
    "src": [
     "be quiet! product page",
@@ -12489,11 +12655,16 @@
     ],
     "fr": "mesh",
     "sd": [
-     "glass"
+     "glass",
+     "solid"
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 28,
+   "ft": 14,
+   "sh": 325,
+   "sx": 352
   },
   "image": "/parts/icecat/case-be-quiet-pure-base-501-airflow.webp"
  },
@@ -12526,16 +12697,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 39
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 423,
-     "y": 26,
+     "x": 396,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12559,9 +12730,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 38,
+     "y": 5,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -12576,14 +12747,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 115
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 33,
      "w": 25,
      "from": "t",
      "inw": [
@@ -12598,7 +12770,8 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 152
     }
    ],
    "stock": [
@@ -12616,7 +12789,8 @@
    "sv": 1,
    "inc": "1 × Pure Wings 3 140 mm PWM (front) and 1 × Pure Wings 3 140 mm PWM (rear)",
    "notes": [
-    "Height includes the feet (449 mm without)."
+    "Height includes the feet (449 mm without).",
+    "Pure Base 501 Airflow has a solid steel side (BG075); the same case with a glass side is sold as Airflow Window (BGW75)."
    ],
    "src": [
     "be quiet! product page",
@@ -12631,11 +12805,16 @@
     ],
     "fr": "mesh",
     "sd": [
-     "glass"
+     "glass",
+     "solid"
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 28,
+   "ft": 14,
+   "sh": 325,
+   "sx": 352
   },
   "image": "/parts/maker/case-be-quiet-pure-base-501-airflow-white.webp"
  },
@@ -12934,10 +13113,10 @@
     "sfx": 1,
     "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 56
    },
    "zones": [
     {
@@ -12988,7 +13167,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 65,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13047,7 +13226,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 21,
+   "sh": 375
   }
  },
  {
@@ -13077,10 +13258,10 @@
     "sfx": 1,
     "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 56
    },
    "zones": [
     {
@@ -13131,7 +13312,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 65,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13190,7 +13371,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 21,
+   "sh": 375
   }
  },
  {
@@ -13222,16 +13405,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 30
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 435,
-     "y": 26,
+     "x": 398,
+     "y": 57,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13253,9 +13436,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
-     "w": 392,
+     "w": 383,
      "h": 25,
      "from": "f",
      "inw": [
@@ -13277,7 +13460,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 35,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13290,17 +13473,28 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 149
     }
    ],
-   "stock": [],
-   "sv": 0,
-   "inc": "2 × SP120 Elite (position not stated)",
+   "stock": [
+    [
+     "front",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × SP120 Elite (front middle + rear)",
    "notes": [
     "PSU up to 220 mm with the drive cage removed.",
     "The PSU shroud takes 2 × 120 mm fans.",
-    "Corsair calls it an ATX mid-tower without listing smaller boards; Micro-ATX and Mini-ITX use the standard ATX mounting holes.",
-    "Corsair lists the two included fans but not where they are fitted, so the diagram starts empty."
+    "Corsair calls it an ATX mid-tower without listing smaller boards; Micro-ATX and Mini-ITX use the standard ATX mounting holes."
    ],
    "src": [
     "Corsair 3000D Airflow manual",
@@ -13319,7 +13513,10 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 23,
+   "sh": 342,
+   "sx": 335
   },
   "image": "/parts/maker/case-corsair-3000d-airflow.webp"
  },
@@ -13352,16 +13549,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 30
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 435,
-     "y": 26,
+     "x": 398,
+     "y": 57,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13383,9 +13580,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 30,
      "y": 2,
-     "w": 392,
+     "w": 383,
      "h": 25,
      "from": "f",
      "inw": [
@@ -13407,7 +13604,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 35,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13420,17 +13617,28 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 149
     }
    ],
-   "stock": [],
-   "sv": 0,
-   "inc": "2 × SP120 Elite (position not stated)",
+   "stock": [
+    [
+     "front",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × SP120 Elite (front middle + rear)",
    "notes": [
     "PSU up to 220 mm with the drive cage removed.",
     "The PSU shroud takes 2 × 120 mm fans.",
-    "Corsair calls it an ATX mid-tower without listing smaller boards; Micro-ATX and Mini-ITX use the standard ATX mounting holes.",
-    "Corsair lists the two included fans but not where they are fitted, so the diagram starts empty."
+    "Corsair calls it an ATX mid-tower without listing smaller boards; Micro-ATX and Mini-ITX use the standard ATX mounting holes."
    ],
    "src": [
     "Corsair 3000D Airflow manual",
@@ -13449,7 +13657,10 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 23,
+   "sh": 342,
+   "sx": 335
   },
   "image": "/parts/maker/case-corsair-3000d-airflow-white.webp"
  },
@@ -13483,16 +13694,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 74
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 495,
-     "y": 26,
+     "x": 469,
+     "y": 24,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13509,15 +13720,27 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "120": [
+       24,
+       153,
+       282
+      ],
+      "140": [
+       50,
+       195
+      ]
+     },
+     "cz": 115
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 452,
+     "x": 28,
+     "y": 5,
+     "w": 300,
      "h": 25,
      "from": "f",
      "inw": [
@@ -13534,14 +13757,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 125
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 85,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13556,7 +13780,8 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 148
     }
    ],
    "stock": [
@@ -13593,7 +13818,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 14,
+   "ft": 17,
+   "rx": 13,
+   "sh": 402
   },
   "image": "/parts/maker/case-fractal-design-pop-xl-air-rgb.webp"
  },
@@ -13626,16 +13855,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 74
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 495,
-     "y": 26,
+     "x": 469,
+     "y": 24,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13652,15 +13881,27 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "120": [
+       24,
+       153,
+       282
+      ],
+      "140": [
+       50,
+       195
+      ]
+     },
+     "cz": 115
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 452,
+     "x": 28,
+     "y": 5,
+     "w": 300,
      "h": 25,
      "from": "f",
      "inw": [
@@ -13677,14 +13918,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 125
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 85,
      "w": 25,
      "from": "t",
      "inw": [
@@ -13699,7 +13941,8 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 148
     }
    ],
    "stock": [
@@ -13736,7 +13979,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 14,
+   "ft": 17,
+   "rx": 13,
+   "sh": 402
   },
   "image": "/parts/maker/case-fractal-design-pop-xl-air-rgb-white.webp"
  },
@@ -14106,16 +14353,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 24,
+    "y": 44
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 420,
-     "y": 26,
+     "x": 380,
+     "y": 25,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14132,15 +14379,22 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "140": [
+       40,
+       182
+      ]
+     },
+     "cz": 108
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 377,
+     "x": 20,
+     "y": 9,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14156,14 +14410,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 126
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 12,
+     "y": 53,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14176,7 +14431,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     }
    ],
    "stock": [
@@ -14209,7 +14465,12 @@
     ],
     "tp": "mesh",
     "ref": "Club386 review: flat mesh front, glass or solid steel side"
-   }
+   },
+   "tz": 18,
+   "ft": 19,
+   "rx": 10,
+   "sh": 350,
+   "sx": 340
   },
   "image": "/parts/maker/case-fractal-design-epoch.webp"
  },
@@ -14241,16 +14502,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 24,
+    "y": 44
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 420,
-     "y": 26,
+     "x": 380,
+     "y": 25,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14267,15 +14528,22 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "140": [
+       40,
+       182
+      ]
+     },
+     "cz": 108
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 377,
+     "x": 20,
+     "y": 9,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14291,14 +14559,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 126
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 12,
+     "y": 53,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14311,7 +14580,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     }
    ],
    "stock": [
@@ -14344,7 +14614,12 @@
     ],
     "tp": "mesh",
     "ref": "Club386 review: flat mesh front, glass or solid steel side"
-   }
+   },
+   "tz": 18,
+   "ft": 19,
+   "rx": 10,
+   "sh": 350,
+   "sx": 340
   },
   "image": "/parts/maker/case-fractal-design-epoch-white.webp"
  },
@@ -14374,20 +14649,21 @@
      "ATX"
     ],
     "len": 190,
-    "pos": "rear chamber, with two mounting positions"
+    "pos": "rear chamber, with two mounting positions",
+    "y": 244
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 17,
+    "y": 72
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 302,
-     "y": 26,
+     "x": 299,
+     "y": 97,
      "from": "t",
      "inw": [
       0,
@@ -14398,15 +14674,21 @@
      "opts": {
       "120": 2
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       97,
+       239
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 364,
+     "x": 36,
+     "y": 6,
+     "w": 374,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14421,14 +14703,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 170
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 82,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14441,15 +14724,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 215
     },
     {
      "id": "bottom",
-     "label": "Bottom",
+     "label": "Bottom (under the raised floor)",
      "ax": "h",
-     "x": 60,
-     "y": 414,
-     "w": 364,
+     "x": 62,
+     "y": 381,
+     "w": 245,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14460,7 +14744,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 202
     }
    ],
    "stock": [
@@ -14500,7 +14785,11 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 102,
+   "ft": 24,
+   "rx": 12,
+   "sh": 372
   },
   "image": "/parts/maker/case-fractal-design-pop-2-vision.webp"
  },
@@ -14529,20 +14818,21 @@
      "ATX"
     ],
     "len": 190,
-    "pos": "rear chamber, with two mounting positions"
+    "pos": "rear chamber, with two mounting positions",
+    "y": 244
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 17,
+    "y": 72
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 302,
-     "y": 26,
+     "x": 299,
+     "y": 97,
      "from": "t",
      "inw": [
       0,
@@ -14553,15 +14843,21 @@
      "opts": {
       "120": 2
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       97,
+       239
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 364,
+     "x": 36,
+     "y": 6,
+     "w": 374,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14576,14 +14872,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 170
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 82,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14596,15 +14893,16 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 215
     },
     {
      "id": "bottom",
-     "label": "Bottom",
+     "label": "Bottom (under the raised floor)",
      "ax": "h",
-     "x": 60,
-     "y": 414,
-     "w": 364,
+     "x": 62,
+     "y": 381,
+     "w": 245,
      "h": 25,
      "from": "f",
      "inw": [
@@ -14615,7 +14913,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 202
     }
    ],
    "stock": [
@@ -14655,7 +14954,11 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 102,
+   "ft": 24,
+   "rx": 12,
+   "sh": 372
   },
   "image": "/parts/maker/case-fractal-design-pop-2-vision-white.webp"
  },
@@ -14686,20 +14989,21 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 258
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 104
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 326,
-     "y": 26,
+     "x": 310,
+     "y": 24,
      "from": "t",
      "inw": [
       0,
@@ -14721,8 +15025,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 50,
-     "y": 2,
+     "x": 20,
+     "y": 7,
      "w": 420,
      "h": 25,
      "from": "f",
@@ -14743,14 +15047,15 @@
      "th": {
       "120": 83,
       "140": 63
-     }
+     },
+     "cz": 184
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 86,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14761,14 +15066,15 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 210
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 50,
-     "y": 444,
+     "x": 20,
+     "y": 418,
      "w": 420,
      "h": 25,
      "from": "f",
@@ -14785,12 +15091,13 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 184
     }
    ],
    "stock": [],
-   "sv": 0,
-   "inc": "None listed",
+   "sv": 1,
+   "inc": "None: Lian Li lists no included fans (sold separately)",
    "notes": [
     "E-ATX boards under 280 mm wide.",
     "A 420 mm top radiator needs a separate bracket.",
@@ -14815,7 +15122,9 @@
     "cn": "pano",
     "ref": "maker product page photos",
     "led": "edges"
-   }
+   },
+   "ft": 23,
+   "tz": 101
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-evo-rgb.webp"
  },
@@ -14846,20 +15155,21 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 258
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 104
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 326,
-     "y": 26,
+     "x": 310,
+     "y": 24,
      "from": "t",
      "inw": [
       0,
@@ -14881,8 +15191,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 50,
-     "y": 2,
+     "x": 20,
+     "y": 7,
      "w": 420,
      "h": 25,
      "from": "f",
@@ -14903,14 +15213,15 @@
      "th": {
       "120": 83,
       "140": 63
-     }
+     },
+     "cz": 184
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 86,
      "w": 25,
      "from": "t",
      "inw": [
@@ -14921,14 +15232,15 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 210
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 50,
-     "y": 444,
+     "x": 20,
+     "y": 418,
      "w": 420,
      "h": 25,
      "from": "f",
@@ -14945,12 +15257,13 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 184
     }
    ],
    "stock": [],
-   "sv": 0,
-   "inc": "None listed",
+   "sv": 1,
+   "inc": "None: Lian Li lists no included fans (sold separately)",
    "notes": [
     "E-ATX boards under 280 mm wide.",
     "A 420 mm top radiator needs a separate bracket.",
@@ -14975,7 +15288,9 @@
     "cn": "pano",
     "ref": "maker product page photos",
     "led": "edges"
-   }
+   },
+   "ft": 23,
+   "tz": 101
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-evo-rgb-white.webp"
  },
@@ -15006,20 +15321,21 @@
     ],
     "len": 232,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 236
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 15,
+    "y": 59
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 328,
-     "y": 26,
+     "x": 313,
+     "y": 42,
      "from": "t",
      "inw": [
       0,
@@ -15035,14 +15351,25 @@
       "120": 3,
       "140": 2
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       42,
+       162,
+       282
+      ],
+      "140": [
+       80,
+       222
+      ]
+     }
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 58,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15056,15 +15383,16 @@
      ],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 228
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 52,
-     "y": 438,
-     "w": 420,
+     "x": 24,
+     "y": 396,
+     "w": 430,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15080,7 +15408,8 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 207
     }
    ],
    "stock": [],
@@ -15088,8 +15417,7 @@
    "inc": "None listed",
    "notes": [
     "E-ATX boards under 280 mm wide.",
-    "Glass top, front and side: no top fan mounts.",
-    "The side mount position is drawn approximately."
+    "Glass top, front and side: no top fan mounts."
    ],
    "src": [
     "Lian Li product page",
@@ -15117,7 +15445,10 @@
     "tp": "glass",
     "cn": "pano",
     "ref": "maker product page photos; glass front, side and top with no pillars"
-   }
+   },
+   "tz": 106,
+   "ft": 30,
+   "rx": 0
   },
   "image": "/parts/maker/case-lian-li-o11-vision.webp"
  },
@@ -15148,20 +15479,21 @@
     ],
     "len": 232,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 236
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 15,
+    "y": 59
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 328,
-     "y": 26,
+     "x": 313,
+     "y": 42,
      "from": "t",
      "inw": [
       0,
@@ -15177,14 +15509,25 @@
       "120": 3,
       "140": 2
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       42,
+       162,
+       282
+      ],
+      "140": [
+       80,
+       222
+      ]
+     }
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 58,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15198,15 +15541,16 @@
      ],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 228
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 52,
-     "y": 438,
-     "w": 420,
+     "x": 24,
+     "y": 396,
+     "w": 430,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15222,7 +15566,8 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 207
     }
    ],
    "stock": [],
@@ -15230,8 +15575,7 @@
    "inc": "None listed",
    "notes": [
     "E-ATX boards under 280 mm wide.",
-    "Glass top, front and side: no top fan mounts.",
-    "The side mount position is drawn approximately."
+    "Glass top, front and side: no top fan mounts."
    ],
    "src": [
     "Lian Li product page",
@@ -15259,7 +15603,10 @@
     "tp": "glass",
     "cn": "pano",
     "ref": "maker product page photos; glass front, side and top with no pillars"
-   }
+   },
+   "tz": 106,
+   "ft": 30,
+   "rx": 0
   },
   "image": "/parts/maker/case-lian-li-o11-vision-white.webp"
  },
@@ -15293,16 +15640,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 39
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 423,
-     "y": 26,
+     "x": 396,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15326,9 +15673,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 38,
+     "y": 5,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15343,14 +15690,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 115
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 33,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15365,7 +15713,8 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 152
     }
    ],
    "stock": [
@@ -15408,7 +15757,11 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "led": "edges"
-   }
+   },
+   "tz": 28,
+   "ft": 14,
+   "sh": 325,
+   "sx": 352
   },
   "image": "/parts/icecat/case-be-quiet-pure-base-501-dx.webp"
  },
@@ -15441,16 +15794,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 39
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 423,
-     "y": 26,
+     "x": 396,
+     "y": 30,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15474,9 +15827,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 38,
+     "y": 5,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15491,14 +15844,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 115
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 33,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15513,7 +15867,8 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 152
     }
    ],
    "stock": [
@@ -15556,7 +15911,11 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "led": "edges"
-   }
+   },
+   "tz": 28,
+   "ft": 14,
+   "sh": 325,
+   "sx": 352
   },
   "image": "/parts/maker/case-be-quiet-pure-base-501-dx-white.webp"
  },
@@ -15591,16 +15950,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 46
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 515,
-     "y": 26,
+     "x": 469,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15618,15 +15977,23 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       34,
+       176,
+       309
+      ]
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 472,
+     "x": 28,
+     "y": 8,
+     "w": 435,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15645,14 +16012,15 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 150
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 13,
+     "y": 45,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15666,15 +16034,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 356,
-     "w": 412,
+     "x": 189,
+     "y": 423,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15691,7 +16060,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 128
     }
    ],
    "stock": [
@@ -15730,7 +16100,12 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "fold": 1
-   }
+   },
+   "tz": 32,
+   "ft": 23,
+   "rx": 11,
+   "sh": 348,
+   "sx": 188
   },
   "image": "/parts/maker/case-fractal-design-meshify-2.webp"
  },
@@ -15764,16 +16139,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 46
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 515,
-     "y": 26,
+     "x": 469,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15791,15 +16166,23 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       34,
+       176,
+       309
+      ]
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 472,
+     "x": 28,
+     "y": 8,
+     "w": 435,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15818,14 +16201,15 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 150
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 13,
+     "y": 45,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15839,15 +16223,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 356,
-     "w": 412,
+     "x": 189,
+     "y": 423,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -15864,7 +16249,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 128
     }
    ],
    "stock": [
@@ -15903,7 +16289,12 @@
     "tp": "mesh",
     "ref": "maker product page photos",
     "fold": 1
-   }
+   },
+   "tz": 32,
+   "ft": 23,
+   "rx": 11,
+   "sh": 348,
+   "sx": 188
   }
  },
  {
@@ -15913,8 +16304,8 @@
   "brand": "Fractal Design",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "mpn": "FD-C-FOC2A-07",
-  "makerUrl": "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-solid/",
+  "mpn": "FD-C-FOC2A-01",
+  "makerUrl": "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-tg-clear-tint/",
   "specs": {
    "D": 472,
    "W": 215,
@@ -15932,20 +16323,20 @@
     ],
     "len": 250,
     "sfx": 1,
-    "pos": "bottom rear, under the PSU shroud"
+    "pos": "bottom rear, in the open (no shroud)"
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 48
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 445,
-     "y": 26,
+     "x": 410,
+     "y": 42,
      "w": 25,
      "from": "t",
      "inw": [
@@ -15969,9 +16360,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 402,
+     "x": 16,
+     "y": 5,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16025,7 +16416,7 @@
    ],
    "src": [
     "Fractal Design product page",
-    "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-solid/"
+    "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-tg-clear-tint/"
    ],
    "look": {
     "col": [
@@ -16040,7 +16431,8 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 14
   },
   "image": "/parts/maker/case-fractal-design-focus-2.webp"
  },
@@ -16051,7 +16443,7 @@
   "brand": "Fractal Design",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "makerUrl": "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-solid/",
+  "makerUrl": "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-white-tg-clear-tint/",
   "specs": {
    "D": 472,
    "W": 215,
@@ -16069,20 +16461,20 @@
     ],
     "len": 250,
     "sfx": 1,
-    "pos": "bottom rear, under the PSU shroud"
+    "pos": "bottom rear, in the open (no shroud)"
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 48
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 445,
-     "y": 26,
+     "x": 410,
+     "y": 42,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16106,9 +16498,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 402,
+     "x": 16,
+     "y": 5,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16162,7 +16554,7 @@
    ],
    "src": [
     "Fractal Design product page",
-    "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-solid/"
+    "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-tg-clear-tint/"
    ],
    "look": {
     "col": [
@@ -16177,7 +16569,8 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 14
   },
   "image": "/parts/maker/case-fractal-design-focus-2-white.webp"
  },
@@ -16212,16 +16605,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 31,
+    "y": 46
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 520,
-     "y": 26,
+     "x": 474,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16239,15 +16632,23 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       34,
+       176,
+       309
+      ]
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 477,
+     "x": 30,
+     "y": 12,
+     "w": 440,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16266,14 +16667,15 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 150
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 16,
+     "y": 43,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16287,15 +16689,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 357,
-     "w": 417,
+     "x": 192,
+     "y": 424,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16312,7 +16715,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 128
     }
    ],
    "stock": [
@@ -16351,7 +16755,12 @@
     "tp": "solid",
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
-   }
+   },
+   "tz": 32,
+   "ft": 23,
+   "rx": 14,
+   "sh": 352,
+   "sx": 188
   },
   "image": "/parts/maker/case-fractal-design-define-7.webp"
  },
@@ -16385,16 +16794,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 31,
+    "y": 46
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 520,
-     "y": 26,
+     "x": 474,
+     "y": 50,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16412,15 +16821,23 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       34,
+       176,
+       309
+      ]
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 477,
+     "x": 30,
+     "y": 12,
+     "w": 440,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16439,14 +16856,15 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 150
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 16,
+     "y": 43,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16460,15 +16878,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 160
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 357,
-     "w": 417,
+     "x": 192,
+     "y": 424,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16485,7 +16904,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 128
     }
    ],
    "stock": [
@@ -16524,7 +16944,12 @@
     "tp": "solid",
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
-   }
+   },
+   "tz": 32,
+   "ft": 23,
+   "rx": 14,
+   "sh": 352,
+   "sx": 188
   }
  },
  {
@@ -16557,16 +16982,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 27,
+    "y": 46
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 400,
-     "y": 26,
+     "x": 354,
+     "y": 40,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16584,15 +17009,22 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "140": [
+       32,
+       150
+      ]
+     },
+     "cz": 105
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 357,
+     "x": 30,
+     "y": 12,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16608,14 +17040,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 132
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 53,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16628,7 +17061,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     }
    ],
    "stock": [
@@ -16670,7 +17104,12 @@
     "tp": "solid",
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
-   }
+   },
+   "tz": 17,
+   "ft": 23,
+   "rx": 12,
+   "sh": 352,
+   "sx": 196
   },
   "image": "/parts/maker/case-fractal-design-define-7-compact.webp"
  },
@@ -16703,16 +17142,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 27,
+    "y": 46
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 400,
-     "y": 26,
+     "x": 354,
+     "y": 40,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16730,15 +17169,22 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "at": {
+      "140": [
+       32,
+       150
+      ]
+     },
+     "cz": 105
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 357,
+     "x": 30,
+     "y": 12,
+     "w": 310,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16754,14 +17200,15 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 132
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 53,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16774,7 +17221,8 @@
      ],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 140
     }
    ],
    "stock": [
@@ -16816,7 +17264,12 @@
     "tp": "solid",
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
-   }
+   },
+   "tz": 17,
+   "ft": 23,
+   "rx": 12,
+   "sh": 352,
+   "sx": 196
   }
  },
  {
@@ -16850,16 +17303,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 31,
+    "y": 97
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 577,
-     "y": 26,
+     "x": 519,
+     "y": 42,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16879,15 +17332,23 @@
      "opts": {
       "120": 4,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       100,
+       241,
+       382
+      ]
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 534,
+     "x": 28,
+     "y": 12,
+     "w": 485,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16907,14 +17368,15 @@
      "opts": {
       "120": 4,
       "140": 3
-     }
+     },
+     "cz": 150
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 16,
+     "y": 93,
      "w": 25,
      "from": "t",
      "inw": [
@@ -16928,15 +17390,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 162
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 448,
-     "w": 474,
+     "x": 192,
+     "y": 516,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -16953,7 +17416,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 128
     }
    ],
    "stock": [
@@ -16994,7 +17458,12 @@
     "tp": "solid",
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
-   }
+   },
+   "tz": 32,
+   "ft": 22,
+   "rx": 14,
+   "sh": 445,
+   "sx": 188
   },
   "image": "/parts/maker/case-fractal-design-define-7-xl.webp"
  },
@@ -17028,16 +17497,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 31,
+    "y": 97
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 577,
-     "y": 26,
+     "x": 519,
+     "y": 42,
      "w": 25,
      "from": "t",
      "inw": [
@@ -17057,15 +17526,23 @@
      "opts": {
       "120": 4,
       "140": 3
-     }
+     },
+     "at": {
+      "140": [
+       100,
+       241,
+       382
+      ]
+     },
+     "cz": 120
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 534,
+     "x": 28,
+     "y": 12,
+     "w": 485,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17085,14 +17562,15 @@
      "opts": {
       "120": 4,
       "140": 3
-     }
+     },
+     "cz": 150
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 16,
+     "y": 93,
      "w": 25,
      "from": "t",
      "inw": [
@@ -17106,15 +17584,16 @@
      "opts": {
       "120": 1,
       "140": 1
-     }
+     },
+     "cz": 162
     },
     {
      "id": "bottom",
-     "label": "Bottom (PSU shroud)",
+     "label": "Bottom (under the PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 448,
-     "w": 474,
+     "x": 192,
+     "y": 516,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17131,7 +17610,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "cz": 128
     }
    ],
    "stock": [
@@ -17172,7 +17652,12 @@
     "tp": "solid",
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
-   }
+   },
+   "tz": 32,
+   "ft": 22,
+   "rx": 14,
+   "sh": 445,
+   "sx": 188
   }
  },
  {
@@ -17202,20 +17687,21 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 168
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 94
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 370,
-     "y": 26,
+     "x": 348,
+     "y": 40,
      "from": "t",
      "inw": [
       0,
@@ -17242,9 +17728,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 452,
+     "x": 43,
+     "y": 7,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17265,14 +17751,15 @@
      "th": {
       "120": 81,
       "140": 81
-     }
+     },
+     "cz": 202
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 13,
      "w": 25,
      "from": "t",
      "inw": [
@@ -17283,15 +17770,16 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 227
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 505,
-     "w": 452,
+     "x": 43,
+     "y": 466,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17312,12 +17800,13 @@
      "th": {
       "120": 81,
       "140": 81
-     }
+     },
+     "cz": 202
     }
    ],
    "stock": [],
-   "sv": 0,
-   "inc": "Not listed on the spec page used",
+   "sv": 1,
+   "inc": "None: Lian Li lists no included fans (sold separately)",
    "notes": [
     "E-ATX boards up to 280 mm wide.",
     "The side mount position is drawn approximately.",
@@ -17354,7 +17843,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 33,
+   "tz": 106
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-evo-xl.webp"
  },
@@ -17384,20 +17875,21 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 168
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 14,
+    "y": 94
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 370,
-     "y": 26,
+     "x": 348,
+     "y": 40,
      "from": "t",
      "inw": [
       0,
@@ -17424,9 +17916,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 452,
+     "x": 43,
+     "y": 7,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17447,14 +17939,15 @@
      "th": {
       "120": 81,
       "140": 81
-     }
+     },
+     "cz": 202
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 13,
      "w": 25,
      "from": "t",
      "inw": [
@@ -17465,15 +17958,16 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 227
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 505,
-     "w": 452,
+     "x": 43,
+     "y": 466,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17494,12 +17988,13 @@
      "th": {
       "120": 81,
       "140": 81
-     }
+     },
+     "cz": 202
     }
    ],
    "stock": [],
-   "sv": 0,
-   "inc": "Not listed on the spec page used",
+   "sv": 1,
+   "inc": "None: Lian Li lists no included fans (sold separately)",
    "notes": [
     "E-ATX boards up to 280 mm wide.",
     "The side mount position is drawn approximately.",
@@ -17536,7 +18031,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 33,
+   "tz": 106
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-evo-xl-white.webp"
  },
@@ -17566,20 +18063,20 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "Not stated on the spec page"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 11,
+    "y": 51
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 314,
-     "y": 26,
+     "x": 303,
+     "y": 43,
      "from": "t",
      "inw": [
       0,
@@ -17596,8 +18093,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 34,
+     "y": 14,
      "w": 376,
      "h": 25,
      "from": "f",
@@ -17618,14 +18115,15 @@
      "th": {
       "120": 60,
       "140": 60
-     }
+     },
+     "cz": 154
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 93,
      "w": 25,
      "from": "t",
      "inw": [
@@ -17637,15 +18135,24 @@
      "opts": {
       "120": 1,
       "140": 1
+     },
+     "cz": 155,
+     "at": {
+      "120": [
+       93
+      ],
+      "140": [
+       83
+      ]
      }
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 458,
-     "w": 376,
+     "x": 32,
+     "y": 343,
+     "w": 250,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17656,7 +18163,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 151
     }
    ],
    "stock": [
@@ -17676,8 +18184,7 @@
    "notes": [
     "Top radiators up to 360 mm and under 60 mm thick.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
-    "Supports back-connect ATX and mATX boards.",
-    "The side mount position is drawn approximately."
+    "Supports back-connect ATX and mATX boards."
    ],
    "src": [
     "Lian Li spec page",
@@ -17696,7 +18203,12 @@
     ],
     "tp": "mesh",
     "ref": "Lian Li product page: 4 mm glass front and side"
-   }
+   },
+   "tz": 29,
+   "ft": 15,
+   "rx": 0,
+   "sh": 368,
+   "sx": 284
   },
   "image": "/parts/maker/case-lian-li-vector-v100r.webp"
  },
@@ -17725,20 +18237,20 @@
     ],
     "len": 220,
     "sfx": 1,
-    "pos": "Not stated on the spec page"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 11,
+    "y": 51
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 314,
-     "y": 26,
+     "x": 303,
+     "y": 43,
      "from": "t",
      "inw": [
       0,
@@ -17755,8 +18267,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 34,
+     "y": 14,
      "w": 376,
      "h": 25,
      "from": "f",
@@ -17777,14 +18289,15 @@
      "th": {
       "120": 60,
       "140": 60
-     }
+     },
+     "cz": 154
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 93,
      "w": 25,
      "from": "t",
      "inw": [
@@ -17796,15 +18309,24 @@
      "opts": {
       "120": 1,
       "140": 1
+     },
+     "cz": 155,
+     "at": {
+      "120": [
+       93
+      ],
+      "140": [
+       83
+      ]
      }
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 458,
-     "w": 376,
+     "x": 32,
+     "y": 343,
+     "w": 250,
      "h": 25,
      "from": "f",
      "inw": [
@@ -17815,7 +18337,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 151
     }
    ],
    "stock": [
@@ -17835,8 +18358,7 @@
    "notes": [
     "Top radiators up to 360 mm and under 60 mm thick.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
-    "Supports back-connect ATX and mATX boards.",
-    "The side mount position is drawn approximately."
+    "Supports back-connect ATX and mATX boards."
    ],
    "src": [
     "Lian Li spec page",
@@ -17855,7 +18377,12 @@
     ],
     "tp": "mesh",
     "ref": "Lian Li product page: 4 mm glass front and side"
-   }
+   },
+   "tz": 29,
+   "ft": 15,
+   "rx": 0,
+   "sh": 368,
+   "sx": 284
   },
   "image": "/parts/maker/case-lian-li-vector-v100r-white.webp"
  },
@@ -18236,20 +18763,20 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "Not stated on the spec page"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 11,
+    "y": 61
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 304,
-     "y": 26,
+     "x": 300,
+     "y": 32,
      "from": "t",
      "inw": [
       0,
@@ -18260,15 +18787,22 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       32,
+       151,
+       271
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 366,
+     "x": 30,
+     "y": 14,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18283,14 +18817,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 142
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -18301,15 +18836,16 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 152
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 417,
-     "w": 366,
+     "x": 30,
+     "y": 310,
+     "w": 250,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18320,7 +18856,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 137
     }
    ],
    "stock": [],
@@ -18330,8 +18867,7 @@
     "Top radiators up to 360 mm.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
     "Supports back-connect mATX boards.",
-    "PSUs longer than 150 mm leave room for only one drive in the bottom bay.",
-    "The side mount position is drawn approximately."
+    "PSUs longer than 150 mm leave room for only one drive in the bottom bay."
    ],
    "src": [
     "Lian Li spec page",
@@ -18350,7 +18886,12 @@
     ],
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
-   }
+   },
+   "tz": 27,
+   "ft": 14,
+   "rx": 0,
+   "sh": 335,
+   "sx": 290
   },
   "image": "/parts/maker/case-lian-li-vector-v100-mini.webp"
  },
@@ -18377,20 +18918,20 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "Not stated on the spec page"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 11,
+    "y": 61
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 304,
-     "y": 26,
+     "x": 300,
+     "y": 32,
      "from": "t",
      "inw": [
       0,
@@ -18401,15 +18942,22 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       32,
+       151,
+       271
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 366,
+     "x": 30,
+     "y": 14,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18424,14 +18972,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 142
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -18442,15 +18991,16 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 152
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 417,
-     "w": 366,
+     "x": 30,
+     "y": 310,
+     "w": 250,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18461,7 +19011,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 137
     }
    ],
    "stock": [],
@@ -18471,8 +19022,7 @@
     "Top radiators up to 360 mm.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
     "Supports back-connect mATX boards.",
-    "PSUs longer than 150 mm leave room for only one drive in the bottom bay.",
-    "The side mount position is drawn approximately."
+    "PSUs longer than 150 mm leave room for only one drive in the bottom bay."
    ],
    "src": [
     "Lian Li spec page",
@@ -18491,7 +19041,12 @@
     ],
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
-   }
+   },
+   "tz": 27,
+   "ft": 14,
+   "rx": 0,
+   "sh": 335,
+   "sx": 290
   }
  },
  {
@@ -18518,20 +19073,20 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "Not stated on the spec page"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 11,
+    "y": 61
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 304,
-     "y": 26,
+     "x": 300,
+     "y": 32,
      "from": "t",
      "inw": [
       0,
@@ -18542,15 +19097,22 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       32,
+       151,
+       271
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 366,
+     "x": 30,
+     "y": 14,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18565,14 +19127,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 142
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -18583,15 +19146,16 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 152
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 417,
-     "w": 366,
+     "x": 30,
+     "y": 310,
+     "w": 250,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18602,7 +19166,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 137
     }
    ],
    "stock": [
@@ -18623,8 +19188,7 @@
     "Top radiators up to 360 mm.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
     "Supports back-connect mATX boards.",
-    "PSUs longer than 150 mm leave room for only one drive in the bottom bay.",
-    "The side mount position is drawn approximately."
+    "PSUs longer than 150 mm leave room for only one drive in the bottom bay."
    ],
    "src": [
     "Lian Li spec page",
@@ -18643,7 +19207,12 @@
     ],
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
-   }
+   },
+   "tz": 27,
+   "ft": 14,
+   "rx": 0,
+   "sh": 335,
+   "sx": 290
   },
   "image": "/parts/maker/case-lian-li-vector-v100r-mini.webp"
  },
@@ -18670,20 +19239,20 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "Not stated on the spec page"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 11,
+    "y": 61
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 304,
-     "y": 26,
+     "x": 300,
+     "y": 32,
      "from": "t",
      "inw": [
       0,
@@ -18694,15 +19263,22 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "at": {
+      "120": [
+       32,
+       151,
+       271
+      ]
+     }
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 366,
+     "x": 30,
+     "y": 14,
+     "w": 370,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18717,14 +19293,15 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 142
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -18735,15 +19312,16 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 152
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 417,
-     "w": 366,
+     "x": 30,
+     "y": 310,
+     "w": 250,
      "h": 25,
      "from": "f",
      "inw": [
@@ -18754,7 +19332,8 @@
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "cz": 137
     }
    ],
    "stock": [
@@ -18775,8 +19354,7 @@
     "Top radiators up to 360 mm.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
     "Supports back-connect mATX boards.",
-    "PSUs longer than 150 mm leave room for only one drive in the bottom bay.",
-    "The side mount position is drawn approximately."
+    "PSUs longer than 150 mm leave room for only one drive in the bottom bay."
    ],
    "src": [
     "Lian Li spec page",
@@ -18795,7 +19373,12 @@
     ],
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
-   }
+   },
+   "tz": 27,
+   "ft": 14,
+   "rx": 0,
+   "sh": 335,
+   "sx": 290
   }
  },
  {
@@ -19273,7 +19856,10 @@
    "sk": "AM5",
    "mem": "DDR5",
    "ram": 2,
-   "dim": [211, 244],
+   "dim": [
+    211,
+    244
+   ],
    "sd": 103,
    "pcie": 2,
    "chipset": "A620",
@@ -19663,7 +20249,10 @@
    "sk": "AM4",
    "mem": "DDR4",
    "ram": 2,
-   "dim": [200, 236],
+   "dim": [
+    200,
+    236
+   ],
    "sd": 108,
    "pcie": 2,
    "chipset": "A520",
@@ -20584,7 +21173,10 @@
    "sk": "AM5",
    "mem": "DDR5",
    "ram": 2,
-   "dim": [226, 244],
+   "dim": [
+    226,
+    244
+   ],
    "sd": 85,
    "pcie": 1,
    "chipset": "A620",
@@ -20607,7 +21199,10 @@
    "sk": "AM5",
    "mem": "DDR5",
    "ram": 4,
-   "dim": [267, 305],
+   "dim": [
+    267,
+    305
+   ],
    "sd": 102,
    "pcie": 3,
    "chipset": "X870E",
@@ -20740,7 +21335,10 @@
    "sk": "LGA1700",
    "mem": "DDR4",
    "ram": 2,
-   "dim": [200, 236],
+   "dim": [
+    200,
+    236
+   ],
    "sd": 80,
    "pcie": 1,
    "chipset": "H610",
@@ -21541,7 +22139,10 @@
    "sk": "AM5",
    "mem": "DDR5",
    "ram": 2,
-   "dim": [226, 244],
+   "dim": [
+    226,
+    244
+   ],
    "sd": 85,
    "pcie": 1,
    "chipset": "B650",
@@ -21564,7 +22165,10 @@
    "sk": "AM5",
    "mem": "DDR5",
    "ram": 2,
-   "dim": [226, 244],
+   "dim": [
+    226,
+    244
+   ],
    "sd": 84,
    "pcie": 1,
    "chipset": "B850",
@@ -21587,7 +22191,10 @@
    "sk": "LGA1851",
    "mem": "DDR5",
    "ram": 2,
-   "dim": [218, 244],
+   "dim": [
+    218,
+    244
+   ],
    "sd": 84,
    "pcie": 1,
    "chipset": "B860",
@@ -39312,16 +39919,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 40,
-    "y": 40
+    "x": 4,
+    "y": 43
    },
    "zones": [
     {
      "id": "side2",
      "label": "Side 2 (behind the tray)",
      "ax": "fv",
-     "x": 40,
-     "y": 60,
+     "x": 22,
+     "y": 34,
      "from": "t",
      "inw": [
       0,
@@ -39342,8 +39949,8 @@
      "id": "side1",
      "label": "Side 1 (behind the tray)",
      "ax": "fv",
-     "x": 170,
-     "y": 60,
+     "x": 164,
+     "y": 42,
      "from": "t",
      "inw": [
       0,
@@ -39360,8 +39967,8 @@
      "id": "rear",
      "label": "Rear (outside bracket)",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": -30,
+     "y": 238,
      "w": 25,
      "from": "t",
      "inw": [
@@ -39372,7 +39979,8 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 119
     }
    ],
    "stock": [
@@ -39411,7 +40019,10 @@
     "base": 100,
     "bk": "mesh"
    },
-   "tz": 100
+   "tz": 102,
+   "ft": 0,
+   "rx": 0,
+   "sh": 420
   },
   "image": "/parts/maker/case-lian-li-sup-01.webp"
  },
@@ -39454,16 +40065,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 40,
-    "y": 40
+    "x": 4,
+    "y": 43
    },
    "zones": [
     {
      "id": "side2",
      "label": "Side 2 (behind the tray)",
      "ax": "fv",
-     "x": 40,
-     "y": 60,
+     "x": 22,
+     "y": 34,
      "from": "t",
      "inw": [
       0,
@@ -39484,8 +40095,8 @@
      "id": "side1",
      "label": "Side 1 (behind the tray)",
      "ax": "fv",
-     "x": 170,
-     "y": 60,
+     "x": 164,
+     "y": 42,
      "from": "t",
      "inw": [
       0,
@@ -39502,8 +40113,8 @@
      "id": "rear",
      "label": "Rear (outside bracket)",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": -30,
+     "y": 238,
      "w": 25,
      "from": "t",
      "inw": [
@@ -39514,7 +40125,8 @@
      "rad": [],
      "opts": {
       "120": 1
-     }
+     },
+     "cz": 119
     }
    ],
    "stock": [
@@ -39553,7 +40165,10 @@
     "base": 100,
     "bk": "mesh"
    },
-   "tz": 100
+   "tz": 102,
+   "ft": 0,
+   "rx": 0,
+   "sh": 420
   },
   "image": "/parts/maker/case-lian-li-sup-01-white.webp"
  },
@@ -39725,7 +40340,8 @@
     "cn": "angle",
     "ref": "maker product page photos"
    },
-   "tz": 39
+   "tz": 39,
+   "sx": 396
   },
   "image": "/parts/maker/case-hyte-y40.webp"
  },
@@ -39896,7 +40512,8 @@
     "cn": "angle",
     "ref": "maker product page photos"
    },
-   "tz": 39
+   "tz": 39,
+   "sx": 396
   },
   "image": "/parts/maker/case-hyte-y40-snow-white.webp"
  },
@@ -40067,7 +40684,8 @@
     "cn": "angle",
     "ref": "maker product page photos"
    },
-   "tz": 39
+   "tz": 39,
+   "sx": 396
   },
   "image": "/parts/maker/case-hyte-y40-red.webp"
  },
@@ -40097,7 +40715,8 @@
      "ATX"
     ],
     "len": 225,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 222
    },
    "lay": "dual",
    "bd": {
@@ -40260,7 +40879,8 @@
      "ATX"
     ],
     "len": 225,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 222
    },
    "lay": "dual",
    "bd": {
@@ -40424,12 +41044,14 @@
      "ATX"
     ],
     "len": 255,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "top rear, behind the motherboard tray",
+    "at": "side",
+    "y": 20
    },
    "lay": "dual",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 180
    },
    "zones": [
     {
@@ -40437,7 +41059,7 @@
      "label": "Side (beside the motherboard)",
      "ax": "fv",
      "x": 400,
-     "y": 26,
+     "y": 50,
      "from": "t",
      "inw": [
       0,
@@ -40478,7 +41100,8 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 166
     },
     {
      "id": "rear",
@@ -40589,12 +41212,14 @@
      "ATX"
     ],
     "len": 255,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "top rear, behind the motherboard tray",
+    "at": "side",
+    "y": 20
    },
    "lay": "dual",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 180
    },
    "zones": [
     {
@@ -40602,7 +41227,7 @@
      "label": "Side (beside the motherboard)",
      "ax": "fv",
      "x": 400,
-     "y": 26,
+     "y": 50,
      "from": "t",
      "inw": [
       0,
@@ -40643,7 +41268,8 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 166
     },
     {
      "id": "rear",
@@ -40754,20 +41380,21 @@
      "SFX"
     ],
     "len": 225,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 158
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 9,
+    "y": 71
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 347,
-     "y": 26,
+     "x": 324,
+     "y": 60,
      "from": "t",
      "inw": [
       0,
@@ -40786,9 +41413,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 409,
+     "x": 45,
+     "y": 6,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40804,14 +41431,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 206
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 45,
      "w": 25,
      "from": "t",
      "inw": [
@@ -40824,15 +41452,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 227
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 349,
-     "w": 409,
+     "x": 45,
+     "y": 324,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40848,7 +41477,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 206
     }
    ],
    "stock": [],
@@ -40877,7 +41507,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 24,
+   "tz": 107
   },
   "image": "/parts/maker/case-corsair-2500x.webp"
  },
@@ -40905,20 +41537,21 @@
      "SFX"
     ],
     "len": 225,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 158
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 9,
+    "y": 71
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 347,
-     "y": 26,
+     "x": 324,
+     "y": 60,
      "from": "t",
      "inw": [
       0,
@@ -40937,9 +41570,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 409,
+     "x": 45,
+     "y": 6,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40955,14 +41588,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 206
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 45,
      "w": 25,
      "from": "t",
      "inw": [
@@ -40975,15 +41609,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 227
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 349,
-     "w": 409,
+     "x": 45,
+     "y": 324,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -40999,7 +41634,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 206
     }
    ],
    "stock": [],
@@ -41028,7 +41664,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 24,
+   "tz": 107
   },
   "image": "/parts/maker/case-corsair-2500x-white.webp"
  },
@@ -41057,20 +41695,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 117
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 94
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 334,
-     "y": 26,
+     "x": 331,
+     "y": 82,
      "from": "t",
      "inw": [
       0,
@@ -41091,8 +41730,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 30,
+     "y": 10,
      "w": 396,
      "h": 25,
      "from": "f",
@@ -41109,14 +41748,15 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 178
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 99,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41129,14 +41769,15 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 223
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 468,
+     "x": 35,
+     "y": 438,
      "w": 396,
      "h": 25,
      "from": "f",
@@ -41153,14 +41794,25 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 178
     }
    ],
-   "stock": [],
-   "sv": 0,
-   "inc": "None listed",
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × F120 RGB Duo (side) + 1 × F120Q (rear)",
    "notes": [
-    "Comes with three 120 mm F120 RGB Duo fans and one 120 mm F120Q rear fan; the starter layout shows a typical arrangement.",
     "Side intake beside the motherboard: 3 × 120 mm fans or up to a 360 mm radiator."
    ],
    "src": [
@@ -41181,7 +41833,9 @@
     "tp": "glass",
     "cn": "pano",
     "ref": "maker product page photos; glass front, side and top"
-   }
+   },
+   "tz": 103,
+   "ft": 31
   },
   "image": "/parts/maker/case-nzxt-h9-elite.webp"
  },
@@ -41209,20 +41863,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 117
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 94
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 334,
-     "y": 26,
+     "x": 331,
+     "y": 82,
      "from": "t",
      "inw": [
       0,
@@ -41243,8 +41898,8 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 30,
+     "y": 10,
      "w": 396,
      "h": 25,
      "from": "f",
@@ -41261,14 +41916,15 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 178
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 99,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41281,14 +41937,15 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 223
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 468,
+     "x": 35,
+     "y": 438,
      "w": 396,
      "h": 25,
      "from": "f",
@@ -41305,14 +41962,25 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 178
     }
    ],
-   "stock": [],
-   "sv": 0,
-   "inc": "None listed",
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × F120 RGB Duo (side) + 1 × F120Q (rear)",
    "notes": [
-    "Comes with three 120 mm F120 RGB Duo fans and one 120 mm F120Q rear fan; the starter layout shows a typical arrangement.",
     "Side intake beside the motherboard: 3 × 120 mm fans or up to a 360 mm radiator."
    ],
    "src": [
@@ -41333,7 +42001,9 @@
     "tp": "glass",
     "cn": "pano",
     "ref": "maker product page photos; glass front, side and top"
-   }
+   },
+   "tz": 103,
+   "ft": 31
   },
   "image": "/parts/maker/case-nzxt-h9-elite-white.webp"
  },
@@ -41644,16 +42314,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 12,
+    "y": 84
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 503,
-     "y": 26,
+     "x": 465,
+     "y": 92,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41672,15 +42342,16 @@
       280,
       360,
       420
-     ]
+     ],
+     "cz": 123
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 460,
+     "x": 30,
+     "y": 6,
+     "w": 450,
      "h": 25,
      "from": "f",
      "inw": [
@@ -41699,14 +42370,15 @@
       280,
       360,
       420
-     ]
+     ],
+     "cz": 151
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 83,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41721,15 +42393,16 @@
      "rad": [
       120,
       140
-     ]
+     ],
+     "cz": 161
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 427,
-     "w": 400,
+     "x": 33,
+     "y": 380,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -41744,7 +42417,8 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 150
     }
    ],
    "stock": [
@@ -41786,7 +42460,8 @@
     "col": [
      [
       "Black",
-      "#1a1d24"
+      "#1a1d24",
+      "#8a5d42"
      ]
     ],
     "fr": "mesh",
@@ -41795,7 +42470,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 22,
+   "sh": 405,
+   "sx": 420,
+   "tz": 32
   },
   "image": "/parts/maker/case-antec-flux-pro.webp"
  },
@@ -41806,7 +42485,7 @@
   "brand": "Antec",
   "type": "Full tower",
   "samplePriceCents": null,
-  "makerUrl": "https://www.antec.com/product/case/flux-pro",
+  "makerUrl": "https://www.antec.com/product/case/flux-pro-white",
   "specs": {
    "D": 530,
    "W": 245,
@@ -41828,16 +42507,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 12,
+    "y": 84
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 503,
-     "y": 26,
+     "x": 465,
+     "y": 92,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41856,15 +42535,16 @@
       280,
       360,
       420
-     ]
+     ],
+     "cz": 123
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 460,
+     "x": 30,
+     "y": 6,
+     "w": 450,
      "h": 25,
      "from": "f",
      "inw": [
@@ -41883,14 +42563,15 @@
       280,
       360,
       420
-     ]
+     ],
+     "cz": 151
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 83,
      "w": 25,
      "from": "t",
      "inw": [
@@ -41905,15 +42586,16 @@
      "rad": [
       120,
       140
-     ]
+     ],
+     "cz": 161
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 427,
-     "w": 400,
+     "x": 33,
+     "y": 380,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -41928,7 +42610,8 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 150
     }
    ],
    "stock": [
@@ -41970,7 +42653,8 @@
     "col": [
      [
       "White",
-      "#e7e9ee"
+      "#e7e9ee",
+      "#c9a48a"
      ]
     ],
     "fr": "mesh",
@@ -41979,7 +42663,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 22,
+   "sh": 405,
+   "sx": 420,
+   "tz": 32
   },
   "image": "/parts/maker/case-antec-flux-pro-white.webp"
  },
@@ -42013,16 +42701,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 10,
+    "y": 32.5
    },
    "zones": [
     {
      "id": "side",
      "label": "Front",
      "ax": "v",
-     "x": 373,
-     "y": 26,
+     "x": 367,
+     "y": 43,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42037,14 +42725,15 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 176
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 30,
+     "y": 5,
      "w": 330,
      "h": 25,
      "from": "f",
@@ -42060,14 +42749,15 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 176
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 28,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42080,14 +42770,15 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 215
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 357,
+     "x": 30,
+     "y": 334,
      "w": 330,
      "h": 25,
      "from": "f",
@@ -42103,7 +42794,8 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 176
     }
    ],
    "stock": [
@@ -42119,7 +42811,7 @@
     ]
    ],
    "sv": 1,
-   "inc": "2×140 mm side + 1×120 mm rear",
+   "inc": "2×140 mm front + 1×120 mm rear",
    "notes": [
     "Extra side mount for 2 × 120 mm fans or a 240 mm radiator.",
     "Optional vertical GPU kit: top mode leaves 60 mm and room for two 120 mm fans underneath; bottom mode leaves 20 mm and no fans."
@@ -42148,7 +42840,9 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 21,
+   "tz": 94
   },
   "image": "/parts/maker/case-lian-li-o11-air-mini.webp"
  },
@@ -42182,16 +42876,16 @@
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 10,
+    "y": 32.5
    },
    "zones": [
     {
      "id": "side",
      "label": "Front",
      "ax": "v",
-     "x": 373,
-     "y": 26,
+     "x": 367,
+     "y": 43,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42206,14 +42900,15 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 176
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 30,
+     "y": 5,
      "w": 330,
      "h": 25,
      "from": "f",
@@ -42229,14 +42924,15 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 176
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 28,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42249,14 +42945,15 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 215
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 357,
+     "x": 30,
+     "y": 334,
      "w": 330,
      "h": 25,
      "from": "f",
@@ -42272,7 +42969,8 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "cz": 176
     }
    ],
    "stock": [
@@ -42288,7 +42986,7 @@
     ]
    ],
    "sv": 1,
-   "inc": "2×140 mm side + 1×120 mm rear",
+   "inc": "2×140 mm front + 1×120 mm rear",
    "notes": [
     "Extra side mount for 2 × 120 mm fans or a 240 mm radiator.",
     "Optional vertical GPU kit: top mode leaves 60 mm and room for two 120 mm fans underneath; bottom mode leaves 20 mm and no fans."
@@ -42317,7 +43015,9 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "ft": 21,
+   "tz": 94
   },
   "image": "/parts/maker/case-lian-li-o11-air-mini-white.webp"
  },
@@ -42345,20 +43045,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 228
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 18,
+    "y": 71
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 318,
-     "y": 26,
+     "x": 292,
+     "y": 28,
      "from": "t",
      "inw": [
       0,
@@ -42378,9 +43079,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 40,
+     "y": 5,
+     "w": 372,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42398,14 +43099,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 188
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42418,7 +43120,28 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 217
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 36,
+     "y": 390,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 186
     }
    ],
    "stock": [],
@@ -42426,7 +43149,6 @@
    "inc": "None listed",
    "notes": [
     "No fans included.",
-    "No bottom fan or radiator mount.",
     "Vertical mounting uses the three vertical slots and needs a riser cable bought separately."
    ],
    "src": [
@@ -42455,7 +43177,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 100,
+   "ft": 30
   },
   "image": "/parts/maker/case-asus-tuf-gaming-gt502.webp"
  },
@@ -42483,20 +43207,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 228
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 18,
+    "y": 71
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 318,
-     "y": 26,
+     "x": 292,
+     "y": 28,
      "from": "t",
      "inw": [
       0,
@@ -42516,9 +43241,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 380,
+     "x": 40,
+     "y": 5,
+     "w": 372,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42536,14 +43261,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 188
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 80,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42556,7 +43282,28 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 217
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 36,
+     "y": 390,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 186
     }
    ],
    "stock": [],
@@ -42564,7 +43311,6 @@
    "inc": "None listed",
    "notes": [
     "No fans included.",
-    "No bottom fan or radiator mount.",
     "Vertical mounting uses the three vertical slots and needs a riser cable bought separately."
    ],
    "src": [
@@ -42593,7 +43339,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 100,
+   "ft": 30
   },
   "image": "/parts/maker/case-asus-tuf-gaming-gt502-white.webp"
  },
@@ -42627,16 +43375,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 35
    },
    "zones": [
     {
      "id": "front",
      "label": "Right side (beside the motherboard)",
      "ax": "fv",
-     "x": 322,
-     "y": 26,
+     "x": 285,
+     "y": 52,
      "from": "t",
      "inw": [
       0,
@@ -42653,9 +43401,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 384,
+     "x": 33,
+     "y": 3,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42671,14 +43419,15 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 140
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 40,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42692,15 +43441,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 150
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 338,
-     "w": 324,
+     "x": 24,
+     "y": 305,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42747,7 +43497,9 @@
     "cn": "pano",
     "ref": "maker product page photos"
    },
-   "tz": 32
+   "tz": 32,
+   "ft": 25,
+   "sh": 330
   },
   "image": "/parts/maker/case-thermaltake-view-270-tg-argb.webp"
  },
@@ -42780,16 +43532,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 14,
+    "y": 35
    },
    "zones": [
     {
      "id": "front",
      "label": "Right side (beside the motherboard)",
      "ax": "fv",
-     "x": 322,
-     "y": 26,
+     "x": 285,
+     "y": 52,
      "from": "t",
      "inw": [
       0,
@@ -42806,9 +43558,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 384,
+     "x": 33,
+     "y": 3,
+     "w": 400,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42824,14 +43576,15 @@
       120,
       240,
       360
-     ]
+     ],
+     "cz": 140
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 40,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42845,15 +43598,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 150
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 338,
-     "w": 324,
+     "x": 24,
+     "y": 305,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42900,7 +43654,9 @@
     "cn": "pano",
     "ref": "maker product page photos"
    },
-   "tz": 32
+   "tz": 32,
+   "ft": 25,
+   "sh": 330
   },
   "image": "/parts/maker/case-thermaltake-view-270-tg-argb-white.webp"
  },
@@ -42929,20 +43685,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 70
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 11,
+    "y": 48
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 294,
-     "y": 26,
+     "x": 290,
+     "y": 60,
      "from": "t",
      "inw": [
       0,
@@ -42961,9 +43718,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 354,
+     "x": 22,
+     "y": 9,
+     "w": 380,
      "h": 25,
      "from": "f",
      "inw": [
@@ -42972,20 +43729,22 @@
      ],
      "dir": "out",
      "opts": {
-      "120": 2,
+      "120": 3,
       "140": 2
      },
      "rad": [
       240,
-      280
-     ]
+      280,
+      360
+     ],
+     "cz": 196
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 66,
      "w": 25,
      "from": "t",
      "inw": [
@@ -42996,15 +43755,16 @@
      "opts": {
       "120": 1
      },
-     "rad": []
+     "rad": [],
+     "cz": 199
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 365,
-     "w": 354,
+     "x": 16,
+     "y": 340,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -43013,9 +43773,10 @@
      ],
      "dir": "in",
      "opts": {
-      "120": 2
+      "120": 3
      },
-     "rad": []
+     "rad": [],
+     "cz": 196
     }
    ],
    "stock": [],
@@ -43046,7 +43807,9 @@
     "cn": "pano",
     "ref": "maker product page photos"
    },
-   "tz": 90
+   "tz": 93,
+   "ft": 24,
+   "rx": 0
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-mini-v2.webp"
  },
@@ -43075,20 +43838,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 70
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 11,
+    "y": 48
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 294,
-     "y": 26,
+     "x": 290,
+     "y": 60,
      "from": "t",
      "inw": [
       0,
@@ -43107,9 +43871,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 354,
+     "x": 22,
+     "y": 9,
+     "w": 380,
      "h": 25,
      "from": "f",
      "inw": [
@@ -43118,20 +43882,22 @@
      ],
      "dir": "out",
      "opts": {
-      "120": 2,
+      "120": 3,
       "140": 2
      },
      "rad": [
       240,
-      280
-     ]
+      280,
+      360
+     ],
+     "cz": 196
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 66,
      "w": 25,
      "from": "t",
      "inw": [
@@ -43142,15 +43908,16 @@
      "opts": {
       "120": 1
      },
-     "rad": []
+     "rad": [],
+     "cz": 199
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 365,
-     "w": 354,
+     "x": 16,
+     "y": 340,
+     "w": 390,
      "h": 25,
      "from": "f",
      "inw": [
@@ -43159,9 +43926,10 @@
      ],
      "dir": "in",
      "opts": {
-      "120": 2
+      "120": 3
      },
-     "rad": []
+     "rad": [],
+     "cz": 196
     }
    ],
    "stock": [],
@@ -43192,7 +43960,9 @@
     "cn": "pano",
     "ref": "maker product page photos"
    },
-   "tz": 90
+   "tz": 93,
+   "ft": 24,
+   "rx": 0
   },
   "image": "/parts/maker/case-lian-li-o11-dynamic-mini-v2-white.webp"
  },
@@ -43221,7 +43991,8 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 100
    },
    "lay": "dual",
    "bd": {
@@ -43393,7 +44164,8 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 100
    },
    "lay": "dual",
    "bd": {
@@ -43546,7 +44318,7 @@
   "slug": "case-phanteks-evolv-x2",
   "name": "Evolv X2 Black",
   "brand": "Phanteks",
-  "type": "Dual chamber",
+  "type": "Full tower",
   "samplePriceCents": null,
   "mpn": "PH-ES524XTG_DBK01",
   "makerUrl": "https://phanteks.com/product/evolv-x2-black/",
@@ -43567,12 +44339,12 @@
      "ATX"
     ],
     "len": 250,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 96
    },
    "zones": [
     {
@@ -43601,7 +44373,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 110,
      "w": 25,
      "from": "t",
      "inw": [
@@ -43619,7 +44391,7 @@
      "label": "Bottom",
      "ax": "h",
      "x": 60,
-     "y": 561,
+     "y": 397,
      "w": 384,
      "h": 25,
      "from": "f",
@@ -43668,7 +44440,9 @@
     "tp": "solid",
     "led": "edges",
     "ref": "PC Gamer review: glass on three sides, fans hidden under the top"
-   }
+   },
+   "tz": 34,
+   "sh": 422
   },
   "image": "/parts/maker/case-phanteks-evolv-x2.webp"
  },
@@ -43677,7 +44451,7 @@
   "slug": "case-phanteks-evolv-x2-white",
   "name": "Evolv X2 White",
   "brand": "Phanteks",
-  "type": "Dual chamber",
+  "type": "Full tower",
   "samplePriceCents": null,
   "makerUrl": "https://phanteks.com/product/evolv-x2-black/",
   "specs": {
@@ -43697,12 +44471,12 @@
      "ATX"
     ],
     "len": 250,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "bottom rear, under the PSU shroud"
    },
-   "lay": "dual",
+   "lay": "std",
    "bd": {
     "x": 46,
-    "y": 66
+    "y": 96
    },
    "zones": [
     {
@@ -43731,7 +44505,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 110,
      "w": 25,
      "from": "t",
      "inw": [
@@ -43749,7 +44523,7 @@
      "label": "Bottom",
      "ax": "h",
      "x": 60,
-     "y": 561,
+     "y": 397,
      "w": 384,
      "h": 25,
      "from": "f",
@@ -43798,7 +44572,9 @@
     "tp": "solid",
     "led": "edges",
     "ref": "PC Gamer review: glass on three sides, fans hidden under the top"
-   }
+   },
+   "tz": 34,
+   "sh": 422
   },
   "image": "/parts/maker/case-phanteks-evolv-x2-white.webp"
  },
@@ -43828,7 +44604,8 @@
      "ATX"
     ],
     "len": 180,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 290
    },
    "lay": "dual",
    "bd": {
@@ -43841,7 +44618,7 @@
      "label": "Side (beside the motherboard)",
      "ax": "fv",
      "x": 376,
-     "y": 26,
+     "y": 69,
      "from": "t",
      "inw": [
       0,
@@ -43962,7 +44739,8 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "HWCooling review: glass front and side, perforated top"
-   }
+   },
+   "tz": 95
   },
   "image": "/parts/maker/case-deepcool-ch780.webp"
  },
@@ -43991,7 +44769,8 @@
      "ATX"
     ],
     "len": 180,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 290
    },
    "lay": "dual",
    "bd": {
@@ -44004,7 +44783,7 @@
      "label": "Side (beside the motherboard)",
      "ax": "fv",
      "x": 376,
-     "y": 26,
+     "y": 69,
      "from": "t",
      "inw": [
       0,
@@ -44125,7 +44904,8 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "HWCooling review: glass front and side, perforated top"
-   }
+   },
+   "tz": 95
   },
   "image": "/parts/maker/case-deepcool-ch780-white.webp"
  },
@@ -44153,7 +44933,8 @@
      "ATX"
     ],
     "len": 185,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 220
    },
    "lay": "dual",
    "bd": {
@@ -44316,7 +45097,8 @@
      "ATX"
     ],
     "len": 185,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 220
    },
    "lay": "dual",
    "bd": {
@@ -44465,9 +45247,9 @@
   "mpn": "CM-H91FB-01",
   "makerUrl": "https://techpowerup.com/review/nzxt-h9-flow",
   "specs": {
-   "D": 495,
+   "D": 466,
    "W": 290,
-   "H": 466,
+   "H": 495,
    "ff": [
     "ATX",
     "mATX",
@@ -44480,20 +45262,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 117
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 94
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 363,
-     "y": 26,
+     "x": 331,
+     "y": 82,
      "from": "t",
      "inw": [
       0,
@@ -44514,9 +45297,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 425,
+     "x": 30,
+     "y": 10,
+     "w": 396,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44532,14 +45315,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 178
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 99,
      "w": 25,
      "from": "t",
      "inw": [
@@ -44552,15 +45336,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 223
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 439,
-     "w": 425,
+     "x": 35,
+     "y": 438,
+     "w": 396,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44576,7 +45361,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 178
     }
    ],
    "stock": [
@@ -44616,7 +45402,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 103,
+   "ft": 31
   }
  },
  {
@@ -44629,9 +45417,9 @@
   "mpn": "CM-H91FW-01",
   "makerUrl": "https://techpowerup.com/review/nzxt-h9-flow",
   "specs": {
-   "D": 495,
+   "D": 466,
    "W": 290,
-   "H": 466,
+   "H": 495,
    "ff": [
     "ATX",
     "mATX",
@@ -44644,20 +45432,21 @@
      "ATX"
     ],
     "len": 200,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 117
    },
    "lay": "dual",
    "bd": {
-    "x": 46,
-    "y": 66
+    "x": 16,
+    "y": 94
    },
    "zones": [
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 363,
-     "y": 26,
+     "x": 331,
+     "y": 82,
      "from": "t",
      "inw": [
       0,
@@ -44678,9 +45467,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 425,
+     "x": 30,
+     "y": 10,
+     "w": 396,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44696,14 +45485,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 178
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 2,
-     "y": 44,
+     "y": 99,
      "w": 25,
      "from": "t",
      "inw": [
@@ -44716,15 +45506,16 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 223
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 439,
-     "w": 425,
+     "x": 35,
+     "y": 438,
+     "w": 396,
      "h": 25,
      "from": "f",
      "inw": [
@@ -44740,7 +45531,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 178
     }
    ],
    "stock": [
@@ -44780,7 +45572,9 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 103,
+   "ft": 31
   },
   "image": "/parts/maker/case-nzxt-h9-flow-2023-white.webp"
  },
@@ -45094,16 +45888,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 30
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 447,
-     "y": 26,
+     "x": 424,
+     "y": 41,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45120,15 +45914,26 @@
       140,
       240,
       280
-     ]
+     ],
+     "at": {
+      "120": [
+       41,
+       183
+      ],
+      "140": [
+       30,
+       172
+      ]
+     },
+     "cz": 110
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 404,
+     "x": 28,
+     "y": 4,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -45143,14 +45948,15 @@
      "rad": [
       120,
       240
-     ]
+     ],
+     "cz": 122
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 55,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45163,7 +45969,8 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 145
     }
    ],
    "stock": [
@@ -45201,7 +46008,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 23,
+   "ft": 17,
+   "rx": 13,
+   "sh": 336
   },
   "image": "/parts/maker/case-fractal-pop-air-rgb.webp"
  },
@@ -45233,16 +46044,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 28,
+    "y": 30
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 447,
-     "y": 26,
+     "x": 424,
+     "y": 41,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45259,15 +46070,26 @@
       140,
       240,
       280
-     ]
+     ],
+     "at": {
+      "120": [
+       41,
+       183
+      ],
+      "140": [
+       30,
+       172
+      ]
+     },
+     "cz": 110
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
-     "w": 404,
+     "x": 28,
+     "y": 4,
+     "w": 290,
      "h": 25,
      "from": "f",
      "inw": [
@@ -45282,14 +46104,15 @@
      "rad": [
       120,
       240
-     ]
+     ],
+     "cz": 122
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 15,
+     "y": 55,
      "w": 25,
      "from": "t",
      "inw": [
@@ -45302,7 +46125,8 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 145
     }
    ],
    "stock": [
@@ -45340,7 +46164,11 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 23,
+   "ft": 17,
+   "rx": 13,
+   "sh": 336
   },
   "image": "/parts/maker/case-fractal-pop-air-rgb-white.webp"
  },

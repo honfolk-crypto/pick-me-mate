@@ -103,15 +103,6 @@ const KNOWN: string[] = [
   'case-phanteks-eclipse-g360a front radiator: fans (top)',
   'case-phanteks-eclipse-g360a top radiator: fans (front)',
   /*
-   * A bottom radiator in the CH780 and NV7 is drawn 26 to 31 mm into a power supply shroud these cases don't have: the
-   * power supply is in the rear chamber and the bottom fans sit on the floor, but the rear chamber is drawn too
-   * shallow to hold it, so the model puts it under a shroud. Needs each case's measured rear-chamber depth.
-   */
-  'case-deepcool-ch780 bottom radiator: psu',
-  'case-deepcool-ch780 bottom radiator: shroud',
-  'case-phanteks-nv7 bottom radiator: psu',
-  'case-phanteks-nv7 bottom radiator: shroud',
-  /*
    * Odd one: a rear 240 beside the card (O11 Vision). It needs a look at whether the checks or the model are wrong.
    */
   'case-lian-li-o11-vision rear radiator: gpu',
@@ -203,7 +194,13 @@ describe('3D view: parts fit in the case', () => {
       const shell = new THREE.Box3(new THREE.Vector3(-D / 2 - 1, -H / 2 - 1, -W / 2 - 1), new THREE.Vector3(D / 2 + 1, H / 2 + 1, W / 2 + 1));
       checked++;
       for (const { part, zone, box } of boxes(b.s)) {
-        if (!INSIDE.includes(part) || shell.containsBox(box)) continue;
+        if (!INSIDE.includes(part)) continue;
+        // A fan bracket the maker puts outside the back (SUP 01): its fan has to be behind the case, not in the panel.
+        if (part === 'fans' && b.c.specs.zones.some((z) => z.id === zone && z.x < 0)) {
+          if (box.max.x > shell.min.x) bad.set(`${b.c.slug}: ${part} (${zone}) pokes in`, `${name(b)}: the outside fan reaches into the case`);
+          continue;
+        }
+        if (shell.containsBox(box)) continue;
         const out = ['x', 'y', 'z']
           .map((k) => {
             const a = k as 'x' | 'y' | 'z';

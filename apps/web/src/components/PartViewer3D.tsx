@@ -152,8 +152,7 @@ export default function PartViewer3D({ part }: { part: Part }) {
       if (controls.update()) moving = true;
       if (!moving) return;
       const up = camera.position.y / camera.position.length();
-      // A case's top panel would hide the inside from straight above, and the floor would hide a part from below.
-      for (const o of m?.lid ?? []) o.visible = up <= 0.85;
+      // The floor would hide a part from below.
       floor.visible = up > 0 && up <= 0.85 && !m?.floats;
       renderer.render(root, camera);
       drawn = now;
