@@ -74,6 +74,7 @@ import type { CaseLayout } from './caseParts';
 import { styledCase } from './caseStyles';
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
+import { boardPhoto } from './boardPhotos';
 import { boardPlace, moboLayoutFor } from './moboLayout';
 import { styledMobo, type MoboModel } from './moboStyles';
 import { tracedMobo } from './moboTraced';
@@ -705,7 +706,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const reg = { geo: <T extends THREE.BufferGeometry>(g: T) => (geos.add(g), g), mat: (q: THREE.MeshStandardMaterialParameters) => mat(q), tex: <T extends THREE.Texture>(t: T) => (textures.add(t), t), light: () => boardLight };
     const bs = boardSlots(M);
     const board = layout
-      ? tracedMobo({ layout, w: b.w, h: b.h, sk: M.specs.sk, sy: at.sy, ssd: !!s.stor?.specs.m, cpu: !!s.cpu }, reg)
+      ? tracedMobo({ layout, photo: boardPhoto(M), w: b.w, h: b.h, sk: M.specs.sk, ssd: !!s.stor?.specs.m, cpu: !!s.cpu }, reg)
       : styledMobo(
           {
             look: moboLookFor(M),
@@ -730,7 +731,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       ch.position.add(P(bx, by, boardZ));
       group.add(ch);
     }
-    const slotCols = layout ? (layout.dimmC ?? ['#17181b']) : [(board as MoboModel).look.slot];
+    const slotCol = layout ? null : (board as MoboModel).look.slot;
     mark('board');
     // Memory: sticks 133 mm long.
     const Rm = s.ram;
@@ -738,20 +739,17 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const ht = Rm ? (Rm.specs.ht ?? (Rm.specs.rgb ? 44 : 34)) : 4;
       ramArea = { x0: Math.min(ramX(0), ramX(slots - 1)) - 1, x1: Math.max(ramX(0), ramX(slots - 1)) + 7, y0: ram0, y1: ram1, top: boardZ + ht };
     }
-    const groove = mat({ color: '#060708', roughness: 0.9 });
-    for (let i = 0; i < slots; i++) {
-      const x = ramX(i);
-      const col = slotCols[i % slotCols.length]!;
-      const slotMat = mat({ color: col, roughness: 0.6 });
-      const latch = mat({ color: new THREE.Color(col).getHSL({ h: 0, s: 0, l: 0 }).l > 0.5 ? '#d9dbde' : '#2b2e34', roughness: 0.5 });
-      // Two walls with the slot between them, and a clip at each end.
-      box(x, x + 6, ram0, ram1, boardZ, boardZ + 3, slotMat);
-      box(x, x + 1.9, ram0, ram1, boardZ + 3, boardZ + 4, slotMat);
-      box(x + 4.1, x + 6, ram0, ram1, boardZ + 3, boardZ + 4, slotMat);
-      box(x + 1.9, x + 4.1, ram0, ram1, boardZ + 3, boardZ + 3.05, groove);
-      box(x, x + 6, ram0 - 5, ram0, boardZ, boardZ + 8, latch);
-      box(x + 1.6, x + 4.4, ram0 - 6.5, ram0 - 5, boardZ + 5, boardZ + 9, latch);
-      if (ram1 + 5 < b.y + b.h) box(x, x + 6, ram1, ram1 + 5, boardZ, boardZ + 8, latch);
+    // A measured board draws its own memory slots.
+    if (slotCol) {
+      const slotMat = mat({ color: slotCol, roughness: 0.6 });
+      const latch = mat({ color: slotCol === '#121317' ? '#3a3f49' : '#d9dbde', roughness: 0.5 });
+      for (let i = 0; i < slots; i++) {
+        const x = ramX(i);
+        box(x, x + 6, ram0, ram1, boardZ, boardZ + 4, slotMat);
+        // Clips at each end of the slot.
+        box(x, x + 6, ram0 - 5, ram0, boardZ, boardZ + 8, latch);
+        if (ram1 + 5 < b.y + b.h) box(x, x + 6, ram1, ram1 + 5, boardZ, boardZ + 8, latch);
+      }
     }
     if (Rm) {
       // Fill slots 2 and 4 first, as boards recommend for two sticks.
@@ -781,7 +779,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // height there, which put it through the CPU cooler).
     const slotY = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
     gy = Math.round(slotY - 6);
-    slotAt = P(b.x + 50 + PCIE_X16_MM / 2, slotY, boardZ + 10);
+    slotAt = P(b.x + at.slotX + PCIE_X16_MM / 2, slotY, boardZ + 10);
   }
   mark('board');
   if (s.stor && !s.stor.specs.m) {

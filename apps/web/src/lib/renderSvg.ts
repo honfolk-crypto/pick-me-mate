@@ -292,8 +292,8 @@ export function renderScene(s: SceneInput): string {
     {
       const slotY = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
       gy = Math.round(slotY - 6);
-      h += `<rect x="${b.x + 50}" y="${slotY - 3}" width="${PCIE_X16_MM}" height="6" rx="1" fill="#0b0d12" stroke="#4a5166"/>`;
-      slot = { x: b.x + 50 + PCIE_X16_MM / 2, y: slotY };
+      h += `<rect x="${b.x + at.slotX}" y="${slotY - 3}" width="${PCIE_X16_MM}" height="6" rx="1" fill="#0b0d12" stroke="#4a5166"/>`;
+      slot = { x: b.x + at.slotX + PCIE_X16_MM / 2, y: slotY };
     }
   }
 

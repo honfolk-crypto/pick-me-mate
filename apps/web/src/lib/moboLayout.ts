@@ -1,7 +1,7 @@
 /**
- * What a motherboard measured from its maker's straight-on photo looks like (moboLayouts.json, one entry per board).
- * Everything is in mm on the board's face: x from the rear I/O edge, y down from the top edge. Drawn by moboTraced.ts;
- * how the numbers were read, and which are guesses, is in docs/MOBO_LOOKS.md.
+ * Where everything sits on each motherboard, measured on the maker's straight-on photo (moboLayouts.json, one entry
+ * per board; written by tools/boards/layouts.py). In mm on the board's face: x from the rear I/O edge, y down from
+ * the top edge. Drawn by moboTraced.ts; how it was measured, and what is a guess, is in docs/MOBO_LOOKS.md.
  */
 import {
   BOARD_SIZE,
@@ -17,55 +17,29 @@ import {
 import layouts from './moboLayouts.json';
 
 export type Pt = [number, number];
-export type Finish = 'matte' | 'brushed' | 'gloss';
+type Box = [x: number, y: number, w: number, h: number];
 
-/** Print on a cover or on the board: x, y is its centre; rot in degrees clockwise; s the letter height. */
-export interface MoboText {
-  t: string;
-  x: number;
-  y: number;
-  s: number;
-  rot?: number;
-  c: string;
-}
-/** An area of a cover in another colour. With `h` it stands that far off the board (a step up from the cover). */
-export interface MoboPanel {
-  p: Pt[];
-  c: string;
-  f?: Finish;
-  h?: number;
-}
-/** Fins or vent slots over an area. dir: the way each fin runs. `cut`: slots in the face rather than standing fins. */
-export interface MoboFins {
-  p?: Pt[];
-  dir: 'h' | 'v' | 'diag' | 'diag2';
-  pitch: number;
-  cut?: 1;
-}
+/** A heatsink or cover: its real outline, how far it stands off the board, and the parts of it that stand higher or lower. */
 export interface MoboCover {
   k: 'io' | 'vrm' | 'm2' | 'chipset' | 'plate' | 'other';
   p: Pt[];
   h: number;
+  /** Colour of its sides. */
   c: string;
-  f?: Finish;
-  fins?: MoboFins[];
-  panels?: MoboPanel[];
-  /** Grooves and printed lines: colour (none: a groove), then points. */
-  lines?: { p: Pt[]; c?: string; w?: number }[];
-  text?: MoboText[];
+  steps?: { p: Pt[]; h: number }[];
   /** Areas that light up. */
   light?: Pt[][];
-  screws?: Pt[];
 }
+/** An expansion slot: its middle line, where it starts, its size and whether it has metal armour. */
 export interface MoboSlot {
   y: number;
   x: number;
   s: 16 | 4 | 1;
-  /** Metal armour round it. */
   a?: 1;
+  /** Colour of its plastic. */
   c?: string;
 }
-/** A rear port: type, and its top and bottom edge (y). */
+/** A rear port: type, and its top edge and height (y). */
 export interface MoboPort {
   t: string;
   y: number;
@@ -73,51 +47,40 @@ export interface MoboPort {
   c?: string;
 }
 export interface MoboLayout {
+  /** Whose photo is shown on it, when not its own (a board that looks the same). */
+  photo?: string;
+  /** How much the camera spread things out per mm of height, seen from the board's centre. */
+  k: number;
+  /** On photos taken from an angle: how far things lean, in mm per mm of height. */
+  shift?: Pt;
   pcb: string;
   covers: MoboCover[];
-  /** Socket centre. */
   socket: Pt;
-  /** Centre line (x) of each memory slot, and where they start and end. */
+  /** Centre line of each memory slot, and where they start and end. */
   dimm: number[];
-  dimmY: [number, number];
-  dimmC?: string[];
+  dimmY: Pt;
+  dimmC: string;
   slots: MoboSlot[];
-  /** Bare M.2 slots that can be seen: the connector's x, y and the drive's length (minus: runs towards the rear). */
-  m2?: [number, number, number][];
-  /** Top left corner and pins of each CPU power plug (`v`: runs down the board). */
-  eps?: [number, number, number, ('v' | 'h')?][];
-  /** Top left corner of the 24-pin plug; 'h' when it lies along the board's width. */
-  atx?: [number, number, ('v' | 'h')?];
-  /** SATA: x, y of the block's top left corner, ports, and 'side' (lies flat, facing the edge) or 'up'. */
-  sata?: [number, number, number, 'side' | 'up'][];
-  /** Other plugs and headers: x, y, width, height, colour. */
-  hdr?: [number, number, number, number, string][];
-  bat?: Pt;
-  chokes?: Pt[];
-  chokeC?: string;
-  caps?: Pt[];
-  /** Audio capacitors, where they stand out in their own colour. */
-  acaps?: Pt[];
-  acapC?: string;
-  /** Bare chips: x, y, width, height. */
-  chips?: [number, number, number, number][];
-  /** Mounting holes. */
-  holes?: Pt[];
-  /** Print and coloured areas on the circuit board itself. */
-  art?: MoboPanel[];
-  lines?: { p: Pt[]; c: string; w?: number }[];
-  text?: MoboText[];
+  /** Plugs, headers, ports and chips: a box and its height. */
+  boxes: [...Box, z: number, colour: string][];
+  /** Round parts (capacitors, the battery): centre, radius, height. */
+  rounds: [x: number, y: number, r: number, z: number][];
   ports?: MoboPort[];
+  /** The first M.2 slot, when it has no cover: where a drive starts and its middle line. */
+  ssd?: Pt;
 }
 
-const DATA = layouts as unknown as Record<string, MoboLayout | string>;
+const DATA = layouts as unknown as Record<string, MoboLayout>;
+const key = (m: Pick<Part, 'slug'>) => m.slug.replace(/^mobo-/, '');
 
-/** The measured layout of a catalogue board, or null when it has not been measured. Twins point to each other. */
+/** The measured layout of a catalogue board, or null when it has not been measured. */
 export function moboLayoutFor(m: Pick<Part, 'slug'> | null | undefined): MoboLayout | null {
-  if (!m) return null;
-  let d = DATA[m.slug.replace(/^mobo-/, '')];
-  if (typeof d === 'string') d = DATA[d];
-  return d && typeof d === 'object' ? d : null;
+  return (m && DATA[key(m)]) || null;
+}
+/** The file name of the photo a measured board is drawn with, or null. */
+export function boardPhotoFor(m: Pick<Part, 'slug'> | null | undefined): string | null {
+  const L = moboLayoutFor(m);
+  return m && L ? (L.photo ?? key(m)) : null;
 }
 
 /** Expansion slots sit at fixed positions, 20.32 mm apart: the position a measured slot is nearest to. */
@@ -130,20 +93,28 @@ export interface BoardPlace {
   sy: number;
   /** Left edge of each memory slot, and where the slots start and end. */
   ram: number[];
-  ramY: [number, number];
+  ramY: Pt;
+  /** Middle line and start of the first x16 slot. */
+  slotX: number;
+  slotY: number;
 }
 
-/**
- * Where a board's socket and memory slots are, in mm from its top rear corner: measured, or else the usual places.
- * Down the board the socket goes by its distance to the first x16 slot, which cooler and card clearances use too.
- */
+/** Where a board's socket, memory slots and first x16 slot are, in mm from its top rear corner: measured, or else the usual places. */
 export function boardPlace(m: Part<MoboSpecs>): BoardPlace {
   const [w, h] = BOARD_SIZE[m.specs.ff];
-  const sy = slotFromTop(m.specs.ff) + ((m.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (m.specs.sd ?? SOCKET_TO_SLOT_MM);
   const L = moboLayoutFor(m);
-  if (L) return { sx: L.socket[0], sy, ram: L.dimm.map((x) => x - 3), ramY: L.dimmY };
+  const first = L?.slots.find((s) => s.s === 16);
+  const slotY = slotFromTop(m.specs.ff) + ((m.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+  if (L) return { sx: L.socket[0], sy: L.socket[1], ram: L.dimm.map((x) => x - 3), ramY: L.dimmY, slotX: first?.x ?? 41.5, slotY: first?.y ?? slotY };
   const n = m.specs.ram ?? 4;
   // About 62% across a full-width board; by the right-hand edge on Mini-ITX.
   const at = (i: number) => (m.specs.ff === 'ITX' ? w - 14 - (n - i) * 9 : w * 0.62 + i * 9);
-  return { sx: w * socketAcross(m.specs.ff), sy, ram: Array.from({ length: n }, (_, i) => at(i)), ramY: [14, 14 + Math.min(133, h * 0.6)] };
+  return {
+    sx: w * socketAcross(m.specs.ff),
+    sy: slotY - (m.specs.sd ?? SOCKET_TO_SLOT_MM),
+    ram: Array.from({ length: n }, (_, i) => at(i)),
+    ramY: [14, 14 + Math.min(133, h * 0.6)],
+    slotX: 50,
+    slotY,
+  };
 }
