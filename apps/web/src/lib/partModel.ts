@@ -24,8 +24,10 @@ import {
   type Zone,
 } from '@pcbuilder/shared';
 import type { SceneInput } from './renderSvg';
+import { hasCadModel } from './cadList';
+import { aioFanLookFor, LOOK_INFO } from './fanLookList';
 import { cpuModel, driveModel } from './looseParts';
-import { buildPcModel, caseLook, type PcModel } from './scene3d';
+import { aioWhite, buildPcModel, caseLook, type PcModel } from './scene3d';
 
 export interface PartModel extends Pick<PcModel, 'rotors' | 'rainbow' | 'hueMaps' | 'lid'> {
   /** The part, turned the way it is shown and centred on the origin, in mm. */
@@ -85,7 +87,7 @@ const STAND = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
 /** Memory: its length runs left to right, its height up. */
 const STICK = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0));
 
-/** Face-on fans are drawn with their top edge down (it only shows on fans with a screen), so turn them upright. */
+/** Fans drawn from a maker's file stand with their top edge down when seen face-on, so turn them upright. */
 const UPRIGHT = new THREE.Matrix4().makeRotationZ(Math.PI);
 
 /** The part's model, or null for parts that have none (monitors and operating systems). */
@@ -121,8 +123,11 @@ export function buildPartModel(part: Part): PartModel | null {
       const size = radBase(c.specs.r);
       const n = radFans(c.specs.r);
       const z = row(size, n, 40, 40, [c.specs.r]);
+      // Its own fans, in the cooler's colour and lit when the real ones have lights.
+      const look = aioFanLookFor(c.slug, size);
+      const own: Partial<FanSlot> = { color: aioWhite(c) ? 'White' : 'Black', rgb: look && !LOOK_INFO[look].unlit ? 'rainbow' : 'none' };
       const m = onBench(
-        { case: bench(z), mobo: benchBoard, cool: c, radPos: ZONE, fans: { [ZONE]: { size, dir: 'out', slots: slots(n) } } },
+        { case: bench(z), mobo: benchBoard, cool: c, radPos: ZONE, fans: { [ZONE]: { size, dir: 'out', slots: slots(n, own) } } },
         is('fans', 'radiator', 'pump', 'tubes'),
         [0.3, 0.2, 0.95],
       );
@@ -144,7 +149,7 @@ export function buildPartModel(part: Part): PartModel | null {
         },
         is('fans'),
         [0.45, 0.2, 0.9],
-        UPRIGHT,
+        hasCadModel(part.slug) ? UPRIGHT : undefined,
       );
     }
     case 'cpu': {

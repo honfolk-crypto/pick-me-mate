@@ -126,6 +126,8 @@ const SPECS: Record<Exclude<FanLookId, MeasuredLookId>, Spec> = {
   // Thermalright TL-M12Q (Core Matrix Vision): dashed light lines along the frame edges. The extra 4 mm light bar is left
   // out so it sits in a 120 mm slot.
   'tl-m12q': { frame: 'open', blades: 9, hub: 'plain', cap: 0.14, dashed: true, struts: 4 },
+  // NZXT F240 RGB Core (Kraken Core): one frame for two fans, milky blades, a bright ring round each hub.
+  'f240-core': { frame: 'uni-square', blades: 7, milky: true, hub: 'white', cap: 0.14, disc: true, hubRing: true, struts: 4 },
   // Lian Li Galahad II LCD's RGB fans: lit translucent blades in a colour wheel, metal hub cap.
   'galahad-rgb': { frame: 'open', blades: 9, milky: true, hub: 'brushed', cap: 0.13, disc: true, struts: 4 },
 };
@@ -336,7 +338,7 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
   const capAt = (r: number, m: THREE.Material, dz = 0) => {
     const g = new THREE.CircleGeometry(r, 64);
     g.rotateY(Math.PI); // face -z
-    g.translate(0, 0, hubFront - 0.05 - dz);
+    g.translate(0, 0, hubFront - 0.2 - dz);
     return add(g, m, rotor);
   };
   const ringAt = (r: number, tube: number, m: THREE.Material, z: number, to: THREE.Object3D = rotor) => {

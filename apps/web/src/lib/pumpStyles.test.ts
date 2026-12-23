@@ -22,7 +22,7 @@ beforeAll(async () => {
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
 const reg: PumpRegistry = { geo: (g) => g, mat: (m) => m, tex: (t) => t };
 /** Looks with no lights of their own (all their colour comes from the screen). */
-const UNLIT: PumpLookId[] = ['holo', 'stage', 'magfloe', 'magcurve', 'warframe', 'warframe-pro', 'trofeo', 'wonder-vision', 'core-matrix', 'lb-ultra', 'panorama-se'];
+const UNLIT: PumpLookId[] = ['holo', 'stage', 'magfloe', 'magcurve', 'warframe', 'warframe-pro', 'trofeo', 'wonder-vision', 'core-matrix', 'lb-ultra', 'panorama-se', 'kraken'];
 
 describe('AIO pump looks', () => {
   it('gives white sleeves to every look sold in white (the makers\' photos of each white or Snow version show them)', () => {
@@ -44,7 +44,8 @@ describe('AIO pump looks', () => {
   it('has each colour the maker sells as its own catalogue item, drawn in that colour', () => {
     for (const [slug, look] of Object.entries(PUMP_LOOKS)) {
       const cols = PUMP_LOOK_INFO[look].cols;
-      expect(COLOUR_ITEMS[slug]?.c, slug).toEqual(cols.map((c) => c[0]));
+      // A cooler listed in one colour has no colour group.
+      expect(COLOUR_ITEMS[slug]?.c ?? ['Black'], slug).toEqual(cols.map((c) => c[0]));
       for (const c of cols) {
         const item = colourSlug(slug, c[0]);
         expect(parts.some((q) => q.slug === item), item).toBe(true);

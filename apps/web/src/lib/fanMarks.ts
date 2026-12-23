@@ -186,3 +186,26 @@ export const rainbowRing = (r: number, w: number): Draw => (g) => {
   }
 };
 export const both = (...d: Draw[]): Draw => (g) => d.forEach((f) => f(g));
+
+/** Thermalright's symbol alone, `w` mm wide: one wide bar over two squares. */
+export const thermalrightBlocks = (w: number, ink: string): Draw => (g) => {
+  g.fillStyle = ink;
+  g.fillRect(-w / 2, -w / 2, w, w * 0.42);
+  g.fillRect(-w / 2, w * 0.02, w * 0.46, w * 0.48);
+  g.fillRect(w * 0.04, w * 0.02, w * 0.46, w * 0.48);
+};
+/** DeepCool's two hooked strokes, `h` mm tall. */
+export const deepcool = (h: number, ink: string): Draw => (g) => {
+  const k = h / 53;
+  g.save();
+  g.scale(k, k);
+  g.strokeStyle = ink;
+  g.lineWidth = 8;
+  g.lineJoin = 'miter';
+  for (const s of [[[-2, -26.5], [-2, -9], [-15, -9], [-15, 8], [1, 8]], [[19, 12], [6, 12], [6, 26.5]]] as P[][]) {
+    g.beginPath();
+    s.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.stroke();
+  }
+  g.restore();
+};

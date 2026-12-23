@@ -26,7 +26,17 @@ export type MeasuredLookId =
   | 'rs140-max'
   | 'tl-c12c'
   | 'tl-c12c-s'
-  | 'tl-c12-pro';
+  | 'tl-c12-pro'
+  // Fans that come with an AIO (see AIO_FAN_LOOKS):
+  | 'fk120'
+  | 'fc120'
+  | 'f120p'
+  | 'light-wings-lx'
+  | 'tl-c12b-s'
+  | 'tl-e12b-s'
+  | 'msi-argb'
+  | 'rs120-black'
+  | 'galahad-p28';
 
 export type FanLookId =
   | MeasuredLookId
@@ -52,6 +62,7 @@ export type FanLookId =
   | 'tr-arc'
   | 'tr-uni'
   | 'tl-m12q'
+  | 'f240-core'
   | 'galahad-rgb';
 
 interface LookInfo {
@@ -92,12 +103,23 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'tr-uni': { sizes: [120], uni: 3 },
   'tl-m12q': { sizes: [120] },
   'galahad-rgb': { sizes: [120, 140] },
-  p14: { sizes: [140], depth: { 140: 27 }, unlit: 1 },
+  'f240-core': { sizes: [120], uni: 2 },
+  fk120: { sizes: [120], unlit: 1 },
+  fc120: { sizes: [120] },
+  f120p: { sizes: [120], unlit: 1 },
+  'light-wings-lx': { sizes: [120] },
+  'tl-c12b-s': { sizes: [120] },
+  'tl-e12b-s': { sizes: [120] },
+  'msi-argb': { sizes: [120] },
+  'rs120-black': { sizes: [120], unlit: 1 },
+  'galahad-p28': { sizes: [120], depth: { 120: 28 }, unlit: 1 },
+  // The P12 PWM PST is the P14 PWM PST's smaller sister.
+  p14: { sizes: [120, 140], depth: { 140: 27 }, unlit: 1 },
   'p12-max': { sizes: [120], unlit: 1 },
   'p12-pro': { sizes: [120], unlit: 1 },
-  'p12-pro-argb': { sizes: [120] },
+  'p12-pro-argb': { sizes: [120, 140], depth: { 140: 27 } },
   'p12-pro-rev': { sizes: [120], depth: { 120: 27 }, unlit: 1 },
-  'silent-wings-4': { sizes: [140], unlit: 1 },
+  'silent-wings-4': { sizes: [120, 140], unlit: 1 },
   'silent-wings-pro-4': { sizes: [120], unlit: 1 },
   'pure-wings-3': { sizes: [120, 140], unlit: 1 },
   p28: { sizes: [120], depth: { 120: 28 }, unlit: 1 },
@@ -202,6 +224,40 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-lian-li-hydroshift-ii-lcd-s-360tl': 'tl',
   'cool-lian-li-hydroshift-ii-oled-curved-360tl': 'tl',
   'cool-corsair-icue-link-titan-360-rx-rgb': 'rx120',
+  'cool-arctic-liquid-freezer-iii-240': 'p14',
+  'cool-arctic-liquid-freezer-iii-280': 'p14',
+  'cool-arctic-liquid-freezer-iii-360': 'p14',
+  'cool-arctic-liquid-freezer-iii-420': 'p14',
+  'cool-arctic-liquid-freezer-iii-pro-360': 'p12-pro',
+  'cool-arctic-liquid-freezer-iii-pro-420-a-rgb': 'p12-pro-argb',
+  'cool-be-quiet-silent-loop-3-360mm': 'silent-wings-4',
+  'cool-be-quiet-pure-loop-3-360mm': 'pure-wings-3',
+  'cool-be-quiet-pure-loop-3-lx-360mm': 'light-wings-lx',
+  'cool-be-quiet-light-loop-360mm': 'light-wings-lx',
+  'cool-corsair-nautilus-240-rs': 'rs120-black',
+  'cool-corsair-nautilus-360-rs': 'rs120-black',
+  'cool-deepcool-lt520': 'fk120',
+  'cool-deepcool-lt720': 'fk120',
+  'cool-deepcool-ls520': 'fc120',
+  'cool-deepcool-ls720': 'fc120',
+  'cool-deepcool-ls520-se-white': 'fc120',
+  'cool-deepcool-le520': 'fc120',
+  'cool-deepcool-le720': 'fc120',
+  'cool-lian-li-galahad-ii-trinity-240': 'galahad-rgb',
+  'cool-lian-li-galahad-ii-trinity-360': 'galahad-rgb',
+  'cool-lian-li-galahad-ii-trinity-240-sl-inf': 'sl-inf',
+  'cool-lian-li-galahad-ii-trinity-360-sl-inf': 'sl-inf',
+  'cool-lian-li-galahad-ii-trinity-performance-360': 'galahad-p28',
+  'cool-msi-mag-coreliquid-a13-360': 'msi-argb',
+  'cool-nzxt-kraken-360': 'f120p',
+  'cool-nzxt-kraken-plus-240': 'f120p',
+  'cool-nzxt-kraken-elite-240': 'f120p',
+  'cool-nzxt-kraken-elite-360': 'f120p',
+  'cool-nzxt-kraken-core-240-rgb': 'f240-core',
+  'cool-thermalright-aqua-elite-240-v3': 'tl-c12b-s',
+  'cool-thermalright-aqua-elite-360-v3': 'tl-c12b-s',
+  'cool-thermalright-frozen-notte-240-black-argb': 'tl-e12b-s',
+  'cool-thermalright-frozen-notte-360-black': 'tl-e12b-s',
 };
 
 /** The look of the fans this AIO comes with, at the radiator's fan size, or null. */

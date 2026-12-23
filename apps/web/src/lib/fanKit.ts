@@ -1,8 +1,13 @@
 /**
- * Building blocks shared by the fans drawn in their own look (fanStyles.ts and fanMeasured.ts): the rainbow and
- * spun-metal textures, light strips and slabs.
+ * Building blocks shared by the fans and pumps drawn in their own look (fanStyles.ts, fanMeasured.ts, pumpMeasured.ts):
+ * the rainbow and spun-metal textures, light strips, turned shapes and slabs.
  */
 import * as THREE from 'three';
+
+import { merge } from './fanModel';
+
+export type P = [number, number];
+export const RAD = Math.PI / 180;
 
 // ---------- shared textures (made once, never disposed, like the cooler fin textures) ----------
 
@@ -29,15 +34,24 @@ const hue = (h: number): [number, number, number] => {
   return [c.r * 255, c.g * 255, c.b * 255];
 };
 
-let stripTex: THREE.DataTexture | null = null;
-/** A hue ramp along u, repeating: strips map their length onto it (scrolled by the viewer). */
-export function hueStrip(): THREE.DataTexture {
-  if (stripTex) return stripTex;
-  stripTex = dataTex(256, 1, (x) => [...hue(x / 256), 255]);
-  stripTex.wrapS = THREE.RepeatWrapping;
-  stripTex.colorSpace = THREE.SRGBColorSpace;
-  stripTex.userData.hue = 'scroll';
-  return stripTex;
+const strips: Partial<Record<'full' | 'soft', THREE.DataTexture>> = {};
+/**
+ * A hue ramp along u, repeating: strips map their length onto it (scrolled by the viewer). `soft` is the paler ramp of
+ * light behind frosted plastic.
+ */
+export function hueStrip(kind: 'full' | 'soft' = 'full'): THREE.DataTexture {
+  const have = strips[kind];
+  if (have) return have;
+  const t = dataTex(256, 1, (x) => {
+    const [r, g, b] = hue(x / 256);
+    const w = kind === 'soft' ? 0.38 : 0;
+    return [r + (255 - r) * w, g + (255 - g) * w, b + (255 - b) * w, 255];
+  });
+  t.wrapS = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.userData.hue = 'scroll';
+  strips[kind] = t;
+  return t;
 }
 
 /** Glow across a disc of blades: none over the hub, brightest just outside it, fading to the tips. */
@@ -227,3 +241,50 @@ export function squirclePath(h: number, r: number): [number, number][] {
   for (const [cx, cy, a0] of corners) for (let i = 0; i <= 8; i++) out.push([cx + r * Math.cos(a0 + (i / 8) * (Math.PI / 2)), cy + r * Math.sin(a0 + (i / 8) * (Math.PI / 2))]);
   return out;
 }
+
+/** A profile of [radius, z] points turned round the axis, shaded as one curve. */
+export function smooth(pts: P[], seg = 64): THREE.BufferGeometry {
+  const g = new THREE.LatheGeometry(pts.map(([r, z]) => new THREE.Vector2(r, z)), seg);
+  g.rotateX(Math.PI / 2);
+  // Lathe's y is now z; turning it this way mirrors nothing, only the start angle moves.
+  return g;
+}
+/** The same with crisp edges between the points. */
+export function turned(pts: P[], seg = 64): THREE.BufferGeometry {
+  const out: THREE.BufferGeometry[] = [];
+  for (let i = 1; i < pts.length; i++) out.push(smooth([pts[i - 1]!, pts[i]!], seg));
+  return merge(out);
+}
+/** A flat block of this outline from z0 to z1 with slightly eased edges. */
+export const block = (s: THREE.Shape, z0: number, z1: number, curve = 32, bevel = 0) => {
+  const g = new THREE.ExtrudeGeometry(s, { depth: z1 - z0 - 2 * bevel, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 1, curveSegments: curve });
+  g.translate(0, 0, z0 + bevel);
+  return g;
+};
+export const turnPts = (pts: P[], quarter: number): P[] => {
+  let p = pts;
+  for (let i = 0; i < quarter; i++) p = p.map(([x, y]) => [-y, x]);
+  return p;
+};
+export const shapeOf = (pts: P[]) => new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+export const plate = (pts: P[], z0: number, z1: number, bevel: number) => {
+  const g = new THREE.ExtrudeGeometry(shapeOf(pts), { depth: Math.max(0.05, z1 - z0 - bevel), bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 1 });
+  g.translate(0, 0, z0);
+  return g;
+};
+/** The outline of a band w mm wide along a path. */
+export const band = (path: P[], w: number): P[] => {
+  const l: P[] = [];
+  const r: P[] = [];
+  path.forEach(([x, y], i) => {
+    const a = path[Math.max(0, i - 1)]!;
+    const b = path[Math.min(path.length - 1, i + 1)]!;
+    const n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const [nx, ny] = [(-(b[1] - a[1]) / n) * (w / 2), ((b[0] - a[0]) / n) * (w / 2)];
+    l.push([x + nx, y + ny]);
+    r.unshift([x - nx, y - ny]);
+  });
+  return [...r, ...l];
+};
+/** Points round part of a circle, degrees. */
+export const arcPts = (r: number, a0: number, a1: number, n = 12): P[] => Array.from({ length: n + 1 }, (_, i) => [r * Math.cos((a0 + ((a1 - a0) * i) / n) * RAD), r * Math.sin((a0 + ((a1 - a0) * i) / n) * RAD)]);
