@@ -16,8 +16,10 @@
 import * as THREE from 'three';
 import { screenMm, type PumpScreen } from '@pcbuilder/shared';
 
-import { hueStrip, spun } from './fanKit';
+import { hueStrip, spun, turned } from './fanKit';
+import { merge } from './fanModel';
 import type { PumpLookId } from './pumpLookList';
+import { legs } from './pumpMeasured';
 
 export interface PumpRegistry {
   geo<T extends THREE.BufferGeometry>(g: T): T;
@@ -351,6 +353,28 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       mesh(ringGeo(r + 3.4, r + 6.4), lit(), 0, 0, H + 0.2);
       disc(r, H + 0.35, screenM);
       tube.face = [R - 1.5, R - 1.5];
+      break;
+    }
+    // ----- NZXT -----
+    case 'kraken':
+    case 'kraken-elite': {
+      // A smooth cylinder. Kraken: a wide flat matt rim round dark glass, the picture in its middle, no lights. Elite: a
+      // frosted lit ring at the edge of the glass.
+      const R = W / 2;
+      const elite = look === 'kraken-elite';
+      const matt = std({ color: '#232427', metalness: 0.15, roughness: 0.6 });
+      const z0 = elite ? H - 45 : 3;
+      if (elite) rbox(62, 62, 3, z0 + 1, 8, matt);
+      cyl(R, z0, H - 0.6, matt);
+      const rim = elite ? R - 1.75 : 28;
+      mesh(turned([[R, H - 0.6], [R - 0.6, H], [rim, H]]), matt);
+      if (elite) mesh(ringGeo(41, rim), lit(), 0, 0, H - 0.1);
+      disc(elite ? 41 : 28, H - 0.05, glass);
+      disc(lw / 2, H + 0.15, screenM);
+      const plate: THREE.BufferGeometry[] = [extrude(rrect(56, 56, 6), 0, 3)];
+      legs({ put: (_, ...g) => plate.push(...g) }, Math.min(R, 34));
+      mesh(merge(plate), black);
+      tube = { at: new THREE.Vector3(0, 0, elite ? 11 : 18), face: elite ? [31, 31] : [R, R] };
       break;
     }
     case 'hs2-lcd-s': {

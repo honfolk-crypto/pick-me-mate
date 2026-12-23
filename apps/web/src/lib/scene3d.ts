@@ -58,9 +58,9 @@ import { cadFanForSize } from './cadList';
 import { cadModel, cadSize } from './cadModels';
 import { LOOK_INFO, aioFanLookFor, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
 import { styledFan } from './fanStyles';
-import { PUMP_LOOK_INFO, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
+import { PUMP_LOOK_INFO, measuredPumpFor, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
 import { screenCanvas, styledPump } from './pumpStyles';
-import { plainPump, plainPumpLook } from './plainPump';
+import { measuredPump } from './pumpMeasured';
 import { psuLookFor } from './psuLookList';
 import { styledPsu } from './psuStyles';
 import { ramLookFor } from './ramLookList';
@@ -140,7 +140,7 @@ function perforation(): THREE.Texture {
  * Whether an AIO is a white version: drawn with a white radiator (and, without a pump look of its own, a white pump and
  * sleeves). Screen AIOs drawn in their own look are white when their catalogue item is; others say so with fin.
  */
-function aioWhite(c: Part<CoolSpecs> | null | undefined): boolean {
+export function aioWhite(c: Part<CoolSpecs> | null | undefined): boolean {
   if (!c || c.type !== 'AIO') return false;
   return c.specs.fin === 'white' || (!!pumpLookFor(c.slug) && pumpFinish(c.slug) === 'white');
 }
@@ -881,8 +881,15 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // the joining edges line up from fan to fan.
       // Drawn at its real thickness (28 mm TL, Air Fusion, SL V2 120): see slotFan for where it sits.
       // A reverse fan is mirrored across its local x, so a one-piece frame's segments count from the other end.
-      const seg = o.seg && o.rev ? { i: o.seg.n - 1 - o.seg.i, n: o.seg.n } : o.seg;
-      const sf = styledFan(o.look, size, o.depth ?? lookDepth(o.look, size), slot, o.phase ?? 0, {
+      const zA = flow.clone().normalize();
+      if (o.rev) zA.negate();
+      const xA = (o.row ?? new THREE.Vector3(1, 0, 0)).clone();
+      // Seen face-on through the glass, a fan stands with its name the right way up: that turns it end for end, so the
+      // row's segments and its running gradient count from the other end too.
+      const turned = zA.z < -0.99 && Math.abs(xA.x) > 0.99;
+      if (turned) xA.negate();
+      const seg = o.seg && !!o.rev !== turned ? { i: o.seg.n - 1 - o.seg.i, n: o.seg.n } : o.seg;
+      const sf = styledFan(o.look, size, o.depth ?? lookDepth(o.look, size), slot, (turned ? -1 : 1) * (o.phase ?? 0), {
         geo: (g) => (geos.add(g), g),
         mat: (m) => (mats.add(m), m),
         screen: fanScreenTex,
@@ -890,9 +897,6 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       for (const t of sf.hueMaps) hueMaps.add(t);
       sf.rotor.userData.dir = 1;
       rotors.push(sf.rotor);
-      const zA = flow.clone().normalize();
-      if (o.rev) zA.negate();
-      const xA = (o.row ?? new THREE.Vector3(1, 0, 0)).clone();
       xA.addScaledVector(zA, -xA.dot(zA));
       if (xA.lengthSq() < 1e-6) xA.set(0, 1, 0).addScaledVector(zA, -zA.y);
       xA.normalize();
@@ -1487,8 +1491,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
 
   // ----- AIO pump and tubes -----
   // The block is drawn at the size and shape the maker gives (a 64 mm round cap where not checked). Pumps with a screen
-  // show it on the face towards the glass, with what the user picked; the rest are drawn in their own block shape and
-  // lighting (plainPump.ts).
+  // show it on the face towards the glass, with what the user picked; the rest are drawn from the makers' pictures
+  // (pumpMeasured.ts).
   if (b && L && L.type === 'AIO') {
     const pb = pumpBlock(L);
     const z0 = boardZ + 6;
@@ -1538,14 +1542,26 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // Sleeves match the cooler on the white versions that ship with white sleeves.
       if (finish === 'white' && PUMP_LOOK_INFO[look].sleeve) sleeve = '#e4e6ea';
     } else if (!lcd) {
-      // Screenless pumps in the real block's shape and lighting (plainPump.ts).
-      const pl = plainPumpLook(L.slug);
-      const pg = plainPump(
-        { look: pl, white: /-white|-snow/.test(L.slug), pump: { ...pb, sh: L.specs.pump?.sh ?? pl?.sh ?? pb.sh }, glow: glow('#ff2d95', 'rainbow') },
-        { geo: (g) => (geos.add(g), g), mat: (m) => (mats.add(m), m), tex: (t) => (textures.add(t), t) },
-      );
-      pg.position.copy(P(sx, sy, z0));
-      group.add(pg);
+      // Pumps without a screen, built from the makers' pictures (pumpMeasured.ts); a simple block for any other.
+      const design = measuredPumpFor(L.slug);
+      const white = aioWhite(L);
+      if (design) {
+        const sp = measuredPump(design, pb, white, { geo: (g) => (geos.add(g), g), mat: (m) => (mats.add(m), m), tex: (t) => (textures.add(t), t) });
+        sp.group.position.copy(P(sx, sy, z0));
+        group.add(sp.group);
+        for (const t of sp.hueMaps) hueMaps.add(t);
+        tubeAt = sp.group.position.clone().add(sp.tube.at);
+        tubeFace = sp.tube.face;
+        if (white) sleeve = '#e4e6ea';
+      } else {
+        const body = mat({ color: white ? '#eceef1' : '#1a1d24', metalness: white ? 0.2 : 0.5, roughness: 0.4 });
+        const g = pb.sh === 'round' ? new THREE.CylinderGeometry(pb.w / 2, pb.w / 2, pb.h, 64).rotateX(Math.PI / 2) : new THREE.BoxGeometry(pb.w, pb.d, pb.h);
+        geos.add(g);
+        const block = new THREE.Mesh(g, body);
+        block.position.copy(P(sx, sy, (z0 + z1) / 2));
+        block.castShadow = true;
+        group.add(block);
+      }
     } else {
       const white = aioWhite(L);
       if (white) sleeve = '#e4e6ea';
@@ -1581,7 +1597,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       }
     }
     mark('pump');
-    if (radTube) addTubes(radTube.at, radTube.dir, tubeAt, tubeFace, radTube.across, sleeve);
+    // Higher up the head's side, for boards where nothing gets out at the height of its own fittings.
+    const high = { at: P(sx, sy, z0 + pb.h * 0.6), face: [pb.w / 2, pb.d / 2] as [number, number] };
+    if (radTube) addTubes(radTube.at, radTube.dir, tubeAt, tubeFace, radTube.across, sleeve, high);
   }
   mark('tubes');
 
@@ -1590,7 +1608,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * through the open space of the case around the other parts (see tubeRoute.ts), and come into whichever side of the
    * pump has a clear way in, as a builder would lay them. Should no clear way exist, they take a simple bend.
    */
-  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, face: [number, number], across: THREE.Vector3, sleeve = '#121318') {
+  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, face: [number, number], across: THREE.Vector3, sleeve = '#121318', high?: { at: THREE.Vector3; face: [number, number] }) {
     const tubeM = mat({ color: sleeve, roughness: 0.75 });
     const avoid = new Set(['gpu', 'ram', 'fans', 'radiator', 'psu', 'shroud', 'board', 'pump', 'drive', 'cooler']);
     const obstacles: THREE.Box3[] = [];
@@ -1600,7 +1618,14 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // Out of an upright one they run straight past the fans (25 mm) before turning up in front of them.
     // Out of a flat radiator the tubes hang most of the way down (or up) to the pump's height before turning.
     const startArm = d.y !== 0 ? Math.abs(a0.y - pumpAt.y) * 0.8 : d.x !== 0 ? 40 : undefined;
-    const route = routeTubes({ start: a0, startDir: d, pump: pumpAt, pumpFace: face, startArm, bounds, obstacles });
+    const find = (pump: THREE.Vector3, pumpFace: [number, number]) => routeTubes({ start: a0, startDir: d, pump, pumpFace, startArm, bounds, obstacles });
+    // A small board can hem the pump in with heatsinks, memory and the card, so low fittings have no way out sideways, or a tight one.
+    // Real ones swivel and the tubes climb beside the head; here they plug in further up instead.
+    let route = find(pumpAt, face);
+    if ((!route || route.room < 15) && high && high.at.z > pumpAt.z) {
+      const up = find(high.at, high.face);
+      if (up && (!route || up.room > route.room)) route = up;
+    }
     let curve: THREE.Curve<THREE.Vector3>;
     let side: THREE.Vector3;
     if (route) {
@@ -1620,7 +1645,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const white = sleeve !== '#121318';
     const fitM = mat(white ? { color: '#e9ebee', metalness: 0.2, roughness: 0.35 } : { color: '#191b21', metalness: 0.7, roughness: 0.3 });
     const nutM = mat(white ? { color: '#d4d7dc', metalness: 0.3, roughness: 0.3 } : { color: '#2a2d35', metalness: 0.85, roughness: 0.25 });
-    for (const c of tubePair(curve, across, 9, level)) {
+    for (const c of tubePair(curve, across, 9, level, bounds)) {
       const tg = new THREE.TubeGeometry(c, Math.max(48, Math.ceil(c.getLength() / 6)), 6, 12, false);
       geos.add(tg);
       const tube = new THREE.Mesh(tg, tubeM);

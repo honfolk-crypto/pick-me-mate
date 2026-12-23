@@ -24921,7 +24921,12 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 38
+   "t": 38,
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
   },
   "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-240.webp"
  },
@@ -24943,7 +24948,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 38
+   "t": 38,
+   "ft": 27,
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
   },
   "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-280.webp"
  },
@@ -24968,7 +24979,12 @@
    "t": 38,
    "notes": [
     "Also sold as Liquid Freezer III 360 A-RGB (same size and specs; colour, lighting or factory overclock differs)."
-   ]
+   ],
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
   },
   "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-360.webp"
  },
@@ -25001,7 +25017,7 @@
    },
    "pump": {
     "sh": "round",
-    "w": 74.7,
+    "w": 73,
     "h": 56
    }
   },
@@ -25314,7 +25330,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 68
+   }
   },
   "image": "/parts/maker/cool-deepcool-lt720.webp"
  },
@@ -25336,7 +25358,13 @@
     "AM5",
     "LGA1700"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 52
+   }
   },
   "image": "/parts/maker/cool-deepcool-le720.webp"
  },
@@ -25393,7 +25421,12 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 74,
+    "h": 69
+   }
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-360.webp"
  },
@@ -25416,7 +25449,12 @@
     "LGA1851"
    ],
    "t": 27,
-   "fin": "white"
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 74,
+    "h": 69
+   }
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-360-white.webp"
  },
@@ -25438,7 +25476,12 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 74,
+    "h": 69
+   }
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-240.webp"
  },
@@ -25659,7 +25702,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 38
+   "t": 38,
+   "ft": 27,
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
   },
   "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-420.webp"
  },
@@ -25681,7 +25730,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 38
+   "t": 38,
+   "ft": 27,
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
   },
   "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-pro-420-a-rgb.webp"
  },
@@ -25756,7 +25811,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "rl": 397,
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 54
+   }
   },
   "image": "/parts/maker/cool-thermalright-frozen-notte-360-black.webp"
  },
@@ -25778,7 +25839,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 68,
+    "d": 94,
+    "h": 82
+   }
   },
   "image": "/parts/icecat/cool-be-quiet-light-loop-360mm.webp"
  },
@@ -25800,7 +25867,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 93.5,
+    "h": 56
+   }
   },
   "image": "/parts/icecat/cool-be-quiet-silent-loop-3-360mm.webp"
  },
@@ -25912,7 +25985,13 @@
    "t": 27,
    "notes": [
     "Also sold as Nautilus 240 RS ARGB (same size and specs; colour, lighting or factory overclock differs)."
-   ]
+   ],
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 69
+   }
   },
   "image": "/parts/maker/cool-corsair-nautilus-240-rs.webp"
  },
@@ -25937,7 +26016,13 @@
    "t": 27,
    "notes": [
     "Also sold as Nautilus 360 RS ARGB (same size and specs; colour, lighting or factory overclock differs)."
-   ]
+   ],
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 69
+   }
   },
   "image": "/parts/maker/cool-corsair-nautilus-360-rs.webp"
  },
@@ -26043,7 +26128,14 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "rl": 396,
+   "pump": {
+    "sh": "square",
+    "w": 62,
+    "d": 62,
+    "h": 53
+   }
   },
   "image": "/parts/maker/cool-thermalright-aqua-elite-360-v3.webp"
  },
@@ -26064,7 +26156,14 @@
     "LGA1851"
    ],
    "t": 27,
-   "fin": "white"
+   "fin": "white",
+   "rl": 396,
+   "pump": {
+    "sh": "square",
+    "w": 62,
+    "d": 62,
+    "h": 53
+   }
   },
   "image": "/parts/maker/cool-thermalright-aqua-elite-360-v3-white.webp"
  },
@@ -26248,7 +26347,12 @@
    "t": 38,
    "notes": [
     "Also sold as Liquid Freezer III Pro 360 A-RGB and Liquid Freezer III Pro 360 A-RGB White (same size and specs; colour, lighting or factory overclock differs)."
-   ]
+   ],
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
   },
   "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-pro-360.webp"
  },
@@ -26270,7 +26374,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 52
+   }
   },
   "image": "/parts/maker/cool-deepcool-le520.webp"
  },
@@ -26548,7 +26658,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 68.5,
+    "d": 93.4,
+    "h": 44.9
+   }
   },
   "image": "/parts/maker/cool-be-quiet-pure-loop-3-360mm.webp"
  },
@@ -26570,7 +26686,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 68.5,
+    "d": 93.4,
+    "h": 48.7
+   }
   },
   "image": "/parts/icecat/cool-be-quiet-pure-loop-3-lx-360mm.webp"
  },
@@ -26734,7 +26856,12 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 70.6,
+    "h": 64.2
+   }
   },
   "image": "/parts/maker/cool-nzxt-kraken-core-240-rgb.webp"
  },
@@ -26793,7 +26920,13 @@
     "AM5",
     "LGA1700"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 74,
+    "d": 74,
+    "h": 57
+   }
   },
   "image": "/parts/maker/cool-deepcool-ls520.webp"
  },
@@ -26843,7 +26976,13 @@
     "AM5",
     "LGA1700"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 68
+   }
   },
   "image": "/parts/maker/cool-deepcool-lt520.webp"
  },
@@ -26865,7 +27004,14 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 73,
+    "d": 73,
+    "h": 55
+   }
   },
   "image": "/parts/maker/cool-deepcool-ls520-se-white.webp"
  },
@@ -27105,7 +27251,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 62,
+    "d": 62,
+    "h": 53
+   }
   },
   "image": "/parts/maker/cool-thermalright-aqua-elite-240-v3.webp"
  },
@@ -27126,7 +27278,13 @@
     "LGA1851"
    ],
    "t": 27,
-   "fin": "white"
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 62,
+    "d": 62,
+    "h": 53
+   }
   },
   "image": "/parts/maker/cool-thermalright-aqua-elite-240-v3-white.webp"
  },
@@ -27146,7 +27304,12 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 54
+   }
   },
   "image": "/parts/maker/cool-thermalright-frozen-notte-240-black-argb.webp"
  },
@@ -27710,7 +27873,12 @@
     "LGA1851"
    ],
    "t": 32,
-   "ft": 28
+   "ft": 28,
+   "pump": {
+    "sh": "round",
+    "w": 74,
+    "h": 79
+   }
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-performance-360.webp"
  },
@@ -27878,7 +28046,12 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 74,
+    "h": 69
+   }
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-360-sl-inf.webp"
  },
@@ -27901,7 +28074,12 @@
     "LGA1851"
    ],
    "t": 27,
-   "fin": "white"
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 74,
+    "h": 69
+   }
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-360-sl-inf-white.webp"
  },
@@ -27923,7 +28101,12 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 74,
+    "h": 69
+   }
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-240-sl-inf.webp"
  },
@@ -28000,7 +28183,15 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "rl": 396,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   }
   },
   "image": "/parts/maker/cool-corsair-icue-link-titan-360-rx-rgb.webp"
  },
@@ -28022,7 +28213,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 74,
+    "d": 74,
+    "h": 57
+   }
   },
   "image": "/parts/maker/cool-deepcool-ls720.webp"
  },
@@ -28044,7 +28241,13 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 70.9,
+    "d": 69.3,
+    "h": 57
+   }
   },
   "image": "/parts/icecat/cool-msi-mag-coreliquid-a13-360.webp"
  },

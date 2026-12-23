@@ -288,9 +288,9 @@ describe('radiator thickness and memory clearance', () => {
     expect(radiatorStack(by('cool-lian-li-galahad-ii-trinity-performance-360'))).toBe(60);
   });
   it('flags a radiator too thick for the chosen position', () => {
-    // H9 Flow top: 62 mm with 140 mm-based radiators; the Arctic 420 is 38 + 25 mm.
+    // H9 Flow top: 62 mm with 140 mm-based radiators; the Arctic 420 is 38 mm with 27 mm P14 fans.
     const p = checkCompat({ case: h9, cool: lf420, radPos: 'top' });
-    expect(p.map((x) => x.message)).toEqual(['The radiator and its fans are 63 mm thick; the top position takes 62 mm']);
+    expect(p.map((x) => x.message)).toEqual(['The radiator and its fans are 65 mm thick; the top position takes 62 mm']);
   });
   it('picks a roomy position by default', () => {
     expect(effectiveRadPos({ case: h9, cool: lf420 })).not.toBe('top');

@@ -10,16 +10,14 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { FanSlot } from '@pcbuilder/shared';
 
-import { edgePath, hueStrip, hueWheel, octagon, ribbon, sideLine, spun, whiteDisc, withHole } from './fanKit';
-import type { FanLookId, MeasuredLookId } from './fanLookList';
-import { arctic, beQuiet, both, corsair, dot, label, lianLi, notchedRing, printTexture, rainbowRing, thermalright, thinRing, word, type Draw } from './fanMarks';
+import { RAD, arcPts, band, block, edgePath, hueStrip, hueWheel, octagon, plate, ribbon, shapeOf, sideLine, smooth, spun, turnPts, turned, whiteDisc, withHole, type P } from './fanKit';
+import { LOOK_INFO, type FanLookId, type MeasuredLookId } from './fanLookList';
+import { arctic, beQuiet, both, corsair, deepcool, dot, label, lianLi, notchedRing, printTexture, rainbowRing, thermalright, thermalrightBlocks, thinRing, word, type Draw } from './fanMarks';
 import { merge, roundedSquare } from './fanModel';
 import type { Registry, StyledFan } from './fanStyles';
 
-type P = [number, number];
 /** A colour on the black and on the white version. */
 type Two = [black: string, white: string];
-const RAD = Math.PI / 180;
 
 /** Blade shape read from the front: at each radius, how far the blade has turned from its root and the gap to the next. */
 interface Blades {
@@ -102,16 +100,11 @@ class Kit {
 
   /** A ring of flat faces turned round the axis through these [radius, z] points, with crisp edges between them. */
   turned(pts: P[], seg = 64): THREE.BufferGeometry {
-    const out: THREE.BufferGeometry[] = [];
-    for (let i = 1; i < pts.length; i++) out.push(this.smooth([pts[i - 1]!, pts[i]!], seg));
-    return merge(out);
+    return turned(pts, seg);
   }
   /** The same with the profile shaded as one curve. */
   smooth(pts: P[], seg = 64): THREE.BufferGeometry {
-    const g = new THREE.LatheGeometry(pts.map(([r, z]) => new THREE.Vector2(r, z)), seg);
-    g.rotateX(Math.PI / 2);
-    // Lathe's y is now z; turning it this way mirrors nothing, only the start angle moves.
-    return g;
+    return smooth(pts, seg);
   }
 
   /** The point `along` mm from the top-right corner on the diagonal towards the hub, `side` mm off it. */
@@ -227,40 +220,6 @@ class Kit {
   }
 }
 
-/** A flat block of this outline from z0 to z1 with slightly eased edges. */
-const block = (s: THREE.Shape, z0: number, z1: number, curve = 32, bevel = 0) => {
-  const g = new THREE.ExtrudeGeometry(s, { depth: z1 - z0 - 2 * bevel, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 1, curveSegments: curve });
-  g.translate(0, 0, z0 + bevel);
-  return g;
-};
-const turnPts = (pts: P[], quarter: number): P[] => {
-  let p = pts;
-  for (let i = 0; i < quarter; i++) p = p.map(([x, y]) => [-y, x]);
-  return p;
-};
-const shapeOf = (pts: P[]) => new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
-const plate = (pts: P[], z0: number, z1: number, bevel: number) => {
-  const g = new THREE.ExtrudeGeometry(shapeOf(pts), { depth: Math.max(0.05, z1 - z0 - bevel), bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 1 });
-  g.translate(0, 0, z0);
-  return g;
-};
-/** The outline of a band w mm wide along a path. */
-const band = (path: P[], w: number): P[] => {
-  const l: P[] = [];
-  const r: P[] = [];
-  path.forEach(([x, y], i) => {
-    const a = path[Math.max(0, i - 1)]!;
-    const b = path[Math.min(path.length - 1, i + 1)]!;
-    const n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const [nx, ny] = [(-(b[1] - a[1]) / n) * (w / 2), ((b[0] - a[0]) / n) * (w / 2)];
-    l.push([x + nx, y + ny]);
-    r.unshift([x - nx, y - ny]);
-  });
-  return [...r, ...l];
-};
-/** Points round part of a circle, degrees. */
-const arcPts = (r: number, a0: number, a1: number, n = 12): P[] => Array.from({ length: n + 1 }, (_, i) => [r * Math.cos((a0 + ((a1 - a0) * i) / n) * RAD), r * Math.sin((a0 + ((a1 - a0) * i) / n) * RAD)]);
-
 /** Value of a measured column at radius r, carried on in a straight line past its ends. */
 function at(xs: number[], ys: number[], x: number): number {
   let i = 1;
@@ -337,6 +296,12 @@ const T30: Blades = { n: 7, r: [24, 28, 33, 37, 42, 46, 51], sweep: [0, 7, 15, 2
 /** Seen only at an angle: wide, with rounded tips. The sweep is read by eye. */
 const RS120: Blades = { n: 7, r: [22, 30, 38, 46, 54], sweep: [0, 8, 16, 24, 31], gap: [14, 12, 11, 11, 14], point: 0.25 };
 const RS140: Blades = { n: 7, r: [25, 31, 36, 42, 47, 53, 58, 64], sweep: [0, 9, 16, 22, 28, 33, 38, 44], gap: [17, 18, 19, 20, 20, 20, 19, 20], point: 0.45 };
+/** DeepCool FK120 and FC120, read off angled pictures: wide blades ending in a point on the leading side. */
+const FK120: Blades = { n: 9, r: [21, 30, 39, 48, 55], sweep: [0, 9, 18, 26, 32], gap: [6, 8, 10, 11, 12], point: 0.4 };
+/** NZXT F120P: plain broad blades with little sweep. */
+const F120P: Blades = { n: 7, r: [17, 28, 40, 55], sweep: [0, 8, 15, 22], gap: [12, 12, 13, 14], point: 0.15 };
+/** be quiet! Light Wings LX: nine ridged blades. */
+const LWLX: Blades = { n: 9, r: [22, 30, 38, 46, 55], sweep: [0, 9, 18, 27, 36], gap: [8, 11, 13, 15, 16], ridges: 9, point: 0.35 };
 /** These two sweep the other way from the rest. */
 const C12C: Blades = { n: 9, r: [22, 27, 31, 36, 40, 45, 49, 54], sweep: [0, -6, -12, -17, -21, -25, -29, -33], gap: [5, 8, 9, 10, 11, 11, 11, 12], point: 0 };
 const C12PRO: Blades = { n: 9, r: [21.5, 33, 44, 55.5], sweep: [0, 12, 23, 33], gap: [14, 14, 15, 15], point: 0.25 };
@@ -471,7 +436,89 @@ const ink = (w: boolean) => INK[w ? 1 : 0];
 /** be quiet!'s names on the Silent Wings are gloss on matt, barely visible. */
 const FAINT: Two = ['#0f1012', '#b9bdc3'];
 
+/** A plain frame of two flanges with a screw hole in each corner. */
+function plainBody(k: Kit, r = 4, fl = 4.2) {
+  const { h, f, b } = k;
+  k.duct(1.6, 2);
+  k.flange(roundedSquare(h - 0.4, r), f - fl, f, [7.5, 2.4]);
+  k.flange(roundedSquare(h - 0.4, r), b, b + fl, [7.5, 2.4]);
+  k.posts(7.5, 5);
+  k.screws(7.5, 2.4, 4.4, 'frame', 0.2);
+}
+/** DeepCool FK120 and FC120: a closed square frame with thick rubber blocks for corners. */
+function deepcoolBody(k: Kit) {
+  const { h, f, b } = k;
+  k.duct(1.6, 2);
+  k.put('frame', block(withHole(roundedSquare(h - 0.8, 3), k.open + 1.4), b + 0.4, f - 0.4, 48, 0.4));
+  const pad = k.corner([[4, 0.2], [18, 0.2], [18, 9], [9, 18], [0.2, 18], [0.2, 4], [1.4, 1.4]]);
+  k.piece('pad', pad, f - 7, f + 0.3);
+  k.piece('pad', pad, b - 0.3, b + 7);
+  k.blind(7.5, 2.4, 0.36);
+  k.screws(7.5, 2.4, 4.2, 'pad', 0.4);
+}
+
 const LOOKS: Record<MeasuredLookId, Look> = {
+  // ----- fans that only come on an AIO's radiator -----
+  fk120: {
+    blades: FK120, hub: 21.5, cap: 18.6, open: 56.5, back: 21, struts: { n: 4, w: 4, a: 50, bend: -40 },
+    frame: DARK, blade: BLADE, capCol: ['#161719', '#eceef0'],
+    print: () => deepcool(17, '#1fb5b0'),
+    body: deepcoolBody,
+  },
+  fc120: {
+    blades: FK120, hub: 21.5, cap: 18.2, open: 56.5, back: 21, struts: { n: 4, w: 4, a: 50, bend: -40 },
+    frame: DARK, blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#161719', '#eceef0'],
+    print: () => deepcool(17, '#1fb5b0'),
+    body: deepcoolBody,
+  },
+  f120p: {
+    blades: F120P, hub: 17.5, cap: 16, open: 56.5, back: 18, struts: { n: 4, w: 4.5, a: 45 },
+    frame: DARK, blade: BLADE, capCol: ['#33353a', '#e6e8ea'],
+    body: (k) => plainBody(k, 3),
+  },
+  'light-wings-lx': {
+    blades: LWLX, hub: 22, cap: 17.5, open: 56.5, back: 21, struts: { n: 4, w: 4, a: 45, bend: -35 },
+    frame: ['#26282b', '#cfd2d5'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#0f1012', '#0f1012'],
+    print: () => beQuiet(22, '#ffffff'),
+    body: (k) => {
+      plainBody(k, 5, 3.6);
+      k.sideWord('be quiet!', 26, 0, k.open + 1.75, '#3d3f44', 2);
+    },
+  },
+  'tl-c12b-s': {
+    blades: C12C, hub: 21, cap: 20, open: 56.5, back: 20, struts: { n: 4, w: 5, a: 60, bend: 55 },
+    frame: ['#2b2b2e', '#d2d4d8'], blade: ['#eceef0', '#eef0f2'], milky: 1, capCol: ['#eceef0', '#eef0f2'],
+    print: () => both(dot(15.5, '#0d0e10'), thermalrightBlocks(15, '#f2f3f5')),
+    body: c12cBody,
+  },
+  'tl-e12b-s': {
+    blades: C12C, hub: 21, cap: 20, open: 56.5, back: 20, struts: { n: 4, w: 5, a: 60, bend: 55 },
+    frame: ['#2b2b2e', '#d2d4d8'], blade: ['#eceef0', '#eef0f2'], milky: 1, capCol: ['#eceef0', '#eef0f2'],
+    // No name on the hub: a thin ring round a brass-coloured centre.
+    print: () => both(dot(17, '#131416'), thinRing(10.5, 0.5, '#6b6e74'), dot(3.6, '#b8935a')),
+    body: c12cBody,
+  },
+  'msi-argb': {
+    blades: { ...FK120, sweep: [0, 10, 20, 29, 36] }, hub: 20, cap: 17.5, open: 56.5, back: 20, struts: { n: 4, w: 4, a: 45, bend: -30 },
+    frame: DARK, blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#3a3c40', '#8d9197'],
+    body: (k) => {
+      plainBody(k, 4);
+      const pad = k.corner([[9, 1], [22, 1], [20, 5], [13.5, 13.5], [5, 20], [1, 22], [1, 9], [9, 9]]);
+      k.piece('pad', pad, k.f - 0.1, k.f + 0.4);
+    },
+  },
+  'rs120-black': {
+    blades: RS120, hub: 21.5, cap: 20, open: 56.5, back: 21, struts: { n: 9, w: 2.6, a: 0, bend: -24 },
+    frame: ['#232529', '#d2d4d8'], blade: BLADE, capCol: ['#2a2c30', '#eceef0'],
+    print: () => corsair(12, '#5a5d63'),
+    body: (k) => LOOKS.rs120.body(k),
+  },
+  'galahad-p28': {
+    blades: P28, hub: 24, cap: 22.5, open: 54.5, back: 22, struts: { n: 4, w: 4.5, a: 30, bend: -35 },
+    frame: ['#2a2a30', '#cccdd3'], blade: ['#3d3e47', '#d2d3d8'], capCol: ['#77797d', '#d6d7dc'],
+    body: (k) => LOOKS.p28.body(k),
+  },
+
   p14: {
     blades: P14, hub: 20.5, cap: 19.6, open: 66, back: 21, struts: { n: 4, w: 4.4, a: 0, bend: -115 },
     frame: DARK, blade: BLADE, capCol: ['#1b1c1f', '#eceef0'],
@@ -482,7 +529,7 @@ const LOOKS: Record<MeasuredLookId, Look> = {
       k.duct(1.6, 2.4);
       // Five slanted louvres in each corner, stepping down along the round opening.
       const cut = ([[24, 5.2, 8.4], [18, 12, 15.6], [13.5, 18.2, 21.8], [8.5, 24, 28], [4, 29.6, 34]] as const).map(([from, t0, t1]): P[] => {
-        const inner = (t: number) => Math.sqrt(Math.max(0, 69 ** 2 - (h - t) ** 2));
+        const inner = (t: number) => Math.sqrt(Math.max(0, (k.open + 3) ** 2 - (h - t) ** 2));
         return [[h - from, h - t0], [h - from + 3, h - t1], [Math.max(inner(t1), 0), h - t1], [Math.max(inner(t0), h - from - 16), h - t0]];
       });
       k.flange(octagon(h - 0.4, 2), f - fl, f, [7.5, 2.25], { cut });
@@ -842,15 +889,35 @@ const LOOKS: Record<MeasuredLookId, Look> = {
 
 export const isMeasured = (look: FanLookId): look is MeasuredLookId => look in LOOKS;
 
-/** Hub sizes on the 120 mm Pure Wings 3: be quiet! gives its flat face (30 mm); the rest is scaled from the 140. */
-const scaled = (l: Look, size: number): Look => {
-  const own = size === 140 ? 1 : 120 / 140;
-  return { ...l, hub: 19, cap: 15, open: l.open * own, back: 17.5, blades: { ...l.blades, r: l.blades.r.map((r) => r * own) }, struts: { ...l.struts, w: 3.6 } };
+/** The size a design was measured at, where that isn't the first one in LOOK_INFO. */
+const MEASURED_AT: Partial<Record<MeasuredLookId, number>> = { p14: 140, 'silent-wings-4': 140, 'pure-wings-3': 140 };
+/** The same design in the line's other size: everything round scales with the frame, the corners keep their size. */
+const scaled = (look: MeasuredLookId, size: number): Look => {
+  const l = LOOKS[look];
+  const s = size / (MEASURED_AT[look] ?? LOOK_INFO[look].sizes[0]!);
+  if (s === 1) return l;
+  const grown: Look = {
+    ...l,
+    hub: l.hub * s,
+    cap: l.cap * s,
+    open: l.open * s,
+    back: l.back * s,
+    blades: { ...l.blades, r: l.blades.r.map((r) => r * s) },
+    struts: { ...l.struts, w: l.struts.w * s, off: l.struts.off === undefined ? undefined : l.struts.off * s },
+    print: l.print && ((w) => (g) => {
+      g.save();
+      g.scale(s, s);
+      l.print!(w)(g);
+      g.restore();
+    }),
+  };
+  // The 120 mm Pure Wings 3's hub: be quiet! gives its flat face (30 mm).
+  return look === 'pure-wings-3' ? { ...grown, hub: 19, cap: 15, back: 17.5, print: l.print } : grown;
 };
 
 /** Build one measured fan; see styledFan for the arguments. */
 export function measuredFan(look: MeasuredLookId, size: number, d: number, slot: FanSlot, phase: number, reg: Registry, rev: boolean): StyledFan {
-  const l = look === 'pure-wings-3' && size === 120 ? scaled(LOOKS[look], size) : LOOKS[look];
+  const l = scaled(look, size);
   const white = slot.color === 'White';
   const pick = (c: Two) => c[white ? 1 : 0];
   const lit = slot.rgb !== 'none';
@@ -937,14 +1004,14 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     k.turned([[l.hub, zr], [0.01, zr]], 40),
   );
   k.spin('cap', new THREE.CircleGeometry(l.cap, 56).translate(0, 0, zf));
-  if (look === 't30' || look === 'tl-c12-pro') {
+  if (look === 't30' || look === 'tl-c12-pro' || look === 'galahad-p28') {
     k.spin('brass', k.turned([[0.01, zf + 0.5], [2.9, zf + 0.5], [3.7, zf + 0.1], [3.7, zf - 0.2]], 24));
   }
   if (look === 'p28') {
     // The hub's thick rounded rim.
     k.spin('hub', new THREE.TorusGeometry(l.cap + 1.4, 1.3, 8, 56).translate(0, 0, zf - 0.6));
   }
-  if (l.print) print(`${look} hub ${white}`, l.cap * 2, l.cap * 2, l.print(white), new THREE.Matrix4().makeTranslation(0, 0, zf + 0.06), rotor);
+  if (l.print) print(`${look} hub ${size} ${white}`, l.cap * 2, l.cap * 2, l.print(white), new THREE.Matrix4().makeTranslation(0, 0, zf + 0.06), rotor);
   const metalCap = look === 'tl-wireless' || look === 'sl-wireless';
   if (metalCap) {
     const g = new THREE.CircleGeometry(l.cap - 0.2, 56).translate(0, 0, zf + 0.03);
@@ -999,7 +1066,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     if (rainbow) hueMaps.push(tex);
     for (const [z, opacity] of [[zf + 0.4, 0.62], [zr - 0.6, 0.35]] as const) {
       const m = reg.mat(new THREE.MeshBasicMaterial({ map: tex, color: rainbow ? '#ffffff' : glow, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
-      mesh(new THREE.RingGeometry(look === 'tl-c12c-s' ? 15.5 : l.cap, tip, 64).translate(0, 0, z), m).renderOrder = 2;
+      mesh(new THREE.RingGeometry(look === 'tl-c12c-s' || look === 'tl-c12b-s' || look === 'tl-e12b-s' ? 15.5 : l.cap, tip, 64).translate(0, 0, z), m).renderOrder = 2;
     }
   }
   return { group, rotor, hueMaps, ownReverse: true };

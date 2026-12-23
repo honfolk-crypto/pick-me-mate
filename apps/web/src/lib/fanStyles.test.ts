@@ -117,7 +117,7 @@ describe('fan looks', () => {
 
     it('have the number of blades counted on the maker pictures', () => {
       // Counted half way out, where the gaps are wide; the P12 Pro's 5 degree slits are too narrow for this check.
-      const want: Partial<Record<FanLookId, number>> = { p14: 5, 'p12-max': 5, 'p12-pro-rev': 5, 'silent-wings-4': 7, 'pure-wings-3': 7, 'rs140-max': 7, 'tl-c12-pro': 9 };
+      const want: Partial<Record<FanLookId, number>> = { p14: 5, 'p12-max': 5, 'p12-pro-rev': 5, 'silent-wings-4': 7, 'pure-wings-3': 7, 'rs140-max': 7, 'tl-c12-pro': 9, fk120: 9, fc120: 9, f120p: 7, 'light-wings-lx': 9 };
       for (const [look, n] of Object.entries(want)) expect(count(look as FanLookId, LOOK_INFO[look as FanLookId].sizes[0]! * 0.3), look).toBe(n);
     });
 

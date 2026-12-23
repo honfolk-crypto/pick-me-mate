@@ -25,7 +25,9 @@ export type PumpLookId =
   | 'galahad-lcd'
   | 'hs2-lcd-c'
   | 'hs2-lcd-s'
-  | 'hs2-oled';
+  | 'hs2-oled'
+  | 'kraken'
+  | 'kraken-elite';
 
 /**
  * A colour the cooler is sold in: the maker's name for it, whether the body is drawn black or white, and an accent
@@ -47,9 +49,10 @@ const BW: PumpColour[] = [
   ['Black', 'black'],
   ['White', 'white'],
 ];
-/** Thermaltake calls its white "Snow". */
+const BLACK: PumpColour[] = [['Black', 'black']];
 /** Thermalright also sells the Frozen Warframe line in black with red trim. */
 const WARFRAME: PumpColour[] = [...BW, ['Red/Black', 'black', '#c4202b']];
+/** Thermaltake calls its white "Snow". */
 const SNOW: PumpColour[] = [
   ['Black', 'black'],
   ['Snow', 'white'],
@@ -75,6 +78,9 @@ export const PUMP_LOOK_INFO: Record<PumpLookId, LookInfo> = {
   'hs2-lcd-c': { cols: BW, sleeve: 1 },
   'hs2-lcd-s': { cols: BW, sleeve: 1 },
   'hs2-oled': { cols: BW, sleeve: 1 },
+  // NZXT sells these in white too; the catalogue lists the black ones.
+  kraken: { cols: BLACK },
+  'kraken-elite': { cols: BLACK },
 };
 
 /**
@@ -112,10 +118,77 @@ export const PUMP_LOOKS: Record<string, PumpLookId> = {
   'cool-lian-li-hydroshift-ii-lcd-s-360tl': 'hs2-lcd-s',
   'cool-lian-li-hydroshift-ii-lcd-s-360cl': 'hs2-lcd-s',
   'cool-lian-li-hydroshift-ii-oled-curved-360tl': 'hs2-oled',
+  'cool-nzxt-kraken-360': 'kraken',
+  'cool-nzxt-kraken-plus-240': 'kraken',
+  'cool-nzxt-kraken-elite-240': 'kraken-elite',
+  'cool-nzxt-kraken-elite-360': 'kraken-elite',
 };
 
+/** Pump heads without a screen, built from measurements of the makers' pictures (pumpMeasured.ts). */
+export type MeasuredPumpId =
+  | 'a13'
+  | 'galahad-trinity'
+  | 'galahad-performance'
+  | 'nautilus'
+  | 'titan-rx'
+  | 'light-loop'
+  | 'pure-loop-3'
+  | 'pure-loop-3-lx'
+  | 'silent-loop-3'
+  | 'aqua-elite-v3'
+  | 'frozen-notte'
+  | 'kraken-core'
+  | 'liquid-freezer-iii'
+  | 'liquid-freezer-iii-pro'
+  | 'liquid-freezer-iii-argb'
+  | 'deepcool-ls'
+  | 'deepcool-ls-se'
+  | 'deepcool-le'
+  | 'deepcool-lt';
+
+/** Catalogue slug -> measured pump head. Radiator sizes, fan bundles and white versions share the head. */
+export const MEASURED_PUMPS: Record<string, MeasuredPumpId> = {
+  'cool-msi-mag-coreliquid-a13-360': 'a13',
+  'cool-lian-li-galahad-ii-trinity-240': 'galahad-trinity',
+  'cool-lian-li-galahad-ii-trinity-360': 'galahad-trinity',
+  'cool-lian-li-galahad-ii-trinity-360-white': 'galahad-trinity',
+  'cool-lian-li-galahad-ii-trinity-240-sl-inf': 'galahad-trinity',
+  'cool-lian-li-galahad-ii-trinity-360-sl-inf': 'galahad-trinity',
+  'cool-lian-li-galahad-ii-trinity-360-sl-inf-white': 'galahad-trinity',
+  'cool-lian-li-galahad-ii-trinity-performance-360': 'galahad-performance',
+  'cool-corsair-nautilus-240-rs': 'nautilus',
+  'cool-corsair-nautilus-360-rs': 'nautilus',
+  'cool-corsair-icue-link-titan-360-rx-rgb': 'titan-rx',
+  'cool-be-quiet-light-loop-360mm': 'light-loop',
+  'cool-be-quiet-pure-loop-3-360mm': 'pure-loop-3',
+  'cool-be-quiet-pure-loop-3-lx-360mm': 'pure-loop-3-lx',
+  'cool-be-quiet-silent-loop-3-360mm': 'silent-loop-3',
+  'cool-thermalright-aqua-elite-240-v3': 'aqua-elite-v3',
+  'cool-thermalright-aqua-elite-240-v3-white': 'aqua-elite-v3',
+  'cool-thermalright-aqua-elite-360-v3': 'aqua-elite-v3',
+  'cool-thermalright-aqua-elite-360-v3-white': 'aqua-elite-v3',
+  'cool-thermalright-frozen-notte-240-black-argb': 'frozen-notte',
+  'cool-thermalright-frozen-notte-360-black': 'frozen-notte',
+  'cool-nzxt-kraken-core-240-rgb': 'kraken-core',
+  'cool-arctic-liquid-freezer-iii-240': 'liquid-freezer-iii',
+  'cool-arctic-liquid-freezer-iii-280': 'liquid-freezer-iii',
+  'cool-arctic-liquid-freezer-iii-360': 'liquid-freezer-iii',
+  'cool-arctic-liquid-freezer-iii-420': 'liquid-freezer-iii',
+  'cool-arctic-liquid-freezer-iii-pro-360': 'liquid-freezer-iii-pro',
+  'cool-arctic-liquid-freezer-iii-pro-420-a-rgb': 'liquid-freezer-iii-argb',
+  'cool-deepcool-ls520': 'deepcool-ls',
+  'cool-deepcool-ls720': 'deepcool-ls',
+  'cool-deepcool-ls520-se-white': 'deepcool-ls-se',
+  'cool-deepcool-le520': 'deepcool-le',
+  'cool-deepcool-le720': 'deepcool-le',
+  'cool-deepcool-lt520': 'deepcool-lt',
+  'cool-deepcool-lt720': 'deepcool-lt',
+};
+
+export const measuredPumpFor = (slug: string | null | undefined): MeasuredPumpId | null => (slug ? (MEASURED_PUMPS[slug] ?? MEASURED_PUMPS[colourBase(slug)] ?? null) : null);
+
 /** Whether the 3D view draws this cooler's pump head in its own look. */
-export const hasPumpLook = (slug: string | null | undefined): boolean => !!slug && colourBase(slug) in PUMP_LOOKS;
+export const hasPumpLook = (slug: string | null | undefined): boolean => !!slug && (colourBase(slug) in PUMP_LOOKS || !!measuredPumpFor(slug));
 
 export const pumpLookFor = (slug: string | null | undefined): PumpLookId | null => (slug ? (PUMP_LOOKS[colourBase(slug)] ?? null) : null);
 

@@ -521,6 +521,64 @@ function galahad(g: G, w: number, h: number) {
   text(g, '58°C', w / 2, h * 0.54, m * 0.26, '#ffffff', 'center', 700);
 }
 
+/** NZXT's cyan to violet sweep, left to right. */
+function sweep(g: G, w: number) {
+  const s = g.createLinearGradient(w * 0.15, 0, w * 0.85, 0);
+  s.addColorStop(0, '#22d9ff');
+  s.addColorStop(1, '#8a35ff');
+  return s;
+}
+
+function kraken(g: G, w: number, h: number) {
+  const m = Math.min(w, h);
+  g.fillStyle = '#0a0a0c';
+  g.fillRect(0, 0, w, h);
+  g.lineCap = 'round';
+  g.lineWidth = m * 0.1;
+  // The arc runs clockwise from the upper left; the rest of its track is a dim violet.
+  g.strokeStyle = 'rgba(138,53,120,0.35)';
+  g.beginPath();
+  g.arc(w * 0.5, h * 0.5, m * 0.43, 0, Math.PI * 0.65);
+  g.stroke();
+  g.strokeStyle = sweep(g, w);
+  g.beginPath();
+  g.arc(w * 0.5, h * 0.5, m * 0.43, -Math.PI * 0.65, 0);
+  g.stroke();
+  text(g, 'NZXT', w * 0.1, h * 0.27, m * 0.12, '#ffffff', 'left', 800);
+  text(g, '32°', w * 0.08, h * 0.5, m * 0.36, '#ffffff', 'left', 800);
+  text(g, 'Liquid', w * 0.1, h * 0.73, m * 0.14, '#ffffff', 'left', 600);
+}
+
+function krakenElite(g: G, w: number, h: number) {
+  const m = Math.min(w, h);
+  fill(g, w, h, [
+    [0, '#202024'],
+    [1, '#060607'],
+  ]);
+  g.lineCap = 'round';
+  g.lineWidth = m * 0.022;
+  g.strokeStyle = sweep(g, w);
+  for (const [a, b] of [[0.78, 1.1], [1.26, 2.22]] as const) {
+    g.beginPath();
+    g.arc(w / 2, h / 2, m * 0.45, Math.PI * a, Math.PI * b);
+    g.stroke();
+  }
+  g.fillStyle = '#3ff0e0';
+  g.beginPath();
+  g.arc(w / 2 + m * 0.45 * Math.cos(Math.PI * 1.18), h / 2 + m * 0.45 * Math.sin(Math.PI * 1.18), m * 0.03, 0, Math.PI * 2);
+  g.fill();
+  text(g, 'NZXT', w * 0.5, h * 0.22, m * 0.075, '#ffffff', 'center', 800);
+  text(g, '32', w * 0.38, h * 0.49, m * 0.27, '#ffffff', 'center', 800);
+  text(g, '°', w * 0.58, h * 0.47, m * 0.17, '#ffffff', 'center', 700);
+  text(g, 'GPU', w * 0.38, h * 0.66, m * 0.07, '#ffffff');
+  g.fillStyle = 'rgba(255,255,255,0.5)';
+  g.fillRect(w * 0.645, h * 0.38, m * 0.005, h * 0.3);
+  text(g, '34°', w * 0.76, h * 0.43, m * 0.11, '#ffffff', 'center', 700);
+  text(g, 'CPU', w * 0.74, h * 0.5, m * 0.045, '#ffffff');
+  text(g, '29°', w * 0.76, h * 0.6, m * 0.11, '#ffffff', 'center', 700);
+  text(g, 'Liquid', w * 0.75, h * 0.67, m * 0.045, '#ffffff');
+}
+
 function hs2c(g: G, w: number, h: number) {
   fill(g, w, h, [
     [0, '#0d1020'],
@@ -596,6 +654,8 @@ const ART: Record<PumpLookId, (g: G, w: number, h: number) => void> = {
   'hs2-lcd-c': hs2c,
   'hs2-lcd-s': hs2s,
   'hs2-oled': hs2oled,
+  kraken,
+  'kraken-elite': krakenElite,
 };
 
 /** Paint the cooler's own default screen onto a w × h canvas context. */
@@ -625,5 +685,7 @@ export const STOCK_WORDS: Record<PumpLookId, string> = {
   'galahad-lcd': 'the CPU temperature "58°C" over a colour swirl',
   'hs2-lcd-c': 'the CPU temperature and pump speed',
   'hs2-lcd-s': 'the water temperature 24°C and pump speed 2000 RPM',
+  kraken: 'NZXT, the liquid temperature "32°" and a cyan to violet arc',
+  'kraken-elite': 'NZXT, the GPU temperature "32°" with CPU 34° and Liquid 29° beside it, and a thin cyan to violet arc round the edge',
   'hs2-oled': 'flowing purple and cyan artwork with three small temperature tiles along the bottom',
 };
