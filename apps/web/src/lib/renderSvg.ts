@@ -1,3 +1,4 @@
+import { boardPlace } from './moboLayout';
 import { placeGpu, shroudEnd } from './gpuPlace';
 import { screenSvg } from './pumpScreen';
 import { pumpLookFor } from './pumpLookList';
@@ -16,9 +17,7 @@ import {
   SLOT1_MM,
   ITX_SLOT_MM,
   slotFromTop,
-  socketAcross,
   SLOT_PITCH_MM,
-  SOCKET_TO_SLOT_MM,
   FAN_COLORS,
   gpuLimit,
   radiatorRect,
@@ -274,13 +273,15 @@ export function renderScene(s: SceneInput): string {
   if (M) {
     const [bw, bh] = BOARD_SIZE[M.specs.ff];
     b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? SLOT1_MM - ITX_SLOT_MM : 0), w: bw, h: bh };
-    sx = b.x + b.w * socketAcross(M.specs.ff);
-    // Slots sit at fixed ATX positions; the socket sits the measured (or typical) distance above the first x16 slot.
-    sy = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
+    // The socket and memory slots where the 3D view has them.
+    const at = boardPlace(M);
+    sx = b.x + at.sx;
+    sy = b.y + at.sy;
     h += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="5" fill="${M.specs.look?.pcb === 'white' ? '#b8bcc3' : 'var(--board)'}" stroke="#2c3346"/><rect x="${b.x + 6}" y="${b.y + 8}" width="52" height="${Math.min(100, b.h * 0.4)}" rx="3" fill="#232a3c"/>`;
     if (R) {
       for (let i = 0; i < R.specs.k; i++) {
-        const x = M.specs.ff === 'ITX' ? b.x + b.w - 20 - (R.specs.k - i) * 11 : b.x + b.w * 0.62 + i * 11;
+        const n = at.ram.length;
+        const x = b.x + at.ram[R.specs.k === 2 && n >= 4 ? i * 2 + 1 : i % n]! - 1;
         h += `<rect x="${x}" y="${b.y + 14}" width="8" height="${Math.min(80, b.h * 0.4)}" rx="2" fill="${R.specs.c}" stroke="#0006"/>`;
         if (R.specs.rgb) h += `<rect class="rgbr" x="${x + 2}" y="${b.y + 16}" width="4" height="${Math.min(80, b.h * 0.4) - 4}" fill="#ff2d95"/>`;
       }
