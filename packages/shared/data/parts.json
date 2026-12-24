@@ -16535,6 +16535,792 @@
  },
  {
   "category": "case",
+  "slug": "case-lian-li-o11-vision-m",
+  "name": "O11 Vision-M Black",
+  "brand": "Lian Li",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "O11VMX",
+  "makerUrl": "https://lian-li.com/product/o11-vision-m/",
+  "specs": {
+   "D": 420,
+   "W": 275,
+   "H": 395,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 162,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 182,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 210,
+    "z": 45.5
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 3.2,
+    "y": 99.5
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 288,
+     "y": 106,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1,
+     "on": 16.7
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 10,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 77,
+     "over": 1,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 14,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 205.7
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 345,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 196
+    },
+    {
+     "id": "chamber",
+     "label": "Second chamber, rear",
+     "ax": "fh",
+     "x": 16,
+     "y": 67,
+     "from": "f",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "140": 1
+     },
+     "back": 1
+    },
+    {
+     "id": "chamber2",
+     "label": "Second chamber, front",
+     "ax": "fh",
+     "x": 158,
+     "y": 77,
+     "from": "f",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "back": 1
+    }
+   ],
+   "stock": [
+    [
+     "chamber",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "1 × 140 mm (second chamber)",
+   "notes": [
+    "mATX and Mini-ITX boards; rear-connector boards do not fit.",
+    "A box along the top hides the radiator. The 140 mm fan behind the board blows air to it.",
+    "With a four-slot graphics card in a mATX board's second slot, no fans fit in the bottom.",
+    "PSU up to 182 mm.",
+    "Comes with a height-adjustable graphics card support.",
+    "A 9.2-inch screen kit (SM092VM) is sold separately."
+   ],
+   "src": [
+    "Lian Li product page and CAD file",
+    "https://lian-li.com/product/o11-vision-m/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   },
+   "ft": 27,
+   "tz": 89.3,
+   "rx": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-o11-vision-m-white",
+  "name": "O11 Vision-M White",
+  "brand": "Lian Li",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "O11VMW",
+  "makerUrl": "https://lian-li.com/product/o11-vision-m/",
+  "specs": {
+   "D": 420,
+   "W": 275,
+   "H": 395,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 162,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 182,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 210,
+    "z": 45.5
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 3.2,
+    "y": 99.5
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 288,
+     "y": 106,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1,
+     "on": 16.7
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 10,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 77,
+     "over": 1,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 14,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 205.7
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 345,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 196
+    },
+    {
+     "id": "chamber",
+     "label": "Second chamber, rear",
+     "ax": "fh",
+     "x": 16,
+     "y": 67,
+     "from": "f",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "140": 1
+     },
+     "back": 1
+    },
+    {
+     "id": "chamber2",
+     "label": "Second chamber, front",
+     "ax": "fh",
+     "x": 158,
+     "y": 77,
+     "from": "f",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "back": 1
+    }
+   ],
+   "stock": [
+    [
+     "chamber",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "1 × 140 mm (second chamber)",
+   "notes": [
+    "mATX and Mini-ITX boards; rear-connector boards do not fit.",
+    "A box along the top hides the radiator. The 140 mm fan behind the board blows air to it.",
+    "With a four-slot graphics card in a mATX board's second slot, no fans fit in the bottom.",
+    "PSU up to 182 mm.",
+    "Comes with a height-adjustable graphics card support.",
+    "A 9.2-inch screen kit (SM092VM) is sold separately."
+   ],
+   "src": [
+    "Lian Li product page and CAD file",
+    "https://lian-li.com/product/o11-vision-m/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "cn": "pano",
+    "ref": "maker product page photos",
+    "fans": "White"
+   },
+   "ft": 27,
+   "tz": 89.3,
+   "rx": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-o11-vision-m-digital",
+  "name": "O11 Vision-M Digital Black",
+  "brand": "Lian Li",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "O11VMDX",
+  "makerUrl": "https://lian-li.com/product/o11-vision-m/",
+  "specs": {
+   "D": 420,
+   "W": 275,
+   "H": 395,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 162,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 182,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 210,
+    "z": 45.5
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 3.2,
+    "y": 99.5
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 288,
+     "y": 106,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1,
+     "on": 16.7
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 10,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 77,
+     "over": 1,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 14,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 205.7
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 345,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 196
+    },
+    {
+     "id": "chamber",
+     "label": "Second chamber, rear",
+     "ax": "fh",
+     "x": 16,
+     "y": 67,
+     "from": "f",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "140": 1
+     },
+     "back": 1
+    },
+    {
+     "id": "chamber2",
+     "label": "Second chamber, front",
+     "ax": "fh",
+     "x": 158,
+     "y": 77,
+     "from": "f",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "back": 1
+    }
+   ],
+   "stock": [
+    [
+     "chamber",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "1 × 140 mm (second chamber)",
+   "notes": [
+    "mATX and Mini-ITX boards; rear-connector boards do not fit.",
+    "A box along the top hides the radiator. The 140 mm fan behind the board blows air to it.",
+    "With a four-slot graphics card in a mATX board's second slot, no fans fit in the bottom.",
+    "PSU up to 182 mm.",
+    "Comes with a height-adjustable graphics card support.",
+    "A 9.2-inch 1920 × 462 screen is built in above the board. The readings shown in 3D are examples. Lian Li sells this version in selected regions only."
+   ],
+   "src": [
+    "Lian Li product page and CAD file",
+    "https://lian-li.com/product/o11-vision-m/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   },
+   "ft": 27,
+   "tz": 89.3,
+   "rx": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-o11-vision-m-digital-white",
+  "name": "O11 Vision-M Digital White",
+  "brand": "Lian Li",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "O11VMDW",
+  "makerUrl": "https://lian-li.com/product/o11-vision-m/",
+  "specs": {
+   "D": 420,
+   "W": 275,
+   "H": 395,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 162,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 182,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 210,
+    "z": 45.5
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 3.2,
+    "y": 99.5
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 288,
+     "y": 106,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1,
+     "on": 16.7
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 10,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 77,
+     "over": 1,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 14,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 205.7
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 345,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 196
+    },
+    {
+     "id": "chamber",
+     "label": "Second chamber, rear",
+     "ax": "fh",
+     "x": 16,
+     "y": 67,
+     "from": "f",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "140": 1
+     },
+     "back": 1
+    },
+    {
+     "id": "chamber2",
+     "label": "Second chamber, front",
+     "ax": "fh",
+     "x": 158,
+     "y": 77,
+     "from": "f",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "back": 1
+    }
+   ],
+   "stock": [
+    [
+     "chamber",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "1 × 140 mm (second chamber)",
+   "notes": [
+    "mATX and Mini-ITX boards; rear-connector boards do not fit.",
+    "A box along the top hides the radiator. The 140 mm fan behind the board blows air to it.",
+    "With a four-slot graphics card in a mATX board's second slot, no fans fit in the bottom.",
+    "PSU up to 182 mm.",
+    "Comes with a height-adjustable graphics card support.",
+    "A 9.2-inch 1920 × 462 screen is built in above the board. The readings shown in 3D are examples. Lian Li sells this version in selected regions only."
+   ],
+   "src": [
+    "Lian Li product page and CAD file",
+    "https://lian-li.com/product/o11-vision-m/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "cn": "pano",
+    "ref": "maker product page photos",
+    "fans": "White"
+   },
+   "ft": 27,
+   "tz": 89.3,
+   "rx": 0
+  }
+ },
+ {
+  "category": "case",
   "slug": "case-be-quiet-pure-base-501-dx",
   "name": "Pure Base 501 DX Black",
   "brand": "be quiet!",

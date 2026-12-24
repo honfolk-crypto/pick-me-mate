@@ -115,7 +115,10 @@ function partBoxes(s: SceneInput) {
     const pieces: THREE.Object3D[] = [];
     if (k === 'pump' && c.type === 'Group') c.traverse((o) => (o as THREE.Mesh).isMesh && pieces.push(o));
     else pieces.push(c);
-    out.set(k, [...(out.get(k) ?? []), ...pieces.flatMap((o) => (o.userData.rows ? boardBoxes(o) : [boxOf(o)]))]);
+    // A fan in the chamber behind the board stands a few mm from the power supply (O11 Vision-M), so it is measured
+    // point by point: the quick box round its turned blades is 3.5 mm too wide.
+    const exact = k === 'fans' && (s.case?.specs as CaseSpecs).zones.some((q) => q.id === z && q.back);
+    out.set(k, [...(out.get(k) ?? []), ...pieces.flatMap((o) => (o.userData.rows ? boardBoxes(o) : [exact ? new THREE.Box3().setFromObject(o, true) : boxOf(o)]))]);
     // Fans pushed out by a radiator beside the board can reach under a card's cooler, next to its slot contacts (3500X):
     // the card's own pieces say whether they touch, where one box round the lot would fill that gap.
     if (k === 'gpu') c.traverse((o) => (o as THREE.Mesh).isMesh && out.set('gpu pieces', [...(out.get('gpu pieces') ?? []), new THREE.Box3().setFromObject(o)]));

@@ -154,6 +154,7 @@ export function slotRect(z: Zone, size: number, i: number, n = 1, shift?: number
 export function tubeEnds(z: Zone): TubeEnd[] {
   if (z.ax === 'v') return ['top', 'bottom'];
   if (z.tubeEnd === 'top') return ['top', 'bottom'];
+  if (z.tubeEnd === 'rear') return ['rear'];
   return z.ax === 'fv' ? ['bottom', 'top'] : ['front', 'rear'];
 }
 

@@ -4,7 +4,7 @@
  * Every other case is drawn from its general look (specs.look): mesh, glass, wood or solid panels.
  */
 export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'nr200p' | 'lancool-207' | 'lancool-207-digital' | 'xt-pro-ultra'
-  | 'lancool-iii' | 'lancool-217' | 'lancool-217-inf' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'torrent' | 'torrent-rgb' | 'torrent-compact' | 'torrent-compact-rgb' | 'torrent-2' | 'torrent-2-ambience' | 'h3-flow' | 'h2-flow' | 'a4-h2o' | 'retro-360' | 'retro-260' | 'flp02' | 'xt-view' | 'xt-view-matrix' | 'frame-4500x' | 'frame-5000d' | 'air-5400' | 'x50' | 'x50-air' | 'north-xl' | 'nv5-mkii' | 'ap201'
+  | 'lancool-iii' | 'lancool-217' | 'lancool-217-inf' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'torrent' | 'torrent-rgb' | 'torrent-compact' | 'torrent-compact-rgb' | 'torrent-2' | 'torrent-2-ambience' | 'h3-flow' | 'h2-flow' | 'a4-h2o' | 'o11-vision-m' | 'o11-vision-m-digital' | 'retro-360' | 'retro-260' | 'flp02' | 'xt-view' | 'xt-view-matrix' | 'frame-4500x' | 'frame-5000d' | 'air-5400' | 'x50' | 'x50-air' | 'north-xl' | 'nv5-mkii' | 'ap201'
   | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x'
   | 'o11-evo-xl' | 'o11-evo-rgb' | 'o11-air-mini'
   | 'c5' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'pb501' | 'pb501-dx' | 'gt502'
@@ -88,6 +88,8 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-montech-air-100-argb': 'air-100',
   'case-antec-c8': 'c8',
   'case-lian-li-o11-vision': 'o11-vision',
+  'case-lian-li-o11-vision-m': 'o11-vision-m',
+  'case-lian-li-o11-vision-m-digital': 'o11-vision-m-digital',
   'case-lian-li-o11-dynamic-mini-v2': 'o11-mini-v2',
   'case-lian-li-vector-v100r': 'v100',
   'case-lian-li-vector-v100-mini': 'v100-mini',

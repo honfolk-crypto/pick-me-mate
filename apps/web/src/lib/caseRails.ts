@@ -14,6 +14,8 @@ export const FAN_HOLES: Record<number, number> = { 80: 71.5, 92: 82.5, 120: 105,
 export const SLOT_W = 4.6;
 /** How deep (mm) the recess is that fans screwed to the tray's own face stand in: as deep as it must be for a long graphics card to pass in front of them, as the View 270's maker says it does. */
 export const ON_TRAY_DEEP = 8.5;
+/** The same for one position: its own depth, where the case gives it. */
+export const onTray = (on: number) => (on > 1 ? on : ON_TRAY_DEEP);
 
 /** One slot, in model space. */
 export interface RailSlot {
@@ -34,8 +36,8 @@ export interface RailSlot {
 
 /** Middle (mm from the far side) of a fan in a front, top or bottom row: where it was measured, kept inside the chamber. */
 export function rowAcross(C: { W: number }, z: Zone, size: number, trayZ: number, t = 3): number {
-  // A measured front row stands ahead of the tray, so it may reach past it to the far side; so may one on a shelf over it.
-  const from = z.cz !== undefined && ((z.ax === 'v' && z.inw[0] < 0) || (z.ax === 'h' && z.outer)) ? t : trayZ;
+  // A measured front row stands ahead of the tray, so it may reach past it to the far side; so may a top row over it.
+  const from = z.cz !== undefined && ((z.ax === 'v' && z.inw[0] < 0) || (z.ax === 'h' && (z.outer || z.over))) ? t : trayZ;
   return Math.min(C.W - t - size / 2 - 2, Math.max(from + size / 2 + 2, z.own?.[size]?.cz ?? (size === 140 ? z.cz140 : undefined) ?? z.cz ?? (trayZ + C.W) / 2));
 }
 
@@ -73,7 +75,7 @@ export function railSlots(C: Pick<CaseSpecs, 'D' | 'H' | 'W' | 'zones'>, trayZ: 
           else if (z.ax === 'h') at = P(mid, z.inw[1] > 0 === !z.outer ? r.y : r.y + r.h, rowAcross(C, z, size, trayZ, t) + off);
           else {
             // Beside the board, fans sit just behind the tray's face; on a side panel, just inside it.
-            const face = z.back ? t + 1 : z.on ? trayZ - ON_TRAY_DEEP : z.tray ? Math.max(trayZ - 27, t + 1) : W - t - 1;
+            const face = z.back ? t + 1 : z.on ? trayZ - onTray(z.on) : z.tray ? Math.max(trayZ - 27, t + 1) : W - t - 1;
             at = level ? P(mid, r.y + size / 2 + off, face) : P(r.x + size / 2 + off, mid, face);
           }
           out.push({ zone: z.id, line: `${z.id}:${size}:${side}`, at, along: level ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0), into, half: (g[g.length - 1]! - g[0]!) / 2 + spare, screws: g.map((q) => (level ? q - mid : mid - q)) });

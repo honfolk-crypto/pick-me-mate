@@ -105,8 +105,10 @@ export interface Zone {
   own?: Record<string, { x?: number; t?: number; cz?: number }>;
   /** 1 where the front fans stand ahead of the steel frame they are screwed to, under the front panel (Retro 360); or the top fans stand on a shelf that runs over the motherboard tray (H2 Flow). */
   outer?: 1;
-  /** The end the tubes should leave a side radiator from, where the usual bottom end is hemmed in by the shroud's fans (Retro 360). */
-  tubeEnd?: 'top';
+  /** 1 for a top position over the chamber behind the tray, which stops short below it (O11 Vision-M). */
+  over?: 1;
+  /** The end the tubes should leave a side radiator from, where the usual bottom end is hemmed in by the shroud's fans (Retro 360); or 'rear' where that is the only end of a top radiator with a way out for them (O11 Vision-M). */
+  tubeEnd?: 'top' | 'rear';
   /** 1 where a front radiator hangs on the inner face of its bracket and its fans stay ahead of it (H2 Flow), instead of the other way round. */
   radIn?: 1;
   /** 1 for side-panel mounts behind the motherboard tray (the far side, not the glass). Only used with ax 'fh'/'fv'. */
@@ -117,8 +119,8 @@ export interface Zone {
    * breathe through the vented panel on the far side. Only used with ax 'fv'.
    */
   tray?: 1;
-  /** With `tray`: 1 where the fans are screwed to the tray's own face, in a shallow recess, and the tray runs on behind them (View 270). */
-  on?: 1;
+  /** With `tray`: 1 where the fans are screwed to the tray's own face, in a shallow recess, and the tray runs on behind them (View 270); or how deep (mm) their bracket stands behind it, where that is less than the fans' thickness (O11 Vision-M). */
+  on?: number;
   /** The side panel this position needs, when it only exists with that panel (the North's side bracket: mesh). */
   need?: 'mesh';
   /** 1 where the maker says this position can't be used with a vertically mounted graphics card (NR200P left side). */

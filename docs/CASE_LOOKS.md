@@ -91,6 +91,7 @@ not in this repository or on the site.
 | `air-100` | Montech AIR 100 ARGB | [Product page](https://www.montechpc.com/air-100-ARGB), KitGuru and Tom's Hardware reviews | Exact distances between the ports, underside, colour of the name on the white one |
 | `c8` | Antec C8 | [Product page](https://antec.com/product/case/c8), manual | Order of the ports |
 | `o11-vision` | Lian Li O11 Vision | [Product page](https://lian-li.com/product/o11-vision/), manual and Lian Li's CAD file | Outline of the mesh on the right panel |
+| `o11-vision-m`, `o11-vision-m-digital` | Lian Li O11 Vision-M, and with a 9.2" screen | [Product page](https://lian-li.com/product/o11-vision-m/) and Lian Li's CAD files | Hole size of the fine mesh; what the screen shows is our own example |
 | `o11-mini-v2` | Lian Li O11 Dynamic Mini V2 | [Product page](https://lian-li.com/product/o11-dynamic-mini-v2/), manual and Lian Li's CAD file | Height the side fans ship at |
 | `v100` | Lian Li Vector V100R | [Product page](https://lian-li.com/product/vector-v100/), manual and Lian Li's CAD file | Exact outline of the L-shaped mesh on the right panel |
 | `v100-mini` | Lian Li Vector V100 Mini and V100R Mini | [Product page](https://lian-li.com/product/vector-v100-mini/), manual and square-on pictures | Depth behind the tray and the board's rear edge; Lian Li's page lists black only, our white ones follow the V100R's |

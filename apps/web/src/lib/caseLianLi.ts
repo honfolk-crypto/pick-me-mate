@@ -20,7 +20,7 @@ function along(k: CaseKit, [d0, h0]: [number, number], [d1, h1]: [number, number
   return new THREE.Matrix4().makeBasis(x, new THREE.Vector3().crossVectors(z, x), z).setPosition(d0 - k.D / 2, k.H / 2 - h0, k.W / 2);
 }
 /** A floor tilted across the case, from one point [mm from the glass side, mm down] to another: u from the back, v from the first point to the second, facing down. */
-function tilted(k: CaseKit, [w0, h0]: [number, number], [w1, h1]: [number, number]): THREE.Matrix4 {
+export function tilted(k: CaseKit, [w0, h0]: [number, number], [w1, h1]: [number, number]): THREE.Matrix4 {
   const x = new THREE.Vector3(1, 0, 0);
   const y = new THREE.Vector3(0, h1 - h0, w1 - w0).normalize();
   return new THREE.Matrix4().makeBasis(x, y, new THREE.Vector3().crossVectors(x, y)).setPosition(-k.D / 2, k.H / 2 - h0, k.W / 2 - w0);

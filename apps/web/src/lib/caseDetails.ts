@@ -13,6 +13,7 @@ import type { Hole, Rect } from './caseKit';
 import { H2_FLOW_TRAY } from './caseH2Flow';
 import { TORRENT_TRAY } from './caseTorrent';
 import { TORRENT_COMPACT_TRAY } from './caseTorrentCompact';
+import { VISION_M_TRAY } from './caseVisionM';
 
 type At = [number, number];
 /** An opening through the tray: bare, or with a rubber grommet, when it is the grommet's outer edge that is given. */
@@ -1239,6 +1240,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   // Read from the true drawings of both sides in NZXT's manual, whose board screws fit within 0.5 mm.
   'h2-flow': H2_FLOW_TRAY,
   'a4-h2o': A4_H2O_TRAY,
+  'o11-vision-m': VISION_M_TRAY,
+  'o11-vision-m-digital': VISION_M_TRAY,
   torrent: TORRENT_TRAY(),
   'torrent-rgb': TORRENT_TRAY(1),
   'torrent-compact': TORRENT_COMPACT_TRAY(),

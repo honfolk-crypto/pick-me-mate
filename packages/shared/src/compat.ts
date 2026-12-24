@@ -207,9 +207,9 @@ const PSU_ON_SIDE_MM = 90;
 /**
  * Whether the power supply sits under a shroud at the bottom of the main chamber. True for ordinary towers, and for
  * "dual-chamber" style cases whose space behind the tray is too narrow for a power supply (panoramic-glass cases such
- * as the 3500X or Sky Two put it under a shroud).
+ * as the 3500X or Sky Two put it under a shroud). A measured place in the rear chamber (psu.z) settles it.
  */
-export const hasShroud = (C: CaseSpecs) => !C.psu.at && (C.lay === 'std' || (C.lay === 'dual' && trayDepth(C) < PSU_ON_SIDE_MM));
+export const hasShroud = (C: CaseSpecs) => !C.psu.at && (C.lay === 'std' || (C.lay === 'dual' && C.psu.z === undefined && trayDepth(C) < PSU_ON_SIDE_MM));
 
 /**
  * Where a graphics card's rear end sits (mm from the rear panel's inside face). Makers measure the longest card from
