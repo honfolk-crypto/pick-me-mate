@@ -61316,7 +61316,7 @@
     "col": [
      [
       "Turquoise",
-      "#8fd0ce"
+      "#8ecdd2"
      ]
     ],
     "fr": "glass",
@@ -61712,7 +61712,7 @@
     "col": [
      [
       "Hydrangea Blue",
-      "#9db8dc"
+      "#a6c0ea"
      ]
     ],
     "fr": "glass",
@@ -61910,7 +61910,7 @@
     "col": [
      [
       "Matcha Green",
-      "#b9c79a"
+      "#c3cbb2"
      ]
     ],
     "fr": "glass",
@@ -62306,7 +62306,7 @@
     "col": [
      [
       "Bubble Pink",
-      "#efb9c9"
+      "#ee86b7"
      ]
     ],
     "fr": "glass",
@@ -62315,6 +62315,5015 @@
     ],
     "tp": "mesh",
     "ref": "maker's manual drawings and review photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-300-matcha-plum",
+  "name": "The Tower 300 Matcha Plum",
+  "brand": "Thermaltake",
+  "type": "Micro ATX",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y4-00SJWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-300-matcha-plum-micro-tower-chassis.html",
+  "specs": {
+   "D": 551,
+   "W": 281,
+   "H": 342,
+   "ff": [
+    "ITX",
+    "mATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 507,
+    "y": 80,
+    "z": 12
+   },
+   "lay": "std",
+   "bd": {
+    "x": 118,
+    "y": 80
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 31,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       51,
+       171
+      ],
+      "140": [
+       31,
+       171
+      ]
+     },
+     "cz": 140
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 83,
+     "y": 9,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 132,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 122,
+     "y": 101,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       142,
+       262
+      ],
+      "140": [
+       122,
+       262
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 111
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 371,
+     "y": 85,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       95
+      ],
+      "140": [
+       85
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the flat piece beside the power supply cover's grille taken out.",
+    "Cards up to about 92 mm thick fit between the board's first slot and the left side.",
+    "Room for a radiator up to 456 mm long overall, on the right side.",
+    "Drives go on brackets behind the motherboard tray and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower300_Manual.pdf"
+   ],
+   "tz": 53,
+   "ft": 28,
+   "rx": 114,
+   "look": {
+    "col": [
+     [
+      "Matcha Plum",
+      "#c3cbb2"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and review photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600",
+  "name": "The Tower 600 Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00M1WN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-600-mid-tower-chassis.html",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#202124"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-snow",
+  "name": "The Tower 600 Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00M6WN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-600-snow-mid-tower-chassis.html",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#eceded"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-matcha-green",
+  "name": "The Tower 600 Matcha Green",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00MEWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-600-matcha-green-mid-tower-chassis.html",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Matcha Green",
+      "#c3cbb2"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-hydrangea-blue",
+  "name": "The Tower 600 Hydrangea Blue",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00MFWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-600-hydrangea-blue-mid-tower-chassis.html",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Hydrangea Blue",
+      "#a6c0ea"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-racing-green",
+  "name": "The Tower 600 Racing Green",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00MCWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-600-racing-green-mid-tower-chassis.html",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Racing Green",
+      "#1f4636"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-mint-strawberry",
+  "name": "The Tower 600 Mint Strawberry",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00MLWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-600-mint-strawberry-mid-tower-chassis.html",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Mint Strawberry",
+      "#4fd0cb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-butter-caramel",
+  "name": "The Tower 600 Butter Caramel",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00MMWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-600-butter-caramel-mid-tower-chassis.html",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Butter Caramel",
+      "#efb92c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-light-year-green",
+  "name": "The Tower 600 Light-Year Green",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00MOWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-600-light-year-green-mid-tower-chassis.html",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Light-Year Green",
+      "#3f9133"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-future-dusk",
+  "name": "The Tower 600 Future Dusk",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00MNWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-600-future-dusk-mid-tower-chassis.html",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Future Dusk",
+      "#4b4688"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-250",
+  "name": "The Tower 250 Black",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z9-00S1WN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-250-mini-tower-chassis.html",
+  "specs": {
+   "D": 506,
+   "W": 281,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX"
+    ],
+    "len": 200,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 466,
+    "y": 67,
+    "z": 12
+   },
+   "lay": "std",
+   "bd": {
+    "x": 113,
+    "y": 65
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 30,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150
+      ]
+     },
+     "cz": 140
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 83,
+     "y": 7,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 57,
+      "140": 57
+     },
+     "cz": 133,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 83,
+     "y": 80,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       103,
+       223
+      ],
+      "140": [
+       83,
+       223
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 90
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 334,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       80
+      ],
+      "140": [
+       70
+      ]
+     },
+     "cz": 133
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120, 120 mm (top)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 245 mm needs the flat piece beside the power supply cover's grille taken out.",
+    "Room for a radiator up to 400 mm long overall on the right side, and 57 mm thick with its fans where it passes an ATX power supply.",
+    "An SFX power supply goes on the bracket that comes with the case."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The%20Tower%20250_Manual.pdf"
+   ],
+   "tz": 46,
+   "ft": 26,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#202124"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-250-snow",
+  "name": "The Tower 250 Snow",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z9-00S6WN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-250-snow-mini-tower-chassis.html",
+  "specs": {
+   "D": 506,
+   "W": 281,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX"
+    ],
+    "len": 200,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 466,
+    "y": 67,
+    "z": 12
+   },
+   "lay": "std",
+   "bd": {
+    "x": 113,
+    "y": 65
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 30,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150
+      ]
+     },
+     "cz": 140
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 83,
+     "y": 7,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 57,
+      "140": 57
+     },
+     "cz": 133,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 83,
+     "y": 80,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       103,
+       223
+      ],
+      "140": [
+       83,
+       223
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 90
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 334,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       80
+      ],
+      "140": [
+       70
+      ]
+     },
+     "cz": 133
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120, 120 mm (top)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 245 mm needs the flat piece beside the power supply cover's grille taken out.",
+    "Room for a radiator up to 400 mm long overall on the right side, and 57 mm thick with its fans where it passes an ATX power supply.",
+    "An SFX power supply goes on the bracket that comes with the case."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The%20Tower%20250_Manual.pdf"
+   ],
+   "tz": 46,
+   "ft": 26,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#eceded"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-250-matcha-green",
+  "name": "The Tower 250 Matcha Green",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z9-00SEWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-250-matcha-green-mini-tower-chassis.html",
+  "specs": {
+   "D": 506,
+   "W": 281,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX"
+    ],
+    "len": 200,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 466,
+    "y": 67,
+    "z": 12
+   },
+   "lay": "std",
+   "bd": {
+    "x": 113,
+    "y": 65
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 30,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150
+      ]
+     },
+     "cz": 140
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 83,
+     "y": 7,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 57,
+      "140": 57
+     },
+     "cz": 133,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 83,
+     "y": 80,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       103,
+       223
+      ],
+      "140": [
+       83,
+       223
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 90
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 334,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       80
+      ],
+      "140": [
+       70
+      ]
+     },
+     "cz": 133
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120, 120 mm (top)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 245 mm needs the flat piece beside the power supply cover's grille taken out.",
+    "Room for a radiator up to 400 mm long overall on the right side, and 57 mm thick with its fans where it passes an ATX power supply.",
+    "An SFX power supply goes on the bracket that comes with the case."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The%20Tower%20250_Manual.pdf"
+   ],
+   "tz": 46,
+   "ft": 26,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Matcha Green",
+      "#c3cbb2"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-250-hydrangea-blue",
+  "name": "The Tower 250 Hydrangea Blue",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z9-00SFWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-250-hydrangea-blue-mini-tower-chassis.html",
+  "specs": {
+   "D": 506,
+   "W": 281,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX"
+    ],
+    "len": 200,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 466,
+    "y": 67,
+    "z": 12
+   },
+   "lay": "std",
+   "bd": {
+    "x": 113,
+    "y": 65
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 30,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150
+      ]
+     },
+     "cz": 140
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 83,
+     "y": 7,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 57,
+      "140": 57
+     },
+     "cz": 133,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 83,
+     "y": 80,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       103,
+       223
+      ],
+      "140": [
+       83,
+       223
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 90
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 334,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       80
+      ],
+      "140": [
+       70
+      ]
+     },
+     "cz": 133
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120, 120 mm (top)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 245 mm needs the flat piece beside the power supply cover's grille taken out.",
+    "Room for a radiator up to 400 mm long overall on the right side, and 57 mm thick with its fans where it passes an ATX power supply.",
+    "An SFX power supply goes on the bracket that comes with the case."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The%20Tower%20250_Manual.pdf"
+   ],
+   "tz": 46,
+   "ft": 26,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Hydrangea Blue",
+      "#a6c0ea"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-250-mint-strawberry",
+  "name": "The Tower 250 Mint Strawberry",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z9-00SLWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-250-mint-strawberry-mini-tower-chassis.html",
+  "specs": {
+   "D": 506,
+   "W": 281,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX"
+    ],
+    "len": 200,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 466,
+    "y": 67,
+    "z": 12
+   },
+   "lay": "std",
+   "bd": {
+    "x": 113,
+    "y": 65
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 30,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150
+      ]
+     },
+     "cz": 140
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 83,
+     "y": 7,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 57,
+      "140": 57
+     },
+     "cz": 133,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 83,
+     "y": 80,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       103,
+       223
+      ],
+      "140": [
+       83,
+       223
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 90
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 334,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       80
+      ],
+      "140": [
+       70
+      ]
+     },
+     "cz": 133
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120, 120 mm (top)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 245 mm needs the flat piece beside the power supply cover's grille taken out.",
+    "Room for a radiator up to 400 mm long overall on the right side, and 57 mm thick with its fans where it passes an ATX power supply.",
+    "An SFX power supply goes on the bracket that comes with the case."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The%20Tower%20250_Manual.pdf"
+   ],
+   "tz": 46,
+   "ft": 26,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Mint Strawberry",
+      "#4fd0cb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-250-butter-caramel",
+  "name": "The Tower 250 Butter Caramel",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z9-00SMWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-250-butter-caramel-mini-tower-chassis.html",
+  "specs": {
+   "D": 506,
+   "W": 281,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX"
+    ],
+    "len": 200,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 466,
+    "y": 67,
+    "z": 12
+   },
+   "lay": "std",
+   "bd": {
+    "x": 113,
+    "y": 65
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 30,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150
+      ]
+     },
+     "cz": 140
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 83,
+     "y": 7,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 57,
+      "140": 57
+     },
+     "cz": 133,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 83,
+     "y": 80,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       103,
+       223
+      ],
+      "140": [
+       83,
+       223
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 90
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 334,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       80
+      ],
+      "140": [
+       70
+      ]
+     },
+     "cz": 133
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120, 120 mm (top)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 245 mm needs the flat piece beside the power supply cover's grille taken out.",
+    "Room for a radiator up to 400 mm long overall on the right side, and 57 mm thick with its fans where it passes an ATX power supply.",
+    "An SFX power supply goes on the bracket that comes with the case."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The%20Tower%20250_Manual.pdf"
+   ],
+   "tz": 46,
+   "ft": 26,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Butter Caramel",
+      "#efb92c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-200",
+  "name": "The Tower 200 Black",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1X9-00S1WN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-200-mini-chassis.html",
+  "specs": {
+   "D": 537,
+   "W": 280,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 380,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 200,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 500,
+    "y": 38,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 100.6,
+    "y": 41
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 52,
+     "y": 36,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       46
+      ],
+      "140": [
+       36
+      ]
+     },
+     "cz": 185
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 87,
+     "y": 12,
+     "w": 280,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 179,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 70,
+     "y": 78,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       90,
+       210
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 88
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 355.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       52
+      ],
+      "140": [
+       42
+      ]
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     140
+    ],
+    [
+     "back",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left part of the power supply cover taken out.",
+    "Room for a radiator up to 316 mm long overall on the right side, or a 120 or 140 mm one under the roof.",
+    "3.5-inch drives behind the motherboard take the place of the rear fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The_Tower_200_Manual.pdf"
+   ],
+   "tz": 50,
+   "ft": 25.5,
+   "rx": 115,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#202124"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-200-snow",
+  "name": "The Tower 200 Snow",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1X9-00S6WN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-200-snow-mini-chassis.html",
+  "specs": {
+   "D": 537,
+   "W": 280,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 380,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 200,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 500,
+    "y": 38,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 100.6,
+    "y": 41
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 52,
+     "y": 36,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       46
+      ],
+      "140": [
+       36
+      ]
+     },
+     "cz": 185
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 87,
+     "y": 12,
+     "w": 280,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 179,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 70,
+     "y": 78,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       90,
+       210
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 88
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 355.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       52
+      ],
+      "140": [
+       42
+      ]
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     140
+    ],
+    [
+     "back",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left part of the power supply cover taken out.",
+    "Room for a radiator up to 316 mm long overall on the right side, or a 120 or 140 mm one under the roof.",
+    "3.5-inch drives behind the motherboard take the place of the rear fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The_Tower_200_Manual.pdf"
+   ],
+   "tz": 50,
+   "ft": 25.5,
+   "rx": 115,
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#eceded"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-200-turquoise",
+  "name": "The Tower 200 Turquoise",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1X9-00SBWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-200-turquoise-mini-chassis.html",
+  "specs": {
+   "D": 537,
+   "W": 280,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 380,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 200,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 500,
+    "y": 38,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 100.6,
+    "y": 41
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 52,
+     "y": 36,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       46
+      ],
+      "140": [
+       36
+      ]
+     },
+     "cz": 185
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 87,
+     "y": 12,
+     "w": 280,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 179,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 70,
+     "y": 78,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       90,
+       210
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 88
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 355.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       52
+      ],
+      "140": [
+       42
+      ]
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     140
+    ],
+    [
+     "back",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left part of the power supply cover taken out.",
+    "Room for a radiator up to 316 mm long overall on the right side, or a 120 or 140 mm one under the roof.",
+    "3.5-inch drives behind the motherboard take the place of the rear fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The_Tower_200_Manual.pdf"
+   ],
+   "tz": 50,
+   "ft": 25.5,
+   "rx": 115,
+   "look": {
+    "col": [
+     [
+      "Turquoise",
+      "#8ecdd2"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-200-bumblebee",
+  "name": "The Tower 200 Bumblebee",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1X9-00S4WN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-200-bumblebee-mini-chassis.html",
+  "specs": {
+   "D": 537,
+   "W": 280,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 380,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 200,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 500,
+    "y": 38,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 100.6,
+    "y": 41
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 52,
+     "y": 36,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       46
+      ],
+      "140": [
+       36
+      ]
+     },
+     "cz": 185
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 87,
+     "y": 12,
+     "w": 280,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 179,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 70,
+     "y": 78,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       90,
+       210
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 88
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 355.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       52
+      ],
+      "140": [
+       42
+      ]
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     140
+    ],
+    [
+     "back",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left part of the power supply cover taken out.",
+    "Room for a radiator up to 316 mm long overall on the right side, or a 120 or 140 mm one under the roof.",
+    "3.5-inch drives behind the motherboard take the place of the rear fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The_Tower_200_Manual.pdf"
+   ],
+   "tz": 50,
+   "ft": 25.5,
+   "rx": 115,
+   "look": {
+    "col": [
+     [
+      "Bumblebee",
+      "#f0b81c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-200-racing-green",
+  "name": "The Tower 200 Racing Green",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1X9-00SCWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-200-racing-green-mini-chassis.html",
+  "specs": {
+   "D": 537,
+   "W": 280,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 380,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 200,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 500,
+    "y": 38,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 100.6,
+    "y": 41
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 52,
+     "y": 36,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       46
+      ],
+      "140": [
+       36
+      ]
+     },
+     "cz": 185
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 87,
+     "y": 12,
+     "w": 280,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 179,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 70,
+     "y": 78,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       90,
+       210
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 88
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 355.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       52
+      ],
+      "140": [
+       42
+      ]
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     140
+    ],
+    [
+     "back",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left part of the power supply cover taken out.",
+    "Room for a radiator up to 316 mm long overall on the right side, or a 120 or 140 mm one under the roof.",
+    "3.5-inch drives behind the motherboard take the place of the rear fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The_Tower_200_Manual.pdf"
+   ],
+   "tz": 50,
+   "ft": 25.5,
+   "rx": 115,
+   "look": {
+    "col": [
+     [
+      "Racing Green",
+      "#1f4636"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-200-matcha-green",
+  "name": "The Tower 200 Matcha Green",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1X9-00SEWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-200-matcha-green-mini-chassis.html",
+  "specs": {
+   "D": 537,
+   "W": 280,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 380,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 200,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 500,
+    "y": 38,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 100.6,
+    "y": 41
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 52,
+     "y": 36,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       46
+      ],
+      "140": [
+       36
+      ]
+     },
+     "cz": 185
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 87,
+     "y": 12,
+     "w": 280,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 179,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 70,
+     "y": 78,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       90,
+       210
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 88
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 355.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       52
+      ],
+      "140": [
+       42
+      ]
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     140
+    ],
+    [
+     "back",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left part of the power supply cover taken out.",
+    "Room for a radiator up to 316 mm long overall on the right side, or a 120 or 140 mm one under the roof.",
+    "3.5-inch drives behind the motherboard take the place of the rear fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The_Tower_200_Manual.pdf"
+   ],
+   "tz": 50,
+   "ft": 25.5,
+   "rx": 115,
+   "look": {
+    "col": [
+     [
+      "Matcha Green",
+      "#c3cbb2"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-200-bubble-pink",
+  "name": "The Tower 200 Bubble Pink",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1X9-00SAWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-200-bubble-pink-mini-chassis.html",
+  "specs": {
+   "D": 537,
+   "W": 280,
+   "H": 300,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 380,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 200,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 500,
+    "y": 38,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 100.6,
+    "y": 41
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 52,
+     "y": 36,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       46
+      ],
+      "140": [
+       36
+      ]
+     },
+     "cz": 185
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 87,
+     "y": 12,
+     "w": 280,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 179,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 70,
+     "y": 78,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       90,
+       210
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 88
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 355.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       52
+      ],
+      "140": [
+       42
+      ]
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     140
+    ],
+    [
+     "back",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left part of the power supply cover taken out.",
+    "Room for a radiator up to 316 mm long overall on the right side, or a 120 or 140 mm one under the roof.",
+    "3.5-inch drives behind the motherboard take the place of the rear fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/The_Tower_200_Manual.pdf"
+   ],
+   "tz": 50,
+   "ft": 25.5,
+   "rx": 115,
+   "look": {
+    "col": [
+     [
+      "Bubble Pink",
+      "#ee86b7"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
    }
   }
  }

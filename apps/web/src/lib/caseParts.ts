@@ -371,7 +371,7 @@ export interface TraySpec {
   /** Perforated areas of the tray. */
   areas?: { r: Rect; p: Pattern }[];
 }
-export function tray(k: CaseKit, L: CaseLayout, s: TraySpec, more: TrayDetails = {}, white = false) {
+export function tray(k: CaseKit, L: CaseLayout, s: TraySpec, more: TrayDetails = {}, white = false, plain = false) {
   const { m } = k;
   const y1 = s.bottom ?? k.floor - 3;
   const inside = ({ r }: { r: Rect }) => r[0] > 5 && r[2] < L.trayEnd - 2 && r[1] > 5 && r[3] < y1 - 2;
@@ -398,7 +398,7 @@ export function tray(k: CaseKit, L: CaseLayout, s: TraySpec, more: TrayDetails =
   }
   for (const r of s.marks ?? []) frame(k, 'tray', inset(r, 1), 1, 0, 0.8, m.inner);
   if (s.bar) k.box('tray', [s.bar.x[0], s.bar.y[0], s.bar.x[1], s.bar.y[1]], 0, s.bar.d, m[s.bar.m]);
-  for (const o of more.open ?? []) if (o.rim) sleeve(k, o, o.rim, o.slit ?? 'grid', white && !!o.white);
+  for (const o of more.open ?? []) if (o.rim) sleeve(k, o, o.rim, o.slit ?? 'grid', white && !!o.white, 'tray', 0, plain);
   standoffs(k, L, [...hs, ...as], more.open ?? [], y1);
   trayDetails(k, more);
 }
@@ -490,10 +490,10 @@ export function within(h: Hole, x: number, y: number): boolean {
 const shrink = (h: Hole, n: number): Hole => ('r' in h ? { r: inset(h.r, n), rad: 3 } : 'c' in h ? { c: h.c, rad: h.rad - n } : { pts: insetPts(h.pts, n) });
 
 /** A rubber grommet filling a cut-out: its rim, and the flaps inside with their slits; on the tray, or `d` out from another face. */
-function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening['slit']>, white: boolean, f: 'tray' | 'top' = 'tray', d0 = 0) {
+function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening['slit']>, white: boolean, f: 'tray' | 'top' = 'tray', d0 = 0, plain = false) {
   if ('c' in h) return;
   const { m } = k;
-  const rubber = white ? k.paint(k.shade(-0.07), { roughness: 0.9 }) : m.rubber;
+  const rubber = white ? k.paint(plain ? '#dfe0e4' : k.shade(-0.07), { roughness: 0.9 }) : m.rubber;
   const line = white ? k.paint('#5b5f66', { roughness: 0.9 }) : m.dark;
   const inner = shrink(h, rim);
   const out = 'r' in h ? h.r : h.pts;

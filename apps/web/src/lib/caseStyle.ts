@@ -29,6 +29,8 @@ export interface CaseStyle {
   accent?: string;
   /** Colour of the inside, where every version has the same one. */
   inner?: string;
+  /** The rubber round the cable holes, where it doesn't go with the outside's colour. */
+  rubber?: 'white' | 'black';
   /** Colours that are built differently, by the colour's name (the Y70 Touch's Panda: white outside, black inside). */
   versions?: Record<string, CaseStyle>;
   /** 1 where coloured versions keep a black frame, back and inside (Y60). */

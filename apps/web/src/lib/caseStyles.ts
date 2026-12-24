@@ -19,7 +19,8 @@ import { Q58 } from './caseQ58';
 import { bentSlots, Y70, Y70_TOUCH } from './caseY70';
 import { TERRA } from './caseTerra';
 import { MOOD } from './caseMood';
-import { TOWER_300 } from './caseTower';
+import { TOWER_200 } from './caseTower200';
+import { TOWER_250, TOWER_300, TOWER_600 } from './caseTower';
 import { VIEW_380 } from './caseView380';
 import { VIEW_390_AIR, VIEW_390_TG } from './caseView390';
 import { VISION_M, VISION_M_DIGITAL } from './caseVisionM';
@@ -2828,6 +2829,9 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'view-380': VIEW_380,
   mood: MOOD,
   'tower-300': TOWER_300,
+  'tower-600': TOWER_600,
+  'tower-250': TOWER_250,
+  'tower-200': TOWER_200,
   'view-390-air': VIEW_390_AIR,
   'view-390-tg': VIEW_390_TG,
 
@@ -3109,7 +3113,7 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   k.asBuilt = true;
   back(k, L, s.back);
   k.asBuilt = false;
-  tray(k, L, s.tray, CASE_DETAILS[look], o.white);
+  tray(k, L, s.tray, CASE_DETAILS[look], s.rubber ? s.rubber === 'white' : o.white, !!s.rubber);
   if (s.feet) feet(k, s.feet);
   s.inside?.(k, L, o);
   k.asBuilt = true;

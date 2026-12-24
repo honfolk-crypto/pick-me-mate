@@ -35,6 +35,9 @@ const BOARDS: [string, string, string][] = [
   ['mATX', 'mobo-msi-pro-b650m-a-wifi', 'psu-corsair-rm850e'],
   ['ITX', 'mobo-asus-rog-strix-b850-i-gaming-wifi', 'psu-corsair-sf850-platinum'],
 ];
+/** The same, with an ATX power supply beside the Mini-ITX board where a case takes no other pair (Tower 200). */
+const boardsFor = (c: Part<CaseSpecs>) =>
+  c.specs.ff.join() === 'ITX' && !c.specs.psu.t.some((t) => t.startsWith('SFX')) ? BOARDS.map(([ff, mobo, psu]) => [ff, mobo, ff === 'ITX' ? 'psu-corsair-rm850e' : psu] as const) : BOARDS;
 const CPU = 'cpu-amd-ryzen-5-7600';
 const RAM = 'ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30';
 /** A thick 360, a 240 with a screen, and a tall air cooler. */
@@ -52,7 +55,7 @@ type Build = { c: Part<CaseSpecs>; ff: string; cool: Part<any>; gpu: Part<any>; 
 /** Every compatible build, with the AIO radiator in each position it fits (positions needing another panel left out). */
 function* builds(): Generator<Build & { s: SceneInput }> {
   for (const c of cases)
-    for (const [ff, mobo, psu] of BOARDS)
+    for (const [ff, mobo, psu] of boardsFor(c))
       for (const cool of COOLERS.map(by))
         for (const gpu of GPUS.map(by))
           // Cases shown with a riser card by default (NR200P) are checked with the card both ways, since the mount

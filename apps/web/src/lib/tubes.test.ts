@@ -31,6 +31,9 @@ const BOARDS: [string, string, string][] = [
   // For cases that take neither of those pairs (Tower 300: no ATX board, no SFX power supply).
   ['mATX', 'mobo-msi-pro-b650m-a-wifi', 'psu-corsair-rm850e'],
 ];
+/** The same, with an ATX power supply beside the Mini-ITX board where a case takes no other pair (Tower 200). */
+const boardsFor = (c: Part<CaseSpecs>) =>
+  c.specs.ff.join() === 'ITX' && !c.specs.psu.t.some((t) => t.startsWith('SFX')) ? BOARDS.map(([ff, mobo, psu]) => [ff, mobo, ff === 'ITX' ? 'psu-corsair-rm850e' : psu] as const) : BOARDS;
 /** A thick-radiator 360 with a round pump, and a 240 with a screen. */
 const AIOS = ['cool-arctic-liquid-freezer-iii-360', 'cool-nzxt-kraken-elite-240'];
 const AVOID = ['gpu', 'ram', 'fans', 'psu', 'shroud'];
@@ -53,7 +56,7 @@ describe('3D view: AIO tubes', () => {
     const bad: string[] = [];
     let checked = 0;
     for (const c of cases)
-      for (const [ff, mobo, psu] of BOARDS)
+      for (const [ff, mobo, psu] of boardsFor(c))
         for (const cool of ff === 'mATX' && (c.specs.ff.includes('ATX') || c.specs.psu.t.some((t) => t.startsWith('SFX'))) ? [] : AIOS.map(by))
           for (const gpuMount of c.specs.gm?.some((m) => m.def) ? gpuMounts(c) : [null])
           for (const z of c.specs.zones) {
