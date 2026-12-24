@@ -109,15 +109,8 @@ function firstH9(roof: Draw): CaseStyle {
       screws: [48, 440],
       screwLen: 8,
     },
-    tray: {
-      holes: [
-        { r: [56, 118, 222, 249], rad: 8 },
-        { r: [50, 72, 116, 88], rad: 2 }, { r: [124, 72, 196, 88], rad: 2 }, { r: [204, 72, 260, 88], rad: 2 },
-        { r: [58, 382, 150, 389], rad: 2 }, { r: [160, 382, 250, 389], rad: 2 },
-        { r: [70, 428, 130, 438], rad: 2 }, { r: [150, 428, 210, 438], rad: 2 }, { r: [230, 428, 290, 438], rad: 2 },
-      ],
-      marks: [[112, 268, 206, 352]],
-    },
+    tray: {},
+
     front(k) {
       const { W, D, m } = k;
       k.plate('front', [0.5, 2, 214, 460], -4, 0, m.glass);
@@ -159,7 +152,6 @@ function firstH9(roof: Draw): CaseStyle {
       const { m } = k;
       // The long cover over the cables, vents down its middle.
       k.plate('tray', [288, 98, 327, 415], 0, 16, m.inner, [], 3);
-      k.text('tray', 'NZXT', 100, 330, 9, 0.2, { weight: 900, spacing: 0.04, color: k.shade(-0.2) });
       for (let v = 124; v < 220; v += 8) k.box('tray', [305, v, 310, v + 5], 16, 16.3, m.dark);
       sideFans(k, [330, 30, 458, 456], 391, [142, 262, 382]);
       // The power supply's bracket and the drive cage plate on the back.
@@ -190,15 +182,8 @@ function pureBase501(dx: boolean): CaseStyle {
       screws: [28, 432],
       screwLen: 9,
     },
-    tray: {
-      holes: [
-        { r: [45, 40, 225, 165], rad: 8 }, { r: [272, 43, 312, 290], rad: 3 },
-        { r: [252, 58, 260, 84], rad: 2 }, { r: [252, 130, 260, 156], rad: 2 }, { r: [252, 202, 260, 228], rad: 2 },
-        { r: [40, 12, 80, 20], rad: 2 }, { r: [116, 12, 182, 20], rad: 2 }, { r: [204, 12, 262, 20], rad: 2 },
-        { r: [160, 283, 200, 290], rad: 1 }, { r: [212, 283, 246, 290], rad: 1 },
-      ],
-      marks: [[40, 188, 228, 276]],
-    },
+    tray: {},
+
     shroud: { top: [], side: [], mat: 'inner' },
     front(k, _L, o) {
       const { W, D, m } = k;
@@ -1099,18 +1084,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screwLen: 10,
     },
     feet: { len: 54, wid: 36, h: 25, front: 14, rear: 1, side: 2, slope: [3, 9], cap: 'shell' },
-    tray: {
-      holes: [
-        { r: [42, 92, 217, 219], rad: 6 },
-        { r: [240, 83, 277, 219], rad: 6 },
-        { r: [240, 237, 277, 341], rad: 6 },
-        { r: [127, 66, 178, 84], rad: 5 },
-        { r: [187, 66, 238, 84], rad: 5 },
-        { r: [60, 44, 112, 82], rad: 3 },
-        { r: [35, 347, 260, 364], rad: 2 },
-      ],
-      plate: { r: [282, 44, 408, 352], d: 8, holes: [] },
-    },
+    tray: { plate: { r: [281, 42, 403, 355], d: 8, holes: [] } },
     shroud: { top: [{ r: [24, 60, 376, 190], p: { k: 'brick', p: 12, q: 12.8 } }], side: [] },
     front(k) {
       const { W, D, m } = k;
@@ -1152,8 +1126,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       for (const u of [1.5, k.W - 5.5]) k.plate('back', [u, 203, u + 4, 280], 0, 5, m.dark, [], 1.5);
     },
     inside(k) {
-      k.plate('tray', [294, 104, 316, 168], 8, 8.4, k.m.dark, [], 4);
-      k.plate('tray', [294, 226, 316, 290], 8, 8.4, k.m.dark, [], 4);
+      k.plate('tray', [288, 109, 312, 174], 8, 8.4, k.m.dark, [], 4);
+      k.plate('tray', [288, 228, 312, 294], 8, 8.4, k.m.dark, [], 4);
     },
   },
 
@@ -1886,7 +1860,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screws: [26, 462],
       screwLen: 7,
     },
-    tray: { holes: [{ r: [58, 102, 255, 241], rad: 8 }] },
+    tray: {},
     shroud: { mat: 'inner', top: [{ r: [42, 60, 340, 215], p: { k: 'slot', p: 14, q: 44, open: 0.45 } }], side: [] },
     front(k) {
       const { W, D, m } = k;
@@ -1943,12 +1917,6 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     },
     inside(k, L) {
       const { W, m } = k;
-      // Black rubber grommets: two lying above the board, four standing in front of it.
-      for (const r of [[73, 71, 183, 103], [197, 71, 306, 103], [270, 118, 305, 228], [345, 118, 380, 228], [270, 242, 305, 352], [345, 242, 380, 352]] as Rect[]) {
-        k.plate('tray', r, 0, 1.6, m.rubber, [], 9);
-        const flat = r[2] - r[0] > r[3] - r[1];
-        k.box('tray', flat ? [r[0] + 10, (r[1] + r[3]) / 2 - 0.5, r[2] - 10, (r[1] + r[3]) / 2 + 0.5] : [(r[0] + r[2]) / 2 - 0.5, r[1] + 10, (r[0] + r[2]) / 2 + 0.5, r[3] - 10], 1.6, 1.9, m.dark);
-      }
       // The shroud's lower step towards the front, leaving room for a radiator.
       if (L.shroud) k.plate('top', [L.shroud.x1, k.trayZ, 434, W - 5], -423.5, -422, m.inner);
       k.box('side', [404, 422, 434, k.floor - 3], -6.5, -5, m.inner);
@@ -1967,18 +1935,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screws: [30, 435],
       screwLen: 8,
     },
-    tray: {
-      holes: [
-        { r: [80, 106, 214, 230], rad: 6 },
-        { r: [84, 48, 126, 70], rad: 3 },
-        { r: [134, 72, 190, 86], rad: 3 },
-        { r: [196, 48, 238, 70], rad: 3 },
-        { r: [251, 96, 274, 222], rad: 8 },
-        { r: [251, 238, 274, 346], rad: 8 },
-        { r: [58, 356, 190, 372], rad: 3 },
-      ],
-      marks: [[86, 246, 246, 350]],
-    },
+    tray: {},
     shroud: { top: [{ r: [24, 70, 200, 200], p: { k: 'brick', p: 12, q: 12.8 } }], side: [], mat: 'inner' },
     front(k) {
       const { W, H, D, m } = k;
@@ -2164,10 +2121,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     accent: '#ece81a',
     back: { slots: 7, vent: { k: 'tri', p: 12, bar: 1.4 }, ventShape: 'square', covers: { k: 'tri', p: 9, bar: 1.2 }, screws: [31, 402], screwLen: 10 },
     feet: { len: 38, wid: 41, h: 23, rear: 0, front: 0, side: 5, slope: [3, 8], cap: 'shell' },
-    tray: {
-      holes: [{ r: [43, 62, 233, 185], rad: 8 }, { r: [295, 75, 330, 330], rad: 3 }, { r: [70, 32, 100, 42] }, { r: [150, 32, 180, 42] }, { r: [240, 32, 270, 42] }, { r: [365, 135, 384, 160], rad: 2 }, { r: [365, 232, 384, 257], rad: 2 }],
-      marks: [[43, 194, 208, 312]],
-    },
+    tray: {},
     shroud: { top: [{ r: [30, 50, 320, 205], p: { k: 'tri', p: 15, bar: 1.8 } }], side: [] },
     front(k) {
       const { W, D, m } = k;
@@ -2224,16 +2178,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     accent: '#ece81a',
     back: { slots: 7, vent: { k: 'tri', p: 12, bar: 1.4 }, ventShape: 'square', covers: { k: 'tri', p: 9, bar: 1.2 }, vertical: 2, screws: [30, 470], screwLen: 8 },
     feet: { len: 42, wid: 40, h: 21, rear: 0, front: 0, side: 2, slope: [3, 9], cap: 'shell' },
-    tray: {
-      holes: [
-        { r: [40, 127, 240, 243], rad: 8 },
-        { r: [60, 72, 95, 84] }, { r: [150, 72, 185, 84] }, { r: [240, 72, 275, 84] },
-        // Three round fan openings to the side panel's mesh.
-        { r: [335, 94, 449, 208], rad: 57 }, { r: [335, 213, 449, 327], rad: 57 }, { r: [335, 328, 449, 442], rad: 57 },
-      ],
-      plate: { r: [294, 98, 328, 356], d: 1, holes: [[300, 107, 322, 208], [300, 247, 322, 348]] },
-      marks: [[70, 262, 230, 372]],
-    },
+    tray: {},
     shroud: { top: [{ r: [30, 70, 285, 215], p: { k: 'tri', p: 15, bar: 1.8 } }], side: [], end: 1 },
     front(k) {
       const { W, D, m } = k;
@@ -2297,10 +2242,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screwLen: 9,
     },
     feet: { len: 28, wid: 28, h: 26, rear: 0, front: 0, side: 0, frontPair: null, cap: 'shell', rad: 2 },
-    tray: {
-      holes: [{ r: [45, 85, 205, 200], rad: 6 }, { r: [228, 72, 250, 205], rad: 3 }, { r: [228, 225, 250, 340], rad: 3 }, { r: [60, 60, 100, 72] }, { r: [150, 60, 190, 72] }, { r: [60, 325, 190, 342] }],
-      marks: [[60, 215, 210, 312]],
-    },
+    tray: {},
     shroud: { open: 1, top: [{ r: [36, 60, 256, 200], p: { k: 'y', p: 11, open: 0.3 } }], side: [], mat: 'inner' },
     front(k) {
       const { W, D, H, m } = k;
@@ -2386,14 +2328,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screwLen: 7,
       rotates: 1,
     },
-    tray: {
-      holes: [
-        { r: [38, 97, 208, 220], rad: 7 },
-        { r: [52, 44, 100, 58] }, { r: [122, 44, 170, 58] }, { r: [52, 68, 100, 82] }, { r: [122, 68, 170, 82] },
-        { r: [222, 90, 240, 205], rad: 3 }, { r: [222, 225, 240, 290], rad: 3 }, { r: [48, 262, 64, 276], rad: 2 },
-        { r: [52, 304, 160, 322], rad: 3 }, { r: [172, 304, 236, 322], rad: 3 }, { r: [30, 348, 236, 364], rad: 3 },
-      ],
-    },
+    tray: {},
     shroud: { top: [{ r: [28, 60, 264, 195], p: { k: 'y', p: 11, open: 0.3 } }], side: [], end: 1 },
     front(k) {
       const { W, D, m } = k;
@@ -2441,8 +2376,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     inside(k) {
       const { W, m } = k;
       sideFans(k, [306, 40, 450, 470], 377, [128, 248, 368]);
-      k.plate('tray', [70, 88, 165, 292], -14, -12, m.inner, [{ r: [78, 236, 157, 282], rad: 6 }], 5);
-      k.text('tray', 'CORSAIR', 118, 238, 8, 0.2, { spacing: 0.3, color: k.shade(-0.18) });
+      k.plate('tray', [64, 84, 157, 226], -14, -12, m.inner, [], 5);
       // The low floor ahead of the shroud.
       k.plate('top', [280, k.trayZ, 450, W - 6], -470, -468.5, m.inner, [{ r: [300, W - 175, 430, W - 45], rad: 3 }]);
       k.mesh('top', [300, W - 175, 430, W - 45], -469, { k: 'y', p: 11, open: 0.31 }, [], 3, m.inner);
@@ -2467,11 +2401,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screws: [15, 330],
       screwLen: 7,
     },
-    tray: {
-      holes: [{ r: [40, 98, 205, 220], rad: 6 }, { r: [66, 38, 130, 56] }, { r: [150, 38, 214, 56] }, { r: [237, 95, 258, 220], rad: 3 }, { r: [237, 238, 258, 308], rad: 3 }, { r: [40, 296, 140, 308] }, { r: [150, 296, 226, 308] }],
-      plate: { r: [40, 70, 180, 142], d: 2, holes: [] },
-      marks: [[60, 236, 210, 288]],
-    },
+    tray: { plate: { r: [40, 70, 180, 142], d: 2, holes: [] } },
     front(k) {
       const { W, D, m } = k;
       k.plate('front', [0.5, 5, 193, 350], -4, 0, m.glass);
@@ -2705,14 +2635,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screws: [12, 46, 330],
       screwLen: 9,
     },
-    tray: {
-      holes: [
-        { r: [55, 70, 153, 212], rad: 5 },
-        { r: [57, 29, 104, 46], rad: 3 }, { r: [122, 29, 153, 46], rad: 3 },
-        { r: [55, 324, 136, 336], rad: 2 }, { r: [150, 324, 226, 336], rad: 2 },
-        { r: [208, 100, 226, 184], rad: 5, grommet: 1 }, { r: [208, 242, 226, 302], rad: 5, grommet: 1 },
-      ],
-    },
+    tray: {},
     front(k) {
       const { W, D, m } = k;
       // No glass here: fine mesh, then a smooth brushed strip past the seam.
@@ -2782,15 +2705,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screws: [12, 372],
       screwLen: 5,
     },
-    tray: {
-      holes: [
-        { r: [74, 78, 205, 212], rad: 5 },
-        { r: [66, 40, 118, 54], rad: 2 }, { r: [134, 40, 186, 54], rad: 2 },
-        { r: [100, 222, 170, 236], rad: 2 }, { r: [60, 258, 126, 274], rad: 2 }, { r: [140, 258, 206, 274], rad: 2 },
-        { r: [222, 82, 240, 150], rad: 3 }, { r: [222, 166, 240, 230], rad: 3 },
-        { r: [66, 312, 82, 320], rad: 1 }, { r: [122, 312, 138, 320], rad: 1 }, { r: [176, 312, 192, 320], rad: 1 },
-      ],
-    },
+    tray: {},
     front(k, _L, o) {
       const { W, D, m } = k;
       // The glass leans back towards the open corner; the far edge is bevelled.
@@ -2847,7 +2762,6 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       sideFans(k, [300, 6, 440, 380], 366, [76, 196, 316]);
       const { m } = k;
       // A blank plate covers the drives below the cut-out; the power supply's frame is on the back, high up.
-      frame(k, 'tray', [66, 246, 214, 336], 1.2, 0, 0.9, m.inner);
       frame(k, 'back', [15, 82, 95, 233], 4, 0, 1.4, m.shell);
     },
   },
@@ -2864,9 +2778,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screwLen: 9,
     },
     feet: { len: 62, wid: 30, h: 22, rear: 6, front: 28, side: 4, slope: [6, 14], cap: 'shell' },
-    tray: {
-      holes: [{ r: [65, 115, 208, 233], rad: 9 }, { r: [80, 70, 130, 80], rad: 2 }, { r: [190, 70, 240, 80], rad: 2 }, { r: [70, 330, 90, 340], rad: 2 }, { r: [120, 330, 140, 340], rad: 2 }, { r: [170, 330, 190, 340], rad: 2 }, { r: [85, 382, 150, 398], rad: 4, grommet: 1 }, { r: [165, 382, 230, 398], rad: 4, grommet: 1 }],
-    },
+    tray: {},
     shroud: { open: 1, top: [{ r: [30, 60, 145, 215], p: { k: 'square', p: 8.5, open: 0.45 } }, { r: [153, 72, 272, 205], rad: 14 }, { r: [276, 72, 393, 205], rad: 14 }], side: [], mat: 'inner' },
     front(k) {
       const { W, D, m } = k;
@@ -2939,14 +2851,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     },
     inside(k) {
       const { m } = k;
-      // Two rubber cable covers with slanted ends and ribs.
-      for (const [a, b] of [[117, 223], [237, 348]] as const) {
-        k.plate('tray', [[277, a + 12], [292, a], [318, a], [318, b - 12], [303, b], [277, b]], 0, 2, m.trim);
-        for (let v = a + 22; v < b - 26; v += 22) k.plate('tray', [[282, v + 12], [313, v - 4], [313, v - 1], [282, v + 15]], 2, 3, m.dark);
-      }
-      frame(k, 'tray', [60, 246, 262, 356], 1.2, 0, 0.9, m.inner);
-      k.box('tray', [330, 4, 332, 400], 0, 4, m.inner);
-      k.box('tray', [388, 262, 438, 264], 0, 0.6, m.logo);
+      k.box('tray', [337, 4, 339, 400], 0, 4, m.inner);
     },
   },
   'h9-2023': firstH9((k) => {
@@ -2979,14 +2884,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screws: [26, 385],
       screwLen: 9,
     },
-    tray: {
-      holes: [
-        { r: [67, 72, 217, 194], rad: 14 }, { r: [267, 73, 285, 318], rad: 4 },
-        { r: [70, 335, 126, 352], rad: 5 }, { r: [100, 40, 130, 50] }, { r: [200, 40, 230, 50] },
-        { r: [300, 92, 338, 116], rad: 4 }, { r: [300, 250, 338, 276], rad: 4 },
-      ],
-      marks: [[66, 206, 250, 300]],
-    },
+    tray: {},
     front(k) {
       const { W, D, m } = k;
       const oct = (n: number): [number, number][] => [[20, n], [W - 20, n], [W - n, 22], [W - n, 402], [W - 24, 437 - n], [24, 437 - n], [n, 402], [n, 22]];
@@ -3033,9 +2931,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     },
     inside(k) {
       const { m } = k;
-      k.box('tray', [262, 60, 264, 326], 0, 5, m.inner);
-      frame(k, 'tray', [160, 330, 260, 384], 1.4, 0, 1, m.inner);
-      for (const v of [86, 130, 160, 206, 262, 300]) k.disc('tray', 402, v, 3.4, 0, 0.3, m.dark);
+      k.box('tray', [280.5, 30, 282.5, 424], 0, 5, m.inner);
     },
   },
 
@@ -3270,7 +3166,7 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   s.sides(k, L, o);
   s.bottom(k, L, o);
   back(k, L, s.back);
-  tray(k, L, s.tray, CASE_DETAILS[look]);
+  tray(k, L, s.tray, CASE_DETAILS[look], o.white);
   if (s.feet) feet(k, s.feet);
   s.inside?.(k, L, o);
   k.flush();

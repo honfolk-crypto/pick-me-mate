@@ -12242,7 +12242,7 @@
    "tz": 34,
    "ft": 27,
    "rx": 19,
-   "sh": 376,
+   "sh": 381,
    "sx": 204
   },
   "image": "/parts/maker/case-fractal-design-meshify-3-rgb.webp"
@@ -12397,7 +12397,7 @@
    "tz": 34,
    "ft": 27,
    "rx": 19,
-   "sh": 376,
+   "sh": 381,
    "sx": 204
   },
   "image": "/parts/maker/case-fractal-design-meshify-3-rgb-white.webp"
@@ -12838,7 +12838,7 @@
    },
    "tz": 28,
    "ft": 14,
-   "sh": 325,
+   "sh": 345,
    "sx": 352
   },
   "image": "/parts/icecat/case-be-quiet-pure-base-501-airflow.webp"
@@ -12988,7 +12988,7 @@
    },
    "tz": 28,
    "ft": 14,
-   "sh": 325,
+   "sh": 345,
    "sx": 352
   },
   "image": "/parts/maker/case-be-quiet-pure-base-501-airflow-white.webp"
@@ -16093,7 +16093,7 @@
    },
    "tz": 28,
    "ft": 14,
-   "sh": 325,
+   "sh": 345,
    "sx": 352
   },
   "image": "/parts/icecat/case-be-quiet-pure-base-501-dx.webp"
@@ -16247,7 +16247,7 @@
    },
    "tz": 28,
    "ft": 14,
-   "sh": 325,
+   "sh": 345,
    "sx": 352
   },
   "image": "/parts/maker/case-be-quiet-pure-base-501-dx-white.webp"
@@ -16437,7 +16437,7 @@
    "tz": 32,
    "ft": 23,
    "rx": 11,
-   "sh": 348,
+   "sh": 352,
    "sx": 188
   },
   "image": "/parts/maker/case-fractal-design-meshify-2.webp"
@@ -16626,7 +16626,7 @@
    "tz": 32,
    "ft": 23,
    "rx": 11,
-   "sh": 348,
+   "sh": 352,
    "sx": 188
   }
  },

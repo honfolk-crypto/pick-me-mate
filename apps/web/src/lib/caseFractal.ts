@@ -29,23 +29,6 @@ function shroudName(k: CaseKit, d0: number, d1: number, h0: number, h1: number) 
   mark(k, 'side', d0 + k.rx, h0, h, -4.9, m);
   k.text('side', 'Fractal', (d0 + d1) / 2 + k.rx + h * 0.35, (h0 + h1) / 2, h * 0.72, -4.8, { color: k.shade(-0.18), weight: 500, spacing: 0.02 });
 }
-/** An upright (or lying) rubber grommet with its zigzag slit. */
-function zigzag(k: CaseKit, [d0, h0, d1, h1]: Rect, d = 0) {
-  const r: Rect = [d0 + k.rx, h0, d1 + k.rx, h1];
-  const up = h1 - h0 > d1 - d0;
-  k.plate('tray', r, d, d + 1.6, k.m.rubber, [], 9);
-  k.plate('tray', [r[0] + 6, r[1] + 6, r[2] - 6, r[3] - 6], d + 1.6, d + 2, k.m.dark, [], 4);
-  const [a, b, c] = up ? [r[1] + 9, r[3] - 9, (r[0] + r[2]) / 2] : [r[0] + 9, r[2] - 9, (r[1] + r[3]) / 2];
-  const n = Math.max(3, Math.round((b - a) / 17));
-  const amp = 4;
-  for (let i = 0; i < n; i++) {
-    const [s, e] = [a + ((b - a) * i) / n, a + ((b - a) * (i + 1)) / n];
-    const [x, y] = [c + (i % 2 ? amp : -amp), c + (i % 2 ? -amp : amp)];
-    const t = 0.5;
-    k.plate('tray', up ? [[x - t, s], [x + t, s], [y + t, e], [y - t, e]] : [[s, x - t], [e, y - t], [e, y + t], [s, x + t]], d + 2, d + 2.2, k.m.inner);
-  }
-}
-
 /** The filter that slides out under the power supply, and a plain floor round it. */
 function floorPlate(k: CaseKit, d0: number, d1: number, inset = 0) {
   const { W, rx, m } = k;
@@ -70,8 +53,6 @@ const trayOf = (rx: number, cpu: Rect, more: { r: Rect; rad?: number }[] = [], m
   const at = ([a, b, c, d]: Rect): Rect => [a + rx, b, c + rx, d];
   return { holes: [{ r: at(cpu), rad: 8 }, ...more.map((q) => ({ ...q, r: at(q.r) }))], marks: marks.map(at) };
 };
-/** Short slots for cable ties, upright pairs at (d, h). */
-const ties = (at: [number, number][]): { r: Rect; rad: number }[] => at.flatMap(([d, h]) => [{ r: [d - 4, h - 9, d - 1.4, h + 9] as Rect, rad: 1.3 }, { r: [d + 1.4, h - 9, d + 4, h + 9] as Rect, rad: 1.3 }]);
 
 // ----- Define 7 and Meshify 2 -----
 
@@ -89,8 +70,6 @@ interface Seven {
   up?: { n: number; r: Rect };
   /** More slanted slots beside the main ones. */
   beside?: Rect;
-  cpu: Rect;
-  grommets: Rect[];
   /** Where the glass and the shroud's side end. */
   glass: number;
   cover: [number, number];
@@ -135,12 +114,7 @@ function seven(s: Seven): CaseStyle {
   return {
     front1: s.body - (define ? 14 : 34) + rx,
     back,
-    tray: trayOf(
-      rx,
-      s.cpu,
-      ties(s.open ? [[214, s.sh - 245], [262, s.sh - 245], [214, s.sh - 145], [262, s.sh - 145], [214, s.sh - 42], [262, s.sh - 42]] : [[216, s.sh - 238], [262, s.sh - 238], [216, s.sh - 145], [262, s.sh - 145], [216, s.sh - 42], [262, s.sh - 42]]),
-      [[s.cpu[0], s.cpu[3] + 18, s.cpu[2] - 12, s.sh - 26]],
-    ),
+    tray: {},
     shroud: {
       top: define ? [] : [{ r: [35 + rx, 60, 170 + rx, W - 45], p: WEAVE, rad: 3 }],
       side: [],
@@ -259,7 +233,6 @@ function seven(s: Seven): CaseStyle {
     },
     inside(k, L, o) {
       const { m } = k;
-      for (const g of s.grommets) zigzag(k, g);
       const end = s.cover[0] + rx - 4;
       if (s.open) {
         // The open layout: a flat plate over the storage space, on a rib beside the board.
@@ -324,9 +297,9 @@ interface Pop {
   slots: number;
   vent: Rect;
   beside: Rect;
-  cpu: Rect;
-  /** The tall cable slot and the flat one over the board. */
-  cables: Rect[];
+  /** Where the tray steps back in front of the cable slot, and the heights of the loops for ties on that front part. */
+  step: number;
+  loops: number[];
   /** Filter in the roof [w0, d0, w1, d1]. */
   filter: Rect;
   portsW: number;
@@ -350,7 +323,7 @@ function pop(s: Pop): CaseStyle {
       screws: [18, s.glass[1] - 14],
       screwLen: 11,
     },
-    tray: trayOf(rx, s.cpu, [...s.cables.map((r) => ({ r, rad: 3 })), ...ties([[s.cpu[2] + 9, s.cpu[1] + 35], [250, s.cpu[1] + 35], [s.cpu[2] + 9, s.cpu[3] - 30], [250, s.cpu[3] - 30]])], [[s.cpu[0], s.cpu[3] + 14, 238, s.sh - 26]]),
+    tray: {},
     shroud: { top: [{ r: [28 + rx, W - 120, 150 + rx, W - 60], p: { k: 'diag', p: 9, open: 0.55 }, rad: 2 }], side: [] },
     front(k, _L, o) {
       const { D, m } = k;
@@ -407,10 +380,10 @@ function pop(s: Pop): CaseStyle {
     },
     inside(k) {
       const { m } = k;
-      const x = s.cables[0]![2] + rx;
+      const x = s.step;
       // The step in the tray in front of the cable slot, and the tie loops on the front part.
       k.box('tray', [x + 1, 6, x + 3, s.sh], -1, 3, m.inner);
-      for (const v of [s.cpu[1] + 78, s.cpu[1] + 146]) if (v < s.sh - 30) k.plate('tray', [x + 34, v, x + 78, v + 10], 0, 3, m.inner, [{ r: [x + 39, v + 4, x + 73, v + 10] }], 3);
+      for (const v of s.loops) k.plate('tray', [x + 40, v, x + 90, v + 13], 0, 3, m.inner, [{ r: [x + 46, v + 5, x + 84, v + 13] }], 3);
       shroudName(k, 40, 90, s.sh + 2.5, s.sh + 13);
       // The hood over the slot screws, and the handle of the side panel.
       k.box('back', [2, 66, 8, 140], 0, 9, m.dark);
@@ -432,32 +405,27 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
   'define-7': seven({
     rx: 14, W: 240, body: 533, floor: 452, sh: 352, slots: 7,
     vent: [12, 48, 150, 185], up: { n: 2, r: [33, 240, 77, 345] },
-    cpu: [37, 62, 197, 201], grommets: [[272, 82, 302, 190], [272, 215, 302, 322], [55, 30, 105, 55], [188, 30, 250, 55]],
     glass: 490, cover: [457, 486], open: 314, feet: [[50, 95], [420, 465]], fins: [497, 517], ports: D7_PORTS,
   }),
   'define-7-compact': seven({
     rx: 12, W: 210, body: 415, floor: 451, sh: 352, slots: 7,
     vent: [10, 48, 128, 182], beside: [7, 190, 63, 355],
-    cpu: [40, 58, 196, 199], grommets: [[277, 77, 312, 197], [277, 217, 312, 333], [62, 30, 125, 52], [188, 30, 250, 52]],
     glass: 375, cover: [338, 368], feet: [[50, 85], [312, 345]], fins: [380, 400], ports: { d: 393, jacks: [63, 76], reset: 50, c: 90, power: 117, usb: [145, 158, 172, 187] },
   }),
   'define-7-xl': seven({
     rx: 14, W: 240, body: 590, floor: 544, sh: 445, slots: 9,
     vent: [11, 93, 146, 233], up: { n: 3, r: [11, 330, 75, 437] },
-    cpu: [43, 114, 196, 251], grommets: [[270, 135, 295, 240], [270, 272, 295, 377], [55, 77, 140, 101], [165, 77, 255, 101], [80, 42, 165, 66], [55, 410, 145, 434], [195, 410, 250, 434], [262, 410, 318, 434]],
     glass: 550, cover: [502, 531], open: 365, feet: [[52, 92], [480, 520]], fins: [555, 575], ports: { ...D7_PORTS, d: 570 },
   }),
   'meshify-2': seven({
-    rx: 11, W: 240, body: 531, floor: 451, sh: 348, slots: 7,
+    rx: 11, W: 240, body: 531, floor: 451, sh: 352, slots: 7,
     vent: [12, 48, 148, 185], up: { n: 2, r: [33, 240, 77, 345] },
-    cpu: [38, 61, 198, 198], grommets: [[272, 82, 302, 188], [272, 212, 302, 320], [55, 30, 105, 54], [188, 30, 250, 54]],
     glass: 494, cover: [455, 485], open: 314, feet: [[50, 97], [418, 463]], ports: { d: 517, jacks: [66, 81], reset: 141, c: 97, power: 121, usb: [157, 177] },
     mesh: [13, 12, 227, 425], plate: [11, 362, 74, 383], topMesh: [35, 28, 220, 485],
   }),
   'meshify-2-compact': seven({
     rx: 12, W: 210, body: 412, floor: 452, sh: 350, slots: 7,
     vent: [10, 48, 130, 182], beside: [6, 190, 62, 353],
-    cpu: [43, 57, 196, 198], grommets: [[275, 72, 308, 195], [275, 212, 308, 332], [62, 30, 122, 53], [186, 30, 246, 53]],
     glass: 375, cover: [337, 366], feet: [[50, 95], [303, 345]], ports: { d: 398, jacks: [57, 73], reset: 132, c: 88, power: 112, usb: [148, 168] },
     mesh: [14, 12, 196, 423], plate: [13, 362, 76, 382], topMesh: [30, 28, 195, 370],
   }),
@@ -472,7 +440,7 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
       ventPts: [[99, 75], [209, 75], [209, 365], [184, 365], [184, 220], [99, 220]],
       covers: { k: 'bars', p: 7.4, open: 0.56 },
     },
-    tray: trayOf(19, [25, 90, 208, 228], [{ r: [25, 53, 250, 70], rad: 8 }]),
+    tray: {},
     shroud: { top: [{ r: [30, 90, 180, 205], p: { k: 'diag', p: 9, open: 0.5 }, rad: 2 }], side: [] },
     front(k, _L, o) {
       const { W, D, H, m } = k;
@@ -539,12 +507,12 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
       mark(k, 'tray', x(268), 338, 13, 20, k.paint(k.shade(-0.25)));
       // In front of the power supply the shroud slopes down to a low shelf.
       const z1 = W - 5;
-      k.quad([[x(185), 376, k.trayZ], [x(185), 376, z1], [x(285), 410, z1], [x(285), 410, k.trayZ]], m.shell, true);
+      k.quad([[x(185), 381, k.trayZ], [x(185), 381, z1], [x(285), 410, z1], [x(285), 410, k.trayZ]], m.shell, true);
       k.plate('top', [x(285), k.trayZ, x(338), z1], -411.5, -410, m.shell);
-      k.plate('side', [[x(185), 376], [x(210), 379], [x(262), 405], [x(285), 410], [x(338), 410], [x(338), k.floor - 3], [x(185), k.floor - 3]], -6.5, -5, m.shell);
+      k.plate('side', [[x(185), 381], [x(210), 384], [x(262), 405], [x(285), 410], [x(338), 410], [x(338), k.floor - 3], [x(185), k.floor - 3]], -6.5, -5, m.shell);
       shroudName(k, 20, 75, 388, 402);
       recess(k, [10, 58, 218, 382]);
-      screwBox(k, [42, 228, 80, 376]);
+      screwBox(k, [42, 228, 80, 381]);
       frameScrews(k, 434, [22, 184]);
       for (const v of [104, 243, 460]) k.box('back', [6, v - 5, 18, v + 5], 0, 2.4, m.rubber);
     },
@@ -552,17 +520,17 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
 
   'pop-air': pop({
     rx: 13, W: 215, body: 461, floor: 437, sh: 336, drawer: 335, glass: [455, 383], slots: 7,
-    vent: [13, 35, 125, 175], beside: [17, 180, 60, 327], cpu: [47, 55, 209, 191], cables: [[275, 58, 293, 292], [65, 37, 243, 53]],
+    vent: [13, 35, 125, 175], beside: [17, 180, 60, 327], step: 307.7, loops: [120, 195],
     filter: [20, 15, 198, 310], portsW: 200, portsD: [328, 350, 373, 391, 405, 419, 440], feet: [63, 60],
   }),
   'pop-mini-air': pop({
     rx: 13, W: 215, body: 419, floor: 376, sh: 276, drawer: 274, glass: [413, 321], slots: 4,
-    vent: [15, 30, 125, 165], beside: [18, 172, 62, 265], cpu: [47, 53, 207, 190], cables: [[260, 57, 280, 232], [62, 38, 217, 55]],
+    vent: [15, 30, 125, 165], beside: [18, 172, 62, 265], step: 294.8, loops: [],
     filter: [21, 30, 205, 286], portsW: 200, portsD: [298, 322, 344, 361, 375, 389, 408], feet: [69, 62],
   }),
   'pop-xl-air': pop({
     rx: 13, W: 230, body: 509, floor: 503, sh: 402, drawer: 401, glass: [503, 448], slots: 8,
-    vent: [15, 72, 150, 208], beside: [20, 214, 78, 395], cpu: [45, 99, 213, 236], cables: [[293, 100, 312, 360], [45, 73, 280, 92]],
+    vent: [15, 72, 150, 208], beside: [20, 214, 78, 395], step: 333.5, loops: [85, 159, 276, 349],
     filter: [28, 20, 218, 318], portsW: 217, portsD: [372, 395, 417, 433, 447, 461, 480], feet: [64, 60],
   }),
 
@@ -638,10 +606,7 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
       covers: null,
       screws: [],
     },
-    tray: trayOf(12, [60, 110, 195, 218], [
-      { r: [60, 82, 185, 102], rad: 3 }, { r: [196, 82, 245, 102], rad: 3 }, { r: [200, 105, 250, 230], rad: 5 }, { r: [50, 240, 166, 312], rad: 5 },
-      { r: [185, 240, 248, 262], rad: 4 }, { r: [226, 266, 248, 336], rad: 4 }, { r: [50, 342, 166, 358], rad: 3 }, { r: [60, 28, 112, 44], rad: 6 }, { r: [122, 28, 178, 44], rad: 6 }, { r: [186, 28, 240, 44], rad: 6 },
-    ]),
+    tray: {},
     front(k) {
       const { W, m } = k;
       // One sheet of glass meeting the side's with no pillar; its printed border is wide on the tray side.
@@ -684,7 +649,7 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
       k.box('tray', [x(258), 3, x(263), 372], -3, 4, m.inner);
       // Drive plate behind the CPU opening.
       k.plate('tray', [x(18), 97, x(255), 202], -14, -12.5, m.inner);
-      for (const d of [62, 116, 129, 184]) for (const h of [118, 186]) (k.disc('tray', x(d), h, 5, -12.5, -11.5, m.dark), k.disc('tray', x(d), h, 2.6, -11.5, -11, m.metal));
+      for (const d of [40, 99, 113, 172]) for (const h of [115, 189]) (k.disc('tray', x(d), h, 5, -12.5, -11.5, m.dark), k.disc('tray', x(d), h, 2.6, -11.5, -11, m.metal));
       // The shelf over the bottom fans, with their round openings.
       k.plate('top', [x(2), k.trayZ, x(406), W - 10], -373.5, -372, m.inner, [110, 235].map((d) => ({ c: [x(d), W - 95] as [number, number], rad: 57 })));
       k.box('side', [x(2), 372, x(406), 380], -11, -10, m.inner);
@@ -707,7 +672,7 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
       screws: [26, 424],
       screwLen: 9,
     },
-    tray: trayOf(10, [42, 62, 200, 202], ties([[216, 95], [256, 95], [216, 178], [256, 178], [216, 288], [256, 288]]), [[42, 218, 212, 324]]),
+    tray: {},
     shroud: { top: [{ r: [35, 90, 155, 190], p: { k: 'diag', p: 8, open: 0.5 }, rad: 2 }], side: [] },
     front(k) {
       const { W, D, m } = k;
@@ -760,8 +725,7 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
       for (const f of ['side', 'far'] as const) k.box(f, f === 'side' ? [10, 438, 343, k.floor - 2] : [D - 343, 438, D - 10, k.floor - 2], -2, 0, m.shell);
     },
     inside(k) {
-      for (const g of [[283, 72, 315, 195], [283, 212, 315, 333]] as Rect[]) zigzag(k, g);
-      k.box('tray', [303, 14, 314, 350], 0, 1, k.m.inner);
+      k.box('tray', [299, 14, 309.5, 350], 0, 1, k.m.inner);
       shroudName(k, 28, 65, 358, 369);
       // The side panels' handles.
       for (const u of [2, k.W - 7]) k.plate('back', [u, 175, u + 5, 272], 0, 8, k.m.shell, [], 2);

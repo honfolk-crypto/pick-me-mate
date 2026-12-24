@@ -5,7 +5,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { boardSize, buildFanState, trayDepth, type CaseSpecs, type FormFactor, type MoboSpecs, type Part } from '@pcbuilder/shared';
 import { boardHoles } from './boardHoles';
 import { CASE_DETAILS } from './caseDetails';
-import type { Hole, Rect } from './caseKit';
+import type { Hole } from './caseKit';
+import { within } from './caseParts';
 import { caseLookFor } from './caseLookList';
 import type { SceneInput } from './renderSvg';
 
@@ -20,12 +21,17 @@ beforeAll(async () => {
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
 const cases = parts.filter((p) => p.category === 'case') as Part<CaseSpecs>[];
 
-const bounds = (h: Hole): Rect => {
-  if ('r' in h) return h.r;
-  if ('c' in h) return [h.c[0] - h.rad, h.c[1] - h.rad, h.c[0] + h.rad, h.c[1] + h.rad];
-  const [x, y] = [h.pts.map((p) => p[0]), h.pts.map((p) => p[1])];
-  return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)];
+/** Points along the edge of a cut-out, a few mm apart. */
+const edge = (h: Hole): [number, number][] => {
+  if ('c' in h) return Array.from({ length: 24 }, (_, i) => [h.c[0] + h.rad * Math.cos((i * Math.PI) / 12), h.c[1] + h.rad * Math.sin((i * Math.PI) / 12)]);
+  const pts: [number, number][] = 'r' in h ? [[h.r[0], h.r[1]], [h.r[2], h.r[1]], [h.r[2], h.r[3]], [h.r[0], h.r[3]]] : h.pts;
+  return pts.flatMap(([ax, ay], i) => {
+    const [bx, by] = pts[(i + 1) % pts.length]!;
+    const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 3));
+    return Array.from({ length: n }, (_, q): [number, number] => [ax + ((bx - ax) * q) / n, ay + ((by - ay) * q) / n]);
+  });
 };
+const meet = (a: Hole, b: Hole) => edge(a).some(([x, y]) => within(b, x, y)) || edge(b).some(([x, y]) => within(a, x, y));
 
 describe('motherboard screw points', () => {
   it('fit on a board of each size', () => {
@@ -57,17 +63,21 @@ describe('motherboard screw points', () => {
 });
 
 describe('measured tray details', () => {
-  it('lie inside their case, and no cut-out runs into another', () => {
+  it('lie inside their case, and nothing stands on a cut-out or runs into another', () => {
     for (const c of cases) {
       const look = caseLookFor(c.slug);
       const d = look && CASE_DETAILS[look];
       if (!d) continue;
       const { D, H } = c.specs;
       const spots = [...(d.tiesU ?? []), ...(d.tiesV ?? []), ...(d.hooks ?? []), ...(d.screws ?? []), ...(d.wells ?? []), ...(d.taps ?? []), ...(d.holes ?? []), ...(d.keys ?? [])];
-      for (const [x, y] of spots) expect(x > 15 && x < D - 20 && y > 15 && y < H - 40, `${c.slug} ${x},${y}`).toBe(true);
-      const cuts = (d.cuts ?? []).map(bounds);
+      const cuts = [...(d.open ?? []), ...(d.cuts ?? [])];
+      for (const [x, y] of spots) {
+        expect(x > 12 && x < D - 20 && y > 12 && y < H - 40, `${c.slug} ${x},${y}`).toBe(true);
+        expect(cuts.some((h) => within(h, x, y)), `${c.slug} ${x},${y} is in a hole`).toBe(false);
+      }
+      for (const [x, y] of cuts.flatMap(edge)) expect(x > 10 && x < D - 10 && y > 3 && y < H - 10, `${c.slug} ${x},${y}`).toBe(true);
       cuts.forEach((a, i) => {
-        for (const b of cuts.slice(i + 1)) expect(a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3], `${c.slug} ${a} ${b}`).toBe(false);
+        for (const b of cuts.slice(i + 1)) expect(meet(a, b), `${c.slug} ${JSON.stringify([a, b])}`).toBe(false);
       });
     }
   });

@@ -188,12 +188,13 @@ function king(curved: boolean): CaseStyle {
       coverMat: 'inner',
       screws: [24, 405],
     },
-    tray: {
-      holes: curved
-        ? [{ r: [83, 97, 215, 222], rad: 5 }, { r: [92, 40, 150, 56] }, { r: [176, 40, 236, 56] }, { r: [92, 392, 150, 408] }, { r: [176, 392, 236, 408] }]
-        : [{ r: [85, 95, 205, 215], rad: 10 }, { r: [84, 32, 142, 50] }, { r: [174, 32, 234, 50] }, { r: [84, 384, 142, 400] }, { r: [174, 384, 234, 400] }],
-      marks: [[96, 246, 210, 336]],
-    },
+    tray: curved
+      ? {
+          holes: [{ r: [83, 97, 215, 222], rad: 5 }, { r: [92, 40, 150, 56] }, { r: [176, 40, 236, 56] }, { r: [92, 392, 150, 408] }, { r: [176, 392, 236, 408] }],
+          marks: [[96, 246, 210, 336]],
+        }
+      : {},
+
     front(k, _L, o) {
       const { D, m } = k;
       const alu = k.paint(k.shade(0), { metalness: 0.45, roughness: 0.42 });
@@ -289,15 +290,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screws: [30, 455],
       screwLen: 10,
     },
-    tray: {
-      holes: [
-        { r: [40, 104, 195, 233], rad: 8 },
-        { r: [248, 95, 287, 232], rad: 5 }, { r: [248, 252, 287, 355], rad: 5 },
-        { r: [88, 38, 130, 64], rad: 4 }, { r: [154, 34, 200, 56], rad: 4 }, { r: [150, 66, 194, 80], rad: 4 }, { r: [204, 66, 246, 80], rad: 4 },
-        { r: [36, 366, 128, 380], rad: 3 }, { r: [140, 366, 236, 380], rad: 3 },
-      ],
-      marks: [[60, 252, 190, 340]],
-    },
+    tray: {},
     shroud: { top: [{ r: [28, 60, 410, 190], p: BRICK }], side: [], open: 1 },
     front(k) {
       const { W, D, m } = k;
@@ -349,8 +342,8 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
     inside(k) {
       const { m } = k;
       // The raised plate towards the front, with two rubber grommets cut into small flaps.
-      k.plate('tray', [294, 54, 412, 368], 0, 3, m.inner, [], 5);
-      for (const [a, b, c, d] of [[300, 120, 325, 185], [300, 238, 325, 308]] as Rect[]) {
+      k.plate('tray', [281, 47, 411, 360], 0, 3, m.inner, [], 5);
+      for (const [a, b, c, d] of [[284, 107, 318, 184], [284, 228, 318, 303]] as Rect[]) {
         k.plate('tray', [a, b, c, d], 3, 4.4, m.trim, [], 4);
         for (let v = b + 10; v < d - 6; v += 11) k.box('tray', [a + 4, v, c - 4, v + 0.8], 4.4, 4.6, m.dark);
         k.box('tray', [(a + c) / 2 - 0.4, b + 5, (a + c) / 2 + 0.4, d - 5], 4.4, 4.6, m.dark);
@@ -371,10 +364,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       tilt: 41,
       screws: [20],
     },
-    tray: {
-      bottom: 530,
-      holes: [{ r: [112, 210, 267, 338], rad: 8 }, { r: [107, 492, 150, 520], rad: 4, grommet: 1 }, { r: [182, 492, 226, 520], rad: 4, grommet: 1 }, { r: [260, 492, 303, 520], rad: 4, grommet: 1 }],
-    },
+    tray: { bottom: 530 },
     front(k, _L, o) {
       const { W, D, m } = k;
       const face: Pt[] = [[0.5, 0], [W, 0], [W, 527], [0.5, 568]];
@@ -436,7 +426,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       k.box('tray', [83, 174, 370, 176], 0, 49, m.inner);
       k.box('tray', [368, 35, 370, 174], 0, 47, m.inner);
       k.box('tray', [83, 35, 85, 174], 0, 47, m.inner);
-      k.plate('tray', [330, 210, 342, 330], 0, 14, m.dark, [], 2);
+      k.plate('tray', [320, 197, 332, 325], 0, 14, m.dark, [], 2);
       sideFans(k, [373, 34, 516, 528], 431, [110, 230, 350, 470], 40);
     },
   },
@@ -450,15 +440,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       ventPts: [[91, 105], [214, 105], [214, 238], [91, 238]],
       covers: { k: 'brick', p: 12, q: 8 },
     },
-    tray: {
-      holes: [
-        { r: [97, 127, 255, 257], rad: 8 },
-        { r: [84, 90, 158, 119], rad: 6 }, { r: [180, 90, 234, 119], rad: 6 }, { r: [243, 90, 288, 119], rad: 6 },
-        { r: [298, 124, 316, 240], rad: 4 }, { r: [298, 262, 316, 372], rad: 4 },
-        { r: [97, 276, 215, 306], rad: 6 }, { r: [84, 392, 200, 412], rad: 4 }, { r: [212, 392, 286, 412], rad: 4 },
-      ],
-      marks: [[98, 336, 184, 352]],
-    },
+    tray: {},
     shroud: { open: 1, top: [{ r: [66, 50, 428, 190], p: { k: 'hex', p: 9, open: 0.6 } }], side: [] },
     front(k, _L, o) {
       const { W, D, m } = k;
@@ -723,14 +705,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screws: [36, 440],
       screwLen: 8,
     },
-    tray: {
-      holes: [
-        { r: [95, 120, 222, 230], rad: 6 },
-        { r: [253, 110, 277, 230], rad: 4 }, { r: [253, 247, 277, 328], rad: 4 },
-        { r: [100, 44, 158, 64] }, { r: [176, 44, 234, 64] },
-        { r: [95, 398, 235, 414], rad: 3 }, { r: [95, 428, 235, 446], rad: 3 },
-      ],
-    },
+    tray: {},
     front(k) {
       const { W, D, m } = k;
       k.plate('front', [0.5, 1, 212, 470], -4, 0, m.glass);
@@ -905,10 +880,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       covers: { k: 'diag', p: 8, open: 0.5 },
       screws: [24, 440],
     },
-    tray: {
-      holes: [{ r: [48, 30, 104, 50], rad: 2 }, { r: [176, 30, 236, 50], rad: 2 }, { r: [262, 176, 276, 194], rad: 2 }, { r: [262, 290, 276, 308], rad: 2 }],
-      marks: [[53, 92, 242, 238], [45, 254, 240, 346]],
-    },
+    tray: {},
     shroud: { open: 1, top: [{ r: [40, 60, 170, 170], p: { k: 'hex', p: 9, open: 0.6 } }], side: [], mat: 'inner' },
     front(k) {
       const { W, D, m } = k;
@@ -955,7 +927,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       k.box('tray', [297, 180, 333, 184], 14, 14.4, m.dark);
       k.text('tray', 'LIAN LI', 312, 130, 9, 14.2, { weight: 800, spacing: 0.06, turn: -Math.PI / 2, color: k.shade(-0.3) });
       // The drive plate's clips.
-      for (const v of [285, 330]) for (const u of [55, 96, 126, 168]) k.box('tray', [u - 2.5, v - 5, u + 2.5, v + 5], 0, 2, m.metal);
+      for (const v of [288, 336]) for (const u of [42, 87, 118, 163]) k.box('tray', [u - 2.5, v - 5, u + 2.5, v + 5], 0, 2, m.metal);
     },
   },
 
@@ -972,14 +944,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screws: [44, 416],
       screwLen: 8,
     },
-    tray: {
-      holes: [
-        { r: [50, 78, 247, 213], rad: 10 },
-        { r: [82, 26, 130, 46], rad: 3 }, { r: [190, 26, 246, 46], rad: 3 }, { r: [310, 26, 364, 46], rad: 3 },
-        { r: [80, 342, 136, 352], rad: 2 }, { r: [168, 342, 224, 352], rad: 2 },
-      ],
-      marks: [[62, 232, 146, 326], [160, 232, 244, 326]],
-    },
+    tray: {},
     shroud: { top: [{ r: [28, 60, 328, 190], p: { k: 'hex', p: 8.4, open: 0.65 } }], side: [] },
     shroudTo: [345, 440],
     front(k) {
@@ -1031,11 +996,6 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       k.plate('far', [D - 441, 1, D, 470], -2.5, 0, m.shell, [], 1);
       k.text('back', 'MADE IN CHINA', 156, 22, 4, 0.15, { weight: 600, spacing: 0.15, color: k.shade(-0.3) });
     },
-    inside(k, _L, o) {
-      rubberPad(k, [264, 125, 292, 185], 'star', o.white);
-      rubberPad(k, [264, 222, 292, 280], 'star', o.white);
-      for (const u of [318, 382]) for (const v of [92, 158, 236, 302]) k.disc('tray', u, v, 2.4, 0, 1.4, k.m.dark);
-    },
   },
   'king-95': king(true),
   'king-65': king(false),
@@ -1051,14 +1011,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screws: [30, 440],
       screwLen: 9,
     },
-    tray: {
-      holes: [
-        { r: [42, 78, 207, 217], rad: 6 },
-        { r: [66, 24, 120, 42], rad: 3 }, { r: [146, 24, 206, 42], rad: 3 },
-        { r: [90, 226, 112, 236], rad: 3 }, { r: [160, 226, 182, 236], rad: 3 }, { r: [84, 364, 130, 371], rad: 1 }, { r: [170, 364, 222, 371], rad: 1 },
-      ],
-      marks: [[64, 322, 84, 334], [114, 322, 162, 334], [184, 322, 204, 334]],
-    },
+    tray: {},
     shroud: { open: 1, top: [{ r: [30, 60, 100, 180], p: { k: 'hex', p: 8.4, open: 0.6 } }, { r: [112, 60, 346, 168], p: { k: 'hex', p: 8.4, open: 0.6 } }], side: [] },
     front(k, _L, o) {
       const { W, D, m } = k;
@@ -1119,14 +1072,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screws: [26, 374],
       screwLen: 9,
     },
-    tray: {
-      holes: [
-        { r: [28, 65, 175, 203], rad: 8 },
-        { r: [54, 14, 100, 30], rad: 2 }, { r: [130, 14, 176, 30], rad: 2 },
-        { r: [198, 58, 224, 70], rad: 2 }, { r: [270, 24, 280, 48], rad: 2 }, { r: [186, 292, 200, 299], rad: 1 },
-      ],
-      marks: [[150, 214, 164, 230], [180, 170, 196, 182], [236, 170, 250, 182]],
-    },
+    tray: {},
     shroud: { top: [{ r: [30, 60, 300, 170], p: { k: 'round', p: 8, open: 0.42 } }], side: [] },
     front(k) {
       const { W, D, m } = k;
@@ -1177,8 +1123,6 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       k.plate('far', [D - 365, 1, D, 403], -2.5, 0, m.shell, [], 1);
     },
     inside(k, L, o) {
-      rubberPad(k, [254, 103, 284, 163], 'star', o.white);
-      rubberPad(k, [254, 205, 284, 265], 'star', o.white);
       if (L.shroud) k.text('side', 'MONTECH', 85, 333.5, 14, -4.8, { weight: 800, spacing: 0.02, color: o.white ? k.shade(-0.55) : '#e9ebee' });
       // The sliding cover over the slots' screws.
       k.plate('back', [144, 198, 164, 287], 0, 2.4, k.m.shell, [], 1);
@@ -1198,10 +1142,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       covers: { k: 'half', p: 8.4, open: 0.62 },
       screws: [30, 436],
     },
-    tray: {
-      holes: [{ r: [58, 110, 203, 240], rad: 5 }],
-      marks: [[56, 262, 236, 366], [212, 106, 250, 250]],
-    },
+    tray: {},
     front(k) {
       const { W, D, m } = k;
       k.plate('front', [0.5, 1, 222, 450], -4, 0, m.glass);
@@ -1242,7 +1183,6 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
     },
     inside(k, _L, o) {
       const { m } = k;
-      for (const r of [[78, 54, 133, 80], [193, 54, 250, 80], [78, 406, 133, 432], [193, 406, 250, 432], [260, 138, 284, 232], [260, 260, 284, 355]] as Rect[]) rubberPad(k, r, 'fan', o.white);
       // The side fans' wall: one long opening with rails of slots each side.
       const s: Hole[] = [];
       for (let v = 52; v < 380; v += 66) for (const u of [296, 304, 402, 410]) s.push({ r: [u, v, u + 4, v + 56], rad: 2 });
