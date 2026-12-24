@@ -74207,5 +74207,407 @@
     "ref": "drawings in the maker's manual and its straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-flux",
+  "name": "Flux Black",
+  "brand": "Antec",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FLUX-BK",
+  "makerUrl": "https://www.antec.com/product/case/flux",
+  "specs": {
+   "D": 484,
+   "W": 239,
+   "H": 502,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 408,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 235,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 29,
+    "y": 69.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 438.5,
+     "y": 45,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       57,
+       183,
+       309
+      ]
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "cz": 115
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 9,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "cz": 148
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 72.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       82.5
+      ]
+     },
+     "rad": [
+      120,
+      140
+     ],
+     "cz": 162.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 40,
+     "y": 354.5,
+     "w": 290,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       181,
+       54
+      ]
+     },
+     "rad": [],
+     "cz": 141
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ],
+    [
+     "bottom",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 12,
+   "tz": 35.5,
+   "ft": 20.5,
+   "sh": 380,
+   "sx": 375,
+   "inc": "3×120 mm front + 1×120 mm on the PSU shroud + 1×140 mm rear",
+   "notes": [
+    "The bottom mount here is the top of the PSU shroud; its fan blows up at the graphics card.",
+    "PSU up to 235 mm long including its cables with the drive cage fitted.",
+    "E-ATX motherboards up to 330 mm wide."
+   ],
+   "src": [
+    "Antec product page and manual",
+    "https://www.antec.com/product/case/flux"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1b1d21",
+      "#9a674b"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "scale drawings in the maker's manual and its straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-flux-white",
+  "name": "Flux White",
+  "brand": "Antec",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FLUX-WH",
+  "makerUrl": "https://www.antec.com/product/case/flux-white",
+  "specs": {
+   "D": 484,
+   "W": 239,
+   "H": 502,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 408,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 235,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 29,
+    "y": 69.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 438.5,
+     "y": 45,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       57,
+       183,
+       309
+      ]
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "cz": 115
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 9,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "cz": 148
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 72.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       82.5
+      ]
+     },
+     "rad": [
+      120,
+      140
+     ],
+     "cz": 162.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 40,
+     "y": 354.5,
+     "w": 290,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       181,
+       54
+      ]
+     },
+     "rad": [],
+     "cz": 141
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ],
+    [
+     "bottom",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 12,
+   "tz": 35.5,
+   "ft": 20.5,
+   "sh": 380,
+   "sx": 375,
+   "inc": "3×120 mm front + 1×120 mm on the PSU shroud + 1×140 mm rear",
+   "notes": [
+    "The bottom mount here is the top of the PSU shroud; its fan blows up at the graphics card.",
+    "PSU up to 235 mm long including its cables with the drive cage fitted.",
+    "E-ATX motherboards up to 330 mm wide."
+   ],
+   "src": [
+    "Antec product page and manual",
+    "https://www.antec.com/product/case/flux"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaed",
+      "#e6cba6"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "scale drawings in the maker's manual and its straight-on pictures"
+   }
+  }
  }
 ]

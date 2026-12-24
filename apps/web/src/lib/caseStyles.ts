@@ -38,6 +38,7 @@ import { AIR_5400 } from './caseAir5400';
 import { CORSAIR_2000D } from './case2000d';
 import { DEEPCOOL_CC360 } from './caseCc360';
 import { DEEPCOOL_CH270_DIGITAL } from './caseCh270';
+import { ANTEC_FLUX } from './caseFlux';
 import { DEEPCOOL_CH360_DIGITAL } from './caseCh360';
 import { DEEPCOOL_CG530 } from './caseCg530';
 import { DEEPCOOL_CG580, DEEPCOOL_CG580_MESH } from './caseCg580';
@@ -2684,6 +2685,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     },
   },
 
+  flux: ANTEC_FLUX,
   'flux-pro': {
     front1: 500,
     back: {
