@@ -1,5 +1,5 @@
 import { boardPlace } from './boardPlace';
-import { placeGpu, shroudEnd } from './gpuPlace';
+import { cardBehind, placeGpu, shroudEnd } from './gpuPlace';
 import { screenSvg } from './pumpScreen';
 import { pumpLookFor } from './pumpLookList';
 import {
@@ -372,7 +372,7 @@ export function renderScene(s: SceneInput): string {
     const p = placeGpu(cp, G, L, rp, mount, gy);
     const over = G.specs.l > lim;
     // A card behind the tray shows faintly, like a power supply there.
-    const op = C.gm?.some((m) => m.far) ? 0.3 : itx && mount === 'flat' ? 0.55 : 1;
+    const op = cardBehind(C) ? 0.3 : itx && mount === 'flat' ? 0.55 : 1;
     const edge = `stroke="${over ? '#ef4444' : '#778'}" stroke-width="${over ? 3 : 1.5}"`;
     // The riser cable from the board's slot to the card, behind it.
     const lie = C.gm?.some((m) => m.lie);
@@ -413,7 +413,7 @@ export function renderScene(s: SceneInput): string {
     h += `</g>`;
     const label = `GPU ${G.specs.l} mm${mount === 'vertical' ? ' (vertical)' : mount === 'upright' ? '' : itx ? ' (separate compartment)' : ''}`;
     h += lie
-      ? `<text x="${p.x + 10}" y="${p.y + p.h - 8}" fill="#dde" font-size="11">${label} (behind the motherboard)</text>`
+      ? `<text x="${p.x + 10}" y="${p.y + p.h - 8}" fill="#dde" font-size="11">${label}${cardBehind(C) ? ' (behind the motherboard)' : ''}</text>`
       : mount === 'upright'
       ? `<text x="${p.x + p.w / 2 + 4}" y="${p.y + p.h / 2}" fill="#dde" font-size="11" text-anchor="middle" transform="rotate(-90 ${p.x + p.w / 2 + 4} ${p.y + p.h / 2})">${label}</text>`
       : `<text x="${p.x + 8}" y="${p.y + (mount === 'vertical' ? -6 : 22)}" fill="#aab" font-size="11">${label}</text>`;

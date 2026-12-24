@@ -139,7 +139,7 @@ export function slotRect(z: Zone, size: number, i: number, n = 1, shift?: number
     const x0 = rowStart(z, size, n, shift);
     return { x: z.from === 'f' ? x0 + size * (n - i - 1) : x0 + size * i, y: z.y, w: size, h: z.h ?? 25 };
   }
-  if (z.ax === 'fh') return { x: z.x + size * i, y: z.y, w: size, h: size };
+  if (z.ax === 'fh') return { x: z.at?.[size]?.[i] ?? z.x + size * i, y: z.own?.[size]?.y ?? z.y, w: size, h: size };
   return { x: z.x, y: z.at?.[size]?.[i] ?? z.y + size * i, w: size, h: size };
 }
 

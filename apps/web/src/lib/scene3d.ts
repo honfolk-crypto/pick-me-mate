@@ -51,7 +51,7 @@ import {
   type Zone,
 } from '@pcbuilder/shared';
 import type { SceneInput } from './renderSvg';
-import { placeGpu, shroudEnd } from './gpuPlace';
+import { cardBehind, placeGpu, shroudEnd } from './gpuPlace';
 import { paintScreen } from './pumpScreen';
 import { fanGeometry, type FanGeometry } from './fanModel';
 import { FITTING_LEN, routeTubes, smoothPath, tubePair } from './tubeRoute';
@@ -76,7 +76,7 @@ import { caseLookFor } from './caseLookList';
 import type { CaseLayout } from './caseParts';
 import { styledCase } from './caseStyles';
 import { CaseKit, type CaseMats, type CaseRegistry, type Rect as FlatRect } from './caseKit';
-import { onTray, railSlots, rowAcross } from './caseRails';
+import { backWall, onTray, railSlots, rowAcross } from './caseRails';
 import { fanMount, insides, plainShroud, sheet, type FanRow, type PsuBay } from './caseInside';
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
@@ -1201,7 +1201,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const fanZ = (z: Zone, size: number, withRad: boolean, d = 25) => {
     const r = withRad ? radT + 1 : 0;
     // Behind the tray: against the far side panel, or in front of a radiator mounted there.
-    if (z.back) return t + 1 + r + d / 2;
+    if (z.back) return backWall(z, t) + r + d / 2;
     // Bracket beside the board, set just behind the tray plane (so a long graphics card clears it): fans face the
     // glass with any radiator behind them.
     // A fan thicker than the room behind the tray plane comes forward so it stays inside the case.
@@ -1282,7 +1282,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       rr.x = z.turn.x - (radT / 2 - 12.5) * Math.SQRT1_2 - rr.w / 2;
       const c = z.turn.z + (radT / 2 - 12.5) * Math.SQRT1_2;
       [z0, z1] = [c - radT / 2, c + radT / 2];
-    } else if (z.back) [z0, z1] = [t + 1, t + 1 + radT];
+    } else if (z.back) [z0, z1] = [backWall(z, t), backWall(z, t) + radT];
     else if (z.tray) {
       // Behind the fans. In a measured case too shallow behind the tray for both, they stand out into the main chamber.
       z0 = Math.max(t + 1, trayZ - 2 - rfd - 1 - radT);
@@ -1886,7 +1886,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         if (part === 'gpu') cardBoxes.add(b);
       });
     }
-    const space = { bounds: new THREE.Box3(P(rx + R + t, B - t, farCard ? trayZ - 46 : trayZ - 1), P(D - R - t, R + t, W - t - 3)), obstacles };
+    // Cables pass through the card's chamber where that lies behind the tray.
+    const behind = cardBehind(C);
+    const space = { bounds: new THREE.Box3(P(rx + R + t, B - t, behind ? trayZ - 46 : trayZ - 1), P(D - R - t, R + t, W - t - 3)), obstacles };
     const [bw] = boardSize(M);
     const edge = C.bd.x + bw;
     const end = Math.min(D - R, ...C.zones.filter((z) => z.tray && !z.on).map((z) => z.x - 4));
@@ -1896,11 +1898,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const sockets = (moboLayoutFor(M)?.boxes ?? []).filter((q) => q[4] === 12.6);
     const main = sockets.find((q) => Math.max(q[2], q[3]) > 45);
     const cpu = sockets.filter((q) => Math.round(q[2]) === 18 && q[1] < 30);
-    const at = (x: number, y: number) => P(x, y, farCard && x > edge ? trayZ - 40 : trayZ + 0.5);
+    const at = (x: number, y: number) => P(x, y, behind && x > edge ? trayZ - 40 : trayZ + 0.5);
     /** Beside the board, from close to it outwards, in front of nothing that hangs on the tray. */
     /** The H2 Flow's tray is cut back beside the board for this cable [from the back, down]: the way left when a radiator stands in front. */
     const NOTCH: [number, number][] = [[180, 153], [182, 153], [184, 153]];
-    const beside = (farCard ? [19, 22, 26] : [20, 28, 38, 14, 50]).map((q) => edge + q).filter((x) => x < end - 11);
+    const beside = (behind ? [19, 22, 26] : [20, 28, 38, 14, 50]).map((q) => edge + q).filter((x) => x < end - 11);
     const found: Cable[] = [];
     const names: string[] = [];
     const lay = (name: 'board' | 'cpu' | 'gpu', p: CablePlug, exits: THREE.Vector3[]) => {
@@ -1917,7 +1919,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     };
     if (main) {
       const y = C.bd.y + main[1] + main[3] / 2;
-      if (main[3] > main[2]) lay('board', atxPlug(plug(main), Z, Y, 24), [...beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))), ...(farCard ? NOTCH.map(([x, y1]) => at(x, y1)) : [])]);
+      if (main[3] > main[2]) lay('board', atxPlug(plug(main), Z, Y, 24), [...beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))), ...(behind ? NOTCH.map(([x, y1]) => at(x, y1)) : [])]);
     }
     for (const q of cpu) {
       const x = C.bd.x + q[0] + q[2] / 2;
@@ -1950,7 +1952,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     one('wires', sleeve);
     one('plugs', shellM);
     // With the tray open round the board, cables go past its edges and need no holes.
-    if (!farCard) (one('grommet', rubber), one('hole', dark));
+    if (!behind) (one('grommet', rubber), one('hole', dark));
     else for (const c of found) (c.grommet.dispose(), c.hole.dispose());
   }
 
@@ -2070,7 +2072,7 @@ export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' 
   if (s.ram) parts.push(`${s.ram.specs.k} sticks of ${s.ram.specs.rgb ? 'RGB ' : ''}memory`);
   if (s.gpu) {
     const m = effectiveGpuMount(c, s.gpuMount);
-    const how = m === 'vertical' ? ', mounted vertically on a riser with its fans facing the glass' : m === 'upright' && c?.specs.gm?.some((q) => q.lie) ? ', in its own chamber behind the motherboard on a riser' : m === 'upright' && c?.specs.gm?.some((q) => q.far) ? ', standing on its end behind the motherboard on a riser' : m === 'upright' ? ', standing upright at the front of the case on a riser' : '';
+    const how = m === 'vertical' ? ', mounted vertically on a riser with its fans facing the glass' : m === 'upright' && c?.specs.gm?.some((q) => q.lie) ? (cardBehind(c.specs) ? ', in its own chamber behind the motherboard on a riser' : ', in its own chamber over the motherboard on a riser') : m === 'upright' && c?.specs.gm?.some((q) => q.far) ? ', standing on its end behind the motherboard on a riser' : m === 'upright' ? ', standing upright at the front of the case on a riser' : '';
     parts.push(`${s.gpu.name} graphics card${how}`);
   }
   const size = c

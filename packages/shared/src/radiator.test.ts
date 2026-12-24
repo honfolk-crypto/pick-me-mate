@@ -96,7 +96,8 @@ describe('fan positions match the real cases', () => {
     expect(bad).toEqual([]);
   });
   it('leaves room behind the tray for fans mounted there', () => {
-    const bad = cases.filter((c) => c.specs.zones.some((z) => z.back) && !((c.specs.tz ?? 0) >= 27)).map((c) => c.slug);
+    // The Ridge's stand clear of the board, in the graphics card's chamber.
+    const bad = cases.filter((c) => c.specs.zones.some((z) => z.back && !(z.ax === 'fh' && z.y >= c.specs.bd.y + 170)) && !((c.specs.tz ?? 0) >= 27)).map((c) => c.slug);
     expect(bad).toEqual([]);
   });
 });

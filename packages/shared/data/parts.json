@@ -57962,5 +57962,257 @@
    "ft": 22,
    "rx": 20
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-ridge",
+  "name": "Ridge PCIe 4.0 Black",
+  "brand": "Fractal Design",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "FD-C-RID1N-11",
+  "makerUrl": "https://www.fractal-design.com/products/cases/ridge/ridge/",
+  "specs": {
+   "D": 374,
+   "W": 110,
+   "H": 395,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 335,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 335,
+     "th": 57,
+     "riser": 1,
+     "def": 1,
+     "y": 247,
+     "z": 93
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 70,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard",
+    "at": "front-up",
+    "x": 211,
+    "y": 54,
+    "z": 96
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 21,
+    "y": 46.2
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "fh",
+     "x": 38.4,
+     "y": 220.4,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       38.4,
+       192.6
+      ],
+      "120": [
+       48.4,
+       202.6
+      ]
+     },
+     "back": 1,
+     "cz": 24.9,
+     "own": {
+      "120": {
+       "y": 230.4
+      }
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × Aspect 14 PWM (side)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the perforated side panel.",
+    "The graphics card stands in a chamber of its own over the motherboard, on the included PCIe 4.0 riser.",
+    "With the two side fans in, graphics cards can be up to 57 mm thick. Without them the maker allows 82 mm.",
+    "SFX or SFX-L power supply up to 130 mm long.",
+    "The maker also allows three 80 mm fans under the roof, and a radiator on the side if the graphics card is under 25 mm thick or under 175 mm long. This list does not offer those yet."
+   ],
+   "src": [
+    "Fractal Design product page and manual",
+    "https://www.fractal-design.com/products/cases/ridge/ridge/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1f2023"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos and manual drawings"
+   },
+   "tz": 12.3,
+   "ft": 20,
+   "rx": 18.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-ridge-white",
+  "name": "Ridge PCIe 4.0 White",
+  "brand": "Fractal Design",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "FD-C-RID1N-12",
+  "makerUrl": "https://www.fractal-design.com/products/cases/ridge/ridge/",
+  "specs": {
+   "D": 374,
+   "W": 110,
+   "H": 395,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 335,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 335,
+     "th": 57,
+     "riser": 1,
+     "def": 1,
+     "y": 247,
+     "z": 93
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 70,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard",
+    "at": "front-up",
+    "x": 211,
+    "y": 54,
+    "z": 96
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 21,
+    "y": 46.2
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "fh",
+     "x": 38.4,
+     "y": 220.4,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       38.4,
+       192.6
+      ],
+      "120": [
+       48.4,
+       202.6
+      ]
+     },
+     "back": 1,
+     "cz": 24.9,
+     "own": {
+      "120": {
+       "y": 230.4
+      }
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × Aspect 14 PWM (side)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the perforated side panel.",
+    "The graphics card stands in a chamber of its own over the motherboard, on the included PCIe 4.0 riser.",
+    "With the two side fans in, graphics cards can be up to 57 mm thick. Without them the maker allows 82 mm.",
+    "SFX or SFX-L power supply up to 130 mm long.",
+    "The maker also allows three 80 mm fans under the roof, and a radiator on the side if the graphics card is under 25 mm thick or under 175 mm long. This list does not offer those yet."
+   ],
+   "src": [
+    "Fractal Design product page and manual",
+    "https://www.fractal-design.com/products/cases/ridge/ridge/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9e8"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos and manual drawings"
+   },
+   "tz": 12.3,
+   "ft": 20,
+   "rx": 18.5
+  }
  }
 ]

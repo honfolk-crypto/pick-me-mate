@@ -88,11 +88,11 @@ export interface Zone {
   th?: Record<string, number>;
   /** Tallest memory (mm) that clears a radiator of this length here, keyed by radiator length, where the maker says. */
   rh?: Record<string, number>;
-  /** Where each fan of a size starts (mm below the case top) where an upright row's sizes don't all start at y, or it has gaps between its fans (Lancool 217: 170 mm). */
+  /** Where each fan of a size starts (mm below the case top) where an upright row's sizes don't all start at y, or it has gaps between its fans (Lancool 217: 170 mm). On a level face-on row: mm from the back (Ridge). */
   at?: Record<string, number[]>;
   /** Fans turned 45 degrees across the front corner, away from the glass (H6 Flow): their centre line, mm from the rear and from the far side panel. */
   turn?: { x: number; z: number };
-  /** Centre of an edge position across the case (mm from the far side panel), where measured. Left out: mid-chamber. */
+  /** Centre of an edge position across the case (mm from the far side panel), where measured. Left out: mid-chamber. With `back`: the middle of a 25 mm fan there, where its bracket stands in from the panel (Ridge). */
   cz?: number;
   /** The same for 140 mm fans, where their screws share one side's slots with 120 mm fans, so their row sits 10 mm over. */
   cz140?: number;
@@ -100,9 +100,9 @@ export interface Zone {
   czRad?: number;
   /**
    * Fans of a size that sit in a place of their own (Torrent: its 180 mm ones, 38 mm thick, stand ahead of the bracket for
-   * smaller ones): mm from the back for an edge-on position, thickness, and middle across the case where not `cz`.
+   * smaller ones): mm from the back for an edge-on position, thickness, and middle across the case where not `cz`. `y` is for a level face-on row whose sizes share their middle (Ridge).
    */
-  own?: Record<string, { x?: number; t?: number; cz?: number }>;
+  own?: Record<string, { x?: number; y?: number; t?: number; cz?: number }>;
   /** 1 where the front fans stand ahead of the steel frame they are screwed to, under the front panel (Retro 360); or the top fans stand on a shelf that runs over the motherboard tray (H2 Flow). */
   outer?: 1;
   /** 1 for a top position over the chamber behind the tray, which stops short below it (O11 Vision-M). */

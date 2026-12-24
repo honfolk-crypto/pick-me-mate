@@ -1,4 +1,4 @@
-import { caseFloor, effectiveGpuMount, GPU_REAR_X, hasShroud, gpuLimit, gpuMountSpec, gpuThickness, type CaseSpecs, type CoolSpecs, type GpuMountKind, type GpuSpecs, type Part, RISER_GAP_MM, shroudTop } from '@pcbuilder/shared';
+import { caseFloor, effectiveGpuMount, GPU_REAR_X, hasShroud, gpuLimit, gpuMountSpec, gpuThickness, type CaseSpecs, type CoolSpecs, type GpuMountKind, type GpuSpecs, type Part, RISER_GAP_MM, shroudTop, trayDepth } from '@pcbuilder/shared';
 
 /** Where the graphics card sits, in case mm (x rear to front, y top to bottom), as seen through the glass. */
 export interface GpuPlace {
@@ -18,6 +18,9 @@ export interface GpuPlace {
 
 /** Card height across the slot: the maker's figure, or typically about 125 mm, 140 mm for long cards. */
 export const gpuCardHeight = (g: Part<GpuSpecs>) => g.specs.h ?? (g.specs.l >= 300 ? 140 : 125);
+
+/** Whether the graphics card has a chamber of its own behind the motherboard tray (rather than over the board, as in the Ridge). */
+export const cardBehind = (C: CaseSpecs) => !!C.gm?.some((m) => m.far && (m.z ?? 0) <= trayDepth(C));
 
 /**
  * Place the card. flatY is the top of the card when it plugs into the board (just above the x16 slot line).
