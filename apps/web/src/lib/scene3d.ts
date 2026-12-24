@@ -693,6 +693,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // supply sits back against the tray to let it pass; otherwise it stands against the glass side.
       const z0 = vCard ? trayZ + 2 : W - t - 4 - l;
       box(D - 9 - ph, D - 9, C.psu.y ?? PSU_UP_Y, (C.psu.y ?? PSU_UP_Y) + pw, z0, z0 + l, psuMat);
+    } else if (C.psu.at === 'end') {
+      // At the far end from the board's ports, its length running out from behind the tray (Tower 300).
+      placePsu([0, 0, 1], [-1, 0, 0], P(C.psu.x1 ?? D - 9, C.psu.y ?? 60, C.psu.z ?? 10));
     } else if (C.psu.at === 'edge') {
       const [, , z1, y1] = psuEdge(atx ? 86 : 64, atx ? 150 : 125);
       placePsu([1, 0, 0], [0, 0, -1], P(2 + rx, y1, z1));
@@ -839,7 +842,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       look,
       shellSize,
       caseLayout(),
-      { white, colour: colour[0], side: sidePanel, open: !!opt.panelOff, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, light: () => glow('#ff2d95', 'rainbow') },
+      { white, colour: colour[0], side: sidePanel, open: !!opt.panelOff, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, card: s.gpu?.specs.l, light: () => glow('#ff2d95', 'rainbow') },
       caseMats(),
       reg,
       // Where the fans there now have a place of their own, the bracket for the other sizes is out.

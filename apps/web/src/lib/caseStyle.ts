@@ -15,6 +15,8 @@ export interface CaseOptions {
   fans: (zone: string) => boolean;
   /** Where the liquid cooler's radiator is mounted (a fan position's id). */
   rad: string | null;
+  /** Length of the graphics card fitted, for a cover that has to come out for a long one (Tower 300). */
+  card?: number;
   /** Built-in lighting, made only where the case has it. */
   light: () => THREE.Material;
 }

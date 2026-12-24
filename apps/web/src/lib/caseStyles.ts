@@ -19,6 +19,7 @@ import { Q58 } from './caseQ58';
 import { bentSlots, Y70, Y70_TOUCH } from './caseY70';
 import { TERRA } from './caseTerra';
 import { MOOD } from './caseMood';
+import { TOWER_300 } from './caseTower';
 import { VIEW_380 } from './caseView380';
 import { VIEW_390_AIR, VIEW_390_TG } from './caseView390';
 import { VISION_M, VISION_M_DIGITAL } from './caseVisionM';
@@ -2826,6 +2827,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   // depth, which counts the cover over the slots' screws.
   'view-380': VIEW_380,
   mood: MOOD,
+  'tower-300': TOWER_300,
   'view-390-air': VIEW_390_AIR,
   'view-390-tg': VIEW_390_TG,
 
@@ -3111,7 +3113,7 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   if (s.feet) feet(k, s.feet);
   s.inside?.(k, L, o);
   k.asBuilt = true;
-  drawRails(k, k.rails, { x: [size.rx + 3, size.D - 3], y: [3, size.floor - 1], z: [3, size.W - 3] }, s.cut);
+  drawRails(k, k.rails, size.over && size.built ? { x: [3, size.built.D - 3], y: [3, size.built.H - 3], z: [3, size.built.W - 3] } : { x: [size.rx + 3, size.D - 3], y: [3, size.floor - 1], z: [3, size.W - 3] }, s.cut);
   k.flush();
   return { body: k.group, shroud: cover, lid };
 }

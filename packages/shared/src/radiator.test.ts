@@ -80,7 +80,8 @@ describe('radiator against the wall, fans on its inner side', () => {
 
 describe('fan positions match the real cases', () => {
   it('has no edge-on front fan position behind a glass front', () => {
-    const bad = cases.filter((c) => c.specs.look?.fr === 'glass').flatMap((c) => c.specs.zones.filter((z) => z.ax === 'v' && z.inw[0] < 0).map((z) => `${c.slug}:${z.id}`));
+    // Where the motherboard stands on its end, the far end from its ports isn't the front (Tower 300: the cover over the power supply).
+    const bad = cases.filter((c) => c.specs.look?.fr === 'glass' && !c.specs.stand).flatMap((c) => c.specs.zones.filter((z) => z.ax === 'v' && z.inw[0] < 0).map((z) => `${c.slug}:${z.id}`));
     expect(bad).toEqual([]);
   });
   it('puts side-panel positions behind the tray, beside the board, or on a mesh panel only', () => {

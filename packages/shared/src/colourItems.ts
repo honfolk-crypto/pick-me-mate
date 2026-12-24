@@ -105,6 +105,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-hyte-y70': { c: ['Black', 'Snow White', 'Taro Milk', 'Strawberry Milk', 'Blueberry Milk'] },
   'case-thermaltake-view-380-tg-argb': { c: ['Black', 'Snow'] },
   'case-fractal-design-mood': { c: ['Black', 'Light Gray'] },
+  'case-thermaltake-the-tower-300': { c: ['Black', 'Snow', 'Turquoise', 'Bumblebee', 'Hydrangea Blue', 'Matcha Green', 'Racing Green', 'Bubble Pink'] },
   'case-thermaltake-view-390-air': { c: ['Black', 'Snow', 'Future Dusk'] },
   'case-thermaltake-view-390-tg': { c: ['Black', 'Snow'] },
   'case-hyte-y70-touch-infinite': { c: ['Pitch Black', 'Snow White', 'Panda', 'Black Cherry'] },

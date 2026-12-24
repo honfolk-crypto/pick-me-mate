@@ -19,6 +19,7 @@ import { TORRENT_TRAY } from './caseTorrent';
 import { TORRENT_COMPACT_TRAY } from './caseTorrentCompact';
 import { VISION_M_TRAY } from './caseVisionM';
 import { MOOD_TRAY } from './caseMood';
+import { TOWER_300_TRAY } from './caseTower';
 import { VIEW_380_TRAY } from './caseView380';
 import { VIEW_390_TRAY } from './caseView390';
 
@@ -1030,6 +1031,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   // From the scale side views in Thermaltake's manual, both sides of the bare tray.
   'view-380': VIEW_380_TRAY,
   mood: MOOD_TRAY,
+  'tower-300': TOWER_300_TRAY,
   'view-390-air': VIEW_390_TRAY,
   'view-390-tg': VIEW_390_TRAY,
   'view-270': {

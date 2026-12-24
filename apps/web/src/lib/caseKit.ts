@@ -322,7 +322,7 @@ export class CaseKit {
   readonly over: THREE.Matrix4 | null;
   private readonly back: THREE.Matrix4 | null;
   /** The size the way the motherboard reads, where that is not the case's own (CaseSpecs.stand). */
-  private readonly built: { D: number; H: number; W: number; rx: number };
+  readonly built: { D: number; H: number; W: number; rx: number };
   asBuilt = false;
   private bins = new Map<THREE.Material, THREE.BufferGeometry[]>();
   private meshMats = new Map<string, THREE.MeshStandardMaterial>();
@@ -609,6 +609,38 @@ export class CaseKit {
     g.setIndex(ix);
     g.computeVertexNormals();
     this.put(new THREE.Matrix4(), g, bent ? this.perforated(bent.pat, m) : m);
+  }
+
+  /** A flat sheet with real cut-outs and no thickness, seen from both sides: for panels with hundreds of slots. */
+  slotted(f: Face, o: Rect | [number, number][], d: number, m: THREE.Material, holes: Hole[], rad = 0) {
+    const g = cut([o, rad, holes, 'sheet'], () => new THREE.ShapeGeometry(this.shape(o, rad, holes), 3));
+    g.translate(0, 0, d);
+    const back = new THREE.BufferGeometry().copy(g);
+    turnTriangles(back);
+    const n = back.attributes.normal as THREE.BufferAttribute;
+    for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i));
+    this.put(f, g, m);
+    this.put(f, back, m);
+  }
+
+  /** A block between two outlines of the same number of points, one at depth d0 and one at d1, with an end on each. */
+  loft(f: Face, a: [number, number][], b: [number, number][], d0: number, d1: number, m: THREE.Material) {
+    const area = a.reduce((n, [x, y], i) => n + x * a[(i + 1) % a.length]![1] - a[(i + 1) % a.length]![0] * y, 0);
+    // Counter-clockwise as seen from outside, with v turned up.
+    const [p, q] = (area < 0 ? [a, b] : [[...a].reverse(), [...b].reverse()]).map((o) => o.map(([x, y]) => new THREE.Vector2(x, -y))) as [THREE.Vector2[], THREE.Vector2[]];
+    const pos: number[] = [];
+    p.forEach((p0, i) => {
+      const j = (i + 1) % p.length;
+      const [p1, q0, q1] = [p[j]!, q[i]!, q[j]!];
+      pos.push(p0.x, p0.y, d0, p1.x, p1.y, d0, q1.x, q1.y, d1, p0.x, p0.y, d0, q1.x, q1.y, d1, q0.x, q0.y, d1);
+    });
+    for (const [o, d, up] of [[p, d0, false], [q, d1, true]] as const)
+      for (const t of THREE.ShapeUtils.triangulateShape(o, [])) for (const i of up ? t : [...t].reverse()) pos.push(o[i!]!.x, o[i!]!.y, d);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(new Array((pos.length / 3) * 2).fill(0), 2));
+    g.computeVertexNormals();
+    this.put(f, g, m);
   }
 
   /** A round piece standing on a side: a button, a socket, a foot. */

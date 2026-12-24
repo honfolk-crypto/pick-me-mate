@@ -105,7 +105,7 @@ function trimmed([a, b, c, d]: Rect, past: (p: [number, number]) => number): Rec
 
 /** Steel rails for the slots no plate of the case has, one along each side of the row. */
 export function drawRails(k: CaseKit, slots: RailSlot[], lim: { x: [number, number]; y: [number, number]; z: [number, number] }, cut?: [number, number]) {
-  const { D, H, W } = k;
+  const { D, H, W } = k.built;
   // One rail along a side with no slots at all; just an ear round each missing one where a plate has some of them.
   const side = (s: RailSlot) => `${s.zone}:${s.line.split(':')[2]}`;
   const some = new Set(slots.filter((s) => s.cut).map(side));

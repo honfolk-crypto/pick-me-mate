@@ -68,6 +68,8 @@ export function withTabs([a, b, c, d]: Rect, screws: [number, number][]): [numbe
 }
 
 export interface BackSpec {
+  /** 1 where the card's slots are on a bracket of their own: nothing round the board's ports, and the fans that way are screwed on elsewhere (Tower 300). */
+  bare?: 1;
   slots: number;
   /** The fan vent's pattern, and its outline when it isn't the fan's circle. */
   vent: Pattern;
@@ -121,7 +123,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   // overlapping holes is drawn with neither.
   const ioEnd = slotV(0) - 13;
   const io: Rect = [L.boardZ - 3, ioEnd - 158.75, L.boardZ + 41.5, ioEnd];
-  holes.push({ r: io });
+  if (!s.bare) holes.push({ r: io });
   const z0 = L.boardZ + 2;
   const z1 = Math.min(W - 14, L.boardZ + (s.slotW ?? 108) + 2);
   const block: Rect = [z0, slotV(0) - 10.5, z1, slotV(s.slots - 1) + 10.5];
@@ -134,7 +136,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
       else holes.push({ c: [z, y], rad: 1.9 });
     }
   }
-  if (L.rear) {
+  if (L.rear && !s.bare) {
     // Never into the I/O opening or past the panel's edge.
     const { y, z, size } = L.rear;
     const r = Math.min(size / 2 - 3, W - 7 - z);

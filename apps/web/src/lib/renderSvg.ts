@@ -251,6 +251,11 @@ export function renderScene(s: SceneInput): string {
     const pw = W && W.specs.ff !== 'ATX' ? 125 : 150;
     h += `<rect x="${D - 9 - 86}" y="${C.psu.y ?? PSU_UP_Y}" width="86" height="150" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) h += `<rect x="${D - 9 - pH}" y="${C.psu.y ?? PSU_UP_Y}" width="${pH}" height="${pw}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${D - 9 - pH + 6}" y="${(C.psu.y ?? PSU_UP_Y) + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+  } else if (C.psu.at === 'end') {
+    // Seen from the end it plugs its cables in, at the far end from the board's ports (Tower 300).
+    const [x1, y] = [C.psu.x1 ?? D - 9, C.psu.y ?? 60];
+    h += `<rect x="${x1 - 86}" y="${y}" width="86" height="150" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${x1 - pH}" y="${y}" width="${pH}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x1 - pH + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
   } else if (C.psu.at === 'edge') {
     // On its edge at the back, under the motherboard (H2 Flow).
     const y = C.psu.y ?? B - 134;
