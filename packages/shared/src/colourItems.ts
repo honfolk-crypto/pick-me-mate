@@ -201,6 +201,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-msi-mag-pano-110r-pz': { c: ['Black', 'White'] },
   'case-msi-mag-pano-100r-pz': { c: ['Black', 'White'] },
   'case-msi-mag-pano-m110r': { c: ['Black', 'White'] },
+  'case-msi-mag-pano-m100r-pz': { c: ['Black', 'White'] },
   'case-antec-p20c': { c: ['Black', 'White'] },
   'case-antec-flux': { c: ['Black', 'White'] },
   'case-antec-flux-pro': { c: ['Black', 'White'] },

@@ -80360,5 +80360,370 @@
     "side"
    ]
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-msi-mag-pano-m100r-pz",
+  "name": "MAG PANO M100R PZ Black",
+  "brand": "MSI",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.msi.com/PC-Case/MAG-PANO-M100R-PZ",
+  "specs": {
+   "D": 482,
+   "W": 235,
+   "H": 450,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 390,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 110
+   },
+   "lay": "std",
+   "bd": {
+    "x": 23,
+    "y": 71
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 299,
+     "y": 53,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "cz": 16,
+     "at": {
+      "120": [
+       53.5,
+       174.2,
+       294.9
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 34,
+     "y": 36,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       70,
+       212
+      ]
+     },
+     "cz": 153
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 10,
+     "y": 97,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 156
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU cover)",
+     "ax": "h",
+     "x": 28,
+     "y": 305.5,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 125
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 8,
+   "tz": 32.5,
+   "ft": 21,
+   "sh": 331,
+   "sx": 290,
+   "inc": "3 × 120 mm ARGB reverse-blade at the side and 1 × 120 mm ARGB at the rear",
+   "src": [
+    "MSI datasheet",
+    "https://storage-asset.msi.com/datasheet/pcc/au/MAG-PANO-M100R-PZ.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "rs": [
+    "side"
+   ],
+   "notes": [
+    "Takes Micro-ATX and Mini-ITX boards, with their connectors on the back or the front.",
+    "The size is measured from photos and counts the feet, the roof's ridge and the point of the front. MSI lists 440 × 235 × 405 mm."
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-msi-mag-pano-m100r-pz-white",
+  "name": "MAG PANO M100R PZ White",
+  "brand": "MSI",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.msi.com/PC-Case/MAG-PANO-M100R-PZ-WHITE",
+  "specs": {
+   "D": 482,
+   "W": 235,
+   "H": 450,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 390,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 110
+   },
+   "lay": "std",
+   "bd": {
+    "x": 23,
+    "y": 71
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 299,
+     "y": 53,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "cz": 16,
+     "at": {
+      "120": [
+       53.5,
+       174.2,
+       294.9
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 34,
+     "y": 36,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       70,
+       212
+      ]
+     },
+     "cz": 153
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 10,
+     "y": 97,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 156
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU cover)",
+     "ax": "h",
+     "x": 28,
+     "y": 305.5,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 125
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 8,
+   "tz": 32.5,
+   "ft": 21,
+   "sh": 331,
+   "sx": 290,
+   "inc": "3 × 120 mm ARGB reverse-blade at the side and 1 × 120 mm ARGB at the rear",
+   "src": [
+    "MSI datasheet",
+    "https://storage-asset.msi.com/datasheet/pcc/au/MAG-PANO-M100R-PZ.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eceded"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "rs": [
+    "side"
+   ],
+   "notes": [
+    "Takes Micro-ATX and Mini-ITX boards, with their connectors on the back or the front.",
+    "The size is measured from photos and counts the feet, the roof's ridge and the point of the front. MSI lists 440 × 235 × 405 mm."
+   ]
+  }
  }
 ]

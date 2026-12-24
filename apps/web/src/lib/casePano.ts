@@ -776,3 +776,214 @@ export const PANO_M110R: CaseStyle = {
     for (const [z, y] of [[31, 90], [31, 190], [55, 9], [170, 9], [31, 321], [124, 322], [208, 321], [33, 420], [208, 420]] as Pt[]) screw(k, 'back', z, y, 0, 1.9);
   },
 };
+
+/**
+ * The PANO M100R: the back panel; the front corners and the point where the two front panes meet; the roof's edge along
+ * both sides and its ridge, from the far side; the underside of the body.
+ */
+const B4 = 8;
+const EDGE4 = 449;
+const TIP4: Pt = [482, 49];
+const EAVE4 = 24;
+const RIDGE4 = 46;
+const F4 = 429;
+const STEP4 = 298.4;
+const HOLES: Pattern = { k: 'round', p: 5.9, open: 0.42 };
+
+export const PANOM100_TRAY: TrayDetails = {
+  open: [],
+  cuts: [
+    { r: [57.4, 53, 111.4, 86], rad: 4 },
+    { r: [135.6, 53, 180.2, 86], rad: 4 },
+    { r: [190.7, 53, 242, 86], rad: 4 },
+    { r: [244.8, 86.6, 268.6, 222.4], rad: 4 },
+    { pts: [[246, 241], [268.6, 241], [268.6, 316], [195.6, 316], [195.6, 299.4], [240, 299.4], [246, 293]] },
+    { r: [36.7, 301, 183.7, 317], rad: 3 },
+    { r: [40.2, 272, 56.3, 285.4], rad: 3 },
+    { r: [272.8, 117, 294, 187], rad: 4 },
+    { r: [272.8, 241, 294, 290], rad: 4 },
+  ],
+  tiesV: [[229, 99.6, 18], [229, 205, 18], [229, 279.6, 18], [279, 99.6, 18], [279, 205, 18], [279, 309, 18]],
+  tiesU: [[262, 54.6, 18]],
+  screws: [[123.4, 83], [139.4, 122.6], [140.4, 198], [116, 289], [145.6, 289]],
+  taps: [[51, 327], [145.5, 327], [270.5, 326], [258.8, 76.6]],
+};
+
+export const PANO_M100R: CaseStyle = {
+  front1: 424,
+  trayEnd: STEP4,
+  paleFilter: 1,
+  back: {
+    slots: 5,
+    vent: HOLES,
+    ventPts: [[116, 77.5], [199, 77.5], [199, 115], [220, 115], [220, 176.5], [199, 176.5], [199, 215], [116, 215], [116, 176.5], [91, 176.5], [91, 115], [116, 115]],
+    covers: { k: 'dots', p: 4.4, open: 0.36 },
+    slotW: 95,
+    areas: [{ r: [155, 230.5, 217, 329.5], p: HOLES }],
+    cuts: [102, 211].flatMap((z) => [[80, 109], [181, 212]].flatMap(([a, b]) => [z - 5, z + 5].map((x): Hole => ({ r: [x - 1.9, a!, x + 1.9, b!], rad: 1.8 })))),
+    screws: [],
+    from: EAVE4 + 6,
+  },
+  tray: { outline: [[B4 + 3, 34], [STEP4, 34], [STEP4, F4 - 2], [B4 + 3, F4 - 2]] },
+  shroud: {
+    top: [
+      { r: [16, 44, 44, 68], p: HOLES },
+      { r: [48, 48, 112, 63], rad: 3 },
+      { r: [119, 44, 180, 68], p: HOLES },
+      { r: [185, 48, 250, 63], rad: 3 },
+      { r: [256, 44, 285, 68], p: HOLES },
+      { r: [16, 68, 285, 166], p: HOLES },
+      { r: [16, 168, 190, 203], p: HOLES },
+      { r: [198, 174, 258, 193], rad: 4 },
+      { r: [265, 168, 285, 203], p: HOLES },
+    ],
+    side: [],
+    end: 1,
+    edge: 10,
+    bevel: [8, 14],
+  },
+  front(k, _L, o) {
+    const { W, m } = k;
+    const frit = o.white ? m.shell : m.frit;
+    // As on the PANO 100R: a narrow pane across the corner, a wide one falling away to the far side.
+    const cut = k.corner([EDGE4, 0], TIP4);
+    const wide = k.corner(TIP4, [EDGE4, W]);
+    const [a, b] = [Math.hypot(TIP4[0] - EDGE4, TIP4[1]), Math.hypot(TIP4[0] - EDGE4, W - TIP4[1])];
+    const apex = (EAVE4 * (W - TIP4[1] - RIDGE4)) / (W - RIDGE4);
+    const top = (b * (W - TIP4[1] - RIDGE4)) / (W - TIP4[1]);
+    k.plate(cut, [[0, EAVE4], [a, apex], [a, apex + 5], [0, EAVE4 + 5]], -4, 0, m.shell);
+    k.plate(wide, [[0, apex], [top, 0], [b, EAVE4], [b, EAVE4 + 5], [top, 5], [0, apex + 5]], -4, 0, m.shell);
+    const p1: Pt[] = [[0.4, EAVE4 + 5.4], [a - 0.4, apex + 5.4], [a - 0.4, F4 - 0.4], [0.4, F4 - 0.4]];
+    const p2: Pt[] = [[0.4, apex + 5.4], [top, 5.5], [b - 0.4, EAVE4 + 5.4], [b - 0.4, F4 - 0.4], [0.4, F4 - 0.4]];
+    k.plate(cut, p1, -4.4, -0.4, m.glass);
+    k.plate(wide, p2, -4.4, -0.4, m.glass);
+    k.plate(cut, p1, -4.9, -4.5, frit, [{ pts: [[1.2, 47], [a - 1.2, 43], [a - 1.2, 404], [1.2, 407]] }]);
+    k.plate(wide, p2, -4.9, -4.5, frit, [{ pts: [[1.2, 43], [120, 33], [154, 46], [154, 407], [1.2, 404]] }]);
+    // Inside: the panel from the wide pane back to the side fans, and the deck behind the glass.
+    k.plate(k.corner([434, W - 62], [443, W - 20]), [0, 36, 42, 412], -1.4, 0, m.inner);
+    k.plate('bottom', [[426, 20], [450, 20], [474, W - 52], [446, W - 8], [426, W - 8]], 412 - k.floor, 413.4 - k.floor, m.inner);
+  },
+  top(k, _L, o) {
+    const { W, m } = k;
+    const far = roofSlope(k, [EAVE4, 0], [0, RIDGE4]);
+    const near = roofSlope(k, [0, RIDGE4], [EAVE4, W]);
+    const [lf, ln] = [Math.hypot(EAVE4, RIDGE4), Math.hypot(EAVE4, W - RIDGE4)];
+    const tip = (ln * (W - TIP4[1] - RIDGE4)) / (W - RIDGE4);
+    const x = TIP4[0] - ((TIP4[0] - EDGE4) * (W - TIP4[1] - RIDGE4)) / (W - TIP4[1]);
+    k.plate(far, [[B4 - 1, 0], [EDGE4, 0], [x, lf], [B4 - 1, lf]], -2.4, 0, m.shell);
+    // Thirty rows of short slots, each a little further forward than the one before, then turning back near the glass.
+    const slots: Hole[] = [];
+    for (let i = 0; i < 30; i++) {
+      const start = i < 25 ? 404 + i * 0.9 : 425.6 - (i - 24) * 3.03;
+      const v = 7.6 + i * 5.41;
+      const s = i < 24 ? 0.3 : -0.8;
+      for (let j = 0; j < 22; j++) {
+        const u = start - j * 17.5;
+        slots.push({ pts: [[u - 14.4 - s, v - 1], [u - s, v - 1], [u + s, v + 1], [u - 14.4 + s, v + 1]] });
+      }
+    }
+    k.plate(near, [[B4 - 1, 0], [x, 0], [TIP4[0], tip], [EDGE4, ln], [B4 - 1, ln]], -2.4, 0, m.shell, slots);
+    k.mesh(near, [18, 4, 428, 170], -2.8, { k: 'square', p: 1.6, open: 0.4 }, [], 0, o.white ? m.shell : m.dark);
+    for (const s of ['side', 'far'] as const) k.box(s, on(k, s, [B4 - 1, EAVE4 + 0.2, EDGE4, EAVE4 + 5]), -4, 0, m.shell);
+    // The flange at the back with a grip and two thumbscrews.
+    k.plate('back', [[0.5, EAVE4], [RIDGE4, 0.6], [W - 0.5, EAVE4], [W - 0.5, 30], [217, 30], [217, 45.5], [21, 45.5], [21, 30], [0.5, 30]], -1, 1, m.shell);
+    k.taper('back', [80, 21.5, 160, 45], [85, 24, 155, 45], 1, 6, m.shell);
+    for (const z of [34, 207]) thumb(k, 'back', z, 32, 9);
+    // The steel under it: three large openings and the slots the fans or a radiator screw to.
+    const cuts: Hole[] = [0, 1, 2].map((i): Hole => ({ r: [44 + i * 124, 112, 160 + i * 124, 196], rad: 4 }));
+    for (const v of [92, 101, 205, 214]) for (let u = 30; u < 420; u += 48) cuts.push({ r: [u, v - 1.8, u + 38, v + 1.8], rad: 1.7 });
+    k.plate('top', [B4 + 1, 84, EDGE4 - 14, W - 5], -34.6, -33.4, m.inner, cuts, 1);
+    for (const q of k.rails) if (q.zone === 'top') q.cut = 1;
+  },
+  bottom(k) {
+    const { W, m } = k;
+    const d = F4 - k.floor;
+    // The floor in round holes, with pressed pads and tabs for the two fans or a drive, over a filter in a frame of bars.
+    const f: Rect = [28, 38, 406, 199];
+    const pads: Hole[] = [];
+    for (const u of [32, 134]) for (const z of [45, 176]) pads.push({ r: [u, z, u + 28, z + 14], rad: 7 });
+    k.plate('bottom', [[B4, 1], [EDGE4 - 1, 1], [TIP4[0] - 3, W - TIP4[1]], [EDGE4 - 1, W - 1], [B4, W - 1]], d - 1.6, d, m.shell, [{ r: f, rad: 5 }]);
+    k.mesh('bottom', f, d - 0.8, HOLES, [], 5);
+    for (const q of pads) if ('r' in q) k.box('bottom', q.r!, d - 1.2, d - 0.2, m.shell);
+    const [x0, z0, x1, z1] = [20, 30, 410, 203];
+    k.plate('bottom', [x0, z0, x1, z1], d, d + 2, m.shell, [{ r: [x0 + 5, z0 + 5, x1 - 5, z1 - 5], rad: 2 }], 3);
+    k.mesh('bottom', [x0 + 5, z0 + 5, x1 - 5, z1 - 5], d + 0.6, { k: 'square', p: 1.6, open: 0.5 }, [], 2);
+    const rows = 7;
+    const h = (z1 - z0 - 10) / rows;
+    for (let i = 1; i < rows; i++) k.box('bottom', [x0 + 5, z0 + 5 + i * h - 1, x1 - 5, z0 + 5 + i * h + 1], d + 0.8, d + 2, m.shell);
+    for (const u of [54, 81, 166, 256, 341, 372]) k.box('bottom', [u - 1, z0 + 5, u + 1, z1 - 5], d + 0.8, d + 1.9, m.shell);
+    for (let i = 0; i < rows; i++) for (const u of [104, 194, 284]) {
+      const at = u + (i % 2 ? 36 : 0) + ((i * 7) % 11);
+      k.box('bottom', [at - 1, z0 + 5 + i * h, at + 1, z0 + 5 + (i + 1) * h], d + 0.8, d + 1.8, m.shell);
+    }
+    // The front foot runs round the front and further back on the main side, where the ports are; two short feet behind.
+    k.loft('bottom', [[314, 1], [EDGE4 - 1, 1], [TIP4[0] - 1, W - TIP4[1]], [EDGE4 - 1, W - 1], [247, W - 1], [247, W - 30], [412, W - 30], [418, 30], [314, 28]],
+      [[330, 5], [436, 5], [468, W - TIP4[1] - 3], [436, W - 6], [262, W - 6], [262, W - 29], [412, W - 31], [418, 29], [330, 26]], d, d + 19, m.shell);
+    for (const [a, b] of [[1, 34], [W - 34, W - 1]] as const) k.taper('bottom', [13, a, 100, b], [26, a + 4, 88, b - 2], d, d + 19, m.shell);
+    for (const r of [[29, 7, 85, 29], [29, W - 29, 85, W - 7], [364, 6, 420, 24], [364, W - 40, 420, W - 18]] as Rect[]) k.box('bottom', r, d + 19, d + 20, m.rubber);
+  },
+  sides(k, _L, o) {
+    const { m } = k;
+    const frit = o.white ? m.shell : m.frit;
+    const top = EAVE4 + 5.4;
+    if (!o.open) {
+      const pane: Rect = [B4 + 1, top, EDGE4 - 0.4, F4 - 0.4];
+      k.plate('side', pane, -4.4, -0.4, m.glass, [], 0.8);
+      k.plate('side', pane, -4.9, -4.5, frit, [{ r: [31, 52.7, EDGE4 - 1.2, 403.7] }], 0.8);
+    }
+    // The steel frame round the opening, with the glass's clips along its top.
+    k.plate('side', [B4 + 1, top, EDGE4 - 4, F4 - 1], -8, -6.8, m.inner, [{ r: [28, 47, EDGE4 - 22, 411], rad: 4 }]);
+    for (const u of [57, 366]) for (const s of [-1, 1]) k.box('side', [u + s * 8 - 3, 33, u + s * 8 + 3, 41], -6.8, -5.4, m.inner);
+    // The ports, in the foot.
+    const foot = k.lean(F4, 0.6, 449, 5.6);
+    const y = 9.4;
+    ports(k, foot, 'u', y, [['c', 305.5], ['usb', 334], ['jack', 361.5]]);
+    for (const [x, s] of [[380.6, 2.6], [403, 5.6]] as const) k.plate(foot, [x - s, y - 2.6, x + s, y + 2.6], 0, 0.5, o.white ? m.shell : m.dark, [], 0.6), line(k, foot, box([x - s, y - 2.6, x + s, y + 2.6]), 0.5, 0.2);
+    k.disc(foot, 403, y, 0.7, 0.5, 0.6, m.dark);
+    const ink = { weight: 600, color: k.shade(o.white ? -0.5 : 1.1) };
+    k.text(foot, 'LED', 380.6, y + 5.6, 2.2, 0.1, ink);
+    k.text(foot, 'POWER', 403, y + 5.6, 2.2, 0.1, ink);
+    // The far panel, in two upright bands of fine holes.
+    const bands: Rect[] = [[20, 45, 150, 416], [299, 45, 430, 416]];
+    k.plate('far', on(k, 'far', [B4 + 1, top, EDGE4 - 0.4, F4 - 0.4]), -1.8, 0, m.shell, bands.map((r): Hole => ({ r: on(k, 'far', r) })), 0.8);
+    for (const r of bands) k.mesh('far', on(k, 'far', r), -0.9, { k: 'round', p: 3.6, open: 0.32 });
+  },
+  inside(k, _L, o) {
+    const { m } = k;
+    // The wall the side fans hang on, just behind the tray.
+    const wall = -30.4;
+    const [cx, ...ys] = [359, 113.5, 234.2, 354.9] as const;
+    const holes: Hole[] = [{ r: [cx - 44, 62, cx + 44, 406], rad: 4 }];
+    for (const x of [cx - 52.5, cx + 52.5]) for (const y of ys) holes.push({ r: [x - 2.2, y - 56, x + 2.2, y - 24], rad: 2.1 }, { r: [x - 2.2, y + 24, x + 2.2, y + 56], rad: 2.1 });
+    k.plate('tray', [STEP4, 34, 426, F4 - 2], wall, wall + 1.2, m.inner, holes, 1);
+    k.box('tray', [STEP4 - 1.2, 34, STEP4, F4 - 2], wall, 0, m.inner);
+    for (const q of k.rails) if (q.zone === 'side' || q.zone === 'bottom') q.cut = 1;
+    // The drive plate behind the tray shows through as two pressed panels, joined by a straight edge.
+    k.plate('tray', [42.3, 91.7, 213.2, 228], 0, 0.8, m.inner, [], 4);
+    for (const p of [
+      [[64.8, 104.7], [191.4, 104.7], [191.4, 157.3], [153, 157.3], [153, 144.3], [111, 144.3], [111, 157.3], [64.8, 157.3]],
+      [[64.8, 173.8], [191.4, 173.8], [191.4, 224.7], [64.8, 224.7]],
+    ] as Pt[][]) line(k, 'tray', p, 0.8, 0.6);
+    const strap = o.white ? k.paint('#c9cbce', { roughness: 0.9 }) : k.paint('#222326', { roughness: 0.9 });
+    for (const y of [100, 206]) k.plate('tray', [245, y - 7, 268, y + 7], -14, -12.6, strap, [], 1);
+    // The cover: MSI's shield on its side, the ribs on its front end and a grommet for the card's cables.
+    shield(k, 'side', 57, 383, 34, -9.9, k.paint(k.shade(o.white ? -0.35 : 0.5)));
+    for (let i = 0; i < 14; i++) k.box('front', [60 + i * 7, 342 + i * 5.6, 190, 343 + i * 5.6], 290 - k.D, 290.8 - k.D, m.inner);
+    const [gu, gz] = [228, 183.5];
+    k.plate('top', [gu - 34, gz - 13, gu + 34, gz + 13], -331, -328.6, m.inner, [{ r: [gu - 28, gz - 8, gu + 28, gz + 8], rad: 3 }], 4);
+    k.box('top', [gu - 29, gz - 9, gu + 29, gz + 9], -332.4, -331.4, m.inner);
+    k.box('top', [gu - 23, gz - 0.4, gu + 23, gz + 0.4], -331.4, -331.2, m.dark);
+    for (const s of [-1, 0, 1]) k.box('top', [gu + s * 20 - 0.4, gz - 6, gu + s * 20 + 0.4, gz + 6], -331.4, -331.2, m.dark);
+    // The back: the badge, folds round the openings, hooks for the far panel and the screws.
+    k.plate('back', [155, 52, 202, 72], 0, 0.6, k.paint('#a9abae', { metalness: 0.8, roughness: 0.4 }), [], 1.5);
+    const steel = k.paint('#4a4c50');
+    magMark(k, 'back', 167, 62, 13, 0.65, steel);
+    k.text('back', 'MAG', 187, 62, 7, 0.7, { weight: 900, color: '#4a4c50' });
+    for (const z of [102, 211]) for (const y of [94.5, 196.5]) line(k, 'back', box([z - 10.5, y - 17, z + 10.5, y + 17]), 0, 0.8);
+    line(k, 'back', [[33, 226], [33, 67], [84, 67], [84, 220]], 0, 0.9, false);
+    line(k, 'back', [[33, 226], [33, 330], [142, 330], [142, 228], [84, 228]], 0, 0.9, false);
+    line(k, 'back', box([32, 343, 199, 428]), 0, 0.9);
+    for (const y of [111, 197, 281, 367]) (k.box('back', [17, y - 8, 19, y + 8], 0, 0.15, m.dark), k.box('back', [19.4, y - 8.5, 22, y + 8.5], 0, 2.4, m.shell));
+    for (const [z, y] of [[89.6, 67], [28, 91.5], [48.7, 337], [187, 337], [24.6, 307], [148, 328.6], [216.6, 401], [87, 219], [117, 224], [150, 224]] as Pt[]) screw(k, 'back', z, y, 0, 1.9);
+  },
+};
