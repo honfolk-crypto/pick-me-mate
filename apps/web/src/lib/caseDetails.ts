@@ -19,6 +19,7 @@ import { TORRENT_TRAY } from './caseTorrent';
 import { TORRENT_COMPACT_TRAY } from './caseTorrentCompact';
 import { VISION_M_TRAY } from './caseVisionM';
 import { MOOD_TRAY } from './caseMood';
+import { NCORE_100_AIR_TRAY, NCORE_100_MAX_TRAY } from './caseNcore100';
 import { TOWER_100_TRAY } from './caseTower100';
 import { TOWER_200_TRAY } from './caseTower200';
 import { TOWER_250_TRAY, TOWER_300_TRAY, TOWER_600_TRAY } from './caseTower';
@@ -1038,6 +1039,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'tower-250': TOWER_250_TRAY,
   'tower-200': TOWER_200_TRAY,
   'tower-100': TOWER_100_TRAY,
+  'ncore-100-air': NCORE_100_AIR_TRAY,
+  'ncore-100-max': NCORE_100_MAX_TRAY,
   'view-390-air': VIEW_390_TRAY,
   'view-390-tg': VIEW_390_TRAY,
   'view-270': {

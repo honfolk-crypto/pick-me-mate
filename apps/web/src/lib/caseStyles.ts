@@ -19,6 +19,7 @@ import { Q58 } from './caseQ58';
 import { bentSlots, Y70, Y70_TOUCH } from './caseY70';
 import { TERRA } from './caseTerra';
 import { MOOD } from './caseMood';
+import { NCORE_100_AIR, NCORE_100_MAX } from './caseNcore100';
 import { TOWER_100 } from './caseTower100';
 import { TOWER_200 } from './caseTower200';
 import { TOWER_250, TOWER_300, TOWER_600 } from './caseTower';
@@ -2834,6 +2835,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'tower-250': TOWER_250,
   'tower-200': TOWER_200,
   'tower-100': TOWER_100,
+  'ncore-100-air': NCORE_100_AIR,
+  'ncore-100-max': NCORE_100_MAX,
   'view-390-air': VIEW_390_AIR,
   'view-390-tg': VIEW_390_TG,
 

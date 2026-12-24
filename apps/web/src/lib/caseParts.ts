@@ -74,6 +74,8 @@ export interface BackSpec {
   /** The fan vent's pattern, and its outline when it isn't the fan's circle. */
   vent: Pattern;
   ventShape?: 'round' | 'square';
+  /** 1 where the fan's opening is one of the `cuts`, with nothing over it (NCORE 100: its outer panel does that). */
+  ventOpen?: 1;
   /** Solid or vented slot covers. */
   covers: Pattern | null;
   /** Width of the covers, where they aren't full height. */
@@ -136,7 +138,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
       else holes.push({ c: [z, y], rad: 1.9 });
     }
   }
-  if (L.rear && !s.bare) {
+  if (L.rear && !s.bare && !s.ventOpen) {
     // Never into the I/O opening or past the panel's edge.
     const { y, z, size } = L.rear;
     const r = Math.min(size / 2 - 3, W - 7 - z);

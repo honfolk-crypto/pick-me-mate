@@ -68296,5 +68296,410 @@
     "ref": "shop and reviewer photos, scaled"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-cooler-master-ncore-100-air",
+  "name": "NCORE 100 AIR Black",
+  "brand": "Cooler Master",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "NR100-KNNN-S00",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/ncore-100-air.html",
+  "specs": {
+   "D": 212,
+   "W": 155,
+   "H": 449,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 336,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "len": 336,
+     "th": 63,
+     "tall": 150,
+     "riser": 1,
+     "def": 1,
+     "x": 31,
+     "y": 400,
+     "z": 66
+    }
+   ],
+   "noFlat": 1,
+   "cc": 48,
+   "psu": {
+    "t": [
+     "SFX"
+    ],
+    "len": 100,
+    "pos": "above the motherboard",
+    "at": "front-up",
+    "x": 46,
+    "y": 52,
+    "z": 150.5
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 7.5,
+    "y": 205
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 39,
+     "y": 10,
+     "w": 122,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 78
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 6,
+     "y": 55,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 75.5
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CS120, 120 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only.",
+    "The graphics card hangs on its end behind the motherboard on the included riser, its ports facing down.",
+    "The motherboard tray has four places. It is drawn in the one with the most room for the card: 63 mm for the card and 48 mm for the cooler. The others give up to 68 mm for the cooler and down to 42.7 mm for the card.",
+    "The frame can be widened by 17 mm (172 mm overall), for cards up to 80 mm thick. Moving the riser gives room for cards up to 356 mm long. Neither is drawn.",
+    "SFX power supplies up to 100 mm long. The power socket is under the back."
+   ],
+   "src": [
+    "Cooler Master product page and build guide",
+    "https://www.coolermaster.com/en-global/products/ncore-100-air.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#24262c"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "bk": "mesh",
+    "ref": "maker's build guide drawings, product pictures and review photos"
+   },
+   "ft": 37,
+   "tz": 85.5,
+   "rx": 4
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-cooler-master-ncore-100-air-white",
+  "name": "NCORE 100 AIR White",
+  "brand": "Cooler Master",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "NR100-WNNN-S00",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/ncore-100-air.html",
+  "specs": {
+   "D": 212,
+   "W": 155,
+   "H": 449,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 336,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "len": 336,
+     "th": 63,
+     "tall": 150,
+     "riser": 1,
+     "def": 1,
+     "x": 31,
+     "y": 400,
+     "z": 66
+    }
+   ],
+   "noFlat": 1,
+   "cc": 48,
+   "psu": {
+    "t": [
+     "SFX"
+    ],
+    "len": 100,
+    "pos": "above the motherboard",
+    "at": "front-up",
+    "x": 46,
+    "y": 52,
+    "z": 150.5
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 7.5,
+    "y": 205
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 39,
+     "y": 10,
+     "w": 122,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 78
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 6,
+     "y": 55,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 75.5
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CS120, 120 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only.",
+    "The graphics card hangs on its end behind the motherboard on the included riser, its ports facing down.",
+    "The motherboard tray has four places. It is drawn in the one with the most room for the card: 63 mm for the card and 48 mm for the cooler. The others give up to 68 mm for the cooler and down to 42.7 mm for the card.",
+    "The frame can be widened by 17 mm (172 mm overall), for cards up to 80 mm thick. Moving the riser gives room for cards up to 356 mm long. Neither is drawn.",
+    "SFX power supplies up to 100 mm long. The power socket is under the back."
+   ],
+   "src": [
+    "Cooler Master product page and build guide",
+    "https://www.coolermaster.com/en-global/products/ncore-100-air.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#a4aab3"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "bk": "mesh",
+    "ref": "maker's build guide drawings, product pictures and review photos"
+   },
+   "ft": 37,
+   "tz": 85.5,
+   "rx": 4
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-cooler-master-ncore-100-max",
+  "name": "NCORE 100 MAX",
+  "brand": "Cooler Master",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "NR100-MNNN85-SL0",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/ncore-100-max.html",
+  "specs": {
+   "D": 212,
+   "W": 155,
+   "H": 481,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 337,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "len": 337,
+     "th": 63,
+     "tall": 150,
+     "riser": 1,
+     "def": 1,
+     "x": 31,
+     "y": 432,
+     "z": 66
+    }
+   ],
+   "noFlat": 1,
+   "cc": 48,
+   "psu": {
+    "t": [
+     "SFX"
+    ],
+    "len": 100,
+    "pos": "above the motherboard",
+    "at": "front-up",
+    "x": 46,
+    "y": 84,
+    "z": 150.5
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 7.5,
+    "y": 237
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 39,
+     "y": 10,
+     "w": 122,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 78
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 6,
+     "y": 87,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 75.5
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm SickleFlow (top, on the radiator, and rear)",
+   "notes": [
+    "Mini-ITX boards only.",
+    "The graphics card hangs on its end behind the motherboard on the included riser, its ports facing down.",
+    "The motherboard tray has four places. It is drawn in the one with the most room for the card: 63 mm for the card and 48 mm for the cooler. The others give up to 68 mm for the cooler and down to 42.7 mm for the card.",
+    "The frame can be widened by 17 mm (172 mm overall), for cards up to 80 mm thick. Moving the riser gives room for cards up to 357 mm long. Neither is drawn.",
+    "SFX power supplies up to 100 mm long. The power socket is under the back.",
+    "Sold with Cooler Master's V SFX Gold 850 W power supply and a 120 mm liquid cooler already fitted. Only the case is drawn: pick those parts yourself to see them."
+   ],
+   "src": [
+    "Cooler Master build guide and KitGuru review",
+    "https://www.kitguru.net/components/cases/james-dawson/cooler-master-ncore-100-max-itx-case-review/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Dark Grey",
+      "#6f6d67"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "bk": "mesh",
+    "ref": "maker's build guide drawings, product pictures and review photos"
+   },
+   "ft": 37,
+   "tz": 85.5,
+   "rx": 4
+  }
  }
 ]

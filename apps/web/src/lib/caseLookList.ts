@@ -7,7 +7,7 @@ export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow'
   | 'lancool-iii' | 'lancool-217' | 'lancool-217-inf' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'torrent' | 'torrent-rgb' | 'torrent-compact' | 'torrent-compact-rgb' | 'torrent-2' | 'torrent-2-ambience' | 'h3-flow' | 'h2-flow' | 'a4-h2o' | 'terra' | 'era-2' | 'ridge' | 'q58' | 'o11-vision-m' | 'o11-vision-m-digital' | 'retro-360' | 'retro-260' | 'flp02' | 'xt-view' | 'xt-view-matrix' | 'frame-4500x' | 'frame-5000d' | 'air-5400' | 'x50' | 'x50-air' | 'north-xl' | 'nv5-mkii' | 'ap201'
   | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x'
   | 'o11-evo-xl' | 'o11-evo-rgb' | 'o11-air-mini'
-  | 'c5' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'view-380' | 'view-390-air' | 'view-390-tg' | 'mood' | 'tower-300' | 'tower-600' | 'tower-250' | 'tower-200' | 'tower-100' | 'pb501' | 'pb501-dx' | 'gt502'
+  | 'c5' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'view-380' | 'view-390-air' | 'view-390-tg' | 'mood' | 'tower-300' | 'tower-600' | 'tower-250' | 'tower-200' | 'tower-100' | 'ncore-100-air' | 'ncore-100-max' | 'pb501' | 'pb501-dx' | 'gt502'
   | 'define-7' | 'define-7-compact' | 'define-7-xl' | 'meshify-2' | 'meshify-2-compact' | 'meshify-3' | 'meshify-3-xl'
   | 'pop-air' | 'pop-mini-air' | 'pop-xl-air' | 'pop-2-air' | 'pop-2-vision' | 'epoch'
   | 'g400a' | 'nv7' | 'evolv-x2' | 'light-base-600' | 'y40' | '6500x' | 'td500-mesh' | 'lancool-205' | 'air-903' | 'king-95' | 'king-65' | 'sky-two' | 'air-100' | 'c8'
@@ -65,6 +65,8 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-thermaltake-the-tower-600': 'tower-600',
   'case-thermaltake-the-tower-250': 'tower-250',
   'case-thermaltake-the-tower-200': 'tower-200',
+  'case-cooler-master-ncore-100-air': 'ncore-100-air',
+  'case-cooler-master-ncore-100-max': 'ncore-100-max',
   'case-thermaltake-the-tower-100': 'tower-100',
   'case-thermaltake-view-390-air': 'view-390-air',
   'case-thermaltake-view-390-tg': 'view-390-tg',

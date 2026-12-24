@@ -107,6 +107,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-fractal-design-mood': { c: ['Black', 'Light Gray'] },
   'case-thermaltake-the-tower-300': { c: ['Black', 'Snow', 'Turquoise', 'Bumblebee', 'Hydrangea Blue', 'Matcha Green', 'Racing Green', 'Bubble Pink', 'Matcha Plum'] },
   'case-thermaltake-the-tower-600': { c: ['Black', 'Snow', 'Matcha Green', 'Hydrangea Blue', 'Racing Green', 'Mint Strawberry', 'Butter Caramel', 'Light-Year Green', 'Future Dusk'] },
+  'case-cooler-master-ncore-100-air': { c: ['Black', 'White'] },
   'case-thermaltake-the-tower-100': { c: ['Black', 'Snow', 'Turquoise', 'Racing Green', 'Metallic Gold'] },
   'case-thermaltake-the-tower-200': { c: ['Black', 'Snow', 'Turquoise', 'Bumblebee', 'Racing Green', 'Matcha Green', 'Bubble Pink'] },
   'case-thermaltake-the-tower-250': { c: ['Black', 'Snow', 'Matcha Green', 'Hydrangea Blue', 'Mint Strawberry', 'Butter Caramel'] },
