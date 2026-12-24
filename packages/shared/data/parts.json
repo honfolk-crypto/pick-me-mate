@@ -71278,5 +71278,865 @@
    "ft": 16,
    "rx": 69.5
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-ch160",
+  "name": "CH160 Black",
+  "brand": "DeepCool",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "R-CH160-BKNGI0-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CH160-Portable-High-Airflow-M-ITX-Case/2024/18115.shtml",
+  "specs": {
+   "D": 336,
+   "W": 200,
+   "H": 283.5,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 305,
+   "cc": 172,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 140,
+    "pos": "front, hanging behind the front panel with its socket up",
+    "at": "front-up",
+    "dn": 1,
+    "y": 40,
+    "x1": 331,
+    "z": 5.6,
+    "away": 1,
+    "sw": 1,
+    "ga": 230
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.1,
+    "y": 40.2
+   },
+   "stock": [],
+   "sv": 1,
+   "inc": "None",
+   "tz": 8.5,
+   "ft": 16.7,
+   "rx": 19,
+   "dr": [
+    322,
+    329.5,
+    47,
+    147,
+    124,
+    193
+   ],
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 306,
+     "y": 35,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 135,
+     "np": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 23,
+     "y": 33.5,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 131,
+     "np": 1,
+     "ch": 53
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "y": 49.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "x": 8,
+     "cz": 127.1
+    }
+   ],
+   "notes": [
+    "Mini-ITX boards only. Height includes the carrying handle.",
+    "Graphics card up to 305 mm long with an SFX power supply or 230 mm with an ATX one, 138 mm tall and 65 mm thick.",
+    "ATX or SFX power supply up to 140 mm long. It hangs at the front, so its lead runs through the case to a hole at the back.",
+    "One place at the front takes a 120 mm fan, a 3.5 inch drive or a 2.5 inch drive. An ATX power supply takes up that room (our reading of the maker's drawings).",
+    "By our drawing, top fans need an SFX power supply and a low CPU cooler (up to 53 mm)."
+   ],
+   "look": {
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "scale drawings in the maker's manual",
+    "col": [
+     [
+      "Black",
+      "#1c1d20"
+     ]
+    ]
+   },
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CH160-Portable-High-Airflow-M-ITX-Case/2024/18115.shtml"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-ch160-white",
+  "name": "CH160 White",
+  "brand": "DeepCool",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "R-CH160-WHNGI0-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CH160-WH-Portable-High-Airflow-M-ITX-Case/2024/18116.shtml",
+  "specs": {
+   "D": 336,
+   "W": 200,
+   "H": 283.5,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 305,
+   "cc": 172,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 140,
+    "pos": "front, hanging behind the front panel with its socket up",
+    "at": "front-up",
+    "dn": 1,
+    "y": 40,
+    "x1": 331,
+    "z": 5.6,
+    "away": 1,
+    "sw": 1,
+    "ga": 230
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.1,
+    "y": 40.2
+   },
+   "stock": [],
+   "sv": 1,
+   "inc": "None",
+   "tz": 8.5,
+   "ft": 16.7,
+   "rx": 19,
+   "dr": [
+    322,
+    329.5,
+    47,
+    147,
+    124,
+    193
+   ],
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 306,
+     "y": 35,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 135,
+     "np": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 23,
+     "y": 33.5,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 131,
+     "np": 1,
+     "ch": 53
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "y": 49.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "x": 8,
+     "cz": 127.1
+    }
+   ],
+   "notes": [
+    "Mini-ITX boards only. Height includes the carrying handle.",
+    "Graphics card up to 305 mm long with an SFX power supply or 230 mm with an ATX one, 138 mm tall and 65 mm thick.",
+    "ATX or SFX power supply up to 140 mm long. It hangs at the front, so its lead runs through the case to a hole at the back.",
+    "One place at the front takes a 120 mm fan, a 3.5 inch drive or a 2.5 inch drive. An ATX power supply takes up that room (our reading of the maker's drawings).",
+    "By our drawing, top fans need an SFX power supply and a low CPU cooler (up to 53 mm)."
+   ],
+   "look": {
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "scale drawings in the maker's manual",
+    "col": [
+     [
+      "White",
+      "#eceded"
+     ]
+    ]
+   },
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CH160-Portable-High-Airflow-M-ITX-Case/2024/18115.shtml"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-ch160-mesh",
+  "name": "CH160 MESH Black",
+  "brand": "DeepCool",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "R-CH160-BKNMI0-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CH160-Mesh-Portable-High-Airflow-mini-ITX-Case/2024/19462.shtml",
+  "specs": {
+   "D": 336,
+   "W": 200,
+   "H": 283.5,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 305,
+   "cc": 172,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 140,
+    "pos": "front, hanging behind the front panel with its socket up",
+    "at": "front-up",
+    "dn": 1,
+    "y": 40,
+    "x1": 331,
+    "z": 5.6,
+    "away": 1,
+    "sw": 1,
+    "ga": 230
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.1,
+    "y": 40.2
+   },
+   "stock": [],
+   "sv": 1,
+   "inc": "None",
+   "tz": 8.5,
+   "ft": 16.7,
+   "rx": 19,
+   "dr": [
+    322,
+    329.5,
+    47,
+    147,
+    124,
+    193
+   ],
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 306,
+     "y": 35,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 135,
+     "np": 1
+    },
+    {
+     "id": "side",
+     "label": "Side (just inside the mesh side panel)",
+     "ax": "fh",
+     "x": 46,
+     "y": 36,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "np": "rad"
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "y": 49.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "x": 8,
+     "cz": 127.1
+    }
+   ],
+   "notes": [
+    "Mini-ITX boards only. Height includes the carrying handle.",
+    "Graphics card up to 305 mm long with an SFX power supply or 230 mm with an ATX one, 138 mm tall and 65 mm thick.",
+    "ATX or SFX power supply up to 140 mm long. It hangs at the front, so its lead runs through the case to a hole at the back.",
+    "One place at the front takes a 120 mm fan, a 3.5 inch drive or a 2.5 inch drive. An ATX power supply takes up that room (our reading of the maker's drawings).",
+    "Two 120 mm fans or a 240 mm radiator go just inside the mesh side panel, so a tall air cooler leaves no room for them. A 240 mm radiator with long end tanks can meet a front or rear fan."
+   ],
+   "look": {
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "scale drawings in the maker's manual",
+    "col": [
+     [
+      "Black",
+      "#1c1d20"
+     ]
+    ]
+   },
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CH160-Mesh-Portable-High-Airflow-mini-ITX-Case/2024/19462.shtml"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-ch160-mesh-white",
+  "name": "CH160 MESH White",
+  "brand": "DeepCool",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "R-CH160-WHNMI0-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CH160-Mesh-WH-Portable-High-Airflow-mini-ITX-Case/2024/19463.shtml",
+  "specs": {
+   "D": 336,
+   "W": 200,
+   "H": 283.5,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 305,
+   "cc": 172,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 140,
+    "pos": "front, hanging behind the front panel with its socket up",
+    "at": "front-up",
+    "dn": 1,
+    "y": 40,
+    "x1": 331,
+    "z": 5.6,
+    "away": 1,
+    "sw": 1,
+    "ga": 230
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.1,
+    "y": 40.2
+   },
+   "stock": [],
+   "sv": 1,
+   "inc": "None",
+   "tz": 8.5,
+   "ft": 16.7,
+   "rx": 19,
+   "dr": [
+    322,
+    329.5,
+    47,
+    147,
+    124,
+    193
+   ],
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 306,
+     "y": 35,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 135,
+     "np": 1
+    },
+    {
+     "id": "side",
+     "label": "Side (just inside the mesh side panel)",
+     "ax": "fh",
+     "x": 46,
+     "y": 36,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "np": "rad"
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "y": 49.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "x": 8,
+     "cz": 127.1
+    }
+   ],
+   "notes": [
+    "Mini-ITX boards only. Height includes the carrying handle.",
+    "Graphics card up to 305 mm long with an SFX power supply or 230 mm with an ATX one, 138 mm tall and 65 mm thick.",
+    "ATX or SFX power supply up to 140 mm long. It hangs at the front, so its lead runs through the case to a hole at the back.",
+    "One place at the front takes a 120 mm fan, a 3.5 inch drive or a 2.5 inch drive. An ATX power supply takes up that room (our reading of the maker's drawings).",
+    "Two 120 mm fans or a 240 mm radiator go just inside the mesh side panel, so a tall air cooler leaves no room for them. A 240 mm radiator with long end tanks can meet a front or rear fan."
+   ],
+   "look": {
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "scale drawings in the maker's manual",
+    "col": [
+     [
+      "White",
+      "#eceded"
+     ]
+    ]
+   },
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CH160-Mesh-Portable-High-Airflow-mini-ITX-Case/2024/19462.shtml"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-ch160-plus",
+  "name": "CH160 PLUS Black",
+  "brand": "DeepCool",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "mpn": "R-CH160-BKNGM0-G",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CH160-PLUS-Portable-M-ATX-Compact-Case/2025/21475.shtml",
+  "specs": {
+   "D": 375,
+   "W": 195,
+   "H": 323.5,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 342,
+   "cc": 164,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 140,
+    "pos": "front, hanging in a bracket under the roof with its socket up",
+    "at": "front-up",
+    "dn": 1,
+    "y": 42,
+    "x1": 369,
+    "z": 26
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.1,
+    "y": 54.5
+   },
+   "stock": [],
+   "sv": 1,
+   "inc": "None",
+   "tz": 7.5,
+   "ft": 16.5,
+   "rx": 19,
+   "dr": [
+    278.6,
+    348.4,
+    195.3,
+    295.5,
+    7.7,
+    14.7
+   ],
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 344,
+     "y": 183,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 97.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 21,
+     "y": 30.8,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 123.3
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "y": 85.3,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "x": 8,
+     "cz": 124.3
+    }
+   ],
+   "notes": [
+    "Height includes the carrying handle.",
+    "ATX or SFX power supply up to 140 mm long, in a bracket behind the front panel. An extension lead runs to a socket at the back.",
+    "The maker also lists one 140 mm fan at the front with an SFX power supply; one reviewer (Basic Tutorials) could not fit it.",
+    "A 3.5 inch or a 2.5 inch drive can take the front fan's place."
+   ],
+   "look": {
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and straight-on pictures",
+    "col": [
+     [
+      "Black",
+      "#1c1d20"
+     ]
+    ]
+   },
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CH160-PLUS-Portable-M-ATX-Compact-Case/2025/21475.shtml"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-ch160-plus-white",
+  "name": "CH160 PLUS White",
+  "brand": "DeepCool",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "mpn": "R-CH160-WHNGM0-G",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CH160-PLUS-WH-Portable-M-ATX-Compact-Case/2025/21476.shtml",
+  "specs": {
+   "D": 375,
+   "W": 195,
+   "H": 323.5,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 342,
+   "cc": 164,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 140,
+    "pos": "front, hanging in a bracket under the roof with its socket up",
+    "at": "front-up",
+    "dn": 1,
+    "y": 42,
+    "x1": 369,
+    "z": 26
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.1,
+    "y": 54.5
+   },
+   "stock": [],
+   "sv": 1,
+   "inc": "None",
+   "tz": 7.5,
+   "ft": 16.5,
+   "rx": 19,
+   "dr": [
+    278.6,
+    348.4,
+    195.3,
+    295.5,
+    7.7,
+    14.7
+   ],
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 344,
+     "y": 183,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 97.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 21,
+     "y": 30.8,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 123.3
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "y": 85.3,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "x": 8,
+     "cz": 124.3
+    }
+   ],
+   "notes": [
+    "Height includes the carrying handle.",
+    "ATX or SFX power supply up to 140 mm long, in a bracket behind the front panel. An extension lead runs to a socket at the back.",
+    "The maker also lists one 140 mm fan at the front with an SFX power supply; one reviewer (Basic Tutorials) could not fit it.",
+    "A 3.5 inch or a 2.5 inch drive can take the front fan's place."
+   ],
+   "look": {
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and straight-on pictures",
+    "col": [
+     [
+      "White",
+      "#eceded"
+     ]
+    ]
+   },
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CH160-PLUS-Portable-M-ATX-Compact-Case/2025/21475.shtml"
+   ]
+  }
  }
 ]

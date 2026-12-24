@@ -22,7 +22,9 @@ import {
   hungPsuTop,
   zoneBlockedByCooler,
   rowBlocked,
+  sfxTurned,
   zoneBlockedByGpu,
+  zoneBlockedByPsu,
   effectiveTubeEnd,
   hasShroud,
   GPU_REAR_X,
@@ -677,7 +679,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // Its bracket has several heights: it goes down far enough to clear fans, and a radiator, fitted under the roof.
       const roof = C.zones.find((z) => z.ax === 'h' && z.inw[1] > 0);
       const top = hungPsuTop(C, s.cool, s.radPos, !!roof && !!s.fans[roof.id]?.slots.some((f) => f.on));
-      placePsu([0, -1, 0], [1, 0, 0], P((C.psu.x1 ?? D - 9) - ph, Math.min(top, B - 12 - len), (W - pw) / 2));
+      const [x1, y] = [C.psu.x1 ?? D - 9, Math.min(top, B - 12 - len)];
+      const z0 = C.psu.z ?? (W - pw) / 2;
+      // Turned with its fan to the far panel where something else needs the front; or its fan at the front panel; or at the back.
+      if (sfxTurned(C, W_, s)) placePsu([0, -1, 0], [0, 0, 1], P(x1, y, z0));
+      else if (C.psu.away) placePsu([0, -1, 0], [-1, 0, 0], P(x1, y, z0 + pw));
+      else placePsu([0, -1, 0], [1, 0, 0], P(x1 - ph, y, z0));
     } else if (C.psu.at === 'front-up' && C.psu.x !== undefined) {
       // Flat against the tray beside the board, its fan facing the side panel (NR200P).
       const [y, z] = [C.psu.y ?? PSU_UP_Y, C.psu.z ?? trayZ + 2 + (atx ? 86 : 64)];
@@ -979,7 +986,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   if (s.stor && !s.stor.specs.m) {
     // 2.5"/3.5" drive cage under the shroud, at the front.
     // With the power supply at the front (Lancool 207) the drives lie on the floor behind it.
-    if (C.psu.x1 !== undefined) box(rx + 40, rx + 150, B - 30, B - 4, midZ - 50, midZ + 50, mat({ color: '#3a3f4a', metalness: 0.6, roughness: 0.4 }));
+    const steel = () => mat({ color: '#3a3f4a', metalness: 0.6, roughness: 0.4 });
+    if (C.dr) {
+      // An ATX power supply hangs in front of that place in a small case: the drive then stands under it.
+      const [x0, x1, y0, y1, z0, z1] = C.dr;
+      const dy = C.psu.sw && W_?.specs.ff === 'ATX' ? (C.psu.y ?? 0) + W_.specs.len + 3 - y0 : 0;
+      box(x0, x1, y0 + dy, y1 + dy, z0, z1, steel());
+    } else if (C.psu.x1 !== undefined) box(rx + 40, rx + 150, B - 30, B - 4, midZ - 50, midZ + 50, mat({ color: '#3a3f4a', metalness: 0.6, roughness: 0.4 }));
     else box(D - 150, D - 40, B - 80, B - 54, midZ - 50, midZ + 50, mat({ color: '#3a3f4a', metalness: 0.6, roughness: 0.4 }));
   }
   mark('drive');
@@ -1164,7 +1177,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const radCount = rz && L?.specs.r ? radFans(L.specs.r) : 0;
   /** A position that only exists with another side panel (the North's mesh-panel bracket) is left empty. */
   // A position the card's mount rules out (NR200P left side with a vertical card) is left empty too.
-  const hidden = (z: Zone) => (z.need === 'mesh' && sidePanel !== 'mesh') || rowBlocked(z, s.fans) || zoneBlockedByGpu(cp, z, s.gpuMount) || zoneBlockedByCooler(cp, z, s.cool, s.ram);
+  const hidden = (z: Zone) => (z.need === 'mesh' && sidePanel !== 'mesh') || rowBlocked(z, s.fans) || zoneBlockedByGpu(cp, z, s.gpuMount) || zoneBlockedByCooler(cp, z, s.cool, s.ram) || zoneBlockedByPsu(z, W_);
 
   /**
    * What fan slot i of a position draws: the maker's model, a look of its own (and its share of a one-piece frame), and

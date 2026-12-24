@@ -23,6 +23,8 @@ import {
   type RamSpecs,
   zoneBlockedByCooler,
   zoneBlockedByGpu,
+  zoneBlockedByPsu,
+  type PsuSpecs,
   type PartDto,
   type TubeEnd,
   type Part,
@@ -91,8 +93,8 @@ export function boardEffect(parts: Parts, cat: Category, part: PartDto | null): 
 
 function fixSelection(s0: BuilderState): BuilderState {
   const c = caseOf(s0);
-  // Fan positions the card's mount or a tall cooler rules out (NR200P left side with a vertical card), or larger fans in the row beside them, are taken away until it changes.
-  const blocked = c ? c.specs.zones.filter((z) => s0.fans[z.id] && (rowBlocked(z, s0.fans) || zoneBlockedByGpu(c, z, s0.gpuMount) || zoneBlockedByCooler(c, z, typed<CoolSpecs>(s0.parts.cool), typed<RamSpecs>(s0.parts.ram)))).map((z) => z.id) : [];
+  // Fan positions the card's mount or a tall cooler or an ATX power supply rules out (NR200P left side with a vertical card, CH160 front), or larger fans in the row beside them, are taken away until it changes.
+  const blocked = c ? c.specs.zones.filter((z) => s0.fans[z.id] && (rowBlocked(z, s0.fans) || zoneBlockedByGpu(c, z, s0.gpuMount) || zoneBlockedByCooler(c, z, typed<CoolSpecs>(s0.parts.cool), typed<RamSpecs>(s0.parts.ram)) || zoneBlockedByPsu(z, typed<PsuSpecs>(s0.parts.psu)))).map((z) => z.id) : [];
   const s = blocked.length ? { ...s0, fans: Object.fromEntries(Object.entries(s0.fans).filter(([k]) => !blocked.includes(k))) } : s0;
   const ids = c ? c.specs.zones.filter((z) => s.fans[z.id]).map((z) => z.id) : [];
   const [zid, si] = (s.sel ?? '').split(':');

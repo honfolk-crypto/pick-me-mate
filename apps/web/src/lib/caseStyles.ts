@@ -36,6 +36,7 @@ import { XT_VIEW } from './caseXtView';
 import { FRAME_4500X } from './caseFrame4500x';
 import { AIR_5400 } from './caseAir5400';
 import { CORSAIR_2000D } from './case2000d';
+import { DEEPCOOL_CH160, DEEPCOOL_CH160_MESH, DEEPCOOL_CH160_PLUS } from './caseCh160';
 import { CORSAIR_7000D } from './case7000d';
 import { CORSAIR_9000D } from './case9000d';
 import { FRAME_5000D, FRAME_5000D_WOOD, FRAME_5000D_WORKSTATION } from './caseFrame5000d';
@@ -504,6 +505,9 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   ...HYTE_X50,
   ...FRAME_4500X,
   '2000d-airflow': CORSAIR_2000D,
+  ch160: DEEPCOOL_CH160,
+  'ch160-mesh': DEEPCOOL_CH160_MESH,
+  'ch160-plus': DEEPCOOL_CH160_PLUS,
   '7000d-airflow': CORSAIR_7000D,
   '9000d': CORSAIR_9000D,
   'frame-5000d': FRAME_5000D,

@@ -119,6 +119,13 @@ export interface Zone {
    * breathe through the vented panel on the far side. Only used with ax 'fv'.
    */
   tray?: 1;
+  /** Tallest air cooler (mm) that leaves room for fans here, where a tower cooler reaches up between them (CH160's top). */
+  ch?: number;
+  /**
+   * 1 where an ATX power supply takes up the place, which is free only with a smaller one (CH160); 'rad' where it leaves
+   * room for fans there but not for a radiator.
+   */
+  np?: 1 | 'rad';
   /** For a second row of 120 mm fans beside another position (its id), which has room only while that one's fans are 120 mm too (Corsair 9000D: 8 x 120, 3 x 140 or 2 x 200 mm). */
   row2?: string;
   /** With `tray`: 1 where the fans are screwed to the tray's own face, in a shallow recess, and the tray runs on behind them (View 270); or how deep (mm) their bracket stands behind it, where that is less than the fans' thickness (O11 Vision-M). */
@@ -297,16 +304,21 @@ export interface CaseSpecs {
     /**
      * Its middle, mm from the far side panel: for 'top', where it isn't the main chamber's middle (Torrent 2), or in a
      * rear chamber, where it isn't that chamber's (AIR 5400). For 'edge', and 'front-up' with `x`: where its fan side stands.
+     * For 'front-up' with `dn`: its side nearest the far panel, on a bracket at one fixed height (CH160).
      */
     z?: number;
     /** For 'front-up' with `x`: 1 where its power socket is at the lower end, always in the same place, and its cables leave at the top. */
     turn?: 1;
-    /** For 'front-up' with `x`: 1 where its fan faces the tray and breathes through it (Mood). */
+    /** For 'front-up' with `x`: 1 where its fan faces the tray and breathes through it (Mood); with `dn`: the front panel (CH160). */
     away?: 1;
     /** For 'front-up': set where it lies flat against the tray beside the board instead (NR200P): its rear side, mm from the back. */
     x?: number;
     /** For 'front-up': 1 where it hangs behind the front panel with its length running down, its AC socket at the top (A3-mATX). */
     dn?: 1;
+    /** For `dn` with `z`: 1 where an SFX unit can be screwed on turned, its fan at the far panel, to free the front for a fan or a drive (CH160). */
+    sw?: 1;
+    /** Longest graphics card (mm) with an ATX power supply, where the maker gives another length for it. */
+    ga?: number;
     /** For 'front', or 'front-up' with `dn`: its front end (mm from the back), where measured. */
     x1?: number;
   };
@@ -326,6 +338,8 @@ export interface CaseSpecs {
   sh?: number;
   /** Where the shroud ends towards the front (mm from the back), leaving room for a front radiator. */
   sx?: number;
+  /** Where a 2.5 inch drive is screwed on, where measured: from the back, down and from the far side [x0, x1, y0, y1, z0, z1]. */
+  dr?: [number, number, number, number, number, number];
   /** How far (mm) the rear panel sits in from the back of the published depth, where thumbscrews or a lip stick out past it. */
   rx?: number;
   zones: Zone[];

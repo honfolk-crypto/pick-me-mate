@@ -7,7 +7,9 @@ import {
   PCIE_X16_MM,
   effectiveGpuMount,
   zoneBlockedByCooler,
+  sfxTurned,
   zoneBlockedByGpu,
+  zoneBlockedByPsu,
   hasShroud,
   GPU_REAR_X,
   caseFloor,
@@ -240,7 +242,8 @@ export function renderScene(s: SceneInput): string {
     const y = C.psu.y ?? PSU_UP_Y;
     const x1 = C.psu.x1 ?? D - 9;
     h += `<rect x="${x1 - 86}" y="${y}" width="86" height="${Math.min(bl, B - y - 6)}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
-    if (W) h += `<rect x="${x1 - pH}" y="${y}" width="${pH}" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x1 - pH + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+    const deep = sfxTurned(C, W, s) ? 125 : pH;
+    if (W) h += `<rect x="${x1 - deep}" y="${y}" width="${deep}" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x1 - deep + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
   } else if (up && C.psu.x !== undefined) {
     // Flat against the tray beside the board (NR200P).
     const y = C.psu.y ?? PSU_UP_Y;
@@ -454,7 +457,7 @@ export function renderScene(s: SceneInput): string {
   // Fans (clickable slots)
   for (const z of C.zones) {
     const zs = s.fans[z.id];
-    if (!zs || zoneBlockedByGpu(cp, z, s.gpuMount) || zoneBlockedByCooler(cp, z, s.cool, s.ram)) continue;
+    if (!zs || zoneBlockedByGpu(cp, z, s.gpuMount) || zoneBlockedByCooler(cp, z, s.cool, s.ram) || zoneBlockedByPsu(z, W)) continue;
     const front = h;
     if (z.back) h = '';
     // The radiator takes the spot against the wall, so the fans on it sit on its inner side.

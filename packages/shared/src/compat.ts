@@ -20,6 +20,7 @@ import {
   type StorSpecs,
   type Zone,
 } from './types';
+import type { FanState } from './fans';
 
 export interface ResolvedBuild {
   case?: Part<CaseSpecs> | null;
@@ -61,15 +62,24 @@ export const zoneBlockedByGpu = (c: Part<CaseSpecs> | null | undefined, z: Zone,
 
 /**
  * True when a tower cooler is too tall for the fan bracket hanging in front of the board, just inside the open side
- * (A3-mATX, NR200P). Only said of cases measured inside (`ft` is set for them).
+ * (A3-mATX, NR200P), or for fans under a low roof (CH160). Only said of cases measured inside (`ft` is set for them).
  */
 export function zoneBlockedByCooler(c: Part<CaseSpecs> | null | undefined, z: Zone, cool?: Part<CoolSpecs> | null, ram?: Part<RamSpecs> | null): boolean {
+  if (z.ch && cool && !isAio(cool) && (cool.specs.h ?? 0) > z.ch) return true;
   if (!c || c.specs.ft === undefined || z.ax !== 'fh' || z.back || z.tray || !cool || isAio(cool)) return false;
   return trayDepth(c.specs) + BOARD_FACE_MM + airCoolerHeight(cool, ram) > c.specs.W - SIDE_PANEL_MM - (z.h ?? 25);
 }
 
+/** True when an ATX power supply hangs where this position's fans would be (CH160). */
+export const zoneBlockedByPsu = (z: Zone, psu?: Part<PsuSpecs> | null): boolean => z.np === 1 && psu?.specs.ff === 'ATX';
+
+/** Whether an SFX power supply hangs turned, its fan at the far panel, because a fan or a drive takes the front (CH160). */
+export const sfxTurned = (C: CaseSpecs, psu: Part<PsuSpecs> | null | undefined, b: { fans: FanState; stor?: Part<StorSpecs> | null }): boolean =>
+  !!C.psu.sw && !!psu && psu.specs.ff !== 'ATX' && ((!!b.stor && !b.stor.specs.m) || !!b.fans.front?.slots.some((f) => f.on));
+
 /** Top (mm from the case top) of a power supply hung behind the front panel: below any radiator and fans under the roof. */
 export function hungPsuTop(C: CaseSpecs, cool: Part<CoolSpecs> | null | undefined, radPos: string | null | undefined, roofFans: boolean): number {
+  if (C.psu.z !== undefined) return C.psu.y ?? PSU_UP_Y;
   const roof = C.zones.find((z) => z.ax === 'h' && z.inw[1] > 0);
   const rad = !!roof && radPos === roof.id && !!cool && isAio(cool);
   const stack = roof && (roofFans || rad) ? roof.y + 27 + (rad ? (cool.specs.t ?? 27) + 1 : 0) : 0;
@@ -390,13 +400,18 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
       if (deepEnough && over > 1) bad(['case', 'cool', 'gpu'], `This card is ${G.specs.h} mm tall and stands upright in front of the board, about ${over} mm into the CPU cooler${est}`, 'Pick a smaller air cooler, a liquid cooler, or a card that is less tall');
     }
   }
-  if (C && C.specs.ft !== undefined && C.specs.psu.dn && M && G && W && effectiveGpuMount(C, b.gpuMount) === 'flat') {
+  if (C?.specs.psu.ga && G && W?.specs.ff === 'ATX' && G.specs.l > C.specs.psu.ga) {
+    bad(['case', 'gpu', 'psu'], `GPU is ${G.specs.l} mm long, this case allows ${C.specs.psu.ga} mm with an ATX power supply`, `Pick an SFX power supply, or a card up to ${C.specs.psu.ga} mm long`);
+  } else if (C && C.specs.ft !== undefined && C.specs.psu.dn && M && G && W && effectiveGpuMount(C, b.gpuMount) === 'flat') {
     // The power supply hangs behind the front panel: a card longer than the space behind it has to pass under it.
     const slotY = C.specs.bd.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
     const room = (C.specs.psu.x1 ?? C.specs.D - 9) - (W.specs.ff === 'ATX' ? 86 : 64) - GPU_REAR_X - (C.specs.rx ?? 0);
     if (G.specs.l > room && hungPsuTop(C.specs, L, rp, false) + W.specs.len > slotY - GPU_ABOVE_SLOT_MM) {
       bad(['case', 'gpu', 'psu'], `GPU is ${G.specs.l} mm long and meets the power supply hanging at the front; there is ${Math.round(room)} mm behind it`, `Pick a card up to ${Math.round(room)} mm long or a shorter power supply${L && isAio(L) ? ', or move the radiator away from the top' : ''}`);
     }
+  }
+  if (C && L && isAio(L) && W?.specs.ff === 'ATX' && C.specs.zones.some((z) => z.id === rp && z.np)) {
+    bad(['case', 'cool', 'psu'], 'An ATX power supply hangs where the end of this radiator would be', 'Pick an SFX power supply or an air cooler');
   }
   if (C && L && !isAio(L)) {
     const m = G ? effectiveGpuMount(C, b.gpuMount) : 'flat';

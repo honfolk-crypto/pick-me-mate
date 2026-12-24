@@ -103,6 +103,12 @@ const KNOWN: string[] = [
    */
   'case-deepcool-ch510 front radiator: fans (top)',
   /*
+   * Really too close: a 240 mm radiator inside the mesh side with long end tanks (286 mm in all) is longer than
+   * the 273 mm between the rear fan and the front fan. The case's notes say so.
+   */
+  'case-deepcool-ch160-mesh side radiator: fans (front)',
+  'case-deepcool-ch160-mesh side radiator: fans (rear)',
+  /*
    * Odd one: a rear 240 beside the card (O11 Vision). It needs a look at whether the checks or the model are wrong.
    */
   'case-lian-li-o11-vision rear radiator: gpu',
