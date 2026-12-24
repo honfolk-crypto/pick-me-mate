@@ -58,6 +58,7 @@ function name(k: CaseKit, colour: string) {
 }
 
 export const PRIME_AP303: CaseStyle = {
+  paleFilter: 1,
   front1: FRONT,
   trayEnd: 468,
   back: {

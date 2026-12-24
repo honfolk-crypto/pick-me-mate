@@ -191,6 +191,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-antec-c7-argb': { c: ['Black', 'White'] },
   'case-asus-a21': { c: ['Black', 'White'] },
   'case-asus-a21-plus': { c: ['Black', 'White'] },
+  'case-asus-tuf-gaming-gt302-argb': { c: ['Black', 'White'] },
   'case-asus-prime-ap202': { c: ['Black', 'White'] },
   'case-asus-prime-ap303': { c: ['Black', 'White'] },
   'case-asus-proart-pa401-wood': { c: ['Black', 'Beige'] },

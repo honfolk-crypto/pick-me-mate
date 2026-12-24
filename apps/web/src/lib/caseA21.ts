@@ -60,6 +60,7 @@ const far = (k: CaseKit, [a, b, c, d]: Rect): Rect => [k.D - c, b, k.D - a, d];
 
 export const ASUS_A21: CaseStyle = {
   front1: FRONT,
+  paleFilter: 1,
   trayEnd: 424,
   back: {
     slots: 5,
@@ -166,7 +167,7 @@ export const ASUS_A21: CaseStyle = {
     k.mesh('top', [30, 78, 398, 158], -16.6, { k: 'round', p: 7, q: 5, open: 0.5 }, [], 3, m.inner);
     for (const q of k.rails) if (q.zone === 'top') q.cut = 1;
     // The power supply cover's side runs on to the front, past the gap a radiator goes down in.
-    k.box('side', [LID_END - 1, LID, 424, FLOOR - 2], -6.2, -5, m.inner);
+    k.box('side', [LID_END - 1, LID, 424, FLOOR - 2], -6.2, -5, m.shell);
     k.text('side', 'ASUS', 353.5, 393.5, 7.2, -4.9, { weight: 700, spacing: 0.03, color: k.shade(o.white ? -0.3 : 1.2) });
     k.text('side', 'CASE', 384.5, 393.5, 7.2, -4.9, { weight: 400, spacing: 0.03, color: k.shade(o.white ? -0.3 : 1.2) });
     // The cover over the cable pocket, its lower half a step lower for a long card.

@@ -77394,5 +77394,342 @@
     "fans": "White"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-tuf-gaming-gt302-argb",
+  "name": "TUF Gaming GT302 ARGB Black",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/tuf-gaming/tuf-gaming-gt302-argb/",
+  "specs": {
+   "D": 485,
+   "W": 235,
+   "H": 520,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 407,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 117.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.6,
+    "y": 65.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 427,
+     "y": 54.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      140,
+      280
+     ],
+     "opts": {
+      "140": 3
+     },
+     "cz": 117.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 44,
+     "y": 25.5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       44,
+       164,
+       284
+      ],
+      "140": [
+       18,
+       158,
+       298
+      ]
+     },
+     "cz": 147,
+     "cz140": 147
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 75.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 156.8
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 31,
+   "ft": 22,
+   "sh": 391,
+   "sx": 384,
+   "inc": "3 × 140 mm ARGB at the front and 1 × 140 mm ARGB at the rear",
+   "notes": [
+    "Comes with a glass and a mesh panel for the main side.",
+    "E-ATX boards up to 280 mm wide.",
+    "PSU up to 220 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/tuf-gaming/tuf-gaming-gt302-argb/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1b1c1f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass",
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-tuf-gaming-gt302-argb-white",
+  "name": "TUF Gaming GT302 ARGB White",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/tuf-gaming/tuf-gaming-gt302-argb/",
+  "specs": {
+   "D": 485,
+   "W": 235,
+   "H": 520,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 407,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 117.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.6,
+    "y": 65.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 427,
+     "y": 54.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      140,
+      280
+     ],
+     "opts": {
+      "140": 3
+     },
+     "cz": 117.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 44,
+     "y": 25.5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       44,
+       164,
+       284
+      ],
+      "140": [
+       18,
+       158,
+       298
+      ]
+     },
+     "cz": 147,
+     "cz140": 147
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 75.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 156.8
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 31,
+   "ft": 22,
+   "sh": 391,
+   "sx": 384,
+   "inc": "3 × 140 mm ARGB at the front and 1 × 140 mm ARGB at the rear",
+   "notes": [
+    "Comes with a glass and a mesh panel for the main side.",
+    "E-ATX boards up to 280 mm wide.",
+    "PSU up to 220 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/tuf-gaming/tuf-gaming-gt302-argb/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e8eaeb"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass",
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
  }
 ]

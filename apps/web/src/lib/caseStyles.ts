@@ -41,6 +41,7 @@ import { DEEPCOOL_CH270_DIGITAL } from './caseCh270';
 import { ANTEC_C3 } from './caseC3';
 import { ANTEC_C7 } from './caseC7';
 import { ASUS_A21 } from './caseA21';
+import { TUF_GT302 } from './caseGt302';
 import { PRIME_AP202 } from './caseAp202';
 import { PRIME_AP303 } from './caseAp303';
 import { PROART_PA401 } from './casePa401';
@@ -2695,6 +2696,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   c3: ANTEC_C3,
   c7: ANTEC_C7,
   a21: ASUS_A21,
+  gt302: TUF_GT302,
   ap202: PRIME_AP202,
   ap303: PRIME_AP303,
   pa401: PROART_PA401,
@@ -3132,6 +3134,8 @@ export interface StyledCase {
   body: THREE.Group;
   shroud: THREE.Group | null;
   lid: THREE.Group;
+  /** The dust filter under the lid's holes is pale. */
+  paleFilter: boolean;
 }
 
 export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof CaseKit>[0], at: CaseLayout, o: CaseOptions, mats: CaseMats, reg: CaseRegistry, rails: RailSlot[] = []): StyledCase {
@@ -3164,5 +3168,5 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   k.asBuilt = true;
   drawRails(k, k.rails, size.over && size.built ? { x: [3, size.built.D - 3], y: [3, size.built.H - 3], z: [3, size.built.W - 3] } : { x: [size.rx + 3, size.D - 3], y: [3, size.floor - 1], z: [3, size.W - 3] }, s.cut);
   k.flush();
-  return { body: k.group, shroud: cover, lid };
+  return { body: k.group, shroud: cover, lid, paleFilter: o.white && !!s.paleFilter };
 }

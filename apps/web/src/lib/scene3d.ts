@@ -734,8 +734,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * The dust filter under a perforated top: from above the roof reads as a panel with dark holes, with the fans only
    * faintly behind it, instead of a window into the case.
    */
-  function dustFilter(top: THREE.Object3D) {
-    const m = new THREE.MeshBasicMaterial({ color: '#07080a', transparent: true, opacity: 0.8, side: THREE.DoubleSide });
+  function dustFilter(top: THREE.Object3D, pale = false) {
+    const m = new THREE.MeshBasicMaterial({ color: pale ? '#a4a7aa' : '#07080a', transparent: true, opacity: pale ? 0.6 : 0.8, side: THREE.DoubleSide });
     mats.add(m);
     const sheets: THREE.Mesh[] = [];
     top.traverse((o) => {
@@ -859,7 +859,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       railSlots(C, trayZ, (z) => (z.need === 'mesh' && sidePanel !== 'mesh') || !!z.own?.[s.fans[z.id]?.size ?? 0]?.x, t),
     );
     group.add(st.body, st.lid);
-    dustFilter(st.lid);
+    dustFilter(st.lid, st.paleFilter);
     mark('case');
     if (st.shroud) group.add(st.shroud);
     mark('shroud');

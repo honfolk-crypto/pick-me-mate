@@ -68,6 +68,7 @@ const sheet = (k: CaseKit, g: number, t: number, [x0, u1]: Pt, [y0, y1]: Pt, m: 
 const outline = (k: CaseKit, r = 3): Pt[] => [[0, 0], ...arc(k.D - r, r, r, -90, 0), ...path(k, 0, 0, 100).slice(1, -1).reverse(), [0, k.W]];
 
 export const PRIME_AP202: CaseStyle = {
+  paleFilter: 1,
   front1: 432,
   trayEnd: 428,
   back: {

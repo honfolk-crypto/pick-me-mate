@@ -31,6 +31,8 @@ export interface CaseStyle {
   accent?: string;
   /** Colour of the inside, where every version has the same one. */
   inner?: string;
+  /** 1 where the white case's top has a pale dust filter under it, not a black one (GT302). */
+  paleFilter?: 1;
   /** The rubber round the cable holes, where it doesn't go with the outside's colour. */
   rubber?: 'white' | 'black';
   /** Colours that are built differently, by the colour's name (the Y70 Touch's Panda: white outside, black inside). */
