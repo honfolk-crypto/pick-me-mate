@@ -1,6 +1,6 @@
 # Case looks
 
-Seventy-seven cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
+Eighty-three cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
 we list. Models are in `apps/web/src/lib/caseStyles.ts` (the Fractal cases in `caseFractal.ts`, the newer Lian Li ones in `caseLianLi.ts`, most
 Phanteks, Montech, be quiet!, Antec and others in
 `caseMakers.ts`, DeepCool in `caseDeepCool.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
@@ -123,8 +123,7 @@ The power supply's four screws go through the back at the places in Intel's
 into the opening; an SFX unit's are at its own four corners. That is so in every case with the unit at the back. The tabs'
 size is a guess, and so is an SFX unit screwed straight to the back of an ATX case, where a real one needs an adapter plate.
 
-- Not measured yet: the slots for fan and radiator screws in the roof, floor and walls, and the cable holes in the power supply
-  shroud's top.
+- Not measured yet: the cable holes in the power supply shroud's top.
 - The CH510 is the only one of these designs with no square-on photo. It gets the CH560's screws, since it is the same frame and its
   own photos show the same eight drive screws; its openings are measured less exactly.
 - The G360A was only found with a computer in it, seen from the back, so its two cable openings beside the board are a guess.
@@ -141,6 +140,22 @@ size is a guess, and so is an SFX unit screwed straight to the back of an ATX ca
   corner behind a caption.
 - Guesses: the standoffs' brass colour and hexagon size, how far hooks and tie bridges stand off the tray (the CAD
   pictures are flat), and which board size's standoffs a case ships with.
+
+## Fan and radiator screw slots
+
+Every fan and radiator is screwed on at the spacing all makers share: 105 mm between holes on a 120 mm fan, 124.5 mm on a
+140 mm one. `caseRails.ts` works out from the fan positions where those screws go, and `CaseKit` cuts slots there through
+whichever steel plate lies against the fans. Where a case has none (an open roof, a perforated floor), rails with the slots
+are drawn. So the slots' places across the fan row are real; their length and the rails' shape are guesses.
+
+Measured from Lian Li's own CAD instead (`slotRows` in the style files), slot by slot: the roofs of the Lancool III, 207 and
+217, the A3-mATX, the O11 Vision Compact, Dynamic EVO RGB and Dynamic Mini V2 and the Vector V100R, and the floor of the O11
+Vision. The V100 Mini uses the V100R's. All of them share one pattern: 120 and 140 mm fans use the same row of slots on
+the glass side, with rows of their own 105, 115 and 125 mm away. A row of 140 mm fans therefore sits 10 mm further from the
+glass, which the catalogue holds as `cz140`. The measured slots also moved the fans of these cases by up to 31 mm (the Vision Compact's roof).
+
+`caseRails.test.ts` checks that fewer than 8 in 100 screws are blocked by steel. Those left are mostly behind a frame or
+between two of the maker's own slots, where a real row is slid along a little.
 
 ## Cases without a look of their own
 
@@ -160,8 +175,7 @@ A perforated top has a dust filter drawn under it (`dustFilter` in `scene3d.ts`)
 - The Lancool 207's 30 mm front fans are drawn 25 mm thick, and the mesh-side fan brackets of the North and North XL aren't drawn.
 - The NV5 MkII's depth behind the tray (`tz`) is worked out from Phanteks' own limits for the CPU cooler, side radiator and
   graphics card, because no photo shows it.
-- The A3-mATX's top fans and radiator sit 111 mm from the far side. Its roof opening is centred at 107.5 mm (CAD), with slots to
-  slide them further from the board; owners report a 38 mm thick Liquid Freezer III 360 fits there, which takes that slide.
+- The A3-mATX's top fans sit where its CAD has their slots, 107 mm from the far side.
 - The power supplies hung behind the front of the A3-mATX and AP201 have several heights to choose from. They are drawn just
   below the top fans or radiator.
 - On the Define 7 and Meshify 2 the three front fan places are drawn 15 to 25 mm higher than they look in the photos, so all

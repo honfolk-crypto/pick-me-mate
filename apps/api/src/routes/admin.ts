@@ -54,6 +54,7 @@ const zoneSchema = z.object({
   at: z.record(z.array(num(0, 900)).max(12)).optional(),
   nv: z.literal(1).optional(),
   cz: num(0, 400).optional(),
+  cz140: num(0, 400).optional(),
   turn: z.object({ x: num(0, 700), z: num(0, 400) }).optional(),
   back: z.literal(1).optional(),
   tray: z.literal(1).optional(),

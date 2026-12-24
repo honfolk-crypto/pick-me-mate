@@ -94,6 +94,8 @@ export interface Zone {
   turn?: { x: number; z: number };
   /** Centre of an edge position across the case (mm from the far side panel), where measured. Left out: mid-chamber. */
   cz?: number;
+  /** The same for 140 mm fans, where their screws share one side's slots with 120 mm fans, so their row sits 10 mm over. */
+  cz140?: number;
   /** 1 for side-panel mounts behind the motherboard tray (the far side, not the glass). Only used with ax 'fh'/'fv'. */
   back?: 1;
   /**

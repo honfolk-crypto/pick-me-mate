@@ -5,9 +5,10 @@
 import * as THREE from 'three';
 import { CASE_DETAILS } from './caseDetails';
 import type { CaseLookId } from './caseLookList';
+import { drawRails, type RailSlot } from './caseRails';
 import { CaseKit, type CaseMats, type CaseRegistry, type Face, type Hole, type Pattern, type Rect } from './caseKit';
 import { back, feet, frame, glassPanel, ports, shroud, thumb, tray, type CaseLayout, type Port } from './caseParts';
-import { across, bar, flap, openBracket, sails, sideFans, sideFrame, type CaseOptions, type CaseStyle, type Draw } from './caseStyle';
+import { across, bar, flap, openBracket, sails, sideFans, sideFrame, slotRows, type CaseOptions, type CaseStyle, type Draw } from './caseStyle';
 import { FRACTAL } from './caseFractal';
 import { LIAN_LI } from './caseLianLi';
 import { MAKERS } from './caseMakers';
@@ -86,11 +87,9 @@ function corsairPorts(k: CaseKit, at: number, power: number, list: [Port, number
   for (const [, w] of list) k.box('top', [at + 11, across(k, w + 1.6), at + 11.8, across(k, w - 1.6)], 0, 0.15, m.logo);
 }
 
-/** The fan plate under a mesh roof: one long opening, [w0, w1] from the glass side, slots along both sides. */
+/** The fan plate under a mesh roof: one long opening, [w0, w1] from the glass side. */
 function roofPlate(k: CaseKit, [a, b, c, d]: Rect, [w0, w1]: [number, number]) {
-  const s: Hole[] = [];
-  for (let x = a + 40; x < c - 60; x += 62) for (const w of [w0 - 13, w1 + 7]) s.push({ r: [x, k.W - w - 6, x + 48, k.W - w], rad: 3 });
-  k.plate('top', [a, b, c, d], -6, -5, k.m.inner, [{ r: [a + 32, k.W - w1, c - 26, k.W - w0], rad: 6 }, ...s]);
+  k.plate('top', [a, b, c, d], -6, -5, k.m.inner, [{ r: [a + 32, k.W - w1, c - 26, k.W - w0], rad: 6 }]);
 }
 /** An open metal loop seen from the side (Corsair's 2500 feet): u0 to u1 at the floor, narrower at the desk, set `w` from the glass side. */
 function loopFoot(k: CaseKit, u0: number, u1: number, h: number, w: number, wide: number) {
@@ -129,10 +128,8 @@ function firstH9(roof: Draw): CaseStyle {
     bottom(k) {
       const { W, D, m } = k;
       const well: Rect = [34, W - 184, 432, W - 40];
-      const s: Hole[] = [];
-      for (let d = 40; d < 400; d += 62) for (const w of [24, 192]) s.push({ r: [d, W - w - 4, d + 54, W - w], rad: 2 });
       // The deck, its opening sunk to the vented floor.
-      k.plate('bottom', [2, k.trayZ, D - 6, W - 5], -25, -23.5, m.inner, [{ r: well, rad: 4 }, ...s]);
+      k.plate('bottom', [2, k.trayZ, D - 6, W - 5], -25, -23.5, m.inner, [{ r: well, rad: 4 }]);
       k.plate('bottom', [0, 0, D, W], -2, 0, m.shell, [{ r: well, rad: 4 }], 1);
       for (const r of [[well[0], well[1] - 2, well[2], well[1]], [well[0], well[3], well[2], well[3] + 2]] as Rect[]) k.box('bottom', r, -23.5, -2, m.inner);
       const win = [0, 1, 2].map((i) => [well[0] + 4 + i * 132, well[1] + 4, well[0] + 128 + i * 132, well[3] - 4] as Rect);
@@ -251,9 +248,7 @@ function pureBase501(dx: boolean): CaseStyle {
       k.plate('top', [21, W - 214, 369, W - 17], -0.8, 0.6, m.trim, [{ r, rad: 8 }], 10);
       k.mesh('top', r, -0.8, { k: 'square', p: 1.6, open: 0.5 }, [], 8, m.dark);
       k.text('top', 'be quiet!', 351, W / 2, 9, 0.7, { weight: 800, spacing: -0.02, turn: -Math.PI / 2, color: k.shade(-0.25) });
-      const s: Hole[] = [];
-      for (let d = 40; d < 320; d += 72) for (const w of [38, 184]) s.push({ r: [d, W - w - 6, d + 60, W - w], rad: 3 });
-      k.plate('top', [4, 6, 426, W - 6], -5, -3.8, m.inner, [{ r: [36, W - 176, 326, W - 50], rad: 5 }, ...s]);
+      k.plate('top', [4, 6, 426, W - 6], -5, -3.8, m.inner, [{ r: [36, W - 176, 326, W - 50], rad: 5 }]);
     },
     bottom(k) {
       const { W, m } = k;
@@ -739,9 +734,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       k.mesh('top', r, -1, { k: 'hex', p: 2.6, open: 0.45 });
       k.plate('top', [0, 0, D, W - 219], -5, 0, m.trim, [], 1);
       // The steel roof under the mesh: one long opening with fan slots along both sides.
-      const slots: { r: Rect; rad: number }[] = [];
-      for (let d = 45; d < 420; d += 62) for (const w of [22, 166]) slots.push({ r: [d, W - w - 6, d + 48, W - w], rad: 3 });
-      k.plate('top', [4, W - 214, D - 6, W - 4], -6, -5, m.inner, [{ r: [36, W - 160, 440, W - 35], rad: 6 }, ...slots]);
+      k.plate('top', [4, W - 214, D - 6, W - 4], -6, -5, m.inner, [{ r: [36, W - 160, 440, W - 35], rad: 6 }]);
     },
     bottom(k) {
       const { W, D, m } = k;
@@ -767,9 +760,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
         for (let v = a + 16; v < b - 6; v += 24) k.box('tray', [262, v - 0.5, 274, v + 0.5], 1.4, 1.7, m.dark);
       }
       // The side bracket: an open frame with long upright fan slots.
-      const s: { r: Rect; rad: number }[] = [];
-      for (const v of [36, 112, 188, 264, 340]) for (const u of [283, 419]) s.push({ r: [u, v, u + 6, v + 62], rad: 3 });
-      k.plate('tray', [279, 6, 431, 433], -31, -29.5, m.inner, [{ r: [297, 30, 413, 410], rad: 8 }, ...s]);
+      k.plate('tray', [279, 6, 431, 433], -31, -29.5, m.inner, [{ r: [297, 30, 413, 410], rad: 8 }]);
       k.box('tray', [277.5, 6, 279, 433], -31, 0, m.inner);
       // The drive cage's cover and the cable grommet on the back, above the power supply.
       k.plate('back', [11, 63, 96, 222], 0, 1.2, m.shell, [{ r: [26, 96, 82, 202], rad: 2 }], 3);
@@ -1015,6 +1006,14 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       const r: Rect = [14, 9, 408, W - 9];
       k.plate('top', [0, 0, 419.4, W], -2, 0, m.shell, [{ r, rad: 2 }, { r: [413, W - 147, 420, W - 73], rad: 1 }], 1);
       k.mesh('top', r, -1, { k: 'hex', p: 3, open: 0.5 });
+      // The steel under it: its opening is wider between the shorter slots of the middle row.
+      const z = (w: number) => W - w;
+      const wide = [[60, 154], [163, 233], [279, 335]].map(([a, b]): [number, number][] => [[b!, z(124)], [b!, z(144)], [a!, z(144)], [a!, z(124)]]);
+      k.plate('top', [2, 6, 428, W - 6], -5, -3.8, m.inner, [
+        { pts: [[388, z(36)], [388, z(124)], ...wide.reverse().flat(), [15, z(124)], [15, z(36)]] },
+        ...slotRows(W, [28.2, 153.2], [[17, 101], [111, 195], [204, 288], [298, 382]]),
+        ...slotRows(W, [133.2], [[16, 61], [113, 163], [235, 279], [337, 382]].map(([a, b]) => [a!, b!])),
+      ]);
       k.box('back', [70, 0, 150, 10], 0, 8, m.shell);
     },
     bottom(k) {
@@ -1172,6 +1171,11 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       const r: Rect = [4, 5, 480, W - 5];
       k.plate('top', [0, 0, 484.4, W], -2, 0, m.shell, [{ r, rad: 1 }], 1);
       k.mesh('top', r, -1, { k: 'hex', p: 3, open: 0.5 });
+      // The fan bracket under it: three openings between long slots, from Lian Li's CAD.
+      k.plate('top', [16, W - 148, 396, W - 21], -7, -5.8, m.inner, [
+        ...[[22, 138], [145, 260], [268, 383]].map(([a, b]): Hole => ({ r: [a!, W - 128, b!, W - 35], rad: 4 })),
+        ...slotRows(W, [29.4, 134.4], [[21, 51], [56, 90], [95, 149], [154, 186], [191, 245], [249, 304], [310, 339], [345, 389]]),
+      ]);
     },
     bottom(k) {
       const { W, m } = k;
@@ -1265,6 +1269,11 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       k.plate('top', [2, 17, 451, W - 17], -5, -3.5, m.shell, [{ r }]);
       ridged(k, 'top', r, 'u', 17.3, 3, -1, fine);
       const z = (w: number) => W - w;
+      // The fan plate under it: three openings between long slots.
+      k.plate('top', [4, 18, 420, W - 18], -7.2, -6, m.inner, [
+        ...[[31, 145], [157, 272], [284, 398]].map(([a, b]): Hole => ({ r: [a!, z(132), b!, z(45)], rad: 3 })),
+        ...slotRows(W, [36.4, 141.4, 151.4, 161.4], [[33, 81], [85, 129], [139, 191], [194, 245.5], [249, 283.5], [287, 300.5], [304, 355], [358.5, 410]]),
+      ]);
       k.plate('top', [[437, z(93)], [450, z(85)], [450, z(154)], [437, z(146)]], -3.4, -0.6, m.trim);
       k.plate('top', [[439, z(101)], [449, z(97)], [449, z(142)], [439, z(138)]], -0.6, 0, m.shell);
       k.ring('top', 444, z(119.5), 2.6, 0.35, 0.1, m.logo);
@@ -1350,10 +1359,10 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       if (o.fans('top')) {
         k.plate('top', [0, z, D, W], -3, 0, m.shell, [{ r: [4, z + 4, D - 4, W - 4], rad: 1 }], 1);
         k.mesh('top', [4, z + 4, D - 4, W - 4], -1, { k: 'hex', p: 2.6, open: 0.5 });
-        const s: Hole[] = [];
-        for (let d = 24; d < 400; d += 70) for (const w of [22, 30, 130, 138, 196]) s.push({ r: [d, W - w - 5, d + 60, W - w], rad: 2.5 });
-        k.plate('top', [3, z + 2, D - 6, W - 6], -5.5, -4, m.inner, [{ r: [30, W - 122, 420, W - 40], rad: 6 }, ...s]);
+        k.plate('top', [3, z + 2, D - 6, W - 6], -5.5, -4, m.inner, [{ r: [30, W - 122, 420, W - 40], rad: 6 }, ...slotRows(W, [32.4, 137.4, 147.2, 157.2], Array.from({ length: 8 }, (_, i) => [24.5 + i * 50, 68.5 + i * 50]))]);
       } else {
+        // The fan bracket comes with the mesh roof.
+        k.rails = k.rails.filter((q) => q.zone !== 'top');
         k.plate('top', [0, z, D, W - 0.5], -3.5, 0, m.glass);
         k.box('top', [0, z, D, z + 6], -4.4, -3.6, m.frit);
         k.box('top', [0, z, 8, W], -4.4, -3.6, m.frit);
@@ -1365,9 +1374,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       const win: Rect[] = [30, 127, 224, 321].map((d) => [d + 5, z(146), d + 91, z(20)] as Rect);
       k.plate('bottom', [0, 0, D, W], -3, 0, m.shell, [{ r: [30, z(146), 412, z(20)], rad: 4 }], 1);
       // The fan plate in the floor, then the long filter with four windows under it.
-      const s: Hole[] = [];
-      for (let d = 36; d < 400; d += 62) for (const w of [28, 38, 125, 135]) s.push({ r: [d, z(w + 5), d + 54, z(w)], rad: 2.5 });
-      k.plate('bottom', [26, z(150), 416, z(16)], -4.5, -3.2, m.inner, [{ r: [40, z(116), 404, z(48)], rad: 5 }, ...s]);
+      k.plate('bottom', [26, z(150), 416, z(16)], -4.5, -3.2, m.inner, [{ r: [40, z(116), 404, z(48)], rad: 5 }]);
       k.plate('bottom', [26, z(153), 420, z(5)], 0, 4, m.dark, win.map((r) => ({ r, rad: 3 })), 3);
       for (const r of win) k.mesh('bottom', r, 2, { k: 'square', p: 1.6, open: 0.5 }, [], 3, m.dark);
       // Feet: wide sloping blocks, the front one on the tray side longer, with the ports in its face.
@@ -1459,9 +1466,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       for (const r of [[0, R, 6, W - R], [D - 12, R, D - 0.5, W - R]] as Rect[]) k.box('top', r, -2, 0, m.shell);
       roundEdges(k, 0, D - 11, 0, R, 1);
       // The steel under it: one big opening with fan slots along both sides.
-      const s: Hole[] = [];
-      for (let d = 20; d < 380; d += 68) for (const w of [26, 34, 140, 148, 162]) s.push({ r: [d, W - w - 5, d + 60, W - w], rad: 2.5 });
-      k.plate('top', [4, 8, 430, W - 8], -17, -15.5, m.inner, [{ r: [13, W - 130, 405, W - 43], rad: 5 }, ...s]);
+      k.plate('top', [4, 8, 430, W - 8], -17, -15.5, m.inner, [{ r: [13, W - 130, 405, W - 43], rad: 5 }, ...slotRows(W, [34.4, 139.2, 149.2, 159.2], [[18, 87], [93, 152], [156, 212], [216, 272], [276, 337], [341, 406]])]);
     },
     bottom(k) {
       const { W, D, m } = k;
@@ -1562,9 +1567,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       const out: [number, number][] = [[0, 0], [379, 0], [D - 3, W - 213], [D - 3, W], [0, W]];
       const well: Rect = [52, W - 172, 432, W - 36];
       // The deck, its long opening sunk to the vented floor, with rows of fan slots beside it.
-      const s: Hole[] = [];
-      for (let d = 58; d < 400; d += 62) for (const w of [22, 184]) s.push({ r: [d, W - w - 4, d + 54, W - w], rad: 2 });
-      k.plate('bottom', out, -34, -32.5, m.inner, [{ r: well, rad: 4 }, ...s]);
+      k.plate('bottom', out, -34, -32.5, m.inner, [{ r: well, rad: 4 }]);
       for (const q of [[well[0] - 2, well[1] - 2, well[2] + 2, well[1]], [well[0] - 2, well[3], well[2] + 2, well[3] + 2], [well[0] - 2, well[1], well[0], well[3]], [well[2], well[1], well[2] + 2, well[3]]] as Rect[]) k.box('bottom', q, -32, -2, m.inner);
       k.plate('bottom', out, -2, 0, m.shell, [{ r: well, rad: 4 }]);
       // The filter: three windows of fine mesh.
@@ -1627,9 +1630,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       k.box('top', [k.rx - 4, W - 158, D - 2, W - 157.4], 0, 0.1, m.dark);
       ports(k, 'top', 'u', W - 220, [['power', 439, 15], ['usbY', 414], ['usbY', 391], ['c', 369], ['jack', 351]]);
       // The steel under the mesh, with long fan slots.
-      const s: Hole[] = [];
-      for (let d = 30; d < 400; d += 62) for (const w of [28, 136]) s.push({ r: [d, W - w - 5, d + 54, W - w], rad: 2.5 });
-      k.plate('top', [k.rx, 4, 438, W - 4], -6, -5, m.inner, [{ r: [30, W - 128, 420, W - 42], rad: 3 }, ...s]);
+      k.plate('top', [k.rx, 4, 438, W - 4], -6, -5, m.inner, [{ r: [30, W - 128, 420, W - 42], rad: 3 }]);
     },
     bottom(k) {
       const { W, D, H, m } = k;
@@ -1922,9 +1923,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       k.plate('top', [322, W - 209, 436, W - 184], 0, 0.8, m.trim, [], 1.5);
       ports(k, 'top', 'u', at, [['reset', 427, 6], ['power', 410, 14], ['reset', 391, 7], ['reset', 379, 7]], 0.8);
       ports(k, 'top', 'u', at, [['c', 368], ['usb3', 356], ['usb3', 343], ['jack', 332]], 0.8, true);
-      const s: Hole[] = [];
-      for (let d = 34; d < 430; d += 62) for (const w of [30, 137]) s.push({ r: [d, W - w - 5, d + 54, W - w], rad: 2.5 });
-      k.plate('top', [k.rx, 6, 470, W - 6], -5, -4, m.inner, [{ r: [36, W - 130, 440, W - 42], rad: 4 }, ...s]);
+      k.plate('top', [k.rx, 6, 470, W - 6], -5, -4, m.inner, [{ r: [36, W - 130, 440, W - 42], rad: 4 }]);
     },
     bottom(k) {
       const { W, D, H, m } = k;
@@ -2237,9 +2236,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       const r: Rect = [14, 14, 436, W - 14];
       k.plate('top', [0, 0, 448, W], -2, 0, m.shell, [{ r, rad: 4 }], 2);
       k.mesh('top', r, -0.8, { k: 'hex', p: 2.8, open: 0.5 }, [], 4);
-      const s: Hole[] = [];
-      for (let d = 30; d < 400; d += 66) for (const v of [76, 212]) s.push({ r: [d, v, d + 56, v + 5], rad: 2.5 });
-      k.plate('top', [4, 6, 446, W - 6], -5, -3.8, m.inner, [{ r: [30, 90, 420, 204], rad: 6 }, ...s]);
+      k.plate('top', [4, 6, 446, W - 6], -5, -3.8, m.inner, [{ r: [30, 90, 420, 204], rad: 6 }]);
     },
     bottom(k) {
       const { W, D, m } = k;
@@ -2386,9 +2383,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       ports(k, 'top', 'u', at, [['usbY', 386], ['usbY', 400], ['c', 413], ['jack', 424]], 0, true);
       k.plate('top', [433, at - 7, 447, at + 7], 0, 0.9, m.trim, [], 2);
       k.ring('top', 440, at, 3, 0.35, 0.9, m.logo);
-      const s: Hole[] = [];
-      for (let d = 34; d < 420; d += 66) for (const w of [28, 160]) s.push({ r: [d, W - w - 5, d + 56, W - w], rad: 2.5 });
-      k.plate('top', [4, W - 190, D - 10, W - 5], -5, -3.8, m.inner, [{ r: [30, W - 152, 440, W - 42], rad: 5 }, ...s]);
+      k.plate('top', [4, W - 190, D - 10, W - 5], -5, -3.8, m.inner, [{ r: [30, W - 152, 440, W - 42], rad: 5 }]);
     },
     bottom(k) {
       const { W, D, m } = k;
@@ -2542,7 +2537,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       k.plate('top', [0, W - 224, D - 3, W - 3], -2, 0, m.shell, [{ r, rad: 1 }], 1);
       k.mesh('top', r, -1, { k: 'hex', p: 2.6, open: 0.45 });
       k.plate('top', [0, 0, D - 3, W - 225], -5, 0, m.trim, [], 1);
-      roofPlate(k, [6, W - 220, D - 12, W - 6], [42, 170]);
+      k.plate('top', [6, W - 220, D - 12, W - 6], -6, -5, m.inner, [{ r: [32, W - 137, 440, W - 59], rad: 6 }, ...slotRows(W, [40.4, 145.4, 155.5, 165.6], [[22, 69], [73, 129.5], [133.5, 191], [194, 251.5], [255, 312], [315.5, 373], [376, 433]])]);
     },
     bottom(k) {
       const { W, D, m } = k;
@@ -2769,9 +2764,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       const r: Rect = [10, W - 165, 494, W - 22];
       k.plate('top', [0, 0, 502, W], -2, 0, m.shell, [{ r, rad: 2 }], 2);
       k.mesh('top', r, -0.8, { k: 'hex', p: 5.6, open: 0.45 }, [], 2);
-      const s: Hole[] = [];
-      for (let d = 34; d < 440; d += 70) for (const w of [30, 158]) s.push({ r: [d, W - w - 5, d + 60, W - w], rad: 2.5 });
-      k.plate('top', [4, 6, 498, W - 6], -5, -3.8, m.inner, [{ r: [30, W - 152, 480, W - 40], rad: 5 }, ...s]);
+      k.plate('top', [4, 6, 498, W - 6], -5, -3.8, m.inner, [{ r: [30, W - 152, 480, W - 40], rad: 5 }]);
       const at = W - 213;
       k.plate('top', [472, at - 7, 488, at + 7], 0, 0.9, m.trim, [], 2);
       k.ring('top', 480, at, 3.2, 0.35, 0.9, m.logo);
@@ -2864,9 +2857,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       k.plate('top', [0, 0, 437, W], -2, 0, m.shell, [{ r, rad: 3 }], 1);
       k.plate('top', r, -0.6, 0.6, m.dark, [{ r: [r[0] + 3, r[1] + 3, r[2] - 3, r[3] - 3], rad: 2 }], 3);
       k.mesh('top', [r[0] + 3, r[1] + 3, r[2] - 3, r[3] - 3], 0.2, { k: 'square', p: 1.6, open: 0.5 }, [], 2, m.dark);
-      const s: Hole[] = [];
-      for (let d = 24; d < 250; d += 62) for (const v of [38, W - 44]) s.push({ r: [d, v, d + 52, v + 5], rad: 2.5 });
-      k.plate('top', [4, 6, 434, W - 6], -5, -3.8, m.inner, [{ r: [24, 52, 262, W - 52], rad: 5 }, ...s]);
+      k.plate('top', [4, 6, 434, W - 6], -5, -3.8, m.inner, [{ r: [24, 52, 262, W - 52], rad: 5 }]);
       const at = 26;
       k.plate('top', [298, at - 2.4, 308, at + 2.4], 0, 0.3, m.trim, [], 2.4);
       ports(k, 'top', 'u', at, [['usb', 324], ['usb', 344], ['jack', 362], ['jack', 374], ['reset', 388, 6]], 0);
@@ -2927,9 +2918,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       const r: Rect = [14, W - 178, 432, W - 22];
       k.plate('top', [0, 0, D - 4, W], -2, 0, m.shell, [{ r, rad: 3 }], 1);
       k.mesh('top', r, -0.6, { k: 'square', p: 2.4, open: 0.48 }, [], 3);
-      const s: Hole[] = [];
-      for (let d = 26; d < 390; d += 66) for (const w of [32, 158]) s.push({ r: [d, W - w - 5, d + 56, W - w], rad: 2.5 });
-      k.plate('top', [4, 6, 444, W - 6], -5, -3.8, m.inner, [{ r: [24, W - 150, 424, W - 46], rad: 5 }, ...s]);
+      k.plate('top', [4, 6, 444, W - 6], -5, -3.8, m.inner, [{ r: [24, W - 150, 424, W - 46], rad: 5 }]);
       ports(k, 'top', 'u', W - 204, [['power', 420, 14], ['reset', 402, 7], ['usb3', 384], ['usb3', 366], ['c', 350], ['jack', 338]], 0);
     },
     bottom(k) {
@@ -3013,9 +3002,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       k.plate('top', [14, 0, D - 20, W], -2, 0, m.shell, [{ r, rad: 2 }], 0);
       k.mesh('top', r, -0.8, { k: 'round', p: 7, q: 7, open: 0.42 }, [], 2);
       k.box('top', [14, W - 211, D - 20, W - 209.6], 0, 0.15, m.dark);
-      const s: Hole[] = [];
-      for (let d = 46; d < 380; d += 62) for (const w of [24, 164]) s.push({ r: [d, W - w - 6, d + 50, W - w], rad: 3 });
-      k.plate('top', [16, 6, D - 24, W - 6], -5, -3.8, m.inner, [{ r: [40, W - 156, 412, W - 38], rad: 5 }, ...s]);
+      k.plate('top', [16, 6, D - 24, W - 6], -5, -3.8, m.inner, [{ r: [40, W - 156, 412, W - 38], rad: 5 }]);
       k.box(k.slope([0, 14], [14, 0]), [0, 0, W, Math.hypot(14, 14)], -2, 0, m.shell);
       // Two cloth straps across the case between steel loops, drawn lying nearly flat: ASUS's height doesn't count them.
       const cloth = k.paint(o.white ? '#b3aeaa' : '#17181b', { roughness: 0.95, metalness: 0 });
@@ -3094,9 +3081,10 @@ export interface StyledCase {
   lid: THREE.Group;
 }
 
-export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof CaseKit>[0], at: CaseLayout, o: CaseOptions, mats: CaseMats, reg: CaseRegistry): StyledCase {
+export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof CaseKit>[0], at: CaseLayout, o: CaseOptions, mats: CaseMats, reg: CaseRegistry, rails: RailSlot[] = []): StyledCase {
   const s = STYLES[look];
   const k = new CaseKit(size, mats, reg);
+  k.rails = rails;
   const L: CaseLayout = { ...at, trayEnd: Math.min(at.trayEnd, s.trayEnd ?? s.front1 - 2), shroud: at.shroud && { ...at.shroud, x1: Math.min(at.shroud.x1, s.front1 - 2) } };
   if (s.accent) (mats.accent as THREE.MeshStandardMaterial).color.set(s.accent);
   const shellHsl = (mats.shell as THREE.MeshStandardMaterial).color.getHSL({ h: 0, s: 0, l: 0 });
@@ -3118,6 +3106,7 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   tray(k, L, s.tray, CASE_DETAILS[look], o.white);
   if (s.feet) feet(k, s.feet);
   s.inside?.(k, L, o);
+  drawRails(k, k.rails, { x: [size.rx + 3, size.D - 3], y: [3, size.floor - 1], z: [3, size.W - 3] });
   k.flush();
   return { body: k.group, shroud: cover, lid };
 }

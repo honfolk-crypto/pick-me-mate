@@ -76,6 +76,7 @@ import { caseLookFor } from './caseLookList';
 import type { CaseLayout } from './caseParts';
 import { styledCase } from './caseStyles';
 import { CaseKit, type CaseMats, type CaseRegistry, type Rect as FlatRect } from './caseKit';
+import { railSlots, rowAcross } from './caseRails';
 import { fanMount, insides, plainShroud, sheet, type FanRow, type PsuBay } from './caseInside';
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
@@ -778,7 +779,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const z = C.zones.find((q) => q.ax === 'v' && q.inw[0] > 0);
     const zs = z && s.fans[z.id];
     if (!z || !zs || zs.slots.length < 2) return [];
-    const c = Math.min(W - t - zs.size / 2 - 2, Math.max(trayZ + zs.size / 2 + 2, z.cz ?? midZ));
+    const c = rowAcross(C, z, zs.size, trayZ, t);
     const h = zs.size / 2 - 4;
     return zs.slots.slice(1).map((_, i) => {
       const g = slotRect(z, zs.size, i + 1, zs.slots.length, zs.shift);
@@ -791,7 +792,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     return C.zones.flatMap((z) => {
       const zs = s.fans[z.id];
       if (!zs || z.ax !== 'h' || z.inw[1] >= 0) return [];
-      const c = Math.min(W - t - zs.size / 2 - 2, Math.max(trayZ + zs.size / 2 + 2, z.cz ?? midZ));
+      const c = rowAcross(C, z, zs.size, trayZ, t);
       const xs = zs.slots.map((_, i) => slotRect(z, zs.size, i, zs.slots.length, zs.shift).x);
       return [[Math.min(...xs) + 4, c - zs.size / 2 + 4, Math.max(...xs) + zs.size - 4, c + zs.size / 2 - 4] as FlatRect];
     });
@@ -808,6 +809,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       { white, colour: colour[0], side: sidePanel, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, light: () => glow('#ff2d95', 'rainbow') },
       caseMats(),
       reg,
+      railSlots(C, trayZ, (z) => z.need === 'mesh' && sidePanel !== 'mesh', t),
     );
     group.add(st.body, st.lid);
     dustFilter(st.lid);
@@ -1179,9 +1181,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // A bracket outside the back (SUP 01) isn't held in by the sides.
     if (z.x < 0) return z.cz ?? midZ;
     // Edge mounts (front, top, rear, bottom) sit across the main chamber.
-    // A measured front row stands ahead of the tray, so it may reach past it to the far side.
-    const from = z.cz !== undefined && z.ax === 'v' && z.inw[0] < 0 ? t : trayZ;
-    return Math.min(W - t - size / 2 - 2, Math.max(from + size / 2 + 2, z.cz ?? midZ));
+    return rowAcross(C, z, size, trayZ, t);
   };
   /** Unit vector (model space) pointing into the case from this zone's mount. */
   const inwardOf = (z: Zone) => {

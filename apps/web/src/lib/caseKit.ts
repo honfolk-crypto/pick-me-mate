@@ -13,6 +13,7 @@
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { SLOT_W, type RailSlot } from './caseRails';
 
 /** [u0, v0, u1, v1] in mm. */
 export type Rect = [number, number, number, number];
@@ -297,6 +298,8 @@ export class CaseKit {
   /** The floor (mm below the top) and how far the back panel sits in. */
   readonly floor: number;
   readonly rx: number;
+  /** Screw slots for fans and radiators, cut through whichever plates lie against them (caseRails.ts). */
+  rails: RailSlot[] = [];
   private bins = new Map<THREE.Material, THREE.BufferGeometry[]>();
   private meshMats = new Map<string, THREE.MeshStandardMaterial>();
 
@@ -425,9 +428,52 @@ export class CaseKit {
     return s;
   }
 
+  /** The fan and radiator screw slots that go through a plate: those lying against it, clear of its edges and other openings. */
+  private railCuts(f: Face, o: Rect | [number, number][], d0: number, d1: number, holes: Hole[]): Hole[] {
+    // The outer skin stays closed: fans are screwed to the steel behind it (only the floor is both).
+    if (typeof f === 'string' && f !== 'bottom' && f !== 'tray' && d1 > -1.5) return [];
+    const mx = typeof f === 'string' ? this.frame(f) : f;
+    const inv = mx.clone().invert();
+    const out: { r: Rect; rad: number; line: string }[] = [];
+    const lines = new Set<string>();
+    for (const s of this.rails) {
+      const into = s.into.clone().transformDirection(inv);
+      if (Math.abs(into.z) < 0.99) continue;
+      const c = s.at.clone().applyMatrix4(inv);
+      const gap = into.z < 0 ? d0 - c.z : c.z - d1;
+      if (gap < -4 || gap > 3.5) continue;
+      const along = s.along.clone().transformDirection(inv);
+      const [u, v] = [c.x, -c.y];
+      const flat = Math.abs(along.x) > 0.7;
+      const [lo, hi] = [Math.min(...s.screws), Math.max(...s.screws)];
+      /** The part of the slot from q0 to q1, mm from its middle. */
+      const piece = (q0: number, q1: number): Rect => {
+        const [x0, x1] = [u + along.x * q0, u + along.x * q1];
+        const [y0, y1] = [v - along.y * q0, v - along.y * q1];
+        const w = SLOT_W / 2;
+        return flat ? [Math.min(x0, x1), v - w, Math.max(x0, x1), v + w] : [u - w, Math.min(y0, y1), u + w, Math.max(y0, y1)];
+      };
+      const screws = s.screws.map((q): [number, number] => [u + along.x * q, v - along.y * q]);
+      // The maker's own slots, drawn with the case, already take these screws.
+      if (holes.some((h) => 'r' in h && Math.min(h.r[2] - h.r[0], h.r[3] - h.r[1]) < 14 && screws.every(([x, y]) => x > h.r[0] && x < h.r[2] && y > h.r[1] && y < h.r[3]))) {
+        for (const q of this.rails) if (q.line === s.line) q.cut = 1;
+        lines.add(s.line);
+        continue;
+      }
+      // As long as there is room for; near an edge or another opening shorter, down to a hole for each screw.
+      const fits = [[piece(-s.half, s.half)], [piece(lo - 5, hi + 5)], s.screws.map((q) => piece(q - SLOT_W / 2, q + SLOT_W / 2))].find((c) => c.every((r) => within(o, r, 1.5) && !holes.some((h) => meets(h, r, 1))));
+      if (!fits) continue;
+      s.cut = 1;
+      for (const r of fits) out.push({ r, rad: SLOT_W / 2, line: s.line });
+    }
+    // A row the maker's own slots already serve gets no more.
+    return out.filter((h) => !lines.has(h.line)).map(({ r, rad }) => ({ r, rad }));
+  }
+
   /** A flat plate with cut-outs, from depth d0 to d1: an outline (rectangle with corner radius, or points). */
   plate(f: Face, o: Rect | [number, number][], d0: number, d1: number, m: THREE.Material, holes: Hole[] = [], rad = 0) {
     const depth = d1 - d0;
+    if (this.rails.length && m !== this.m.glass && m !== this.m.frit) holes = [...holes, ...this.railCuts(f, o, d0, d1, holes)];
     const g = cut([o, rad, holes, depth], () => new THREE.ExtrudeGeometry(this.shape(o, rad, holes), { depth, bevelEnabled: false, curveSegments: 8 }));
     g.translate(0, 0, d0);
     this.put(f, g, m);
@@ -599,6 +645,33 @@ export class CaseKit {
     return out;
   }
 }
+
+const inPoly = (pts: [number, number][], x: number, y: number) => {
+  let on = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [[a, b], [c, d]] = [pts[i]!, pts[j]!];
+    if (b > y !== d > y && x < ((c - a) * (y - b)) / (d - b) + a) on = !on;
+  }
+  return on;
+};
+/** Points round a rectangle grown by g mm, about 6 mm apart. */
+const round = ([a, b, c, d]: Rect, g: number): [number, number][] => {
+  const [n, k] = [Math.ceil((c - a + 2 * g) / 6), Math.ceil((d - b + 2 * g) / 6)];
+  const x = (i: number) => a - g + ((c - a + 2 * g) * i) / n;
+  const y = (i: number) => b - g + ((d - b + 2 * g) * i) / k;
+  return [...Array.from({ length: n + 1 }, (_, i) => [[x(i), b - g], [x(i), d + g]] as [number, number][]).flat(), ...Array.from({ length: k + 1 }, (_, i) => [[a - g, y(i)], [c + g, y(i)]] as [number, number][]).flat()];
+};
+/** Whether a rectangle lies inside an outline, at least g mm from its edge. */
+const within = (o: Rect | [number, number][], r: Rect, g: number) =>
+  typeof o[0] === 'number'
+    ? r[0] - g > (o as Rect)[0] && r[1] - g > (o as Rect)[1] && r[2] + g < (o as Rect)[2] && r[3] + g < (o as Rect)[3]
+    : round(r, g).every(([x, y]) => inPoly(o as [number, number][], x, y)) && !(o as [number, number][]).some(([x, y]) => x > r[0] - g && x < r[2] + g && y > r[1] - g && y < r[3] + g);
+/** Whether a cut-out comes within g mm of a rectangle. */
+const meets = (h: Hole, r: Rect, g: number) => {
+  if ('r' in h) return h.r[0] < r[2] + g && h.r[2] > r[0] - g && h.r[1] < r[3] + g && h.r[3] > r[1] - g;
+  if ('c' in h) return Math.hypot(h.c[0] - Math.min(Math.max(h.c[0], r[0]), r[2]), h.c[1] - Math.min(Math.max(h.c[1], r[1]), r[3])) < h.rad + g;
+  return h.pts.some(([x, y]) => x > r[0] - g && x < r[2] + g && y > r[1] - g && y < r[3] + g) || round(r, g).some(([x, y]) => inPoly(h.pts, x, y));
+};
 
 /** Swap two corners of every triangle of an unindexed geometry, so it faces the other way. */
 function turnTriangles(g: THREE.BufferGeometry) {
