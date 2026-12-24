@@ -99,9 +99,6 @@ const KNOWN: string[] = [
    * from the maker (or a measured photo) to tell whether these pairs fit together at all.
    */
   'case-deepcool-ch510 front radiator: fans (top)',
-  'case-deepcool-ch510 top radiator: fans (front)',
-  'case-phanteks-eclipse-g360a front radiator: fans (top)',
-  'case-phanteks-eclipse-g360a top radiator: fans (front)',
   /*
    * Odd one: a rear 240 beside the card (O11 Vision). It needs a look at whether the checks or the model are wrong.
    */

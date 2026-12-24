@@ -21,7 +21,7 @@ export type FaceId = 'front' | 'back' | 'side' | 'far' | 'top' | 'bottom' | 'tra
 export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: number } | { pts: [number, number][] };
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
-  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'brick' | 'y';
+  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'brick' | 'y' | 'half';
   /** Spacing across, and down where it differs. */
   p: number;
   q?: number;
@@ -83,6 +83,16 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
   } else if (k === 'square') {
     const s = Math.sqrt(open);
     g.fillRect((w * (1 - s)) / 2, (h * (1 - s)) / 2, w * s, h * s);
+  } else if (k === 'half') {
+    // Antec's: a square cut in two by a diagonal.
+    const s = Math.sqrt(open);
+    g.fillRect((w * (1 - s)) / 2, (h * (1 - s)) / 2, w * s, h * s);
+    g.strokeStyle = '#fff';
+    g.lineWidth = w * (1 - s);
+    g.beginPath();
+    g.moveTo(0, h);
+    g.lineTo(w, 0);
+    g.stroke();
   } else if (k === 'dots') {
     // One round hole a repeat, in straight rows.
     g.beginPath();

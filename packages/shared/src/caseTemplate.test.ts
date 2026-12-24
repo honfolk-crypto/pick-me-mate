@@ -5,6 +5,10 @@ import { buildCaseTemplate, checkCompat, type CaseFacts, type CaseSpecs, type Mo
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
 const caseBySlug = (slug: string) => parts.find((p) => p.slug === slug) as Part<CaseSpecs>;
 
+/** Two cases as they stood before their own measurements went in, with the typical positions the template gives. */
+const typical: Part<any>[] = JSON.parse(readFileSync(new URL('./caseTemplate.fixture.json', import.meta.url), 'utf8'));
+const typicalCase = (slug: string) => typical.find((p) => p.slug === slug) as Part<CaseSpecs>;
+
 /** Read the facts back out of a hand-made catalogue case, as the AI would report them. */
 function factsOf(p: Part<CaseSpecs>): CaseFacts {
   const s = p.specs;
@@ -23,7 +27,7 @@ const byId = (s: CaseSpecs) => [...s.zones].sort((a, b) => a.id.localeCompare(b.
 
 describe('case template from facts', () => {
   it('places the positions exactly where the hand-made single-chamber cases have them', () => {
-    const p = caseBySlug('case-deepcool-ch560');
+    const p = typicalCase('case-deepcool-ch560');
     const t = buildCaseTemplate(factsOf(p));
     expect(byId(t)).toEqual(byId(p.specs));
     expect(t.bd).toEqual(p.specs.bd);
@@ -31,7 +35,7 @@ describe('case template from facts', () => {
   });
 
   it('places the positions exactly where the hand-made dual-chamber cases have them', () => {
-    const p = parts.find((x) => x.slug === 'case-antec-c8') as Part<CaseSpecs>;
+    const p = typicalCase('case-antec-c8');
     const t = buildCaseTemplate(factsOf(p));
     expect(byId(t)).toEqual(byId(p.specs));
     expect(t.bd).toEqual(p.specs.bd);

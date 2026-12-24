@@ -7,7 +7,7 @@ import type * as THREE from 'three';
 import type { CaseLookId } from './caseLookList';
 import type { CaseKit, Face, Pattern, Rect } from './caseKit';
 import { frame, glassPanel, ports, thumb, type BackSpec, type TraySpec } from './caseParts';
-import { sideFrame, type CaseOptions, type CaseStyle } from './caseStyle';
+import { onBack, plus, sideFrame, type CaseOptions, type CaseStyle } from './caseStyle';
 
 const FINE: Pattern = { k: 'hex', p: 3, open: 0.5 };
 const DUST: Pattern = { k: 'square', p: 1.6, open: 0.5 };
@@ -29,14 +29,6 @@ function shroudName(k: CaseKit, d0: number, d1: number, h0: number, h1: number) 
   mark(k, 'side', d0 + k.rx, h0, h, -4.9, m);
   k.text('side', 'Fractal', (d0 + d1) / 2 + k.rx + h * 0.35, (h0 + h1) / 2, h * 0.72, -4.8, { color: k.shade(-0.18), weight: 500, spacing: 0.02 });
 }
-/** A plus-shaped outline: a rectangle [w0, h0, w1, h1] with c mm square corners cut out for the fan's screws. */
-function plus(W: number, [w0, h0, w1, h1]: Rect, c: number): [number, number][] {
-  const [a, b] = [W - w1, W - w0];
-  return [[a + c, h0], [b - c, h0], [b - c, h0 + c], [b, h0 + c], [b, h1 - c], [b - c, h1 - c], [b - c, h1], [a + c, h1], [a + c, h1 - c], [a, h1 - c], [a, h0 + c], [a + c, h0 + c]];
-}
-/** A rectangle given from the glass side, on the back's own axis. */
-const onBack = (W: number, [w0, h0, w1, h1]: Rect): Rect => [W - w1, h0, W - w0, h1];
-
 /** An upright (or lying) rubber grommet with its zigzag slit. */
 function zigzag(k: CaseKit, [d0, h0, d1, h1]: Rect, d = 0) {
   const r: Rect = [d0 + k.rx, h0, d1 + k.rx, h1];
