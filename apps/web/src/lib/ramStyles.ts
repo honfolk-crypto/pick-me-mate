@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { printTexture } from './fanMarks';
 import { RAM_DESIGNS, type Finish, type Pen, type Pt, type RamDesign } from './ramDesigns';
+import { techWord } from './ramLetters';
 import type { RamLookId } from './ramLookList';
 
 export interface RamRegistry {
@@ -34,8 +35,16 @@ export const SEAT = 4;
 /** The body stands this far in from the stick's full thickness, which the raised parts then use. */
 const INSET = 0.8;
 const PCB = 1.3;
+/** Thickness of each heatspreader plate. */
+const PLATE = 1.2;
 /** Height of a standard module's board. */
 const PCB_H = 31.25;
+
+/** Where the key notch sits along the board seen from the face with the names, as a share of its length. */
+const KEY = { ddr5: 0.509, ddr4: 0.466 };
+/** Heights of the clip notches in the board's ends, and how deep they go. */
+const CLIPS = [[4.2, 6.6], [10.9, 13.7]] as const;
+const CLIP_DEEP = 2;
 
 const PLAIN: RamDesign = { frame: [0, 400, 100, 0], body: [[8, 0], [392, 0], [392, 86], [8, 86]], art: () => {} };
 
@@ -68,6 +77,7 @@ function brushed(): THREE.DataTexture {
 
 const FINISH: Record<Finish, THREE.MeshStandardMaterialParameters> = {
   paint: { metalness: 0.25, roughness: 0.5 },
+  satin: { metalness: 0.5, roughness: 0.42 },
   brushed: { metalness: 0.55, roughness: 0.36 },
   gloss: { metalness: 0.1, roughness: 0.16 },
 };
@@ -126,6 +136,14 @@ function pen(g: CanvasRenderingContext2D, across: (x: number) => number, Y: (y: 
       });
       g.restore();
     },
+    tech: (text, x, y, w, col, o = {}) => {
+      g.save();
+      g.translate(X(x), Y(y));
+      g.rotate((((back ? -1 : 1) * (o.turn ?? 0)) * Math.PI) / 180);
+      g.scale(k, k);
+      techWord(g, text, w, col, o);
+      g.restore();
+    },
     group: (cx, draw) => {
       X = (x) => across(cx) + (x - cx) * k;
       draw();
@@ -141,6 +159,36 @@ function pen(g: CanvasRenderingContext2D, across: (x: number) => number, Y: (y: 
   };
 }
 
+/** The board's outline: clip notches in both ends, cut top corners, the key notch and a contact edge that bows a little. */
+function boardShape(len: number, top: number, key: number): THREE.Shape {
+  const s = new THREE.Shape();
+  const end = (x: number, d: number, up: boolean) => {
+    const at = CLIPS.map(([a, b]) => [[x, a], [x + d, a], [x + d, b], [x, b]] as Pt[]);
+    for (const p of up ? at.flat() : at.reverse().flatMap((q) => q.reverse())) s.lineTo(...p);
+  };
+  s.moveTo(0.4, -SEAT + 0.15);
+  s.quadraticCurveTo(key * 0.6, -SEAT - 0.05, key - 1.2, -SEAT + 0.05);
+  s.lineTo(key - 1.2, -0.6);
+  s.absarc(key, -0.6, 1.2, Math.PI, 0, true);
+  s.lineTo(key + 1.2, -SEAT + 0.05);
+  s.quadraticCurveTo(key + (len - key) * 0.4, -SEAT - 0.05, len - 0.4, -SEAT + 0.15);
+  s.lineTo(len, -SEAT + 0.55);
+  end(len, -CLIP_DEEP, true);
+  s.lineTo(len, top - 1.4);
+  s.lineTo(len - 1.4, top);
+  s.lineTo(1.4, top);
+  s.lineTo(0, top - 1.4);
+  end(0, CLIP_DEEP, false);
+  s.lineTo(0, -SEAT + 0.55);
+  s.closePath();
+  for (const x of [1.7, len - 1.7]) {
+    const hole = new THREE.Path();
+    hole.absarc(x, 0.1, 0.75, 0, Math.PI * 2, true);
+    s.holes.push(hole);
+  }
+  return s;
+}
+
 export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
   const { len, h } = c;
   const out = new THREE.Group();
@@ -152,8 +200,14 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
   out.add(g);
   const add = (parts: THREE.BufferGeometry[], m: THREE.Material, shadow = true) => {
     if (!parts.length) return;
-    const geo = parts.length === 1 ? parts[0]! : mergeGeometries(parts)!;
-    if (parts.length > 1) for (const q of parts) q.dispose();
+    // Rounded parts come with an index and extruded ones without; merging needs them alike.
+    const flat = parts.map((q) => {
+      const f = q.index ? q.toNonIndexed() : q;
+      if (f !== q) q.dispose();
+      return f;
+    });
+    const geo = flat.length === 1 ? flat[0]! : mergeGeometries(flat)!;
+    if (flat.length > 1) for (const q of flat) q.dispose();
     const mesh = new THREE.Mesh(reg.geo(geo), m);
     mesh.castShadow = mesh.receiveShadow = shadow;
     g.add(mesh);
@@ -162,74 +216,153 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
   const mid = STICK_T / 2;
   const [b0, b1] = [mid - PCB / 2, mid + PCB / 2];
 
-  // ----- circuit board and its gold contacts, either side of the key notch -----
   const bare = c.look === 'crucial-bare';
-  const top = Math.min(bare ? h : h - 1, PCB_H - SEAT);
-  const key = len * 0.505;
-  add([box(0, len, 0, top, b0, b1), box(0, key - 1.5, -SEAT, 0, b0, b1), box(key + 1.5, len, -SEAT, 0, b0, b1)], reg.mat({ color: bare ? '#1f4a2c' : '#101216', roughness: 0.6 }));
+  const pale = new THREE.Color(c.colour).getHSL({ h: 0, s: 0, l: 0 }).l > 0.6;
+  const D = (c.look && RAM_DESIGNS[c.look]?.(pale)) || PLAIN;
+
+  // ----- circuit board and its gold contacts, 144 a side, either side of the key notch -----
+  const top = Math.min(bare ? h : h - 1.2, PCB_H - SEAT);
+  const key = len * (D.key ?? (D.ddr4 ? KEY.ddr4 : KEY.ddr5));
+  add([new THREE.ExtrudeGeometry(boardShape(len, top, key), { depth: PCB, bevelEnabled: false, curveSegments: 5 }).translate(0, 0, b0)], reg.mat({ color: bare ? '#262a33' : '#121418', roughness: 0.55 }));
   const pins: THREE.BufferGeometry[] = [];
-  for (const [x0, x1] of [[2.6, key - 2.6], [key + 2.6, len - 2.6]] as const) {
-    const n = Math.floor((x1 - x0) / 1.7);
+  for (const [x0, x1] of [[3.2, key - 2.2], [key + 2.2, len - 3.2]] as const) {
+    const n = Math.round((x1 - x0) / 0.85);
+    const p = (x1 - x0) / n;
+    // Two faces a contact, not a box: nothing but its front is ever seen.
     for (let i = 0; i < n; i++) {
-      const x = x0 + ((x1 - x0) * i) / n;
-      pins.push(box(x, x + 1.25, -SEAT + 0.3, -0.5, b0 - 0.05, b1 + 0.05));
+      const x = x0 + p * (i + 0.5);
+      pins.push(new THREE.PlaneGeometry(p * 0.7, 2.6).translate(x, -SEAT + 1.65, b1 + 0.04), new THREE.PlaneGeometry(p * 0.7, 2.6).rotateY(Math.PI).translate(x, -SEAT + 1.65, b0 - 0.04));
     }
   }
-  add(pins, reg.mat({ color: '#d2a64b', metalness: 0.75, roughness: 0.3 }), false);
+  add(pins, reg.mat({ color: '#d9ac50', metalness: 0.75, roughness: 0.3 }), false);
+
+  // ----- what sits on the board: memory chips, their small capacitors and the resistors above the contacts -----
+  const chips: THREE.BufferGeometry[] = [];
+  const caps: THREE.BufferGeometry[] = [];
+  const both = (into: THREE.BufferGeometry[], x0: number, x1: number, y0: number, y1: number, d: number) => {
+    into.push(box(x0, x1, y0, y1, b1, b1 + d));
+    if (!bare) into.push(box(x0, x1, y0, y1, b0 - d, b0));
+  };
+  for (const x0 of [5.2, 85]) {
+    for (let i = 0; i < 4; i++) {
+      const x = x0 + i * 11.3;
+      both(chips, x, x + 9.1, 1.4, 12.7, 0.85);
+      if (bare) for (const y of [2.4, 6, 9, 11.4]) caps.push(box(x + 9.8, x + 10.5, y, y + 1.1, b1, b1 + 0.5));
+    }
+  }
+  if (bare) {
+    // The power chip with its two coils and the parts round it.
+    chips.push(box(66.4, 70.2, 18.4, 22.2, b1, b1 + 0.8), box(58.5, 61.5, 22.8, 24.8, b1, b1 + 0.9));
+    const coils = [box(61.8, 65, 20.4, 23.2, b1, b1 + 1.2), box(61.8, 65, 16.8, 19.6, b1, b1 + 1.2), box(72, 74.6, 20.4, 22.6, b1, b1 + 1.2)];
+    add(coils, reg.mat({ color: '#8b857c', metalness: 0.3, roughness: 0.55 }));
+    for (const y of [16.6, 18.2, 19.8, 21.6]) caps.push(box(58.4, 60.2, y, y + 0.9, b1, b1 + 0.6));
+    for (const x of [65.5, 67, 68.7, 70.3]) caps.push(box(x, x + 0.9, 23.6, 25.4, b1, b1 + 0.6), box(x, x + 0.9, 14.2, 15.9, b1, b1 + 0.6));
+    for (const y of [20.2, 21.6]) caps.push(box(76, 77.8, y, y + 0.9, b1, b1 + 0.6));
+  } else {
+    for (const [x0, x1] of [[7, key - 8], [key + 8, len - 7]] as const) for (let x = x0, i = 0; x < x1; x += 1.7, i++) if (i % 7 < 5) both(caps, x, x + 0.6, 0.1, 1, 0.35);
+  }
+  add(chips, reg.mat({ color: '#17181b', roughness: 0.5 }), bare);
+  add(caps, reg.mat({ color: '#a39b8c', metalness: 0.35, roughness: 0.45 }), false);
+
+  const H = h + SEAT;
+  const [fx0, fx1, fy0, fy1] = D.frame;
+  const mm = len / (fx1 - fx0);
+  /** A picture for one face, in the design's own pixels. */
+  const face = (what: string, draw: (p: Pen, g2: CanvasRenderingContext2D) => void, back = false, px = 1536) =>
+    printTexture(`ram|${what}|${c.look}|${pale}|${back}|${H}|${len}`, len, H, (g2) => {
+      g2.translate(-len / 2, -H / 2);
+      const X = (x: number) => (x - fx0) * mm;
+      draw(pen(g2, back ? (x) => len - X(x) : X, (y) => ((y - fy1) / (fy0 - fy1)) * H, mm, back), g2);
+    }, px);
 
   if (bare) {
-    // The memory chips on both faces, the power chip in the middle and the maker's sticker.
-    const chips: THREE.BufferGeometry[] = [];
-    for (const [z0, z1] of [[b1, b1 + 1], [b0 - 1, b0]] as const) {
-      for (let i = 0; i < 8; i++) {
-        const x = 7 + i * 13 + (i > 3 ? 17 : 0);
-        chips.push(box(x, x + 9.5, 4, 15, z0, z1));
-      }
-      chips.push(box(mid + 60, mid + 65, 8, 13, z0, z1));
-    }
-    add(chips, reg.mat({ color: '#15161a', roughness: 0.45 }));
-    add([box(20, 52, 17, 25, b1, b1 + 0.1)], reg.mat({ color: '#e9ebee', roughness: 0.6 }), false);
+    const t = face('bare', (p) => D.art(p, '#f2f3f5'));
+    const etched = face('etched', (p) => D.relief?.(p));
+    for (const [q, z] of [[etched, 0.03], [t, 0.9]] as const) if (q) add([new THREE.PlaneGeometry(len, H).translate(len / 2, h - H / 2, b1 + z)], reg.mat({ map: q, transparent: true, depthWrite: false, roughness: 0.5 }), false);
     return out;
   }
 
-  const pale = new THREE.Color(c.colour).getHSL({ h: 0, s: 0, l: 0 }).l > 0.6;
-  const D = RAM_DESIGNS[c.look!]?.(pale) ?? PLAIN;
-  const [fx0, fx1, fy0, fy1] = D.frame;
-  const X = (x: number) => Math.min(len, Math.max(0, ((x - fx0) / (fx1 - fx0)) * len));
-  const Y = (y: number) => Math.min(h, ((fy0 - y) / (fy0 - fy1)) * (h + SEAT) - SEAT);
+  const X = (x: number) => Math.min(len, Math.max(0, (x - fx0) * mm));
+  const Y = (y: number) => Math.min(h, ((fy0 - y) / (fy0 - fy1)) * H - SEAT);
   const shape = (pts: Pt[]) => new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(X(x), Y(y))));
   /** A block of this outline from z0 to z1, its edges eased inwards so it stays inside the outline. */
   const block = (pts: Pt[], z0: number, z1: number, ease = 0.3) => {
     const e = Math.min(ease, (z1 - z0) / 3);
-    return new THREE.ExtrudeGeometry(shape(pts), { depth: z1 - z0 - 2 * e, bevelEnabled: e > 0, bevelThickness: e, bevelSize: e, bevelOffset: -e, bevelSegments: 1 }).translate(0, 0, z0 + e);
+    return new THREE.ExtrudeGeometry(shape(pts), { depth: z1 - z0 - 2 * e, bevelEnabled: e > 0, bevelThickness: e, bevelSize: e, bevelOffset: -e, bevelSegments: 2 }).translate(0, 0, z0 + e);
   };
+  /** A raised part standing `d` out of the plate at z, its sides sloping in by `slope` mm. */
+  const rise = (pts: Pt[], z: number, d: number, slope: number) =>
+    new THREE.ExtrudeGeometry(shape(pts), { depth: 0.01, bevelEnabled: true, bevelThickness: d, bevelSize: slope, bevelOffset: -slope, bevelSegments: 1 }).translate(0, 0, z);
 
-  // ----- heatspreader -----
+  // ----- heatspreader: a plate either side of the board, closed along the top -----
   const lit = c.rgb && !!D.light;
   const colour = D.base ?? c.colour;
-  const spread = reg.mat({ color: colour, ...FINISH.paint });
-  const same = [block(D.body, INSET, STICK_T - INSET)];
+  const [f0, f1] = [INSET, STICK_T - INSET];
+  // Fine grain on the paint, with the design's grooves and patterns cut into it.
+  const relief = face('relief', (p, g2) => {
+    g2.fillStyle = '#808080';
+    g2.fillRect(0, 0, len, H);
+    let seed = 11;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 26000; i++) {
+      g2.fillStyle = rnd() > 0.5 ? '#868686' : '#7a7a7a';
+      g2.fillRect(rnd() * len, rnd() * H, 0.16, 0.16);
+    }
+    D.relief?.(p);
+  });
+  if (relief) {
+    // Surfaces carry millimetres as their picture coordinates.
+    relief.colorSpace = THREE.NoColorSpace;
+    relief.repeat.set(1 / len, 1 / H);
+    relief.offset.set(0, SEAT / H);
+  }
+  const bump = relief ? { bumpMap: relief, bumpScale: 1.6 } : {};
+  const fronts: THREE.BufferGeometry[] = [];
+  /** Give parts millimetre picture coordinates and remember them for the print. */
+  const mapped = (q: THREE.BufferGeometry) => {
+    const at = q.getAttribute('position');
+    const uv = q.getAttribute('uv');
+    for (let i = 0; i < at.count; i++) uv.setXY(i, at.getX(i), at.getY(i));
+    fronts.push(q);
+    return q;
+  };
+  const same = [mapped(block(D.body, f1 - PLATE, f1, 0.35)), mapped(block(D.body, f0, f0 + PLATE, 0.35))];
+  // The closed top, a little lower than the plates so the seam between them shows.
+  const line = Math.min(top + 0.4, h - 1.6);
+  const lid = clipAbove(D.body.map(([x, y]): Pt => [X(x), Y(y)]), line);
+  if (lid.length > 2) same.push(mapped(new THREE.ExtrudeGeometry(new THREE.Shape(lid.map(([x, y]) => new THREE.Vector2(Math.min(len - 0.3, Math.max(0.3, x)), Math.max(line, y - 0.35)))), { depth: STICK_T - 2 * INSET - 0.6, bevelEnabled: false }).translate(0, 0, INSET + 0.3)));
   const others = new Map<string, THREE.BufferGeometry[]>();
   for (const r of D.raised ?? []) {
     const d = INSET * r.up * 0.95;
-    const both = [block(r.pts, STICK_T - INSET - 0.3, STICK_T - INSET + d, 0.2), block(r.pts, INSET - d, INSET + 0.3, 0.2)];
-    if (!r.col && (r.finish ?? 'paint') === 'paint') same.push(...both);
+    const pair = [mapped(rise(r.pts, f1, d, r.slope ?? 0.2)), mapped(rise(r.pts, f0, d, r.slope ?? 0.2))];
+    if (!r.col && (r.finish ?? 'paint') === 'paint') same.push(...pair);
     else {
       const id = `${r.col ?? colour}|${r.finish ?? 'paint'}`;
-      others.set(id, [...(others.get(id) ?? []), ...both]);
+      others.set(id, [...(others.get(id) ?? []), ...pair]);
     }
   }
-  add(same, spread);
+  add(same, reg.mat({ color: colour, ...FINISH.paint, ...bump }));
   for (const [id, parts] of others) {
     const [color, finish] = id.split('|') as [string, Finish];
-    add(parts, reg.mat({ color, ...FINISH[finish], ...(finish === 'brushed' ? { map: brushed() } : {}) }));
+    add(parts, reg.mat({ color, ...FINISH[finish], ...(finish === 'brushed' ? { map: brushed() } : finish === 'gloss' ? {} : bump) }));
   }
-  add((D.fins ?? []).map((f) => block(f, INSET, STICK_T - INSET, 0.2)), reg.mat({ color: pale ? '#d9dce1' : '#0c0d10', ...FINISH.gloss }));
+  add((D.fins ?? []).map((f) => mapped(block(f, INSET, STICK_T - INSET, 0.2))), reg.mat({ color: pale ? '#d9dce1' : '#0c0d10', ...FINISH.gloss }));
+  const screws = (D.screws ?? []).flatMap(([x, y, r]) =>
+    [1, -1].flatMap((s) => {
+      const z = s > 0 ? f1 : f0;
+      const ring = new THREE.LatheGeometry([[0.45, -0.2], [0.5, 0.3], [0.85, 0.42], [1, 0.25], [1, -0.2]].map(([a, b]) => new THREE.Vector2(a! * r, b!)), 18).rotateX((s * Math.PI) / 2);
+      return [ring.translate(X(x), Y(y), z)];
+    }),
+  );
+  add(screws, reg.mat({ color: '#565b65', metalness: 0.75, roughness: 0.35 }));
+  add((D.screws ?? []).flatMap(([x, y, r]) => [1, -1].map((s) => new THREE.CircleGeometry(r * 0.5, 6).rotateY(s > 0 ? 0 : Math.PI).translate(X(x), Y(y), (s > 0 ? f1 : f0) + s * 0.1))), reg.mat({ color: '#050506', roughness: 0.8 }), false);
 
   // ----- light bar: frosted plastic with the colours running along it -----
+  const bars: THREE.BufferGeometry[] = [];
   if (D.light) {
     const parts = D.light.map((l) => {
-      const q = block(l, INSET - 0.15, STICK_T - INSET + 0.15, 0.3);
+      const q = block(l, INSET - 0.15, STICK_T - INSET + 0.15, 0.45);
+      bars.push(q.clone());
       const at = q.getAttribute('position');
       const uv = q.getAttribute('uv');
       for (let i = 0; i < at.count; i++) uv.setXY(i, (at.getX(i) / len) * 0.8, 0.5);
@@ -238,24 +371,67 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
     add(parts, lit ? reg.light() : reg.mat({ color: '#d9dce1', roughness: 0.4 }));
   }
 
-  // ----- print on both faces -----
+  // ----- print, laid on the surfaces themselves so it follows every step -----
   if (D !== PLAIN) {
-    const H = h + SEAT;
     const ink = pale ? '#17191d' : '#f2f3f5';
-    for (const back of [false, true]) {
-      const t = printTexture(`ram|${c.look}|${pale}|${back}|${H}|${len}`, len, H, (g2) => {
-        const k = len / (fx1 - fx0);
-        g2.translate(-len / 2, -H / 2);
-        const px = (x: number) => ((x - fx0) / (fx1 - fx0)) * len;
-        const py = (y: number) => ((y - fy1) / (fy0 - fy1)) * H;
-        D.art(pen(g2, back ? (x) => len - px(x) : px, py, k, back), ink);
-      }, 1024);
-      if (!t) continue;
-      const face = new THREE.PlaneGeometry(len, H);
-      if (back) face.rotateY(Math.PI);
-      face.translate(len / 2, h - H / 2, back ? 0 : STICK_T);
-      add([face], reg.mat({ map: t, transparent: true, depthWrite: false, roughness: 0.45, metalness: 0.1 }), false);
+    const surfaces = [...fronts, ...bars];
+    const print = (t: THREE.Texture | null, axis: 'y' | 'z', sign: 1 | -1) => {
+      if (!t) return;
+      const q = decal(surfaces, axis, sign, len, H);
+      if (q) add([q], reg.mat({ map: t, transparent: true, depthWrite: false, roughness: 0.45, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }), false);
+    };
+    for (const back of [false, true]) print(face('print', (p) => D.art(p, ink), back), 'z', back ? -1 : 1);
+    if (D.top) {
+      const t = printTexture(`ram|top|${c.look}|${pale}|${len}`, len, STICK_T, (g2) => {
+        g2.translate(-len / 2, -STICK_T / 2);
+        D.top!(pen(g2, (x) => (x - fx0) * mm, (y) => y, mm, false), ink);
+      }, 1536);
+      print(t, 'y', 1);
     }
+    for (const q of bars) q.dispose();
   }
   return out;
+}
+
+/** The part of an outline above a height, in mm. */
+function clipAbove(pts: Pt[], y: number): Pt[] {
+  const out: Pt[] = [];
+  pts.forEach((p, i) => {
+    const q = pts[(i + 1) % pts.length]!;
+    if (p[1] >= y) out.push(p);
+    if (p[1] >= y !== q[1] >= y) out.push([p[0] + ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1]), y]);
+  });
+  return out;
+}
+
+/** A skin over every surface facing one way, with picture coordinates across the whole face (or the top edge). */
+function decal(parts: THREE.BufferGeometry[], axis: 'y' | 'z', sign: 1 | -1, len: number, H: number): THREE.BufferGeometry | null {
+  const pos: number[] = [];
+  const nor: number[] = [];
+  const uvs: number[] = [];
+  const n = new THREE.Vector3();
+  const v = new THREE.Vector3();
+  for (const q of parts) {
+    const at = q.getAttribute('position');
+    const nn = q.getAttribute('normal');
+    for (let i = 0; i < at.count; i += 3) {
+      n.fromBufferAttribute(nn, i);
+      if (n[axis] * sign < 0.45) continue;
+      for (let j = i; j < i + 3; j++) {
+        v.fromBufferAttribute(at, j);
+        n.fromBufferAttribute(nn, j);
+        const x = v.x / len;
+        uvs.push(axis === 'y' ? x : sign > 0 ? x : 1 - x, axis === 'y' ? 1 - v.z / STICK_T : (v.y + SEAT) / H);
+        v.addScaledVector(n, 0.004);
+        pos.push(v.x, v.y, v.z);
+        nor.push(n.x, n.y, n.z);
+      }
+    }
+  }
+  if (!pos.length) return null;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  return g;
 }
