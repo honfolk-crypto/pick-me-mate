@@ -60,6 +60,7 @@ const zoneSchema = z.object({
   turn: z.object({ x: num(0, 700), z: num(0, 400) }).optional(),
   back: z.literal(1).optional(),
   tray: z.literal(1).optional(),
+  on: z.literal(1).optional(),
   need: z.literal('mesh').optional(),
   th: z.record(z.number().min(20).max(200)).optional(),
   rh: z.record(z.number()).optional(),

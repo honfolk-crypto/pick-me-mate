@@ -76,7 +76,7 @@ import { caseLookFor } from './caseLookList';
 import type { CaseLayout } from './caseParts';
 import { styledCase } from './caseStyles';
 import { CaseKit, type CaseMats, type CaseRegistry, type Rect as FlatRect } from './caseKit';
-import { railSlots, rowAcross } from './caseRails';
+import { ON_TRAY_DEEP, railSlots, rowAcross } from './caseRails';
 import { fanMount, insides, plainShroud, sheet, type FanRow, type PsuBay } from './caseInside';
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
@@ -470,7 +470,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // width of the case to itself.
     const upright = C.gm?.find((m) => m.kind === 'upright');
     // It also stops at a side bracket beside the board, which is set into it.
-    const trayBracket = C.zones.filter((z) => z.tray).map((z) => z.x - 4);
+    const trayBracket = C.zones.filter((z) => z.tray && !z.on).map((z) => z.x - 4);
     const trayEnd = Math.min(upright?.x !== undefined && upright.y !== undefined && upright.y <= H - 96 ? upright.x - 6 : D - R, ...trayBracket);
 
     // Top panel
@@ -742,7 +742,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       taken: s.gpu && s.mobo && cardAt !== 'upright' ? [first, first + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
       vertical: cardAt === 'vertical',
       board: s.mobo ? { top: bd.y, ports: moboLayoutFor(s.mobo)?.ports ?? [], shield: moboLayoutFor(s.mobo)?.shield ?? '#1b1c20' } : null,
-      trayEnd: Math.min(D - R, ...zones.filter((z) => z.tray).map((z) => z.x - 4)),
+      trayEnd: Math.min(D - R, ...zones.filter((z) => z.tray && !z.on).map((z) => z.x - 4)),
       shroud: shrouded ? { x1: shroudEnd(C), y: shroudTop(C) } : null,
     };
   }
@@ -1178,6 +1178,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // Bracket beside the board, set just behind the tray plane (so a long graphics card clears it): fans face the
     // glass with any radiator behind them.
     // A fan thicker than the room behind the tray plane comes forward so it stays inside the case.
+    if (z.on) return trayZ - ON_TRAY_DEEP + 0.5 + d / 2;
     if (z.tray) return Math.max(trayZ - 2 - d / 2, t + 1 + (C.ft != null ? r : 0) + d / 2);
     // Brackets just inside a side panel.
     if (z.ax === 'fh' || z.ax === 'fv') return W - t - 1 - r - d / 2;
@@ -1845,7 +1846,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const space = { bounds: new THREE.Box3(P(rx + R + t, B - t, trayZ - 1), P(D - R - t, R + t, W - t - 3)), obstacles };
     const [bw] = boardSize(M);
     const edge = C.bd.x + bw;
-    const end = Math.min(D - R, ...C.zones.filter((z) => z.tray).map((z) => z.x - 4));
+    const end = Math.min(D - R, ...C.zones.filter((z) => z.tray && !z.on).map((z) => z.x - 4));
     const plug = (o: MoboLayout['boxes'][number]) => P(C.bd.x + o[0] + o[2] / 2, C.bd.y + o[1] + o[3] / 2, boardZ + o[4]);
     const [X, Y, Z] = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
     // Measured boards say where their sockets are: the 24-pin is the 52 mm long one, the processor's are 18 mm.

@@ -108,6 +108,8 @@ export interface Zone {
    * breathe through the vented panel on the far side. Only used with ax 'fv'.
    */
   tray?: 1;
+  /** With `tray`: 1 where the fans are screwed to the tray's own face, in a shallow recess, and the tray runs on behind them (View 270). */
+  on?: 1;
   /** The side panel this position needs, when it only exists with that panel (the North's side bracket: mesh). */
   need?: 'mesh';
   /** 1 where the maker says this position can't be used with a vertically mounted graphics card (NR200P left side). */

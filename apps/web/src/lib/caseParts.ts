@@ -88,6 +88,8 @@ export interface BackSpec {
   mat?: 'shell' | 'inner';
   /** Extra perforated areas [z0, y0, z1, y1]. */
   areas?: { r: Rect; p: Pattern; rad?: number }[];
+  /** The maker's own screw slots and holes for the fan. */
+  cuts?: Hole[];
   /** Thumbscrews holding the side panels: heights, on both edges. */
   screws?: number[];
   screwLen?: number;
@@ -152,6 +154,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
     holes.push({ r: a.r, rad: a.rad ?? 2 });
     k.mesh('back', a.r, -0.8, a.p, [], a.rad ?? 2);
   }
+  holes.push(...(s.cuts ?? []));
   k.plate('back', s.tilt ? [[0, 0], [W, 0], [W, k.floor], [0, k.floor - s.tilt]] : [0, s.from ?? s.cut ?? 0, W, k.floor - (s.cut ?? 0)], -1.5, 0, m[s.mat ?? 'shell'], holes, s.rad ?? 2);
   // A folded lip round the I/O and slot openings.
   frame(k, 'back', block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
@@ -498,7 +501,10 @@ function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening[
   const mid = (w0 + w1) / 2;
   const n = Math.max(2, Math.round((u1 - u0) / (slit === 'cross' ? 28 : slit === 'slant' ? 20 : 14)));
   const at = (i: number) => u0 + ((u1 - u0) * i) / n;
-  if (slit === 'zigzag') {
+  if (slit === 'line') {
+    cutAt(u0 + 5, mid, u1 - 5, mid);
+    if (up) for (const v of [u0 + 5, u1 - 5]) k.disc(f, mid, v, 1.4, d0 + 0.6, d0 + 0.75, line);
+  } else if (slit === 'zigzag') {
     const amp = (w1 - w0) / 4;
     for (let i = 0; i < n; i++) {
       const s = i % 2 ? 1 : -1;

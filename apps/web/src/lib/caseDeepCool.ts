@@ -2,9 +2,9 @@
 import type * as THREE from 'three';
 import type { CaseLookId } from './caseLookList';
 import type { CaseKit, Face, Hole, Pattern, Rect } from './caseKit';
-import { frame, glassPanel, ports, type Port } from './caseParts';
+import { frame, glassPanel, ports, thumb, type Port } from './caseParts';
 import { blocks, cells, floorFilter } from './caseMakers';
-import { onBack, plus, sideFans, sideFrame, type CaseStyle } from './caseStyle';
+import { plus, sideFans, sideFrame, type CaseStyle } from './caseStyle';
 
 type Pt = [number, number];
 
@@ -34,55 +34,125 @@ function strip(k: CaseKit, at: number, buttons: [number, string][], list: [Port,
   for (const [, d, name] of list) if (name) k.text('top', name, d, at - 9.5, 2.2, 0.1, { weight: 600, turn: Math.PI, color: k.shade(-0.6) });
 }
 
-/** What the CH510 and CH560 share: one frame, with other fronts and doors. `off` moves the grommets, `inner` is a black frame on every colour. */
-function ch500(off: number, black: boolean): Pick<CaseStyle, 'back' | 'tray' | 'shroud' | 'bottom' | 'accent'> {
+/** The holes in the CH500 cases' steel. */
+const VENT: Pattern = { k: 'square', p: 5.5, open: 0.52 };
+
+/**
+ * What the CH510 and CH560 share: one frame, with other fronts and doors. `black` is a black frame on every colour.
+ * Measured on the scale drawings in DeepCool's own manuals.
+ */
+function ch500(black: boolean): Pick<CaseStyle, 'back' | 'tray' | 'shroud' | 'bottom' | 'accent'> {
   const mat = black ? ('inner' as const) : ('shell' as const);
   return {
     accent: TEAL,
     back: {
       slots: 7,
       slotW: 104,
-      vent: SQUARES,
-      ventPts: plus(230, [15, 37, 146, 187], 18),
-      covers: SQUARES,
-      areas: [{ r: onBack(230, [14, 203, 70, 343]), p: SQUARES }],
-      screws: [60, 425],
+      vent: VENT,
+      ventPts: [[102, 41.8], [195.6, 41.8], [195.6, 73.8], [211.6, 73.8], [211.6, 149], [195.6, 149], [195.6, 182], [102, 182], [102, 149], [86, 149], [86, 73.8], [102, 73.8]],
+      // Slots for a 120 mm fan, which slides up and down, and round holes for a 140 mm one.
+      cuts: [
+        ...[96.2, 201.2].flatMap((u): Hole[] => [[46.2, 69.4], [153.2, 176.4]].map(([a, b]) => ({ r: [u - 2.6, a!, u + 2.6, b!], rad: 2.6 }))),
+        ...[86.3, 211].flatMap((u): Hole[] => [49.3, 173.7].map((v) => ({ c: [u, v], rad: 2.4 }))),
+      ],
+      covers: VENT,
+      areas: [{ r: [155.3, 199, 215.6, 341], p: VENT, rad: 6 }],
       mat,
       coverMat: mat,
     },
-    tray: {
-      holes: [{ r: [68, 72, 230, 200], rad: 5 }, { r: [286 + off, 88, 316 + off, 183], rad: 6, grommet: 1 }, { r: [286 + off, 208, 316 + off, 303], rad: 6, grommet: 1 }],
-      marks: [[280 + off, 80, 322 + off, 191], [280 + off, 200, 322 + off, 311]],
+    tray: {},
+    shroud: {
+      top: [
+        { r: [40, 64, 289, 191], p: { k: 'square', p: 7.45, open: 0.54 } },
+        { r: [66.5, 32.5, 136.5, 57], rad: 5 },
+        { r: [176, 32.5, 246, 57], rad: 5 },
+        { r: [338, 31, 396, 195], rad: 5 },
+      ],
+      side: [],
+      bevel: [5, 6.4],
+      mat: 'inner',
     },
-    shroud: { top: Array.from({ length: 10 }, (_, i) => ({ r: [36, 50 + i * 14, 325, 56 + i * 14] as Rect })), side: [], mat: 'inner' },
     bottom(k) {
       const { D, W, m } = k;
       const f: Rect = [30, W - 165, 173, W - 67];
       const steel = black ? m.inner : m.shell;
       k.plate('bottom', [0, 0, D - 20, W], -2, 0, steel, [{ r: f, rad: 3 }]);
-      k.mesh('bottom', f, -1, SQUARES, [], 3, steel);
+      k.mesh('bottom', f, -1, VENT, [], 3, steel);
       cells(k, f, [1, 1]);
       k.plate('bottom', [212, W - 193, 377, W - 37], 0, 1.4, steel, [], 6);
       frame(k, 'bottom', [222, W - 183, 367, W - 47], 1.4, 1.4, 1.9, steel);
-      blocks(k, [20, 98], [off ? 322 : 318, off ? 400 : 395], 25, 5, black ? m.inner : m.shell, 12);
+      blocks(k, [17, 96], [317, 398], 25, 5, black ? m.inner : m.shell, 12);
     },
   };
 }
-/** The graphics card's support arm on its upright rail. */
-function supportArm(k: CaseKit, d: number, h: number, rail?: [number, number]) {
+/** The small things on the CH500 cases' back: the far panel's thumbscrews and handle, the glass's tab, and the rivets. */
+function ch500Back(k: CaseKit, black: boolean) {
   const { m } = k;
-  if (rail) k.box('tray', [d + 66, rail[0], d + 69, rail[1]], 0, 0.4, m.dark);
-  k.plate('tray', [d + 56, h - 9, d + 78, h + 13], 0, 9, m.inner, [], 2);
-  k.plate('tray', [d, h, d + 62, h + 5], 1.5, 9, m.inner, [], 1.5);
+  const steel = black ? m.inner : m.shell;
+  for (const v of [29.5, 418.7]) thumb(k, 'back', 8.9, v, 10);
+  for (const a of [44, 390.4]) for (let i = 0; i < 3; i++) k.box('back', [7.2, a + i * 5, 11.2, a + 4 + i * 5], 0, 0.1, m.rubber);
+  k.plate('back', [3, 184, 13, 264.4], 0, 5.6, m.shell, [], 1);
+  k.plate('back', [213.2, 2.8, 224, 36.4], 0, 1.6, m.shell, [], 1);
+  k.disc('back', 218.4, 29.5, 3.4, 1.6, 2.6, m.metal, 3);
+  k.disc('back', 218.4, 29.5, 1.5, 2.6, 2.7, m.dark);
+  for (const [u, v] of [[72.8, 30], [23.4, 55.1], [23.4, 190.2], [82.7, 190.2], [122.8, 192.9], [148.6, 202.7], [23.4, 216.5], [148.6, 318], [23.4, 318], [48.5, 345.4], [122.8, 345.4], [207.6, 402.7]] as const) {
+    k.disc('back', u, v, 3, 0, 0.3, steel);
+    k.disc('back', u, v, 0.9, 0.3, 0.4, m.dark);
+  }
 }
-/** The CH500 cases' roof: mesh in a recessed frame, the port strip beside it. */
+/**
+ * The steel front the fans screw to: one tall opening, two columns of slots each side of it for 120 and 140 mm fans, and
+ * round holes and cable openings beside them. `rows` are the slots' ends (mm down); it sits at `d` (mm from the back).
+ */
+function ch500Front(k: CaseKit, d: number, rows: [number, number][]) {
+  const { D, W, m } = k;
+  k.plate('front', [4, 4, W - 4, 446], d - D, d + 1.5 - D, m.inner, [
+    { r: [71, rows[0]![0], 160.6, rows[rows.length - 1]![1]], rad: 5 },
+    ...[53.3, 63.3, 168.3, 178.3].flatMap((u) => rows.map(([a, b]): Hole => ({ r: [u - 2.5, a, u + 2.5, b], rad: 2.5 }))),
+    ...[21, 210.6].flatMap((u): Hole[] => [[24.9, 5], [49.8, 3.8], [224.6, 5], [249.7, 3.8], [399.5, 3.8], [424.3, 5]].map(([v, rad]) => ({ c: [u, v!], rad }))),
+    { r: [206, 154.7, 220, 184.7], rad: 4 },
+    { r: [206, 264.5, 220, 294.5], rad: 4 },
+  ]);
+}
+/** The graphics card's support arm on a bracket that slides in an upright slot: the arm's free end (mm from the back) and its top. */
+function supportArm(k: CaseKit, d: number, h: number) {
+  const { m } = k;
+  k.plate('tray', [d + 59.4, h - 23, d + 76.6, h + 5.2], 0, 3, m.inner, [], 1.5);
+  k.box('tray', [d + 59.4, h + 2.2, d + 76.6, h + 5.2], 3, 26, m.inner);
+  for (const v of [h - 18, h - 2]) k.disc('tray', d + 68, v, 1.8, 3, 4.6, m.dark);
+  k.plate('tray', [d, h, d + 67.4, h + 3.6], 5, 23, m.inner, [], 1.5);
+}
+/** The CH500 cases' roof: a fine filter in a recessed frame over the steel the fans screw to, the port strip beside it. */
 function ch500Roof(k: CaseKit, D1: number) {
   const { W, m } = k;
-  const r: Rect = [34, W - 181, D1 - 26, W - 31];
-  k.plate('top', [0, 0, D1, W], -2.5, 0, m.shell, [{ r: [20, W - 193, D1 - 13, W - 20], rad: 3 }], 1);
-  k.plate('top', [20, W - 193, D1 - 13, W - 20], -2, -1, m.shell, [{ r, rad: 2 }], 3);
-  k.mesh('top', r, -1.4, FINE, [], 2);
+  // Everything here is given from the glass side, as measured.
+  const g = (a: number, w0: number, b: number, w1: number): Rect => [a, W - w1, b, W - w0];
+  const frameR = g(14, 18.3, 401.7, 195);
+  k.plate('top', [0, 0, D1, W], -2, 0, m.shell, [{ r: frameR, rad: 7 }], 1);
+  const r = g(27, 30.2, 388.6, 182.9);
+  k.plate('top', g(14.6, 19, 401, 194.4), -1.2, -0.4, m.shell, [{ r, rad: 2 }], 6);
+  k.mesh('top', r, -0.8, FINE, [], 2);
+  // Slots 105 and 124.8 mm from the outer row, for 120 and 140 mm fans; square holes all round them.
+  const P: Pattern = { k: 'square', p: 8.05, open: 0.52 };
+  const open = [g(23, 31.5, 401, 120), g(23, 137.5, 401, 144.5), g(23, 161, 401, 185), ...[[74, 128], [177, 249], [297, 354]].map(([a, b]) => g(a!, 121.5, b!, 136)), ...[[23, 63], [115, 186], [239, 310], [363, 401]].map(([a, b]) => g(a!, 146, b!, 159.5))];
+  const slot = (w: number, spans: [number, number][]) => spans.map(([a, b]): Hole => ({ r: g(a, w - 2.6, b, w + 2.6), rad: 2.6 }));
+  k.plate('top', [3, 6, 410, W - 6], -3, -2, m.inner, [
+    ...open.map((q) => ({ r: q, rad: 1 })),
+    ...slot(26.1, [[26.6, 108.6], [131.6, 172.6], [192, 232.6], [252, 292.6], [316, 397]]),
+    ...slot(131, [[26.6, 68.6], [132, 173], [252.6, 293], [357.6, 396]]),
+    ...slot(150.9, [[68.6, 109.6], [192, 233], [316, 357]]),
+  ]);
+  for (const q of open) k.mesh('top', q, -2.5, P, [], 1, m.inner);
 }
+
+/** The CH510's low vent on the far panel, from the front: '#' is a hole. */
+const CH510_VENT = [
+  '#.#.#.##.#.###.#.##.#.#.##.#.###.#.###.#.##.#.#.##.#.###.#.##.#.#.#',
+  '##.#.##.###.#.###.##.#.##.###.#.###.#.###.##.#.##.###.#.###.##.#.##',
+  '###.#####.#####.#####.#####.###########.#####.#####.#####.#####.###',
+  '##.#.###############.#.#####################.#.###############.#.##',
+  '###################################################################',
+];
 
 export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560' | 'ch780'>, CaseStyle> = {
   'cc560-v2': {
@@ -156,8 +226,8 @@ export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560'
   },
 
   ch510: {
-    ...ch500(0, true),
-    front1: 412,
+    ...ch500(true),
+    front1: 415.5,
     inner: '#17181b',
     front(k) {
       const { D, W, m } = k;
@@ -167,38 +237,34 @@ export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560'
       const dark = m.inner;
       for (const f of ['side', 'far'] as const) {
         const r = (a: number, b: number, c: number, d: number): Rect => (f === 'side' ? [a, b, c, d] : [D - c, b, D - a, d]);
-        k.plate(f, r(412.5, 0, 432, 450), -3, -1, dark, [{ r: r(415, 22, 430, 444), rad: 1 }]);
-        k.mesh(f, r(415, 22, 430, 444), -2, { k: 'square', p: 5, open: 0.45 }, [], 1, dark);
+        // Four columns of holes; on the glass side they start below the headset hook.
+        const v = f === 'side' ? 22.6 : 3.6;
+        k.plate(f, r(416, 0, 432, 450), -3, -1, dark, [{ r: r(417.4, v, 431.6, 446.6), rad: 1 }]);
+        k.mesh(f, r(417.4, v, 431.6, 446.6), -2, { k: 'square', p: 3.6, open: 0.45 }, [], 1, dark);
       }
       // The pull-out headset hook.
-      k.box('side', [415, 6, 430, 19], -2, 0, m.trim);
-      k.box('side', [415, 17.6, 430, 19], 0, 0.4, k.paint(TEAL));
-      k.plate('front', [4, 4, W - 4, 446], 412 - D, 413.5 - D, dark, [105, 225, 345].map((v) => ({ c: [W - 140, v] as Pt, rad: 57 })));
+      k.box('side', [417, 5.5, 431.5, 20], -2, 0, m.trim);
+      k.box('side', [417, 18.6, 431.5, 20], 0, 0.4, k.paint(TEAL));
+      ch500Front(k, 415.5, Array.from({ length: 8 }, (_, i): [number, number] => [46.3 + i * 47.23, 90.4 + i * 47.23]));
     },
     top(k) {
       ch500Roof(k, 432);
-      strip(k, k.W - 210, [[302, 'RESET'], [400, 'POWER']], [['led', 280], ['usbY', 326, 'USB'], ['jack', 351, 'MIC AUDIO'], ['usbY', 376, 'USB']]);
+      strip(k, 18.8, [[295.4, 'RESET'], [393, 'POWER']], [['led', 274], ['usbY', 321.4, 'USB'], ['jack', 344.2, 'MIC AUDIO'], ['usbY', 367, 'USB']]);
     },
     sides(k) {
       const { D, m } = k;
-      sideFrame(k, 411, [16, 20, 398, 430]);
-      glassPanel(k, 'side', [0, 0, 412, 450], -4, 0, [20, 22, 17, 22]);
-      // A low vent of square holes, its upper rows broken up like pixels.
-      const holes: Hole[] = [];
-      for (let r = 0; r < 5; r++) for (let i = 0; i < 52; i++) {
-        if (r < 2 && (i * 7 + r * 5 + ((i * i) % 11)) % 5 < 2 + (1 - r)) continue;
-        const [u, v] = [D - 392 + i * 7, 404 + r * 5.4];
-        holes.push({ r: [u, v, u + 4.4, v + 4] });
-      }
-      k.plate('far', [D - 412, 0, D, 450], -2.5, 0, m.shell, holes, 1);
+      sideFrame(k, 414.5, [19, 21.7, 397, 431]);
+      glassPanel(k, 'side', [0, 0, 415.5, 450], -4, 0, [20, 22, 17, 22]);
+      // A low vent of square holes, its upper rows broken up like pixels, hole for hole as in the manual's drawing.
+      const holes: Hole[] = CH510_VENT.flatMap((row, i) => [...row].flatMap((c, j): Hole[] => (c === '#' ? [{ r: [43.4 + j * 5.508 - 2, 406 + i * 5.55 - 2, 43.4 + j * 5.508 + 2, 406 + i * 5.55 + 2] }] : [])));
+      k.plate('far', [D - 415.5, 0, D, 450], -2.5, 0, m.shell, holes, 1);
     },
-    inside: (k) => supportArm(k, 207, 285, [215, 310]),
+    inside: (k) => (supportArm(k, 200.6, 290.4), ch500Back(k, true)),
   },
 
   ch560: {
-    ...ch500(8, false),
-    tray: {},
-    front1: 420,
+    ...ch500(false),
+    front1: 418,
     front(k) {
       const { D, W, m } = k;
       const r: Rect = [16, 14, 214, 443];
@@ -213,11 +279,17 @@ export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560'
       mark(k, lip, 137, 19, 7, 0.1);
       // Two level bars cross the open channel behind the front.
       for (const f of ['side', 'far'] as const) for (const v of [149, 300]) k.box(f, f === 'side' ? [420, v - 1.5, 448, v + 1.5] : [D - 448, v - 1.5, D - 420, v + 1.5], -4, -1, m.trim);
-      k.plate('front', [4, 6, W - 4, 448], 420 - D, 421.5 - D, m.inner, [87, 230, 372].map((v) => ({ c: [90, v] as Pt, rad: 68 })));
+      ch500Front(k, 418, [[32.4, 90.6], [93.4, 137.7], [140.8, 185], [188, 232.3], [235.4, 279.5], [282.6, 326.6], [329.7, 374], [376.8, 432]]);
+      // Two brackets carry the three 140 mm fans.
+      for (const g of [-1, 1]) {
+        const at = (list: Pt[]) => list.map(([u, v]): Pt => [114.9 + g * u, v]);
+        const waist: Pt[] = [[53.7, 26], [66, 42.6], [66, 133], [53.7, 147], [53.7, 169], [66, 183], [66, 274], [53.7, 287], [53.7, 309], [66, 322], [66, 414], [53.7, 430], [53.7, 436]];
+        k.plate('front', at([[71, 21], [53.7, 21], ...waist, [71, 436]]), 419.8 - D, 421.3 - D, m.inner, [25.3, 150.5, 165, 290, 305, 430].map((v) => ({ c: at([[62.4, v]])[0]!, rad: 2.5 })));
+      }
     },
     top(k) {
       ch500Roof(k, 420);
-      strip(k, k.W - 210, [[302, 'LED'], [400, 'POWER']], [['led', 280], ['usbY', 328, 'USB'], ['jack', 352, 'MIC AUDIO'], ['c', 375, 'TYPE-C']]);
+      strip(k, 18.8, [[295.4, 'LED'], [393, 'POWER']], [['led', 274], ['usbY', 321.4, 'USB'], ['jack', 344.2, 'MIC AUDIO'], ['c', 367, 'TYPE-C']]);
     },
     sides(k) {
       const { D, m } = k;
@@ -229,7 +301,7 @@ export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560'
       k.mesh('side', r, -1, { k: 'square', p: 4, open: 0.42 }, [], 1);
       k.plate('far', [D - 420, 0, D, 452], -2.5, 0, m.shell, [], 1);
     },
-    inside: (k) => supportArm(k, 201.5, 290),
+    inside: (k) => (supportArm(k, 200.6, 290.4), ch500Back(k, false)),
   },
 
   ch780: {
