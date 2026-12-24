@@ -9,6 +9,7 @@ import type { CaseLookId } from './caseLookList';
 import { AIR_5400_TRAY } from './caseAir5400';
 import { FRAME_5000D_TRAY } from './caseFrame5000d';
 import type { Hole, Rect } from './caseKit';
+import { TORRENT_TRAY } from './caseTorrent';
 
 type At = [number, number];
 /** An opening through the tray: bare, or with a rubber grommet, when it is the grommet's outer edge that is given. */
@@ -1229,6 +1230,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'frame-5000d': FRAME_5000D_TRAY,
   // Read from the true drawing of the glass side in Corsair's guide; its photo of that side agrees within 1 mm.
   'air-5400': AIR_5400_TRAY,
+  torrent: TORRENT_TRAY(),
+  'torrent-rgb': TORRENT_TRAY(1),
   'frame-4500x': {
     open: [
       { r: [29.9, 37.0, 265.0, 51.4], rad: 4 },

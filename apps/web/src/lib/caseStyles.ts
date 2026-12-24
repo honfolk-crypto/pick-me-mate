@@ -20,6 +20,7 @@ import { FRAME_4500X } from './caseFrame4500x';
 import { AIR_5400 } from './caseAir5400';
 import { FRAME_5000D } from './caseFrame5000d';
 import { HYTE_X50 } from './caseHyteX50';
+import { TORRENT_1 } from './caseTorrent';
 import { TORRENT } from './caseTorrent2';
 import { DEEPCOOL } from './caseDeepCool';
 
@@ -305,6 +306,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'retro-360': RETRO_360,
   'retro-260': RETRO_260,
   flp02: FLP02,
+  torrent: TORRENT_1,
+  'torrent-rgb': TORRENT_1,
   ...TORRENT,
   ...DEEPCOOL,
   ...LIAN_LI,

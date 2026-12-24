@@ -98,6 +98,11 @@ export interface Zone {
   cz140?: number;
   /** `cz` with a radiator there, where a thick one has to stand further from the board (A3-mATX). */
   czRad?: number;
+  /**
+   * Fans of a size that sit in a place of their own (Torrent: its 180 mm ones, 38 mm thick, stand ahead of the bracket for
+   * smaller ones): mm from the back for an edge-on position, thickness, and middle across the case where not `cz`.
+   */
+  own?: Record<string, { x?: number; t?: number; cz?: number }>;
   /** 1 where the front fans stand ahead of the steel frame they are screwed to, under the front panel (Retro 360). */
   outer?: 1;
   /** 1 for side-panel mounts behind the motherboard tray (the far side, not the glass). Only used with ax 'fh'/'fv'. */

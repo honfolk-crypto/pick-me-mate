@@ -815,7 +815,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       { white, colour: colour[0], side: sidePanel, open: !!opt.panelOff, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, light: () => glow('#ff2d95', 'rainbow') },
       caseMats(),
       reg,
-      railSlots(C, trayZ, (z) => z.need === 'mesh' && sidePanel !== 'mesh', t),
+      // Where the fans there now have a place of their own, the bracket for the other sizes is out.
+      railSlots(C, trayZ, (z) => (z.need === 'mesh' && sidePanel !== 'mesh') || !!z.own?.[s.fans[z.id]?.size ?? 0]?.x, t),
     );
     group.add(st.body, st.lid);
     dustFilter(st.lid);
@@ -1164,14 +1165,14 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         seg = { i: zs.slots.slice(0, n).filter((_, k) => at(k) < at(i)).length, n };
       }
     }
-    const d = aio ? (L?.specs.ft ?? lookDepth(aio, zs.size)) : cad ? 25 : (s.thick?.[z.id] ?? (look ? lookDepth(look, zs.size) : 25));
+    const d = aio ? (L?.specs.ft ?? lookDepth(aio, zs.size)) : cad ? 25 : (s.thick?.[z.id] ?? (look ? lookDepth(look, zs.size) : (z.own?.[zs.size]?.t ?? 25)));
     return { cad, look, seg, d };
   };
   /**
    * How far (mm) a fan thicker than its edge-on position's outline moves into the case, so its outer face stays where a
    * 25 mm fan's would be: against the wall, or 1 mm clear of the radiator.
    */
-  const thickShift = (z: Zone, d: number) => (z.ax === 'v' ? Math.max(0, (d - (z.w ?? 25)) / 2) : z.ax === 'h' ? Math.max(0, (d - (z.h ?? 25)) / 2) : 0);
+  const thickShift = (z: Zone, d: number, size: number) => (z.ax === 'v' ? Math.max(0, (d - (z.own?.[size]?.t ?? z.w ?? 25)) / 2) : z.ax === 'h' ? Math.max(0, (d - (z.h ?? 25)) / 2) : 0);
 
   /** Depth across the case (z, mm) of the centre of a fan in this zone, d mm thick. */
   const fanZ = (z: Zone, size: number, withRad: boolean, d = 25) => {
@@ -1220,7 +1221,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     else g.y += d;
     g.y -= lift(z);
     const ft = slotFan(z, i).d;
-    const ts = thickShift(z, ft);
+    const ts = thickShift(z, ft, size);
     const [cx, cy, cz] = [g.x + g.w / 2 + Math.sign(z.inw[0]) * (z.ax === 'v' ? ts : 0), g.y + g.h / 2 + Math.sign(z.inw[1]) * (z.ax === 'h' ? ts : 0), fanZ(z, size, false, ft)];
     // Kept a little wider than the frame: the turned blades' boxes, as the fit tests measure the fan, reach about
     // 3.5 mm past it each way.
@@ -1363,7 +1364,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // Slid along the rail to clear the radiator (see radSlide), and up onto the shroud (see lift).
     const along = withRad ? radSlide : z === rz ? 0 : (rowSlide[z.id] ?? 0);
     const { d } = slotFan(z, i);
-    const ts = thickShift(z, d);
+    const ts = thickShift(z, d, zs.size);
     const back45 = withRad ? (radT + 1) * Math.SQRT1_2 : 0;
     const cx = z.turn ? z.turn.x - back45 : g.x + g.w / 2 + (withRad ? off.dx : 0) + (alongX(z) ? along : 0) + (z.ax === 'v' ? Math.sign(z.inw[0]) * ts : 0);
     const cy = g.y + g.h / 2 + (withRad ? off.dy : 0) + (alongX(z) ? 0 : along) - lift(z) + (z.ax === 'h' ? Math.sign(z.inw[1]) * ts : 0);

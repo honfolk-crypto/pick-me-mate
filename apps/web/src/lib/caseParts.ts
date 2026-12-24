@@ -103,6 +103,8 @@ export interface BackSpec {
   cut?: number;
   /** Where the panel starts (mm down), where a sloping roof ends above it (Meshify 3). */
   from?: number;
+  /** The panel's outline [mm from the far side, mm down], where it isn't a rectangle (Torrent). */
+  outline?: [number, number][];
   /** How much higher (mm) the lower edge is on the far side, where the case's floor slopes (NV7). */
   tilt?: number;
   /** Covers in the case's colour or black. */
@@ -160,7 +162,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
     k.mesh('back', a.r, -0.8, a.p, [], a.rad ?? 2);
   }
   holes.push(...(s.cuts ?? []));
-  k.plate('back', s.tilt ? [[0, 0], [W, 0], [W, k.floor], [0, k.floor - s.tilt]] : [0, s.from ?? s.cut ?? 0, s.to ?? W, k.floor - (s.cut ?? 0)], -1.5, 0, m[s.mat ?? 'shell'], holes, s.rad ?? 2);
+  k.plate('back', s.outline ?? (s.tilt ? [[0, 0], [W, 0], [W, k.floor], [0, k.floor - s.tilt]] : [0, s.from ?? s.cut ?? 0, s.to ?? W, k.floor - (s.cut ?? 0)]), -1.5, 0, m[s.mat ?? 'shell'], holes, s.outline ? 0 : (s.rad ?? 2));
   // A folded lip round the I/O and slot openings.
   frame(k, 'back', block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
   if (L.board) ioShield(k, io, L.boardZ, L.board);
@@ -358,6 +360,8 @@ export interface TraySpec {
   plate?: { r: Rect; d: number; holes: Rect[] };
   /** Where the tray ends downwards, when it stops above a chamber for the power supply (H7 Flow). */
   bottom?: number;
+  /** The tray's own outline, where it leaves the power supply open from behind (Torrent). */
+  outline?: [number, number][];
   /** Its rear corners cut off, where the case's edges slope (GT502). */
   cut?: number;
   /** Outlines pressed into the tray (SSD mounts). */
@@ -373,7 +377,7 @@ export function tray(k: CaseKit, L: CaseLayout, s: TraySpec, more: TrayDetails =
   const as = (s.areas ?? []).filter(inside);
   const cuts = [...(more.open ?? []).map((o) => (o.rim ? shrink(o, o.rim) : o)), ...(more.cuts ?? [])];
   const [x0, c] = [k.rx + 3, s.cut ?? 0];
-  k.plate('tray', c ? [[x0 + c, 3], [L.trayEnd, 3], [L.trayEnd, y1], [x0 + c, y1], [x0, y1 - c], [x0, 3 + c]] : [x0, 3, L.trayEnd, y1], -2, 0, m.inner, [...hs.map((h) => ({ r: h.r, rad: h.rad ?? 4 })), ...as.map((a) => ({ r: a.r, rad: 3 })), ...cuts]);
+  k.plate('tray', s.outline ?? (c ? [[x0 + c, 3], [L.trayEnd, 3], [L.trayEnd, y1], [x0 + c, y1], [x0, y1 - c], [x0, 3 + c]] : [x0, 3, L.trayEnd, y1]), -2, 0, m.inner, [...hs.map((h) => ({ r: h.r, rad: h.rad ?? 4 })), ...as.map((a) => ({ r: a.r, rad: 3 })), ...cuts]);
   for (const a of as) k.mesh('tray', a.r, -1, a.p, [], 3, m.inner);
   for (const h of hs) {
     if (!h.grommet) continue;

@@ -134,7 +134,7 @@ const rowStart = (z: Zone, size: number, n: number, shift = 0.5) => z.x + railSl
 
 /** Rectangle (case mm) of fan slot i of n in a zone. Top and bottom rows slide along the rail by shift (default centred). */
 export function slotRect(z: Zone, size: number, i: number, n = 1, shift?: number): SlotRect {
-  if (z.ax === 'v') return { x: z.x, y: z.at?.[size]?.[i] ?? z.y + size * i, w: z.w ?? 25, h: size };
+  if (z.ax === 'v') return { x: z.own?.[size]?.x ?? z.x, y: z.at?.[size]?.[i] ?? z.y + size * i, w: z.own?.[size]?.t ?? z.w ?? 25, h: size };
   if (z.ax === 'h') {
     const x0 = rowStart(z, size, n, shift);
     return { x: z.from === 'f' ? x0 + size * (n - i - 1) : x0 + size * i, y: z.y, w: size, h: z.h ?? 25 };

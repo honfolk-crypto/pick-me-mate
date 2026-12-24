@@ -36,7 +36,7 @@ export interface RailSlot {
 export function rowAcross(C: { W: number }, z: Zone, size: number, trayZ: number, t = 3): number {
   // A measured front row stands ahead of the tray, so it may reach past it to the far side.
   const from = z.cz !== undefined && z.ax === 'v' && z.inw[0] < 0 ? t : trayZ;
-  return Math.min(C.W - t - size / 2 - 2, Math.max(from + size / 2 + 2, (size === 140 ? z.cz140 : undefined) ?? z.cz ?? (trayZ + C.W) / 2));
+  return Math.min(C.W - t - size / 2 - 2, Math.max(from + size / 2 + 2, z.own?.[size]?.cz ?? (size === 140 ? z.cz140 : undefined) ?? z.cz ?? (trayZ + C.W) / 2));
 }
 
 /** The slots of every fan position but the rear one, whose holes come with its vent. */
