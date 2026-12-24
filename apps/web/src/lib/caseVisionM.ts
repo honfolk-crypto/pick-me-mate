@@ -78,7 +78,7 @@ function visionM(digital: boolean): CaseStyle {
       k.plate('bottom', [0, 0.8, 414, W - 6], -1.5, 0, m.shell, [{ r: [26.3, 143.2, 386.7, 255.9], rad: 3 }], 1);
       // The fan plate in the floor, then the long filter with four windows, which slides out on the glass side.
       const at = (y: number) => y - k.floor;
-      k.plate('bottom', [24.3, 135.7, 388.7, 258.5], at(371.3) - 0.8, at(371.3), m.inner, [{ r: [30.6, 146, 382.4, 245.7], rad: 5 }]);
+      k.plate('bottom', [24.3, 135.7, 388.7, 258.5], at(371.3) - 0.8, at(371.3), m.inner, [{ r: [30.6, 147.2, 382.4, 244.8], rad: 5 }]);
       const win: Rect[] = [[28.9, 145.8, 110.7, 253.4], [115.7, 145.8, 200.7, 253.4], [205.7, 145.8, 290.7, 253.4], [295.7, 145.8, 384.1, 253.4]];
       k.plate('bottom', [15, 135.2, 398, 272.6], at(377.8), at(383.2), m.dark, win.map((r) => ({ r, rad: 3 })), 3);
       for (const r of win) k.mesh('bottom', r, at(381.2), { k: 'square', p: 1.6, open: 0.5 }, [], 3, m.dark);
