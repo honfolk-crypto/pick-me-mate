@@ -8803,6 +8803,369 @@
  },
  {
   "category": "case",
+  "slug": "case-lian-li-lancool-217-inf",
+  "name": "Lancool 217 INF Black",
+  "brand": "Lian Li",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "LAN217INFX",
+  "makerUrl": "https://lian-li.com/product/lancool-217-inf/",
+  "specs": {
+   "D": 482,
+   "W": 238,
+   "H": 503,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16,
+    "y": 69
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 432,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "170": 2
+     },
+     "cz": 119,
+     "at": {
+      "170": [
+       59,
+       272
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 18,
+     "y": 8,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 149,
+     "cz140": 139
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1,
+     "y": 79,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 158
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 19,
+     "y": 355,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 142
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     170,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 170 mm RGB (front) and 1 × 140 mm RGB (rear), all 30 mm thick",
+   "notes": [
+    "Radiators fit only in the top, up to 85 mm thick with the fans.",
+    "E-ATX boards up to 280 mm wide, SSI-EEB up to 330 mm; supports rear-connector ATX and mATX boards.",
+    "PSU up to 180 mm when mounted rotated.",
+    "The front mirror and the fans light up. Wireless control needs the L-Wireless controller, sold separately.",
+    "The port panel can move from the bottom to the top."
+   ],
+   "src": [
+    "Lian Li product page and CAD file",
+    "https://lian-li.com/product/lancool-217-inf/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "PCIe 4.0 riser cable (the slot bracket turns 90°)"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   },
+   "ft": 14,
+   "sh": 380,
+   "sx": 424,
+   "tz": 41
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-lancool-217-inf-white",
+  "name": "Lancool 217 INF White",
+  "brand": "Lian Li",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "LAN217INFW",
+  "makerUrl": "https://lian-li.com/product/lancool-217-inf/",
+  "specs": {
+   "D": 482,
+   "W": 238,
+   "H": 503,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16,
+    "y": 69
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 432,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "170": 2
+     },
+     "cz": 119,
+     "at": {
+      "170": [
+       59,
+       272
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 18,
+     "y": 8,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 149,
+     "cz140": 139
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1,
+     "y": 79,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 158
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 19,
+     "y": 355,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 142
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     170,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 170 mm RGB (front) and 1 × 140 mm RGB (rear), all 30 mm thick",
+   "notes": [
+    "Radiators fit only in the top, up to 85 mm thick with the fans.",
+    "E-ATX boards up to 280 mm wide, SSI-EEB up to 330 mm; supports rear-connector ATX and mATX boards.",
+    "PSU up to 180 mm when mounted rotated.",
+    "The front mirror and the fans light up. Wireless control needs the L-Wireless controller, sold separately.",
+    "The port panel can move from the bottom to the top."
+   ],
+   "src": [
+    "Lian Li product page and CAD file",
+    "https://lian-li.com/product/lancool-217-inf/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "PCIe 4.0 riser cable (the slot bracket turns 90°)"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos",
+    "fans": "White"
+   },
+   "ft": 14,
+   "sh": 380,
+   "sx": 424,
+   "tz": 41
+  }
+ },
+ {
+  "category": "case",
   "slug": "case-phanteks-nv5-mkii",
   "name": "NV5 MKII Black",
   "brand": "Phanteks",

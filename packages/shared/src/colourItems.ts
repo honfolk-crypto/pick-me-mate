@@ -106,6 +106,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-asus-prime-ap201': { c: ['Black', 'White'] },
   'case-montech-xr': { c: ['Black', 'White'] },
   'case-lian-li-lancool-217': { c: ['Black', 'White'] },
+  'case-lian-li-lancool-217-inf': { c: ['Black', 'White'] },
   'case-phanteks-nv5-mkii': { c: ['Black', 'White'] },
   'case-montech-king-95-pro': { c: ['Black', 'White', 'Red'] },
   'case-nzxt-h7-flow-2024': { c: ['Black', 'White'] },

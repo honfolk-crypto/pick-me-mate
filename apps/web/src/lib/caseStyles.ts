@@ -13,6 +13,7 @@ import { FRACTAL } from './caseFractal';
 import { LIAN_LI } from './caseLianLi';
 import { MAKERS } from './caseMakers';
 import { A4_H2O } from './caseA4H2O';
+import { INF } from './caseLancool217Inf';
 import { screenBase } from './caseLancool207Digital';
 import { H2_FLOW } from './caseH2Flow';
 import { H3_FLOW } from './caseH3Flow';
@@ -393,6 +394,108 @@ const lancool207 = (digital: boolean): CaseStyle => ({
     // The wall socket on the back.
     k.plate('back', [180, 372, 211, 396], 0, 1.4, m.dark, [], 3);
     for (const u of [188.5, 195.5, 202.5]) k.box('back', [u - 0.9, 381, u + 0.9, 388], 1.4, 1.6, m.metal);
+  },
+});
+
+/** Lian Li's Lancool 217, and the chassis of the INF (its front and roof: caseLancool217Inf.ts). */
+const lancool217 = (inf: boolean): CaseStyle => ({
+  front1: 452,
+  trayEnd: 424,
+  back: {
+    slots: 7,
+    vent: { k: 'hex', p: 9, open: 0.7 },
+    ventPts: [[106, 63], [206, 63], [206, 104], [224, 104], [224, 176], [204, 176], [204, 206], [106, 206], [106, 170], [95, 170], [95, 106], [106, 106]],
+    covers: { k: 'hex', p: 5.6, open: 0.6 },
+    areas: [{ r: [165, 218, 226, 367], p: { k: 'hex', p: 9, open: 0.7 }, rad: 2 }],
+    screws: [30],
+    screwLen: 5,
+  },
+  tray: {
+    holes: [
+      { r: [40, 90, 216, 217], rad: 8 },
+      { r: [54, 64, 103, 84], rad: 3 },
+      { r: [128, 64, 176, 84], rad: 3 },
+      { r: [190, 64, 226, 84], rad: 3 },
+      { r: [242, 81, 265, 221], rad: 4 },
+    ],
+    plate: { r: [272, 60, 366, 352], d: 1.5, holes: [[285, 71, 328, 212]] },
+  },
+  shroud: { open: 1, top: [{ r: [20, 80, 132, 200], p: { k: 'slot', p: 12, q: 40, open: 0.45 } }, ...[199, 319].map((d) => ({ r: [d - 56, 86, d + 56, 198] as Rect, rad: 55 }))], side: [] },
+  front(k, _L, o) {
+    const { W, D, m } = k;
+    const fine = { k: 'hex', p: 2.6, open: 0.5 } as const;
+    // The wooden frame: a band round the front edge, its corners cut, stepped up over the notch at the foot.
+    const outer: [number, number][] = [[14, 0], [W - 14, 0], [W, 16], [W, 490], [W - 11, 501], [158, 501], [146, 489], [92, 489], [80, 501], [11, 501], [0, 490], [0, 16]];
+    const inner: [number, number][] = [[17, 6], [W - 17, 6], [W - 6, 19], [W - 6, 486], [W - 13, 494], [161, 494], [149, 482], [89, 482], [77, 494], [13, 494], [6, 486], [6, 19]];
+    k.plate('front', outer, 452 - D, 0, m.wood, [{ pts: inner }]);
+    // Smooth dark bands beside the ridged mesh.
+    k.plate('front', inner, -8, -4, m.trim, [{ r: [22, 10, W - 22, 480], rad: 2 }]);
+    const r: Rect = [33, 26, 206, 466];
+    k.plate('front', [20, 9, W - 20, 481], -5, -3.5, m.shell, [{ r }]);
+    k.mesh('front', [20, 9, 33, 481], -3.2, fine);
+    ridged(k, 'front', r, 'v', 17.3, 3, -1.5, fine);
+    k.plate('front', [[80, 8], [160, 8], [148, 33], [92, 33]], -4, -0.8, m.trim);
+    k.plate('front', [[83, 482], [92, 467], [147, 467], [156, 482]], -4, -0.8, m.trim);
+    k.text('front', 'LIAN LI', W / 2, 474.5, 8, -0.5, { color: o.white ? '#5b5e64' : '#dfe2e6', weight: 800, spacing: 0.12 });
+    k.plate('front', [6, 14, W - 6, 488], 450 - D, 452 - D, m.inner, [{ r: [40, 56, W - 40, 470], rad: 60 }]);
+  },
+  top(k) {
+    const { W, m } = k;
+    const fine = { k: 'hex', p: 2.6, open: 0.5 } as const;
+    // Wooden strips down both long edges, bevelled, with the ridged mesh between them.
+    for (const g of [0, 1]) k.plate('front', ([[0, 16], [14, 0], [17, 0], [17, 5], [4, 19], [0, 19]] as [number, number][]).map(([w, h]) => [g ? W - w : w, h]), -k.D, 452 - k.D, m.wood);
+    const r: Rect = [14, 33, 436, 206];
+    k.plate('top', [2, 17, 451, W - 17], -5, -3.5, m.shell, [{ r }]);
+    ridged(k, 'top', r, 'u', 17.3, 3, -1, fine);
+    const z = (w: number) => W - w;
+    // The fan plate under it: three openings between long slots.
+    k.plate('top', [4, 18, 420, W - 18], -7.2, -6, m.inner, [
+      ...[[31, 145], [157, 272], [284, 398]].map(([a, b]): Hole => ({ r: [a!, z(132), b!, z(45)], rad: 3 })),
+      ...slotRows(W, [36.4, 141.4, 151.4, 161.4], [[33, 81], [85, 129], [139, 191], [194, 245.5], [249, 283.5], [287, 300.5], [304, 355], [358.5, 410]]),
+    ]);
+    k.plate('top', [[437, z(93)], [450, z(85)], [450, z(154)], [437, z(146)]], -3.4, -0.6, m.trim);
+    k.plate('top', [[439, z(101)], [449, z(97)], [449, z(142)], [439, z(138)]], -0.6, 0, m.shell);
+    k.ring('top', 444, z(119.5), 2.6, 0.35, 0.1, m.logo);
+    k.box('top', [-11, z(167), 2, z(72)], -8, -3, m.shell);
+  },
+  bottom(k) {
+    const { W, m } = k;
+    const r: Rect = [22, W - 178, 154, W - 42];
+    k.plate('bottom', [0, 0, 452, W], -2, 0, m.shell, [{ r, rad: 3 }]);
+    k.plate('bottom', [0, W - 181, 160, W - 38], 0, 2.6, m.dark, [{ r: [18, W - 176, 154, W - 43], rad: 2 }], 2);
+    k.mesh('bottom', [18, W - 176, 154, W - 43], 1.3, { k: 'square', p: 1.6, open: 0.5 }, [], 2, m.dark);
+    k.plate('bottom', [[0, 0], [68, 0], [68, 47], [31, 47], [31, W], [0, W]], 0, 11, m.shell);
+    k.box('bottom', [2, 8, 28, 50], 11, 14, m.rubber);
+    k.box('bottom', [2, W - 50, 28, W - 8], 11, 14, m.rubber);
+    k.plate('bottom', [432, 12, 452, W - 12], 0, 11, m.trim);
+    for (const z of [14, W - 50]) k.box('bottom', [434, z, 450, z + 36], 11, 14, m.rubber);
+  },
+  sides(k) {
+    const { D, m } = k;
+    const fine = { k: 'hex', p: 3, open: 0.45 } as const;
+    sideFrame(k, 452, [18, 30, 432, 376]);
+    glassPanel(k, 'side', [0, 19, 451.6, 380], -4, 0, [18, 16, 22, 8]);
+    k.plate('side', [0, 381, 432, 488.5], -2, 0, m.shell, [{ r: [5, 386, 427, 484], rad: 2 }], 1);
+    k.mesh('side', [5, 386, 427, 484], -1, fine, [], 2);
+    // Ports stacked on the strip in front of it.
+    k.plate('side', [432.5, 381, 451.6, 488.5], -2, 0, m.trim, [], 1);
+    if (inf) ports(k, 'side', 'v', 441.5, [['jack', 402], ['usb3', 420.2], ['usb3', 440.2], ['c', 460.2]]);
+    else {
+      k.plate('side', [434.5, 392, 447.5, 405], 0, 1, m.trim, [], 1.5);
+      k.ring('side', 441, 398.5, 2.8, 0.35, 1.1, m.logo);
+      ports(k, 'side', 'v', 441, [['jack', 421], ['usb3', 439.5], ['usb3', 459.5], ['c', 480]]);
+    }
+    k.plate('far', [D - 451.6, 19, D, 488.5], -2, 0, m.shell, [], 1);
+  },
+  inside(k) {
+    const { m } = k;
+    // The narrow grommets at the front edge of the tray, and the post that holds up a heavy card.
+    for (const [a, b] of [[68, 215], [242, 337]] as const) {
+      k.plate('tray', [375, a, 418, b], 0, 1.6, m.rubber, [], 8);
+      k.box('tray', [396, a + 10, 397, b - 10], 1.6, 1.9, m.dark);
+      for (let v = a + 16; v < b - 8; v += 19) k.box('tray', [384, v, 409, v + 1], 1.6, 1.9, m.dark);
+    }
+    k.plate('tray', [285, 230, 328, 350], 1.5, 5, m.trim, [{ r: [293, 240, 299, 340], rad: 3 }, { r: [314, 240, 320, 340], rad: 3 }], 3);
   },
 });
 
@@ -1249,103 +1352,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     },
   },
 
-  'lancool-217': {
-    front1: 452,
-    trayEnd: 424,
-    back: {
-      slots: 7,
-      vent: { k: 'hex', p: 9, open: 0.7 },
-      ventPts: [[106, 63], [206, 63], [206, 104], [224, 104], [224, 176], [204, 176], [204, 206], [106, 206], [106, 170], [95, 170], [95, 106], [106, 106]],
-      covers: { k: 'hex', p: 5.6, open: 0.6 },
-      areas: [{ r: [165, 218, 226, 367], p: { k: 'hex', p: 9, open: 0.7 }, rad: 2 }],
-      screws: [30],
-      screwLen: 5,
-    },
-    tray: {
-      holes: [
-        { r: [40, 90, 216, 217], rad: 8 },
-        { r: [54, 64, 103, 84], rad: 3 },
-        { r: [128, 64, 176, 84], rad: 3 },
-        { r: [190, 64, 226, 84], rad: 3 },
-        { r: [242, 81, 265, 221], rad: 4 },
-      ],
-      plate: { r: [272, 60, 366, 352], d: 1.5, holes: [[285, 71, 328, 212]] },
-    },
-    shroud: { open: 1, top: [{ r: [20, 80, 132, 200], p: { k: 'slot', p: 12, q: 40, open: 0.45 } }, ...[199, 319].map((d) => ({ r: [d - 56, 86, d + 56, 198] as Rect, rad: 55 }))], side: [] },
-    front(k, _L, o) {
-      const { W, D, m } = k;
-      const fine = { k: 'hex', p: 2.6, open: 0.5 } as const;
-      // The wooden frame: a band round the front edge, its corners cut, stepped up over the notch at the foot.
-      const outer: [number, number][] = [[14, 0], [W - 14, 0], [W, 16], [W, 490], [W - 11, 501], [158, 501], [146, 489], [92, 489], [80, 501], [11, 501], [0, 490], [0, 16]];
-      const inner: [number, number][] = [[17, 6], [W - 17, 6], [W - 6, 19], [W - 6, 486], [W - 13, 494], [161, 494], [149, 482], [89, 482], [77, 494], [13, 494], [6, 486], [6, 19]];
-      k.plate('front', outer, 452 - D, 0, m.wood, [{ pts: inner }]);
-      // Smooth dark bands beside the ridged mesh.
-      k.plate('front', inner, -8, -4, m.trim, [{ r: [22, 10, W - 22, 480], rad: 2 }]);
-      const r: Rect = [33, 26, 206, 466];
-      k.plate('front', [20, 9, W - 20, 481], -5, -3.5, m.shell, [{ r }]);
-      k.mesh('front', [20, 9, 33, 481], -3.2, fine);
-      ridged(k, 'front', r, 'v', 17.3, 3, -1.5, fine);
-      k.plate('front', [[80, 8], [160, 8], [148, 33], [92, 33]], -4, -0.8, m.trim);
-      k.plate('front', [[83, 482], [92, 467], [147, 467], [156, 482]], -4, -0.8, m.trim);
-      k.text('front', 'LIAN LI', W / 2, 474.5, 8, -0.5, { color: o.white ? '#5b5e64' : '#dfe2e6', weight: 800, spacing: 0.12 });
-      k.plate('front', [6, 14, W - 6, 488], 450 - D, 452 - D, m.inner, [{ r: [40, 56, W - 40, 470], rad: 60 }]);
-    },
-    top(k) {
-      const { W, m } = k;
-      const fine = { k: 'hex', p: 2.6, open: 0.5 } as const;
-      // Wooden strips down both long edges, bevelled, with the ridged mesh between them.
-      for (const g of [0, 1]) k.plate('front', ([[0, 16], [14, 0], [17, 0], [17, 5], [4, 19], [0, 19]] as [number, number][]).map(([w, h]) => [g ? W - w : w, h]), -k.D, 452 - k.D, m.wood);
-      const r: Rect = [14, 33, 436, 206];
-      k.plate('top', [2, 17, 451, W - 17], -5, -3.5, m.shell, [{ r }]);
-      ridged(k, 'top', r, 'u', 17.3, 3, -1, fine);
-      const z = (w: number) => W - w;
-      // The fan plate under it: three openings between long slots.
-      k.plate('top', [4, 18, 420, W - 18], -7.2, -6, m.inner, [
-        ...[[31, 145], [157, 272], [284, 398]].map(([a, b]): Hole => ({ r: [a!, z(132), b!, z(45)], rad: 3 })),
-        ...slotRows(W, [36.4, 141.4, 151.4, 161.4], [[33, 81], [85, 129], [139, 191], [194, 245.5], [249, 283.5], [287, 300.5], [304, 355], [358.5, 410]]),
-      ]);
-      k.plate('top', [[437, z(93)], [450, z(85)], [450, z(154)], [437, z(146)]], -3.4, -0.6, m.trim);
-      k.plate('top', [[439, z(101)], [449, z(97)], [449, z(142)], [439, z(138)]], -0.6, 0, m.shell);
-      k.ring('top', 444, z(119.5), 2.6, 0.35, 0.1, m.logo);
-      k.box('top', [-11, z(167), 2, z(72)], -8, -3, m.shell);
-    },
-    bottom(k) {
-      const { W, m } = k;
-      const r: Rect = [22, W - 178, 154, W - 42];
-      k.plate('bottom', [0, 0, 452, W], -2, 0, m.shell, [{ r, rad: 3 }]);
-      k.plate('bottom', [0, W - 181, 160, W - 38], 0, 2.6, m.dark, [{ r: [18, W - 176, 154, W - 43], rad: 2 }], 2);
-      k.mesh('bottom', [18, W - 176, 154, W - 43], 1.3, { k: 'square', p: 1.6, open: 0.5 }, [], 2, m.dark);
-      k.plate('bottom', [[0, 0], [68, 0], [68, 47], [31, 47], [31, W], [0, W]], 0, 11, m.shell);
-      k.box('bottom', [2, 8, 28, 50], 11, 14, m.rubber);
-      k.box('bottom', [2, W - 50, 28, W - 8], 11, 14, m.rubber);
-      k.plate('bottom', [432, 12, 452, W - 12], 0, 11, m.trim);
-      for (const z of [14, W - 50]) k.box('bottom', [434, z, 450, z + 36], 11, 14, m.rubber);
-    },
-    sides(k) {
-      const { D, m } = k;
-      const fine = { k: 'hex', p: 3, open: 0.45 } as const;
-      sideFrame(k, 452, [18, 30, 432, 376]);
-      glassPanel(k, 'side', [0, 19, 451.6, 380], -4, 0, [18, 16, 22, 8]);
-      k.plate('side', [0, 381, 432, 488.5], -2, 0, m.shell, [{ r: [5, 386, 427, 484], rad: 2 }], 1);
-      k.mesh('side', [5, 386, 427, 484], -1, fine, [], 2);
-      // Ports stacked on the strip in front of it.
-      k.plate('side', [432.5, 381, 451.6, 488.5], -2, 0, m.trim, [], 1);
-      k.plate('side', [434.5, 392, 447.5, 405], 0, 1, m.trim, [], 1.5);
-      k.ring('side', 441, 398.5, 2.8, 0.35, 1.1, m.logo);
-      ports(k, 'side', 'v', 441, [['jack', 421], ['usb3', 439.5], ['usb3', 459.5], ['c', 480]]);
-      k.plate('far', [D - 451.6, 19, D, 488.5], -2, 0, m.shell, [], 1);
-    },
-    inside(k) {
-      const { m } = k;
-      // The narrow grommets at the front edge of the tray, and the post that holds up a heavy card.
-      for (const [a, b] of [[68, 215], [242, 337]] as const) {
-        k.plate('tray', [375, a, 418, b], 0, 1.6, m.rubber, [], 8);
-        k.box('tray', [396, a + 10, 397, b - 10], 1.6, 1.9, m.dark);
-        for (let v = a + 16; v < b - 8; v += 19) k.box('tray', [384, v, 409, v + 1], 1.6, 1.9, m.dark);
-      }
-      k.plate('tray', [285, 230, 328, 350], 1.5, 5, m.trim, [{ r: [293, 240, 299, 340], rad: 3 }, { r: [314, 240, 320, 340], rad: 3 }], 3);
-    },
-  },
+  'lancool-217': lancool217(false),
+  'lancool-217-inf': { ...lancool217(true), ...INF },
 
   'o11-vision-compact': {
     front1: 444,

@@ -1266,6 +1266,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
     etch: [['CORSAIR', 108.5, 244.9, 8]],
   },
 };
+CASE_DETAILS['lancool-217-inf'] = CASE_DETAILS['lancool-217'];
 CASE_DETAILS['pb501-dx'] = CASE_DETAILS.pb501;
 CASE_DETAILS['x50-air'] = CASE_DETAILS.x50;
 CASE_DETAILS['xt-view-matrix'] = CASE_DETAILS['xt-view'];

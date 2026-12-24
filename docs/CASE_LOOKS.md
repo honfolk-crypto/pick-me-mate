@@ -26,6 +26,7 @@ not in this repository or on the site.
 | `xt-pro-ultra` | Phanteks XT Pro Ultra | [Product page](https://phanteks.com/product/xt-pro-ultra/) and manual | Underside, hole size of the mesh |
 | `lancool-iii` | Lian Li Lancool III | [Product page](https://lian-li.com/product/lancool-iii/), manual and Lian Li's CAD file | Hole size of the fine mesh |
 | `lancool-217` | Lian Li Lancool 217 | [Product page](https://lian-li.com/product/lancool-217/), manual and Lian Li's CAD file | Hole size of the fine mesh |
+| `lancool-217-inf` | Lian Li Lancool 217 INF | The Lancool 217 with its own front and roof, from Lian Li's CAD file for it ([product page](https://lian-li.com/product/lancool-217-inf/)) | How many reflections the mirror shows and their spacing; hole size of the fine mesh |
 | `o11-vision-compact` | Lian Li O11 Vision Compact | [Product page](https://lian-li.com/product/o11-vision-compact/), manual and Lian Li's CAD file | Hole size of the fine mesh |
 | `a3-matx` | Lian Li A3-mATX | [Product page](https://lian-li.com/product/a3-matx/), manual and Lian Li's CAD file | Hole size of the fine mesh |
 | `h9-flow` | NZXT H9 Flow (2025) | [Product page](https://nzxt.com/en-intl/products/h9-flow) and manual | Underside |
