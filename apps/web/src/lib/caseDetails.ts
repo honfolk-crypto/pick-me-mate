@@ -14,6 +14,7 @@ import { TERRA_TRAY } from './caseTerra';
 import { AIR_5400_TRAY } from './caseAir5400';
 import { CORSAIR_2000D_TRAY } from './case2000d';
 import { CC360_TRAY } from './caseCc360';
+import { CH360_TRAY } from './caseCh360';
 import { CG530_TRAY } from './caseCg530';
 import { CG580_MESH_TRAY, CG580_TRAY } from './caseCg580';
 import { CH160_PLUS_TRAY, CH160_TRAY } from './caseCh160';
@@ -1269,6 +1270,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   '2000d-airflow': CORSAIR_2000D_TRAY,
   cc360: CC360_TRAY,
   cg530: CG530_TRAY,
+  'ch360-digital': CH360_TRAY,
   cg580: CG580_TRAY,
   'cg580-mesh': CG580_MESH_TRAY,
   ch160: CH160_TRAY,

@@ -132,3 +132,43 @@ export function panelScreen(k: CaseKit, f: Face, r: Rect, depth: number) {
     }
   });
 }
+
+/** Which of a digit's seven bars are lit: top, upper right, lower right, bottom, lower left, upper left, middle. */
+const BARS = ['1111110', '0110000', '1101101', '1111001', '0110011', '1011011', '1011111', '1110000', '1111111', '1111011'];
+
+/** DeepCool's small readout: the processor's and graphics card's temperature in seven-bar digits, under a row of ten for load. */
+export function tempScreen(k: CaseKit, f: Face, r: Rect, depth: number) {
+  screen(k, f, r, depth, (g, w, h) => {
+    g.fillStyle = '#050607';
+    g.fillRect(0, 0, w, h);
+    const [lit, off] = ['#f4f7fa', '#15181b'];
+    const digit = (x: number, y: number, q: number, n: number | null) => {
+      const [l, t] = [q * 0.52, q * 0.11];
+      const bars: Rect[] = [[t, 0, l - t, t], [l - t, t, l, q / 2 - t / 2], [l - t, q / 2 + t / 2, l, q - t], [t, q - t, l - t, q], [0, q / 2 + t / 2, t, q - t], [0, t, t, q / 2 - t / 2], [t, q / 2 - t / 2, l - t, q / 2 + t / 2]];
+      bars.forEach(([a, b, c, d], i) => {
+        g.fillStyle = n !== null && BARS[n]![i] === '1' ? lit : off;
+        g.fillRect(x + a + 1, y + b + 1, c - a - 2, d - b - 2);
+      });
+    };
+    const side = (x: number, name: string, temp: number, load: number) => {
+      const s = w * 0.42;
+      g.textBaseline = 'top';
+      g.textAlign = 'left';
+      g.font = `700 ${h * 0.12}px ${FONT}`;
+      g.fillStyle = lit;
+      g.fillText(name, x, h * 0.03);
+      g.textAlign = 'right';
+      g.fillText('°C', x + s, h * 0.42);
+      g.fillStyle = '#5d646b';
+      g.fillText('USAGE', x + s, h * 0.03);
+      for (let i = 0; i < 10; i++) {
+        g.fillStyle = i >= 10 - load ? '#35d0c5' : '#101f20';
+        g.fillRect(x + (s / 10) * i, h * 0.24, s / 10 - 5, h * 0.1);
+      }
+      const q = h * 0.54;
+      [null, Math.floor(temp / 10), temp % 10].forEach((n, i) => digit(x + q * 0.66 * i, h * 0.42, q, n));
+    };
+    side(w * 0.03, 'CPU', 42, 3);
+    side(w * 0.55, 'GPU', 51, 4);
+  });
+}

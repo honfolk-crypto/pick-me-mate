@@ -73177,7 +73177,7 @@
     "mATX",
     "ITX"
    ],
-   "gp": 378,
+   "gp": 353,
    "cc": 165,
    "psu": {
     "t": [
@@ -73280,7 +73280,7 @@
      "opts": {
       "120": 1
      },
-     "cz": 144.5
+     "cz": 143.5
     },
     {
      "id": "bottom",
@@ -73322,10 +73322,10 @@
    "tz": 26.7,
    "ft": 21.5,
    "sh": 308.5,
-   "sx": 377,
+   "sx": 306,
    "inc": "3 × 120 mm ARGB (two at the front, one at the rear)",
    "notes": [
-    "Graphics cards up to 378 mm, or 320 mm with a radiator at the front."
+    "Graphics cards up to 353 mm behind the front fans, 378 mm without one in the way, or 320 mm with a radiator there."
    ],
    "src": [
     "DeepCool product page and manual",
@@ -73364,7 +73364,7 @@
     "mATX",
     "ITX"
    ],
-   "gp": 378,
+   "gp": 353,
    "cc": 165,
    "psu": {
     "t": [
@@ -73467,7 +73467,7 @@
      "opts": {
       "120": 1
      },
-     "cz": 144.5
+     "cz": 143.5
     },
     {
      "id": "bottom",
@@ -73509,14 +73509,392 @@
    "tz": 26.7,
    "ft": 21.5,
    "sh": 308.5,
-   "sx": 377,
+   "sx": 306,
    "inc": "3 × 120 mm ARGB (two at the front, one at the rear)",
    "notes": [
-    "Graphics cards up to 378 mm, or 320 mm with a radiator at the front."
+    "Graphics cards up to 353 mm behind the front fans, 378 mm without one in the way, or 320 mm with a radiator there."
    ],
    "src": [
     "DeepCool product page and manual",
     "https://www.deepcool.com/products/Cases/CC360-ARGB-M-ATX-Airflow-Case/2023/16791.shtml"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eceef0"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-ch360-digital",
+  "name": "CH360 Digital Black",
+  "brand": "DeepCool",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "R-CH360-BKAPE3D-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CH360-DIGITAL-M-ATX-Airflow-Case-With-Status-Screen/2023/17715.shtml",
+  "specs": {
+   "D": 428,
+   "W": 215,
+   "H": 431,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 378,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "bottom rear, under the PSU shroud",
+    "z": 108.1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.8,
+    "y": 60.2
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 394.4,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       25.5,
+       144.5,
+       263.5
+      ],
+      "140": [
+       52,
+       216
+      ]
+     },
+     "cz": 107.6,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 83,
+     "y": 8,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 125.1,
+     "cz140": 115.1,
+     "own": {
+      "140": {
+       "x": 63
+      }
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 15,
+     "y": 68.9,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 143.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 45,
+     "y": 283,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 137
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 13,
+   "tz": 26.7,
+   "ft": 21.5,
+   "sh": 309.5,
+   "sx": 306,
+   "inc": "2 × 140 mm (front) and 1 × 120 mm (rear) ARGB",
+   "notes": [
+    "Graphics cards up to 378 mm, or 320 mm with a radiator at the front. The front fans sit outside the body.",
+    "A screen in the side panel shows the processor's and graphics card's temperature and load; it plugs into a USB 2.0 header."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CH360-DIGITAL-M-ATX-Airflow-Case-With-Status-Screen/2023/17715.shtml"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1c1d20"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-ch360-digital-white",
+  "name": "CH360 Digital White",
+  "brand": "DeepCool",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "R-CH360-WHAPE3D-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CH360-DIGITAL-WH-M-ATX-Airflow-Case-With-Status-Screen/2023/17716.shtml",
+  "specs": {
+   "D": 428,
+   "W": 215,
+   "H": 431,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 378,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "bottom rear, under the PSU shroud",
+    "z": 108.1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.8,
+    "y": 60.2
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 394.4,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       25.5,
+       144.5,
+       263.5
+      ],
+      "140": [
+       52,
+       216
+      ]
+     },
+     "cz": 107.6,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 83,
+     "y": 8,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 125.1,
+     "cz140": 115.1,
+     "own": {
+      "140": {
+       "x": 63
+      }
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 15,
+     "y": 68.9,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 143.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 45,
+     "y": 283,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 137
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 13,
+   "tz": 26.7,
+   "ft": 21.5,
+   "sh": 309.5,
+   "sx": 306,
+   "inc": "2 × 140 mm (front) and 1 × 120 mm (rear) ARGB",
+   "notes": [
+    "Graphics cards up to 378 mm, or 320 mm with a radiator at the front. The front fans sit outside the body.",
+    "A screen in the side panel shows the processor's and graphics card's temperature and load; it plugs into a USB 2.0 header."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CH360-DIGITAL-M-ATX-Airflow-Case-With-Status-Screen/2023/17715.shtml"
    ],
    "look": {
     "col": [
