@@ -465,13 +465,13 @@ function trayDetails(k: CaseKit, s: TrayDetails) {
     k.plate('tray', [x - 11, y - 2, x, y + 2], 0, 0.12, m.dark, [], 2);
   }
   if (s.press?.length) {
-    const edge = k.paint(k.shade(-0.3));
+    const edge = k.paint(k.shade(-0.3, m.inner));
     for (const r of s.press) {
       if (isRect(r)) k.plate('tray', r, 0, 0.3, edge, [{ r: inset(r, 0.7), rad: 3 }], 3.5);
       else k.plate('tray', r, 0, 0.3, edge, [{ pts: insetPts(r, 0.7) }]);
     }
   }
-  for (const [t, x, y, h] of s.etch ?? []) k.text('tray', t, x, y, h, 0.15, { color: k.shade(-0.35), weight: 500 });
+  for (const [t, x, y, h] of s.etch ?? []) k.text('tray', t, x, y, h, 0.15, { color: k.shade(-0.35, m.inner), weight: 500 });
 }
 
 /** Whether a point lies in a cut-out. */

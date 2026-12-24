@@ -368,8 +368,8 @@ export class CaseKit {
   }
 
   /** The case's colour, lighter or darker by a part, for lettering pressed into a panel. */
-  shade(by: number): string {
-    const c = (this.m.shell as THREE.MeshStandardMaterial).color;
+  shade(by: number, of: THREE.Material = this.m.shell): string {
+    const c = (of as THREE.MeshStandardMaterial).color;
     // Dark cases read pressed lettering as a lighter edge.
     return `#${(c.getHSL({ h: 0, s: 0, l: 0 }).l < 0.2 ? c.clone().lerp(new THREE.Color('#8a8f99'), Math.abs(by)) : c.clone().multiplyScalar(1 + by)).getHexString()}`;
   }

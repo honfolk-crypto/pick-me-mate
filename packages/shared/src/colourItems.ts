@@ -103,6 +103,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-nzxt-h9-flow-2025': { c: ['Black', 'White'] },
   'case-fractal-design-north-xl': { c: ['Charcoal Black', 'Chalk White'] },
   'case-hyte-y70': { c: ['Black', 'Snow White', 'Taro Milk', 'Strawberry Milk', 'Blueberry Milk'] },
+  'case-hyte-y70-touch-infinite': { c: ['Pitch Black', 'Snow White', 'Panda', 'Black Cherry'] },
   'case-asus-prime-ap201': { c: ['Black', 'White'] },
   'case-montech-xr': { c: ['Black', 'White'] },
   'case-lian-li-lancool-217': { c: ['Black', 'White'] },

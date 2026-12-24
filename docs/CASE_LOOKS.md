@@ -20,6 +20,7 @@ not in this repository or on the site.
 | `north` | Fractal Design North | [Product page](https://www.fractal-design.com/products/cases/north/north/) and manuals | Underside |
 | `o11-evo` | Lian Li O11 Dynamic EVO | [Product page](https://lian-li.com/product/o11-dynamic-evo/) and Lian Li's CAD file | Hole spacing of the fine mesh |
 | `y70` | HYTE Y70 | [Store page](https://hyte.com/store/y70/cs-hyte-y70-tm) | Underside |
+| `y70-touch` | HYTE Y70 Touch Infinite | [Store page and photos](https://hyte.com/store/y70/cs-hyte-y70tti-bb); the Y70 with a 14.9" screen in the corner. Panda and Black Cherry are black inside | Underside, the riser's distance from the board; the screen shows our own example readings |
 | `nr200p` | Cooler Master NR200P | [Product page](https://www.coolermaster.com/en-global/products/masterbox-nr200p/) | Whether the stripe on the top is solid steel |
 | `lancool-207` | Lian Li Lancool 207 | [Product page](https://lian-li.com/product/lancool-207/) and Lian Li's CAD file | Hole size of the fine mesh |
 | `lancool-207-digital` | Lian Li Lancool 207 Digital | The Lancool 207 with the foot of its front, and the screen in it, from Lian Li's CAD file for it ([product page](https://lian-li.com/product/lancool-207-digital/)) | What the screen shows: our own example, not one of Lian Li's themes |

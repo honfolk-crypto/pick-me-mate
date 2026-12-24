@@ -27,8 +27,12 @@ export interface CaseStyle {
   accent?: string;
   /** Colour of the inside, where every version has the same one. */
   inner?: string;
+  /** Colours that are built differently, by the colour's name (the Y70 Touch's Panda: white outside, black inside). */
+  versions?: Record<string, CaseStyle>;
   /** 1 where coloured versions keep a black frame, back and inside (Y60). */
   twoTone?: 1;
+  /** A cut front corner on the glass side: where it starts [mm from the back, mm from the glass side]. Fan rails stop short of it. */
+  cut?: [number, number];
   /** Where the tray ends, when it stops short of the front. */
   trayEnd?: number;
   tray: TraySpec;

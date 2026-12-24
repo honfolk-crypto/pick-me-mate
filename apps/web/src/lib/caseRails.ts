@@ -88,8 +88,20 @@ export function railSlots(C: Pick<CaseSpecs, 'D' | 'H' | 'W' | 'zones'>, trayZ: 
   return out;
 }
 
+/** A rectangle less the part where `past` is above 0. */
+function trimmed([a, b, c, d]: Rect, past: (p: [number, number]) => number): Rect | [number, number][] {
+  const pts: [number, number][] = [[a, b], [c, b], [c, d], [a, d]];
+  if (pts.every((p) => past(p) <= 0)) return [a, b, c, d];
+  return pts.flatMap((p, i) => {
+    const q = pts[(i + 1) % 4]!;
+    const [s, t] = [past(p), past(q)];
+    const on: [number, number] = [p[0] + ((q[0] - p[0]) * s) / (s - t), p[1] + ((q[1] - p[1]) * s) / (s - t)];
+    return [...(s <= 0 ? [p] : []), ...(s <= 0 !== t <= 0 ? [on] : [])];
+  });
+}
+
 /** Steel rails for the slots no plate of the case has, one along each side of the row. */
-export function drawRails(k: CaseKit, slots: RailSlot[], lim: { x: [number, number]; y: [number, number]; z: [number, number] }) {
+export function drawRails(k: CaseKit, slots: RailSlot[], lim: { x: [number, number]; y: [number, number]; z: [number, number] }, cut?: [number, number]) {
   const { D, H, W } = k;
   // One rail along a side with no slots at all; just an ear round each missing one where a plate has some of them.
   const side = (s: RailSlot) => `${s.zone}:${s.line.split(':')[2]}`;
@@ -124,6 +136,13 @@ export function drawRails(k: CaseKit, slots: RailSlot[], lim: { x: [number, numb
     if (r[2] - r[0] < 20 || r[3] - r[1] < 6) continue;
     const holes = flat.map(({ s, u, v }) => ({ r: [Math.max(r[0] + 2, u - s.half), v - SLOT_W / 2, Math.min(r[2] - 2, u + s.half), v + SLOT_W / 2] as Rect, rad: SLOT_W / 2 }))
       .filter((h) => h.r[2] - h.r[0] > SLOT_W && h.r[1] > r[1] + 1 && h.r[3] < r[3] - 1);
-    k.plate(mx, r, 0.07, 0.93, k.m.inner, holes, 2);
+    const shape = cut && Math.abs(out.y) > 0.5 ? trimmed(r, ([u, v]) => {
+      const p = new THREE.Vector3(u, -v, 0).applyMatrix4(mx);
+      // How far past the cut corner, less 14 mm for the panel and a roof's sloping edge.
+      const [d, w] = [p.x + D / 2, W / 2 - p.z];
+      const [e, n] = [D - cut[0], cut[1]];
+      return ((d - cut[0]) * n - w * e) / Math.hypot(e, n) + 14;
+    }) : r;
+    k.plate(mx, shape, 0.07, 0.93, k.m.inner, holes, 2);
   }
 }

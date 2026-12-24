@@ -58478,5 +58478,713 @@
    "ft": 20,
    "rx": 1.5
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-y70-touch-infinite",
+  "name": "Y70 Touch Infinite Pitch Black",
+  "brand": "HYTE",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CS-HYTE-Y70TTI-BB",
+  "makerUrl": "https://hyte.com/store/y70/cs-hyte-y70tti-bb",
+  "specs": {
+   "D": 470,
+   "W": 320,
+   "H": 470,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 422,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 235,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 253
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 16,
+    "y": 106
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 309,
+     "y": 48,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 125,
+      "140": 125
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 2,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 68,
+      "140": 68
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 238
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 30,
+     "y": 401,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "none listed",
+   "notes": [
+    "A 14.9\" touch screen (682 x 2560) fills the front corner. It needs a DisplayPort, a USB 2.0 header and SATA power.",
+    "The GPU sits upright with the included PCIe 4.0 riser; a normal flat card does not fit."
+   ],
+   "src": [
+    "HYTE store page",
+    "https://hyte.com/store/y70/cs-hyte-y70tti-bb"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 1,
+     "th": 105
+    }
+   ],
+   "noFlat": 1,
+   "look": {
+    "col": [
+     [
+      "Pitch Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "angle",
+    "ref": "maker's store page and photos"
+   },
+   "ft": 20,
+   "tz": 107
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-y70-touch-infinite-snow-white",
+  "name": "Y70 Touch Infinite Snow White",
+  "brand": "HYTE",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CS-HYTE-Y70TTI-WW",
+  "makerUrl": "https://hyte.com/store/y70/cs-hyte-y70tti-bb",
+  "specs": {
+   "D": 470,
+   "W": 320,
+   "H": 470,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 422,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 235,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 253
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 16,
+    "y": 106
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 309,
+     "y": 48,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 125,
+      "140": 125
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 2,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 68,
+      "140": 68
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 238
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 30,
+     "y": 401,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "none listed",
+   "notes": [
+    "A 14.9\" touch screen (682 x 2560) fills the front corner. It needs a DisplayPort, a USB 2.0 header and SATA power.",
+    "The GPU sits upright with the included PCIe 4.0 riser; a normal flat card does not fit."
+   ],
+   "src": [
+    "HYTE store page",
+    "https://hyte.com/store/y70/cs-hyte-y70tti-bb"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 1,
+     "th": 105
+    }
+   ],
+   "noFlat": 1,
+   "look": {
+    "col": [
+     [
+      "Snow White",
+      "#f3f3f1"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "angle",
+    "ref": "maker's store page and photos"
+   },
+   "ft": 20,
+   "tz": 107
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-y70-touch-infinite-panda",
+  "name": "Y70 Touch Infinite Panda",
+  "brand": "HYTE",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CS-HYTE-Y70TTI-WB",
+  "makerUrl": "https://hyte.com/store/y70/cs-hyte-y70tti-bb",
+  "specs": {
+   "D": 470,
+   "W": 320,
+   "H": 470,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 422,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 235,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 253
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 16,
+    "y": 106
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 309,
+     "y": 48,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 125,
+      "140": 125
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 2,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 68,
+      "140": 68
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 238
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 30,
+     "y": 401,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "none listed",
+   "notes": [
+    "A 14.9\" touch screen (682 x 2560) fills the front corner. It needs a DisplayPort, a USB 2.0 header and SATA power.",
+    "The GPU sits upright with the included PCIe 4.0 riser; a normal flat card does not fit."
+   ],
+   "src": [
+    "HYTE store page",
+    "https://hyte.com/store/y70/cs-hyte-y70tti-bb"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 1,
+     "th": 105
+    }
+   ],
+   "noFlat": 1,
+   "look": {
+    "col": [
+     [
+      "Panda",
+      "#f3f3f1"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "angle",
+    "ref": "maker's store page and photos"
+   },
+   "ft": 20,
+   "tz": 107
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-y70-touch-infinite-black-cherry",
+  "name": "Y70 Touch Infinite Black Cherry",
+  "brand": "HYTE",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CS-HYTE-Y70TTI-RB",
+  "makerUrl": "https://hyte.com/store/y70/cs-hyte-y70tti-bb",
+  "specs": {
+   "D": 470,
+   "W": 320,
+   "H": 470,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 422,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 235,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 253
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 16,
+    "y": 106
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 309,
+     "y": 48,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 125,
+      "140": 125
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 2,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 68,
+      "140": 68
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 238
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 30,
+     "y": 401,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "none listed",
+   "notes": [
+    "A 14.9\" touch screen (682 x 2560) fills the front corner. It needs a DisplayPort, a USB 2.0 header and SATA power.",
+    "The GPU sits upright with the included PCIe 4.0 riser; a normal flat card does not fit."
+   ],
+   "src": [
+    "HYTE store page",
+    "https://hyte.com/store/y70/cs-hyte-y70tti-bb"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 1,
+     "th": 105
+    }
+   ],
+   "noFlat": 1,
+   "look": {
+    "col": [
+     [
+      "Black Cherry",
+      "#a81512"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "angle",
+    "ref": "maker's store page and photos"
+   },
+   "ft": 20,
+   "tz": 107
+  }
  }
 ]
