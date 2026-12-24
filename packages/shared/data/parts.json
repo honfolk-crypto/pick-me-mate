@@ -77731,5 +77731,386 @@
     "fans": "White"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-rog-hyperion-gr701",
+  "name": "ROG Hyperion GR701 Black",
+  "brand": "ASUS",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://rog.asus.com/cases/rog-hyperion-gr701-model/",
+  "specs": {
+   "D": 659,
+   "W": 268,
+   "H": 639,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 240,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 130
+   },
+   "lay": "std",
+   "bd": {
+    "x": 21.7,
+    "y": 151
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 497,
+     "y": 157,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 134
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 65,
+     "y": 105,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       95,
+       215,
+       335
+      ],
+      "140": [
+       65,
+       205,
+       345
+      ]
+     },
+     "cz": 155,
+     "cz140": 155
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 345,
+     "y": 154,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 10,
+     "y": 152,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 166
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 8,
+   "tz": 49,
+   "ft": 33,
+   "sh": 505,
+   "sx": 430,
+   "inc": "3 × 140 mm at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "Takes two 420 mm radiators at once, front and top.",
+    "Three more 120 mm fans fit beside the motherboard, behind the lettered cover.",
+    "E-ATX boards up to 12 × 10.9 in.",
+    "PSU up to 240 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232428"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-rog-hyperion-gr701-white",
+  "name": "ROG Hyperion GR701 White",
+  "brand": "ASUS",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://rog.asus.com/cases/rog-hyperion-gr701-model/",
+  "specs": {
+   "D": 659,
+   "W": 268,
+   "H": 639,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 240,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 130
+   },
+   "lay": "std",
+   "bd": {
+    "x": 21.7,
+    "y": 151
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 497,
+     "y": 157,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 134
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 65,
+     "y": 105,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       95,
+       215,
+       335
+      ],
+      "140": [
+       65,
+       205,
+       345
+      ]
+     },
+     "cz": 155,
+     "cz140": 155
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 345,
+     "y": 154,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 10,
+     "y": 152,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 166
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 8,
+   "tz": 49,
+   "ft": 33,
+   "sh": 505,
+   "sx": 430,
+   "inc": "3 × 140 mm at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "Takes two 420 mm radiators at once, front and top.",
+    "Three more 120 mm fans fit beside the motherboard, behind the lettered cover.",
+    "E-ATX boards up to 12 × 10.9 in.",
+    "PSU up to 240 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e8eaeb"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
  }
 ]
