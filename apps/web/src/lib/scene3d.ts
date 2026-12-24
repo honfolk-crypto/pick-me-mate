@@ -68,6 +68,7 @@ import { measuredPump } from './pumpMeasured';
 import { psuLookFor } from './psuLookList';
 import { styledPsu, type PsuRegistry } from './psuStyles';
 import { ramLookFor } from './ramLookList';
+import { atxPlug, buildCable, gpuPlug, type Cable, type CablePlug } from './cables';
 import { SEAT, STICK_T, styledRam } from './ramStyles';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
 import { gpuBracket, styledGpu, type GpuRegistry } from './gpuStyles';
@@ -80,7 +81,7 @@ import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
 import { boardPhoto } from './boardPhotos';
 import { boardPlace } from './boardPlace';
-import { moboLayoutFor } from './moboLayout';
+import { moboLayoutFor, type MoboLayout } from './moboLayout';
 import { styledMobo, type MoboModel } from './moboStyles';
 import { boardBoxes, tracedMobo } from './moboTraced';
 
@@ -242,6 +243,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const textures = new Set<THREE.Texture>();
   const hueMaps = new Set<THREE.Texture>();
   const fanLights: FanLight[] = [];
+  /** The cooler's tubes in short pieces, for the cables to keep clear of. */
+  const tubeBoxes: THREE.Box3[] = [];
 
   const mat = (p: THREE.MeshStandardMaterialParameters) => {
     const m = new THREE.MeshStandardMaterial(p);
@@ -627,7 +630,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const px = itx || C.psu.at === 'front' ? (C.psu.x1 ?? D - 9) - len : 9 + rx;
     // Black powder-coated steel, as nearly every power supply is.
     const psuMat = mat({ color: '#1c1e23', metalness: 0.45, roughness: 0.55 });
-    const psuReg: PsuRegistry = { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), own: (m) => (mats.add(m), m), tex: (t) => (textures.add(t), t), light: () => glow('#ff2d95', 'rainbow') };
+    const psuReg: PsuRegistry = { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), own: (m) => (mats.add(m), m), tex: (t) => (textures.add(t), t) };
     /** The unit (psuStyles.ts), its length running along `x` from the AC end and `y` pointing away from its fan, from corner `at`. */
     const placePsu = (x: [number, number, number], y: [number, number, number], at: THREE.Vector3, glassAtZ0 = false) => {
       const unit = styledPsu({ look: psuLookFor(W_), len, h: atx ? 86 : 64, w: atx ? 150 : 125, modular: W_.specs.mod !== 'None', watts: W_.specs.w, glassAtZ0 }, psuReg);
@@ -1788,6 +1791,93 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   }
   mark('tubes');
 
+  // ----- power cables -----
+  // They show once a power supply is picked, black or, with a white one, white.
+  if (s.psu && s.mobo) powerCables(s.mobo, /white|snow|\bice\b/i.test(s.psu.name));
+  mark('cables');
+
+  /** The cables into the board and the graphics card (cables.ts), each to a hole in the tray beside the board. */
+  function powerCables(M: NonNullable<SceneInput['mobo']>, pale: boolean) {
+    group.updateMatrixWorld(true);
+    const obstacles: THREE.Box3[] = [...tubeBoxes];
+    const boardBoxes = new Set<THREE.Box3>();
+    const cardBoxes = new Set<THREE.Box3>();
+    for (const o of group.children) {
+      const part = o.userData.part as string;
+      if (o.userData.guide || ['case', 'tubes', 'riser', undefined].includes(part)) continue;
+      // Piece by piece: a cable passes over a board or a card's edge, inside the box round the whole of it.
+      o.traverse((q) => {
+        if (!(q as THREE.Mesh).isMesh) return;
+        const b = new THREE.Box3().setFromObject(q);
+        obstacles.push(b);
+        if (part === 'board') boardBoxes.add(b);
+        if (part === 'gpu') cardBoxes.add(b);
+      });
+    }
+    const space = { bounds: new THREE.Box3(P(rx + R + t, B - t, trayZ - 1), P(D - R - t, R + t, W - t - 3)), obstacles };
+    const [bw] = boardSize(M);
+    const edge = C.bd.x + bw;
+    const end = Math.min(D - R, ...C.zones.filter((z) => z.tray).map((z) => z.x - 4));
+    const plug = (o: MoboLayout['boxes'][number]) => P(C.bd.x + o[0] + o[2] / 2, C.bd.y + o[1] + o[3] / 2, boardZ + o[4]);
+    const [X, Y, Z] = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
+    // Measured boards say where their sockets are: the 24-pin is the 52 mm long one, the processor's are 18 mm.
+    const sockets = (moboLayoutFor(M)?.boxes ?? []).filter((q) => q[4] === 12.6);
+    const main = sockets.find((q) => Math.max(q[2], q[3]) > 45);
+    const cpu = sockets.filter((q) => Math.round(q[2]) === 18 && q[1] < 30);
+    const at = (x: number, y: number) => P(x, y, trayZ + 0.5);
+    /** Beside the board, from close to it outwards, in front of nothing that hangs on the tray. */
+    const beside = [20, 28, 38, 14, 50].map((q) => edge + q).filter((x) => x < end - 11);
+    const found: Cable[] = [];
+    const names: string[] = [];
+    const lay = (name: 'board' | 'cpu' | 'gpu', p: CablePlug, exits: THREE.Vector3[]) => {
+      // Heatsinks are boxed whole here, so one that wraps round a socket would seem to cover it: those don't count.
+      const by = new THREE.Box3().setFromPoints([-1, 1].flatMap((a) => [-1, 1].map((b) => p.at.clone().addScaledVector(p.row, a * 11).addScaledVector(new THREE.Vector3().crossVectors(p.out, p.row), b * 4))));
+      by.min.z = -Infinity;
+      by.max.z = Infinity;
+      const own = name === 'gpu' ? cardBoxes : boardBoxes;
+      const c = buildCable(p, exits, name === 'cpu' ? { ...space, own, obstacles: obstacles.filter((o) => !boardBoxes.has(o) || !o.intersectsBox(by)) } : { ...space, own });
+      if (!c) return;
+      found.push(c);
+      names.push(name);
+      for (let i = 1; i < 12; i++) obstacles.push(new THREE.Box3().setFromCenterAndSize(c.curve.getPoint(i / 12), new THREE.Vector3(14, 14, 14)));
+    };
+    if (main) {
+      const y = C.bd.y + main[1] + main[3] / 2;
+      if (main[3] > main[2]) lay('board', atxPlug(plug(main), Z, Y, 24), beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))));
+    }
+    for (const q of cpu) {
+      const x = C.bd.x + q[0] + q[2] / 2;
+      lay('cpu', atxPlug(plug(q), Z, X, 8), [14, 10, 20, 8].filter((up) => C.bd.y - up - 9 > R + t).map((up) => at(x, C.bd.y - up)));
+    }
+    const card = group.children.find((o) => o.userData.plug);
+    if (card && s.gpu) {
+      const { at: from, kind } = card.userData.plug as { at: THREE.Vector3; kind: string };
+      const turn = (v: THREE.Vector3) => v.transformDirection(card.matrixWorld);
+      const top = H / 2 - card.localToWorld(from.clone()).y;
+      // Just above the card if it can, as builders do; else further up or down the tray.
+      const ys = [-30, -45, -62, 40, 70, 100, 130, -90].map((d) => top + d).filter((y) => y > C.bd.y + 10 && y < Math.min(B, shrouded ? shroudTop(C) : B) - 20);
+      lay('gpu', gpuPlug(card.localToWorld(from.clone()), turn(new THREE.Vector3(0, 1, 0)), turn(new THREE.Vector3(1, 0, 0)), kind), ys.flatMap((y) => beside.map((x) => at(x, y))));
+    }
+    if (!found.length) return;
+    const sleeve = mat({ color: pale ? '#dfe1e5' : '#15161a', roughness: 0.82 });
+    const shellM = mat({ color: pale ? '#cfd2d7' : '#0d0e11', roughness: 0.5 });
+    const rubber = mat({ color: white ? '#3a3c41' : '#08090a', roughness: 0.95 });
+    const dark = mat({ color: '#040405', roughness: 1 });
+    const one = (k: 'wires' | 'plugs' | 'grommet' | 'hole', m: THREE.Material) => {
+      const g = mergeGeometries(found.map((c) => c[k]))!;
+      for (const c of found) c[k].dispose();
+      geos.add(g);
+      const mesh = new THREE.Mesh(g, m);
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.userData.cables = names;
+      group.add(mesh);
+    };
+    one('wires', sleeve);
+    one('plugs', shellM);
+    one('grommet', rubber);
+    one('hole', dark);
+  }
+
   /**
    * The two tubes, from the radiator's end tank to the pump. They leave the tank square to its face, find their way
    * through the open space of the case around the other parts (see tubeRoute.ts), and come into whichever side of the
@@ -1834,6 +1924,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const tg = new THREE.TubeGeometry(c, Math.max(48, Math.ceil(c.getLength() / 6)), 6, 12, false);
       geos.add(tg);
       const tube = new THREE.Mesh(tg, tubeM);
+      for (let i = 0; i <= 40; i++) tubeBoxes.push(new THREE.Box3().setFromCenterAndSize(c.getPoint(i / 40), new THREE.Vector3(14, 14, 14)));
       tube.castShadow = true;
       group.add(tube);
       // The fitting: a swivel base flush on the block's face, then a collar the tube is crimped into. Kept as part of

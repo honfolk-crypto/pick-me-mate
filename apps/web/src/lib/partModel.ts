@@ -4,6 +4,7 @@
  * the bench is then taken away. CPUs and drives, which a build mostly hides, come from looseParts.ts.
  */
 import * as THREE from 'three';
+import { psuLookFor } from './psuLookList';
 import {
   newSlot,
   presetFanState,
@@ -116,7 +117,8 @@ export function buildPartModel(part: Part): PartModel | null {
     case 'gpu':
       return onBench({ gpu: as<GpuSpecs>(part) }, is('gpu'), [0.35, 0.3, 0.9], STAND);
     case 'psu':
-      return onBench({ psu: as<PsuSpecs>(part) }, is('psu'), [0.6, 0.45, 0.75], STAND);
+      // A SHIFT unit has its sockets on the long side the others stand on, so it stands on the other one.
+      return onBench({ psu: as<PsuSpecs>(part) }, is('psu'), [0.6, 0.45, 0.75], psuLookFor(as<PsuSpecs>(part))?.startsWith('corsair-shift') ? new THREE.Matrix4().makeRotationZ(Math.PI).multiply(STAND) : STAND);
     case 'cool': {
       const c = as<CoolSpecs>(part);
       if (c.type !== 'AIO' || !c.specs.r) return onBench({ mobo: benchBoard, cool: c }, is('cooler'), [0.8, 0.35, 0.6], STAND);

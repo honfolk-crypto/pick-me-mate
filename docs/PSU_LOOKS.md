@@ -5,7 +5,7 @@ Height and width are the ATX (86 × 150 mm) and SFX (64 × 125 mm) standard size
 
 ## Measured units
 
-Fifty units, 27 designs, are drawn side by side from pictures measured in mm: the fan side with its real hole pattern and
+Sixty-one units, 32 designs, are drawn side by side from pictures measured in mm: the fan side with its real hole pattern and
 the fan behind it, the AC end, the cable sockets where they sit, and the print on the long sides.
 
 - `psuLookList.ts` says which catalogue entry gets which design.
@@ -22,6 +22,8 @@ Corsair and MSI dragon outlines are from Simple Icons, CC0).
 | `corsair-rme` | RM650e, RM750e, RM850e, RM1000e | [Hardware Busters](https://hwbusters.com/psus/), [Corsair](https://www.corsair.com/) |
 | `corsair-rmx` | RM750x, RM850x, RM1000x (2024) | [Hardware Busters](https://hwbusters.com/psus/corsair-rm850x-atx-v3-1-psu-review/2/), [KitGuru](https://www.kitguru.net/components/power-supplies/zardon/corsair-rm850x-atx-v3-1-3rd-gen-2024-review/all/1/) |
 | `corsair-sf` | SF750, SF850 and SF1000 Platinum | [Hardware Busters](https://hwbusters.com/psus/corsair-sf750-atx-v3-1-psu-review/2/), [KitGuru](https://www.kitguru.net/components/power-supplies/zardon/corsair-sf850-platinum-2024-psu-review/all/1/) |
+| `corsair-shift` | RM850x, RM1000x SHIFT | [Hardware Busters](https://hwbusters.com/psus/corsair-rm1000x-shift-atx-v3-1-psu-review/2/) (the 1000W) |
+| `corsair-shift-crystal` | HX1000i SHIFT Crystal | [Hardware Busters](https://hwbusters.com/psus/corsair-hx1000i-shift-crystal-1000w-atx-v3-1-psu-review/2/) |
 | `corsair-cx` | CX650 | [Corsair](https://www.corsair.com/ww/en/p/psu/cp-9020278-na/cx-series-cx650-650-watt-80-plus-bronze-atx-power-supply-cp-9020278-na) |
 | `msi-agl` | MAG A750GL, A850GL PCIE5 | [MSI datasheet](https://storage-asset.msi.com/datasheet/power-supply/au/MAG-A850GL-PCIE5.pdf), [Hardware Busters](https://hwbusters.com/psus/) |
 | `msi-a1000gl` | MAG A1000GL PCIE5, and II | MSI datasheets ([first](https://storage-asset.msi.com/datasheet/power-supply/tr/MAG-A1000GL-PCIE5.pdf), [II](https://storage-asset.msi.com/datasheet/power-supply/id/MAG-A1000GL-PCIE5-II.pdf)) |
@@ -32,6 +34,7 @@ Corsair and MSI dragon outlines are from Simple Icons, CC0).
 | `tt-gfa3` | Toughpower GF A3 850W | [Tom's Hardware](https://www.tomshardware.com/pc-components/power-supplies/thermaltake-toughpower-gf-a3-750w-psu-review) (the 750W) |
 | `tt-bx1` | Smart BX1 650W | [Computer Lounge](https://computerlounge.co.nz/products/thermaltake-smart-bx1-650w-80-bronze-psu) |
 | `asus-tuf` | TUF Gaming 850W Gold | [Tom's Hardware](https://www.tomshardware.com/pc-components/power-supplies/asus-tuf-gaming-850w-gold-power-supply-review) |
+| `rog-aura` | ROG Strix 1000W Gold Aura | [ASUS](https://rog.asus.com/au/power-supply-units/rog-strix/rog-strix-1000g-aura-gaming-model) gallery |
 | `giga-ud` | UD850GM PG5 V2 | [Hardware Busters](https://hwbusters.com/psus/gigabyte-ud850gm-pg5-v2-850w-atx-v3-1-psu-review/2/) |
 | `deepcool-pn` | PN850M | [Hardware Busters](https://hwbusters.com/psus/deepcool-pn850m-atx-v3-1-psu-review/2/) |
 | `seasonic-focus` | Focus GX-750, 850, 1000 | [Hardware Busters](https://hwbusters.com/psus/seasonic-focus-gx-850-v4-atx-v3-1-psu-review/2/), [KitGuru](https://www.kitguru.net/components/power-supplies/zardon/seasonic-focus-gx-1000-v4-2024-atx-3-review/all/1/) |
@@ -46,6 +49,8 @@ Corsair and MSI dragon outlines are from Simple Icons, CC0).
 | `nzxt-c` | C850, C1000, C1200 Gold | [Hardware Busters](https://hwbusters.com/psus/nzxt-c1000-atx-v3-1-psu-review/2/), [KitGuru](https://www.kitguru.net/components/power-supplies/zardon/nzxt-c1000-atx-3-1-psu-white-review/all/1/) |
 | `nzxt-c750-core` | C750 Gold Core | [NZXT](https://nzxt.com/) |
 | `lianli-sp` | SP750, SP850 | [Hardware Busters](https://hwbusters.com/psus/lian-li-sp850-sfx-psu-review-high-performance-through-fire/2/), [Lian Li](https://lian-li.com/product/sp850/) |
+| `lianli-edge-gold` | EDGE Gold 750, 850, 1000, 1200 | [Hardware Busters](https://hwbusters.com/psus/lian-li-eg1000g-atx-v3-1-psu-review/2/) (the 1000W) |
+| `lianli-edge-platinum` | EDGE Platinum V2 1000, 1200, 1350 | [Hardware Busters](https://hwbusters.com/psus/lian-li-eg1000pv2-1000w-atx-v3-1-psu-review/2/) (the 1000W) |
 
 ## Units drawn from the standard shape
 
@@ -53,14 +58,22 @@ These have the standard casing, grille, vent, sockets and label, with something 
 
 | Look | Units | What it shows | Source |
 | --- | --- | --- | --- |
-| `shift` | Corsair RMx SHIFT | Cable sockets on the side facing the glass | [Corsair](https://www.corsair.com/us/cf/explorer/diy-builder/power-supply-units/hx1000i-shift-crystal-everything-you-need-to-know/) ("side-cable connector design of the RMx SHIFT") |
-| `shift-crystal` | Corsair HX1000i SHIFT Crystal | Clear panels on the glass side and top, with heatsinks, transformer and capacitors inside; side sockets | Same page: "polycarbonate windows on three sides" |
-| `edge` | Lian Li EDGE Gold / Platinum | L-shaped casing, with the sockets on the step facing along the unit | [Tom's Hardware](https://www.tomshardware.com/pc-components/power-supplies/lian-li-edge-gold-eg1000g-atx-3-1-psu-review): L-shaped chassis, 182 mm, horizontal connectors |
-| `rog-aura` | ASUS ROG Strix 1000W Gold Aura | Aluminium casing with an ARGB strip on the side | [ASUS](https://rog.asus.com/au/power-supply-units/rog-strix/rog-strix-1000g-aura-gaming-model): built-in ARGB, aluminium chassis |
 | `white` | White units (Leadex III White) | White casing and label | Catalogue name |
+
+Two shapes to know about:
+
+- A Corsair SHIFT has its sockets on a long side. With the fan down and the AC end at the back of the case, that is the
+  side behind the board, not the one facing the glass. On its part page it stands with the sockets up.
+- A Lian Li EDGE is a 134 mm body with a 48 mm ledge, 19 mm thick, on the side away from the fan. The ledge is as wide as
+  the body and its sockets face the same way as the fan.
 
 ## Best guesses
 
+- The other wattages of the EDGE and SHIFT are drawn with the 1000W's sockets. "EG0750G" and so on, as printed on the EDGE
+  units, follow the names in reviews of the 850W V2; only the 1000W's label was seen.
+- The SHIFT Crystal's parts inside are the ones seen through its three clear sides, simplified. Its lights are drawn off.
+- The ROG Strix Aura's eye is lit in the colours of ASUS's pictures and doesn't follow the build's lighting. The side away
+  from its fan wasn't seen.
 - **No picture of the AC end was found** for the CX650, MAG A1000GL and II, MWE Gold 1050 V2 and Pure Power 12. They borrow a
   sister model's (MAG A850GL, MWE Gold V3, Pure Power 13 M). The Smart BX1's was only seen at an angle.
 - One wattage was measured per design. The others in the line have the same sockets here, which isn't confirmed. The SF750

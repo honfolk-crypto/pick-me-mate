@@ -157,26 +157,36 @@ export const hexes = (p: number, bar: number, tall = 1): Holes => (size, inside)
   const r = (p - bar) / Math.sqrt(3);
   staggered(size, p, p * 0.866 * tall, inside, (x, y) => area(g, '#000', [0, 1, 2, 3, 4, 5].map((i): Pt => [x + r * Math.sin((i * Math.PI) / 3), y + r * tall * Math.cos((i * Math.PI) / 3)])));
 };
+/** A pattern turned on its side: the rows run down the picture. */
+export const turned = (holes: Holes): Holes => ([w, h], inside) => (g) => {
+  g.save();
+  g.transform(0, 1, 1, 0, 0, 0);
+  holes([h, w], (x, y) => inside(y, x))(g);
+  g.restore();
+};
 export const squares = (p: number, s: number, rad = 0.4, x0 = 0, y0 = 0): Holes => ([w, h], inside) => (g) => {
   for (let y = y0 + p / 2; y < h; y += p) for (let x = x0 + p / 2; x < w; x += p) if (inside(x, y)) block(g, '#000', [x - s / 2, y - s / 2, x + s / 2, y + s / 2], rad);
 };
 /** Round-ended slots `l` x `t` in rows `q` apart, every other row shifted by half. */
 export const slots = (l: number, t: number, p: number, q: number): Holes => (size, inside) => (g) =>
   staggered(size, p, q, inside, (x, y) => block(g, '#000', [x - l / 2, y - t / 2, x + l / 2, y + t / 2], t / 2));
-/** Corsair's three-armed holes, standing like a Y. */
-export const ys = (p: number, q: number, t: number): Holes => (size, inside) => (g) => {
+/** Corsair's three-armed holes, standing like a Y in columns `p` apart, each foot nested between the arms of the one `q` below. */
+export const ys = (p: number, q: number, t: number): Holes => ([w, h], inside) => (g) => {
   g.strokeStyle = '#000';
   g.lineWidth = t;
   g.lineCap = 'round';
-  staggered(size, p, q, inside, (x, y) => {
-    for (let i = 0; i < 3; i++) {
-      const a = (i * Math.PI * 2) / 3;
-      g.beginPath();
-      g.moveTo(x, y);
-      g.lineTo(x + p * 0.36 * Math.sin(a), y + p * 0.36 * Math.cos(a));
-      g.stroke();
+  const arm = q * 0.36;
+  for (let i = 0, x = p / 2; x < w; i++, x += p)
+    for (let y = i % 2 ? q : q / 2; y < h; y += q) {
+      if (!inside(x, y)) continue;
+      for (let k = 0; k < 3; k++) {
+        const a = (k * Math.PI * 2) / 3;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + arm * Math.sin(a), y + arm * Math.cos(a));
+        g.stroke();
+      }
     }
-  });
 };
 /** Triangles pointing up and down in turn. */
 export const triangles = (p: number, bar: number): Holes => ([w, h], inside) => (g) => {
@@ -212,7 +222,7 @@ export class PsuKit extends CaseKit {
   readonly F: ReturnType<typeof psuFrames>;
   readonly p: PsuMats;
   constructor(readonly len: number, readonly h: number, readonly w: number, private key: string, steel: THREE.Material, private r: PsuKitRegistry) {
-    super({ D: len, H: h, W: w, trayZ: 0, floor: 0, rx: 0 }, { shell: steel } as CaseMats, { geo: (g) => r.geo(g), mat: (m) => r.own(m), tex: (t) => r.tex(t) });
+    super({ D: len, H: h, W: w, trayZ: 0, floor: 0, rx: 0 }, { shell: steel, glass: r.own(new THREE.MeshStandardMaterial({ color: '#dfe6ee', transparent: true, opacity: 0.16, roughness: 0.06, metalness: 0, depthWrite: false })) } as Partial<CaseMats> as CaseMats, { geo: (g) => r.geo(g), mat: (m) => r.own(m), tex: (t) => r.tex(t) });
     this.F = psuFrames(len, h, w);
     this.p = {
       steel,
@@ -234,6 +244,15 @@ export class PsuKit extends CaseKit {
     t.anisotropy = 8;
     const m = this.r.own(new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.55, metalness: 0.05, depthWrite: false }));
     this.sheet(f, size, d, m);
+  }
+  /** Something lit, in its own colours. Set behind a perforated side, it shines through the holes. */
+  lit(name: string, f: THREE.Matrix4, size: Pt, draw: Draw, d: number) {
+    const c = painted(`${this.key}:${name}`, size, draw);
+    if (!c) return;
+    const t = this.r.tex(new THREE.CanvasTexture(c));
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    this.sheet(f, size, d, this.r.own(new THREE.MeshStandardMaterial({ color: '#000000', map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 1.25, transparent: true, depthWrite: false })));
   }
   /** A side of sheet metal with holes painted black on white. */
   holed(name: string, f: THREE.Matrix4, size: Pt, draw: Draw, d = 0, base = this.p.steel) {

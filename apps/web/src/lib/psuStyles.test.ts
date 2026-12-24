@@ -16,8 +16,7 @@ describe('power supply looks', () => {
         const atx = p.specs.ff === 'ATX';
         const h = atx ? 86 : 64;
         const w = atx ? 150 : 125;
-        const lm = new THREE.MeshStandardMaterial();
-        const g = styledPsu({ look: psuLookFor(p), len: p.specs.len, h, w, modular: p.specs.mod !== 'None', watts: p.specs.w, glassAtZ0 }, { geo: (x) => x, own: (x) => x, tex: (x) => x, mat: (q) => new THREE.MeshStandardMaterial(q), light: () => lm });
+        const g = styledPsu({ look: psuLookFor(p), len: p.specs.len, h, w, modular: p.specs.mod !== 'None', watts: p.specs.w, glassAtZ0 }, { geo: (x) => x, own: (x) => x, tex: (x) => x, mat: (q) => new THREE.MeshStandardMaterial(q) });
         const b = new THREE.Box3().setFromObject(g);
         const tag = `${p.brand} ${p.name}`;
         expect(b.min.x, tag).toBeGreaterThanOrEqual(-1.5);
@@ -29,19 +28,20 @@ describe('power supply looks', () => {
       }
   });
 
-  it('puts the SHIFT, EDGE and ROG Aura units in their own look', () => {
+  it('tells the SHIFT, EDGE and ROG Aura units apart from their plain relatives', () => {
     const look = (re: RegExp) => psuLookFor(psus.find((p) => re.test(`${p.brand} ${p.name}`)));
-    expect(look(/RM850x Shift/)).toBe('shift');
-    expect(look(/Shift Crystal/)).toBe('shift-crystal');
-    expect(look(/Edge Gold 850/)).toBe('edge');
+    expect(look(/RM850x Shift/)).toBe('corsair-shift');
+    expect(look(/Shift Crystal/)).toBe('corsair-shift-crystal');
+    expect(look(/Edge Gold 850/)).toBe('lianli-edge-gold');
+    expect(look(/Edge Platinum V2 1200/)).toBe('lianli-edge-platinum');
     expect(look(/ROG Strix 1000W/)).toBe('rog-aura');
     expect(look(/Leadex III Gold 850W White/)).toBe('white');
   });
 
-  it('gives every other unit its own measured look, twenty-seven designs in all', () => {
+  it('gives every other unit its own measured look, thirty-two designs in all', () => {
     const looks = psus.map((p) => psuLookFor(p));
     for (const [i, p] of psus.entries()) expect(looks[i], `${p.brand} ${p.name}`).not.toBeNull();
-    expect(new Set(looks.filter(isMeasured)).size).toBe(27);
-    expect(looks.filter(isMeasured)).toHaveLength(50);
+    expect(new Set(looks.filter(isMeasured)).size).toBe(32);
+    expect(looks.filter(isMeasured)).toHaveLength(61);
   });
 });
