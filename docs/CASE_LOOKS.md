@@ -101,18 +101,30 @@ keyholes, pressed outlines and the smaller cut-outs. They are read off Lian Li's
 Lancool 207, Lancool III, Lancool 217, A3-mATX, O11 Vision Compact, O11 Dynamic EVO, EVO RGB, EVO XL, O11 Vision, O11
 Dynamic Mini V2, SUP01 and Vector V100R.
 
-37 more cases have these details, and all their cable openings and grommets (`open`), from the maker's square-on photo of
-the open case (a review's photo for the 6500X, Air 100, King 65 Pro, AIR 903 MAX and Sky Two). The screw points of the
+61 more cases have these details, and all their cable openings and grommets (`open`), from the maker's square-on photo of
+the open case (a review's photo for the 6500X, Air 100, King 65 Pro, King 95 Pro, AIR 903 MAX, Sky Two, XR, Light Base 600 and G360A). The screw points of the
 motherboard can be seen in the photo and their distances are standard, so each photo is scaled and placed by them. They lie
 on the tray, like everything measured here, so the camera's perspective cancels out. The screw points then fit within
 0.6 mm on most, and within about 1 mm on the Pure Base 501, FRAME 4000D, Air 100, NV7, O11 Air Mini, Sky Two and AIR 903
 MAX. The 6500X photo is dark and taken from slightly above: up to 2.3 mm. This replaced openings read straight off the
 photo, which were up to 15 mm out.
 
-**Still without these small details** (their large holes are measured less exactly): Lancool 216, 4000D Airflow, H5, H6, H7
-and H9 Flow, North, Y40, Y60, Y70, NR200P, AP201, King 95, XR, G360A, CH510, CH560, CH780, CC560 V2, Pop 2 Air, GT502, View
-270, Light Base 600, TD500 Mesh and Vector V100 Mini.
+Photos taken at an angle (GT502, King 95 Pro, Light Base 600, G360A) are first straightened from the same screw points. These
+fit within 1 mm, the TD500 Mesh, XR and North within about 2 mm.
 
+The power supply's four screws go through the back at the places in Intel's
+[ATX12V design guide 2.2](https://xDevs.com/doc/xDevs.com/Neutron/pdf/ATX12V_PSDG_2_2_public_br2.pdf) (figure 9), on tabs that reach
+into the opening; an SFX unit's are at its own four corners. That is so in every case with the unit at the back. The tabs'
+size is a guess, and so is an SFX unit screwed straight to the back of an ATX case, where a real one needs an adapter plate.
+
+- Not measured yet: the slots for fan and radiator screws in the roof, floor and walls, and the cable holes in the power supply
+  shroud's top.
+- The CH510 is the only one of these designs with no square-on photo. It gets the CH560's screws, since it is the same frame and its
+  own photos show the same eight drive screws; its openings are measured less exactly.
+- The G360A was only found with a computer in it, seen from the back, so its two cable openings beside the board are a guess.
+- The View 270's photo suggests its board sits about 14 mm higher than drawn. It is left as it was, because the room for a
+  radiator above the board depends on it.
+- The small mesh and ribs behind the openings of the Y40, Y60 and Y70 are drawn by eye.
 - The board's place (`bd`) in nine of the Lian Li cases was worked out again from the CAD's standoffs, by up to 6 mm. Notes made
   earlier took the first screw row as 10 mm under the board's edge; it is 6.35 mm.
 - The shroud's top (`sh`) on the Pure Base 501, 501 DX, Meshify 2 and Meshify 3 moved down by 4 to 20 mm: the photos show it

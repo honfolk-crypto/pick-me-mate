@@ -719,13 +719,18 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const th0 = C.psu.at === 'side' ? 10 : Math.max(3, (trayZ - ph) / 2);
     const cardAt = s.gpu && effectiveGpuMount(cp, s.gpuMount);
     const first = (s.mobo?.specs.pcie ?? 1) - 1;
+    // The unit's threaded holes, from the corner by its fan: Intel's ATX12V design guide 2.2, figure 9, and SFX units' own.
+    const psuHoles: [number, number][] = pw === 150 ? [[6, 6], [144, 6], [6, 70], [120, 80]] : [[6, 6], [119, 6], [6, 57.5], [119, 57.5]];
+    const y0 = C.psu.y ?? B - 9 - pw;
     return {
       // Openings are placed from an ATX board's top edge; a Mini-ITX case gives its own board's.
       bd: bd,
       boardZ,
       boards: { takes: C.ff, set: s.mobo?.specs.ff ?? (['ATX', 'mATX', 'ITX'] as const).find((q) => C.ff.includes(q)) ?? 'ATX' },
       rear: rz0 ? { y: rz0.y + fitted / 2, z: Math.min(W - t - rs / 2 - 2, Math.max(trayZ + rs / 2 + 2, rz0.cz ?? midZ)), size: rs } : null,
-      psu: C.psu.at && C.psu.at !== 'side' ? null : behind ? [th0 + 3, (C.psu.y ?? B - 9 - pw) + 3, th0 + ph - 3, (C.psu.y ?? B - 9 - pw) + pw - 3] : [pz - pw / 2 + 3, B - 9 - ph + 3, pz + pw / 2 - 3, B - 12],
+      psu: C.psu.at && C.psu.at !== 'side' ? null : behind ? [th0 + 3, y0 + 3, th0 + ph - 3, y0 + pw - 3] : [pz - pw / 2 + 3, B - 9 - ph + 3, pz + pw / 2 - 3, B - 12],
+      // Behind the tray it lies on its side, its fan to the far panel; under a shroud its fan faces down.
+      psuScrews: { at: psuHoles.map(([u, v]): [number, number] => (behind ? [th0 + v, y0 + pw - u] : [pz + pw / 2 - u, B - 9 - v])), fitted: !!s.psu },
       // A card standing upright at the front leaves the slots at the back closed.
       taken: s.gpu && s.mobo && cardAt !== 'upright' ? [first, first + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
       vertical: cardAt === 'vertical',

@@ -6,7 +6,7 @@ import type * as THREE from 'three';
 import type { CaseLookId } from './caseLookList';
 import type { CaseKit, Face, Hole, Pattern, Rect } from './caseKit';
 import { frame, glassPanel, ports } from './caseParts';
-import { onBack, plus, sails, sideFans, sideFrame, type CaseStyle } from './caseStyle';
+import { bar, onBack, plus, sails, sideFans, sideFrame, type CaseStyle } from './caseStyle';
 
 type Pt = [number, number];
 
@@ -15,12 +15,6 @@ const DUST: Pattern = { k: 'square', p: 1.6, open: 0.5 };
 /** Phanteks' level bricks. */
 const BRICK: Pattern = { k: 'brick', p: 12, q: 12.8 };
 
-/** A thin flat bar between two points of a side. */
-function bar(k: CaseKit, f: Face, [a, b]: Pt, [c, d]: Pt, w: number, d0: number, d1: number, m: THREE.Material) {
-  const n = Math.hypot(c - a, d - b);
-  const [x, y] = [((b - d) / n) * (w / 2), ((c - a) / n) * (w / 2)];
-  k.plate(f, [[a + x, b + y], [c + x, d + y], [c - x, d - y], [a - x, b - y]], d0, d1, m);
-}
 
 /** The floor with its opening under the power supply, and the framed dust filter over it, `cols` x `rows` cells. */
 export function floorFilter(k: CaseKit, [d0, d1]: [number, number], f: Rect, [cols, rows]: [number, number], under: Pattern) {
@@ -188,12 +182,7 @@ function king(curved: boolean): CaseStyle {
       coverMat: 'inner',
       screws: [24, 405],
     },
-    tray: curved
-      ? {
-          holes: [{ r: [83, 97, 215, 222], rad: 5 }, { r: [92, 40, 150, 56] }, { r: [176, 40, 236, 56] }, { r: [92, 392, 150, 408] }, { r: [176, 392, 236, 408] }],
-          marks: [[96, 246, 210, 336]],
-        }
-      : {},
+    tray: {},
 
     front(k, _L, o) {
       const { D, m } = k;
@@ -515,14 +504,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screws: [20, 412],
       screwLen: 9,
     },
-    tray: {
-      holes: [
-        { r: [46, 98, 198, 236], rad: 6 },
-        { r: [56, 46, 104, 66] }, { r: [122, 46, 186, 66] }, { r: [214, 60, 236, 180], rad: 3 }, { r: [214, 200, 236, 330], rad: 3 },
-        { r: [50, 392, 130, 408], rad: 3 }, { r: [146, 392, 232, 408], rad: 3 },
-      ],
-      marks: [[58, 262, 180, 344]],
-    },
+    tray: {},
     front(k, _L, o) {
       const { W, D, m } = k;
       const f = k.floor;
@@ -605,9 +587,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       coverMat: 'inner',
       screws: [60, 400],
     },
-    tray: {
-      holes: [{ r: [230, 60, 246, 84], rad: 3 }, { r: [230, 200, 246, 224], rad: 3 }, { r: [60, 8, 120, 20], rad: 3 }, { r: [150, 8, 210, 20], rad: 3 }, { r: [186, 336, 262, 345], rad: 2 }],
-    },
+    tray: {},
     shroud: { top: Array.from({ length: 13 }, (_, i) => ({ r: [30, 48 + i * 12, 392, 53 + i * 12] as Rect })), side: [], mat: 'inner', end: 1 },
     front(k, _L, o) {
       const { W, D, m } = k;
@@ -665,15 +645,13 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
         bar(k, 'tray', [283, v + (v - 186) * 0.34], [395, v], 5, -10.4, -9, steel);
       }
       k.box('tray', [274.5, 40, 276, 346], -11, 0, steel);
-      // The round plate over the opening behind the CPU, in a ring of slanting fins.
-      for (let i = 0; i < 40; i++) {
-        const a = (i * Math.PI) / 20;
-        const [c, s] = [Math.cos(a), Math.sin(a)];
-        const [c2, s2] = [Math.cos(a + 0.24), Math.sin(a + 0.24)];
-        bar(k, 'tray', [118 + 47 * c, 111 + 47 * s], [118 + 72 * c2, 111 + 72 * s2], 1.6, 0, 1.6, m.dark);
+      // The curved fins that sweep out from the round plate, behind the opening.
+      for (let i = 0; i < 44; i++) {
+        const a = -0.95 + i * 0.09;
+        const p = (r: number, t: number): [number, number] => [107.4 + r * Math.cos(t), 100.8 + r * Math.sin(t)];
+        k.plate('tray', [p(50, a), p(76, a + 0.24), p(116, a + 0.46), p(116, a + 0.485), p(76, a + 0.28), p(50, a + 0.04)], -3.4, -2.4, m.dark);
       }
-      k.disc('tray', 118, 111, 44.5, 0, 2.4, m.dark);
-      k.text('tray', 'H', 118, 111, 40, 2.6, { weight: 800, color: '#54575d' });
+      k.ring('tray', 107.4, 100.8, 50.4, 0.9, 0.2, m.dark);
       // The riser's bar in the case's colour, and its ribbons down to the shroud.
       k.plate('tray', [29, 191, 173, 207], 58, 92, m.shell, [], 3);
       k.text('tray', 'HYTE', 154, 199, 6, 92.3, { weight: 800, spacing: 0.15, color: k.shade(-0.5) });
@@ -775,14 +753,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screws: [50, 448],
       screwLen: 9,
     },
-    tray: {
-      holes: [
-        { r: [47, 77, 220, 222], rad: 7 },
-        { r: [70, 34, 124, 48], rad: 3 }, { r: [186, 34, 240, 48], rad: 3 },
-        { r: [262, 128, 270, 158], rad: 2 }, { r: [262, 270, 270, 300], rad: 2 }, { r: [70, 351, 130, 360], rad: 2 }, { r: [176, 351, 236, 360], rad: 2 },
-      ],
-      marks: [[66, 266, 218, 314]],
-    },
+    tray: {},
     shroud: { top: [], side: [] },
     front(k, _L, o) {
       const { W, D, m } = k;
@@ -863,7 +834,6 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       k.box('back', [1.5, 190, 5.5, 290], 0, 7, m.shell);
     },
     inside(k, _L, o) {
-      for (const v of [85, 175, 265]) rubberPad(k, [285, v, 320, v + 73], 'arrows', o.white);
       // The shroud's stepped plate at the rear.
       frame(k, 'side', [22, 384, 150, 458], 2, -4.9, -4, k.m.shell);
       k.text('side', 'MASTERBOX', 385, 440, 6, -4.8, { weight: 600, color: k.shade(-0.2) });
@@ -1207,14 +1177,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       areas: [{ r: onBack(230, [17, 178, 50, 340]), p: { k: 'round', p: 7, open: 0.5 } }],
       screws: [30, 420],
     },
-    tray: {
-      holes: [
-        { r: [60, 77, 215, 195], rad: 5 },
-        { r: [245, 104, 270, 193], rad: 4 }, { r: [245, 205, 270, 295], rad: 4 },
-        { r: [70, 14, 120, 28], rad: 3 }, { r: [170, 14, 220, 28], rad: 3 },
-      ],
-      marks: [[62, 212, 214, 300]],
-    },
+    tray: {},
     shroud: { open: 1, top: [{ r: [30, 40, 432, 205], p: { k: 'round', p: 7, open: 0.5 } }], side: [] },
     front(k) {
       const { W, D, m } = k;
@@ -1263,8 +1226,6 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
     inside(k) {
       const { m } = k;
       sideFans(k, [294, 30, 440, 336], 358, [116, 236]);
-      // A zigzag pressed beside the cable openings.
-      for (const [a, b] of [[104, 193], [205, 295]] as const) for (let v = a, i = 0; v + 11 < b; v += 11, i++) bar(k, 'tray', [i % 2 ? 275 : 281, v], [i % 2 ? 281 : 275, v + 11], 1.6, 0, 0.9, m.inner);
     },
   },
 
@@ -1279,14 +1240,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screws: [24, 420],
       screwLen: 10,
     },
-    tray: {
-      holes: [
-        { r: [56, 70, 205, 196], rad: 6 },
-        { r: [262, 84, 292, 190], rad: 5 }, { r: [262, 206, 292, 312], rad: 5 },
-        { r: [84, 14, 134, 28], rad: 3 }, { r: [180, 14, 236, 28], rad: 3 },
-      ],
-      marks: [[52, 216, 132, 326], [140, 216, 220, 326]],
-    },
+    tray: {},
     shroud: { open: 1, top: [{ r: [30, 40, 330, 160], p: { k: 'hex', p: 9, open: 0.6 } }], side: [] },
     front(k, _L, o) {
       const { W, D, m } = k;

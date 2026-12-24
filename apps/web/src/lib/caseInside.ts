@@ -186,12 +186,14 @@ export function fanMount(k: CaseKit, L: CaseLayout, r: FanRow, corner: Corner) {
   const grow = (o: Rect, e: Rect | null): Rect => (e ? [Math.min(o[0], e[0] - 1), Math.min(o[1], e[1] - 1), Math.max(o[2], e[2] + 1), Math.max(o[3], e[3] + 1)] : o);
   const inside = (o: Rect, lim: Rect): Rect => [Math.max(o[0], lim[0] + 1.5), Math.max(o[1], lim[1] + 1.5), Math.min(o[2], lim[2] - 1.5), Math.min(o[3], lim[3] - 1.5)];
   const round = size / 2 - 3;
+  // The fan's four screw holes, at the spacing every maker uses.
+  const pitch = (size === 140 ? 124.5 : size === 92 ? 82.5 : size === 120 ? 105 : 0) / 2;
   /** Round vents in the plates over empty places. */
   const blanks = (at2: (q: (typeof spots)[number]) => [number, number], draw: (o: Rect, holes: Hole[]) => void) => {
     for (const q of spots) {
       if (q.on || r.rad) continue;
       const [u, v] = at2(q);
-      draw([u - h, v - h, u + h, v + h], [{ c: [u, v], rad: round }]);
+      draw([u - h, v - h, u + h, v + h], [{ c: [u, v], rad: round }, ...(pitch ? [[-1, -1], [1, -1], [1, 1], [-1, 1]] : []).map(([a, b]): Hole => ({ c: [u + a! * pitch, v + b! * pitch], rad: 2.2 }))]);
     }
   };
 
