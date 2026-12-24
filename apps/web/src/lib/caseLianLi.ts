@@ -42,7 +42,6 @@ interface Vector {
   slots: number;
   vent: Rect;
   beside: Rect;
-  tray: Rect[];
   /** Fan openings beside the board: [from the back, tops]. */
   fans: [number, number[]];
   roof: Rect;
@@ -58,7 +57,7 @@ function vector(s: Vector): CaseStyle {
     front1: s.fans[0] + 128,
     trayEnd: s.fans[0] - 4,
     back: { slots: s.slots, slotW: 104, vent: HEX, ventPts: [[s.vent[0], s.vent[1]], [s.vent[2], s.vent[1]], [s.vent[2], s.vent[3]], [s.vent[0], s.vent[3]]], covers: HEX_SMALL, areas: [{ r: s.beside, p: HEX, rad: 3 }], screws: [] },
-    tray: { holes: s.tray.map((r, i) => ({ r, rad: i ? 3 : 6 })) },
+    tray: {},
     shroud: { top: [{ r: s.shroud, p: HEX, rad: 3 }], side: [], open: 1 },
     front(k) {
       const { W, m } = k;
@@ -357,7 +356,6 @@ export const LIAN_LI: Record<Extract<CaseLookId, Looks>, CaseStyle> = {
     slots: 7,
     vent: [96, 52, 206, 198],
     beside: [164, 214, 211, 350],
-    tray: [[41, 76, 206, 203], [54, 51, 103, 70], [130, 51, 178, 70], [188, 51, 236, 70], [242, 67, 287, 205], [242, 225, 287, 318], [35, 253, 63, 273], [32, 282, 177, 300], [187, 282, 238, 300], [32, 341, 177, 360], [187, 341, 260, 360]],
     fans: [303, [43, 163, 283]],
     roof: [32, 104, 410, 196],
     shroud: [40, 106, 274, 196],
@@ -372,7 +370,6 @@ export const LIAN_LI: Record<Extract<CaseLookId, Looks>, CaseStyle> = {
     slots: 5,
     vent: [98, 56, 207, 207],
     beside: [160, 215, 207, 332],
-    tray: [[45, 90, 205, 212], [62, 40, 100, 52], [90, 62, 130, 78], [146, 62, 190, 78], [198, 62, 238, 78], [242, 90, 258, 215], [268, 90, 284, 215], [242, 225, 258, 300], [40, 285, 64, 300], [74, 285, 185, 300], [195, 285, 236, 300]],
     fans: [300, [32, 151, 271]],
     roof: [30, 92, 400, 180],
     shroud: [36, 92, 276, 182],
