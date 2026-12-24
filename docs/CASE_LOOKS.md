@@ -92,7 +92,7 @@ not in this repository or on the site.
 | `ch560` | DeepCool CH560 | DeepCool's product page pictures | Underside (from the CH510, same frame), where the door's glass meets its mesh |
 | `ch780` | DeepCool CH780 | DeepCool's product page pictures | Underside, where the upright card's bracket sits |
 | `montech-xr` | Montech XR | Maker's pictures on Micro Center's page; KitGuru and Tom's Hardware reviews of the XR Wood (same frame) for the inside | The white one (from the white XR Wood), published size, about 4 mm either way elsewhere |
-| `g360a` | Phanteks Eclipse G360A | Basic Tutorials, Tom's Hardware and Overclocking.com reviews | Size of the opening behind the CPU, heights of the front fans, which button does what |
+| `g360a` | Phanteks Eclipse G360A | Basic Tutorials, Tom's Hardware and [Overclocking.com](https://en.overclocking.com/review-phanteks-g360a/2/) reviews | Heights of the front fans, which button does what |
 
 ## Motherboard tray: standoffs, screws, tie points
 
@@ -115,7 +115,7 @@ on the tray, like everything measured here, so the camera's perspective cancels 
 MAX. The 6500X photo is dark and taken from slightly above: up to 2.3 mm. This replaced openings read straight off the
 photo, which were up to 15 mm out.
 
-Photos taken at an angle (GT502, King 95 Pro, Light Base 600, G360A) are first straightened from the same screw points. These
+Photos taken at an angle (GT502, King 95 Pro, Light Base 600) are first straightened from the same screw points. These
 fit within 1 mm, the TD500 Mesh, XR and North within about 2 mm.
 
 The power supply's four screws go through the back at the places in Intel's
@@ -131,7 +131,8 @@ size is a guess, and so is an SFX unit screwed straight to the back of an ATX ca
   above the shroud. For the other cases no photo shows them, so none are drawn rather than guessed.
 - The CH510 is the only one of these designs with no square-on photo. It gets the CH560's screws, since it is the same frame and its
   own photos show the same eight drive screws; its openings are measured less exactly.
-- The G360A was only found with a computer in it, seen from the back, so its two cable openings beside the board are a guess.
+- The G360A's tray is read from Overclocking.com's square-on photo of the empty case (0.3 mm off at the screws). It also shows the
+  shroud's top is plain and 8 mm higher than first drawn.
 - The View 270's photo suggests its board sits about 14 mm higher than drawn. It is left as it was, because the room for a
   radiator above the board depends on it.
 - The small mesh and ribs behind the openings of the Y40, Y60 and Y70 are drawn by eye.

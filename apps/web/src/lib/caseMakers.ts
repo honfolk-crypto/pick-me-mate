@@ -1244,7 +1244,8 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screwLen: 10,
     },
     tray: {},
-    shroud: { open: 1, top: [{ r: [30, 40, 330, 160], p: { k: 'hex', p: 9, open: 0.6 } }], side: [] },
+    // Plain, but for a cut-out at the front beside the tray.
+    shroud: { open: 1, top: [{ r: [354, 22, 383, 110], pts: [[354, 22], [383, 22], [383, 110], [368, 110]] }], side: [] },
     front(k, _L, o) {
       const { W, D, m } = k;
       // Fine mesh all over, its long edges chamfered.
