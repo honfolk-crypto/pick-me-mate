@@ -9,6 +9,8 @@ export interface CaseOptions {
   colour?: string;
   /** Which side panel is on the glass side. */
   side: 'glass' | 'mesh' | 'solid';
+  /** The side panel is taken off. */
+  open?: boolean;
   /** Whether a fan position (its id) has any fans switched on, for panels that change with it. */
   fans: (zone: string) => boolean;
   /** Where the liquid cooler's radiator is mounted (a fan position's id). */

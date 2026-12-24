@@ -1,9 +1,9 @@
 # Case looks
 
-Eighty-three cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
+Eighty-six cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
 we list. Models are in `apps/web/src/lib/caseStyles.ts` (the Fractal cases in `caseFractal.ts`, the newer Lian Li ones in `caseLianLi.ts`, most
 Phanteks, Montech, be quiet!, Antec and others in
-`caseMakers.ts`, DeepCool in `caseDeepCool.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
+`caseMakers.ts`, DeepCool in `caseDeepCool.ts`, the retro ones in `caseRetro.ts` and `caseFlp02.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
 sheets at their real hole spacing) and `caseParts.ts` (rear panel, tray, feet, ports, glass). `caseLookList.ts` says
 which case uses which look; the test is `caseStyles.test.ts`. Every other case is still drawn from its general `look`.
 
@@ -93,6 +93,9 @@ not in this repository or on the site.
 | `ch780` | DeepCool CH780 | DeepCool's product page pictures | Underside, where the upright card's bracket sits |
 | `montech-xr` | Montech XR | Maker's pictures on Micro Center's page; KitGuru and Tom's Hardware reviews of the XR Wood (same frame) for the inside | The white one (from the white XR Wood), published size, about 4 mm either way elsewhere |
 | `g360a` | Phanteks Eclipse G360A | Basic Tutorials, Tom's Hardware and [Overclocking.com](https://en.overclocking.com/review-phanteks-g360a/2/) reviews | Heights of the front fans, which button does what |
+| `retro-360` | Thermaltake Retro 360 TG | Side, front and slanted drawings in the [manual](https://file.thermaltake.com/file/qig/Retro360TG_Manual.pdf), 0.3 mm a pixel, and KitGuru's review photos | Heights of the front fans, depth of the bracket beside the board |
+| `retro-260` | Thermaltake Retro 260 TG | The same drawings in its own [manual](https://file.thermaltake.com/file/qig/Retro260TG_Manual.pdf) | Heights of the front fans, how far the card holder's arm reaches |
+| `flp02` | SilverStone FLP02 | Scale drawings of the front, both sides and from above in the manual, and its slanted drawing straightened for the back and roof; [APH Networks](https://aphnetworks.com/reviews/silverstone-flp02/2), [KitGuru](https://www.kitguru.net/components/cases/leo-waldock/silverstone-flp02-retro-case-review/) and [PC Gamer](https://www.pcgamer.com/hardware/pc-cases/silverstone-flp02-case-review) photos | Floor slots under the filter, height of the card holder's post, depths of the front's details |
 
 ## Motherboard tray: standoffs, screws, tie points
 
@@ -196,6 +199,11 @@ A perforated top has a dust filter drawn under it (`dustFilter` in `scene3d.ts`)
 - The SUP01's power supply is drawn about 20 mm further from the far side than measured, and the shelf under the
   upright card is left out, because it moves with the card's length.
 - The front fans of the CC560 V2, CH560 and G360A are drawn between the frame and the front panel, where the makers' pictures show them.
+- The front fans of the Retro 360, Retro 260 and FLP02 stand ahead of the steel front too (`outer`), under the front panel.
+- The A3-mATX's top radiator is drawn 4 mm further from the board than its fans' slots (`czRad`): a 38 mm thick one would otherwise
+  touch the heatsink of some boards. The Retro 360's shroud stands 1.5 mm clear of the tray for the same reason.
+- The FLP02 comes only with solid sides, so the viewer has a button that takes the side panel off. Its two drive trays and the post
+  that holds up a graphics card lift out; they are drawn until a card is fitted. The port flap is drawn shut.
 - The CH780's side fans are one three-fan unit in the real case and are drawn as three fans.
 
 ## Measured fields

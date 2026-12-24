@@ -95,6 +95,8 @@ export interface Scene3dOptions {
   colour?: number;
   /** Which side panel to show, when the case is sold with more than one. */
   side?: CaseLook['sd'][number];
+  /** The side panel is taken off, for a case whose only panel is solid (FLP02): nothing inside would show. */
+  panelOff?: boolean;
   /** Draw arrows showing which way each fan blows. */
   airflow: boolean;
 }
@@ -563,6 +565,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const sideBand = LK.sb ?? 0;
     const side = box(R, sx1, R, H - R - band - sideBand, W - t, W, sideM);
     side.castShadow = sidePanel === 'solid';
+    side.visible = !opt.panelOff;
     side.renderOrder = 2;
     if (band) box(R, D - R, H - R - band, H - R, W - t, W, shell);
     if (sideBand) {
@@ -806,7 +809,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       look,
       shellSize,
       caseLayout(),
-      { white, colour: colour[0], side: sidePanel, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, light: () => glow('#ff2d95', 'rainbow') },
+      { white, colour: colour[0], side: sidePanel, open: !!opt.panelOff, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, light: () => glow('#ff2d95', 'rainbow') },
       caseMats(),
       reg,
       railSlots(C, trayZ, (z) => z.need === 'mesh' && sidePanel !== 'mesh', t),
@@ -1181,7 +1184,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // A bracket outside the back (SUP 01) isn't held in by the sides.
     if (z.x < 0) return z.cz ?? midZ;
     // Edge mounts (front, top, rear, bottom) sit across the main chamber.
-    return rowAcross(C, z, size, trayZ, t);
+    return rowAcross(C, withRad && z.czRad ? { ...z, cz: z.czRad } : z, size, trayZ, t);
   };
   /** Unit vector (model space) pointing into the case from this zone's mount. */
   const inwardOf = (z: Zone) => {
@@ -1991,7 +1994,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
 }
 
 /** A short description of the build for an image model, written from the chosen parts and fans. */
-export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' | 'side'> = {}): string {
+export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' | 'side' | 'panelOff'> = {}): string {
   const c = s.case;
   const fs: string[] = [];
   if (c) {
@@ -2043,13 +2046,13 @@ function retroWords(face: FrontPart[]): string {
 const PANEL_WORDS: Record<string, string> = { mesh: 'perforated mesh', glass: 'tempered glass', solid: 'solid', wood: 'wooden slat' };
 
 /** The case's colour and panels in words, e.g. "white Lian Li Lancool 216 PC case with a perforated mesh front ...". */
-export function describeCase(c: Part<CaseSpecs>, opt: Pick<Scene3dOptions, 'colour' | 'side'> = {}): string {
+export function describeCase(c: Part<CaseSpecs>, opt: Pick<Scene3dOptions, 'colour' | 'side' | 'panelOff'> = {}): string {
   const L = caseLook(c);
   const col = L.col[Math.min(L.col.length - 1, Math.max(0, opt.colour ?? 0))]!;
   const side = opt.side && L.sd.includes(opt.side) ? opt.side : L.sd[0]!;
   const bits = [
     L.face ? `a retro front with ${retroWords(L.face)}` : `a ${PANEL_WORDS[L.fr]} front${L.fold ? ' folded into angled facets' : ''}${L.gap ? ' with intake slots down its edges' : ''}`,
-    `a ${PANEL_WORDS[side]} side panel`,
+    opt.panelOff ? 'its side panel off' : `a ${PANEL_WORDS[side]} side panel`,
     `a ${PANEL_WORDS[L.tp]} top`,
   ];
   if (L.rib) bits.push('ribbed front edges');

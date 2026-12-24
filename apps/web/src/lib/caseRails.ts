@@ -45,7 +45,7 @@ export function railSlots(C: Pick<CaseSpecs, 'D' | 'H' | 'W' | 'zones'>, trayZ: 
   for (const z of C.zones) {
     if (z.turn || z.x < 0 || (z.ax === 'v' && z.inw[0] > 0) || skip(z)) continue;
     const level = z.ax === 'h' || z.ax === 'fh';
-    const into = z.ax === 'v' ? new THREE.Vector3(-1, 0, 0) : z.ax === 'h' ? new THREE.Vector3(0, -z.inw[1], 0) : new THREE.Vector3(0, 0, z.back || z.tray ? 1 : -1);
+    const into = z.ax === 'v' ? new THREE.Vector3(z.outer ? 1 : -1, 0, 0) : z.ax === 'h' ? new THREE.Vector3(0, -z.inw[1], 0) : new THREE.Vector3(0, 0, z.back || z.tray ? 1 : -1);
     for (const [key, n] of Object.entries(z.opts)) {
       const size = Number(key);
       const pitch = FAN_HOLES[size];
@@ -67,7 +67,7 @@ export function railSlots(C: Pick<CaseSpecs, 'D' | 'H' | 'W' | 'zones'>, trayZ: 
           const off = (side * pitch) / 2;
           const r = rects[0]!;
           let at: THREE.Vector3;
-          if (z.ax === 'v') at = P(r.x + r.w, mid, rowAcross(C, z, size, trayZ, t) + off);
+          if (z.ax === 'v') at = P(z.outer ? r.x : r.x + r.w, mid, rowAcross(C, z, size, trayZ, t) + off);
           else if (z.ax === 'h') at = P(mid, z.inw[1] > 0 ? r.y : r.y + r.h, rowAcross(C, z, size, trayZ, t) + off);
           else {
             // Beside the board, fans sit just behind the tray's face; on a side panel, just inside it.

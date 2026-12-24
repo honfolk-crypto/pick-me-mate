@@ -96,6 +96,10 @@ export interface Zone {
   cz?: number;
   /** The same for 140 mm fans, where their screws share one side's slots with 120 mm fans, so their row sits 10 mm over. */
   cz140?: number;
+  /** `cz` with a radiator there, where a thick one has to stand further from the board (A3-mATX). */
+  czRad?: number;
+  /** 1 where the front fans stand ahead of the steel frame they are screwed to, under the front panel (Retro 360). */
+  outer?: 1;
   /** 1 for side-panel mounts behind the motherboard tray (the far side, not the glass). Only used with ax 'fh'/'fv'. */
   back?: 1;
   /**

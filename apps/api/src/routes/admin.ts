@@ -55,6 +55,8 @@ const zoneSchema = z.object({
   nv: z.literal(1).optional(),
   cz: num(0, 400).optional(),
   cz140: num(0, 400).optional(),
+  czRad: num(0, 400).optional(),
+  outer: z.literal(1).optional(),
   turn: z.object({ x: num(0, 700), z: num(0, 400) }).optional(),
   back: z.literal(1).optional(),
   tray: z.literal(1).optional(),

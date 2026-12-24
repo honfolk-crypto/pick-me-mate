@@ -1446,7 +1446,8 @@
        167,
        289
       ]
-     }
+     },
+     "outer": 1
     },
     {
      "id": "top",
@@ -1594,7 +1595,8 @@
        167,
        289
       ]
-     }
+     },
+     "outer": 1
     },
     {
      "id": "top",
@@ -5023,7 +5025,8 @@
        160,
        302
       ]
-     }
+     },
+     "outer": 1
     },
     {
      "id": "top",
@@ -5205,7 +5208,8 @@
        160,
        302
       ]
-     }
+     },
+     "outer": 1
     },
     {
      "id": "top",
@@ -11550,7 +11554,8 @@
        162,
        304
       ]
-     }
+     },
+     "outer": 1
     },
     {
      "id": "top",
@@ -11709,7 +11714,8 @@
        162,
        304
       ]
-     }
+     },
+     "outer": 1
     },
     {
      "id": "top",
@@ -47063,7 +47069,8 @@
       360
      ],
      "cz": 107.2,
-     "cz140": 97
+     "cz140": 97,
+     "czRad": 111
     },
     {
      "id": "rear",
@@ -47226,7 +47233,8 @@
       360
      ],
      "cz": 107.2,
-     "cz140": 97
+     "cz140": 97,
+     "czRad": 111
     },
     {
      "id": "rear",
@@ -47336,16 +47344,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 24.7,
+    "y": 63.4
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 440,
-     "y": 94,
+     "x": 428.6,
+     "y": 197,
      "w": 25,
      "from": "t",
      "inw": [
@@ -47357,13 +47365,25 @@
       "120": 2,
       "140": 2
      },
-     "rad": []
+     "rad": [],
+     "at": {
+      "120": [
+       197,
+       317
+      ],
+      "140": [
+       170,
+       310
+      ]
+     },
+     "cz": 130,
+     "outer": 1
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 26,
      "y": 2,
      "w": 395,
      "h": 25,
@@ -47383,14 +47403,15 @@
       240,
       280,
       360
-     ]
+     ],
+     "cz": 130
     },
     {
      "id": "side",
      "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 312,
-     "y": 26,
+     "x": 296.3,
+     "y": 22,
      "from": "t",
      "inw": [
       0,
@@ -47411,8 +47432,8 @@
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 10,
+     "y": 83,
      "w": 25,
      "from": "t",
      "inw": [
@@ -47425,14 +47446,15 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 161.5
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
      "x": 60,
-     "y": 375,
+     "y": 353.6,
      "w": 360,
      "h": 25,
      "from": "f",
@@ -47444,7 +47466,8 @@
      "opts": {
       "120": 3
      },
-     "rad": []
+     "rad": [],
+     "cz": 126
     }
    ],
    "stock": [
@@ -47466,7 +47489,7 @@
     "Thermaltake lists no front radiator. Radiators go on top (up to 360 mm), on the side mount beside the motherboard (up to 360 mm, Thermaltake calls it \"MB side\") or at the rear (120 mm).",
     "The expansion slots rotate for a vertical graphics card. Thermaltake lists the card width limit as 157 mm.",
     "Drives: 1 × 3.5\" + 1 × 2.5\", or 2 × 2.5\". Takes hidden-connector (back-connect) ATX and Micro-ATX boards.",
-    "Thermaltake doesn't publish where the front fans sit on the front panel; the preview puts them below the LCD bay."
+    "The front fans sit behind the slats, on the front of the steel frame. Thermaltake doesn't publish their exact heights."
    ],
    "src": [
     "Thermaltake Retro 360 TG spec page and manual",
@@ -47544,7 +47567,12 @@
      }
     ],
     "ref": "Thermaltake product photos (straight-on front measured at about 1 mm per pixel) and the fan and radiator diagrams on the product page"
-   }
+   },
+   "tz": 40,
+   "ft": 14,
+   "sh": 378.6,
+   "sx": 425,
+   "rx": 8
   },
   "image": "/parts/maker/case-thermaltake-retro-360-tg.webp"
  },
@@ -47576,16 +47604,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 17,
+    "y": 41.2
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 405,
-     "y": 60,
+     "x": 392.6,
+     "y": 144,
      "w": 25,
      "from": "t",
      "inw": [
@@ -47596,15 +47624,23 @@
      "opts": {
       "120": 2
      },
-     "rad": []
+     "rad": [],
+     "at": {
+      "120": [
+       144,
+       264
+      ]
+     },
+     "cz": 120,
+     "outer": 1
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
+     "x": 22,
      "y": 2,
-     "w": 362,
+     "w": 365,
      "h": 25,
      "from": "f",
      "inw": [
@@ -47621,14 +47657,15 @@
       140,
       240,
       280
-     ]
+     ],
+     "cz": 123
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 14,
+     "y": 44.3,
      "w": 25,
      "from": "t",
      "inw": [
@@ -47641,14 +47678,15 @@
      },
      "rad": [
       120
-     ]
+     ],
+     "cz": 137.4
     },
     {
      "id": "bottom",
      "label": "Bottom (PSU shroud)",
      "ax": "h",
-     "x": 60,
-     "y": 304,
+     "x": 26,
+     "y": 278.8,
      "w": 360,
      "h": 25,
      "from": "f",
@@ -47660,7 +47698,8 @@
      "opts": {
       "120": 3
      },
-     "rad": []
+     "rad": [],
+     "cz": 105
     }
    ],
    "stock": [
@@ -47682,7 +47721,7 @@
     "Thermaltake lists no front radiator: top up to 280 mm, rear 120 mm.",
     "Graphics cards up to 370 mm long and 103 mm thick; a card holder is built in.",
     "Drives: 2 × 3.5\" + 1 × 2.5\", or 3 × 2.5\". Thermaltake suggests a power supply of about 180 mm.",
-    "Thermaltake doesn't publish where the front fans sit on the front panel; the preview puts them in the middle."
+    "The front fans sit behind the slats, on the front of the steel frame. Thermaltake doesn't publish their exact heights."
    ],
    "src": [
     "Thermaltake Retro 260 TG spec page and manual",
@@ -47753,7 +47792,12 @@
      }
     ],
     "ref": "Thermaltake product photos (straight-on front measured at about 1 mm per pixel) and the fan and radiator diagrams on the product page"
-   }
+   },
+   "tz": 23,
+   "ft": 14,
+   "sh": 303.8,
+   "sx": 389,
+   "rx": 12
   },
   "image": "/parts/maker/case-thermaltake-retro-260-tg.webp"
  },
@@ -47786,16 +47830,16 @@
    },
    "lay": "std",
    "bd": {
-    "x": 46,
-    "y": 56
+    "x": 16.2,
+    "y": 63.2
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 445,
-     "y": 134,
+     "x": 436.8,
+     "y": 212,
      "w": 25,
      "from": "t",
      "inw": [
@@ -47806,14 +47850,22 @@
      "opts": {
       "120": 2
      },
-     "rad": []
+     "rad": [],
+     "at": {
+      "120": [
+       212,
+       333
+      ]
+     },
+     "cz": 116,
+     "outer": 1
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 60,
-     "y": 2,
+     "x": 18,
+     "y": 10,
      "w": 395,
      "h": 25,
      "from": "f",
@@ -47836,14 +47888,16 @@
      ],
      "rn": {
       "360": "SilverStone: a 360 mm top radiator can't be used with a drive in the top 5.25\" bay"
-     }
+     },
+     "cz": 140.4,
+     "cz140": 130.5
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 2,
-     "y": 44,
+     "x": 5,
+     "y": 78,
      "w": 25,
      "from": "t",
      "inw": [
@@ -47858,7 +47912,8 @@
      "rad": [
       120,
       140
-     ]
+     ],
+     "cz": 153
     }
    ],
    "stock": [
@@ -47938,7 +47993,11 @@
      }
     ],
     "ref": "SilverStone product photos (straight-on front measured at about 0.9 mm per pixel) and the APH Networks review"
-   }
+   },
+   "tz": 30,
+   "ft": 13,
+   "sh": 371,
+   "sx": 401
   }
  },
  {

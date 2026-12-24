@@ -13,6 +13,8 @@ import { FRACTAL } from './caseFractal';
 import { LIAN_LI } from './caseLianLi';
 import { MAKERS } from './caseMakers';
 import { H3_FLOW } from './caseH3Flow';
+import { FLP02 } from './caseFlp02';
+import { RETRO_260, RETRO_360 } from './caseRetro';
 import { XT_VIEW } from './caseXtView';
 import { FRAME_4500X } from './caseFrame4500x';
 import { HYTE_X50 } from './caseHyteX50';
@@ -293,6 +295,9 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   ...FRAME_4500X,
   ...XT_VIEW,
   'h3-flow': H3_FLOW,
+  'retro-360': RETRO_360,
+  'retro-260': RETRO_260,
+  flp02: FLP02,
   ...TORRENT,
   ...DEEPCOOL,
   ...LIAN_LI,

@@ -572,16 +572,22 @@ export interface ShroudSpec {
    * (FRAME 4500X).
    */
   nose?: { rad: number; p: Pattern; over: [number, number]; front: Rect };
+  /** Its edge on the glass side slopes down [how far in, how far down] to an upright strip (Retro 360). */
+  bevel?: [number, number];
+  /** How far it stands clear of the tray, where a radiator goes down beside it (Retro 360). */
+  gap?: number;
   mat?: 'shell' | 'inner';
 }
 /** The power supply shroud: a folded steel cover, open where the case's is, so the power supply shows through. */
 export function shroud(k: CaseKit, L: CaseLayout, s: ShroudSpec, into: THREE.Object3D) {
   if (!L.shroud) return;
-  const { W, m, trayZ } = k;
+  const { W, m } = k;
+  const trayZ = k.trayZ + (s.gap ?? 0);
   const { x1, y: y0, side: x2 = x1 } = L.shroud;
   const y1 = k.floor - 3;
   const x0 = k.rx + 6;
-  const z1 = W - 5;
+  const zs = W - 5;
+  const z1 = zs - (s.bevel?.[0] ?? 0);
   const mt = m[s.mat ?? 'shell'];
   const fits = (r: Rect, lim: Rect) => r[0] > lim[0] && r[1] > lim[1] && r[2] < lim[2] && r[3] < lim[3];
   const tops = s.top.filter((q) => fits(q.r, [x0, trayZ, x1, z1]));
@@ -590,6 +596,11 @@ export function shroud(k: CaseKit, L: CaseLayout, s: ShroudSpec, into: THREE.Obj
   const bend = s.nose?.rad ?? 0;
   const turn = Array.from({ length: bend ? 9 : 0 }, (_, i): [number, number] => [x1 - bend + bend * Math.sin((i * Math.PI) / 16), y0 + bend - bend * Math.cos((i * Math.PI) / 16)]);
   k.plate('top', [x0, trayZ, x1 - bend, z1], -y0 - 1.5, -y0, mt, tops.map((q) => (q.pts ? { pts: q.pts } : { r: q.r, rad: q.rad ?? 2 })));
+  if (s.bevel) {
+    const [run, drop] = s.bevel;
+    k.plate(k.lean(y0, W - z1, y0 + drop, W - zs), [x0, 0, x1, Math.hypot(run, drop)], -1.5, 0, mt);
+    k.box('side', [x0, y0 + drop, x1, y1], zs - W - 1.5, zs - W, mt);
+  }
   if (!s.open) k.plate('side', bend ? [[x0, y0], ...turn, [x2, y1], [x0, y1]] : [x0, y0, x2, y1], z1 - W - 1.5, z1 - W, mt, sides.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
   for (const q of tops) if (q.p) k.mesh('top', q.pts ?? q.r, -y0 - 0.7, q.p, [], q.rad ?? 2, mt);
   for (const q of tops) if (q.rim) sleeve(k, { r: q.r }, q.rim, 'zigzag', false, 'top', -y0);
