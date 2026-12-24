@@ -50263,5 +50263,741 @@
    "tz": 32,
    "rx": 1
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-xt-view",
+  "name": "XT View Black",
+  "brand": "Phanteks",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "PH-XT523V1_DBK01",
+  "makerUrl": "https://phanteks.com/?p=16031",
+  "specs": {
+   "D": 440,
+   "W": 230,
+   "H": 500,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 184,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 270,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.4,
+    "y": 63.9
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 289,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 3,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 60
+     },
+     "cz": 116
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 47,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       61
+      ],
+      "140": [
+       47
+      ]
+     },
+     "cz": 153
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (midplate above the PSU)",
+     "ax": "h",
+     "x": 30,
+     "y": 350,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3× M25-120 D-RGB (2 side, 1 rear)",
+   "notes": [
+    "E-ATX boards up to 280 mm wide. Takes rear-connector (BTF, Project Zero) motherboards.",
+    "The bottom fan position is the midplate above the power supply.",
+    "A 240 mm radiator at the side needs the vertical graphics card bracket, so it isn't offered here."
+   ],
+   "src": [
+    "Phanteks product page and manual",
+    "https://phanteks.com/?p=16031"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 61,
+     "kit": "Phanteks Premium Vertical GPU Bracket or a riser cable (sold separately), 3-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   },
+   "ft": 26,
+   "sh": 376,
+   "tz": 27,
+   "sx": 430
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-xt-view-white",
+  "name": "XT View White",
+  "brand": "Phanteks",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "PH-XT523V1_DWT01",
+  "makerUrl": "https://phanteks.com/?p=16031",
+  "specs": {
+   "D": 440,
+   "W": 230,
+   "H": 500,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 184,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 270,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.4,
+    "y": 63.9
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 289,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 3,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 60
+     },
+     "cz": 116
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 47,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       61
+      ],
+      "140": [
+       47
+      ]
+     },
+     "cz": 153
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (midplate above the PSU)",
+     "ax": "h",
+     "x": 30,
+     "y": 350,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3× M25-120 D-RGB (2 side, 1 rear)",
+   "notes": [
+    "E-ATX boards up to 280 mm wide. Takes rear-connector (BTF, Project Zero) motherboards.",
+    "The bottom fan position is the midplate above the power supply.",
+    "A 240 mm radiator at the side needs the vertical graphics card bracket, so it isn't offered here."
+   ],
+   "src": [
+    "Phanteks product page and manual",
+    "https://phanteks.com/?p=16031"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 61,
+     "kit": "Phanteks Premium Vertical GPU Bracket or a riser cable (sold separately), 3-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos",
+    "fans": "White"
+   },
+   "ft": 26,
+   "sh": 376,
+   "tz": 27,
+   "sx": 430
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-xt-view-matrix",
+  "name": "XT View Matrix Black",
+  "brand": "Phanteks",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "PH-XT523VM1_DBK01",
+  "makerUrl": "https://phanteks.com/product/xt-view-matrix-black/",
+  "specs": {
+   "D": 440,
+   "W": 230,
+   "H": 500,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 184,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 270,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.4,
+    "y": 63.9
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 289,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 3,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 60
+     },
+     "cz": 116
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 47,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       61
+      ],
+      "140": [
+       47
+      ]
+     },
+     "cz": 153
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (midplate above the PSU)",
+     "ax": "h",
+     "x": 30,
+     "y": 350,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3× M25-120 D-RGB (2 side, 1 rear)",
+   "notes": [
+    "E-ATX boards up to 280 mm wide. Takes rear-connector (BTF, Project Zero) motherboards.",
+    "The bottom fan position is the midplate above the power supply.",
+    "A 240 mm radiator at the side needs the vertical graphics card bracket, so it isn't offered here.",
+    "Phanteks lists 454 × 228 × 588 mm for the Matrix, but its own photos only fit the XT View's 440 × 230 × 500 mm, which is used here."
+   ],
+   "src": [
+    "Phanteks product page and manual",
+    "https://phanteks.com/product/xt-view-matrix-black/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 61,
+     "kit": "Phanteks Premium Vertical GPU Bracket or a riser cable (sold separately), 3-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   },
+   "ft": 26,
+   "sh": 376,
+   "tz": 27,
+   "sx": 430
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-xt-view-matrix-white",
+  "name": "XT View Matrix White",
+  "brand": "Phanteks",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "PH-XT523VM1_DWT01",
+  "makerUrl": "https://phanteks.com/product/xt-view-matrix-black/",
+  "specs": {
+   "D": 440,
+   "W": 230,
+   "H": 500,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 184,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 270,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.4,
+    "y": 63.9
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 289,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 3,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "th": {
+      "120": 60
+     },
+     "cz": 116
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 47,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       61
+      ],
+      "140": [
+       47
+      ]
+     },
+     "cz": 153
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (midplate above the PSU)",
+     "ax": "h",
+     "x": 30,
+     "y": 350,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3× M25-120 D-RGB (2 side, 1 rear)",
+   "notes": [
+    "E-ATX boards up to 280 mm wide. Takes rear-connector (BTF, Project Zero) motherboards.",
+    "The bottom fan position is the midplate above the power supply.",
+    "A 240 mm radiator at the side needs the vertical graphics card bracket, so it isn't offered here.",
+    "Phanteks lists 454 × 228 × 588 mm for the Matrix, but its own photos only fit the XT View's 440 × 230 × 500 mm, which is used here."
+   ],
+   "src": [
+    "Phanteks product page and manual",
+    "https://phanteks.com/product/xt-view-matrix-black/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 61,
+     "kit": "Phanteks Premium Vertical GPU Bracket or a riser cable (sold separately), 3-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos",
+    "fans": "White"
+   },
+   "ft": 26,
+   "sh": 376,
+   "tz": 27,
+   "sx": 430
+  }
  }
 ]
