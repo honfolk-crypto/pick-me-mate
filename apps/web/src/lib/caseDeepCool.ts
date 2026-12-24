@@ -69,11 +69,11 @@ function ch500(off: number, black: boolean): Pick<CaseStyle, 'back' | 'tray' | '
   };
 }
 /** The graphics card's support arm on its upright rail. */
-function supportArm(k: CaseKit, d: number, h: number, rail: [number, number]) {
+function supportArm(k: CaseKit, d: number, h: number, rail?: [number, number]) {
   const { m } = k;
-  k.box('tray', [d + 66, rail[0], d + 69, rail[1]], 0, 0.4, m.dark);
-  k.plate('tray', [d + 56, h - 9, d + 78, h + 13], 0, 9, m.dark, [], 2);
-  k.plate('tray', [d, h, d + 62, h + 5], 1.5, 9, m.dark, [], 1.5);
+  if (rail) k.box('tray', [d + 66, rail[0], d + 69, rail[1]], 0, 0.4, m.dark);
+  k.plate('tray', [d + 56, h - 9, d + 78, h + 13], 0, 9, m.inner, [], 2);
+  k.plate('tray', [d, h, d + 62, h + 5], 1.5, 9, m.inner, [], 1.5);
 }
 /** The CH500 cases' roof: mesh in a recessed frame, the port strip beside it. */
 function ch500Roof(k: CaseKit, D1: number) {
@@ -100,14 +100,7 @@ export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560'
       screws: [12, 450],
       screwLen: 9,
     },
-    tray: {
-      holes: [
-        { r: [60, 87, 222, 215], rad: 5 },
-        { r: [254, 87, 277, 167], rad: 8 }, { r: [254, 232, 277, 313], rad: 8 }, { r: [352, 140, 366, 193], rad: 4 }, { r: [352, 223, 366, 277], rad: 4 },
-        { r: [69, 42, 104, 70], rad: 4 }, { r: [177, 42, 212, 70], rad: 4 },
-      ],
-      marks: [[164, 262, 198, 294]],
-    },
+    tray: {},
     shroud: { top: Array.from({ length: 9 }, (_, i) => ({ r: [30, 44 + i * 15, 350, 50 + i * 15] as Rect })), side: [], mat: 'inner' },
     front(k) {
       const { D, W, m } = k;
@@ -204,6 +197,7 @@ export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560'
 
   ch560: {
     ...ch500(8, false),
+    tray: {},
     front1: 420,
     front(k) {
       const { D, W, m } = k;
@@ -235,7 +229,7 @@ export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560'
       k.mesh('side', r, -1, { k: 'square', p: 4, open: 0.42 }, [], 1);
       k.plate('far', [D - 420, 0, D, 452], -2.5, 0, m.shell, [], 1);
     },
-    inside: (k) => supportArm(k, 212, 285, [215, 310]),
+    inside: (k) => supportArm(k, 201.5, 290),
   },
 
   ch780: {
@@ -250,14 +244,7 @@ export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560'
       areas: [{ r: [160, 110, 220, 262], p: SQUARES }, { r: [38, 110, 91, 262], p: SQUARES }],
       screws: [80, 500],
     },
-    tray: {
-      holes: [
-        { r: [96, 422, 146, 440], rad: 3 }, { r: [168, 422, 222, 440], rad: 3 },
-        { r: [277, 307, 281, 440], rad: 1.5 },
-      ],
-      areas: [{ r: [46, 14, 292, 106], p: SQUARES }, { r: [46, 456, 292, 522], p: SQUARES }],
-      marks: [[40, 116, 294, 448]],
-    },
+    tray: { areas: [{ r: [46, 14, 292, 104], p: SQUARES }, { r: [46, 470, 292, 522], p: SQUARES }] },
     front(k) {
       const { W, m } = k;
       k.plate('front', [0.5, 37, 214, 499], -4, 0, m.glass);
@@ -294,11 +281,7 @@ export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560'
     inside(k) {
       const { W, m } = k;
       sideFans(k, [302, 24, 500, 508], 395, [139, 279, 419], 28, 66);
-      // The bare metal plate standing clear of the case's own wall, with the drive plate in the opening behind the CPU.
-      k.plate('tray', [44, 120, 296, 446], 0, 2.4, m.inner, [{ r: [70, 138, 237, 268], rad: 6 }, { r: [94, 420, 148, 441], rad: 3 }, { r: [166, 420, 224, 441], rad: 3 }, { r: [276, 305, 282, 441], rad: 2 }], 3);
-      k.plate('tray', [82, 148, 224, 258], 0.4, 2, m.trim, [], 5);
-      for (const u of [100, 206]) for (const v of [164, 242]) k.disc('tray', u, v, 2.4, 2, 3, m.metal);
-      supportArm(k, 213, 373, [307, 308]);
+      supportArm(k, 202, 379);
       // Bars like handles along the back's top and bottom edges.
       for (const v of [10, 518]) k.plate('back', [W - 172, v - 3, W - 80, v + 3], 0, 7, m.shell, [], 2);
     },

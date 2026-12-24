@@ -775,14 +775,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screws: [50, 448],
       screwLen: 9,
     },
-    tray: {
-      holes: [
-        { r: [47, 77, 220, 222], rad: 7 },
-        { r: [70, 34, 124, 48], rad: 3 }, { r: [186, 34, 240, 48], rad: 3 },
-        { r: [262, 128, 270, 158], rad: 2 }, { r: [262, 270, 270, 300], rad: 2 }, { r: [70, 351, 130, 360], rad: 2 }, { r: [176, 351, 236, 360], rad: 2 },
-      ],
-      marks: [[66, 266, 218, 314]],
-    },
+    tray: {},
     shroud: { top: [], side: [] },
     front(k, _L, o) {
       const { W, D, m } = k;
@@ -863,7 +856,6 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       k.box('back', [1.5, 190, 5.5, 290], 0, 7, m.shell);
     },
     inside(k, _L, o) {
-      for (const v of [85, 175, 265]) rubberPad(k, [285, v, 320, v + 73], 'arrows', o.white);
       // The shroud's stepped plate at the rear.
       frame(k, 'side', [22, 384, 150, 458], 2, -4.9, -4, k.m.shell);
       k.text('side', 'MASTERBOX', 385, 440, 6, -4.8, { weight: 600, color: k.shade(-0.2) });
@@ -1207,14 +1199,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       areas: [{ r: onBack(230, [17, 178, 50, 340]), p: { k: 'round', p: 7, open: 0.5 } }],
       screws: [30, 420],
     },
-    tray: {
-      holes: [
-        { r: [60, 77, 215, 195], rad: 5 },
-        { r: [245, 104, 270, 193], rad: 4 }, { r: [245, 205, 270, 295], rad: 4 },
-        { r: [70, 14, 120, 28], rad: 3 }, { r: [170, 14, 220, 28], rad: 3 },
-      ],
-      marks: [[62, 212, 214, 300]],
-    },
+    tray: {},
     shroud: { open: 1, top: [{ r: [30, 40, 432, 205], p: { k: 'round', p: 7, open: 0.5 } }], side: [] },
     front(k) {
       const { W, D, m } = k;
@@ -1263,8 +1248,6 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
     inside(k) {
       const { m } = k;
       sideFans(k, [294, 30, 440, 336], 358, [116, 236]);
-      // A zigzag pressed beside the cable openings.
-      for (const [a, b] of [[104, 193], [205, 295]] as const) for (let v = a, i = 0; v + 11 < b; v += 11, i++) bar(k, 'tray', [i % 2 ? 275 : 281, v], [i % 2 ? 281 : 275, v + 11], 1.6, 0, 0.9, m.inner);
     },
   },
 

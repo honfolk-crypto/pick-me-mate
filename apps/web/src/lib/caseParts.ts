@@ -470,6 +470,14 @@ function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening[
     }
   } else if (slit === 'slant') {
     for (let i = 1; i < n; i++) cutAt(at(i) + 5, w0 + 1, at(i) - 5, w1 - 1);
+  } else if (slit === 'chevron') {
+    // A slit down the middle with arms reaching out to the edges, turned up and down by turns.
+    cutAt(u0 + 6, mid, u1 - 6, mid);
+    for (let i = 0; i < 4; i++) {
+      const at = u0 + 6 + ((u1 - u0 - 12) * i) / 3;
+      const out = at + (i % 2 ? 5 : -5);
+      for (const w of [w0 + 0.6, w1 - 0.6]) cutAt(at, mid, out, w);
+    }
   } else if (slit === 'cross') {
     // Stars: a slit down the middle, and two more across it in each half.
     cutAt(u0 + 2, mid, u1 - 2, mid);
