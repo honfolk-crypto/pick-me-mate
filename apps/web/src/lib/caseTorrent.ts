@@ -65,7 +65,7 @@ const roof = (n = 0): Pt[] => {
   return [...half, ...half.slice(0, -1).map(([z, y]): Pt => [W - z, y]).reverse()];
 };
 /** A sheet with the same section all along the case, from x0 to x1. */
-const along = (k: CaseKit, line: Pt[], x0: number, x1: number, m: THREE.Material) => {
+export const along = (k: CaseKit, line: Pt[], x0: number, x1: number, m: THREE.Material) => {
   // Flat facets, each shaded on its own so the shoulders keep their edges.
   for (let i = 0; i + 1 < line.length; i++) k.skin([line[i]!, line[i + 1]!].map(([z, y]): P3[] => [[x0, y, z], [x1, y, z]]), m);
 };
@@ -95,7 +95,7 @@ const FINS: Pt[][] = [
   ...([[430, 110, 332, 255], [552, 110, 430, 283], [673, 110, 490, 375], [795, 110, 592, 400], [915, 115, 657, 482], [1018, 135, 757, 515], [104, 1010, 104, 2270], [1084, 710, 1084, 2270]] as const).map(([a, b, c, d]): Pt[] => [g(a, b), g(c, d)]),
 ];
 /** An upright blade `w` mm thick standing on a line. */
-const blade = (line: Pt[], w: number): Pt[] => {
+export const blade = (line: Pt[], w: number): Pt[] => {
   const side = (s: number): Pt[] =>
     line.map(([x, y], i) => {
       const [a, b] = [line[Math.max(0, i - 1)]!, line[Math.min(line.length - 1, i + 1)]!];
@@ -109,7 +109,7 @@ const blade = (line: Pt[], w: number): Pt[] => {
 const b = (x: number, y: number): Pt => [W / 2 + (x - 720) / 5.72, 481.3 + (y - 2813) / 5.72];
 const flip = (p: Pt[]): Pt[] => p.map(([x, y]) => [W - x, y]);
 /** The logo's two chevrons, `h` mm tall. */
-function chevrons(k: CaseKit, f: 'front', u: number, v: number, h: number, d: number, m: THREE.Material) {
+export function chevrons(k: CaseKit, f: 'front', u: number, v: number, h: number, d: number, m: THREE.Material) {
   const s = h / 56;
   for (const dy of [0, 29]) k.plate(f, ([[0, 11], [22, 0], [30, 5], [9, 17], [9, 27], [0, 22]] as Pt[]).map(([a, c]): Pt => [u + a * s, v + (c + dy) * s]), d, d + 0.2, m);
 }
@@ -117,7 +117,7 @@ function chevrons(k: CaseKit, f: 'front', u: number, v: number, h: number, d: nu
 /** From the underside of the base to the desk. */
 const drop = (k: CaseKit) => k.H - k.floor;
 
-export const TORRENT_1: CaseStyle = {
+const style = (lit: boolean): CaseStyle => ({
   front1: 486,
   trayEnd: TRAY,
   back: {
@@ -276,7 +276,8 @@ export const TORRENT_1: CaseStyle = {
   },
   inside(k, _L, o) {
     const { m, trayZ } = k;
-    const light = o.side === 'solid' ? null : o.light();
+    // Only the RGB version lights up; the others have the same milky strip, dark.
+    const light = o.side === 'solid' ? null : lit ? o.light() : k.paint('#c9ccd2', { roughness: 0.5 });
     // The cover under the power supply: an upright face near the glass, a slanting edge with the light in it, and its floor.
     const [z0, z1] = [W - 28, W - 14];
     k.plate('side', [[25, 48], [301, 48], [294.1, 61], [271.3, 61], [243.3, 87.8], [25, 87.8]], z1 - W - 1.4, z1 - W, m.shell);
@@ -353,4 +354,6 @@ export const TORRENT_1: CaseStyle = {
       k.text('back', 'Fractal', u, v, 2.8, 14.1, { color: '#d5d8dd', weight: 600 });
     }
   },
-};
+});
+export const TORRENT_1 = style(false);
+export const TORRENT_1_RGB = style(true);

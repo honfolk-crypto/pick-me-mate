@@ -50739,6 +50739,691 @@
  },
  {
   "category": "case",
+  "slug": "case-fractal-design-torrent-compact",
+  "name": "Torrent Compact Black TG Dark Tint",
+  "brand": "Fractal Design",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-TOR1C-01",
+  "makerUrl": "https://support.fractal-design.com/support/solutions/articles/4000180230-torrent-compact",
+  "specs": {
+   "D": 450,
+   "W": 222,
+   "H": 467,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 330,
+   "cc": 174,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 11.5,
+    "z": 110
+   },
+   "lay": "std",
+   "bd": {
+    "x": 37.7,
+    "y": 111.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 380.4,
+     "y": 49.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "180": 2
+     },
+     "at": {
+      "120": [
+       50,
+       172.8,
+       295.7
+      ],
+      "140": [
+       60,
+       230.5
+      ],
+      "180": [
+       49.5,
+       229.5
+      ]
+     },
+     "cz": 111,
+     "own": {
+      "180": {
+       "x": 368,
+       "t": 38
+      }
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 37,
+     "y": 393.4,
+     "w": 330,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 146.3,
+     "cz140": 136.2
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 19.4,
+     "y": 129.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 147.3
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     180
+    ]
+   ],
+   "sv": 1,
+   "inc": "2× Dynamic X2 GP-18, 180 × 38 mm (front)",
+   "notes": [
+    "The power supply sits at the top, above the motherboard.",
+    "Graphics cards up to 368 mm fit with the front fans taken out.",
+    "The front takes 120 or 140 mm fans, or a radiator, on the brackets that come with it, in place of the two 180 mm fans.",
+    "The bottom also takes three 120 mm or two 180 mm fans when there is no lower front fan."
+   ],
+   "src": [
+    "Fractal Design's manual and support pages",
+    "https://support.fractal-design.com/support/solutions/articles/4000180230-torrent-compact"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker manual drawings and reviewers' photos"
+   },
+   "tz": 30,
+   "ft": 35,
+   "rx": 17.8
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-torrent-compact-white",
+  "name": "Torrent Compact White TG Clear Tint",
+  "brand": "Fractal Design",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-TOR1C-03",
+  "makerUrl": "https://support.fractal-design.com/support/solutions/articles/4000180230-torrent-compact",
+  "specs": {
+   "D": 450,
+   "W": 222,
+   "H": 467,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 330,
+   "cc": 174,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 11.5,
+    "z": 110
+   },
+   "lay": "std",
+   "bd": {
+    "x": 37.7,
+    "y": 111.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 380.4,
+     "y": 49.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "180": 2
+     },
+     "at": {
+      "120": [
+       50,
+       172.8,
+       295.7
+      ],
+      "140": [
+       60,
+       230.5
+      ],
+      "180": [
+       49.5,
+       229.5
+      ]
+     },
+     "cz": 111,
+     "own": {
+      "180": {
+       "x": 368,
+       "t": 38
+      }
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 37,
+     "y": 393.4,
+     "w": 330,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 146.3,
+     "cz140": 136.2
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 19.4,
+     "y": 129.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 147.3
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     180
+    ]
+   ],
+   "sv": 1,
+   "inc": "2× Dynamic X2 GP-18, 180 × 38 mm (front)",
+   "notes": [
+    "The power supply sits at the top, above the motherboard.",
+    "Graphics cards up to 368 mm fit with the front fans taken out.",
+    "The front takes 120 or 140 mm fans, or a radiator, on the brackets that come with it, in place of the two 180 mm fans.",
+    "The bottom also takes three 120 mm or two 180 mm fans when there is no lower front fan."
+   ],
+   "src": [
+    "Fractal Design's manual and support pages",
+    "https://support.fractal-design.com/support/solutions/articles/4000180230-torrent-compact"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker manual drawings and reviewers' photos"
+   },
+   "tz": 30,
+   "ft": 35,
+   "rx": 17.8
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-torrent-compact-rgb",
+  "name": "Torrent Compact RGB Black TG Light Tint",
+  "brand": "Fractal Design",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-TOR1C-02",
+  "makerUrl": "https://support.fractal-design.com/support/solutions/articles/4000180230-torrent-compact",
+  "specs": {
+   "D": 450,
+   "W": 222,
+   "H": 467,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 330,
+   "cc": 174,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 11.5,
+    "z": 110
+   },
+   "lay": "std",
+   "bd": {
+    "x": 37.7,
+    "y": 111.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 380.4,
+     "y": 49.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "180": 2
+     },
+     "at": {
+      "120": [
+       50,
+       172.8,
+       295.7
+      ],
+      "140": [
+       60,
+       230.5
+      ],
+      "180": [
+       49.5,
+       229.5
+      ]
+     },
+     "cz": 111,
+     "own": {
+      "180": {
+       "x": 368,
+       "t": 38
+      }
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 37,
+     "y": 393.4,
+     "w": 330,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 146.3,
+     "cz140": 136.2
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 19.4,
+     "y": 129.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 147.3
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     180,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "2× Prisma AL-18 ARGB, 180 × 38 mm (front)",
+   "notes": [
+    "The power supply sits at the top, above the motherboard.",
+    "Graphics cards up to 368 mm fit with the front fans taken out.",
+    "The front takes 120 or 140 mm fans, or a radiator, on the brackets that come with it, in place of the two 180 mm fans.",
+    "The bottom also takes three 120 mm or two 180 mm fans when there is no lower front fan."
+   ],
+   "src": [
+    "Fractal Design's manual and support pages",
+    "https://support.fractal-design.com/support/solutions/articles/4000180230-torrent-compact"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker manual drawings and reviewers' photos"
+   },
+   "tz": 30,
+   "ft": 35,
+   "rx": 17.8
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-torrent-compact-solid",
+  "name": "Torrent Compact Black Solid",
+  "brand": "Fractal Design",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-TOR1C-04",
+  "makerUrl": "https://support.fractal-design.com/support/solutions/articles/4000180230-torrent-compact",
+  "specs": {
+   "D": 450,
+   "W": 222,
+   "H": 467,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 330,
+   "cc": 174,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 11.5,
+    "z": 110
+   },
+   "lay": "std",
+   "bd": {
+    "x": 37.7,
+    "y": 111.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 380.4,
+     "y": 49.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "180": 2
+     },
+     "at": {
+      "120": [
+       50,
+       172.8,
+       295.7
+      ],
+      "140": [
+       60,
+       230.5
+      ],
+      "180": [
+       49.5,
+       229.5
+      ]
+     },
+     "cz": 111,
+     "own": {
+      "180": {
+       "x": 368,
+       "t": 38
+      }
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 37,
+     "y": 393.4,
+     "w": 330,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 146.3,
+     "cz140": 136.2
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 19.4,
+     "y": 129.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 147.3
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     180
+    ]
+   ],
+   "sv": 1,
+   "inc": "2× Dynamic X2 GP-18, 180 × 38 mm (front)",
+   "notes": [
+    "The power supply sits at the top, above the motherboard.",
+    "Graphics cards up to 368 mm fit with the front fans taken out.",
+    "The front takes 120 or 140 mm fans, or a radiator, on the brackets that come with it, in place of the two 180 mm fans.",
+    "The bottom also takes three 120 mm or two 180 mm fans when there is no lower front fan."
+   ],
+   "src": [
+    "Fractal Design's manual and support pages",
+    "https://support.fractal-design.com/support/solutions/articles/4000180230-torrent-compact"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "solid",
+    "ref": "maker manual drawings and reviewers' photos"
+   },
+   "tz": 30,
+   "ft": 35,
+   "rx": 17.8
+  }
+ },
+ {
+  "category": "case",
   "slug": "case-fractal-design-torrent-2",
   "name": "Torrent 2 Black TG",
   "brand": "Fractal Design",

@@ -11,6 +11,7 @@ import { FRAME_5000D_TRAY } from './caseFrame5000d';
 import type { Hole, Rect } from './caseKit';
 import { H2_FLOW_TRAY } from './caseH2Flow';
 import { TORRENT_TRAY } from './caseTorrent';
+import { TORRENT_COMPACT_TRAY } from './caseTorrentCompact';
 
 type At = [number, number];
 /** An opening through the tray: bare, or with a rubber grommet, when it is the grommet's outer edge that is given. */
@@ -1235,6 +1236,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'h2-flow': H2_FLOW_TRAY,
   torrent: TORRENT_TRAY(),
   'torrent-rgb': TORRENT_TRAY(1),
+  'torrent-compact': TORRENT_COMPACT_TRAY(),
+  'torrent-compact-rgb': TORRENT_COMPACT_TRAY(),
   'frame-4500x': {
     open: [
       { r: [29.9, 37.0, 265.0, 51.4], rad: 4 },
