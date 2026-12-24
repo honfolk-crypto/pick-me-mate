@@ -26,7 +26,7 @@ describe('parts and prices', () => {
   });
 
   it('lists every seeded case', async () => {
-    const res = await app.inject('/api/parts?category=case');
+    const res = await app.inject('/api/parts?category=case&limit=500');
     const body = json(res);
     expect(res.statusCode).toBe(200);
     expect(body.total).toBe(catalogue.filter((p) => p.category === 'case').length);
