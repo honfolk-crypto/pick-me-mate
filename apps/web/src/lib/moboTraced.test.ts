@@ -3,7 +3,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { boardSize, type MoboSpecs, type Part } from '@pcbuilder/shared';
+import { boardHoles } from './boardHoles';
 import { boardPlace } from './boardPlace';
+import { inset, plugKind } from './moboDetail';
 import { boardPhotoFor, moboLayoutFor, slotPos } from './moboLayout';
 import layouts from './moboLayouts.json';
 import { tracedMobo } from './moboTraced';
@@ -42,7 +44,7 @@ describe('measured motherboards', () => {
     for (const m of boards) {
       const [w, h] = boardSize(m);
       const g = tracedMobo(
-        { layout: moboLayoutFor(m)!, photo: null, w, h, sk: m.specs.sk, cpu: true, ssd: true },
+        { layout: moboLayoutFor(m)!, photo: null, w, h, sk: m.specs.sk, cpu: true, ssd: true, holes: boardHoles(m.specs.ff).filter(([x, y]) => x < w - 4 && y < h - 4) },
         { geo: (x) => x, mat: (p) => new THREE.MeshStandardMaterial(p), tex: (t) => t, light: () => new THREE.MeshStandardMaterial() },
       ).group;
       const b = new THREE.Box3().setFromObject(g);
@@ -52,5 +54,29 @@ describe('measured motherboards', () => {
       expect(b.min.y, tag(m)).toBeGreaterThanOrEqual(-h - 0.01);
       expect(b.max.z, tag(m)).toBeLessThanOrEqual(44);
     }
+  });
+
+  it('have a 24-pin plug and a CPU power plug drawn as plugs', () => {
+    for (const m of boards) {
+      const power = moboLayoutFor(m)!.boxes.filter((o) => plugKind(o) === 'power');
+      // The Godlike's is hidden under its right-hand cover in the photo, so it was not measured.
+      if (!/Godlike/i.test(m.name)) expect(power.some((o) => Math.max(o[2], o[3]) > 50), tag(m)).toBe(true);
+      expect(power.some((o) => Math.max(o[2], o[3]) < 20), tag(m)).toBe(true);
+    }
+  });
+
+  it('keep their upright SATA plugs on the board', () => {
+    for (const m of boards) {
+      const [w, h] = boardSize(m);
+      for (const o of moboLayoutFor(m)!.boxes.filter((q) => plugKind(q) === 'sataUp')) {
+        expect(o[0] + o[2], tag(m)).toBeLessThanOrEqual(w + 0.05);
+        expect(o[1] + o[3], tag(m)).toBeLessThanOrEqual(h + 0.05);
+      }
+    }
+  });
+
+  it('pull a heatsink outline in evenly, and leave too narrow ones alone', () => {
+    expect(inset([[0, 0], [20, 0], [20, 10], [0, 10]], 2)).toEqual([[2, 2], [18, 2], [18, 8], [2, 8]]);
+    expect(inset([[0, 0], [20, 0], [20, 3], [0, 3]], 2)).toBeNull();
   });
 });

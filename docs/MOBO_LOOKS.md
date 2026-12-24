@@ -8,9 +8,15 @@ headers, chokes and capacitors sit where they are on the real board, in their re
 - **Model:** `apps/web/src/lib/moboTraced.ts`. Each part is extruded in its outline to its height. What faces the
   camera wears the photo; the sides are plain, in a colour read from the photo near the cover's edge. A tall part's
   picture is spread or leaning in the photo, and the model takes that back out (`k`, `cam`, `shift`).
+- **Small shapes:** `apps/web/src/lib/moboDetail.ts`: hollow power plugs with their pins, header pins, SATA and USB 3
+  sockets, rear ports, heatsink fins and the painted underside. Each has the usual shape of its kind, put where the
+  layout says. `plugKind` tells what a box is from the size and height the importer gives it. Things of one height and
+  colour share a mesh, which keeps each one's floor space (`rows`) for the fit tests.
+- **Screw holes** go through the board at the standard places (`boardHoles.ts`).
 - **Photos:** `apps/web/public/boards/<board>.webp`, 4 px per mm with 8 mm of room round the board (`boardPhotos.ts`
   loads one when its board is shown; until then the shapes show in plain colours).
-- **Rear ports:** `ports` in the layout, drawn in the case's I/O opening by `ioShield` in `caseParts.ts`.
+- **Rear ports:** `ports` in the layout, drawn on the board itself by `rearPorts`, and in the case's I/O opening by
+  `ioShield` in `caseParts.ts`.
 - **Lights:** only the areas marked `light` in the layout, which glow in the build's RGB colour.
 - **Test:** `moboTraced.test.ts` (every board has a layout and a photo, its socket sits between the I/O and the memory,
   its first x16 slot matches the catalogue's `pcie`, and nothing leaves the outline or stands over the I/O opening).
@@ -46,4 +52,8 @@ no layout yet, so a new catalogue board still gets drawn.
   and headers from the layout drawing in each manual: allow 2 to 4 mm.
 - **AORUS B860 Elite WiFi7 ICE and B860M Elite WiFi6E** are measured from angled photos too.
 - **B850M DS3H ICE, Z890 Eagle WiFi7 Plus and PRO B760M-A DDR4 II** borrow their socket, slots and headers from a sister board.
-- The sides of covers are plain: a photo from above doesn't show them.
+- **Heatsink sides:** every VRM heatsink has the same evenly spaced fins. Most makers cut theirs that way, but how many
+  there are, and their spacing, is not measured. The sides of the other covers are plain.
+- **Underside:** solder joints under the plugs, slots and headers drawn on top, tinned rings round the screw holes, and
+  a plain cooler backplate of the usual size. Few makers show this side, so the real one's print and small parts are left out.
+- **Pins in small headers** are the standard 2.54 mm apart; how many there are comes from the header's measured size.
