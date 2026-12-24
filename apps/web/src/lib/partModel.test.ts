@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { boardSize, colourBase, type FormFactor, type Part } from '@pcbuilder/shared';
 import { IN_3D } from './cadList';
-import { CPU_SOCKETS } from './cpuLooks';
+import { amdContacts, CPU_SOCKETS } from './cpuLooks';
 import { m2LineFor } from './m2LookList';
 
 // The models paint a few textures on canvases; tests run without a DOM, so give them a canvas that draws nothing.
@@ -83,6 +83,10 @@ describe('a part on its own in 3D', () => {
       expect(CPU_SOCKETS, p.slug).toContain(p.specs.sk);
       expect(p.name, p.slug).toMatch(p.specs.sk === 'LGA1851' ? /^Core Ultra \d \d/ : p.specs.sk === 'LGA1700' ? /^Core i\d-\d/ : /^Ryzen \d \d/);
     }
+  });
+
+  it('AMD undersides have as many contacts as their sockets', () => {
+    expect(amdContacts()).toEqual({ AM5: 1718, AM4: 1331 });
   });
 
   it('every M.2 drive has its line\'s own label', () => {

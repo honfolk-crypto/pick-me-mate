@@ -86,12 +86,23 @@ const trayNumber = (mpn?: string | null) => {
 const fullName = (p: Part<CpuSpecs>) => `AMD ${p.name.replace(/ Dual Edition$/, '')}`;
 
 const am5Print = (g: G, p: Part<CpuSpecs>) => {
-  amd(g, 8.2, 12.2, 4.1, INK);
-  ryzen(g, 8.3, 14.1, 16.7, 2.85, INK);
+  // The 7000 series has a small AMD over a wide RYZEN; the 9000 series the other way round. The 8000 series is taken to follow
+  // the 7000. Without 3D cache the 7000 series has more small print, and all of it sits higher.
+  const older = /^Ryzen \d [78]/.test(p.name);
+  g.save();
+  if (older && !/X3D/.test(p.name)) g.translate(0, -1.8);
+  if (older) {
+    amd(g, 8.6, 12.4, 2.9, INK);
+    ryzen(g, 8.6, 13.3, 20.1, 3.8, INK);
+  } else {
+    amd(g, 8.2, 12.2, 4.1, INK);
+    ryzen(g, 8.3, 14.1, 16.7, 2.85, INK);
+  }
   const name = fullName(p);
   wide(g, name, 8.4, 20.9, 1.95, Math.min(23.4, name.length * 1.1), INK, { w: 700, italic: true });
   squareCode(g, 8.4, 24.2, 6.2, 20, false, INK);
   small(g, 15.9, 25, 1.42, p, INK);
+  g.restore();
   g.strokeStyle = '#d9d6cf';
   g.lineWidth = 0.16;
   g.beginPath();
@@ -195,8 +206,8 @@ interface Body {
   /** Clear glue over them. */
   glue?: Rect[];
   print: (g: G, p: Part<CpuSpecs>) => void;
-  /** The part of the underside without contacts: x0, y0, x1, y1. */
-  bare: [number, number, number, number];
+  /** Intel: the part of the underside without contacts: x0, y0, x1, y1. */
+  bare?: [number, number, number, number];
 }
 
 const LID = 3.2;
@@ -214,7 +225,6 @@ const BODIES: Record<string, Body> = {
     ],
     glue: [[2.4, 9.3, 2.8, 5.4], [34.8, 9.3, 2.8, 5.4], [1.9, 25.2, 3.4, 5.2], [34.7, 25.2, 3.4, 5.2], [9.2, 34.6, 7.6, 3.4], [23.1, 34.6, 7.6, 3.4]],
     print: am5Print,
-    bare: [15, 15.4, 25, 24.6],
   },
   AM4: {
     size: [40, 40],
@@ -224,7 +234,6 @@ const BODIES: Record<string, Body> = {
     lid: [[round(0.7, 1, 39, 39, 3.6), 0, LID]],
     caps: [],
     print: am4Print,
-    bare: [14, 15, 26, 25],
   },
   LGA1700: {
     size: [37.5, 45],
@@ -253,6 +262,51 @@ const BODIES: Record<string, Body> = {
     bare: [11, 9.6, 25.2, 34.6],
   },
 };
+
+/** AM5: 1,718 pads in 44 staggered rows of 40 and 39, with a thin gap across the middle and room for the corners and notches. */
+function am5Pads(): Rect[] {
+  const out: Rect[] = [];
+  for (let row = 0; row < 22; row++)
+    for (let i = 0; i < 40 - (row % 2); i++) {
+      // Rows are counted from the top and bottom edge inwards, which mirror each other.
+      if (row === 0 && (i < 2 || i > 37 || (i > 20 && i < 25))) continue;
+      if (row === 1 && (i < 1 || i > 37)) continue;
+      const x = 20 + (i - 19.5 + (row % 2) / 2) * 0.947;
+      for (const side of [-1, 1]) out.push([x - 0.32, 20 + side * (0.585 + (21 - row) * 0.814) - 0.34, 0.64, 0.68]);
+    }
+  return out;
+}
+
+/** AM4: 1,331 pins on a 1 mm grid of 39 by 39, less the middle, the corners and four pairs that key it to the socket. */
+function am4Pins(): [number, number][] {
+  const keys = ['9,15', '9,16', '9,22', '9,23', '29,14', '29,15', '29,22', '29,23'];
+  const out: [number, number][] = [];
+  for (let i = 0; i < 39; i++)
+    for (let j = 0; j < 39; j++) {
+      if (i > 12 && i < 26 && j > 12 && j < 26) continue;
+      if (Math.min(i, 38 - i) + Math.min(j, 38 - j) < 2 || (i === 37 && j === 37)) continue;
+      if (!keys.includes(`${i},${j}`)) out.push([i + 1, j + 1]);
+    }
+  return out;
+}
+
+/** Intel: an even grid round the bare middle. */
+function intelPads({ size: [w, h], bare: [x0, y0, x1, y1] = [0, 0, 0, 0], bites }: Body): Rect[] {
+  const pitch = 0.94;
+  const nx = Math.floor((w - 1) / pitch);
+  const ny = Math.floor((h - 1) / pitch);
+  return grid(w / 2 - ((nx - 1) / 2) * pitch, h / 2 - ((ny - 1) / 2) * pitch, nx, ny, pitch, pitch, 0.62, 0.62)
+    .filter(([x, y], n) => {
+      const [i, j] = [n % nx, Math.floor(n / nx)];
+      if (x > x0 && x < x1 && y > y0 && y < y1) return false;
+      if (Math.min(i, nx - 1 - i) + Math.min(j, ny - 1 - j) < 2) return false;
+      return !bites.some((list, end) => list.some(([bx, r]) => Math.hypot(w - x - bx, y - end * h) < r + 0.5));
+    })
+    .map(([x, y, pw, ph]) => [x - 0.31, y - 0.31, pw, ph]);
+}
+
+/** Pads or pins underneath the AMD sockets, for the test. */
+export const amdContacts = () => ({ AM5: am5Pads().length, AM4: am4Pins().length });
 
 /** Sockets with a body of their own; any other would borrow the nearest one. */
 export const CPU_SOCKETS = Object.keys(BODIES);
@@ -312,30 +366,24 @@ export function drawCpu(k: Kit, part: Part<CpuSpecs>) {
   }
   k.print(w, h, (g) => b.print(g, part), 0, 0, FACE + LID + 0.03, { transparent: true, metalness: 0, roughness: 0.85 }, 1536);
 
-  // Underneath, measured as seen from below: AM4 has pins; the others flat gold contacts. Intel's leave a long bare middle full of small parts.
+  // Underneath, measured as seen from below, so left and right swap here.
   const under = (list: Rect[]) => list.map(([x, y, cw, ch]): Rect => [w - x - cw, y, cw, ch]);
-  const pins = sk === 'AM4';
-  const pitch = pins ? 1 : 0.94;
-  const nx = Math.floor((w - 1) / pitch);
-  const ny = Math.floor((h - 1) / pitch);
-  const spots: Rect[] = [];
-  const size = pins ? 0.44 : 0.62;
-  for (let i = 0; i < nx; i++)
-    for (let j = 0; j < ny; j++) {
-      const [x, y] = [w / 2 + (i - (nx - 1) / 2) * pitch, h / 2 + (j - (ny - 1) / 2) * pitch];
-      const [bx0, by0, bx1, by1] = b.bare;
-      if (x > bx0 && x < bx1 && y > by0 && y < by1) continue;
-      // The very corners are left out.
-      if (Math.min(i, nx - 1 - i) + Math.min(j, ny - 1 - j) < 2) continue;
-      if ([[0, b.bites[0]] as const, [h, b.bites[1]] as const].some(([edge, bites]) => bites.some(([bx, r]) => Math.hypot(w - x - bx, y - edge) < r + 0.5))) continue;
-      spots.push([x - size / 2, y - size / 2, size, size]);
-    }
-  const pin = new THREE.CylinderGeometry(0.5, 0.5, 1, 8);
-  pin.rotateX(Math.PI / 2);
-  if (pins) many(under(spots), -3, 3, gold, pin);
-  else {
-    pin.dispose();
-    many(under(spots), -0.05, 0.06, gold);
+  const pads = k.mat({ color: '#dcbd7c', metalness: 0.55, roughness: 0.45 });
+  if (sk === 'AM4') {
+    const pins = under(am4Pins().map(([x, y]) => [x - 0.22, y - 0.22, 0.44, 0.44]));
+    const pin = new THREE.CylinderGeometry(0.5, 0.5, 1, 8);
+    pin.rotateX(Math.PI / 2);
+    many(pins, -3, 3, pads, pin);
+    // The round foot each pin is soldered to.
+    const foot = new THREE.CircleGeometry(0.5, 12);
+    foot.rotateY(Math.PI);
+    many(pins.map(([x, y]): Rect => [x - 0.2, y - 0.2, 0.84, 0.84]), -0.05, 0.02, pads, foot);
+  } else many(under(intel ? intelPads(b) : am5Pads()), -0.05, 0.06, pads);
+  // AMD's gold corner is on this side too.
+  if (!intel) {
+    const y = sk === 'AM4' ? h : 0;
+    const d = sk === 'AM4' ? -1 : 1;
+    k.slab(shape([[0.4, y + 0.4 * d], [2.3, y + 0.4 * d], [0.4, y + 2.3 * d]]), 0.05, gold, -0.05);
   }
   if (intel) {
     const cap = k.mat({ color: '#a89a80', roughness: 0.5 });
