@@ -43,6 +43,7 @@ import { ANTEC_C7 } from './caseC7';
 import { ASUS_A21 } from './caseA21';
 import { TUF_GT302 } from './caseGt302';
 import { ROG_HYPERION } from './caseHyperion';
+import { P20C, P20CE } from './caseP20c';
 import { PRIME_AP202 } from './caseAp202';
 import { PRIME_AP303 } from './caseAp303';
 import { PROART_PA401 } from './casePa401';
@@ -2699,6 +2700,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   a21: ASUS_A21,
   gt302: TUF_GT302,
   hyperion: ROG_HYPERION,
+  p20c: P20C,
+  p20ce: P20CE,
   ap202: PRIME_AP202,
   ap303: PRIME_AP303,
   pa401: PROART_PA401,

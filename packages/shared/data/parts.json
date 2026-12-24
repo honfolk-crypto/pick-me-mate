@@ -78112,5 +78112,759 @@
     "fans": "White"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-p20c",
+  "name": "P20C Black",
+  "brand": "Antec",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.antec.com/product/case/p20c",
+  "specs": {
+   "D": 469,
+   "W": 220,
+   "H": 490,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 375,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 205,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 110
+   },
+   "lay": "std",
+   "bd": {
+    "x": 30,
+    "y": 57.6
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 431,
+     "y": 28,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       45,
+       167,
+       289
+      ],
+      "140": [
+       28,
+       168,
+       308
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       82,
+       222
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 64.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 144.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU cover)",
+     "ax": "h",
+     "x": 33,
+     "y": 341.5,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 121
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ]
+   ],
+   "sv": 1,
+   "rx": 14,
+   "tz": 25.5,
+   "ft": 21,
+   "sh": 367,
+   "sx": 398,
+   "inc": "3 × 120 mm PWM at the front",
+   "notes": [
+    "PSU up to 205 mm long with the drive cage in, 410 mm without it.",
+    "A front radiator and its fans can be at most 60 mm thick.",
+    "The 469 mm depth counts the thumbscrews at the back."
+   ],
+   "src": [
+    "Antec product page",
+    "https://www.antec.com/product/case/p20c"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#25272a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-p20c-white",
+  "name": "P20C White",
+  "brand": "Antec",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.antec.com/product/case/p20c-white",
+  "specs": {
+   "D": 469,
+   "W": 220,
+   "H": 490,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 375,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 205,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 110
+   },
+   "lay": "std",
+   "bd": {
+    "x": 30,
+    "y": 57.6
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 431,
+     "y": 28,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       45,
+       167,
+       289
+      ],
+      "140": [
+       28,
+       168,
+       308
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       82,
+       222
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 64.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 144.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU cover)",
+     "ax": "h",
+     "x": 33,
+     "y": 341.5,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 121
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ]
+   ],
+   "sv": 1,
+   "rx": 14,
+   "tz": 25.5,
+   "ft": 21,
+   "sh": 367,
+   "sx": 398,
+   "inc": "3 × 120 mm PWM at the front",
+   "notes": [
+    "PSU up to 205 mm long with the drive cage in, 410 mm without it.",
+    "A front radiator and its fans can be at most 60 mm thick.",
+    "The 469 mm depth counts the thumbscrews at the back."
+   ],
+   "src": [
+    "Antec product page",
+    "https://www.antec.com/product/case/p20c-white"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eceded"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-p20c-argb",
+  "name": "P20C ARGB",
+  "brand": "Antec",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.antec.com/product/case/p20c-argb",
+  "specs": {
+   "D": 469,
+   "W": 220,
+   "H": 490,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 375,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 205,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 110
+   },
+   "lay": "std",
+   "bd": {
+    "x": 30,
+    "y": 57.6
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 431,
+     "y": 28,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       45,
+       167,
+       289
+      ],
+      "140": [
+       28,
+       168,
+       308
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       82,
+       222
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 64.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 144.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU cover)",
+     "ax": "h",
+     "x": 33,
+     "y": 341.5,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 121
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 14,
+   "tz": 25.5,
+   "ft": 21,
+   "sh": 367,
+   "sx": 398,
+   "inc": "3 × 120 mm ARGB at the front",
+   "notes": [
+    "PSU up to 205 mm long with the drive cage in, 410 mm without it.",
+    "A front radiator and its fans can be at most 60 mm thick.",
+    "The 469 mm depth counts the thumbscrews at the back."
+   ],
+   "src": [
+    "Antec product page",
+    "https://www.antec.com/product/case/p20c-argb"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#25272a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-p20ce",
+  "name": "P20CE",
+  "brand": "Antec",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.antec.com/product/case/p20ce",
+  "specs": {
+   "D": 469,
+   "W": 220,
+   "H": 490,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 375,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 205,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 110
+   },
+   "lay": "std",
+   "bd": {
+    "x": 30,
+    "y": 57.6
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 431,
+     "y": 28,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       45,
+       167,
+       289
+      ],
+      "140": [
+       28,
+       168,
+       308
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       82,
+       222
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 64.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 144.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU cover)",
+     "ax": "h",
+     "x": 33,
+     "y": 341.5,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 121
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ]
+   ],
+   "sv": 1,
+   "rx": 14,
+   "tz": 25.5,
+   "ft": 21,
+   "sh": 367,
+   "sx": 398,
+   "inc": "3 × 120 mm PWM at the front",
+   "notes": [
+    "PSU up to 205 mm long with the drive cage in, 410 mm without it.",
+    "A front radiator and its fans can be at most 60 mm thick.",
+    "The 469 mm depth counts the thumbscrews at the back."
+   ],
+   "src": [
+    "Antec product page",
+    "https://www.antec.com/product/case/p20ce"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#25272a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
  }
 ]
