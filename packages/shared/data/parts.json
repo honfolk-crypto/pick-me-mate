@@ -59186,5 +59186,1224 @@
    "ft": 20,
    "tz": 107
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-tg-argb",
+  "name": "View 380 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z2-00M1WN-00",
+  "makerUrl": "https://www.thermaltake.com/view-380-tg-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 447,
+   "W": 285,
+   "H": 411,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 90
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.1,
+    "y": 69.6
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 294.7,
+     "y": 20,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 20,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 200
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 213
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 48,
+     "y": 368,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 195
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × ARGB Lite 120 mm (side, reverse blades) and 1 × ARGB Lite 120 mm (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake manual and Funky Kit review",
+    "https://file.thermaltake.com/file/qig/View_380_WS_ARGB_Manual.PDF"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker manual and review photos"
+   },
+   "ft": 16,
+   "tz": 104,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-tg-argb-snow",
+  "name": "View 380 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z2-00M6WN-00",
+  "makerUrl": "https://www.thermaltake.com/view-380-tg-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 447,
+   "W": 285,
+   "H": 411,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 90
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.1,
+    "y": 69.6
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 294.7,
+     "y": 20,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 20,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 200
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 213
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 48,
+     "y": 368,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 195
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × ARGB Lite 120 mm (side, reverse blades) and 1 × ARGB Lite 120 mm (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake manual and Funky Kit review",
+    "https://file.thermaltake.com/file/qig/View_380_WS_ARGB_Manual.PDF"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#f1f2f3"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker manual and review photos"
+   },
+   "ft": 16,
+   "tz": 104,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-390-air",
+  "name": "View 390 Air Black",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11F-00M1WN-00",
+  "makerUrl": "https://www.thermaltake.com/view-390-air-mid-tower-chassis.html",
+  "specs": {
+   "D": 485,
+   "W": 287,
+   "H": 503,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 140
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19,
+    "y": 119.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 56,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       56,
+       176,
+       296
+      ],
+      "140": [
+       96,
+       236
+      ],
+      "200": [
+       36,
+       236
+      ]
+     },
+     "cz": 154,
+     "czRad": 170,
+     "outer": 1
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 313.4,
+     "y": 56,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 15,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       15,
+       138
+      ]
+     },
+     "cz": 222
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 62,
+     "y": 438,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 198
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120 120 mm (rear)",
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "riser cable (sold separately)"
+    }
+   ],
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX).",
+    "The slot frame turns for an upright graphics card. The riser cable is sold separately.",
+    "A power supply over 200 mm long leaves no room for the 2.5\" drive behind the tray."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_390_Air_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker manual and review photos"
+   },
+   "ft": 38,
+   "tz": 111,
+   "rx": 16,
+   "gpRad": {
+    "front": 390
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-390-air-snow",
+  "name": "View 390 Air Snow",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11F-00M6WN-00",
+  "makerUrl": "https://www.thermaltake.com/view-390-air-mid-tower-chassis.html",
+  "specs": {
+   "D": 485,
+   "W": 287,
+   "H": 503,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 140
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19,
+    "y": 119.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 56,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       56,
+       176,
+       296
+      ],
+      "140": [
+       96,
+       236
+      ],
+      "200": [
+       36,
+       236
+      ]
+     },
+     "cz": 154,
+     "czRad": 170,
+     "outer": 1
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 313.4,
+     "y": 56,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 15,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       15,
+       138
+      ]
+     },
+     "cz": 222
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 62,
+     "y": 438,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 198
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120 120 mm (rear)",
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "riser cable (sold separately)"
+    }
+   ],
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX).",
+    "The slot frame turns for an upright graphics card. The riser cable is sold separately.",
+    "A power supply over 200 mm long leaves no room for the 2.5\" drive behind the tray."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_390_Air_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#f1f2f3"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker manual and review photos"
+   },
+   "ft": 38,
+   "tz": 111,
+   "rx": 16,
+   "gpRad": {
+    "front": 390
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-390-air-future-dusk",
+  "name": "View 390 Air Future Dusk",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11F-00MNWN-00",
+  "makerUrl": "https://www.thermaltake.com/view-390-air-mid-tower-chassis.html",
+  "specs": {
+   "D": 485,
+   "W": 287,
+   "H": 503,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 140
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19,
+    "y": 119.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 56,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       56,
+       176,
+       296
+      ],
+      "140": [
+       96,
+       236
+      ],
+      "200": [
+       36,
+       236
+      ]
+     },
+     "cz": 154,
+     "czRad": 170,
+     "outer": 1
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 313.4,
+     "y": 56,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 15,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       15,
+       138
+      ]
+     },
+     "cz": 222
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 62,
+     "y": 438,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 198
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120 120 mm (rear)",
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "riser cable (sold separately)"
+    }
+   ],
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX).",
+    "The slot frame turns for an upright graphics card. The riser cable is sold separately.",
+    "A power supply over 200 mm long leaves no room for the 2.5\" drive behind the tray."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_390_Air_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Future Dusk",
+      "#625d90"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker manual and review photos"
+   },
+   "ft": 38,
+   "tz": 111,
+   "rx": 16,
+   "gpRad": {
+    "front": 390
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-390-tg",
+  "name": "View 390 TG Black",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11F-00M1WN-01",
+  "makerUrl": "https://www.thermaltake.com/view-390-tg-mid-tower-chassis.html",
+  "specs": {
+   "D": 485,
+   "W": 287,
+   "H": 503,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 140
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19,
+    "y": 119.5
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 313.4,
+     "y": 56,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 15,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       15,
+       138
+      ]
+     },
+     "cz": 222
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 62,
+     "y": 438,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 198
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120 120 mm (rear)",
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "riser cable (sold separately)"
+    }
+   ],
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX).",
+    "The slot frame turns for an upright graphics card. The riser cable is sold separately.",
+    "A power supply over 200 mm long leaves no room for the 2.5\" drive behind the tray."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_390_TG_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker manual and review photos"
+   },
+   "ft": 38,
+   "tz": 111,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-390-tg-snow",
+  "name": "View 390 TG Snow",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11F-00M6WN-01",
+  "makerUrl": "https://www.thermaltake.com/view-390-tg-mid-tower-chassis.html",
+  "specs": {
+   "D": 485,
+   "W": 287,
+   "H": 503,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 140
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19,
+    "y": 119.5
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 313.4,
+     "y": 56,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 15,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       15,
+       138
+      ]
+     },
+     "cz": 222
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 62,
+     "y": 438,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 198
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120 120 mm (rear)",
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "riser cable (sold separately)"
+    }
+   ],
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX).",
+    "The slot frame turns for an upright graphics card. The riser cable is sold separately.",
+    "A power supply over 200 mm long leaves no room for the 2.5\" drive behind the tray."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_390_TG_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#f1f2f3"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker manual and review photos"
+   },
+   "ft": 38,
+   "tz": 111,
+   "rx": 16
+  }
  }
 ]
