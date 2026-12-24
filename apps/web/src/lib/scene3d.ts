@@ -79,6 +79,7 @@ import { CaseKit, type CaseMats, type CaseRegistry, type Rect as FlatRect } from
 import { fanMount, insides, plainShroud, sheet, type FanRow, type PsuBay } from './caseInside';
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
+import { boardHoles } from './boardHoles';
 import { boardPhoto } from './boardPhotos';
 import { boardPlace } from './boardPlace';
 import { moboLayoutFor, type MoboLayout } from './moboLayout';
@@ -722,6 +723,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // Openings are placed from an ATX board's top edge; a Mini-ITX case gives its own board's.
       bd: bd,
       boardZ,
+      boards: { takes: C.ff, set: s.mobo?.specs.ff ?? (['ATX', 'mATX', 'ITX'] as const).find((q) => C.ff.includes(q)) ?? 'ATX' },
       rear: rz0 ? { y: rz0.y + fitted / 2, z: Math.min(W - t - rs / 2 - 2, Math.max(trayZ + rs / 2 + 2, rz0.cz ?? midZ)), size: rs } : null,
       psu: C.psu.at && C.psu.at !== 'side' ? null : behind ? [th0 + 3, (C.psu.y ?? B - 9 - pw) + 3, th0 + ph - 3, (C.psu.y ?? B - 9 - pw) + pw - 3] : [pz - pw / 2 + 3, B - 9 - ph + 3, pz + pw / 2 - 3, B - 12],
       // A card standing upright at the front leaves the slots at the back closed.
@@ -745,6 +747,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       glass,
       frit: std({ color: white ? shellCol : '#08090b', roughness: 0.35, metalness: 0.1 }),
       metal: std({ color: '#a9aeb6', metalness: 0.85, roughness: 0.3 }),
+      brass: std({ name: 'standoff', color: '#c9a24a', metalness: 0.8, roughness: 0.35 }),
       logo: std({ color: white ? '#8b9098' : '#c4c8cf', metalness: 0.4, roughness: 0.4 }),
       lamp: std({ color: '#2f7de0', roughness: 0.5 }),
       accent: std({ color: '#ece81a', roughness: 0.5 }),
@@ -858,6 +861,18 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     for (const ch of [...board.group.children]) {
       ch.position.add(P(bx, by, boardZ));
       group.add(ch);
+    }
+    // Screwed to the case's standoffs (caseParts.ts); a board on its own has none.
+    if (cp.slug !== 'bench') {
+      const heads = boardHoles(M.specs.ff).filter(([x, y]) => x < bw - 4 && y < bh - 4).map(([x, y]) => {
+        const g = new THREE.CylinderGeometry(2.5, 3.1, 1.6, 14).rotateX(Math.PI / 2);
+        const v = P(bx + x, by + y, boardZ + 0.8);
+        return g.translate(v.x, v.y, v.z);
+      });
+      const screws = new THREE.Mesh(mergeGeometries(heads)!, mat({ color: '#a9aeb6', metalness: 0.85, roughness: 0.3 }));
+      geos.add(screws.geometry);
+      for (const g of heads) g.dispose();
+      group.add(screws);
     }
     const slotCol = layout ? null : (board as MoboModel).look.slot;
     mark('board');

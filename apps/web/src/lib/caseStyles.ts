@@ -3,6 +3,7 @@
  * caseKit.ts). Measurements and sources in docs/CASE_LOOKS.md.
  */
 import * as THREE from 'three';
+import { CASE_DETAILS } from './caseDetails';
 import type { CaseLookId } from './caseLookList';
 import { CaseKit, type CaseMats, type CaseRegistry, type Face, type Hole, type Pattern, type Rect } from './caseKit';
 import { back, feet, frame, glassPanel, ports, shroud, thumb, tray, type CaseLayout, type Port } from './caseParts';
@@ -739,7 +740,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     },
     feet: { len: 55, wid: 65, h: 18, front: 0, rear: 0, side: 0, slope: [2, 12], cap: 'shell' },
     tray: {
-      holes: [{ r: [39, 110, 189, 240], rad: 8 }, { r: [24, 37, 97, 78], rad: 8, grommet: 1 }, { r: [115, 37, 189, 78], rad: 8, grommet: 1 }, ...[165, 265, 360].flatMap((v) => [209, 243].map((u) => ({ r: [u, v, u + 10, v + 20] as Rect, rad: 1 })))],
+      holes: [{ r: [39, 110, 189, 240], rad: 8 }, { r: [24, 37, 97, 78], rad: 8, grommet: 1 }, { r: [115, 37, 189, 78], rad: 8, grommet: 1 }],
     },
     front(k, _L, o) {
       const { W, D, m } = k;
@@ -1271,11 +1272,10 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     tray: {
       holes: [
         { r: [40, 90, 216, 217], rad: 8 },
-        { r: [52, 64, 104, 84], rad: 3 },
+        { r: [54, 64, 103, 84], rad: 3 },
         { r: [128, 64, 176, 84], rad: 3 },
         { r: [190, 64, 226, 84], rad: 3 },
         { r: [242, 81, 265, 221], rad: 4 },
-        { r: [242, 240, 265, 334], rad: 4 },
       ],
       plate: { r: [272, 60, 366, 352], d: 1.5, holes: [[285, 71, 328, 212]] },
     },
@@ -1474,7 +1474,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screws: [],
     },
     feet: { len: 20, wid: 20, h: 16, front: 19, rear: 5, side: 12, rail: 1, slope: [2, 2], cap: 'trim' },
-    tray: { holes: [{ r: [38, 78, 220, 193], rad: 6 }, { r: [38, 200, 158, 253], rad: 5 }] },
+    tray: { holes: [] },
     front(k, _L, o) {
       const { W, D, m } = k;
       // Upright ribs 11 mm apart with narrow grooves, over the full face.
@@ -2540,9 +2540,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     tray: {
       holes: [
         { r: [48, 112, 218, 252], rad: 6 },
-        { r: [48, 28, 112, 74], rad: 8, grommet: 1 }, { r: [168, 28, 232, 74], rad: 8, grommet: 1 },
-        { r: [40, 446, 180, 470], rad: 6, grommet: 1 }, { r: [212, 420, 246, 470], rad: 6, grommet: 1 },
-        ...[160, 262, 384].map((v) => ({ r: [262, v, 272, v + 20] as Rect, rad: 1 })),
+        { r: [51, 21, 117, 85], rad: 8, grommet: 1 }, { r: [171, 21, 237, 85], rad: 8, grommet: 1 },
+        { r: [50, 414, 177, 439], rad: 6, grommet: 1 }, { r: [50, 450, 177, 474], rad: 6, grommet: 1 }, { r: [212, 414, 247, 474], rad: 6, grommet: 1 },
       ],
     },
     front(k, _L, o) {
@@ -2612,7 +2611,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
 
   'o11-evo-rgb': {
     front1: 457,
-    trayEnd: 262,
+    trayEnd: 291,
     back: {
       slots: 7,
       vent: { k: 'hex', p: 8.2, open: 0.7 },
@@ -2624,7 +2623,6 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     },
     tray: {
       holes: [
-        { r: [40, 110, 206, 240], rad: 8 },
         { r: [35, 28, 108, 88], rad: 8, grommet: 1 }, { r: [168, 28, 240, 88], rad: 8, grommet: 1 },
         { r: [215, 122, 230, 160], rad: 7 }, { r: [215, 212, 230, 250], rad: 7 },
         { r: [50, 416, 172, 434], rad: 5, grommet: 1 }, { r: [184, 416, 258, 434], rad: 5, grommet: 1 },
@@ -2680,9 +2678,9 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     },
     inside(k) {
       const { m } = k;
-      flap(k, [240, 93, 260, 266]);
-      flap(k, [240, 271, 260, 380]);
-      openBracket(k, [264, 30, 459, 434], [308, 56, 432, 418]);
+      flap(k, [265, 93, 289, 266]);
+      flap(k, [265, 271, 289, 380]);
+      openBracket(k, [292, 30, 449, 434], [325, 56, 405, 418]);
       k.plate('tray', [48, 114, 130, 200], -14, -12.5, m.inner, [{ r: [54, 120, 118, 176], rad: 2 }], 3);
       k.mesh('tray', [54, 120, 118, 176], -13, { k: 'hex', p: 7.5, open: 0.65 }, [], 2, m.inner);
       k.box('back', [103, 83, 147, 97], 0, 0.8, m.shell);
@@ -3272,7 +3270,7 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   s.sides(k, L, o);
   s.bottom(k, L, o);
   back(k, L, s.back);
-  tray(k, L, s.tray);
+  tray(k, L, s.tray, CASE_DETAILS[look]);
   if (s.feet) feet(k, s.feet);
   s.inside?.(k, L, o);
   k.flush();

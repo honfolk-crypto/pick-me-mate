@@ -88,6 +88,26 @@ not in this repository or on the site.
 | `montech-xr` | Montech XR | Maker's pictures on Micro Center's page; KitGuru and Tom's Hardware reviews of the XR Wood (same frame) for the inside | The white one (from the white XR Wood), published size, about 4 mm either way elsewhere |
 | `g360a` | Phanteks Eclipse G360A | Basic Tutorials, Tom's Hardware and Overclocking.com reviews | Size of the opening behind the CPU, heights of the front fans, which button does what |
 
+## Motherboard tray: standoffs, screws, tie points
+
+`boardHoles.ts` has the motherboard's screw holes from Intel's
+[microATX interface specification 1.2](https://xdevs.com/doc/_PC_HW/Form_factors/matxspe1.2.pdf) (figures 2 and 3, which also
+show the ATX holes). Every case, with or without its own look, gets brass standoffs there for the board in it (or the
+largest it takes), bare threaded holes for the other sizes it takes, and screws in the board once one is fitted. A
+standoff that would fall in one of the tray's openings is left out.
+
+`caseDetails.ts` adds the small things: tie bridges, hooks, screws in their dimples, thumbscrew wells, threaded holes,
+keyholes, pressed outlines and the smaller cut-outs. They are read off Lian Li's CAD files (within about 1 mm) for the
+Lancool 207, Lancool III, Lancool 217, A3-mATX, O11 Vision Compact, O11 Dynamic EVO, EVO RGB, EVO XL, O11 Vision, O11
+Dynamic Mini V2, SUP01 and Vector V100R. **The other cases don't have these small details yet**; only their large cable
+holes are measured.
+
+- The board's place (`bd`) in nine of those cases was worked out again from the CAD's standoffs, by up to 6 mm. Notes made
+  earlier took the first screw row as 10 mm under the board's edge; it is 6.35 mm.
+- Expansion slot covers sit 6 mm below the middle of their slot, the average of ten of those CAD files (4.5 to 7 mm).
+- Guesses: the standoffs' brass colour and hexagon size, how far hooks and tie bridges stand off the tray (the CAD
+  pictures are flat), and which board size's standoffs a case ships with.
+
 ## Cases without a look of their own
 
 `caseInside.ts` gives every other case (and cases added from photos) an inside from its catalogue sizes: a tray with cable

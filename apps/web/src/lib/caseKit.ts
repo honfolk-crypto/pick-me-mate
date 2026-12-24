@@ -266,6 +266,8 @@ export interface CaseMats {
   /** The black printed border on the back of glass panels. */
   frit: THREE.Material;
   metal: THREE.Material;
+  /** Motherboard standoffs. */
+  brass: THREE.Material;
   /** Lettering and small marks. */
   logo: THREE.Material;
   /** USB 3 blue, and small lamps. */
@@ -497,6 +499,13 @@ export class CaseKit {
   /** A round piece standing on a side: a button, a socket, a foot. */
   disc(f: Face, u: number, v: number, r: number, d0: number, d1: number, m: THREE.Material, r2 = r) {
     const g = new THREE.CylinderGeometry(r2, r, d1 - d0, 28);
+    g.rotateX(Math.PI / 2);
+    g.translate(u, -v, (d0 + d1) / 2);
+    this.put(f, g, m);
+  }
+  /** A hexagonal post, r mm from its middle to a corner. */
+  hex(f: Face, u: number, v: number, r: number, d0: number, d1: number, m: THREE.Material) {
+    const g = new THREE.CylinderGeometry(r, r, d1 - d0, 6);
     g.rotateX(Math.PI / 2);
     g.translate(u, -v, (d0 + d1) / 2);
     this.put(f, g, m);
