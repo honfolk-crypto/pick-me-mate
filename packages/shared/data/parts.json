@@ -67326,5 +67326,975 @@
     "ref": "maker's manual drawings and shop photos"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-100",
+  "name": "The Tower 100 Black",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1R3-00S1WN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-100-mini-chassis.html",
+  "specs": {
+   "D": 463,
+   "W": 266,
+   "H": 266,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 330,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 425.5,
+    "y": 37.4,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 103.2,
+    "y": 31.5
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top, inside the cap",
+     "ax": "v",
+     "x": 17,
+     "y": 24,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       34
+      ],
+      "140": [
+       24
+      ]
+     },
+     "cz": 171
+    },
+    {
+     "id": "rad",
+     "label": "Top, under the plate",
+     "ax": "v",
+     "x": 47.5,
+     "y": 34,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       34
+      ]
+     },
+     "cz": 171
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 116.5,
+     "y": 63,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       126.5
+      ],
+      "140": [
+       116.5
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 73
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 293.8,
+     "y": 36,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       46
+      ],
+      "140": [
+       36
+      ]
+     },
+     "cz": 142
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     120
+    ],
+    [
+     "back",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over about 215 mm needs the left part of the power supply cover taken out.",
+    "The top fan sits inside the cap. A 120 mm radiator goes under it, inside the case, and a second fan there leaves no room for a cooler that reaches over the board's top edge, such as the Noctua NH-C14S.",
+    "Two 2.5-inch drives go on the right side, and two more behind the motherboard in place of the rear fan."
+   ],
+   "src": [
+    "Tom's Hardware review",
+    "https://www.tomshardware.com/uk/reviews/thermaltake-the-tower-100-review"
+   ],
+   "tz": 48,
+   "ft": 25.5,
+   "rx": 115,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#202124"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "shop and reviewer photos, scaled"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-100-snow",
+  "name": "The Tower 100 Snow",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1R3-00S6WN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-100-snow-mini-chassis.html",
+  "specs": {
+   "D": 463,
+   "W": 266,
+   "H": 266,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 330,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 425.5,
+    "y": 37.4,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 103.2,
+    "y": 31.5
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top, inside the cap",
+     "ax": "v",
+     "x": 17,
+     "y": 24,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       34
+      ],
+      "140": [
+       24
+      ]
+     },
+     "cz": 171
+    },
+    {
+     "id": "rad",
+     "label": "Top, under the plate",
+     "ax": "v",
+     "x": 47.5,
+     "y": 34,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       34
+      ]
+     },
+     "cz": 171
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 116.5,
+     "y": 63,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       126.5
+      ],
+      "140": [
+       116.5
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 73
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 293.8,
+     "y": 36,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       46
+      ],
+      "140": [
+       36
+      ]
+     },
+     "cz": 142
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     120
+    ],
+    [
+     "back",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over about 215 mm needs the left part of the power supply cover taken out.",
+    "The top fan sits inside the cap. A 120 mm radiator goes under it, inside the case, and a second fan there leaves no room for a cooler that reaches over the board's top edge, such as the Noctua NH-C14S.",
+    "Two 2.5-inch drives go on the right side, and two more behind the motherboard in place of the rear fan."
+   ],
+   "src": [
+    "Tom's Hardware review",
+    "https://www.tomshardware.com/uk/reviews/thermaltake-the-tower-100-review"
+   ],
+   "tz": 48,
+   "ft": 25.5,
+   "rx": 115,
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#eceded"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "shop and reviewer photos, scaled"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-100-turquoise",
+  "name": "The Tower 100 Turquoise",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1R3-00SBWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-100-turquoise-mini-chassis.html",
+  "specs": {
+   "D": 463,
+   "W": 266,
+   "H": 266,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 330,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 425.5,
+    "y": 37.4,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 103.2,
+    "y": 31.5
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top, inside the cap",
+     "ax": "v",
+     "x": 17,
+     "y": 24,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       34
+      ],
+      "140": [
+       24
+      ]
+     },
+     "cz": 171
+    },
+    {
+     "id": "rad",
+     "label": "Top, under the plate",
+     "ax": "v",
+     "x": 47.5,
+     "y": 34,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       34
+      ]
+     },
+     "cz": 171
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 116.5,
+     "y": 63,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       126.5
+      ],
+      "140": [
+       116.5
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 73
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 293.8,
+     "y": 36,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       46
+      ],
+      "140": [
+       36
+      ]
+     },
+     "cz": 142
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     120
+    ],
+    [
+     "back",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over about 215 mm needs the left part of the power supply cover taken out.",
+    "The top fan sits inside the cap. A 120 mm radiator goes under it, inside the case, and a second fan there leaves no room for a cooler that reaches over the board's top edge, such as the Noctua NH-C14S.",
+    "Two 2.5-inch drives go on the right side, and two more behind the motherboard in place of the rear fan."
+   ],
+   "src": [
+    "Tom's Hardware review",
+    "https://www.tomshardware.com/uk/reviews/thermaltake-the-tower-100-review"
+   ],
+   "tz": 48,
+   "ft": 25.5,
+   "rx": 115,
+   "look": {
+    "col": [
+     [
+      "Turquoise",
+      "#8ecdd2"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "shop and reviewer photos, scaled"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-100-racing-green",
+  "name": "The Tower 100 Racing Green",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1R3-00SCWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-100-racing-green-mini-chassis.html",
+  "specs": {
+   "D": 463,
+   "W": 266,
+   "H": 266,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 330,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 425.5,
+    "y": 37.4,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 103.2,
+    "y": 31.5
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top, inside the cap",
+     "ax": "v",
+     "x": 17,
+     "y": 24,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       34
+      ],
+      "140": [
+       24
+      ]
+     },
+     "cz": 171
+    },
+    {
+     "id": "rad",
+     "label": "Top, under the plate",
+     "ax": "v",
+     "x": 47.5,
+     "y": 34,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       34
+      ]
+     },
+     "cz": 171
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 116.5,
+     "y": 63,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       126.5
+      ],
+      "140": [
+       116.5
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 73
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 293.8,
+     "y": 36,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       46
+      ],
+      "140": [
+       36
+      ]
+     },
+     "cz": 142
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     120
+    ],
+    [
+     "back",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over about 215 mm needs the left part of the power supply cover taken out.",
+    "The top fan sits inside the cap. A 120 mm radiator goes under it, inside the case, and a second fan there leaves no room for a cooler that reaches over the board's top edge, such as the Noctua NH-C14S.",
+    "Two 2.5-inch drives go on the right side, and two more behind the motherboard in place of the rear fan."
+   ],
+   "src": [
+    "Tom's Hardware review",
+    "https://www.tomshardware.com/uk/reviews/thermaltake-the-tower-100-review"
+   ],
+   "tz": 48,
+   "ft": 25.5,
+   "rx": 115,
+   "look": {
+    "col": [
+     [
+      "Racing Green",
+      "#1f4636"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "shop and reviewer photos, scaled"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-100-metallic-gold",
+  "name": "The Tower 100 Metallic Gold",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-1R3-00SDWN-00",
+  "makerUrl": "https://www.thermaltake.com/the-tower-100-metallic-gold-mini-chassis.html",
+  "specs": {
+   "D": 463,
+   "W": 266,
+   "H": 266,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 330,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 425.5,
+    "y": 37.4,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 103.2,
+    "y": 31.5
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top, inside the cap",
+     "ax": "v",
+     "x": 17,
+     "y": 24,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       34
+      ],
+      "140": [
+       24
+      ]
+     },
+     "cz": 171
+    },
+    {
+     "id": "rad",
+     "label": "Top, under the plate",
+     "ax": "v",
+     "x": 47.5,
+     "y": 34,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       34
+      ]
+     },
+     "cz": 171
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 116.5,
+     "y": 63,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       126.5
+      ],
+      "140": [
+       116.5
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 73
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 293.8,
+     "y": 36,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       46
+      ],
+      "140": [
+       36
+      ]
+     },
+     "cz": 142
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     1,
+     120
+    ],
+    [
+     "back",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm (top and rear)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over about 215 mm needs the left part of the power supply cover taken out.",
+    "The top fan sits inside the cap. A 120 mm radiator goes under it, inside the case, and a second fan there leaves no room for a cooler that reaches over the board's top edge, such as the Noctua NH-C14S.",
+    "Two 2.5-inch drives go on the right side, and two more behind the motherboard in place of the rear fan."
+   ],
+   "src": [
+    "Tom's Hardware review",
+    "https://www.tomshardware.com/uk/reviews/thermaltake-the-tower-100-review"
+   ],
+   "tz": 48,
+   "ft": 25.5,
+   "rx": 115,
+   "look": {
+    "col": [
+     [
+      "Metallic Gold",
+      "#e08a14"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "shop and reviewer photos, scaled"
+   }
+  }
  }
 ]

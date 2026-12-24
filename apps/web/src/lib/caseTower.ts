@@ -64,6 +64,8 @@ export interface Slot {
   whole?: 1;
   /** How far apart the rows are. */
   row?: number;
+  /** Half a slot's height. */
+  h?: number;
 }
 
 /** What goes with the colour of the outside. */
@@ -97,9 +99,8 @@ const ROW = 8.48;
 const TOP = 47;
 
 /** One row of round-ended slots: whole ones, or whole ones with a half at each end, by turns. */
-function slotRow(x: number, v: number, n: number, halves: boolean, { len = 21, pitch: PITCH = 22.95 }: Slot = {}): Hole[] {
+function slotRow(x: number, v: number, n: number, halves: boolean, { len = 21, pitch: PITCH = 22.95, h = 3.25 }: Slot = {}): Hole[] {
   const out: Hole[] = [];
-  const h = 3.25;
   const put = (a: number, b: number) => out.push({ r: [a, v - h, b, v + h], rad: h });
   if (halves) put(x, x + len - PITCH / 2);
   for (let i = 0; i < n - (halves ? 1 : 0); i++) {

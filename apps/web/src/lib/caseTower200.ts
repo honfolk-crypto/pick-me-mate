@@ -6,14 +6,15 @@
  */
 import * as THREE from 'three';
 import type { TrayDetails } from './caseDetails';
-import type { CaseKit, Hole, Rect } from './caseKit';
+import type { CaseKit, Hole, Pattern, Rect } from './caseKit';
 import { ports } from './caseParts';
 import type { CaseStyle, Draw } from './caseStyle';
 import { badge, dark, drivePlate, mats, PRINT, psuFrame, pt, rearFilter, rowWidth, screw, slotField, snow, turn, type Pt, type TowerSkin } from './caseTower';
 
 const [W, D] = [300, 280];
-/** The cap's lower edge, the glass's lower edge, the body's lower edge and the desk. */
-const [CAP, SILL, BODY, DESK] = [46, 440, 511.5, 537];
+/** The cap's lower edge, then the glass's lower edge, the body's lower edge and the desk. */
+export const CAP = 46;
+const [SILL, BODY, DESK] = [440, 511.5, 537];
 /** The motherboard tray's face, and the bracket of the card's slots, from the front. */
 const [TRAY, SLOTS] = [230, 115];
 /** The cover over the power supply: its top, and where its slope starts and ends [from the front, down]. */
@@ -23,7 +24,7 @@ const PSU: Rect = [36, 414, 182.6, 497];
 const CARD = 280;
 
 /** A flat face through points [across, down, from the front], in the order left to right along its top as seen from outside. */
-function face(k: CaseKit, pts: [number, number, number][]): { f: THREE.Matrix4; pts: Pt[] } {
+export function face(k: CaseKit, pts: [number, number, number][]): { f: THREE.Matrix4; pts: Pt[] } {
   const P = pts.map(([x, v, f]) => new THREE.Vector3(k.D / 2 - f, k.H / 2 - v, k.W / 2 - x));
   const u = P[1]!.clone().sub(P[0]!).normalize();
   const w = P[P.length - 1]!.clone().sub(P[0]!);
@@ -32,8 +33,9 @@ function face(k: CaseKit, pts: [number, number, number][]): { f: THREE.Matrix4; 
   return { f, pts: P.map((p) => { const q = p.clone().sub(P[0]!); return [q.dot(u), -q.dot(up)]; }) };
 }
 
-const roof = (sk: TowerSkin): Draw => (k, _L, { open }) => {
-  const { m } = k;
+/** The cap both small Towers wear; `rear` gives the two ways out for cables as [from, to] and their top edge, `sheet` the roof's pattern. */
+export const cap = (sk: TowerSkin, rear: { x: [Pt, Pt]; y: number }, sheet: Pattern): Draw => (k, _L, { open }) => {
+  const { m, W, D } = k;
   if (open) return;
   const T = 2.5;
   // The cap leans in a little on every side, and slopes back at the front.
@@ -48,15 +50,15 @@ const roof = (sk: TowerSkin): Draw => (k, _L, { open }) => {
     k.plate(q.f, q.pts, -1.6, 0, m.shell);
   }
   // Two ways out for the cables at the back.
-  const hole = (a: number, b: number): Pt[] => [[b, CAP], [b, 26], [b - 4, 22.6], [a + 4, 22.6], [a, 26], [a, CAP]];
-  k.plate('back', [[T, 0], [W - T, 0], [W, CAP], ...hole(157, 245), ...hole(52.7, 139), [0, CAP]], -T - 0.5, -T + 1, m.shell);
-  k.mesh('back', [50, 20, 248, CAP], -14, { k: 'round', p: 5, open: 0.5 }, [], 0, m.dark);
-  // A sunken sheet with round holes for a roof.
+  const hole = ([a, b]: Pt): Pt[] => [[b, CAP], [b, rear.y + 3.4], [b - 4, rear.y], [a + 4, rear.y], [a, rear.y + 3.4], [a, CAP]];
+  k.plate('back', [[T, 0], [W - T, 0], [W, CAP], ...hole(rear.x[1]), ...hole(rear.x[0]), [0, CAP]], -T - 0.5, -T + 1, m.shell);
+  k.mesh('back', [rear.x[0][0] - 3, 20, rear.x[1][1] + 3, CAP], -14, { k: 'round', p: 5, open: 0.5 }, [], 0, m.dark);
+  // A sunken sheet for a roof.
   const [a, b, c, d]: Rect = [T, T, D - 19.5, W - T];
   const n = 11;
   k.plate('top', [a, b, c, d], -1.6, 0, m.shell, [{ r: [a + n, b + n, c - n, d - n], rad: 2 }]);
   k.plate('top', [a + n - 1, b + n - 1, c - n + 1, d - n + 1], -2.4, -1.2, m.shell, [{ r: [a + n + 5, b + n + 5, c - n - 5, d - n - 5] }]);
-  k.mesh('top', [a + n + 4, b + n + 4, c - n - 4, d - n - 4], -1.8, { k: 'round', p: 7.6, open: 0.56 });
+  k.mesh('top', [a + n + 4, b + n + 4, c - n - 4, d - n - 4], -1.8, sheet);
   // Lamps, power, reset, the two sound sockets, two USB and a USB-C at the left end of the slope.
   const { f } = front;
   const s = (v: number) => (v / 33.5) * front.pts[2]![1];
@@ -232,7 +234,7 @@ const tower = (sk: TowerSkin): CaseStyle => ({
     outline: [[D - TRAY, W - 104], [D - SLOTS, W - 104], [D - SLOTS, W - 25], [D - TRAY, W - 25]],
   },
   front: frontPanel(sk),
-  top: roof(sk),
+  top: cap(sk, { x: [[52.7, 139], [157, 245]], y: 22.6 }, { k: 'round', p: 7.6, open: 0.56 }),
   bottom: under(sk),
   sides: walls(sk),
   inside: insides(sk),
