@@ -9,6 +9,7 @@ import type { CaseLookId } from './caseLookList';
 import { A4_H2O_TRAY } from './caseA4H2O';
 import { ERA2_TRAY } from './caseEra2';
 import { RIDGE_TRAY } from './caseRidge';
+import { Q58_TRAY } from './caseQ58';
 import { TERRA_TRAY } from './caseTerra';
 import { AIR_5400_TRAY } from './caseAir5400';
 import { FRAME_5000D_TRAY } from './caseFrame5000d';
@@ -1246,6 +1247,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   terra: TERRA_TRAY,
   'era-2': ERA2_TRAY,
   ridge: RIDGE_TRAY,
+  q58: Q58_TRAY,
   'o11-vision-m': VISION_M_TRAY,
   'o11-vision-m-digital': VISION_M_TRAY,
   torrent: TORRENT_TRAY(),

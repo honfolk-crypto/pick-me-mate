@@ -58214,5 +58214,269 @@
    "ft": 20,
    "rx": 18.5
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-q58",
+  "name": "Q58 PCIe 4.0 Black",
+  "brand": "Lian Li",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "Q58X4",
+  "makerUrl": "https://lian-li.com/product/q58/",
+  "specs": {
+   "D": 342,
+   "W": 170,
+   "H": 270,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 320,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 320,
+     "th": 60,
+     "riser": 1,
+     "def": 1,
+     "y": 34.5,
+     "z": 72
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 67,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard",
+    "at": "front-up",
+    "turn": 1,
+    "x": 198,
+    "y": 37,
+    "z": 156
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.9,
+    "y": 26.8
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 238,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 85
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 182,
+     "y": 14,
+     "w": 120,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 85
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "none",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser. A cheaper version comes with a PCIe 3.0 riser.",
+    "It also takes an ATX power supply up to 160 mm long, which leaves room for one fan or a 120 mm radiator at the top. This list offers the SFX layout only.",
+    "The top takes a radiator up to 315 mm long, or 325 mm without the drive holder behind the front.",
+    "270 mm tall on its feet. Lian Li gives 250 mm for the body."
+   ],
+   "src": [
+    "Lian Li product page and manual",
+    "https://lian-li.com/product/q58/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#3a3b40"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos and manual drawings"
+   },
+   "tz": 83.6,
+   "ft": 20,
+   "rx": 1.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-q58-white",
+  "name": "Q58 PCIe 4.0 White",
+  "brand": "Lian Li",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "Q58W4",
+  "makerUrl": "https://lian-li.com/product/q58/",
+  "specs": {
+   "D": 342,
+   "W": 170,
+   "H": 270,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 320,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 320,
+     "th": 60,
+     "riser": 1,
+     "def": 1,
+     "y": 34.5,
+     "z": 72
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 67,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard",
+    "at": "front-up",
+    "turn": 1,
+    "x": 198,
+    "y": 37,
+    "z": 156
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.9,
+    "y": 26.8
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 238,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 85
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 182,
+     "y": 14,
+     "w": 120,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 85
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "none",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser. A cheaper version comes with a PCIe 3.0 riser.",
+    "It also takes an ATX power supply up to 160 mm long, which leaves room for one fan or a 120 mm radiator at the top. This list offers the SFX layout only.",
+    "The top takes a radiator up to 315 mm long, or 325 mm without the drive holder behind the front.",
+    "270 mm tall on its feet. Lian Li gives 250 mm for the body."
+   ],
+   "src": [
+    "Lian Li product page and manual",
+    "https://lian-li.com/product/q58/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eceef0"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos and manual drawings"
+   },
+   "tz": 83.6,
+   "ft": 20,
+   "rx": 1.5
+  }
  }
 ]

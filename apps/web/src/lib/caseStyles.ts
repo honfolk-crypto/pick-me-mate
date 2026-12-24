@@ -15,6 +15,7 @@ import { MAKERS } from './caseMakers';
 import { A4_H2O } from './caseA4H2O';
 import { ERA2 } from './caseEra2';
 import { RIDGE } from './caseRidge';
+import { Q58 } from './caseQ58';
 import { TERRA } from './caseTerra';
 import { VISION_M, VISION_M_DIGITAL } from './caseVisionM';
 import { INF } from './caseLancool217Inf';
@@ -517,6 +518,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   terra: TERRA,
   'era-2': ERA2,
   ridge: RIDGE,
+  q58: Q58,
   'o11-vision-m': VISION_M,
   'o11-vision-m-digital': VISION_M_DIGITAL,
   'retro-360': RETRO_360,
