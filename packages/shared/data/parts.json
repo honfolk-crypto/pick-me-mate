@@ -74606,7 +74606,355 @@
      "glass"
     ],
     "tp": "mesh",
+    "fans": "White",
     "ref": "scale drawings in the maker's manual and its straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-c3-argb",
+  "name": "C3 ARGB Black",
+  "brand": "Antec",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "C3-ARGB",
+  "makerUrl": "https://www.antec.com/product/case/c3",
+  "specs": {
+   "D": 470,
+   "W": 210,
+   "H": 485,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 195,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19,
+    "y": 59.2
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 298.5,
+     "y": 61.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "on": 9
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 45,
+     "y": 8.5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 124
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 19,
+     "y": 61.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.6
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (in place of the drive cage)",
+     "ax": "h",
+     "x": 291,
+     "y": 437,
+     "w": 120,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 105.5
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "rx": 16.5,
+   "tz": 26,
+   "ft": 21,
+   "sh": 364,
+   "sx": 280,
+   "inc": "4 × 120 mm ARGB PWM (three at the side, with reversed blades, and one at the rear)",
+   "notes": [
+    "The drive cage at the front of the floor comes out to fit a 120 mm fan there.",
+    "PSU up to 195 mm long including its cables."
+   ],
+   "src": [
+    "Antec product page and manual",
+    "https://www.antec.com/product/case/c3"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1b1c1f"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "line drawings in the maker's manual and its straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-c3-argb-white",
+  "name": "C3 ARGB White",
+  "brand": "Antec",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "C3-ARGB-W",
+  "makerUrl": "https://www.antec.com/product/case/c3-white",
+  "specs": {
+   "D": 470,
+   "W": 210,
+   "H": 485,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 195,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19,
+    "y": 59.2
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 298.5,
+     "y": 61.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "on": 9
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 45,
+     "y": 8.5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 124
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 19,
+     "y": 61.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.6
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (in place of the drive cage)",
+     "ax": "h",
+     "x": 291,
+     "y": 437,
+     "w": 120,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 105.5
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "rx": 16.5,
+   "tz": 26,
+   "ft": 21,
+   "sh": 364,
+   "sx": 280,
+   "inc": "4 × 120 mm ARGB PWM (three at the side, with reversed blades, and one at the rear)",
+   "notes": [
+    "The drive cage at the front of the floor comes out to fit a 120 mm fan there.",
+    "PSU up to 195 mm long including its cables."
+   ],
+   "src": [
+    "Antec product page and manual",
+    "https://www.antec.com/product/case/c3"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eceef0"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "fans": "White",
+    "ref": "line drawings in the maker's manual and its straight-on pictures"
    }
   }
  }
