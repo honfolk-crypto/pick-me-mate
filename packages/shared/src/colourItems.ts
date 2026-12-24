@@ -198,6 +198,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-asus-proart-pa401-wood': { c: ['Black', 'Beige'] },
   'case-asus-proart-pa602-wood': { c: ['Modern Black', 'Retro Brown'] },
   'case-msi-mag-pano-130r-pz': { c: ['Black', 'White'] },
+  'case-msi-mag-pano-110r-pz': { c: ['Black', 'White'] },
   'case-antec-p20c': { c: ['Black', 'White'] },
   'case-antec-flux': { c: ['Black', 'White'] },
   'case-antec-flux-pro': { c: ['Black', 'White'] },
