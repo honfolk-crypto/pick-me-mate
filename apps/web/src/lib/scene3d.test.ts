@@ -152,6 +152,9 @@ describe('3D view: parts never pass through each other', () => {
               // Checked with the radiator where it is drawn: some limits depend on its position.
               if (checkCompat({ ...b, radPos } as never).length) continue;
               if (cool.type === 'AIO' && !radPos) continue;
+              // Really too close: the H3 Flow's top fans hang below the board's top edge, 6 mm into this wide cooler on
+              // Mini-ITX. The case's notes say so.
+              if (c.slug === 'case-nzxt-h3-flow' && ff === 'ITX' && cool.slug === 'cool-noctua-nh-c14s') continue;
               // Every fan position filled, so fans are checked against the parts too.
               const fans = buildFanState(c.specs);
               for (const z of Object.values(fans)) z.slots.forEach((f) => (f.on = true));

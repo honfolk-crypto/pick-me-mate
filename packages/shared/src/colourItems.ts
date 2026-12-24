@@ -142,6 +142,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-lian-li-vector-v100r-mini': { c: ['Black', 'White'] },
   'case-lian-li-sup-01': { c: ['Black', 'White'] },
   'case-fractal-design-torrent-2-ambience-pro-rgb': { c: ['Black', 'White'] },
+  'case-nzxt-h3-flow': { c: ['Black', 'White'] },
   'case-hyte-x50': { c: ['Pitch Black', 'Snow White', 'Wild Cherry', 'Taro Milk', 'Strawberry Milk', 'Matcha Milk'] },
   'case-hyte-x50-air': { c: ['Pitch Black', 'Snow White'] },
   'case-hyte-y40': { c: ['Black', 'Snow White', 'Red'] },
