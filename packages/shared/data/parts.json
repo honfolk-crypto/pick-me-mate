@@ -55590,7 +55590,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 14,
-     "y": 77.3,
+     "y": 72.9,
      "w": 25,
      "from": "t",
      "inw": [
@@ -55608,13 +55608,13 @@
      },
      "at": {
       "120": [
-       87.3
+       82.9
       ],
       "140": [
-       77.3
+       72.9
       ]
      },
-     "cz": 166.6
+     "cz": 168.9
     },
     {
      "id": "bottom",
@@ -55852,7 +55852,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 14,
-     "y": 77.3,
+     "y": 72.9,
      "w": 25,
      "from": "t",
      "inw": [
@@ -55870,13 +55870,13 @@
      },
      "at": {
       "120": [
-       87.3
+       82.9
       ],
       "140": [
-       77.3
+       72.9
       ]
      },
-     "cz": 166.6
+     "cz": 168.9
     },
     {
      "id": "bottom",
@@ -56115,7 +56115,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 14,
-     "y": 77.3,
+     "y": 72.9,
      "w": 25,
      "from": "t",
      "inw": [
@@ -56133,13 +56133,13 @@
      },
      "at": {
       "120": [
-       87.3
+       82.9
       ],
       "140": [
-       77.3
+       72.9
       ]
      },
-     "cz": 166.6
+     "cz": 168.9
     },
     {
      "id": "bottom",
@@ -56379,7 +56379,7 @@
      "label": "Rear",
      "ax": "v",
      "x": 14,
-     "y": 77.3,
+     "y": 72.9,
      "w": 25,
      "from": "t",
      "inw": [
@@ -56397,13 +56397,13 @@
      },
      "at": {
       "120": [
-       87.3
+       82.9
       ],
       "140": [
-       77.3
+       72.9
       ]
      },
-     "cz": 166.6
+     "cz": 168.9
     },
     {
      "id": "bottom",
@@ -68700,6 +68700,1347 @@
    "ft": 37,
    "tz": 85.5,
    "rx": 4
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-frame-5000d-wood-rs",
+  "name": "FRAME 5000D WOOD RS Black/Walnut",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011353-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011353-ww/frame-5000d-wood-rs-modular-mid-tower-pc-case-black-walnut-cc-9011353-ww",
+  "specs": {
+   "D": 556,
+   "W": 250,
+   "H": 542,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 425,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17.6,
+    "y": 74
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 498,
+     "y": 41,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       71,
+       191,
+       311
+      ],
+      "140": [
+       41,
+       181,
+       321
+      ],
+      "200": [
+       51,
+       251
+      ]
+     },
+     "cz": 125
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 51,
+     "y": 13,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 168.8,
+     "cz140": 159
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 72.9,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       82.9
+      ],
+      "140": [
+       72.9
+      ]
+     },
+     "cz": 168.9
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 42,
+     "y": 375,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 160.5
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 266,
+     "y": 484,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 120
+    },
+    {
+     "id": "sidepanel",
+     "label": "Side (behind the motherboard tray)",
+     "ax": "fv",
+     "x": 356,
+     "y": 41,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       71,
+       191,
+       311
+      ],
+      "140": [
+       41,
+       181,
+       321
+      ]
+     },
+     "back": 1
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × RS200 (front), 1 × RS140 (rear)",
+   "notes": [
+    "GPU up to 450 mm without front fans, 425 mm with them (the limit used here).",
+    "E-ATX boards up to 277 mm wide. Takes rear-connector (BTF, Project Zero, Stealth) motherboards."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011354-ww/frame-5000d-wood-rs-modular-mid-tower-pc-case-white-oak-cc-9011354-ww"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot bracket rotates, up to 3-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black/Walnut",
+      "#1a1d24",
+      "#a06c46"
+     ]
+    ],
+    "fr": "wood",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures and guide drawings"
+   },
+   "tz": 43,
+   "ft": 31,
+   "sh": 400,
+   "sx": 287,
+   "rx": 12
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-frame-5000d-wood-rs-white-oak",
+  "name": "FRAME 5000D WOOD RS White/Oak",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011354-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011354-ww/frame-5000d-wood-rs-modular-mid-tower-pc-case-white-oak-cc-9011354-ww",
+  "specs": {
+   "D": 556,
+   "W": 250,
+   "H": 542,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 425,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17.6,
+    "y": 74
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 498,
+     "y": 41,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       71,
+       191,
+       311
+      ],
+      "140": [
+       41,
+       181,
+       321
+      ],
+      "200": [
+       51,
+       251
+      ]
+     },
+     "cz": 125
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 51,
+     "y": 13,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 168.8,
+     "cz140": 159
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 72.9,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       82.9
+      ],
+      "140": [
+       72.9
+      ]
+     },
+     "cz": 168.9
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 42,
+     "y": 375,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 160.5
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 266,
+     "y": 484,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 120
+    },
+    {
+     "id": "sidepanel",
+     "label": "Side (behind the motherboard tray)",
+     "ax": "fv",
+     "x": 356,
+     "y": 41,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       71,
+       191,
+       311
+      ],
+      "140": [
+       41,
+       181,
+       321
+      ]
+     },
+     "back": 1
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × RS200 (front), 1 × RS140 (rear)",
+   "notes": [
+    "GPU up to 450 mm without front fans, 425 mm with them (the limit used here).",
+    "E-ATX boards up to 277 mm wide. Takes rear-connector (BTF, Project Zero, Stealth) motherboards."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011354-ww/frame-5000d-wood-rs-modular-mid-tower-pc-case-white-oak-cc-9011354-ww"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot bracket rotates, up to 3-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "White/Oak",
+      "#e7e9ee",
+      "#dba46c"
+     ]
+    ],
+    "fr": "wood",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures and guide drawings",
+    "fans": "White"
+   },
+   "tz": 43,
+   "ft": 31,
+   "sh": 400,
+   "sx": 287,
+   "rx": 12
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-frame-5000d-workstation",
+  "name": "FRAME 5000D WORKSTATION Black",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011330-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011330-ww/frame-5000d-workstation-modular-mid-tower-pc-case-cc-9011330-ww",
+  "specs": {
+   "D": 556,
+   "W": 250,
+   "H": 542,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 425,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "bottom rear, with no shroud over it"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17.6,
+    "y": 74
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 498,
+     "y": 41,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       71,
+       191,
+       311
+      ],
+      "140": [
+       41,
+       181,
+       321
+      ],
+      "200": [
+       51,
+       251
+      ]
+     },
+     "cz": 125
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 51,
+     "y": 13,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 168.8,
+     "cz140": 159
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 72.9,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       82.9
+      ],
+      "140": [
+       72.9
+      ]
+     },
+     "cz": 168.9
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 266,
+     "y": 484,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 120
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 200 mm (front), 1 × 140 mm (rear)",
+   "notes": [
+    "GPU up to 450 mm without front fans, 425 mm with them (the limit used here).",
+    "Steel panels on both sides, with sound dampening. Nine card slots, for more than one graphics card.",
+    "E-ATX, SSI-CEB and SSI-EEB boards. Takes rear-connector (BTF, Project Zero, Stealth) motherboards."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011330-ww/frame-5000d-workstation-modular-mid-tower-pc-case-cc-9011330-ww"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot bracket rotates, up to 3-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "tz": 43,
+   "ft": 31,
+   "rx": 12
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-frame-5000d-workstation-white",
+  "name": "FRAME 5000D WORKSTATION White",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011331-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011331-ww/frame-5000d-workstation-modular-mid-tower-pc-case-white-cc-9011331-ww",
+  "specs": {
+   "D": 556,
+   "W": 250,
+   "H": 542,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 425,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "bottom rear, with no shroud over it"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17.6,
+    "y": 74
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 498,
+     "y": 41,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       71,
+       191,
+       311
+      ],
+      "140": [
+       41,
+       181,
+       321
+      ],
+      "200": [
+       51,
+       251
+      ]
+     },
+     "cz": 125
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 51,
+     "y": 13,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 168.8,
+     "cz140": 159
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 72.9,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       82.9
+      ],
+      "140": [
+       72.9
+      ]
+     },
+     "cz": 168.9
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 266,
+     "y": 484,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 120
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 200 mm (front), 1 × 140 mm (rear)",
+   "notes": [
+    "GPU up to 450 mm without front fans, 425 mm with them (the limit used here).",
+    "Steel panels on both sides, with sound dampening. Nine card slots, for more than one graphics card.",
+    "E-ATX, SSI-CEB and SSI-EEB boards. Takes rear-connector (BTF, Project Zero, Stealth) motherboards."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011330-ww/frame-5000d-workstation-modular-mid-tower-pc-case-cc-9011330-ww"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot bracket rotates, up to 3-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "tz": 43,
+   "ft": 31,
+   "rx": 12
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-frame-4500x-lx-r",
+  "name": "FRAME 4500X LX-R RGB Black",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011316-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011316-ww/frame-4500x-lx-r-rgb-icue-link-panoramic-glass-mid-tower-pc-case-cc-9011316-ww",
+  "specs": {
+   "D": 478,
+   "W": 246,
+   "H": 499,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 15,
+    "y": 59.5
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 312,
+     "y": 73.3,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 20,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 165
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       70
+      ],
+      "140": [
+       60
+      ]
+     },
+     "cz": 168
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 25,
+     "y": 346,
+     "w": 245,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 310,
+     "y": 443,
+     "w": 122,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 131
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × LX120-R RGB (side)",
+   "notes": [
+    "E-ATX boards up to 277 mm wide. Takes rear-connector (BTF, Project Zero, Stealth) motherboards.",
+    "Comes with an iCUE LINK hub for its fans."
+   ],
+   "src": [
+    "Corsair build guide and specs",
+    "https://www.corsair.com/ca/en/explorer/diy-builder/cases/frame-4500x-mid-tower-case/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot bracket rotates, up to 3-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker build guide drawings and product photos"
+   },
+   "ft": 28.5,
+   "sh": 372,
+   "sx": 284,
+   "tz": 45
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-frame-4500x-lx-r-white",
+  "name": "FRAME 4500X LX-R RGB White",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011317-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011317-ww/frame-4500x-lx-r-rgb-icue-link-panoramic-glass-mid-tower-pc-case-white-cc-9011317-ww",
+  "specs": {
+   "D": 478,
+   "W": 246,
+   "H": 499,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 15,
+    "y": 59.5
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 312,
+     "y": 73.3,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 20,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 165
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       70
+      ],
+      "140": [
+       60
+      ]
+     },
+     "cz": 168
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 25,
+     "y": 346,
+     "w": 245,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 310,
+     "y": 443,
+     "w": 122,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 131
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × LX120-R RGB (side)",
+   "notes": [
+    "E-ATX boards up to 277 mm wide. Takes rear-connector (BTF, Project Zero, Stealth) motherboards.",
+    "Comes with an iCUE LINK hub for its fans."
+   ],
+   "src": [
+    "Corsair build guide and specs",
+    "https://www.corsair.com/ca/en/explorer/diy-builder/cases/frame-4500x-mid-tower-case/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot bracket rotates, up to 3-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker build guide drawings and product photos",
+    "fans": "White"
+   },
+   "ft": 28.5,
+   "sh": 372,
+   "sx": 284,
+   "tz": 45
   }
  }
 ]

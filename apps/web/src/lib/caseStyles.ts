@@ -35,7 +35,7 @@ import { RETRO_260, RETRO_360 } from './caseRetro';
 import { XT_VIEW } from './caseXtView';
 import { FRAME_4500X } from './caseFrame4500x';
 import { AIR_5400 } from './caseAir5400';
-import { FRAME_5000D } from './caseFrame5000d';
+import { FRAME_5000D, FRAME_5000D_WOOD, FRAME_5000D_WORKSTATION } from './caseFrame5000d';
 import { HYTE_X50 } from './caseHyteX50';
 import { TORRENT_1, TORRENT_1_RGB } from './caseTorrent';
 import { TORRENT_COMPACT, TORRENT_COMPACT_RGB } from './caseTorrentCompact';
@@ -501,6 +501,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   ...HYTE_X50,
   ...FRAME_4500X,
   'frame-5000d': FRAME_5000D,
+  'frame-5000d-wood': FRAME_5000D_WOOD,
+  'frame-5000d-workstation': FRAME_5000D_WORKSTATION,
   'air-5400': AIR_5400,
   ...XT_VIEW,
   'h3-flow': H3_FLOW,

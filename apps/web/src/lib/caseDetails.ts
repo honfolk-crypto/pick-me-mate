@@ -1260,6 +1260,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   },
   // Read from the true drawing of the far side in Corsair's build guide (0.58 mm a pixel); its photo of the glass side puts the board screws within 1 mm of it.
   'frame-5000d': FRAME_5000D_TRAY,
+  'frame-5000d-wood': FRAME_5000D_TRAY,
+  'frame-5000d-workstation': FRAME_5000D_TRAY,
   // Read from the true drawing of the glass side in Corsair's guide; its photo of that side agrees within 1 mm.
   'air-5400': AIR_5400_TRAY,
   // Read from the true drawings of both sides in NZXT's manual, whose board screws fit within 0.5 mm.
