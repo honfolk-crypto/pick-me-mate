@@ -136,20 +136,23 @@ export function panelScreen(k: CaseKit, f: Face, r: Rect, depth: number) {
 /** Which of a digit's seven bars are lit: top, upper right, lower right, bottom, lower left, upper left, middle. */
 const BARS = ['1111110', '0110000', '1101101', '1111001', '0110011', '1011011', '1011111', '1110000', '1111111', '1111011'];
 
+/** A number of seven bars, q tall, with the bars that are off faintly there. */
+function segments(g: CanvasRenderingContext2D, x: number, y: number, q: number, n: number | null, lit: string, off: string) {
+  const [l, t] = [q * 0.52, q * 0.11];
+  const bars: Rect[] = [[t, 0, l - t, t], [l - t, t, l, q / 2 - t / 2], [l - t, q / 2 + t / 2, l, q - t], [t, q - t, l - t, q], [0, q / 2 + t / 2, t, q - t], [0, t, t, q / 2 - t / 2], [t, q / 2 - t / 2, l - t, q / 2 + t / 2]];
+  bars.forEach(([a, b, c, d], i) => {
+    g.fillStyle = n !== null && BARS[n]![i] === '1' ? lit : off;
+    g.fillRect(x + a + 1, y + b + 1, c - a - 2, d - b - 2);
+  });
+}
+
 /** DeepCool's small readout: the processor's and graphics card's temperature in seven-bar digits, under a row of ten for load. */
 export function tempScreen(k: CaseKit, f: Face, r: Rect, depth: number) {
   screen(k, f, r, depth, (g, w, h) => {
     g.fillStyle = '#050607';
     g.fillRect(0, 0, w, h);
     const [lit, off] = ['#f4f7fa', '#15181b'];
-    const digit = (x: number, y: number, q: number, n: number | null) => {
-      const [l, t] = [q * 0.52, q * 0.11];
-      const bars: Rect[] = [[t, 0, l - t, t], [l - t, t, l, q / 2 - t / 2], [l - t, q / 2 + t / 2, l, q - t], [t, q - t, l - t, q], [0, q / 2 + t / 2, t, q - t], [0, t, t, q / 2 - t / 2], [t, q / 2 - t / 2, l - t, q / 2 + t / 2]];
-      bars.forEach(([a, b, c, d], i) => {
-        g.fillStyle = n !== null && BARS[n]![i] === '1' ? lit : off;
-        g.fillRect(x + a + 1, y + b + 1, c - a - 2, d - b - 2);
-      });
-    };
+    const digit = (x: number, y: number, q: number, n: number | null) => segments(g, x, y, q, n, lit, off);
     const side = (x: number, name: string, temp: number, load: number) => {
       const s = w * 0.42;
       g.textBaseline = 'top';
@@ -170,5 +173,31 @@ export function tempScreen(k: CaseKit, f: Face, r: Rect, depth: number) {
     };
     side(w * 0.03, 'CPU', 42, 3);
     side(w * 0.55, 'GPU', 51, 4);
+  });
+}
+
+/** The CH270 Digital's strip in the base, 170 mm wide: the processor's temperature, power, load and speed. */
+export function loadScreen(k: CaseKit, f: Face, r: Rect, depth: number, white: boolean) {
+  screen(k, f, r, depth, (g, w, h) => {
+    g.fillStyle = white ? '#c9cbcd' : '#131417';
+    g.fillRect(0, 0, w, h);
+    const [lit, off] = ['#ffffff', white ? '#c0c2c5' : '#17191c'];
+    g.textBaseline = 'top';
+    g.fillStyle = lit;
+    g.font = `700 27px ${FONT}`;
+    g.fillText('CPU', 40, 62);
+    // Each reading: its name, its number from the right in so many places, and its unit [mm from the strip's left end].
+    for (const [name, x, places, value, unit] of [['TEMP', 15.4, 3, '42', '°C'], ['POWER', 50.8, 4, '95', 'W'], ['USAGE', 94.8, 3, '18', '%'], ['FREQ', 130.6, 4, '4700', 'MHz']] as const) {
+      g.fillStyle = lit;
+      g.font = `600 20px ${FONT}`;
+      g.fillText(name, x * 10, 46);
+      for (let i = 0; i < places; i++) {
+        const c = value.padStart(places)[i]!;
+        segments(g, x * 10 + i * 83, 88, 104, c === ' ' ? null : Number(c), lit, off);
+      }
+      g.fillStyle = lit;
+      g.font = `700 27px ${FONT}`;
+      g.fillText(unit, x * 10 + places * 83 + 2, 166);
+    }
   });
 }

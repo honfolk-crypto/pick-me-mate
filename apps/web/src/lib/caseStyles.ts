@@ -37,6 +37,7 @@ import { FRAME_4500X } from './caseFrame4500x';
 import { AIR_5400 } from './caseAir5400';
 import { CORSAIR_2000D } from './case2000d';
 import { DEEPCOOL_CC360 } from './caseCc360';
+import { DEEPCOOL_CH270_DIGITAL } from './caseCh270';
 import { DEEPCOOL_CH360_DIGITAL } from './caseCh360';
 import { DEEPCOOL_CG530 } from './caseCg530';
 import { DEEPCOOL_CG580, DEEPCOOL_CG580_MESH } from './caseCg580';
@@ -511,6 +512,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   '2000d-airflow': CORSAIR_2000D,
   cc360: DEEPCOOL_CC360,
   cg530: DEEPCOOL_CG530,
+  'ch270-digital': DEEPCOOL_CH270_DIGITAL,
   'ch360-digital': DEEPCOOL_CH360_DIGITAL,
   cg580: DEEPCOOL_CG580,
   'cg580-mesh': DEEPCOOL_CG580_MESH,

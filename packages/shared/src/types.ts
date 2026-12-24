@@ -303,7 +303,7 @@ export interface CaseSpecs {
     y?: number;
     /**
      * Its middle, mm from the far side panel: for 'top', where it isn't the main chamber's middle (Torrent 2), or in a
-     * rear chamber, where it isn't that chamber's (AIR 5400). For 'edge', and 'front-up' with `x`: where its fan side stands.
+     * rear chamber, where it isn't that chamber's (AIR 5400). For 'edge', and 'front-up' with `x`: where its fan side stands (with `away`, the side towards the far panel: CH270).
      * For 'front-up' with `dn`: its side nearest the far panel, on a bracket at one fixed height (CH160).
      */
     z?: number;

@@ -197,6 +197,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-phanteks-evolv-x2': { c: ['Black', 'White'] },
   'case-deepcool-ch780': { c: ['Black', 'White'] },
   'case-deepcool-cc360-argb': { c: ['Black', 'White'] },
+  'case-deepcool-ch270-digital': { c: ['Black', 'White'] },
   'case-deepcool-ch360-digital': { c: ['Black', 'White'] },
   'case-deepcool-cg530-4f': { c: ['Black', 'White'] },
   'case-deepcool-cg580-4f-v2': { c: ['Black', 'White'] },

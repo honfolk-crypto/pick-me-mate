@@ -73911,5 +73911,301 @@
     "ref": "drawings in the maker's manual and its straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-ch270-digital",
+  "name": "CH270 Digital Black",
+  "brand": "DeepCool",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "R-CH270-BKNDM0-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml",
+  "specs": {
+   "D": 486,
+   "W": 225,
+   "H": 296,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 388,
+   "stand": {
+    "io": "bottom",
+    "up": "back"
+   },
+   "cc": 174,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 150,
+    "pos": "top, above the motherboard",
+    "at": "front-up",
+    "x": 318,
+    "y": 22,
+    "z": 7,
+    "away": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 68,
+    "y": 40.6
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 452,
+     "y": 32,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 155.6
+    },
+    {
+     "id": "side",
+     "label": "Back",
+     "ax": "h",
+     "x": 74,
+     "y": 15.6,
+     "w": 360,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       74,
+       214
+      ]
+     },
+     "cz": 156,
+     "cz140": 146
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 57,
+     "y": 69,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 150.5
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "rx": 64,
+   "tz": 31.4,
+   "ft": 1,
+   "inc": "None",
+   "notes": [
+    "The motherboard stands on its end with its ports underneath, and the graphics card stands upright at the front; the cables leave at the back.",
+    "Graphics cards up to 413 mm without fans at the top.",
+    "The power supply's bracket has places every 15 mm: with 140 mm fans at the back it has to sit further forward than drawn. A 360 mm radiator at the back leaves no room for the fan at the bottom.",
+    "A readout in the base shows the processor's or graphics card's temperature, power, load and speed; it plugs into a USB 2.0 header."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1c1d20"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-ch270-digital-white",
+  "name": "CH270 Digital White",
+  "brand": "DeepCool",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "R-CH270-WHNDM0-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CH270-Digital-WH-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20033.shtml",
+  "specs": {
+   "D": 486,
+   "W": 225,
+   "H": 296,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 388,
+   "stand": {
+    "io": "bottom",
+    "up": "back"
+   },
+   "cc": 174,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 150,
+    "pos": "top, above the motherboard",
+    "at": "front-up",
+    "x": 318,
+    "y": 22,
+    "z": 7,
+    "away": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 68,
+    "y": 40.6
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 452,
+     "y": 32,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 155.6
+    },
+    {
+     "id": "side",
+     "label": "Back",
+     "ax": "h",
+     "x": 74,
+     "y": 15.6,
+     "w": 360,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       74,
+       214
+      ]
+     },
+     "cz": 156,
+     "cz140": 146
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 57,
+     "y": 69,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 150.5
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "rx": 64,
+   "tz": 31.4,
+   "ft": 1,
+   "inc": "None",
+   "notes": [
+    "The motherboard stands on its end with its ports underneath, and the graphics card stands upright at the front; the cables leave at the back.",
+    "Graphics cards up to 413 mm without fans at the top.",
+    "The power supply's bracket has places every 15 mm: with 140 mm fans at the back it has to sit further forward than drawn. A 360 mm radiator at the back leaves no room for the fan at the bottom.",
+    "A readout in the base shows the processor's or graphics card's temperature, power, load and speed; it plugs into a USB 2.0 header."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eceef0"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures"
+   }
+  }
  }
 ]

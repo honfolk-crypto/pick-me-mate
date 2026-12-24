@@ -688,7 +688,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     } else if (C.psu.at === 'front-up' && C.psu.x !== undefined) {
       // Flat against the tray beside the board, its fan facing the side panel (NR200P).
       const [y, z] = [C.psu.y ?? PSU_UP_Y, C.psu.z ?? trayZ + 2 + (atx ? 86 : 64)];
-      if (C.psu.away) placePsu([0, -1, 0], [0, 0, 1], P(C.psu.x + (atx ? 150 : 125), y, trayZ + 2));
+      if (C.psu.away) placePsu([0, -1, 0], [0, 0, 1], P(C.psu.x + (atx ? 150 : 125), y, C.psu.z ?? trayZ + 2));
       else if (C.psu.turn) placePsu([0, 1, 0], [0, 0, -1], P(C.psu.x + (atx ? 150 : 125), y + C.psu.len, z));
       else placePsu([0, -1, 0], [0, 0, -1], P(C.psu.x, y, z));
     } else if (C.psu.at === 'front-up') {
