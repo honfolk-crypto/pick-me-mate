@@ -189,6 +189,8 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-deepcool-ch510': { c: ['Black', 'White'] },
   'case-antec-c3-argb': { c: ['Black', 'White'] },
   'case-antec-c7-argb': { c: ['Black', 'White'] },
+  'case-asus-a21': { c: ['Black', 'White'] },
+  'case-asus-a21-plus': { c: ['Black', 'White'] },
   'case-asus-prime-ap202': { c: ['Black', 'White'] },
   'case-asus-prime-ap303': { c: ['Black', 'White'] },
   'case-asus-proart-pa401-wood': { c: ['Black', 'Beige'] },

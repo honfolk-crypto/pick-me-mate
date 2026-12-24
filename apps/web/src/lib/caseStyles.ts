@@ -40,6 +40,7 @@ import { DEEPCOOL_CC360 } from './caseCc360';
 import { DEEPCOOL_CH270_DIGITAL } from './caseCh270';
 import { ANTEC_C3 } from './caseC3';
 import { ANTEC_C7 } from './caseC7';
+import { ASUS_A21 } from './caseA21';
 import { PRIME_AP202 } from './caseAp202';
 import { PRIME_AP303 } from './caseAp303';
 import { PROART_PA401 } from './casePa401';
@@ -2693,6 +2694,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
 
   c3: ANTEC_C3,
   c7: ANTEC_C7,
+  a21: ASUS_A21,
   ap202: PRIME_AP202,
   ap303: PRIME_AP303,
   pa401: PROART_PA401,

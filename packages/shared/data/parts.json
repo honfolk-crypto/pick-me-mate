@@ -76449,6 +76449,593 @@
  },
  {
   "category": "case",
+  "slug": "case-asus-a21",
+  "name": "A21 Black",
+  "brand": "ASUS",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-case/",
+  "specs": {
+   "D": 465,
+   "W": 220,
+   "H": 453,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 111
+   },
+   "lay": "std",
+   "bd": {
+    "x": 15.5,
+    "y": 72.2
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 427.5,
+     "y": 51.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 110
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 19,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 118
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 82.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 148.3
+    }
+   ],
+   "sv": 1,
+   "rx": 2,
+   "tz": 32,
+   "ft": 23,
+   "sh": 333,
+   "sx": 352,
+   "stock": [],
+   "inc": "None",
+   "notes": [
+    "PSU up to 210 mm long.",
+    "ASUS lists the height as 430 mm, without the feet; 453 mm with them is measured from its pictures."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/asus/asus-a21-case/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1b1c1f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-a21-white",
+  "name": "A21 White",
+  "brand": "ASUS",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-case/",
+  "specs": {
+   "D": 465,
+   "W": 220,
+   "H": 453,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 111
+   },
+   "lay": "std",
+   "bd": {
+    "x": 15.5,
+    "y": 72.2
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 427.5,
+     "y": 51.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 110
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 19,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 118
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 82.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 148.3
+    }
+   ],
+   "sv": 1,
+   "rx": 2,
+   "tz": 32,
+   "ft": 23,
+   "sh": 333,
+   "sx": 352,
+   "stock": [],
+   "inc": "None",
+   "notes": [
+    "PSU up to 210 mm long.",
+    "ASUS lists the height as 430 mm, without the feet; 453 mm with them is measured from its pictures."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/asus/asus-a21-case/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e8eaeb"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-a21-plus",
+  "name": "A21 Plus Black",
+  "brand": "ASUS",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/",
+  "specs": {
+   "D": 465,
+   "W": 220,
+   "H": 453,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 111
+   },
+   "lay": "std",
+   "bd": {
+    "x": 15.5,
+    "y": 72.2
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 427.5,
+     "y": 51.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 110
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 19,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 118
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 82.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 148.3
+    }
+   ],
+   "sv": 1,
+   "rx": 2,
+   "tz": 32,
+   "ft": 23,
+   "sh": 333,
+   "sx": 352,
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "inc": "3 × 120 mm ARGB at the front and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "PSU up to 210 mm long.",
+    "ASUS lists the height as 430 mm, without the feet; 453 mm with them is measured from its pictures."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1b1c1f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-a21-plus-white",
+  "name": "A21 Plus White",
+  "brand": "ASUS",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/",
+  "specs": {
+   "D": 465,
+   "W": 220,
+   "H": 453,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 111
+   },
+   "lay": "std",
+   "bd": {
+    "x": 15.5,
+    "y": 72.2
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 427.5,
+     "y": 51.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 110
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 19,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 118
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 82.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 148.3
+    }
+   ],
+   "sv": 1,
+   "rx": 2,
+   "tz": 32,
+   "ft": 23,
+   "sh": 333,
+   "sx": 352,
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "inc": "3 × 120 mm ARGB at the front and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "PSU up to 210 mm long.",
+    "ASUS lists the height as 430 mm, without the feet; 453 mm with them is measured from its pictures."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e8eaeb"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
   "slug": "case-asus-prime-ap202",
   "name": "Prime AP202 ARGB Black",
   "brand": "ASUS",
@@ -76595,7 +77182,7 @@
      "rgb"
     ]
    ],
-   "sv": 0,
+   "sv": 1,
    "rx": 2,
    "tz": 34,
    "ft": 20,
@@ -76775,7 +77362,7 @@
      "rgb"
     ]
    ],
-   "sv": 0,
+   "sv": 1,
    "rx": 2,
    "tz": 34,
    "ft": 20,

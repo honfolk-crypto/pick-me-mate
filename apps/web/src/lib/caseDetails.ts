@@ -17,6 +17,7 @@ import { CC360_TRAY } from './caseCc360';
 import { CH270_TRAY } from './caseCh270';
 import { C3_TRAY } from './caseC3';
 import { C7_TRAY } from './caseC7';
+import { A21_TRAY } from './caseA21';
 import { AP202_TRAY } from './caseAp202';
 import { AP303_TRAY } from './caseAp303';
 import { PA401_TRAY } from './casePa401';
@@ -214,6 +215,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   },
   c3: C3_TRAY,
   c7: C7_TRAY,
+  a21: A21_TRAY,
   ap202: AP202_TRAY,
   ap303: AP303_TRAY,
   pa401: PA401_TRAY,
