@@ -189,6 +189,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-deepcool-ch510': { c: ['Black', 'White'] },
   'case-antec-c3-argb': { c: ['Black', 'White'] },
   'case-antec-c7-argb': { c: ['Black', 'White'] },
+  'case-asus-proart-pa602-wood': { c: ['Modern Black', 'Retro Brown'] },
   'case-antec-flux': { c: ['Black', 'White'] },
   'case-antec-flux-pro': { c: ['Black', 'White'] },
   'case-lian-li-o11-air-mini': { c: ['Black', 'White'] },

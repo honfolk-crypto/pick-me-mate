@@ -75326,5 +75326,499 @@
     "ref": "scale drawings in the maker's manual and its straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-proart-pa602",
+  "name": "ProArt PA602 Black",
+  "brand": "ASUS",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "90DC00J0-B08000",
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/proart/proart-pa602/",
+  "specs": {
+   "D": 593,
+   "W": 245,
+   "H": 560,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 440,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 190,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 123.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 36.5,
+    "y": 92.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 492,
+     "y": 102,
+     "w": 38,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "200": 2
+     },
+     "at": {
+      "200": [
+       102,
+       303
+      ]
+     },
+     "own": {
+      "200": {
+       "t": 38
+      }
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 45,
+     "y": 8,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 13,
+     "y": 84.3,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       94.8
+      ]
+     },
+     "cz": 166.6
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 11,
+   "tz": 39,
+   "ft": 41,
+   "sh": 418,
+   "sx": 480,
+   "inc": "2 × 200 mm (38 mm thick) at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "Takes one radiator, at the top, up to 420 mm.",
+    "E-ATX motherboards up to 305 × 277 mm fit.",
+    "PSU up to 190 mm long.",
+    "Wheels under the back: lift the front by its handles to roll it."
+   ],
+   "src": [
+    "ASUS product and support pages",
+    "https://www.asus.com/motherboards-components/cases/proart/proart-pa602/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26262a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures and support drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-proart-pa602-wood",
+  "name": "ProArt PA602 Wood Edition Modern Black",
+  "brand": "ASUS",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/proart/proart-pa602-wood-edition-modern-black-tempered-glass-panel/",
+  "specs": {
+   "D": 593,
+   "W": 245,
+   "H": 560,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 440,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 190,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 123.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 36.5,
+    "y": 92.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 492,
+     "y": 102,
+     "w": 38,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "200": 2
+     },
+     "at": {
+      "200": [
+       102,
+       303
+      ]
+     },
+     "own": {
+      "200": {
+       "t": 38
+      }
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 45,
+     "y": 8,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 13,
+     "y": 84.3,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       94.8
+      ]
+     },
+     "cz": 166.6
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 11,
+   "tz": 39,
+   "ft": 41,
+   "sh": 418,
+   "sx": 480,
+   "inc": "2 × 200 mm (38 mm thick) at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "Takes one radiator, at the top, up to 420 mm.",
+    "E-ATX motherboards up to 305 × 277 mm fit.",
+    "PSU up to 190 mm long.",
+    "Wheels under the back: lift the front by its handles to roll it."
+   ],
+   "src": [
+    "ASUS product and support pages",
+    "https://www.asus.com/motherboards-components/cases/proart/proart-pa602/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Modern Black",
+      "#1c1c1e",
+      "#5a3f30"
+     ]
+    ],
+    "fr": "wood",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures and support drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-proart-pa602-wood-retro-brown",
+  "name": "ProArt PA602 Wood Edition Retro Brown",
+  "brand": "ASUS",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/proart/proart-pa602-wood-edition-retro-brown-tempered-glass-panel/",
+  "specs": {
+   "D": 593,
+   "W": 245,
+   "H": 560,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 440,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 190,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 123.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 36.5,
+    "y": 92.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 492,
+     "y": 102,
+     "w": 38,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "200": 2
+     },
+     "at": {
+      "200": [
+       102,
+       303
+      ]
+     },
+     "own": {
+      "200": {
+       "t": 38
+      }
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 45,
+     "y": 8,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 13,
+     "y": 84.3,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       94.8
+      ]
+     },
+     "cz": 166.6
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 11,
+   "tz": 39,
+   "ft": 41,
+   "sh": 418,
+   "sx": 480,
+   "inc": "2 × 200 mm (38 mm thick) at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "Takes one radiator, at the top, up to 420 mm.",
+    "E-ATX motherboards up to 305 × 277 mm fit.",
+    "PSU up to 190 mm long.",
+    "Wheels under the back: lift the front by its handles to roll it."
+   ],
+   "src": [
+    "ASUS product and support pages",
+    "https://www.asus.com/motherboards-components/cases/proart/proart-pa602/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Retro Brown",
+      "#3d3230",
+      "#5a3f30"
+     ]
+    ],
+    "fr": "wood",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures and support drawings"
+   }
+  }
  }
 ]

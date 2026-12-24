@@ -40,6 +40,7 @@ import { DEEPCOOL_CC360 } from './caseCc360';
 import { DEEPCOOL_CH270_DIGITAL } from './caseCh270';
 import { ANTEC_C3 } from './caseC3';
 import { ANTEC_C7 } from './caseC7';
+import { PROART_PA602, PROART_PA602_WOOD } from './casePa602';
 import { ANTEC_FLUX } from './caseFlux';
 import { DEEPCOOL_CH360_DIGITAL } from './caseCh360';
 import { DEEPCOOL_CG530 } from './caseCg530';
@@ -2689,6 +2690,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
 
   c3: ANTEC_C3,
   c7: ANTEC_C7,
+  pa602: PROART_PA602,
+  'pa602-wood': PROART_PA602_WOOD,
   flux: ANTEC_FLUX,
   'flux-pro': {
     front1: 500,

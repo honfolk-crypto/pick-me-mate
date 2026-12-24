@@ -17,6 +17,7 @@ import { CC360_TRAY } from './caseCc360';
 import { CH270_TRAY } from './caseCh270';
 import { C3_TRAY } from './caseC3';
 import { C7_TRAY } from './caseC7';
+import { PA602_TRAY } from './casePa602';
 import { FLUX_TRAY } from './caseFlux';
 import { CH360_TRAY } from './caseCh360';
 import { CG530_TRAY } from './caseCg530';
@@ -210,6 +211,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   },
   c3: C3_TRAY,
   c7: C7_TRAY,
+  pa602: PA602_TRAY,
+  'pa602-wood': PA602_TRAY,
   flux: FLUX_TRAY,
   'flux-pro': {
     open: [

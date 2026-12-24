@@ -167,7 +167,9 @@ function thickProblems(thin: boolean) {
     for (const f of all.filter((x) => x.part === 'fans')) {
       // A fan turned across a corner (H6 Flow) has a box around it that says nothing about its thickness.
       const turned = b.c.specs.zones.some((z) => z.id === f.zone && z.turn);
-      if (!turned) thickest = Math.max(thickest, Math.min(...f.box.getSize(new THREE.Vector3()).toArray()));
+      // Nor do fans that the case gives a thickness of its own: the PA602's 200 mm ones are 38 mm.
+      const own = b.c.specs.zones.some((z) => z.id === f.zone && z.own?.[(b.s.fans as Record<string, { size: number }>)[z.id]!.size]?.t);
+      if (!turned && !own) thickest = Math.max(thickest, Math.min(...f.box.getSize(new THREE.Vector3()).toArray()));
       if (!shell.containsBox(f.box)) out.add(`${name(b)}: fan (${f.zone}) pokes out`);
       for (const r of rad) {
         const i = r.box.clone().intersect(f.box);
