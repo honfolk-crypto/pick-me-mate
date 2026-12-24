@@ -40,6 +40,7 @@ import { DEEPCOOL_CC360 } from './caseCc360';
 import { DEEPCOOL_CH270_DIGITAL } from './caseCh270';
 import { ANTEC_C3 } from './caseC3';
 import { ANTEC_C7 } from './caseC7';
+import { PRIME_AP202 } from './caseAp202';
 import { PRIME_AP303 } from './caseAp303';
 import { PROART_PA401 } from './casePa401';
 import { PROART_PA602, PROART_PA602_WOOD } from './casePa602';
@@ -2692,6 +2693,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
 
   c3: ANTEC_C3,
   c7: ANTEC_C7,
+  ap202: PRIME_AP202,
   ap303: PRIME_AP303,
   pa401: PROART_PA401,
   pa602: PROART_PA602,
