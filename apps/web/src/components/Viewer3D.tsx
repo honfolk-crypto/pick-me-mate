@@ -257,7 +257,7 @@ export default function Viewer3D({ scene, below }: Props) {
     m.group.userData.redraw = () => {
       if (ctx.current) ctx.current.dirty = true;
     };
-    if (m.over) m.group.rotation.x = Math.PI;
+    if (m.over) m.group.quaternion.setFromRotationMatrix(m.over);
     c.root.add(m.group);
     const [D, H, W] = m.size;
     c.ground(m.size);

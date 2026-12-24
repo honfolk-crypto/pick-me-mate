@@ -12,6 +12,7 @@
  * Pieces of one material are joined into one mesh at the end, so a detailed case costs few draws.
  */
 import * as THREE from 'three';
+import type { CaseSpecs } from '@pcbuilder/shared';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { SLOT_W, type RailSlot } from './caseRails';
 
@@ -293,6 +294,19 @@ export interface CaseMats {
   accent: THREE.Material;
 }
 
+/**
+ * The turn from the way a case's specs are given (its motherboard the usual way up, facing the glass side) to how it
+ * really stands, where the two differ (CaseSpecs.inv and stand).
+ */
+export function caseTurn(C: Pick<CaseSpecs, 'inv' | 'stand'>): THREE.Matrix4 | null {
+  if (C.inv) return new THREE.Matrix4().makeRotationX(Math.PI);
+  if (!C.stand) return null;
+  const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+  const x = V(0, C.stand.io === 'bottom' ? 1 : -1, 0);
+  const y = { front: V(1, 0, 0), back: V(-1, 0, 0), left: V(0, 0, 1), right: V(0, 0, -1) }[C.stand.up];
+  return new THREE.Matrix4().makeBasis(x, y, V(0, 0, 0).crossVectors(x, y));
+}
+
 export class CaseKit {
   readonly group = new THREE.Group();
   /** The floor (mm below the top) and how far the back panel sits in. */
@@ -301,11 +315,14 @@ export class CaseKit {
   /** Screw slots for fans and radiators, cut through whichever plates lie against them (caseRails.ts). */
   rails: RailSlot[] = [];
   /**
-   * Set where the build is worked out with the case turned over on its long axis (CaseSpecs.inv). The outside is drawn
+   * Set where the build is worked out with the case turned (CaseSpecs.inv and stand): the turn back to how it stands. The outside is drawn
    * in its true position and turned over here to meet the parts; the tray, always, and the back's openings, while
    * `asBuilt` is on, are given the way the motherboard reads.
    */
-  readonly over: boolean;
+  readonly over: THREE.Matrix4 | null;
+  private readonly back: THREE.Matrix4 | null;
+  /** The size the way the motherboard reads, where that is not the case's own (CaseSpecs.stand). */
+  private readonly built: { D: number; H: number; W: number; rx: number };
   asBuilt = false;
   private bins = new Map<THREE.Material, THREE.BufferGeometry[]>();
   private meshMats = new Map<string, THREE.MeshStandardMaterial>();
@@ -317,12 +334,14 @@ export class CaseKit {
   readonly trayZ: number;
 
   constructor(
-    size: { D: number; H: number; W: number; trayZ: number; floor: number; rx: number; over?: boolean },
+    size: { D: number; H: number; W: number; trayZ: number; floor: number; rx: number; over?: THREE.Matrix4 | null; built?: { D: number; H: number; W: number; rx: number } },
     readonly m: CaseMats,
     readonly reg: CaseRegistry,
   ) {
     ({ D: this.D, H: this.H, W: this.W, trayZ: this.trayZ, floor: this.floor, rx: this.rx } = size);
-    this.over = !!size.over;
+    this.over = size.over ?? null;
+    this.back = this.over?.clone().invert() ?? null;
+    this.built = size.built ?? size;
   }
 
   /** The size [across, down] of a side. */
@@ -332,12 +351,13 @@ export class CaseKit {
 
   /** Matrix from a side's (u, v, d) to model space. Right-handed, so faces keep their outward side. */
   private frame(f: FaceId): THREE.Matrix4 {
-    const { D, H, W } = this;
+    // The tray and, `asBuilt`, the back's openings are placed the way the motherboard reads.
+    const { D, H, W, rx } = f === 'tray' || this.asBuilt ? this.built : this;
     const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
     // Local axes as model directions: u, then up (v is turned to point down when shapes are made), then outwards.
     const at: Record<FaceId, [THREE.Vector3, THREE.Vector3, THREE.Vector3, THREE.Vector3]> = {
       front: [V(0, 0, -1), V(0, 1, 0), V(1, 0, 0), V(D / 2, H / 2, W / 2)],
-      back: [V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0), V(this.rx - D / 2, H / 2, -W / 2)],
+      back: [V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0), V(rx - D / 2, H / 2, -W / 2)],
       side: [V(1, 0, 0), V(0, 1, 0), V(0, 0, 1), V(-D / 2, H / 2, W / 2)],
       far: [V(-1, 0, 0), V(0, 1, 0), V(0, 0, -1), V(D / 2, H / 2, -W / 2)],
       tray: [V(1, 0, 0), V(0, 1, 0), V(0, 0, 1), V(-D / 2, H / 2, this.trayZ - W / 2)],
@@ -389,7 +409,7 @@ export class CaseKit {
   /** Where a side or plane is in the model: turned over with the case where it is (`over`). */
   private place(f: Face): THREE.Matrix4 {
     const mx = typeof f === 'string' ? this.frame(f) : f;
-    return this.over && !this.asBuilt && f !== 'tray' ? new THREE.Matrix4().makeRotationX(Math.PI).multiply(mx) : mx;
+    return this.back && !this.asBuilt && f !== 'tray' ? this.back.clone().multiply(mx) : mx;
   }
 
   /** Add a geometry made in case-frame-like axes (u, -v, d) to a side. */

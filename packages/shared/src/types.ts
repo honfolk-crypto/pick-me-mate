@@ -92,7 +92,7 @@ export interface Zone {
   at?: Record<string, number[]>;
   /** Fans turned 45 degrees across the front corner, away from the glass (H6 Flow): their centre line, mm from the rear and from the far side panel. */
   turn?: { x: number; z: number };
-  /** Centre of an edge position across the case (mm from the far side panel), where measured. Left out: mid-chamber. With `back`: the middle of a 25 mm fan there, where its bracket stands in from the panel (Ridge). */
+  /** Centre of an edge position across the case (mm from the far side panel), where measured. Left out: mid-chamber. With `back`, or face-on at the glass side: the middle of a 25 mm fan there, where its bracket stands in from the panel (Ridge, Mood). */
   cz?: number;
   /** The same for 140 mm fans, where their screws share one side's slots with 120 mm fans, so their row sits 10 mm over. */
   cz140?: number;
@@ -263,6 +263,13 @@ export interface CaseSpecs {
    * its long axis, so the board reads the usual way up; the 3D view turns the whole build back.
    */
   inv?: 1;
+  /**
+   * Where the motherboard stands on its end: which way its rear ports (`io`) and its top edge (`up`) point in the real case (Mood: ports
+   * down). Every place and size in these specs is then given with the board turned the usual way, as for `inv`: D runs from the
+   * ports, H down from the board's top, W from behind the board to the panel it faces, and `ft` is still under the real
+   * case. The 3D view turns the whole build back.
+   */
+  stand?: { io: 'top' | 'bottom'; up: 'front' | 'back' | 'left' | 'right' };
   /** Max CPU air cooler height (mm). */
   cc: number;
   psu: {
@@ -291,6 +298,8 @@ export interface CaseSpecs {
     z?: number;
     /** For 'front-up' with `x`: 1 where its power socket is at the lower end, always in the same place, and its cables leave at the top. */
     turn?: 1;
+    /** For 'front-up' with `x`: 1 where its fan faces the tray and breathes through it (Mood). */
+    away?: 1;
     /** For 'front-up': set where it lies flat against the tray beside the board instead (NR200P): its rear side, mm from the back. */
     x?: number;
     /** For 'front-up': 1 where it hangs behind the front panel with its length running down, its AC socket at the top (A3-mATX). */

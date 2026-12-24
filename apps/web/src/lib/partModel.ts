@@ -108,7 +108,7 @@ export function buildPartModel(part: Part): PartModel | null {
       // With the fans that come in the box, where that has been checked.
       const fans: FanState = c.specs.sv ? presetFanState(c.specs, 'starter') : {};
       const m = buildPcModel({ ...empty, case: c, fans }, { airflow: false, colour: caseLook(c).pic });
-      return finish(m.group, m, [0.62, 0.32, 0.72], m.over ? new THREE.Matrix4().makeRotationX(Math.PI) : undefined);
+      return finish(m.group, m, [0.62, 0.32, 0.72], m.over ?? undefined);
     }
     case 'mobo':
       return onBench({ mobo: as<MoboSpecs>(part) }, is('board', 'ram'), [-0.4, 0.25, 0.9]);

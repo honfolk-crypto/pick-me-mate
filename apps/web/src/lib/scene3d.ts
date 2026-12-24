@@ -26,6 +26,7 @@ import {
   hasShroud,
   GPU_REAR_X,
   caseFloor,
+  caseSize,
   shroudTop,
   trayDepth,
   PSU_UP_Y,
@@ -75,8 +76,8 @@ import { gpuBracket, styledGpu, type GpuRegistry } from './gpuStyles';
 import { caseLookFor } from './caseLookList';
 import type { CaseLayout } from './caseParts';
 import { styledCase } from './caseStyles';
-import { CaseKit, type CaseMats, type CaseRegistry, type Rect as FlatRect } from './caseKit';
-import { backWall, onTray, railSlots, rowAcross } from './caseRails';
+import { CaseKit, caseTurn, type CaseMats, type CaseRegistry, type Rect as FlatRect } from './caseKit';
+import { backWall, panelWall, onTray, railSlots, rowAcross } from './caseRails';
 import { fanMount, insides, plainShroud, sheet, type FanRow, type PsuBay } from './caseInside';
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
@@ -123,10 +124,10 @@ export interface PcModel {
   /** Whether the case is white or light-coloured. */
   pale?: boolean;
   /**
-   * The build is worked out with the case turned over on its long axis (CaseSpecs.inv): show the group turned half round
-   * its x axis. Everything else here is already the way it is shown.
+   * The build is worked out with the case turned (CaseSpecs.inv and stand): show the group turned by this.
+   * Everything else here is already the way it is shown.
    */
-  over?: boolean;
+  over?: THREE.Matrix4 | null;
   /** Overall size in mm: [depth, height, width]. */
   size: [number, number, number];
   dispose: () => void;
@@ -244,7 +245,6 @@ function caseGlass(): THREE.MeshPhysicalMaterial {
 // ---------- builder ----------
 
 /** Turned half round the case's long axis. */
-const overX = (v: THREE.Vector3) => new THREE.Vector3(v.x, -v.y, -v.z);
 
 export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const group = new THREE.Group();
@@ -634,7 +634,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
 
   const ownLook = caseLookFor(cp.slug);
   const reg: CaseRegistry = { geo: (g) => (geos.add(g), g), mat: (m) => (mats.add(m), m), tex: (x) => (textures.add(x), x) };
-  const shellSize = { D, H, W, trayZ, floor: C.inv ? H - (C.ft ?? 0) : B, rx, over: !!C.inv };
+  const over = caseTurn(C);
+  const real = caseSize(C);
+  const shellSize = { ...real, trayZ, floor: over ? real.H - (C.ft ?? 0) : B, rx: C.stand ? 0 : rx, over, built: { D, H, W, rx } };
   /** For a case without a look of its own: its inside is drawn with the same tools (caseInside.ts). */
   const plainKit = ownLook ? null : new CaseKit(shellSize, caseMats(), reg);
   let plainAt = null as CaseLayout | null;
@@ -678,7 +680,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     } else if (C.psu.at === 'front-up' && C.psu.x !== undefined) {
       // Flat against the tray beside the board, its fan facing the side panel (NR200P).
       const [y, z] = [C.psu.y ?? PSU_UP_Y, C.psu.z ?? trayZ + 2 + (atx ? 86 : 64)];
-      if (C.psu.turn) placePsu([0, 1, 0], [0, 0, -1], P(C.psu.x + (atx ? 150 : 125), y + C.psu.len, z));
+      if (C.psu.away) placePsu([0, -1, 0], [0, 0, 1], P(C.psu.x + (atx ? 150 : 125), y, trayZ + 2));
+      else if (C.psu.turn) placePsu([0, 1, 0], [0, 0, -1], P(C.psu.x + (atx ? 150 : 125), y + C.psu.len, z));
       else placePsu([0, -1, 0], [0, 0, -1], P(C.psu.x, y, z));
     } else if (C.psu.at === 'front-up') {
       // Standing against the front panel, above the graphics card, its length across the case.
@@ -730,7 +733,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     });
     for (const q of sheets) {
       const f = new THREE.Mesh(q.geometry, m);
-      f.position.y = C.inv ? 0.5 : -0.5;
+      f.position.set(0, -0.5, 0);
+      if (over) f.position.applyMatrix4(over.clone().invert());
       // Before the perforated sheet itself, so the sheet blends over it.
       f.renderOrder = -1;
       q.add(f);
@@ -1208,7 +1212,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     if (z.on) return trayZ - onTray(z.on) + 0.5 + d / 2;
     if (z.tray) return Math.max(trayZ - 2 - d / 2, t + 1 + (C.ft != null ? r : 0) + d / 2);
     // Brackets just inside a side panel.
-    if (z.ax === 'fh' || z.ax === 'fv') return W - t - 1 - r - d / 2;
+    if (z.ax === 'fh' || z.ax === 'fv') return panelWall(z, W, t) - r - d / 2;
     // A bracket outside the back (SUP 01) isn't held in by the sides.
     if (z.x < 0) return z.cz ?? midZ;
     // Edge mounts (front, top, rear, bottom) sit across the main chamber.
@@ -1287,7 +1291,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // Behind the fans. In a measured case too shallow behind the tray for both, they stand out into the main chamber.
       z0 = Math.max(t + 1, trayZ - 2 - rfd - 1 - radT);
       z1 = C.ft != null ? z0 + radT : trayZ - 2 - rfd - 1;
-    } else if (face) [z0, z1] = [W - t - 1 - radT, W - t - 1];
+    } else if (face) [z0, z1] = [panelWall(z, W, t) - radT, panelWall(z, W, t)];
     else {
       const cz = fanZ(z, fz.size, true);
       [z0, z1] = [cz - fz.size / 2 - 2, cz + fz.size / 2 + 2];
@@ -1760,10 +1764,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const tex = new THREE.CanvasTexture(cv);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = 4;
-      // A pump upside down in the case has its picture turned to read upright, as owners set it.
-      if (C.inv) {
+      // A pump turned in the case has its picture turned to read upright, as owners set it.
+      if (over) {
+        const up = new THREE.Vector3(0, 1, 0).applyMatrix4(over.clone().invert());
         tex.center.set(0.5, 0.5);
-        tex.rotation = Math.PI;
+        tex.rotation = Math.atan2(-up.x, up.y);
       }
       textures.add(tex);
       const paint = (img?: HTMLImageElement) => {
@@ -2032,10 +2037,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     hueMaps: [...hueMaps],
     arrows,
     arrowMat: arrowM,
-    fanLights: C.inv ? fanLights.map((l) => ({ ...l, at: overX(l.at), flow: overX(l.flow) })) : fanLights,
-    over: !!C.inv,
+    fanLights: over ? fanLights.map((l) => ({ ...l, at: l.at.clone().applyMatrix4(over), flow: l.flow.clone().applyMatrix4(over) })) : fanLights,
+    over,
     pale: white,
-    size: [D, C.ft === undefined ? H + 10 : H, W],
+    size: [real.D, C.ft === undefined ? real.H + 10 : real.H, real.W],
     dispose: () => {
       geos.forEach((g) => g.dispose());
       mats.forEach((m) => m.dispose());
@@ -2076,7 +2081,7 @@ export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' 
     parts.push(`${s.gpu.name} graphics card${how}`);
   }
   const size = c
-    ? ` (${c.specs.lay === 'itx' || c.specs.H < 380 ? 'compact small form factor case' : c.specs.H >= 500 ? 'full tower' : 'mid tower'}, ${Math.round(c.specs.H)} mm tall, ${Math.round(c.specs.W)} mm wide, ${Math.round(c.specs.D)} mm deep)`
+    ? ` (${c.specs.lay === 'itx' || c.specs.H < 380 ? 'compact small form factor case' : c.specs.H >= 500 ? 'full tower' : 'mid tower'}, ${Math.round(caseSize(c.specs).H)} mm tall, ${Math.round(caseSize(c.specs).W)} mm wide, ${Math.round(caseSize(c.specs).D)} mm deep)`
     : '';
   return `${c ? describeCase(c, opt) : 'black mid-tower PC case with a tempered glass side panel'}${size}. Parts: ${parts.join(', ') || 'none yet'}. Fans: ${fs.join('; ') || 'none'}.`;
 }

@@ -18,6 +18,7 @@ import { RIDGE } from './caseRidge';
 import { Q58 } from './caseQ58';
 import { bentSlots, Y70, Y70_TOUCH } from './caseY70';
 import { TERRA } from './caseTerra';
+import { MOOD } from './caseMood';
 import { VIEW_380 } from './caseView380';
 import { VIEW_390_AIR, VIEW_390_TG } from './caseView390';
 import { VISION_M, VISION_M_DIGITAL } from './caseVisionM';
@@ -2824,6 +2825,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   // Measured on the scale drawings in Thermaltake's manual. The steel back stands 18 mm in from the end of the published
   // depth, which counts the cover over the slots' screws.
   'view-380': VIEW_380,
+  mood: MOOD,
   'view-390-air': VIEW_390_AIR,
   'view-390-tg': VIEW_390_TG,
 

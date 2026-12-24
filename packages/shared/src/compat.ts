@@ -197,7 +197,14 @@ export function trayDepth(C: CaseSpecs): number {
 
 /** The case's floor (mm below its top): its height, less the feet where the maker's height includes them. */
 /** In a case that holds the board upside down the feet are at the other end, so nothing is taken off here. */
-export const caseFloor = (C: CaseSpecs) => C.H - (C.inv ? 0 : (C.ft ?? 0));
+export const caseFloor = (C: CaseSpecs) => C.H - (C.inv || C.stand ? 0 : (C.ft ?? 0));
+
+/** The case's real size (mm), where its specs are given with a motherboard that stands on its end turned the usual way. */
+export function caseSize(C: Pick<CaseSpecs, 'D' | 'H' | 'W' | 'stand'>): { D: number; W: number; H: number } {
+  if (!C.stand) return { D: C.D, W: C.W, H: C.H };
+  // The board's top edge runs across the case or along it; the panel it faces takes the other way.
+  return C.stand.up === 'front' || C.stand.up === 'back' ? { D: C.H, W: C.W, H: C.D } : { D: C.W, W: C.H, H: C.D };
+}
 
 /** Top of the power supply shroud (mm below the case top): measured, or 96 mm above the floor. */
 export const shroudTop = (C: CaseSpecs) => C.sh ?? caseFloor(C) - 96;

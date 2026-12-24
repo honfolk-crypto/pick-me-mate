@@ -44,6 +44,9 @@ export function rowAcross(C: { W: number }, z: Zone, size: number, trayZ: number
 /** Where fans behind the tray are screwed on (mm from the far side): just inside the panel, or on a bracket of their own. */
 export const backWall = (z: Zone, t: number) => (z.cz === undefined ? t + 1 : z.cz - 12.5);
 
+/** Where a face-on row at the glass side is screwed on (mm from the far side): just inside the panel, or its own bracket. */
+export const panelWall = (z: Zone, W: number, t: number) => (z.cz === undefined ? W - t - 1 : z.cz + 12.5);
+
 /** The slots of every fan position but the rear one, whose holes come with its vent. */
 export function railSlots(C: Pick<CaseSpecs, 'D' | 'H' | 'W' | 'zones'>, trayZ: number, skip: (z: Zone) => boolean, t = 3): RailSlot[] {
   const { D, H, W } = C;
@@ -78,7 +81,7 @@ export function railSlots(C: Pick<CaseSpecs, 'D' | 'H' | 'W' | 'zones'>, trayZ: 
           else if (z.ax === 'h') at = P(mid, z.inw[1] > 0 === !z.outer ? r.y : r.y + r.h, rowAcross(C, z, size, trayZ, t) + off);
           else {
             // Beside the board, fans sit just behind the tray's face; on a side panel, just inside it.
-            const face = z.back ? backWall(z, t) : z.on ? trayZ - onTray(z.on) : z.tray ? Math.max(trayZ - 27, t + 1) : W - t - 1;
+            const face = z.back ? backWall(z, t) : z.on ? trayZ - onTray(z.on) : z.tray ? Math.max(trayZ - 27, t + 1) : panelWall(z, W, t);
             at = level ? P(mid, r.y + size / 2 + off, face) : P(r.x + size / 2 + off, mid, face);
           }
           out.push({ zone: z.id, line: `${z.id}:${size}:${side}`, at, along: level ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0), into, half: (g[g.length - 1]! - g[0]!) / 2 + spare, screws: g.map((q) => (level ? q - mid : mid - q)) });
