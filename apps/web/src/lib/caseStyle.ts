@@ -70,6 +70,12 @@ export function sideFans(k: CaseKit, [x0, y0, x1, y1]: Rect, x: number, at: numb
   k.plate('tray', [x0, y0, x1, y1], -deep, 1.5 - deep, k.m.inner, holes);
   k.box('tray', [x0 - 1.5, y0, x0, y1], -deep, 0, k.m.inner);
 }
+/** A thin flat bar between two points of a side. */
+export function bar(k: CaseKit, f: Face, [a, b]: [number, number], [c, d]: [number, number], w: number, d0: number, d1: number, m: THREE.Material) {
+  const n = Math.hypot(c - a, d - b);
+  const [x, y] = [((b - d) / n) * (w / 2), ((c - a) / n) * (w / 2)];
+  k.plate(f, [[a + x, b + y], [c + x, d + y], [c - x, d - y], [a - x, b - y]], d0, d1, m);
+}
 /** A plus-shaped outline: a rectangle [w0, h0, w1, h1] with c mm square corners cut out for the fan's screws. */
 export function plus(W: number, [w0, h0, w1, h1]: Rect, c: number): [number, number][] {
   const [a, b] = [W - w1, W - w0];

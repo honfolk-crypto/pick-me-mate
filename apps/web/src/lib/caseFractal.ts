@@ -545,7 +545,7 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
       screws: [16, 366],
       screwLen: 11,
     },
-    tray: trayOf(15, [35, 52, 206, 190], [{ r: [270, 52, 293, 190], rad: 4 }, { r: [270, 200, 293, 310], rad: 4 }, { r: [40, 34, 215, 46], rad: 3 }], [[35, 202, 235, 310]]),
+    tray: {},
     shroud: { top: [{ r: [35, 90, 155, 185], p: { k: 'diag', p: 9, open: 0.55 }, rad: 2 }], side: [] },
     front(k, _L, o) {
       const { W, D, H, m } = k;
@@ -586,7 +586,6 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
     inside(k) {
       const { m } = k;
       const x = (d: number) => d + 15;
-      for (const d of [58, 130, 165, 218]) for (const h of [219, 292]) (k.disc('tray', x(d), h, 6, 0, 1, m.inner), k.disc('tray', x(d), h, 2.2, 1, 1.4, m.dark));
       k.box('tray', [x(295), 6, x(297), 338], -1, 3, m.inner);
       recess(k, [14, 22, 200, 338]);
       screwBox(k, [38, 180, 75, 328]);
