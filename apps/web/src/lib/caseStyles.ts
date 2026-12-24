@@ -17,6 +17,7 @@ import { FLP02 } from './caseFlp02';
 import { RETRO_260, RETRO_360 } from './caseRetro';
 import { XT_VIEW } from './caseXtView';
 import { FRAME_4500X } from './caseFrame4500x';
+import { FRAME_5000D } from './caseFrame5000d';
 import { HYTE_X50 } from './caseHyteX50';
 import { TORRENT } from './caseTorrent2';
 import { DEEPCOOL } from './caseDeepCool';
@@ -296,6 +297,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   ...MAKERS,
   ...HYTE_X50,
   ...FRAME_4500X,
+  'frame-5000d': FRAME_5000D,
   ...XT_VIEW,
   'h3-flow': H3_FLOW,
   'retro-360': RETRO_360,
@@ -3169,7 +3171,7 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   if (L.shroud && s.shroud) {
     cover = new THREE.Group();
     const open = !s.shroudTo || o.rad === 'front' || o.rad === 'bottom';
-    shroud(k, open ? L : { ...L, shroud: { ...L.shroud, x1: s.shroudTo![0], side: s.shroudTo![1] } }, s.shroud, cover);
+    shroud(k, open ? L : { ...L, shroud: { ...L.shroud, x1: s.shroudTo![0], side: s.shroudTo![1] } }, s.shroud, cover, o.white);
   }
   s.front(k, L, o);
   s.sides(k, L, o);

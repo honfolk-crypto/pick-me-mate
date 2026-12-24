@@ -56,10 +56,10 @@ export const across = (k: CaseKit, w: number) => k.W - w;
 export const sideFrame = (k: CaseKit, x1: number, open: Rect, rad = 3, from = 0) => k.plate('side', [k.rx, from, x1, k.floor], -6, -4.6, k.m.inner, [{ r: open, rad }]);
 
 /** Corsair's sails, h mm tall, centred on (u, v). */
-export function sails(k: CaseKit, f: Face, u: number, v: number, h: number, d: number) {
+export function sails(k: CaseKit, f: Face, u: number, v: number, h: number, d: number, m: THREE.Material = k.m.logo) {
   const s = h / 12;
   for (const [x, top, w] of [[-5.6, 1.5, 3.4], [-2.2, -2, 3.8], [1.8, -5.6, 4.4]] as const) {
-    k.plate(f, ([[x, 5.4], [x + 0.3, top + 3], [x + w * 0.75, top], [x + w * 0.6, top + 4], [x + w * 0.95, 5.4]] as [number, number][]).map(([a, b]) => [u + a * s, v + b * s]), d, d + 0.3, k.m.logo);
+    k.plate(f, ([[x, 5.4], [x + 0.3, top + 3], [x + w * 0.75, top], [x + w * 0.6, top + 4], [x + w * 0.95, 5.4]] as [number, number][]).map(([a, b]) => [u + a * s, v + b * s]), d, d + 0.3, m);
   }
 }
 

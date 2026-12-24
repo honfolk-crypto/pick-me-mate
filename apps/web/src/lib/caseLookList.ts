@@ -4,7 +4,7 @@
  * Every other case is drawn from its general look (specs.look): mesh, glass, wood or solid panels.
  */
 export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'nr200p' | 'lancool-207' | 'xt-pro-ultra'
-  | 'lancool-iii' | 'lancool-217' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'torrent-2' | 'torrent-2-ambience' | 'h3-flow' | 'retro-360' | 'retro-260' | 'flp02' | 'xt-view' | 'xt-view-matrix' | 'frame-4500x' | 'x50' | 'x50-air' | 'north-xl' | 'nv5-mkii' | 'ap201'
+  | 'lancool-iii' | 'lancool-217' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'torrent-2' | 'torrent-2-ambience' | 'h3-flow' | 'retro-360' | 'retro-260' | 'flp02' | 'xt-view' | 'xt-view-matrix' | 'frame-4500x' | 'frame-5000d' | 'x50' | 'x50-air' | 'north-xl' | 'nv5-mkii' | 'ap201'
   | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x'
   | 'o11-evo-xl' | 'o11-evo-rgb' | 'o11-air-mini'
   | 'c5' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'pb501' | 'pb501-dx' | 'gt502'
@@ -104,6 +104,8 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-phanteks-xt-view': 'xt-view',
   'case-phanteks-xt-view-matrix': 'xt-view-matrix',
   'case-corsair-frame-4500x': 'frame-4500x',
+  'case-corsair-frame-5000d-rs': 'frame-5000d',
+  'case-corsair-frame-5000d-rs-argb': 'frame-5000d',
   'case-hyte-x50': 'x50',
   'case-hyte-x50-air': 'x50-air',
 };

@@ -566,7 +566,7 @@ function grommet(k: CaseKit, r: Rect, d: number) {
 
 export interface ShroudSpec {
   /** Vents in its top [x0, z0, x1, z1]. */
-  top: { r: Rect; p?: Pattern; rad?: number; /** Its own outline [x, z], inside `r`. */ pts?: [number, number][]; /** Filled by a rubber grommet, with a rim this wide. */ rim?: number }[];
+  top: { r: Rect; p?: Pattern; rad?: number; /** Its own outline [x, z], inside `r`. */ pts?: [number, number][]; /** Filled by a rubber grommet, with a rim this wide; white rubber in the white case. */ rim?: number; white?: 1 }[];
   /** Openings and vents in its side facing the glass [x0, y0, x1, y1]. */
   side: { r: Rect; p?: Pattern; rad?: number }[];
   /** No side of its own: the case's outer panel covers it (Lancool 216). */
@@ -582,17 +582,19 @@ export interface ShroudSpec {
   bevel?: [number, number];
   /** How far it stands clear of the tray, where a radiator goes down beside it (Retro 360). */
   gap?: number;
+  /** How far in from the case's edge it ends on the glass side, where that isn't the usual 5 mm (FRAME 5000D). */
+  edge?: number;
   mat?: 'shell' | 'inner';
 }
 /** The power supply shroud: a folded steel cover, open where the case's is, so the power supply shows through. */
-export function shroud(k: CaseKit, L: CaseLayout, s: ShroudSpec, into: THREE.Object3D) {
+export function shroud(k: CaseKit, L: CaseLayout, s: ShroudSpec, into: THREE.Object3D, white = false) {
   if (!L.shroud) return;
   const { W, m } = k;
   const trayZ = k.trayZ + (s.gap ?? 0);
   const { x1, y: y0, side: x2 = x1 } = L.shroud;
   const y1 = k.floor - 3;
   const x0 = k.rx + 6;
-  const zs = W - 5;
+  const zs = W - (s.edge ?? 5);
   const z1 = zs - (s.bevel?.[0] ?? 0);
   const mt = m[s.mat ?? 'shell'];
   const fits = (r: Rect, lim: Rect) => r[0] > lim[0] && r[1] > lim[1] && r[2] < lim[2] && r[3] < lim[3];
@@ -609,7 +611,7 @@ export function shroud(k: CaseKit, L: CaseLayout, s: ShroudSpec, into: THREE.Obj
   }
   if (!s.open) k.plate('side', bend ? [[x0, y0], ...turn, [x2, y1], [x0, y1]] : [x0, y0, x2, y1], z1 - W - 1.5, z1 - W, mt, sides.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
   for (const q of tops) if (q.p) k.mesh('top', q.pts ?? q.r, -y0 - 0.7, q.p, [], q.rad ?? 2, mt);
-  for (const q of tops) if (q.rim) sleeve(k, { r: q.r }, q.rim, 'zigzag', false, 'top', -y0);
+  for (const q of tops) if (q.rim) sleeve(k, { r: q.r }, q.rim, 'zigzag', white && !!q.white, 'top', -y0);
   for (const q of sides) if (q.p) k.mesh('side', q.r, z1 - W - 0.7, q.p, [], q.rad ?? 2, mt);
   if (s.end) k.box('front', [W - z1, y0, W - trayZ, y1], x1 - k.D - 1.5, x1 - k.D, mt);
   if (s.nose) {

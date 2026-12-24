@@ -6,6 +6,7 @@
  * Motherboard standoffs aren't listed here: every case gets them at the standard places (boardHoles.ts).
  */
 import type { CaseLookId } from './caseLookList';
+import { FRAME_5000D_TRAY } from './caseFrame5000d';
 import type { Hole, Rect } from './caseKit';
 
 type At = [number, number];
@@ -1224,6 +1225,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
     press: [[[235.6, 88.0], [221.7, 88.0], [221.7, 221.4], [219.6, 224.6], [192.2, 224.6], [192.2, 231.6], [189.6, 235.4], [176.8, 235.4], [174.5, 231.6], [174.5, 224.6], [41.1, 224.6], [39.0, 233.9], [30.6, 233.9], [30.6, 268.0], [40.5, 269.4], [40.5, 342.8], [234.8, 342.8], [235.6, 340.8]], [174.8, 266.5, 191.9, 301.2], [284.6, 39.9, 411.9, 354.8]],
   },
   // Read from the true drawing of the far side in Corsair's build guide (0.58 mm a pixel); its photo of the glass side puts the board screws within 1 mm of it.
+  'frame-5000d': FRAME_5000D_TRAY,
   'frame-4500x': {
     open: [
       { r: [29.9, 37.0, 265.0, 51.4], rad: 4 },
