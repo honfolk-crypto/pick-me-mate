@@ -49554,5 +49554,377 @@
    "rx": 12,
    "ft": 0
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-torrent-2",
+  "name": "Torrent 2 Black TG",
+  "brand": "Fractal Design",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-TOR2A-02",
+  "makerUrl": "https://www.fractal-design.com/products/cases/torrent-series/torrent-2/torrent-2-ambience-pro-rgb-black-tg-light-tint/",
+  "specs": {
+   "D": 494,
+   "W": 246,
+   "H": 521,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 378,
+   "cc": 188,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 251,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 15,
+    "z": 129
+   },
+   "lay": "std",
+   "bd": {
+    "x": 15.8,
+    "y": 125.8
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 397.5,
+     "y": 63,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "200": 2
+     },
+     "at": {
+      "200": [
+       63,
+       267.5
+      ]
+     },
+     "cz": 123
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 125,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 146
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200
+    ]
+   ],
+   "sv": 1,
+   "inc": "2× Momentum 20 (front)",
+   "notes": [
+    "The power supply sits at the top, above the motherboard.",
+    "E-ATX boards up to 275 mm wide.",
+    "The graphics card can be up to 193 mm tall, cables included, and 147 mm thick.",
+    "An included bracket also holds a 240 or 280 mm radiator inside, beside the glass. The 3D view doesn't show that place yet."
+   ],
+   "src": [
+    "Fractal Design product page, product sheet and manual",
+    "https://www.fractal-design.com/products/cases/torrent-series/torrent-2/torrent-2-ambience-pro-rgb-black-tg-light-tint/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker product page photos and manual"
+   },
+   "tz": 36.6,
+   "ft": 25,
+   "rx": 10
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-torrent-2-ambience-pro-rgb",
+  "name": "Torrent 2 Ambience Pro RGB Black",
+  "brand": "Fractal Design",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-TOR2A-05",
+  "makerUrl": "https://www.fractal-design.com/products/cases/torrent-series/torrent-2/torrent-2-ambience-pro-rgb-black-tg-light-tint/",
+  "specs": {
+   "D": 494,
+   "W": 246,
+   "H": 521,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 378,
+   "cc": 188,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 251,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 15,
+    "z": 129
+   },
+   "lay": "std",
+   "bd": {
+    "x": 15.8,
+    "y": 125.8
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 397.5,
+     "y": 63,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "200": 2
+     },
+     "at": {
+      "200": [
+       63,
+       267.5
+      ]
+     },
+     "cz": 123
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 125,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 146
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "2× Momentum 20 RGB (front)",
+   "notes": [
+    "The power supply sits at the top, above the motherboard.",
+    "E-ATX boards up to 275 mm wide.",
+    "The graphics card can be up to 193 mm tall, cables included, and 147 mm thick.",
+    "An included bracket also holds a 240 or 280 mm radiator inside, beside the glass. The 3D view doesn't show that place yet."
+   ],
+   "src": [
+    "Fractal Design product page, product sheet and manual",
+    "https://www.fractal-design.com/products/cases/torrent-series/torrent-2/torrent-2-ambience-pro-rgb-black-tg-light-tint/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker product page photos and manual"
+   },
+   "tz": 36.6,
+   "ft": 25,
+   "rx": 10
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-torrent-2-ambience-pro-rgb-white",
+  "name": "Torrent 2 Ambience Pro RGB White",
+  "brand": "Fractal Design",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-TOR2A-06",
+  "makerUrl": "https://www.fractal-design.com/products/cases/torrent-series/torrent-2/torrent-2-ambience-pro-rgb-black-tg-light-tint/",
+  "specs": {
+   "D": 494,
+   "W": 246,
+   "H": 521,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 378,
+   "cc": 188,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 251,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 15,
+    "z": 129
+   },
+   "lay": "std",
+   "bd": {
+    "x": 15.8,
+    "y": 125.8
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 397.5,
+     "y": 63,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "200": 2
+     },
+     "at": {
+      "200": [
+       63,
+       267.5
+      ]
+     },
+     "cz": 123
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 125,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 146
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "2× Momentum 20 RGB (front)",
+   "notes": [
+    "The power supply sits at the top, above the motherboard.",
+    "E-ATX boards up to 275 mm wide.",
+    "The graphics card can be up to 193 mm tall, cables included, and 147 mm thick.",
+    "An included bracket also holds a 240 or 280 mm radiator inside, beside the glass. The 3D view doesn't show that place yet."
+   ],
+   "src": [
+    "Fractal Design product page, product sheet and manual",
+    "https://www.fractal-design.com/products/cases/torrent-series/torrent-2/torrent-2-ambience-pro-rgb-black-tg-light-tint/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker product page photos and manual",
+    "fans": "White"
+   },
+   "tz": 36.6,
+   "ft": 25,
+   "rx": 10
+  }
  }
 ]

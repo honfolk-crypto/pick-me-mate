@@ -21,7 +21,7 @@ export type FaceId = 'front' | 'back' | 'side' | 'far' | 'top' | 'bottom' | 'tra
 export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: number } | { pts: [number, number][] };
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
-  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'level' | 'brick' | 'y' | 'half';
+  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'level' | 'pill' | 'brick' | 'y' | 'half';
   /** Spacing across, and down where it differs. */
   p: number;
   q?: number;
@@ -117,6 +117,18 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
     }
   } else if (k === 'bars') {
     g.fillRect((w * (1 - open)) / 2, 0, w * open, h);
+  } else if (k === 'pill') {
+    // Long round-ended slots standing upright, one above the other, the next column half a step along.
+    const [sw, gap] = [(w / 2) * open, (w / 2) * (1 - open) * 0.5];
+    g.lineCap = 'round';
+    g.lineWidth = sw;
+    g.strokeStyle = '#000';
+    for (const [x, y] of [[w / 4, h / 2], [(w * 3) / 4, 0], [(w * 3) / 4, h]] as [number, number][]) {
+      g.beginPath();
+      g.moveTo(x, y - h / 2 + sw / 2 + gap);
+      g.lineTo(x, y + h / 2 - sw / 2 - gap);
+      g.stroke();
+    }
   } else if (k === 'level') {
     // Louvres lying level, one a repeat.
     g.fillRect(0, (h * (1 - open)) / 2, w, h * open);

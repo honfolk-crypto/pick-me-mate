@@ -99,7 +99,7 @@ export function presetFanState(c: CaseSpecs, preset: FanPreset): FanState {
     for (const [id, n, size, style] of c.stock) {
       if (!state[id]) continue;
       state = setZoneSize(c, state, id, size);
-      on(id, n, style === 'rgb' ? { rgb: 'rainbow' } : {});
+      on(id, n, { ...(style === 'rgb' ? { rgb: 'rainbow' } : {}), ...(c.look?.fans ? { color: c.look.fans } : {}) });
     }
   } else if (preset === 'airflow') {
     for (const z of c.zones) {

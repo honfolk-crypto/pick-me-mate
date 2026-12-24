@@ -283,7 +283,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    */
   const psuMid = (ph: number, pw: number) => {
     const beside = C.psu.at !== 'top' && !!s.mobo && C.bd.y + boardSize(s.mobo)[1] > B - 9 - ph;
-    return Math.min(beside ? Math.max(midZ, boardZ + 15 + pw / 2) : midZ, W - t - 4 - pw / 2);
+    return Math.min(beside ? Math.max(midZ, boardZ + 15 + pw / 2) : (C.psu.z ?? midZ), W - t - 4 - pw / 2);
   };
 
   /** How far down its underside is: on the floor, or hanging under the roof (HYTE X50). */
@@ -1179,7 +1179,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // A bracket outside the back (SUP 01) isn't held in by the sides.
     if (z.x < 0) return z.cz ?? midZ;
     // Edge mounts (front, top, rear, bottom) sit across the main chamber.
-    return Math.min(W - t - size / 2 - 2, Math.max(trayZ + size / 2 + 2, z.cz ?? midZ));
+    // A measured front row stands ahead of the tray, so it may reach past it to the far side.
+    const from = z.cz !== undefined && z.ax === 'v' && z.inw[0] < 0 ? t : trayZ;
+    return Math.min(W - t - size / 2 - 2, Math.max(from + size / 2 + 2, z.cz ?? midZ));
   };
   /** Unit vector (model space) pointing into the case from this zone's mount. */
   const inwardOf = (z: Zone) => {

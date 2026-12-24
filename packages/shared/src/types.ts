@@ -153,6 +153,8 @@ export interface CaseLook {
    * picture and the model agree.
    */
   pic?: number;
+  /** Colour of the fans it comes with, where they aren't black. */
+  fans?: 'White';
   /** Front panel. 'wood': wooden slats over mesh. 'solid': a closed panel (see gap). */
   fr: CasePanel;
   /** Side panels sold for the main (window) side, the usual one first. */
@@ -242,6 +244,8 @@ export interface CaseSpecs {
      * that holds it high up (H6 Flow; at the floor when left out).
      */
     y?: number;
+    /** For 'top': its middle, mm from the far side panel, where it isn't the main chamber's middle (Torrent 2). */
+    z?: number;
     /** For 'front-up': set where it lies flat against the tray beside the board instead (NR200P): its rear side, mm from the back. */
     x?: number;
     /** For 'front-up': 1 where it hangs behind the front panel with its length running down, its AC socket at the top (A3-mATX). */
