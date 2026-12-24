@@ -301,7 +301,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   };
 
   /** Where one on its side behind the tray starts, off the far side panel: in the middle of its chamber, or where measured. */
-  const psuBack = (ph: number) => (C.psu.at === 'side' ? 10 : Math.max(3, C.psu.z !== undefined ? C.psu.z - ph / 2 : (trayZ - ph) / 2));
+  const psuBack = (ph: number) => (C.psu.at === 'side' && C.psu.x1 === undefined ? 10 : Math.max(3, C.psu.z !== undefined ? C.psu.z - ph / 2 : (trayZ - ph) / 2));
 
   /** Where one standing on its edge in front of the tray sits [back towards the tray, top, glass side, bottom] (H2 Flow). */
   const psuEdge = (ph: number, pw: number): FlatRect => {
@@ -658,7 +658,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   if (W_) {
     const atx = W_.specs.ff === 'ATX';
     const len = W_.specs.len;
-    const px = itx || C.psu.at === 'front' ? (C.psu.x1 ?? D - 9) - len : 9 + rx;
+    const px = itx || C.psu.at === 'front' || C.psu.x1 !== undefined ? (C.psu.x1 ?? D - 9) - len : 9 + rx;
     // Black powder-coated steel, as nearly every power supply is.
     const psuMat = mat({ color: '#1c1e23', metalness: 0.45, roughness: 0.55 });
     const psuReg: PsuRegistry = { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), own: (m) => (mats.add(m), m), tex: (t) => (textures.add(t), t) };
@@ -707,7 +707,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // Low down, or as high as the case holds it (H6 Flow).
       const y0 = C.psu.y ?? B - 9 - (atx ? 150 : 125);
       // Its fan breathes through the panel behind the tray; the AC end is at the wall it is screwed to.
-      if (C.psu.at === 'front') placePsu([-1, 0, 0], [0, 0, 1], P(px + len, y0 + (atx ? 150 : 125), z0));
+      if (C.psu.x1 !== undefined || C.psu.at === 'front') placePsu([-1, 0, 0], [0, 0, 1], P(px + len, y0 + (atx ? 150 : 125), z0));
       else placePsu([1, 0, 0], [0, 0, 1], P(px, y0, z0));
     } else {
       const ph = atx ? 86 : 64;
@@ -769,7 +769,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       boardZ,
       boards: { takes: C.ff, set: s.mobo?.specs.ff ?? (['ATX', 'mATX', 'ITX'] as const).find((q) => C.ff.includes(q)) ?? 'ATX' },
       rear: rz0 ? { y: rz0.y + fitted / 2, z: Math.min(W - t - rs / 2 - 2, Math.max(trayZ + rs / 2 + 2, rz0.cz ?? midZ)), size: rs } : null,
-      psu: edge ? [edge[0] + 3, edge[1] + 3, edge[2] - 3, edge[3] - 3] : C.psu.at && C.psu.at !== 'side' && C.psu.at !== 'top' ? null : behind ? [th0 + 3, y0 + 3, th0 + ph - 3, y0 + pw - 3] : [pz - pw / 2 + 3, psuFoot(ph) - ph + 3, pz + pw / 2 - 3, psuFoot(ph) - 3],
+      psu: edge ? [edge[0] + 3, edge[1] + 3, edge[2] - 3, edge[3] - 3] : C.psu.at && ((C.psu.at !== 'side' && C.psu.at !== 'top') || C.psu.x1 !== undefined) ? null : behind ? [th0 + 3, y0 + 3, th0 + ph - 3, y0 + pw - 3] : [pz - pw / 2 + 3, psuFoot(ph) - ph + 3, pz + pw / 2 - 3, psuFoot(ph) - 3],
       // Behind the tray it lies on its side, its fan to the far panel; under a shroud its fan faces down.
       psuScrews: { at: psuHoles.map(([u, v]): [number, number] => (edge ? [edge[2] - v, edge[3] - u] : behind ? [th0 + v, y0 + pw - u] : [pz + pw / 2 - u, psuFoot(ph) - v])), fitted: !!s.psu },
       // A card standing upright at the front leaves the slots at the back closed.
@@ -803,7 +803,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
 
   /** The power supply behind the tray: its place there, for the bay round it. A longer one than usual gets a longer bay. */
   function psuBay(): PsuBay | null {
-    if (!((dual && !shrouded) || C.psu.at === 'side')) return null;
+    if (!((dual && !shrouded) || C.psu.at === 'side') || (C.psu.at === 'side' && C.psu.x1 !== undefined)) return null;
     const small = !!s.psu && s.psu.specs.ff !== 'ATX';
     const [ph, pw] = small ? [64, 125] : [86, 150];
     const z0 = psuBack(ph);
@@ -843,7 +843,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       look,
       shellSize,
       caseLayout(),
-      { white, colour: colour[0], side: sidePanel, open: !!opt.panelOff, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, card: s.gpu?.specs.l, light: () => glow('#ff2d95', 'rainbow') },
+      { white, colour: colour[0], side: sidePanel, open: !!opt.panelOff, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, card: s.gpu?.specs.l, cooler: s.cool?.type === 'Air' ? s.cool.specs.h : undefined, light: () => glow('#ff2d95', 'rainbow') },
       caseMats(),
       reg,
       // Where the fans there now have a place of their own, the bracket for the other sizes is out.

@@ -17,6 +17,8 @@ export interface CaseOptions {
   rad: string | null;
   /** Length of the graphics card fitted, for a cover that has to come out for a long one (Tower 300). */
   card?: number;
+  /** Height of the air cooler fitted, for a fan bracket that has to come off for a tall one (2000D). */
+  cooler?: number;
   /** Built-in lighting, made only where the case has it. */
   light: () => THREE.Material;
 }

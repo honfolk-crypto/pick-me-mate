@@ -172,6 +172,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-corsair-frame-4500x-lx-r': { c: ['Black', 'White'] },
   'case-corsair-frame-5000d-wood-rs': { c: ['Black/Walnut', 'White/Oak'] },
   'case-corsair-frame-5000d-workstation': { c: ['Black', 'White'] },
+  'case-corsair-2000d-rgb-airflow': { c: ['Black', 'White'] },
   'case-corsair-7000d-airflow': { c: ['Black', 'White'] },
   'case-corsair-9000d-rgb-airflow': { c: ['Black', 'White'] },
   'case-corsair-frame-5000d-rs': { c: ['Black', 'White'] },

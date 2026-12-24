@@ -229,7 +229,7 @@ export function renderScene(s: SceneInput): string {
   // PSU bay and PSU
   const bl = C.psu.len;
   const up = C.psu.at === 'front-up';
-  const bx = itx || C.psu.at === 'front' ? (C.psu.x1 ?? D - 9) - bl : 9 + rx;
+  const bx = itx || C.psu.at === 'front' || C.psu.x1 !== undefined ? (C.psu.x1 ?? D - 9) - bl : 9 + rx;
   const pH = W && W.specs.ff === 'ATX' ? 86 : 64;
   if (hasShroud(C)) h += `<rect x="4" y="${shroudTop(C)}" width="${shroudEnd(C) - 4}" height="${B - 4 - shroudTop(C)}" fill="var(--shroud)" stroke="#0007"/>`;
   // In a dual-chamber case the power supply sits behind the motherboard tray, so it is drawn faintly.
@@ -269,7 +269,7 @@ export function renderScene(s: SceneInput): string {
   } else {
     h += `<rect x="${bx}" y="${dualPsu ? (C.psu.y ?? B - 95) : B - 95}" width="${bl}" height="${dualPsu && C.psu.y !== undefined ? 150 : 86}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) {
-      const px = itx || C.psu.at === 'front' ? (C.psu.x1 ?? D - 9) - W.specs.len : 9 + rx;
+      const px = itx || C.psu.at === 'front' || C.psu.x1 !== undefined ? (C.psu.x1 ?? D - 9) - W.specs.len : 9 + rx;
       if (dualPsu && C.psu.y !== undefined) h += `<rect x="${px}" y="${C.psu.y}" width="${W.specs.len}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${px + 8}" y="${C.psu.y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
       else h += `<rect x="${px}" y="${B - 9 - pH}" width="${W.specs.len}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${px + 8}" y="${B - 9 - pH + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
     }

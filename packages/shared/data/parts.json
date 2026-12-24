@@ -70998,5 +70998,285 @@
    "sx": 302,
    "rx": 14
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-2000d-rgb-airflow",
+  "name": "2000D RGB AIRFLOW Black",
+  "brand": "Corsair",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CC-9011246-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011246-ww/2000d-rgb-airflow-mini-itx-pc-case-black-cc-9011246-ww",
+  "specs": {
+   "D": 458,
+   "W": 200,
+   "H": 271,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 365,
+   "stand": {
+    "io": "bottom",
+    "up": "front"
+   },
+   "cc": 165,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "top, above the motherboard",
+    "at": "side",
+    "x1": 420,
+    "y": 51,
+    "z": 56.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 72.4,
+    "y": 34
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 62,
+     "y": 8,
+     "h": 15,
+     "from": "l",
+     "cz": 100,
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "own": {
+      "120": {
+       "t": 15
+      }
+     }
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "fh",
+     "x": 40,
+     "y": 50.8,
+     "from": "l",
+     "cz": 173.5,
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       80,
+       220
+      ]
+     },
+     "own": {
+      "140": {
+       "y": 40.8
+      }
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × AF120 RGB SLIM, 120 mm and 15 mm thick (front)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the right side, with its ports underneath; the cables leave at the back.",
+    "SFX or SFX-L power supply up to 130 mm long, in a cage above the motherboard.",
+    "The bracket for fans or a radiator on the right side has to come off for a tall air cooler.",
+    "The maker also lists two 120 mm fans or a 240 mm radiator at the back, only with a single-slot graphics card."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011246-ww/2000d-rgb-airflow-mini-itx-pc-case-black-cc-9011246-ww"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1e2023"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures and review photos"
+   },
+   "tz": 23,
+   "ft": 16,
+   "rx": 69.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-2000d-rgb-airflow-white",
+  "name": "2000D RGB AIRFLOW White",
+  "brand": "Corsair",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CC-9011247-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011247-ww/2000d-rgb-airflow-mini-itx-pc-case-white-cc-9011247-ww",
+  "specs": {
+   "D": 458,
+   "W": 200,
+   "H": 271,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 365,
+   "stand": {
+    "io": "bottom",
+    "up": "front"
+   },
+   "cc": 165,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "top, above the motherboard",
+    "at": "side",
+    "x1": 420,
+    "y": 51,
+    "z": 56.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 72.4,
+    "y": 34
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 62,
+     "y": 8,
+     "h": 15,
+     "from": "l",
+     "cz": 100,
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "own": {
+      "120": {
+       "t": 15
+      }
+     }
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "fh",
+     "x": 40,
+     "y": 50.8,
+     "from": "l",
+     "cz": 173.5,
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       80,
+       220
+      ]
+     },
+     "own": {
+      "140": {
+       "y": 40.8
+      }
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × AF120 RGB SLIM, 120 mm and 15 mm thick (front)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard stands on its end facing the right side, with its ports underneath; the cables leave at the back.",
+    "SFX or SFX-L power supply up to 130 mm long, in a cage above the motherboard.",
+    "The bracket for fans or a radiator on the right side has to come off for a tall air cooler.",
+    "The maker also lists two 120 mm fans or a 240 mm radiator at the back, only with a single-slot graphics card."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011246-ww/2000d-rgb-airflow-mini-itx-pc-case-black-cc-9011246-ww"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures and review photos"
+   },
+   "tz": 23,
+   "ft": 16,
+   "rx": 69.5
+  }
  }
 ]

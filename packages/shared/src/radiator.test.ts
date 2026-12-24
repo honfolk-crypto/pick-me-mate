@@ -88,7 +88,8 @@ describe('fan positions match the real cases', () => {
     // Measured from Lian Li's own CAD file: the A3-mATX hangs its side fans on a bracket just inside the open side.
     const inside = ['case-lian-li-a3-matx:side', 'case-lian-li-a3-matx-white:side'];
     const bad = cases
-      .filter((c) => c.specs.lay !== 'itx')
+      // Nor where the only panel there is mesh (2000D).
+      .filter((c) => c.specs.lay !== 'itx' && !c.specs.look?.sd.every((q) => q === 'mesh'))
       .flatMap((c) => c.specs.zones.filter((z) => (z.ax === 'fv' || z.ax === 'fh') && !z.back && !z.tray && z.need !== 'mesh').map((z) => `${c.slug}:${z.id}`));
     expect(bad).toEqual(inside);
   });
