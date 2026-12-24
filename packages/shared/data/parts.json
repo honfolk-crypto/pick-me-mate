@@ -51134,7 +51134,7 @@
     },
     {
      "id": "floor",
-     "label": "Bottom (floor, in front of the PSU)",
+     "label": "Floor (in front of the PSU)",
      "ax": "h",
      "x": 310,
      "y": 443,
@@ -51333,7 +51333,7 @@
     },
     {
      "id": "floor",
-     "label": "Bottom (floor, in front of the PSU)",
+     "label": "Floor (in front of the PSU)",
      "ax": "h",
      "x": 310,
      "y": 443,

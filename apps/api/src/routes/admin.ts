@@ -68,6 +68,7 @@ const gpuMountSchema = z.object({
   riser: flag,
   kit: z.string().max(160).optional(),
   cc: num(20, 300).optional(),
+  def: z.literal(1).optional(),
   x: z.number().optional(),
   y: z.number().optional(),
 });
@@ -81,11 +82,15 @@ const caseLookSchema = z.object({
   tp: z.enum(['mesh', 'solid', 'glass']),
   bk: z.literal('mesh').optional(),
   cn: z.enum(['pano', 'angle', 'curve']).optional(),
+  fans: z.literal('White').optional(),
   gap: z.literal(1).optional(),
   fold: z.literal(1).optional(),
   trim: z.literal(1).optional(),
   led: z.enum(['edges', 'base']).optional(),
   base: num(1, 200).optional(),
+  sb: num(1, 300).optional(),
+  rib: z.literal(1).optional(),
+  face: z.array(z.object({ k: z.enum(['plate', 'odd', 'fdd', 'bay', 'slats', 'io', 'ctl']), u: num(0, 500), y: num(0, 900), w: num(1, 500), h: num(1, 900), d: z.enum(['h', 'v']).optional() })).max(20).optional(),
   ref: z.string().max(300),
 });
 
@@ -137,7 +142,7 @@ export const specSchemas = {
     D: num(100, 800), W: num(100, 800), H: num(100, 900),
     ff: z.array(ff).min(1),
     gp: num(50, 600), gpRad: z.record(z.number()).optional(), gm: z.array(gpuMountSchema).max(3).optional(), noFlat: z.literal(1).optional(), cc: num(30, 300),
-    psu: z.object({ t: z.array(z.string()).min(1), len: num(50, 400), sfx: z.number().optional(), pos: z.string(), at: z.enum(['front', 'front-up', 'side']).optional(), y: num(0, 400).optional(), x: num(0, 700).optional(), x1: num(0, 700).optional(), dn: z.literal(1).optional() }),
+    psu: z.object({ t: z.array(z.string()).min(1), len: num(50, 400), sfx: z.number().optional(), pos: z.string(), at: z.enum(['front', 'front-up', 'side', 'top']).optional(), y: num(0, 400).optional(), z: num(0, 800).optional(), x: num(0, 700).optional(), x1: num(0, 700).optional(), dn: z.literal(1).optional() }),
     lay: z.enum(['std', 'dual', 'itx']),
     bd: z.object({ x: z.number(), y: z.number() }),
     tz: num(4, 200).optional(), ft: num(0, 60).optional(), sh: num(100, 800).optional(), sx: num(50, 800).optional(), rx: num(0, 60).optional(),
