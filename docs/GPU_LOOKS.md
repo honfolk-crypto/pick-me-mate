@@ -8,9 +8,10 @@ page. A maker's height takes in the slot contacts (checked against ASUS's straig
 the shroud itself starts about 10 mm above the bottom.
 
 - Models: `apps/web/src/lib/gpuStyles.ts` (the card and its bracket), `gpuShrouds.ts` (each line's front: outline, panels,
-  facets, lines, light bars), `gpuShapes.ts` (shape helpers), `gpuBadges.ts` (logos on the fan hubs). Which line each card belongs to, its fans, backplate, plugs
-  and edge lights: `gpuLookList.ts` (matched on brand and name, so a new card in a known line gets its look).
-- Test: `apps/web/src/lib/gpuStyles.test.ts` (every catalogue card has a look, stays inside its size, leaves its fans open
+  facets, lines, light bars), `gpuShapes.ts` (shape helpers), `gpuBadges.ts` (logos on the fan hubs), `gpuBacks.ts`
+  (each line's backplate, and the names and marks on its top edge). Which line each card belongs to, its fans, plugs and
+  edge lights: `gpuLookList.ts` (matched on brand and name, so a new card in a known line gets its look).
+- Test: `apps/web/src/lib/gpuStyles.test.ts` (every catalogue card has a look and its own backplate, stays inside its size, leaves its fans open
   to the front, stays under 60,000 triangles, has lights only when the catalogue says it does, and gets the right power
   plugs for the checked cards).
 - Lights follow the catalogue's `led`: a card the catalogue lists without lighting shows dull lenses.
@@ -21,8 +22,7 @@ the shroud itself starts about 10 mm above the bottom.
 The shape of each line's front follows the makers' own product pictures already on the site (`apps/web/public/parts/`),
 looked at by eye, so panel positions are close but not measured. Sapphire's come from the straight-on pictures on its
 own product pages, ZOTAC SOLID's from the pictures in the maker's brochure, and the Intel Limited Edition's from KitGuru's
-photos. Only ZOTAC's Twin Edge and AMP have no picture we could open: their front is a guess and their hubs are left
-plain. Other details come from reviews
+photos. Other details come from reviews
 that describe the card in words:
 
 | Look | Cards | Source | Checked | Best guesses |
@@ -46,7 +46,7 @@ that describe the card in words:
 | `gb-gaming` | Gigabyte GAMING (OC) | [HWCooling GAMING OC RX 9070 XT](https://www.hwcooling.net/en/radeon-rx-9070-xt-gaming-oc-gigabytes-affordable-choice/2/) | Black with grey, ARGB strip under a sliding logo near the edge's end, three 8-pin set in | |
 | `aorus`, `aorus-elite` | AORUS Master, Elite | Maker pictures | Lit fan rings; the Elite has slanted slots under the fans and simpler hubs | Edge light; the Master's side screen isn't drawn |
 | `zotac-solid` | ZOTAC SOLID | [ThinkComputers SOLID OC](https://thinkcomputers.org/zotac-gaming-geforce-rtx-5070-solid-oc-graphics-card-review/2/) | Grey metal cut with slanted slits, ringed fans, tan hubs with the white horns, tan strip on the top edge, lit logo the only light, 12VHPWR mid-card, cut-out | |
-| `zotac-twin` | ZOTAC Twin Edge, AMP | none found in words | | All of it: plain dark with ringed fans and bare hubs |
+| `zotac-amp`, `zotac-twin` | ZOTAC AMP, Twin Edge | [TechPowerUp RTX 5060 Ti AMP](https://www.techpowerup.com/review/zotac-geforce-rtx-5060-ti-amp-16-gb/) photos | AMP: warm grey ribbed front, tan hubs with white horns, gold printing on the back | Twin Edge: the AMP's shapes in plain greys |
 | `pny`, `pny-slim`, `pny-argb` | PNY | Maker pictures | Facets between the fans; two-tone two-fan Slim; light arcs and bars on the EPIC-X | |
 | `xfx-swift` | XFX Swift | [TechPowerUp Swift RX 9060 XT](https://www.techpowerup.com/review/xfx-radeon-rx-9060-xt-swift-oc-16-gb/4.html) | Mostly black soft plastic, lit XFX logo at the end of the top edge, big cut-out | |
 | `xfx-quicksilver`, `xfx-mercury` | XFX | none found in words | | Black fronts from maker pictures; Mercury's light runs along the top edge |
@@ -66,15 +66,28 @@ Taichi Radeon cards use a 16-pin (hidden under the cover on the Nitro+).
 Trio: dragon on black, silver, black). The ASUS, ROG and MSI dragon outlines come from [Simple Icons](https://simpleicons.org)
 (CC0; the marks remain their owners' trademarks). TUF, PNY, XFX, AORUS, Taichi, Steel Legend and Gigabyte's G are redrawn
 by eye, as are Sapphire's PULSE, PURE and fox and ZOTAC's horns. A hub is marked only where a picture shows a mark: the
-Founders Edition, Intel, Suprim and the outer Nitro+ hubs are bare metal on the real cards, and ZOTAC's Twin Edge and AMP
-are left bare because we have no picture. The Vanguard uses the standard MSI dragon in place of its own dragon head, and
+Founders Edition, Intel, Suprim and the outer Nitro+ hubs are bare metal on the real cards. The Vanguard uses the standard MSI dragon in place of its own dragon head, and
 the Suprim's faint etching is left out.
+
+## Backplates and top edges
+
+`gpuBacks.ts` draws each line's backplate over a straight-on photo: positions are the photo's own pixels, with the
+bracket on the left and the slot contacts at the top, and `box` is the plate in that photo. The card model turns them into
+cut-outs, slots, the sprung bracket behind the chip, screws and printing. Where a line's two-fan card has another plate it
+is drawn from its own photo (`from`). The photos are the "The Card" pages of TechPowerUp's reviews and the makers' own
+product pages (PNY, Sapphire Pure, ASUS Dual, XFX, Gigabyte, MSI Shadow). We only looked at them: none is stored here, and
+nothing is copied from another site's 3D models.
+
+Best guesses, because no straight-on photo of the back was found:
+
+- ZOTAC Twin Edge uses the AMP's plate in greys.
+- ASUS Dual RTX 5050 uses the RTX 5060's plate.
+- PNY's one and two fan cards use the three fan card's plate.
 
 ## Known limits
 
-- The chip family on the top edge is plain type; logos elsewhere on the shroud and backplate are left out.
-
-- RGB is one colour at a time, not a rainbow spread across the card.
-- Screws, small board parts, heat pipes, the number of fins and the backplate's slots are generic, not each card's own.
+- Small board parts, heat pipes and the number of fins are generic, not each card's own. Lettering is in a plain typeface
+  close to the maker's, not its own.
+- A rainbow light runs in one spread of colours along the card; a maker's own light patterns aren't copied.
 - Display outputs are the usual set (three DisplayPort, one HDMI; fewer on low cards), not each card's list.
 - White cards (White Edition, Pure, Steel Legend) are drawn a little under full white so their edges show.
