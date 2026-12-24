@@ -153,6 +153,7 @@ export function slotRect(z: Zone, size: number, i: number, n = 1, shift?: number
  */
 export function tubeEnds(z: Zone): TubeEnd[] {
   if (z.ax === 'v') return ['top', 'bottom'];
+  if (z.tubeEnd === 'top') return ['top', 'bottom'];
   return z.ax === 'fv' ? ['bottom', 'top'] : ['front', 'rear'];
 }
 
@@ -168,6 +169,8 @@ export function radiatorRect(z: Zone, len: number, fanSize: number, n = 1, shift
   const y0 = z.at?.[fanSize]?.[0] ?? z.y;
   if (z.ax === 'fh') return { x: z.x - 5, y: z.y - 5, w: len + 10, h: fanSize + 10 };
   if (z.ax === 'fv') return { x: z.x - 5, y: y0 - 5, w: fanSize + 10, h: len + 10 };
+  // Behind the bracket's 1.5 mm steel, clear of the fans screwed to its other face.
+  if (z.ax === 'v' && z.radIn) return { x: z.x - 2 - t, y: y0, w: t, h: len };
   if (z.ax === 'v') return { x: z.inw[0] < 0 ? z.x + (z.w ?? 25) - t : z.x, y: y0, w: t, h: len };
   // Lined up with the first fans of the row, which are the ones the radiator uses.
   const x0 = rowStart(z, fanSize, n, shift);
@@ -191,6 +194,7 @@ export function radTank(cooler: Pick<Part<CoolSpecs>, 'specs'>): number {
  * the radiator takes the spot against the wall. Face-on positions keep their outline (the radiator sits behind the fans).
  */
 export function radFanOffset(z: Zone, t = 27): { dx: number; dy: number } {
+  if (z.radIn) return { dx: 0, dy: 0 };
   if (z.ax === 'v') return { dx: (z.inw[0] < 0 ? -1 : 1) * (t + 1), dy: 0 };
   if (z.ax === 'h') return { dx: 0, dy: (z.inw[1] > 0 ? 1 : -1) * (t + 1) };
   return { dx: 0, dy: 0 };

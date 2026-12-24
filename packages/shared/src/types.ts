@@ -103,8 +103,12 @@ export interface Zone {
    * smaller ones): mm from the back for an edge-on position, thickness, and middle across the case where not `cz`.
    */
   own?: Record<string, { x?: number; t?: number; cz?: number }>;
-  /** 1 where the front fans stand ahead of the steel frame they are screwed to, under the front panel (Retro 360). */
+  /** 1 where the front fans stand ahead of the steel frame they are screwed to, under the front panel (Retro 360); or the top fans stand on a shelf that runs over the motherboard tray (H2 Flow). */
   outer?: 1;
+  /** The end the tubes should leave a side radiator from, where the usual bottom end is hemmed in by the shroud's fans (Retro 360). */
+  tubeEnd?: 'top';
+  /** 1 where a front radiator hangs on the inner face of its bracket and its fans stay ahead of it (H2 Flow), instead of the other way round. */
+  radIn?: 1;
   /** 1 for side-panel mounts behind the motherboard tray (the far side, not the glass). Only used with ax 'fh'/'fv'. */
   back?: 1;
   /**
@@ -143,6 +147,15 @@ export interface GpuMountSpec {
   cc?: number;
   /** 1 to show the card this way unless the user picks another (the NR200P comes with its riser and shows the card on edge). */
   def?: 1;
+  /** Tallest card that fits this way (mm, bracket side to top edge), where the maker lists one. */
+  tall?: number;
+  /**
+   * 1 for an upright card in a chamber of its own behind the motherboard tray: its fans face the far side panel, its
+   * ports face down and its connector faces the back (H2 Flow). `x` is then the card's connector edge, `z` its backplate.
+   */
+  far?: 1;
+  /** Where the backplate of a card behind the tray stands (mm from the far side panel). */
+  z?: number;
   /** Upright cards: the rear face of the card (x) and its lower end (y), case mm. Vertical cards: the top edge (y). */
   x?: number;
   y?: number;
@@ -249,17 +262,18 @@ export interface CaseSpecs {
      * 'front' lies flat at the bottom front with no shroud (ASUS AP201); 'front-up' stands against the front panel,
      * above the graphics card (Lian Li A3-mATX); 'side' stands on its side at the bottom rear, against the far side
      * panel and behind an upright wall instead of under a shroud (H7 Flow); 'top' lies flat at the top rear, above the
-     * motherboard, its fan facing down (HYTE X50).
+     * motherboard, its fan facing down (HYTE X50); 'edge' stands on its edge at the bottom rear, in front of the tray,
+     * its fan facing the glass side (H2 Flow).
      */
-    at?: 'front' | 'front-up' | 'side' | 'top';
+    at?: 'front' | 'front-up' | 'side' | 'top' | 'edge';
     /**
-     * How far below the case top the power supply starts (mm): for 'top', for 'front-up' (60 when left out), or in a rear chamber
+     * How far below the case top the power supply starts (mm): for 'top', 'edge', for 'front-up' (60 when left out), or in a rear chamber
      * that holds it high up (H6 Flow; at the floor when left out).
      */
     y?: number;
     /**
      * Its middle, mm from the far side panel: for 'top', where it isn't the main chamber's middle (Torrent 2), or in a
-     * rear chamber, where it isn't that chamber's (AIR 5400).
+     * rear chamber, where it isn't that chamber's (AIR 5400). For 'edge': where its fan side stands.
      */
     z?: number;
     /** For 'front-up': set where it lies flat against the tray beside the board instead (NR200P): its rear side, mm from the back. */

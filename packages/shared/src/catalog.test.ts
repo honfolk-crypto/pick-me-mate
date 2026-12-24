@@ -204,7 +204,9 @@ describe('parts.json', () => {
     for (const p of parts) {
       const s = p.specs;
       if (p.category === 'case') {
-        chk(s.gp <= s.D, p, `longest card ${s.gp} mm is longer than the case (${s.D} mm deep)`);
+        // A card on its end behind the tray (H2 Flow) runs up the case instead of along it.
+        const [room, way] = s.gm?.some((m: { far?: 1 }) => m.far) ? [s.H, 'high'] : [s.D, 'deep'];
+        chk(s.gp <= room, p, `longest card ${s.gp} mm is longer than the case (${room} mm ${way})`);
         chk(s.cc <= s.W - 15, p, `cooler height ${s.cc} mm leaves no room for the board in a ${s.W} mm wide case`);
         chk(s.psu.len <= s.D, p, 'PSU length exceeds case depth');
         chk(s.bd.y + 170 < s.H, p, 'the board would not fit under the top panel');

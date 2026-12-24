@@ -58,6 +58,8 @@ const zoneSchema = z.object({
   czRad: num(0, 400).optional(),
   own: z.record(z.object({ x: num(0, 700).optional(), t: num(10, 60).optional(), cz: num(0, 400).optional() })).optional(),
   outer: z.literal(1).optional(),
+  tubeEnd: z.literal('top').optional(),
+  radIn: z.literal(1).optional(),
   turn: z.object({ x: num(0, 700), z: num(0, 400) }).optional(),
   back: z.literal(1).optional(),
   tray: z.literal(1).optional(),
@@ -76,6 +78,9 @@ const gpuMountSchema = z.object({
   def: z.literal(1).optional(),
   x: z.number().optional(),
   y: z.number().optional(),
+  tall: num(50, 250).optional(),
+  far: z.literal(1).optional(),
+  z: num(0, 300).optional(),
 });
 /** Spec shape each category must have; the compatibility checker and the preview depend on these fields. */
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
@@ -147,7 +152,7 @@ export const specSchemas = {
     D: num(100, 800), W: num(100, 800), H: num(100, 900),
     ff: z.array(ff).min(1),
     gp: num(50, 600), gpRad: z.record(z.number()).optional(), gm: z.array(gpuMountSchema).max(3).optional(), noFlat: z.literal(1).optional(), cc: num(30, 300),
-    psu: z.object({ t: z.array(z.string()).min(1), len: num(50, 400), sfx: z.number().optional(), pos: z.string(), at: z.enum(['front', 'front-up', 'side', 'top']).optional(), y: num(0, 400).optional(), z: num(0, 800).optional(), x: num(0, 700).optional(), x1: num(0, 700).optional(), dn: z.literal(1).optional() }),
+    psu: z.object({ t: z.array(z.string()).min(1), len: num(50, 400), sfx: z.number().optional(), pos: z.string(), at: z.enum(['front', 'front-up', 'side', 'top', 'edge']).optional(), y: num(0, 400).optional(), z: num(0, 800).optional(), x: num(0, 700).optional(), x1: num(0, 700).optional(), dn: z.literal(1).optional() }),
     lay: z.enum(['std', 'dual', 'itx']),
     bd: z.object({ x: z.number(), y: z.number() }),
     tz: num(4, 200).optional(), ft: num(0, 60).optional(), sh: num(100, 800).optional(), sx: num(50, 800).optional(), rx: num(0, 60).optional(),

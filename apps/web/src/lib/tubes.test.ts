@@ -41,9 +41,10 @@ const FITTING = 45;
 /**
  * Tube ends that have no clear way in the real case either, so the builder would pick the other end: in the A3-mATX
  * the front-top corner holds the power supply; in the CH780 the card only mounts upright at the rear, 8 mm over the
- * bottom radiator, so it covers the rear end tank.
+ * bottom radiator, so it covers the rear end tank; in the Retro 360 the side radiator's bottom tank is down inside the
+ * power supply cover, under the front fan on that cover, so its tubes leave at the top unless the user says otherwise.
  */
-const TIGHT = ['case-lian-li-a3-matx top front', 'case-deepcool-ch780 bottom rear'];
+const TIGHT = ['case-lian-li-a3-matx top front', 'case-deepcool-ch780 bottom rear', 'case-thermaltake-retro-360-tg side bottom'];
 
 describe('3D view: AIO tubes', () => {
   it('route around the other parts from the radiator to the pump', () => {

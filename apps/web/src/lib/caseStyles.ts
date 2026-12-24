@@ -12,6 +12,7 @@ import { across, bar, flap, openBracket, sails, sideFans, sideFrame, slotRows, t
 import { FRACTAL } from './caseFractal';
 import { LIAN_LI } from './caseLianLi';
 import { MAKERS } from './caseMakers';
+import { H2_FLOW } from './caseH2Flow';
 import { H3_FLOW } from './caseH3Flow';
 import { FLP02 } from './caseFlp02';
 import { RETRO_260, RETRO_360 } from './caseRetro';
@@ -303,6 +304,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'air-5400': AIR_5400,
   ...XT_VIEW,
   'h3-flow': H3_FLOW,
+  'h2-flow': H2_FLOW,
   'retro-360': RETRO_360,
   'retro-260': RETRO_260,
   flp02: FLP02,

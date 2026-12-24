@@ -275,6 +275,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const dual = C.lay === 'dual';
   /** The motherboard tray. Dual-chamber cases keep the power supply and cables in a chamber behind it. */
   const trayZ = trayDepth(C);
+  /** A chamber behind the tray where the graphics card stands on its end (H2 Flow). */
+  const farCard = C.gm?.find((m) => m.far);
   /** Power supply under a shroud in the main chamber (rather than behind the tray). */
   const shrouded = hasShroud(C);
   const boardZ = trayZ + 8;
@@ -291,6 +293,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
 
   /** Where one on its side behind the tray starts, off the far side panel: in the middle of its chamber, or where measured. */
   const psuBack = (ph: number) => (C.psu.at === 'side' ? 10 : Math.max(3, C.psu.z !== undefined ? C.psu.z - ph / 2 : (trayZ - ph) / 2));
+
+  /** Where one standing on its edge in front of the tray sits [back towards the tray, top, glass side, bottom] (H2 Flow). */
+  const psuEdge = (ph: number, pw: number): FlatRect => {
+    const z = C.psu.z ?? trayZ + 10 + ph;
+    const y = C.psu.y ?? B - 9 - pw;
+    return [z - ph, y, z, y + pw];
+  };
 
   /** How far down its underside is: on the floor, or hanging under the roof (HYTE X50). */
   const psuFoot = (ph: number) => (C.psu.at === 'top' ? (C.psu.y ?? 9) + ph : B - 9);
@@ -471,7 +480,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     }
     // The tray stops short of a graphics card standing upright on the shroud at the front (SUP 01), which has the full
     // width of the case to itself.
-    const upright = C.gm?.find((m) => m.kind === 'upright');
+    const upright = C.gm?.find((m) => m.kind === 'upright' && !m.far);
     // It also stops at a side bracket beside the board, which is set into it.
     const trayBracket = C.zones.filter((z) => z.tray && !z.on).map((z) => z.x - 4);
     const trayEnd = Math.min(upright?.x !== undefined && upright.y !== undefined && upright.y <= H - 96 ? upright.x - 6 : D - R, ...trayBracket);
@@ -671,6 +680,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // supply sits back against the tray to let it pass; otherwise it stands against the glass side.
       const z0 = vCard ? trayZ + 2 : W - t - 4 - l;
       box(D - 9 - ph, D - 9, C.psu.y ?? PSU_UP_Y, (C.psu.y ?? PSU_UP_Y) + pw, z0, z0 + l, psuMat);
+    } else if (C.psu.at === 'edge') {
+      const [, , z1, y1] = psuEdge(atx ? 86 : 64, atx ? 150 : 125);
+      placePsu([1, 0, 0], [0, 0, -1], P(2 + rx, y1, z1));
     } else if ((dual && !shrouded) || C.psu.at === 'side') {
       // On its side in the rear chamber.
       const th = atx ? 86 : 64;
@@ -732,17 +744,18 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // The unit's threaded holes, from the corner by its fan: Intel's ATX12V design guide 2.2, figure 9, and SFX units' own.
     const psuHoles: [number, number][] = pw === 150 ? [[6, 6], [144, 6], [6, 70], [120, 80]] : [[6, 6], [119, 6], [6, 57.5], [119, 57.5]];
     const y0 = C.psu.y ?? B - 9 - pw;
+    const edge = C.psu.at === 'edge' ? psuEdge(ph, pw) : null;
     return {
       // Openings are placed from an ATX board's top edge; a Mini-ITX case gives its own board's.
       bd: bd,
       boardZ,
       boards: { takes: C.ff, set: s.mobo?.specs.ff ?? (['ATX', 'mATX', 'ITX'] as const).find((q) => C.ff.includes(q)) ?? 'ATX' },
       rear: rz0 ? { y: rz0.y + fitted / 2, z: Math.min(W - t - rs / 2 - 2, Math.max(trayZ + rs / 2 + 2, rz0.cz ?? midZ)), size: rs } : null,
-      psu: C.psu.at && C.psu.at !== 'side' && C.psu.at !== 'top' ? null : behind ? [th0 + 3, y0 + 3, th0 + ph - 3, y0 + pw - 3] : [pz - pw / 2 + 3, psuFoot(ph) - ph + 3, pz + pw / 2 - 3, psuFoot(ph) - 3],
+      psu: edge ? [edge[0] + 3, edge[1] + 3, edge[2] - 3, edge[3] - 3] : C.psu.at && C.psu.at !== 'side' && C.psu.at !== 'top' ? null : behind ? [th0 + 3, y0 + 3, th0 + ph - 3, y0 + pw - 3] : [pz - pw / 2 + 3, psuFoot(ph) - ph + 3, pz + pw / 2 - 3, psuFoot(ph) - 3],
       // Behind the tray it lies on its side, its fan to the far panel; under a shroud its fan faces down.
-      psuScrews: { at: psuHoles.map(([u, v]): [number, number] => (behind ? [th0 + v, y0 + pw - u] : [pz + pw / 2 - u, psuFoot(ph) - v])), fitted: !!s.psu },
+      psuScrews: { at: psuHoles.map(([u, v]): [number, number] => (edge ? [edge[2] - v, edge[3] - u] : behind ? [th0 + v, y0 + pw - u] : [pz + pw / 2 - u, psuFoot(ph) - v])), fitted: !!s.psu },
       // A card standing upright at the front leaves the slots at the back closed.
-      taken: s.gpu && s.mobo && cardAt !== 'upright' ? [first, first + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
+      taken: s.gpu && ((s.mobo && cardAt !== 'upright') || farCard) ? [farCard ? 0 : first, (farCard ? 0 : first) + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
       vertical: cardAt === 'vertical',
       board: s.mobo ? { top: bd.y, ports: moboLayoutFor(s.mobo)?.ports ?? [], shield: moboLayoutFor(s.mobo)?.shield ?? '#1b1c20' } : null,
       trayEnd: Math.min(D - R, ...zones.filter((z) => z.tray && !z.on).map((z) => z.x - 4)),
@@ -1280,7 +1293,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const [c0, c1] = [t0[1], t1[0]];
     let ext: Ext[];
     if (z.ax === 'v') {
-      const [f0, f1] = z.inw[0] < 0 ? [rr.x - rfd - 1, rr.x] : [rr.x + rr.w, rr.x + rr.w + rfd + 1];
+      const [f0, f1] = z.radIn ? [z.x, z.x + rfd] : z.inw[0] < 0 ? [rr.x - rfd - 1, rr.x] : [rr.x + rr.w, rr.x + rr.w + rfd + 1];
       ext = [[rr.x, rr.x + rr.w, t0[0], t1[1], z0, z1], [f0, f1, c0, c1, z0, z1]];
     } else if (z.ax === 'h') {
       const [f0, f1] = z.inw[1] > 0 ? [rr.y + rr.h, rr.y + rr.h + rfd + 1] : [rr.y - rfd - 1, rr.y];
@@ -1687,6 +1700,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       put(styled(p.h, zf - zb, Math.round(Math.min(fs, p.h - 20))), X, Y, Z, P(p.x, p.y + p.h, zb));
       put(bracket(p.h, zf - zb), X, Y, Z, P(1 + rx, p.y + p.h, zb));
       if (slotAt) riser(slotAt, P(p.x + 40, p.y + p.h, zb + 8));
+    } else if (farCard) {
+      // Behind the tray, on its end: fans to the far side panel, connector to the back, ports down.
+      const zb = farCard.z ?? trayZ - 14;
+      put(styled(p.cardH, th, fs), Y, X, Z.clone().negate(), P(p.x, p.y + p.h, zb));
+      // A bracket is 120 mm long however tall the card.
+      put(bracket(Math.min(p.cardH, 111), th), Y, X, Z.clone().negate(), P(p.x, p.y + p.h + 3, zb));
     } else {
       // Standing on its end with fans facing the front panel, centred across the case, the top edge facing the glass.
       const ht = Math.min(p.cardH, W - 20);
@@ -1847,7 +1866,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         if (part === 'gpu') cardBoxes.add(b);
       });
     }
-    const space = { bounds: new THREE.Box3(P(rx + R + t, B - t, trayZ - 1), P(D - R - t, R + t, W - t - 3)), obstacles };
+    const space = { bounds: new THREE.Box3(P(rx + R + t, B - t, farCard ? trayZ - 46 : trayZ - 1), P(D - R - t, R + t, W - t - 3)), obstacles };
     const [bw] = boardSize(M);
     const edge = C.bd.x + bw;
     const end = Math.min(D - R, ...C.zones.filter((z) => z.tray && !z.on).map((z) => z.x - 4));
@@ -1857,9 +1876,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const sockets = (moboLayoutFor(M)?.boxes ?? []).filter((q) => q[4] === 12.6);
     const main = sockets.find((q) => Math.max(q[2], q[3]) > 45);
     const cpu = sockets.filter((q) => Math.round(q[2]) === 18 && q[1] < 30);
-    const at = (x: number, y: number) => P(x, y, trayZ + 0.5);
+    const at = (x: number, y: number) => P(x, y, farCard && x > edge ? trayZ - 40 : trayZ + 0.5);
     /** Beside the board, from close to it outwards, in front of nothing that hangs on the tray. */
-    const beside = [20, 28, 38, 14, 50].map((q) => edge + q).filter((x) => x < end - 11);
+    /** The H2 Flow's tray is cut back beside the board for this cable [from the back, down]: the way left when a radiator stands in front. */
+    const NOTCH: [number, number][] = [[180, 153], [182, 153], [184, 153]];
+    const beside = (farCard ? [19, 22, 26] : [20, 28, 38, 14, 50]).map((q) => edge + q).filter((x) => x < end - 11);
     const found: Cable[] = [];
     const names: string[] = [];
     const lay = (name: 'board' | 'cpu' | 'gpu', p: CablePlug, exits: THREE.Vector3[]) => {
@@ -1876,14 +1897,15 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     };
     if (main) {
       const y = C.bd.y + main[1] + main[3] / 2;
-      if (main[3] > main[2]) lay('board', atxPlug(plug(main), Z, Y, 24), beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))));
+      if (main[3] > main[2]) lay('board', atxPlug(plug(main), Z, Y, 24), [...beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))), ...(farCard ? NOTCH.map(([x, y1]) => at(x, y1)) : [])]);
     }
     for (const q of cpu) {
       const x = C.bd.x + q[0] + q[2] / 2;
       lay('cpu', atxPlug(plug(q), Z, X, 8), [14, 10, 20, 8].filter((up) => C.bd.y - up - 9 > R + t).map((up) => at(x, C.bd.y - up)));
     }
     const card = group.children.find((o) => o.userData.plug);
-    if (card && s.gpu) {
+    // Behind the tray it is fed from there, out of sight of the glass side.
+    if (card && s.gpu && !farCard) {
       const { at: from, kind } = card.userData.plug as { at: THREE.Vector3; kind: string };
       const turn = (v: THREE.Vector3) => v.transformDirection(card.matrixWorld);
       const top = H / 2 - card.localToWorld(from.clone()).y;
@@ -1907,8 +1929,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     };
     one('wires', sleeve);
     one('plugs', shellM);
-    one('grommet', rubber);
-    one('hole', dark);
+    // With the tray open round the board, cables go past its edges and need no holes.
+    if (!farCard) (one('grommet', rubber), one('hole', dark));
+    else for (const c of found) (c.grommet.dispose(), c.hole.dispose());
   }
 
   /**
@@ -2026,7 +2049,7 @@ export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' 
   if (s.ram) parts.push(`${s.ram.specs.k} sticks of ${s.ram.specs.rgb ? 'RGB ' : ''}memory`);
   if (s.gpu) {
     const m = effectiveGpuMount(c, s.gpuMount);
-    const how = m === 'vertical' ? ', mounted vertically on a riser with its fans facing the glass' : m === 'upright' ? ', standing upright at the front of the case on a riser' : '';
+    const how = m === 'vertical' ? ', mounted vertically on a riser with its fans facing the glass' : m === 'upright' && c?.specs.gm?.some((q) => q.far) ? ', standing on its end behind the motherboard on a riser' : m === 'upright' ? ', standing upright at the front of the case on a riser' : '';
     parts.push(`${s.gpu.name} graphics card${how}`);
   }
   const size = c

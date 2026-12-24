@@ -47532,7 +47532,8 @@
       240,
       360
      ],
-     "tray": 1
+     "tray": 1,
+     "tubeEnd": "top"
     },
     {
      "id": "rear",
@@ -51106,6 +51107,315 @@
    "tz": 36.6,
    "ft": 25,
    "rx": 10
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-nzxt-h2-flow",
+  "name": "H2 Flow Black",
+  "brand": "NZXT",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CI-H21FB-01",
+  "makerUrl": "https://nzxt.com/products/h2-flow",
+  "specs": {
+   "D": 263,
+   "W": 181,
+   "H": 435,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 331,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "len": 331,
+     "th": 65,
+     "tall": 150,
+     "riser": 1,
+     "def": 1,
+     "x": 17,
+     "y": 370,
+     "z": 68
+    }
+   ],
+   "noFlat": 1,
+   "cc": 75,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "bottom rear, on its edge under the motherboard",
+    "at": "edge",
+    "y": 251.7,
+    "z": 155.3
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.2,
+    "y": 69.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 225,
+     "y": 70,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       90,
+       210
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "th": {
+      "120": 60,
+      "140": 60
+     },
+     "cz": 90.5,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 11,
+     "y": 13,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 90.5,
+     "outer": 1
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2× F120Q (top)",
+   "notes": [
+    "Mini-ITX boards only.",
+    "The graphics card stands on its end in its own chamber behind the motherboard, on the included PCIe 5.0 x16 riser (260 mm), with its ports facing down.",
+    "Cards up to 331 mm long, 150 mm tall and 65 mm thick.",
+    "SFX or SFX-L power supply up to 130 mm long.",
+    "Fit the graphics card before the front fans and radiator, as NZXT's manual says.",
+    "The front radiator and its fans can be 60 mm thick together."
+   ],
+   "src": [
+    "NZXT product page and manual",
+    "https://nzxt.com/products/h2-flow"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "bk": "mesh",
+    "ref": "maker product page photos and manual"
+   },
+   "ft": 19,
+   "tz": 82.7,
+   "rx": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-nzxt-h2-flow-white",
+  "name": "H2 Flow White",
+  "brand": "NZXT",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CI-H21FW-01",
+  "makerUrl": "https://nzxt.com/products/h2-flow",
+  "specs": {
+   "D": 263,
+   "W": 181,
+   "H": 435,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 331,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "len": 331,
+     "th": 65,
+     "tall": 150,
+     "riser": 1,
+     "def": 1,
+     "x": 17,
+     "y": 370,
+     "z": 68
+    }
+   ],
+   "noFlat": 1,
+   "cc": 75,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "bottom rear, on its edge under the motherboard",
+    "at": "edge",
+    "y": 251.7,
+    "z": 155.3
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.2,
+    "y": 69.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 225,
+     "y": 70,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       90,
+       210
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "th": {
+      "120": 60,
+      "140": 60
+     },
+     "cz": 90.5,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 11,
+     "y": 13,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 90.5,
+     "outer": 1
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2× F120Q (top)",
+   "notes": [
+    "Mini-ITX boards only.",
+    "The graphics card stands on its end in its own chamber behind the motherboard, on the included PCIe 5.0 x16 riser (260 mm), with its ports facing down.",
+    "Cards up to 331 mm long, 150 mm tall and 65 mm thick.",
+    "SFX or SFX-L power supply up to 130 mm long.",
+    "Fit the graphics card before the front fans and radiator, as NZXT's manual says.",
+    "The front radiator and its fans can be 60 mm thick together."
+   ],
+   "src": [
+    "NZXT product page and manual",
+    "https://nzxt.com/products/h2-flow"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "bk": "mesh",
+    "ref": "maker product page photos and manual",
+    "fans": "White"
+   },
+   "ft": 19,
+   "tz": 82.7,
+   "rx": 0
   }
  },
  {

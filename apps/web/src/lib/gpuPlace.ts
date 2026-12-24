@@ -43,6 +43,11 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
     const y = spec?.y ?? Math.max(top, floor - RISER_GAP_MM - cardH);
     return { mount, x: gx, y, w: g.specs.l, h: cardH, th, cardH, lim };
   }
+  if (mount === 'upright' && spec?.far) {
+    // Behind the tray: seen from the glass side it is as wide as the card is tall.
+    const y = (spec.y ?? C.H - 40) - g.specs.l;
+    return { mount, x: spec.x ?? gx, y, w: cardH, h: g.specs.l, th, cardH, lim };
+  }
   if (mount === 'upright') {
     // Without a maker position, stand it just behind the front fans, leaving room for a radiator there.
     const front = Math.min(C.D, ...C.zones.filter((z) => z.ax === 'v' && z.inw[0] < 0).map((z) => z.x));

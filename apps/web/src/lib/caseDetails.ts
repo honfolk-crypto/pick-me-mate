@@ -9,6 +9,7 @@ import type { CaseLookId } from './caseLookList';
 import { AIR_5400_TRAY } from './caseAir5400';
 import { FRAME_5000D_TRAY } from './caseFrame5000d';
 import type { Hole, Rect } from './caseKit';
+import { H2_FLOW_TRAY } from './caseH2Flow';
 import { TORRENT_TRAY } from './caseTorrent';
 
 type At = [number, number];
@@ -1230,6 +1231,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'frame-5000d': FRAME_5000D_TRAY,
   // Read from the true drawing of the glass side in Corsair's guide; its photo of that side agrees within 1 mm.
   'air-5400': AIR_5400_TRAY,
+  // Read from the true drawings of both sides in NZXT's manual, whose board screws fit within 0.5 mm.
+  'h2-flow': H2_FLOW_TRAY,
   torrent: TORRENT_TRAY(),
   'torrent-rgb': TORRENT_TRAY(1),
   'frame-4500x': {

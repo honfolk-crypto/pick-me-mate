@@ -125,7 +125,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   const z0 = L.boardZ + 2;
   const z1 = Math.min(W - 14, L.boardZ + (s.slotW ?? 108) + 2);
   const block: Rect = [z0, slotV(0) - 10.5, z1, slotV(s.slots - 1) + 10.5];
-  holes.push({ r: block });
+  if (s.slots) holes.push({ r: block });
   if (s.vertical) holes.push({ r: vertBlock(k, L, s, z1) });
   if (L.psu) {
     holes.push({ pts: withTabs(L.psu, L.psuScrews.at) });
@@ -164,7 +164,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   holes.push(...(s.cuts ?? []));
   k.plate('back', s.outline ?? (s.tilt ? [[0, 0], [W, 0], [W, k.floor], [0, k.floor - s.tilt]] : [0, s.from ?? s.cut ?? 0, s.to ?? W, k.floor - (s.cut ?? 0)]), -1.5, 0, m[s.mat ?? 'shell'], holes, s.outline ? 0 : (s.rad ?? 2));
   // A folded lip round the I/O and slot openings.
-  frame(k, 'back', block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
+  if (s.slots) frame(k, 'back', block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
   if (L.board) ioShield(k, io, L.boardZ, L.board);
 
   const cover = m[s.coverMat ?? 'shell'];

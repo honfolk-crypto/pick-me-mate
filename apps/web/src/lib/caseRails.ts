@@ -34,8 +34,8 @@ export interface RailSlot {
 
 /** Middle (mm from the far side) of a fan in a front, top or bottom row: where it was measured, kept inside the chamber. */
 export function rowAcross(C: { W: number }, z: Zone, size: number, trayZ: number, t = 3): number {
-  // A measured front row stands ahead of the tray, so it may reach past it to the far side.
-  const from = z.cz !== undefined && z.ax === 'v' && z.inw[0] < 0 ? t : trayZ;
+  // A measured front row stands ahead of the tray, so it may reach past it to the far side; so may one on a shelf over it.
+  const from = z.cz !== undefined && ((z.ax === 'v' && z.inw[0] < 0) || (z.ax === 'h' && z.outer)) ? t : trayZ;
   return Math.min(C.W - t - size / 2 - 2, Math.max(from + size / 2 + 2, z.own?.[size]?.cz ?? (size === 140 ? z.cz140 : undefined) ?? z.cz ?? (trayZ + C.W) / 2));
 }
 
@@ -47,7 +47,7 @@ export function railSlots(C: Pick<CaseSpecs, 'D' | 'H' | 'W' | 'zones'>, trayZ: 
   for (const z of C.zones) {
     if (z.turn || z.x < 0 || (z.ax === 'v' && z.inw[0] > 0) || skip(z)) continue;
     const level = z.ax === 'h' || z.ax === 'fh';
-    const into = z.ax === 'v' ? new THREE.Vector3(z.outer ? 1 : -1, 0, 0) : z.ax === 'h' ? new THREE.Vector3(0, -z.inw[1], 0) : new THREE.Vector3(0, 0, z.back || z.tray ? 1 : -1);
+    const into = z.ax === 'v' ? new THREE.Vector3(z.outer ? 1 : -1, 0, 0) : z.ax === 'h' ? new THREE.Vector3(0, z.outer ? z.inw[1] : -z.inw[1], 0) : new THREE.Vector3(0, 0, z.back || z.tray ? 1 : -1);
     for (const [key, n] of Object.entries(z.opts)) {
       const size = Number(key);
       const pitch = FAN_HOLES[size];
@@ -70,7 +70,7 @@ export function railSlots(C: Pick<CaseSpecs, 'D' | 'H' | 'W' | 'zones'>, trayZ: 
           const r = rects[0]!;
           let at: THREE.Vector3;
           if (z.ax === 'v') at = P(z.outer ? r.x : r.x + r.w, mid, rowAcross(C, z, size, trayZ, t) + off);
-          else if (z.ax === 'h') at = P(mid, z.inw[1] > 0 ? r.y : r.y + r.h, rowAcross(C, z, size, trayZ, t) + off);
+          else if (z.ax === 'h') at = P(mid, z.inw[1] > 0 === !z.outer ? r.y : r.y + r.h, rowAcross(C, z, size, trayZ, t) + off);
           else {
             // Beside the board, fans sit just behind the tray's face; on a side panel, just inside it.
             const face = z.back ? t + 1 : z.on ? trayZ - ON_TRAY_DEEP : z.tray ? Math.max(trayZ - 27, t + 1) : W - t - 1;

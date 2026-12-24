@@ -251,6 +251,11 @@ export function renderScene(s: SceneInput): string {
     const pw = W && W.specs.ff !== 'ATX' ? 125 : 150;
     h += `<rect x="${D - 9 - 86}" y="${C.psu.y ?? PSU_UP_Y}" width="86" height="150" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) h += `<rect x="${D - 9 - pH}" y="${C.psu.y ?? PSU_UP_Y}" width="${pH}" height="${pw}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${D - 9 - pH + 6}" y="${(C.psu.y ?? PSU_UP_Y) + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+  } else if (C.psu.at === 'edge') {
+    // On its edge at the back, under the motherboard (H2 Flow).
+    const y = C.psu.y ?? B - 134;
+    h += `<rect x="${2 + rx}" y="${y}" width="${bl}" height="125" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${2 + rx}" y="${y}" width="${W.specs.len}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${10 + rx}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
   } else if (C.psu.at === 'top') {
     // Flat under the roof, above the motherboard (HYTE X50).
     const y = C.psu.y ?? 9;
@@ -366,7 +371,8 @@ export function renderScene(s: SceneInput): string {
   if (G) {
     const p = placeGpu(cp, G, L, rp, mount, gy);
     const over = G.specs.l > lim;
-    const op = itx && mount === 'flat' ? 0.55 : 1;
+    // A card behind the tray shows faintly, like a power supply there.
+    const op = C.gm?.some((m) => m.far) ? 0.3 : itx && mount === 'flat' ? 0.55 : 1;
     const edge = `stroke="${over ? '#ef4444' : '#778'}" stroke-width="${over ? 3 : 1.5}"`;
     // The riser cable from the board's slot to the card, behind it.
     if (mount !== 'flat' && slot) {

@@ -339,6 +339,10 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
       bad(['case', 'gpu'], `GPU is ${G.specs.l} mm long, this case allows ${lim} mm${how}${lim < base ? ' with that radiator' : ''}`, lim < base ? `Pick a card up to ${lim} mm long, or move the radiator to another position` : `Pick a card up to ${lim} mm long, or a roomier case`);
     }
     const th = gpuMountSpec(C, mount)?.th;
+    const tall = gpuMountSpec(C, mount)?.tall;
+    if (tall && G.specs.h && G.specs.h > tall) {
+      bad(['case', 'gpu'], `GPU is ${G.specs.h} mm tall, this case allows ${tall} mm when mounted${how}`, `Pick a card up to ${tall} mm tall${gpuMounts(C).length > 1 ? ', or mount it another way' : ''}`);
+    }
     if (th && G.specs.th && G.specs.th > th) {
       bad(['case', 'gpu'], `GPU is ${G.specs.th} mm thick, this case allows ${th} mm when mounted${how}`, `Pick a card up to ${th} mm thick${gpuMounts(C).length > 1 ? ', or mount it another way' : ''}`);
     }
