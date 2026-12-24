@@ -44,7 +44,7 @@ export function kit() {
     mesh.castShadow = false;
     return mesh;
   };
-  return { group, mat, add, box, slab, print, dispose: () => trash.forEach((x) => x.dispose()) };
+  return { group, trash, mat, add, box, slab, print, dispose: () => trash.forEach((x) => x.dispose()) };
 }
 
 /** A rectangle with rounded corners, centred on x, y. */

@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { boardSize, colourBase, type FormFactor, type Part } from '@pcbuilder/shared';
 import { IN_3D } from './cadList';
+import { m2LineFor } from './m2LookList';
 
 // The models paint a few textures on canvases; tests run without a DOM, so give them a canvas that draws nothing.
 const ctx2d = new Proxy({}, { get: () => () => ({ addColorStop() {} }), set: () => true });
@@ -74,6 +75,10 @@ describe('a part on its own in 3D', () => {
       expect(Math.abs(w - l), `${p.slug} length`).toBeLessThan(1.5);
       expect(Math.abs(h - wd), `${p.slug} width`).toBeLessThan(1);
     }
+  });
+
+  it('every M.2 drive has its line\'s own label', () => {
+    expect(of('stor').filter((p) => p.specs.m && !m2LineFor(p.slug)).map((p) => p.slug)).toEqual([]);
   });
 
   it('shows a one-piece frame whole and one fan of a pack', () => {
