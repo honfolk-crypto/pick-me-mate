@@ -245,7 +245,7 @@ export function renderScene(s: SceneInput): string {
     // Flat against the tray beside the board (NR200P).
     const y = C.psu.y ?? PSU_UP_Y;
     h += `<rect x="${C.psu.x}" y="${y}" width="125" height="${bl}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
-    if (W) h += `<rect x="${C.psu.x}" y="${y}" width="125" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${C.psu.x + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+    if (W) h += `<rect x="${C.psu.x}" y="${C.psu.turn ? y + bl - W.specs.len : y}" width="125" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${C.psu.x + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
   } else if (up) {
     // Standing against the front panel, above the graphics card.
     const pw = W && W.specs.ff !== 'ATX' ? 125 : 150;

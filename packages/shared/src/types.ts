@@ -257,6 +257,12 @@ export interface CaseSpecs {
   gm?: GpuMountSpec[];
   /** 1 if the card can't plug straight into the board and must use one of the mounts in gm. */
   noFlat?: 1;
+  /**
+   * 1 where the motherboard hangs upside down (its graphics card slot at the top) and faces the other side panel: many
+   * sandwich Mini-ITX cases (Terra, Era 2, Q58). Every place in these specs is then given with the case turned over on
+   * its long axis, so the board reads the usual way up; the 3D view turns the whole build back.
+   */
+  inv?: 1;
   /** Max CPU air cooler height (mm). */
   cc: number;
   psu: {
@@ -283,6 +289,8 @@ export interface CaseSpecs {
      * rear chamber, where it isn't that chamber's (AIR 5400). For 'edge', and 'front-up' with `x`: where its fan side stands.
      */
     z?: number;
+    /** For 'front-up' with `x`: 1 where its power socket is at the lower end, always in the same place, and its cables leave at the top. */
+    turn?: 1;
     /** For 'front-up': set where it lies flat against the tray beside the board instead (NR200P): its rear side, mm from the back. */
     x?: number;
     /** For 'front-up': 1 where it hangs behind the front panel with its length running down, its AC socket at the top (A3-mATX). */

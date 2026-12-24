@@ -57203,5 +57203,335 @@
    "ft": 24,
    "rx": 10
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-terra",
+  "name": "Terra Graphite",
+  "brand": "Fractal Design",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "FD-C-TER1N-01",
+  "makerUrl": "https://www.fractal-design.com/products/cases/terra-series/terra/terra-graphite/",
+  "specs": {
+   "D": 343,
+   "W": 153,
+   "H": 218,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 322,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 322,
+     "th": 58,
+     "riser": 1,
+     "def": 1,
+     "y": 59,
+     "z": 63.6
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 62,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard",
+    "at": "front-up",
+    "x": 202.5,
+    "y": 48.7,
+    "z": 135.8,
+    "turn": 1
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 10.5,
+    "y": 32.7
+   },
+   "zones": [
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 189.7,
+     "y": 22,
+     "w": 120,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 76.3,
+     "over": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser.",
+    "The wall between them slides to seven places. It is drawn in the middle one: coolers up to 62 mm, graphics cards up to 58 mm thick. At the ends it takes 77 mm with a 43 mm card, or 48 mm with a 72 mm card.",
+    "These thicknesses are for cards up to 131 mm tall. A card up to 145 mm tall must be 10 mm thinner.",
+    "SFX or SFX-L power supply up to 130 mm long.",
+    "A 120 mm radiator can stand at the front in place of the fan, beside a graphics card up to 200 mm long. That isn't drawn here."
+   ],
+   "src": [
+    "Fractal Design product page and manual",
+    "https://www.fractal-design.com/products/cases/terra-series/terra/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Graphite",
+      "#3d3f42",
+      "#5b4031"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker manual drawings and product page photos",
+    "trim": 1
+   },
+   "tz": 72.3,
+   "ft": 20.5,
+   "rx": 7
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-terra-silver",
+  "name": "Terra Silver",
+  "brand": "Fractal Design",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "FD-C-TER1N-02",
+  "makerUrl": "https://www.fractal-design.com/products/cases/terra-series/terra/terra-silver/",
+  "specs": {
+   "D": 343,
+   "W": 153,
+   "H": 218,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 322,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 322,
+     "th": 58,
+     "riser": 1,
+     "def": 1,
+     "y": 59,
+     "z": 63.6
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 62,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard",
+    "at": "front-up",
+    "x": 202.5,
+    "y": 48.7,
+    "z": 135.8,
+    "turn": 1
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 10.5,
+    "y": 32.7
+   },
+   "zones": [
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 189.7,
+     "y": 22,
+     "w": 120,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 76.3,
+     "over": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser.",
+    "The wall between them slides to seven places. It is drawn in the middle one: coolers up to 62 mm, graphics cards up to 58 mm thick. At the ends it takes 77 mm with a 43 mm card, or 48 mm with a 72 mm card.",
+    "These thicknesses are for cards up to 131 mm tall. A card up to 145 mm tall must be 10 mm thinner.",
+    "SFX or SFX-L power supply up to 130 mm long.",
+    "A 120 mm radiator can stand at the front in place of the fan, beside a graphics card up to 200 mm long. That isn't drawn here."
+   ],
+   "src": [
+    "Fractal Design product page and manual",
+    "https://www.fractal-design.com/products/cases/terra-series/terra/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Silver",
+      "#c3c5c7",
+      "#5b4031"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker manual drawings and product page photos",
+    "trim": 1
+   },
+   "tz": 72.3,
+   "ft": 20.5,
+   "rx": 7
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-terra-jade",
+  "name": "Terra Jade",
+  "brand": "Fractal Design",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "FD-C-TER1N-03",
+  "makerUrl": "https://www.fractal-design.com/products/cases/terra-series/terra/terra-jade/",
+  "specs": {
+   "D": 343,
+   "W": 153,
+   "H": 218,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 322,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 322,
+     "th": 58,
+     "riser": 1,
+     "def": 1,
+     "y": 59,
+     "z": 63.6
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 62,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard",
+    "at": "front-up",
+    "x": 202.5,
+    "y": 48.7,
+    "z": 135.8,
+    "turn": 1
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 10.5,
+    "y": 32.7
+   },
+   "zones": [
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 189.7,
+     "y": 22,
+     "w": 120,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 76.3,
+     "over": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser.",
+    "The wall between them slides to seven places. It is drawn in the middle one: coolers up to 62 mm, graphics cards up to 58 mm thick. At the ends it takes 77 mm with a 43 mm card, or 48 mm with a 72 mm card.",
+    "These thicknesses are for cards up to 131 mm tall. A card up to 145 mm tall must be 10 mm thinner.",
+    "SFX or SFX-L power supply up to 130 mm long.",
+    "A 120 mm radiator can stand at the front in place of the fan, beside a graphics card up to 200 mm long. That isn't drawn here."
+   ],
+   "src": [
+    "Fractal Design product page and manual",
+    "https://www.fractal-design.com/products/cases/terra-series/terra/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Jade",
+      "#7f9f88",
+      "#5b4031"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker manual drawings and product page photos",
+    "trim": 1
+   },
+   "tz": 72.3,
+   "ft": 20.5,
+   "rx": 7
+  }
  }
 ]

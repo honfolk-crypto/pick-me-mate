@@ -13,6 +13,7 @@ import { FRACTAL } from './caseFractal';
 import { LIAN_LI } from './caseLianLi';
 import { MAKERS } from './caseMakers';
 import { A4_H2O } from './caseA4H2O';
+import { TERRA } from './caseTerra';
 import { VISION_M, VISION_M_DIGITAL } from './caseVisionM';
 import { INF } from './caseLancool217Inf';
 import { screenBase } from './caseLancool207Digital';
@@ -511,6 +512,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'h3-flow': H3_FLOW,
   'h2-flow': H2_FLOW,
   'a4-h2o': A4_H2O,
+  terra: TERRA,
   'o11-vision-m': VISION_M,
   'o11-vision-m-digital': VISION_M_DIGITAL,
   'retro-360': RETRO_360,
@@ -3205,10 +3207,13 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   s.front(k, L, o);
   s.sides(k, L, o);
   s.bottom(k, L, o);
+  k.asBuilt = true;
   back(k, L, s.back);
+  k.asBuilt = false;
   tray(k, L, s.tray, CASE_DETAILS[look], o.white);
   if (s.feet) feet(k, s.feet);
   s.inside?.(k, L, o);
+  k.asBuilt = true;
   drawRails(k, k.rails, { x: [size.rx + 3, size.D - 3], y: [3, size.floor - 1], z: [3, size.W - 3] });
   k.flush();
   return { body: k.group, shroud: cover, lid };

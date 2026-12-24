@@ -300,6 +300,13 @@ export class CaseKit {
   readonly rx: number;
   /** Screw slots for fans and radiators, cut through whichever plates lie against them (caseRails.ts). */
   rails: RailSlot[] = [];
+  /**
+   * Set where the build is worked out with the case turned over on its long axis (CaseSpecs.inv). The outside is drawn
+   * in its true position and turned over here to meet the parts; the tray, always, and the back's openings, while
+   * `asBuilt` is on, are given the way the motherboard reads.
+   */
+  readonly over: boolean;
+  asBuilt = false;
   private bins = new Map<THREE.Material, THREE.BufferGeometry[]>();
   private meshMats = new Map<string, THREE.MeshStandardMaterial>();
 
@@ -310,11 +317,12 @@ export class CaseKit {
   readonly trayZ: number;
 
   constructor(
-    size: { D: number; H: number; W: number; trayZ: number; floor: number; rx: number },
+    size: { D: number; H: number; W: number; trayZ: number; floor: number; rx: number; over?: boolean },
     readonly m: CaseMats,
     readonly reg: CaseRegistry,
   ) {
     ({ D: this.D, H: this.H, W: this.W, trayZ: this.trayZ, floor: this.floor, rx: this.rx } = size);
+    this.over = !!size.over;
   }
 
   /** The size [across, down] of a side. */
@@ -378,9 +386,15 @@ export class CaseKit {
     return this.reg.mat(new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.1, ...o }));
   }
 
+  /** Where a side or plane is in the model: turned over with the case where it is (`over`). */
+  private place(f: Face): THREE.Matrix4 {
+    const mx = typeof f === 'string' ? this.frame(f) : f;
+    return this.over && !this.asBuilt && f !== 'tray' ? new THREE.Matrix4().makeRotationX(Math.PI).multiply(mx) : mx;
+  }
+
   /** Add a geometry made in case-frame-like axes (u, -v, d) to a side. */
   put(f: Face, g: THREE.BufferGeometry, m: THREE.Material) {
-    const mx = typeof f === 'string' ? this.frame(f) : f;
+    const mx = this.place(f);
     const h = g.index ? g.toNonIndexed() : g;
     if (h !== g) g.dispose();
     h.applyMatrix4(mx);
@@ -432,7 +446,7 @@ export class CaseKit {
   private railCuts(f: Face, o: Rect | [number, number][], d0: number, d1: number, holes: Hole[]): Hole[] {
     // The outer skin stays closed: fans are screwed to the steel behind it (only the floor is both).
     if (typeof f === 'string' && f !== 'bottom' && f !== 'tray' && d1 > -1.5) return [];
-    const mx = typeof f === 'string' ? this.frame(f) : f;
+    const mx = this.place(f);
     const inv = mx.clone().invert();
     const out: { r: Rect; rad: number; line: string }[] = [];
     const lines = new Set<string>();

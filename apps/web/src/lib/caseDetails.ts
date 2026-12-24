@@ -7,6 +7,7 @@
  */
 import type { CaseLookId } from './caseLookList';
 import { A4_H2O_TRAY } from './caseA4H2O';
+import { TERRA_TRAY } from './caseTerra';
 import { AIR_5400_TRAY } from './caseAir5400';
 import { FRAME_5000D_TRAY } from './caseFrame5000d';
 import type { Hole, Rect } from './caseKit';
@@ -1240,6 +1241,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   // Read from the true drawings of both sides in NZXT's manual, whose board screws fit within 0.5 mm.
   'h2-flow': H2_FLOW_TRAY,
   'a4-h2o': A4_H2O_TRAY,
+  terra: TERRA_TRAY,
   'o11-vision-m': VISION_M_TRAY,
   'o11-vision-m-digital': VISION_M_TRAY,
   torrent: TORRENT_TRAY(),

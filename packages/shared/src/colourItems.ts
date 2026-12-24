@@ -150,6 +150,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-fractal-design-torrent-2-ambience-pro-rgb': { c: ['Black', 'White'] },
   'case-nzxt-h2-flow': { c: ['Black', 'White'] },
   'case-lian-li-a4-h2o': { c: ['Black', 'Silver'] },
+  'case-fractal-design-terra': { c: ['Graphite', 'Silver', 'Jade'] },
   'case-nzxt-h3-flow': { c: ['Black', 'White'] },
   'case-phanteks-xt-view': { c: ['Black', 'White'] },
   'case-phanteks-xt-view-matrix': { c: ['Black', 'White'] },
