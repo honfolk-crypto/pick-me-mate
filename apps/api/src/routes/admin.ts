@@ -97,7 +97,7 @@ const caseLookSchema = z.object({
   tp: z.enum(['mesh', 'solid', 'glass']),
   bk: z.literal('mesh').optional(),
   cn: z.enum(['pano', 'angle', 'curve']).optional(),
-  fans: z.literal('White').optional(),
+  fans: z.enum(['White', 'Beige']).optional(),
   gap: z.literal(1).optional(),
   fold: z.literal(1).optional(),
   trim: z.literal(1).optional(),
@@ -146,7 +146,7 @@ export const specSchemas = {
   }),
   fan: z.object({
     size: z.number().int().min(40).max(250), n: z.number().int().min(1).max(10), t: num(10, 40).optional(),
-    rpm: num(100, 6000).optional(), cfm: num(1, 300).optional(), led: z.enum(['ARGB', 'RGB']).optional(), conn: z.string().max(60).optional(), rev: z.literal(1).optional(), uni: num(2, 4).optional(), col: z.array(z.enum(['Black', 'White', 'Red', 'Grey'])).min(1).max(3).optional(), notes,
+    rpm: num(100, 6000).optional(), cfm: num(1, 300).optional(), led: z.enum(['ARGB', 'RGB']).optional(), conn: z.string().max(60).optional(), rev: z.literal(1).optional(), uni: num(2, 4).optional(), col: z.array(z.enum(['Black', 'White', 'Red', 'Grey', 'Beige'])).min(1).max(3).optional(), notes,
   }),
   os: z.object({ fam: z.enum(['Windows', 'Linux']), ed: z.string().min(1).max(40), media: z.array(z.string().max(20)).max(4).optional() }),
   mon: z.object({

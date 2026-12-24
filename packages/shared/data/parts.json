@@ -75820,5 +75820,312 @@
     "ref": "maker's straight-on pictures and support drawings"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-proart-pa401-wood",
+  "name": "ProArt PA401 Wood Edition Black",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "90DC00M0-B38000",
+  "makerUrl": "https://eshop.asus.com/us/90dc00m0-b38000-proart-pa401-wood-edition-tempered-glass-panel.html",
+  "specs": {
+   "D": 412,
+   "W": 225,
+   "H": 503,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 315,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 170,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 125.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 31,
+    "y": 77.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 344.5,
+     "y": 94,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "140": 2,
+      "160": 2
+     },
+     "at": {
+      "140": [
+       104,
+       264
+      ],
+      "160": [
+       94,
+       254
+      ]
+     },
+     "cz": 112.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 56,
+     "y": 21,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 129
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 11,
+     "y": 69.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 157
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     160
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "rx": 9,
+   "tz": 38,
+   "ft": 18,
+   "sh": 384,
+   "sx": 330,
+   "inc": "2 × 160 mm PWM at the front and 1 × 120 mm PWM at the rear",
+   "notes": [
+    "Takes one radiator, at the top: 120, 140 or 240 mm.",
+    "PSU up to 170 mm long."
+   ],
+   "src": [
+    "ASUS product page",
+    "https://eshop.asus.com/us/90dc00m0-b38000-proart-pa401-wood-edition-tempered-glass-panel.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232326",
+      "#2b2623"
+     ]
+    ],
+    "fr": "wood",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-proart-pa401-wood-beige",
+  "name": "ProArt PA401 Wood Edition Beige",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "90DC00M7-B38010",
+  "makerUrl": "https://eshop.asus.com/us/90dc00m7-b38010-proart-pa401-wood-edition-beige-tempered-glass-panel.html",
+  "specs": {
+   "D": 412,
+   "W": 225,
+   "H": 503,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 315,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 170,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 125.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 31,
+    "y": 77.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 344.5,
+     "y": 94,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "140": 2,
+      "160": 2
+     },
+     "at": {
+      "140": [
+       104,
+       264
+      ],
+      "160": [
+       94,
+       254
+      ]
+     },
+     "cz": 112.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 56,
+     "y": 21,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 129
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 11,
+     "y": 69.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 157
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     160
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "rx": 9,
+   "tz": 38,
+   "ft": 18,
+   "sh": 384,
+   "sx": 330,
+   "inc": "2 × 160 mm PWM at the front and 1 × 120 mm PWM at the rear",
+   "notes": [
+    "Takes one radiator, at the top: 120, 140 or 240 mm.",
+    "PSU up to 170 mm long."
+   ],
+   "src": [
+    "ASUS product page",
+    "https://eshop.asus.com/us/90dc00m0-b38000-proart-pa401-wood-edition-tempered-glass-panel.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Beige",
+      "#ad9a87",
+      "#b7a18d"
+     ]
+    ],
+    "fr": "wood",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "Beige"
+   }
+  }
  }
 ]

@@ -196,7 +196,7 @@ export interface CaseLook {
    */
   pic?: number;
   /** Colour of the fans it comes with, where they aren't black. */
-  fans?: 'White';
+  fans?: 'White' | 'Beige';
   /** Front panel. 'wood': wooden slats over mesh. 'solid': a closed panel (see gap). */
   fr: CasePanel;
   /** Side panels sold for the main (window) side, the usual one first. */
@@ -586,7 +586,7 @@ export interface FanSpecs {
    * Frame colours the maker sells this fan in, as the fan editor offers them (Lian Li's "B" and "W" codes, TRYX's
    * black and white pages...). Left out when not checked: the fan editor then offers no colour choice.
    */
-  col?: ('Black' | 'White' | 'Red' | 'Grey')[];
+  col?: ('Black' | 'White' | 'Red' | 'Grey' | 'Beige')[];
 }
 
 /** Operating systems don't affect compatibility; these fields are for display and filtering. */
@@ -676,7 +676,7 @@ export interface PartDto extends Part {
 }
 
 /** The fan layout stored with a saved build. */
-export interface SavedFanSlot { on: boolean; color: 'Black' | 'White' | 'Red' | 'Grey'; rgb: 'none' | 'static' | 'rainbow'; glow: string }
+export interface SavedFanSlot { on: boolean; color: 'Black' | 'White' | 'Red' | 'Grey' | 'Beige'; rgb: 'none' | 'static' | 'rainbow'; glow: string }
 export interface SavedFanZone { size: number; dir: 'in' | 'out'; slots: SavedFanSlot[]; shift?: number; model?: string }
 
 /** The document stored for a saved build. */

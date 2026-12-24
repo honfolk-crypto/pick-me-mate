@@ -740,7 +740,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const sheets: THREE.Mesh[] = [];
     top.traverse((o) => {
       const q = o as THREE.Mesh;
-      if (q.isMesh && (q.material as THREE.MeshStandardMaterial).alphaMap) sheets.push(q);
+      const sheet = q.material as THREE.MeshStandardMaterial;
+      // Lettering has an alpha map too, but no holes; it is the only one that writes no depth.
+      if (q.isMesh && sheet.alphaMap && sheet.depthWrite) sheets.push(q);
     });
     for (const q of sheets) {
       const f = new THREE.Mesh(q.geometry, m);

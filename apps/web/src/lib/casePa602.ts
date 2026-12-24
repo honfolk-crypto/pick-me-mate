@@ -53,21 +53,21 @@ export const PA602_TRAY: TrayDetails = {
 };
 
 /** A small round-headed screw or rivet. */
-const screw = (k: CaseKit, f: Face, u: number, v: number, d: number, r = 2.4) => {
+export const screw = (k: CaseKit, f: Face, u: number, v: number, d: number, r = 2.4) => {
   k.disc(f, u, v, r + 0.7, d, d + 0.15, k.paint(k.shade(-0.25)));
   k.disc(f, u, v, r, d + 0.15, d + 0.8, k.m.metal, r - 0.5);
   k.disc(f, u, v, 0.9, d + 0.8, d + 0.85, k.m.dark);
 };
 /** A closed line pressed into a plate. */
-const line = (k: CaseKit, f: Face, pts: Pt[], d: number, w = 1, shut = true) => {
+export const line = (k: CaseKit, f: Face, pts: Pt[], d: number, w = 1, shut = true) => {
   const m = k.paint(k.shade(-0.3));
   pts.forEach((p, i) => {
     if (shut || i < pts.length - 1) bar(k, f, p, pts[(i + 1) % pts.length]!, w, d, d + 0.12, m);
   });
 };
-const box = ([a, b, c, d]: Rect): Pt[] => [[a, b], [c, b], [c, d], [a, d]];
+export const box = ([a, b, c, d]: Rect): Pt[] => [[a, b], [c, b], [c, d], [a, d]];
 /** Points on a circle's arc, from one angle to another (degrees, clockwise from the right). */
-const arc = (u: number, v: number, r: number, a: number, b: number, n = 6): Pt[] =>
+export const arc = (u: number, v: number, r: number, a: number, b: number, n = 6): Pt[] =>
   Array.from({ length: n + 1 }, (_, i): Pt => {
     const t = ((a + ((b - a) * i) / n) * Math.PI) / 180;
     return [u + r * Math.cos(t), v + r * Math.sin(t)];
