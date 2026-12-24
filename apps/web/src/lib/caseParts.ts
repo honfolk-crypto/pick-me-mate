@@ -567,6 +567,11 @@ export interface ShroudSpec {
   open?: 1;
   /** Closed at its front end. */
   end?: 1;
+  /**
+   * Its front top edge is bent to a radius: vents run over the bend [z0, z1], and on down its front [z0, y0, z1, y1]
+   * (FRAME 4500X).
+   */
+  nose?: { rad: number; p: Pattern; over: [number, number]; front: Rect };
   mat?: 'shell' | 'inner';
 }
 /** The power supply shroud: a folded steel cover, open where the case's is, so the power supply shows through. */
@@ -582,10 +587,22 @@ export function shroud(k: CaseKit, L: CaseLayout, s: ShroudSpec, into: THREE.Obj
   const tops = s.top.filter((q) => fits(q.r, [x0, trayZ, x1, z1]));
   const sides = s.side.filter((q) => fits(q.r, [x0, y0, x2 + 1, y1 + 1]));
   // Drawn on the case's outer faces' axes, set back to where the shroud is.
-  k.plate('top', [x0, trayZ, x1, z1], -y0 - 1.5, -y0, mt, tops.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
-  if (!s.open) k.plate('side', [x0, y0, x2, y1], z1 - W - 1.5, z1 - W, mt, sides.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
+  const bend = s.nose?.rad ?? 0;
+  const turn = Array.from({ length: bend ? 9 : 0 }, (_, i): [number, number] => [x1 - bend + bend * Math.sin((i * Math.PI) / 16), y0 + bend - bend * Math.cos((i * Math.PI) / 16)]);
+  k.plate('top', [x0, trayZ, x1 - bend, z1], -y0 - 1.5, -y0, mt, tops.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
+  if (!s.open) k.plate('side', bend ? [[x0, y0], ...turn, [x2, y1], [x0, y1]] : [x0, y0, x2, y1], z1 - W - 1.5, z1 - W, mt, sides.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
   for (const q of tops) if (q.p) k.mesh('top', q.r, -y0 - 0.7, q.p, [], q.rad ?? 2, mt);
   for (const q of sides) if (q.p) k.mesh('side', q.r, z1 - W - 0.7, q.p, [], q.rad ?? 2, mt);
   if (s.end) k.box('front', [W - z1, y0, W - trayZ, y1], x1 - k.D - 1.5, x1 - k.D, mt);
+  if (s.nose) {
+    const { p, over, front } = s.nose;
+    const r: Rect = [W - front[2], front[1], W - front[0], front[3]];
+    k.plate('front', [W - z1, y0 + bend, W - trayZ, y1], x1 - k.D - 1.5, x1 - k.D, mt, [{ r, rad: 1 }]);
+    k.mesh('front', r, x1 - k.D - 0.7, p, [], 1, mt);
+    const piece = (a: number, b: number) => turn.map(([x, y]) => [[x, y, b], [x, y, a]] as [number, number, number][]);
+    k.skin(piece(trayZ, over[0]), mt);
+    k.skin(piece(over[1], z1), mt);
+    k.skin(piece(...over), mt, { pat: p, at: turn.map((_, i) => over.map((_, j) => [W - over[1 - j]!, y0 + bend - bend * (Math.PI / 2) * (1 - i / 8)] as [number, number])) });
+  }
   k.flush(into);
 }

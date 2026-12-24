@@ -50999,5 +50999,404 @@
    "tz": 27,
    "sx": 430
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-frame-4500x",
+  "name": "FRAME 4500X RS-R ARGB Black",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011314-WW",
+  "makerUrl": "https://www.corsair.com/ca/en/explorer/diy-builder/cases/frame-4500x-mid-tower-case/",
+  "specs": {
+   "D": 478,
+   "W": 246,
+   "H": 499,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 15,
+    "y": 59.5
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 312,
+     "y": 73.3,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 20,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 165
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       70
+      ],
+      "140": [
+       60
+      ]
+     },
+     "cz": 168
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 25,
+     "y": 346,
+     "w": 245,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    },
+    {
+     "id": "floor",
+     "label": "Bottom (floor, in front of the PSU)",
+     "ax": "h",
+     "x": 310,
+     "y": 443,
+     "w": 122,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 131
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3× RS120-R ARGB (side)",
+   "notes": [
+    "E-ATX boards up to 277 mm wide. Takes rear-connector (BTF, Project Zero, Stealth) motherboards.",
+    "The LX-R RGB version has iCUE LINK fans in place of the RS120-R ARGB ones."
+   ],
+   "src": [
+    "Corsair build guide and specs",
+    "https://www.corsair.com/ca/en/explorer/diy-builder/cases/frame-4500x-mid-tower-case/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot bracket rotates, up to 3-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker build guide drawings and product photos"
+   },
+   "ft": 28.5,
+   "sh": 372,
+   "sx": 284,
+   "tz": 45
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-frame-4500x-white",
+  "name": "FRAME 4500X RS-R ARGB White",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011315-WW",
+  "makerUrl": "https://www.corsair.com/ca/en/explorer/diy-builder/cases/frame-4500x-mid-tower-case/",
+  "specs": {
+   "D": 478,
+   "W": 246,
+   "H": 499,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 15,
+    "y": 59.5
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 312,
+     "y": 73.3,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 20,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 165
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       70
+      ],
+      "140": [
+       60
+      ]
+     },
+     "cz": 168
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 25,
+     "y": 346,
+     "w": 245,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    },
+    {
+     "id": "floor",
+     "label": "Bottom (floor, in front of the PSU)",
+     "ax": "h",
+     "x": 310,
+     "y": 443,
+     "w": 122,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 131
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3× RS120-R ARGB (side)",
+   "notes": [
+    "E-ATX boards up to 277 mm wide. Takes rear-connector (BTF, Project Zero, Stealth) motherboards.",
+    "The LX-R RGB version has iCUE LINK fans in place of the RS120-R ARGB ones."
+   ],
+   "src": [
+    "Corsair build guide and specs",
+    "https://www.corsair.com/ca/en/explorer/diy-builder/cases/frame-4500x-mid-tower-case/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot bracket rotates, up to 3-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker build guide drawings and product photos",
+    "fans": "White"
+   },
+   "ft": 28.5,
+   "sh": 372,
+   "sx": 284,
+   "tz": 45
+  }
  }
 ]

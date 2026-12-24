@@ -145,6 +145,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-nzxt-h3-flow': { c: ['Black', 'White'] },
   'case-phanteks-xt-view': { c: ['Black', 'White'] },
   'case-phanteks-xt-view-matrix': { c: ['Black', 'White'] },
+  'case-corsair-frame-4500x': { c: ['Black', 'White'] },
   'case-hyte-x50': { c: ['Pitch Black', 'Snow White', 'Wild Cherry', 'Taro Milk', 'Strawberry Milk', 'Matcha Milk'] },
   'case-hyte-x50-air': { c: ['Pitch Black', 'Snow White'] },
   'case-hyte-y40': { c: ['Black', 'Snow White', 'Red'] },

@@ -13,6 +13,7 @@ import { LIAN_LI } from './caseLianLi';
 import { MAKERS } from './caseMakers';
 import { H3_FLOW } from './caseH3Flow';
 import { XT_VIEW } from './caseXtView';
+import { FRAME_4500X } from './caseFrame4500x';
 import { HYTE_X50 } from './caseHyteX50';
 import { TORRENT } from './caseTorrent2';
 import { DEEPCOOL } from './caseDeepCool';
@@ -294,6 +295,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   ...FRACTAL,
   ...MAKERS,
   ...HYTE_X50,
+  ...FRAME_4500X,
   ...XT_VIEW,
   'h3-flow': H3_FLOW,
   ...TORRENT,
