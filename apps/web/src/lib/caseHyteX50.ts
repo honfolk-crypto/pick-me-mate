@@ -222,7 +222,7 @@ function x50(side: 'glass' | 'mesh'): CaseStyle {
       const slots = [118, 257, 392].flatMap((v) => [mid - 67, mid + 67].map((u) => ({ r: [u - 2, v - 34, u + 2, v + 34] as Rect, rad: 2 })));
       k.plate('front', [mid - 74, 22, mid + 74, H - 22], -46, -44.5, m.inner, [{ r: [mid - 59, 32, mid + 59, H - 34], rad: 12 }, ...slots], 6);
     },
-    sides(k) {
+    sides(k, _L, { open }) {
       const { m } = k;
       const rear = (down: number) => 9 + (R - 9) * Math.max(0, down);
       // The body's rear and front hoops, its floor and lower sides.
@@ -233,8 +233,8 @@ function x50(side: 'glass' | 'mesh'): CaseStyle {
       // The far panel, bent over onto the roof, and the glass or the Air's sheet.
       wrap(k, m.shell, { s: [farAt(416), roofAt(63)], x: [30, 440], pat: MICRO });
       const near: Shell = { s: [roofAt(W - R), nearAt(415)], x: [30, 440] };
-      if (side === 'mesh') wrap(k, m.shell, { ...near, pat: MICRO });
-      else wrap(k, m.glass, { ...near, inset: 1 });
+      if (side === 'mesh' && !open) wrap(k, m.shell, { ...near, pat: MICRO });
+      else if (side === 'glass') wrap(k, m.glass, { ...near, inset: 1 });
       corners(k, 'side', 30, 440, 415, 17);
       corners(k, 'far', 30, 440, 416, 5);
       seam(k, 'side', [13, 456, R, 433], 34);

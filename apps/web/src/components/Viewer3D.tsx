@@ -58,8 +58,8 @@ export default function Viewer3D({ scene, below }: Props) {
   const autoSide: Scene3dOptions['side'] = meshFans && L?.sd.includes('mesh') ? 'mesh' : undefined;
   // Until a colour is picked, show the one the case's picture shows, so the picture and the model agree.
   const picColour = L?.pic ?? 0;
-  // A case that only comes with solid sides starts with its side panel off once there is something inside to see.
-  const shut = !!L && L.sd.every((sd) => sd === 'solid');
+  // A case sold without a glass side starts with its side panel off once there is something inside to see.
+  const shut = !!L && !L.sd.includes('glass');
   const [panel, setPanel] = useState<{ slug?: string; off: boolean }>({ off: false });
   const panelOff = shut && (panel.slug === caseSlug ? panel.off : !!(scene.mobo || scene.gpu || scene.psu || scene.cool));
   const finish: Pick<Scene3dOptions, 'colour' | 'side' | 'panelOff'> = { ...(look.slug === caseSlug ? { colour: look.colour, side: look.side ?? autoSide } : { colour: picColour, side: autoSide }), panelOff };
@@ -382,7 +382,7 @@ export default function Viewer3D({ scene, below }: Props) {
             </button>
           ))}
         {shut && (
-          <button className={panelOff ? '' : 'on'} aria-pressed={!panelOff} onClick={() => setPanel({ slug: caseSlug, off: !panelOff })} title="Put the solid side panel on or take it off">Side panel</button>
+          <button className={panelOff ? '' : 'on'} aria-pressed={!panelOff} onClick={() => setPanel({ slug: caseSlug, off: !panelOff })} title="Put the side panel on or take it off">Side panel</button>
         )}
         <button className={airflow ? 'on' : ''} aria-pressed={airflow} onClick={() => setAirflow((a) => !a)}>Airflow arrows</button>
         <button onClick={savePicture}>Save picture</button>

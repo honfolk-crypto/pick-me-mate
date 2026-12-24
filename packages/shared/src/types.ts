@@ -154,6 +154,11 @@ export interface GpuMountSpec {
    * ports face down and its connector faces the back (H2 Flow). `x` is then the card's connector edge, `z` its backplate.
    */
   far?: 1;
+  /**
+   * With `far`: 1 where the card lies along the case instead (A4-H2O): connector up, fans to the far side panel, ports at
+   * the back. `y` is then its connector edge.
+   */
+  lie?: 1;
   /** Where the backplate of a card behind the tray stands (mm from the far side panel). */
   z?: number;
   /** Upright cards: the rear face of the card (x) and its lower end (y), case mm. Vertical cards: the top edge (y). */
@@ -273,7 +278,7 @@ export interface CaseSpecs {
     y?: number;
     /**
      * Its middle, mm from the far side panel: for 'top', where it isn't the main chamber's middle (Torrent 2), or in a
-     * rear chamber, where it isn't that chamber's (AIR 5400). For 'edge': where its fan side stands.
+     * rear chamber, where it isn't that chamber's (AIR 5400). For 'edge', and 'front-up' with `x`: where its fan side stands.
      */
     z?: number;
     /** For 'front-up': set where it lies flat against the tray beside the board instead (NR200P): its rear side, mm from the back. */

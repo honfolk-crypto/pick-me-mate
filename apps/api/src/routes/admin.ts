@@ -80,6 +80,7 @@ const gpuMountSchema = z.object({
   y: z.number().optional(),
   tall: num(50, 250).optional(),
   far: z.literal(1).optional(),
+  lie: z.literal(1).optional(),
   z: num(0, 300).optional(),
 });
 /** Spec shape each category must have; the compatibility checker and the preview depend on these fields. */

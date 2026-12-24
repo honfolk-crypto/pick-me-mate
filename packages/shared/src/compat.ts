@@ -400,6 +400,11 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
       bad(raised ? ['case', 'cool', 'ram'] : ['case', 'cool'], `Cooler is ${h} mm tall${raised}, this case allows ${cc} mm${cc < C.specs.cc ? ` with the card mounted ${m === 'vertical' ? 'vertically' : 'upright'}` : ''}`, `Pick a cooler up to ${cc} mm tall${raised ? ', or lower memory' : ''}${caseRadiators(C).length ? ', or a liquid cooler' : ''}`);
     }
   }
+  if (C && L && isAio(L) && L.specs.pump?.h) {
+    // A small case can be too shallow for a tall screen head as well (A4-H2O: 55 mm).
+    const cc = Math.min(C.specs.cc, (G ? gpuMountSpec(C, effectiveGpuMount(C, b.gpuMount))?.cc : undefined) ?? Infinity);
+    if (L.specs.pump.h > cc) bad(['case', 'cool'], `The cooler's pump head is ${L.specs.pump.h} mm tall, this case allows ${cc} mm above the processor`, `Pick a liquid cooler with a pump head up to ${cc} mm tall`);
+  }
   const anyRadMount = !!C && !!L && gpuMounts(C).some((m) => radiatorOptions(C, L, m).length > 0);
   if (C && L && isAio(L) && anyRadMount && radiatorOptions(C, L, b.gpuMount).length === 0) {
     bad(['case', 'cool', 'gpu'], `This case has no place for a ${L.specs.r} mm radiator with the graphics card mounted vertically`, 'Mount the card in the motherboard slot, or pick a liquid cooler that fits another position');

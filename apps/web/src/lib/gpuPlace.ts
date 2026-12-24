@@ -43,6 +43,7 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
     const y = spec?.y ?? Math.max(top, floor - RISER_GAP_MM - cardH);
     return { mount, x: gx, y, w: g.specs.l, h: cardH, th, cardH, lim };
   }
+  if (mount === 'upright' && spec?.lie) return { mount, x: gx, y: spec.y ?? C.bd.y + 14, w: g.specs.l, h: cardH, th, cardH, lim };
   if (mount === 'upright' && spec?.far) {
     // Behind the tray: seen from the glass side it is as wide as the card is tall.
     const y = (spec.y ?? C.H - 40) - g.specs.l;

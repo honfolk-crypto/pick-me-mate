@@ -47095,6 +47095,224 @@
  },
  {
   "category": "case",
+  "slug": "case-lian-li-a4-h2o",
+  "name": "A4-H2O Black",
+  "brand": "Lian Li",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "A4H2OX5",
+  "makerUrl": "https://lian-li.com/product/a4h2o/",
+  "specs": {
+   "D": 326,
+   "W": 140,
+   "H": 244,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 322,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 322,
+     "th": 60,
+     "riser": 1,
+     "def": 1,
+     "y": 80,
+     "z": 62
+    }
+   ],
+   "noFlat": 1,
+   "cc": 55,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard, on a lift-out bracket",
+    "at": "front-up",
+    "x": 180,
+    "y": 87,
+    "z": 134.2
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.9,
+    "y": 66.5
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40.5,
+     "y": 6,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "th": {
+      "120": 55
+     },
+     "cz": 70.2
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans",
+   "notes": [
+    "Mini-ITX boards only.",
+    "The graphics card lies in its own chamber behind the motherboard, on the included PCIe 5.0 x16 riser.",
+    "Triple-slot cards up to 322 mm long.",
+    "SFX or SFX-L power supply.",
+    "CPU cooler up to 55 mm tall.",
+    "The top holds a 240 mm radiator and its fans, 55 mm thick together.",
+    "One 2.5\" drive can go on the bottom panel."
+   ],
+   "src": [
+    "Lian Li product page, manual and CAD file",
+    "https://lian-li.com/product/a4h2o/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker CAD file and product page photos"
+   },
+   "tz": 66.7
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-a4-h2o-silver",
+  "name": "A4-H2O Silver",
+  "brand": "Lian Li",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "A4H2OA5",
+  "makerUrl": "https://lian-li.com/product/a4h2o/",
+  "specs": {
+   "D": 326,
+   "W": 140,
+   "H": 244,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 322,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 322,
+     "th": 60,
+     "riser": 1,
+     "def": 1,
+     "y": 80,
+     "z": 62
+    }
+   ],
+   "noFlat": 1,
+   "cc": 55,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard, on a lift-out bracket",
+    "at": "front-up",
+    "x": 180,
+    "y": 87,
+    "z": 134.2
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.9,
+    "y": 66.5
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40.5,
+     "y": 6,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "th": {
+      "120": 55
+     },
+     "cz": 70.2
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans",
+   "notes": [
+    "Mini-ITX boards only.",
+    "The graphics card lies in its own chamber behind the motherboard, on the included PCIe 5.0 x16 riser.",
+    "Triple-slot cards up to 322 mm long.",
+    "SFX or SFX-L power supply.",
+    "CPU cooler up to 55 mm tall.",
+    "The top holds a 240 mm radiator and its fans, 55 mm thick together.",
+    "One 2.5\" drive can go on the bottom panel."
+   ],
+   "src": [
+    "Lian Li product page, manual and CAD file",
+    "https://lian-li.com/product/a4h2o/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Silver",
+      "#b9bbbe"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker CAD file and product page photos"
+   },
+   "tz": 66.7
+  }
+ },
+ {
+  "category": "case",
   "slug": "case-lian-li-a3-matx",
   "name": "A3-mATX Black",
   "brand": "Lian Li",

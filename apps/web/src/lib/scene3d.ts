@@ -275,7 +275,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const dual = C.lay === 'dual';
   /** The motherboard tray. Dual-chamber cases keep the power supply and cables in a chamber behind it. */
   const trayZ = trayDepth(C);
-  /** A chamber behind the tray where the graphics card stands on its end (H2 Flow). */
+  /** A chamber behind the tray where the graphics card stands on its end (H2 Flow) or lies along the case (A4-H2O). */
   const farCard = C.gm?.find((m) => m.far);
   /** Power supply under a shroud in the main chamber (rather than behind the tray). */
   const shrouded = hasShroud(C);
@@ -669,7 +669,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       placePsu([0, -1, 0], [1, 0, 0], P((C.psu.x1 ?? D - 9) - ph, Math.min(top, B - 12 - len), (W - pw) / 2));
     } else if (C.psu.at === 'front-up' && C.psu.x !== undefined) {
       // Flat against the tray beside the board, its fan facing the side panel (NR200P).
-      placePsu([0, -1, 0], [0, 0, -1], P(C.psu.x, C.psu.y ?? PSU_UP_Y, trayZ + 2 + (atx ? 86 : 64)));
+      placePsu([0, -1, 0], [0, 0, -1], P(C.psu.x, C.psu.y ?? PSU_UP_Y, C.psu.z ?? trayZ + 2 + (atx ? 86 : 64)));
     } else if (C.psu.at === 'front-up') {
       // Standing against the front panel, above the graphics card, its length across the case.
       const ph = atx ? 86 : 64;
@@ -1700,6 +1700,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       put(styled(p.h, zf - zb, Math.round(Math.min(fs, p.h - 20))), X, Y, Z, P(p.x, p.y + p.h, zb));
       put(bracket(p.h, zf - zb), X, Y, Z, P(1 + rx, p.y + p.h, zb));
       if (slotAt) riser(slotAt, P(p.x + 40, p.y + p.h, zb + 8));
+    } else if (farCard?.lie) {
+      // Behind the tray, along the case: connector up, fans to the far side panel, ports at the back.
+      const zb = farCard.z ?? trayZ - 5;
+      put(styled(p.cardH, th, fs), X, Y.clone().negate(), Z.clone().negate(), P(p.x, p.y, zb));
+      put(bracket(Math.min(p.cardH, 111), th), X, Y.clone().negate(), Z.clone().negate(), P(1 + rx, p.y, zb));
     } else if (farCard) {
       // Behind the tray, on its end: fans to the far side panel, connector to the back, ports down.
       const zb = farCard.z ?? trayZ - 14;
@@ -2049,7 +2054,7 @@ export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' 
   if (s.ram) parts.push(`${s.ram.specs.k} sticks of ${s.ram.specs.rgb ? 'RGB ' : ''}memory`);
   if (s.gpu) {
     const m = effectiveGpuMount(c, s.gpuMount);
-    const how = m === 'vertical' ? ', mounted vertically on a riser with its fans facing the glass' : m === 'upright' && c?.specs.gm?.some((q) => q.far) ? ', standing on its end behind the motherboard on a riser' : m === 'upright' ? ', standing upright at the front of the case on a riser' : '';
+    const how = m === 'vertical' ? ', mounted vertically on a riser with its fans facing the glass' : m === 'upright' && c?.specs.gm?.some((q) => q.lie) ? ', in its own chamber behind the motherboard on a riser' : m === 'upright' && c?.specs.gm?.some((q) => q.far) ? ', standing on its end behind the motherboard on a riser' : m === 'upright' ? ', standing upright at the front of the case on a riser' : '';
     parts.push(`${s.gpu.name} graphics card${how}`);
   }
   const size = c
