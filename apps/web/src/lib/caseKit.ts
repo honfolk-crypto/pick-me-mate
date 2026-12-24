@@ -31,7 +31,7 @@ export interface Pattern {
   /** 'cut': how many long slots a repeat holds, side by side ('u', running down) or one under the other ('v', running across). */
   n?: number;
   side?: 'u' | 'v';
-  /** 'cut': how the thin bar crossing the slots leans, once a repeat: 1 down to the right, -1 up. */
+  /** 'cut' and 'half': how the thin bar crossing the holes leans, once a repeat: 1 down to the right, -1 up (as 'half' does unless told). */
   lean?: 1 | -1;
   /** Width (mm) of the bars between triangles. */
   bar?: number;
@@ -50,7 +50,7 @@ export interface CaseRegistry {
 const patternCache = new Map<string, HTMLCanvasElement>();
 /** One repeat of a perforation as an alpha map: white metal, black holes. */
 function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n: number; side: 'u' | 'v'; lean: 1 | -1 }): HTMLCanvasElement {
-  const key = `${k}:${ratio.toFixed(2)}:${open}${k === 'cut' ? Object.values(slots).join() : ''}`;
+  const key = `${k}:${ratio.toFixed(2)}:${open}${k === 'cut' ? Object.values(slots).join() : k === 'half' ? slots.lean : ''}`;
   const hit = patternCache.get(key);
   if (hit) return hit;
   const c = document.createElement('canvas');
@@ -92,8 +92,8 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
     g.strokeStyle = '#fff';
     g.lineWidth = w * (1 - s);
     g.beginPath();
-    g.moveTo(0, h);
-    g.lineTo(w, 0);
+    g.moveTo(0, slots.lean > 0 ? 0 : h);
+    g.lineTo(w, slots.lean > 0 ? h : 0);
     g.stroke();
   } else if (k === 'dots') {
     // One round hole a repeat, in straight rows.
@@ -577,7 +577,7 @@ export class CaseKit {
     const key = `${base.uuid}:${JSON.stringify(pat)}`;
     let m = this.meshMats.get(key);
     if (!m) {
-      const t = this.reg.tex(new THREE.CanvasTexture(patternCanvas(pat.k, q / pat.p, pat.k.startsWith('tri') ? (pat.bar ?? 2) / pat.p : (pat.open ?? 0.5), { n: pat.n ?? 4, side: pat.side ?? 'u', lean: pat.lean ?? 1 })));
+      const t = this.reg.tex(new THREE.CanvasTexture(patternCanvas(pat.k, q / pat.p, pat.k.startsWith('tri') ? (pat.bar ?? 2) / pat.p : (pat.open ?? 0.5), { n: pat.n ?? 4, side: pat.side ?? 'u', lean: pat.lean ?? (pat.k === 'half' ? -1 : 1) })));
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.anisotropy = 8;
       t.repeat.set(1 / pat.p, 1 / q);

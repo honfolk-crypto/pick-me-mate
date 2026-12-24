@@ -74957,5 +74957,374 @@
     "ref": "line drawings in the maker's manual and its straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-c7-argb",
+  "name": "C7 ARGB Black",
+  "brand": "Antec",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "C7-ARGB",
+  "makerUrl": "https://www.antec.com/product/case/c7-argb",
+  "specs": {
+   "D": 485,
+   "W": 241,
+   "H": 504,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 450,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU shroud",
+    "z": 126
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.5,
+    "y": 69.1
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 312.5,
+     "y": 17.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "on": 25
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 44,
+     "y": 19,
+     "w": 377,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 154.5,
+     "cz140": 144.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 65.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       75.5
+      ]
+     },
+     "cz": 162
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 30,
+     "y": 353.5,
+     "w": 375,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 135
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "rx": 12,
+   "tz": 38,
+   "ft": 24,
+   "sh": 378.5,
+   "sx": 310,
+   "inc": "3 × 120 mm ARGB PWM at the side, with reversed blades, and 1 × 140 mm ARGB PWM at the rear",
+   "notes": [
+    "The bottom mount here is the top of the PSU shroud; its fans blow up at the graphics card.",
+    "PSU up to 210 mm long.",
+    "E-ATX motherboards up to 272 mm wide also fit."
+   ],
+   "src": [
+    "Antec product page and manual",
+    "https://www.antec.com/product/case/c7-argb"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1c1b1e"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "scale drawings in the maker's manual and its straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-c7-argb-white",
+  "name": "C7 ARGB White",
+  "brand": "Antec",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "C7-ARGB-W",
+  "makerUrl": "https://www.antec.com/product/case/c7-argb-white",
+  "specs": {
+   "D": 485,
+   "W": 241,
+   "H": 504,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 450,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU shroud",
+    "z": 126
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.5,
+    "y": 69.1
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 312.5,
+     "y": 17.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "on": 25
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 44,
+     "y": 19,
+     "w": 377,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 154.5,
+     "cz140": 144.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 65.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       75.5
+      ]
+     },
+     "cz": 162
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 30,
+     "y": 353.5,
+     "w": 375,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 135
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "rx": 12,
+   "tz": 38,
+   "ft": 24,
+   "sh": 378.5,
+   "sx": 310,
+   "inc": "3 × 120 mm ARGB PWM at the side, with reversed blades, and 1 × 140 mm ARGB PWM at the rear",
+   "notes": [
+    "The bottom mount here is the top of the PSU shroud; its fans blow up at the graphics card.",
+    "PSU up to 210 mm long.",
+    "E-ATX motherboards up to 272 mm wide also fit."
+   ],
+   "src": [
+    "Antec product page and manual",
+    "https://www.antec.com/product/case/c7-argb"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eceeef"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "fans": "White",
+    "ref": "scale drawings in the maker's manual and its straight-on pictures"
+   }
+  }
  }
 ]

@@ -16,6 +16,7 @@ import { CORSAIR_2000D_TRAY } from './case2000d';
 import { CC360_TRAY } from './caseCc360';
 import { CH270_TRAY } from './caseCh270';
 import { C3_TRAY } from './caseC3';
+import { C7_TRAY } from './caseC7';
 import { FLUX_TRAY } from './caseFlux';
 import { CH360_TRAY } from './caseCh360';
 import { CG530_TRAY } from './caseCg530';
@@ -208,6 +209,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
     press: [[[203.4, 106.3], [257.6, 106.3], [257.6, 370.4], [45.1, 370.4], [45.1, 258.7], [203.4, 258.7]], [173.9, 292.3, 185.3, 323.5]],
   },
   c3: C3_TRAY,
+  c7: C7_TRAY,
   flux: FLUX_TRAY,
   'flux-pro': {
     open: [

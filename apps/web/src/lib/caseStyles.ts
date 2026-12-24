@@ -39,6 +39,7 @@ import { CORSAIR_2000D } from './case2000d';
 import { DEEPCOOL_CC360 } from './caseCc360';
 import { DEEPCOOL_CH270_DIGITAL } from './caseCh270';
 import { ANTEC_C3 } from './caseC3';
+import { ANTEC_C7 } from './caseC7';
 import { ANTEC_FLUX } from './caseFlux';
 import { DEEPCOOL_CH360_DIGITAL } from './caseCh360';
 import { DEEPCOOL_CG530 } from './caseCg530';
@@ -2687,6 +2688,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   },
 
   c3: ANTEC_C3,
+  c7: ANTEC_C7,
   flux: ANTEC_FLUX,
   'flux-pro': {
     front1: 500,
