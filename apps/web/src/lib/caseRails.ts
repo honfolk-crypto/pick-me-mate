@@ -81,7 +81,7 @@ export function railSlots(C: Pick<CaseSpecs, 'D' | 'H' | 'W' | 'zones'>, trayZ: 
           else if (z.ax === 'h') at = P(mid, z.inw[1] > 0 === !z.outer ? r.y : r.y + r.h, rowAcross(C, z, size, trayZ, t) + off);
           else {
             // Beside the board, fans sit just behind the tray's face; on a side panel, just inside it.
-            const face = z.back ? backWall(z, t) : z.on ? trayZ - onTray(z.on) : z.tray ? Math.max(trayZ - 27, t + 1) : panelWall(z, W, t);
+            const face = z.back ? backWall(z, t) : z.on ? trayZ - onTray(z.on) : z.tray ? (z.cz != null ? z.cz - 12.5 : Math.max(trayZ - 27, t + 1)) : panelWall(z, W, t);
             at = level ? P(mid, r.y + size / 2 + off, face) : P(r.x + size / 2 + off, mid, face);
           }
           out.push({ zone: z.id, line: `${z.id}:${size}:${side}`, at, along: level ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0), into, half: (g[g.length - 1]! - g[0]!) / 2 + spare, screws: g.map((q) => (level ? q - mid : mid - q)) });

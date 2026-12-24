@@ -79596,5 +79596,400 @@
     "side"
    ]
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-msi-mag-pano-100r-pz",
+  "name": "MAG PANO 100R PZ Black",
+  "brand": "MSI",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.msi.com/PC-Case/MAG-PANO-100R-PZ",
+  "specs": {
+   "D": 518.7,
+   "W": 290,
+   "H": 482,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 118,
+    "z": 50
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 31.9,
+    "y": 95.2
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the slot panel turns, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 325.4,
+     "y": 85.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1,
+     "cz": 70.3
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 48,
+     "y": 41,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "140": [
+       36,
+       176,
+       316
+      ]
+     },
+     "cz": 200
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17,
+     "y": 118,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 222
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 68,
+     "y": 433,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 195
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 15,
+   "tz": 108.8,
+   "ft": 22,
+   "inc": "3 × 120 mm ARGB reverse-blade at the side and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Takes ATX and Micro-ATX boards with their connectors on the back.",
+    "The card slots turn for a vertical graphics card; the riser cable is not included."
+   ],
+   "src": [
+    "MSI datasheet",
+    "https://storage-asset.msi.com/datasheet/pcc/au/MAG-PANO-100R-PZ.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "rs": [
+    "side"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-msi-mag-pano-100r-pz-white",
+  "name": "MAG PANO 100R PZ White",
+  "brand": "MSI",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.msi.com/PC-Case/MAG-PANO-100R-PZ",
+  "specs": {
+   "D": 518.7,
+   "W": 290,
+   "H": 482,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 118,
+    "z": 50
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 31.9,
+    "y": 95.2
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the slot panel turns, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 325.4,
+     "y": 85.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1,
+     "cz": 70.3
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 48,
+     "y": 41,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "140": [
+       36,
+       176,
+       316
+      ]
+     },
+     "cz": 200
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17,
+     "y": 118,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 222
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 68,
+     "y": 433,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 195
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 15,
+   "tz": 108.8,
+   "ft": 22,
+   "inc": "3 × 120 mm ARGB reverse-blade at the side and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Takes ATX and Micro-ATX boards with their connectors on the back.",
+    "The card slots turn for a vertical graphics card; the riser cable is not included."
+   ],
+   "src": [
+    "MSI datasheet",
+    "https://storage-asset.msi.com/datasheet/pcc/au/MAG-PANO-100R-PZ.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eceded"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "rs": [
+    "side"
+   ]
+  }
  }
 ]

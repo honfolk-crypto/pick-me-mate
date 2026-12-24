@@ -1229,6 +1229,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // glass with any radiator behind them.
     // A fan thicker than the room behind the tray plane comes forward so it stays inside the case.
     if (z.on) return trayZ - onTray(z.on) + 0.5 + d / 2;
+    if (z.tray && z.cz != null) return z.cz + 12.5 - d / 2;
     if (z.tray) return Math.max(trayZ - 2 - d / 2, t + 1 + (C.ft != null ? r : 0) + d / 2);
     // Brackets just inside a side panel.
     if (z.ax === 'fh' || z.ax === 'fv') return panelWall(z, W, t) - r - d / 2;
@@ -1308,7 +1309,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     } else if (z.back) [z0, z1] = [backWall(z, t), backWall(z, t) + radT];
     else if (z.tray) {
       // Behind the fans. In a measured case too shallow behind the tray for both, they stand out into the main chamber.
-      z0 = Math.max(t + 1, trayZ - 2 - rfd - 1 - radT);
+      const front = z.cz != null ? z.cz + 12.5 : trayZ - 2;
+      z0 = Math.max(t + 1, front - rfd - 1 - radT);
       z1 = C.ft != null ? z0 + radT : trayZ - 2 - rfd - 1;
     } else if (face) [z0, z1] = [panelWall(z, W, t) - radT, panelWall(z, W, t)];
     else {

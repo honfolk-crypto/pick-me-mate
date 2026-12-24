@@ -92,7 +92,7 @@ export interface Zone {
   at?: Record<string, number[]>;
   /** Fans turned 45 degrees across the front corner, away from the glass (H6 Flow): their centre line, mm from the rear and from the far side panel. */
   turn?: { x: number; z: number };
-  /** Centre of an edge position across the case (mm from the far side panel), where measured. Left out: mid-chamber. With `back`, or face-on at the glass side: the middle of a 25 mm fan there, where its bracket stands in from the panel (Ridge, Mood). */
+  /** Centre of an edge position across the case (mm from the far side panel), where measured. Left out: mid-chamber. With `back`, or face-on at the glass side: the middle of a 25 mm fan there, where its bracket stands in from the panel (Ridge, Mood), or on a wall set further back than the tray (PANO 100R). */
   cz?: number;
   /** The same for 140 mm fans, where their screws share one side's slots with 120 mm fans, so their row sits 10 mm over. */
   cz140?: number;
