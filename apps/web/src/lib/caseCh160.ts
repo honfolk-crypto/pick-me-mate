@@ -5,7 +5,7 @@
  * All sizes in mm: [from the back, down from the top of the handle], and widths from the far side (on the back) or the glass.
  */
 import type { TrayDetails } from './caseDetails';
-import type { CaseKit, FaceId, Hole, Pattern, Rect } from './caseKit';
+import type { CaseKit, Face, FaceId, Hole, Pattern, Rect } from './caseKit';
 import { glassPanel, ports } from './caseParts';
 import { type CaseStyle, bar } from './caseStyle';
 
@@ -158,7 +158,7 @@ function outerBack(k: CaseKit, s: Size, fans: boolean) {
 }
 
 /** DeepCool's sign, two bent strokes, `h` mm tall. */
-export function sign(k: CaseKit, f: FaceId, u: number, v: number, m: ReturnType<CaseKit['paint']>, h = 12.3, d = 0.2) {
+export function sign(k: CaseKit, f: Face, u: number, v: number, m: ReturnType<CaseKit['paint']>, h = 12.3, d = 0.2) {
   const s = h / 73;
   const p = (pts: Pt[]) => k.plate(f, pts.map(([a, b]): Pt => [u + (a - 182.5) * s, v + (b - 1455.5) * s]), d, d + 0.2, m);
   p([[172, 1419], [183, 1419], [183, 1445], [165, 1445], [165, 1455], [183, 1455], [183, 1464], [155, 1464], [155, 1437], [172, 1437]]);

@@ -73159,5 +73159,379 @@
     ]
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-cc360-argb",
+  "name": "CC360 ARGB Black",
+  "brand": "DeepCool",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "R-CC360-BKAPM3-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CC360-ARGB-M-ATX-Airflow-Case/2023/16791.shtml",
+  "specs": {
+   "D": 418,
+   "W": 215,
+   "H": 431,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 378,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "bottom rear, under the PSU shroud",
+    "z": 108.1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.6,
+    "y": 59.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 367.5,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       26,
+       146,
+       266
+      ],
+      "140": [
+       65,
+       205
+      ]
+     },
+     "cz": 107
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 83,
+     "y": 8,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 125.1,
+     "cz140": 115.1,
+     "own": {
+      "140": {
+       "x": 63
+      }
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 15,
+     "y": 68.9,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 144.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 45,
+     "y": 283,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 137
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 13,
+   "tz": 26.7,
+   "ft": 21.5,
+   "sh": 308.5,
+   "sx": 377,
+   "inc": "3 × 120 mm ARGB (two at the front, one at the rear)",
+   "notes": [
+    "Graphics cards up to 378 mm, or 320 mm with a radiator at the front."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CC360-ARGB-M-ATX-Airflow-Case/2023/16791.shtml"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1c1d20"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-cc360-argb-white",
+  "name": "CC360 ARGB White",
+  "brand": "DeepCool",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "R-CC360-WHAPM3-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CC360-WH-ARGB-M-ATX-Airflow-Case/2023/16792.shtml",
+  "specs": {
+   "D": 418,
+   "W": 215,
+   "H": 431,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 378,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "bottom rear, under the PSU shroud",
+    "z": 108.1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.6,
+    "y": 59.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 367.5,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       26,
+       146,
+       266
+      ],
+      "140": [
+       65,
+       205
+      ]
+     },
+     "cz": 107
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 83,
+     "y": 8,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 125.1,
+     "cz140": 115.1,
+     "own": {
+      "140": {
+       "x": 63
+      }
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 15,
+     "y": 68.9,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 144.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 45,
+     "y": 283,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 137
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 13,
+   "tz": 26.7,
+   "ft": 21.5,
+   "sh": 308.5,
+   "sx": 377,
+   "inc": "3 × 120 mm ARGB (two at the front, one at the rear)",
+   "notes": [
+    "Graphics cards up to 378 mm, or 320 mm with a radiator at the front."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CC360-ARGB-M-ATX-Airflow-Case/2023/16791.shtml"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eceef0"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures"
+   }
+  }
  }
 ]

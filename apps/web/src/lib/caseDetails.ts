@@ -13,6 +13,7 @@ import { Q58_TRAY } from './caseQ58';
 import { TERRA_TRAY } from './caseTerra';
 import { AIR_5400_TRAY } from './caseAir5400';
 import { CORSAIR_2000D_TRAY } from './case2000d';
+import { CC360_TRAY } from './caseCc360';
 import { CG530_TRAY } from './caseCg530';
 import { CG580_MESH_TRAY, CG580_TRAY } from './caseCg580';
 import { CH160_PLUS_TRAY, CH160_TRAY } from './caseCh160';
@@ -1266,6 +1267,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   },
   // Read from the true drawing of the far side in Corsair's build guide (0.58 mm a pixel); its photo of the glass side puts the board screws within 1 mm of it.
   '2000d-airflow': CORSAIR_2000D_TRAY,
+  cc360: CC360_TRAY,
   cg530: CG530_TRAY,
   cg580: CG580_TRAY,
   'cg580-mesh': CG580_MESH_TRAY,
