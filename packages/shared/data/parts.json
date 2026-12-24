@@ -76127,5 +76127,324 @@
     "fans": "Beige"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-prime-ap303",
+  "name": "Prime AP303 Black",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "90DC00V0-B38000",
+  "makerUrl": "https://eshop.asus.com/us/90dc00v0-b38000-asus-prime-ap303-mesh-panel.html",
+  "specs": {
+   "D": 485,
+   "W": 215,
+   "H": 425,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "sfx": 1,
+    "pos": "front, hanging behind the front cover plate",
+    "at": "front-up",
+    "y": 103,
+    "x1": 465,
+    "z": 45,
+    "dn": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19,
+    "y": 70
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 16,
+     "y": 22,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 145,
+     "at": {
+      "120": [
+       16,
+       136,
+       256
+      ],
+      "140": [
+       16,
+       156,
+       296
+      ]
+     },
+     "cz140": 134
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 19,
+     "y": 371,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 125
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 5,
+     "y": 69,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 147
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "rx": 3,
+   "tz": 37,
+   "ft": 25,
+   "inc": "1 × 120 mm (rear)",
+   "notes": [
+    "Sold with a mesh or a glass side panel.",
+    "PSU up to 180 mm long, hanging at the front.",
+    "The included bracket holds up cards 310 to 360 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap303-mesh-panel/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh",
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's pictures; mesh side as standard, glass side on the TG edition"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-prime-ap303-white",
+  "name": "Prime AP303 White",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "90DC00V3-B38000",
+  "makerUrl": "https://eshop.asus.com/us/90dc00v3-b38000-asus-prime-ap303-mesh-panel.html",
+  "specs": {
+   "D": 485,
+   "W": 215,
+   "H": 425,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "sfx": 1,
+    "pos": "front, hanging behind the front cover plate",
+    "at": "front-up",
+    "y": 103,
+    "x1": 465,
+    "z": 45,
+    "dn": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19,
+    "y": 70
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 16,
+     "y": 22,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 145,
+     "at": {
+      "120": [
+       16,
+       136,
+       256
+      ],
+      "140": [
+       16,
+       156,
+       296
+      ]
+     },
+     "cz140": 134
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 19,
+     "y": 371,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 125
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 5,
+     "y": 69,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 147
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "rx": 3,
+   "tz": 37,
+   "ft": 25,
+   "inc": "1 × 120 mm (rear)",
+   "notes": [
+    "Sold with a mesh or a glass side panel.",
+    "PSU up to 180 mm long, hanging at the front.",
+    "The included bracket holds up cards 310 to 360 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap303-mesh-panel/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh",
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's pictures; mesh side as standard, glass side on the TG edition",
+    "fans": "White"
+   }
+  }
  }
 ]
