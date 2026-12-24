@@ -154,7 +154,7 @@ export function radiatorTooThick(z: Zone, cooler: Part<CoolSpecs>): boolean {
  * behind-the-tray brackets, the rear, and last the bottom.
  */
 export function radPriority(z: Zone): number {
-  if (z.ax === 'h') return z.inw[1] > 0 ? 0 : 5;
+  if (z.ax === 'h') return z.dir === 'out' ? 0 : 5;
   if (z.tray) return 1;
   if (z.ax === 'v') return z.inw[0] < 0 ? 2 : 4;
   return 3;

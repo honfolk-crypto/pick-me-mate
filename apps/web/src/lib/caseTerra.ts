@@ -5,7 +5,7 @@
  * middle one of its seven places. All sizes in mm.
  */
 import type { TrayDetails } from './caseDetails';
-import type { CaseKit, Hole, Rect } from './caseKit';
+import type { CaseKit, FaceId, Hole, Rect } from './caseKit';
 import { ports } from './caseParts';
 import type { CaseStyle } from './caseStyle';
 
@@ -49,25 +49,29 @@ const MARK: Pt[][] = [
   [[0, 10.9], [0, 5.5], [9.6, 0], [14, 2.6], [13.9, 2.9], [4.8, 8.1], [4.8, 13.4], [4.5, 13.6]],
   [[0, 24.7], [0, 19.3], [9.6, 13.8], [14, 16.4], [13.9, 16.7], [4.8, 22], [4.8, 27.1], [4.5, 27.4]],
 ];
-const mark = (k: CaseKit, f: 'side' | 'back' | 'front', u: number, v: number, h: number, d: number, col: string) => {
+export const fractalMark = (k: CaseKit, f: FaceId, u: number, v: number, h: number, d: number, col: string, turned = false) => {
   const s = h / 27.5;
-  for (const p of MARK) k.plate(f, p.map(([a, b]): Pt => [u + a * s, v + b * s]), d, d + 0.15, k.paint(col));
+  const ink = k.paint(col);
+  for (const p of MARK) k.plate(f, p.map(([a, b]): Pt => (turned ? [u + b * s, v - a * s] : [u + a * s, v + b * s])), d, d + 0.15, ink);
 };
 
-/** The included riser: from the motherboard's slot, over the wall, down behind it to the slot the card stands in. */
-function riser(k: CaseKit) {
+/**
+ * The included riser: from the motherboard's slot, over the wall, down behind it to the slot the card stands in.
+ * Numbers are the Terra's; `dx`, `up` and `low` move it, its upper and its lower end for another case (Era 2).
+ */
+export function sandwichRiser(k: CaseKit, dx = 0, up = 0, low = 0) {
   const { m } = k;
   const ribbon = k.paint('#1b1c20', { roughness: 0.75 });
-  k.plate('tray', [48.1, 192.7, 144.6, 195.2], 9, 22, m.dark);
-  k.plate('tray', [51, 192.2, 140.8, 205.6], 22, 33, m.rubber, [], 2);
+  k.plate('tray', [48.1 + dx, 192.7 + up, 144.6 + dx, 195.2 + up], 9, 22, m.dark);
+  k.plate('tray', [51 + dx, 192.2 + up, 140.8 + dx, 205.6 + up], 22, 33, m.rubber, [], 2);
   for (const [a, b] of [[60.1, 72.5], [81.9, 101.9], [115.3, 135.6]] as Pt[]) {
-    k.box('tray', [a, 205.6, b, 206.4], -8, 31, ribbon);
-    k.box('tray', [a, 57, b, 206.4], -8.6, -8, ribbon);
+    k.box('tray', [a + dx, 205.6 + up, b + dx, 206.4 + up], -8, 31, ribbon);
+    k.box('tray', [a + dx, 57 + low, b + dx, 206.4 + up], -8.6, -8, ribbon);
   }
   // Its board lies level, on two screws, and the slot stands on it.
-  k.box('tray', [44.8, 55, 164.3, 56.7], -22, -4, m.dark);
-  k.plate('tray', [57.2, 56.7, 160.6, 68], -15, -6, m.rubber);
-  for (const x of [52, 152]) k.box('tray', [x - 3, 56.7, x + 3, 58.7], -21, -16, m.metal);
+  k.box('tray', [44.8 + dx, 55 + low, 164.3 + dx, 56.7 + low], -22, -4, m.dark);
+  k.plate('tray', [57.2 + dx, 56.7 + low, 160.6 + dx, 68 + low], -15, -6, m.rubber);
+  for (const x of [52, 152]) k.box('tray', [x - 3 + dx, 56.7 + low, x + 3 + dx, 58.7 + low], -21, -16, m.metal);
 }
 
 export const TERRA: CaseStyle = {
@@ -102,7 +106,7 @@ export const TERRA: CaseStyle = {
     // The power button is the case's own metal, set in a ring.
     k.disc('front', 20.9, 189, 10.2, -0.1, 0.1, m.dark);
     k.disc('front', 20.9, 189, 9.7, -0.1, 0.5, m.shell);
-    mark(k, 'front', 18.6, 184.4, 9, 0.5, k.shade(-0.3));
+    fractalMark(k, 'front', 18.6, 184.4, 9, 0.5, k.shade(-0.3));
     ports(k, 'front', 'v', 40.5, [['usb3', 189]], 0);
     ports(k, 'front', 'v', 52, [['c', 189]], 0);
     k.plate('front', [6, 8, W - 6, 205], FRONT - D - 1.2, FRONT - D, m.inner);
@@ -142,7 +146,7 @@ export const TERRA: CaseStyle = {
     // The frame round the back, 8 mm deep, with Fractal's name under its opening.
     const hole: Hole = { pts: [[10.2, 25.5], [151.1, 25.5], [151.1, 54], [146.3, 56], [146.3, 200.1], [10.2, 200.1]] };
     k.plate('back', [0, 0, W, H - 1], k.rx - BACK, k.rx, m.shell, [hole, { r: [12.1, 0.6, W - 12.1, 12], rad: 5 }, { c: [76.4, 14.2], rad: 1.6 }], 5);
-    mark(k, 'back', 61.2, 204.8, 8.4, k.rx, k.shade(-0.28));
+    fractalMark(k, 'back', 61.2, 204.8, 8.4, k.rx, k.shade(-0.28));
     k.text('back', 'Fractal', 77.5, 209.3, 5.6, k.rx + 0.15, { weight: 600, spacing: 0, color: k.shade(-0.28) });
     for (const f of ['side', 'far'] as const) {
       if (open) continue;
@@ -151,11 +155,11 @@ export const TERRA: CaseStyle = {
       // Folded over at the top, up to the lid.
       k.box('top', flip ? [BACK, 0.2, 334.8, 12] : [BACK, W - 12, 334.8, W - 0.2], -1.6, 0, m.shell);
     }
-    if (!open) mark(k, 'side', 28.7, 166.3, 27.5, 0, k.shade(-0.22));
+    if (!open) fractalMark(k, 'side', 28.7, 166.3, 27.5, 0, k.shade(-0.22));
   },
   inside(k) {
     const { m } = k;
-    riser(k);
+    sandwichRiser(k);
     // The bracket the power supply hangs from by its socket end.
     k.plate('top', [195.7, W - 135.7, 318.7, W - 69.8], -39.3, -36.7, m.inner, [{ r: [208.9, 24.5, 318.6 - 6, 75.3], rad: 2 }, { r: [198.5, 21, 202.1, 40], rad: 1.8 }, { r: [198.5, 45, 202.1, 62], rad: 1.8 }]);
     // The lead from the socket at the back: in at the front end, with an angled plug.

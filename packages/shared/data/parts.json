@@ -57533,5 +57533,434 @@
    "ft": 20.5,
    "rx": 7
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-era-2",
+  "name": "Era 2 Charcoal Gray",
+  "brand": "Fractal Design",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "FD-C-ERA2N-02",
+  "makerUrl": "https://www.fractal-design.com/products/cases/era-series/era-2/era-2-charcoal-gray/",
+  "specs": {
+   "D": 366,
+   "W": 165,
+   "H": 314,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 326,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 326,
+     "th": 56,
+     "riser": 1,
+     "def": 1,
+     "y": 73,
+     "z": 70.3
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 63,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard",
+    "at": "front-up",
+    "x": 203.6,
+    "y": 83,
+    "z": 152.5
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 21.4,
+    "y": 57.3
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42.2,
+     "y": 262.2,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "th": {
+      "120": 58,
+      "140": 58
+     },
+     "cz": 82.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 57.1,
+     "y": 29.4,
+     "w": 252.6,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 82.5
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × Aspect 12 PWM (bottom)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser.",
+    "The wall between them has three places. It is drawn in the middle one: coolers up to 63 mm, graphics cards up to 56 mm thick. The other two take 70 mm with a 48 mm card, or 55 mm with a 63 mm card.",
+    "SFX or SFX-L power supply up to 130 mm long.",
+    "The top takes a radiator up to 280 mm long and 140 mm wide."
+   ],
+   "src": [
+    "Fractal Design product page and manual",
+    "https://www.fractal-design.com/products/cases/era-series/era-2/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Charcoal Gray",
+      "#3c3d40",
+      "#5b4031"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker manual drawings and product page photos",
+    "trim": 1
+   },
+   "tz": 79,
+   "ft": 22,
+   "rx": 20
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-era-2-silver",
+  "name": "Era 2 Silver",
+  "brand": "Fractal Design",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "FD-C-ERA2N-01",
+  "makerUrl": "https://www.fractal-design.com/products/cases/era-series/era-2/era-2-silver/",
+  "specs": {
+   "D": 366,
+   "W": 165,
+   "H": 314,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 326,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 326,
+     "th": 56,
+     "riser": 1,
+     "def": 1,
+     "y": 73,
+     "z": 70.3
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 63,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard",
+    "at": "front-up",
+    "x": 203.6,
+    "y": 83,
+    "z": 152.5
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 21.4,
+    "y": 57.3
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42.2,
+     "y": 262.2,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "th": {
+      "120": 58,
+      "140": 58
+     },
+     "cz": 82.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 57.1,
+     "y": 29.4,
+     "w": 252.6,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 82.5
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × Aspect 12 PWM (bottom)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser.",
+    "The wall between them has three places. It is drawn in the middle one: coolers up to 63 mm, graphics cards up to 56 mm thick. The other two take 70 mm with a 48 mm card, or 55 mm with a 63 mm card.",
+    "SFX or SFX-L power supply up to 130 mm long.",
+    "The top takes a radiator up to 280 mm long and 140 mm wide."
+   ],
+   "src": [
+    "Fractal Design product page and manual",
+    "https://www.fractal-design.com/products/cases/era-series/era-2/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Silver",
+      "#c6c8ca",
+      "#5b4031"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker manual drawings and product page photos",
+    "trim": 1
+   },
+   "tz": 79,
+   "ft": 22,
+   "rx": 20
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-era-2-midnight-blue",
+  "name": "Era 2 Midnight Blue",
+  "brand": "Fractal Design",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "FD-C-ERA2N-03",
+  "makerUrl": "https://www.fractal-design.com/products/cases/era-series/era-2/era-2-midnight-blue/",
+  "specs": {
+   "D": 366,
+   "W": 165,
+   "H": 314,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 326,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 326,
+     "th": 56,
+     "riser": 1,
+     "def": 1,
+     "y": 73,
+     "z": 70.3
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 63,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard",
+    "at": "front-up",
+    "x": 203.6,
+    "y": 83,
+    "z": 152.5
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 21.4,
+    "y": 57.3
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42.2,
+     "y": 262.2,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "th": {
+      "120": 58,
+      "140": 58
+     },
+     "cz": 82.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 57.1,
+     "y": 29.4,
+     "w": 252.6,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 82.5
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × Aspect 12 PWM (bottom)",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser.",
+    "The wall between them has three places. It is drawn in the middle one: coolers up to 63 mm, graphics cards up to 56 mm thick. The other two take 70 mm with a 48 mm card, or 55 mm with a 63 mm card.",
+    "SFX or SFX-L power supply up to 130 mm long.",
+    "The top takes a radiator up to 280 mm long and 140 mm wide."
+   ],
+   "src": [
+    "Fractal Design product page and manual",
+    "https://www.fractal-design.com/products/cases/era-series/era-2/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Midnight Blue",
+      "#33507c",
+      "#5b4031"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker manual drawings and product page photos",
+    "trim": 1
+   },
+   "tz": 79,
+   "ft": 22,
+   "rx": 20
+  }
  }
 ]

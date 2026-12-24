@@ -92,6 +92,7 @@ not in this repository or on the site.
 | `c8` | Antec C8 | [Product page](https://antec.com/product/case/c8), manual | Order of the ports |
 | `o11-vision` | Lian Li O11 Vision | [Product page](https://lian-li.com/product/o11-vision/), manual and Lian Li's CAD file | Outline of the mesh on the right panel |
 | `terra` | Fractal Design Terra | [Product page](https://www.fractal-design.com/products/cases/terra-series/terra/) and the scale drawings in Fractal's manual | The sliding wall is drawn in the middle one of its seven places; the shades of the three colours |
+| `era-2` | Fractal Design Era 2 | [Product page](https://www.fractal-design.com/products/cases/era-series/era-2/) and the scale drawings in Fractal's manual (every hole in the sides is read from them) | How deep the folds are between the corners; the slots under the foot; the shades of the three colours. The real shell lifts off in one piece: with the side panel off, the drawing cuts its sides away and keeps the rest. The drive bracket under the graphics card is left out, because long cards need it moved |
 | `o11-vision-m`, `o11-vision-m-digital` | Lian Li O11 Vision-M, and with a 9.2" screen | [Product page](https://lian-li.com/product/o11-vision-m/) and Lian Li's CAD files | Hole size of the fine mesh; what the screen shows is our own example |
 | `o11-mini-v2` | Lian Li O11 Dynamic Mini V2 | [Product page](https://lian-li.com/product/o11-dynamic-mini-v2/), manual and Lian Li's CAD file | Height the side fans ship at |
 | `v100` | Lian Li Vector V100R | [Product page](https://lian-li.com/product/vector-v100/), manual and Lian Li's CAD file | Exact outline of the L-shaped mesh on the right panel |
@@ -225,7 +226,7 @@ A perforated top has a dust filter drawn under it (`dustFilter` in `scene3d.ts`)
 
 ## Cases with the motherboard upside down
 
-In some small cases (`inv` in `parts.json`, the Terra for one) the motherboard hangs upside down and faces the other side panel. All the
+In some small cases (`inv` in `parts.json`: the Terra and the Era 2) the motherboard hangs upside down and faces the other side panel. All the
 inside numbers of such a case (`bd`, `psu`, fan positions, tray and back cut-outs) are given with the case turned over on
 its long axis, so the rest of the site can treat it like any other: read them from a photo turned by 180 degrees. The
 panels of its style (`front`, `top`, `bottom`, `sides`) are drawn as the case really stands. The 3D view turns the finished

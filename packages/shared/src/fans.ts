@@ -71,7 +71,7 @@ export function setZoneSize(c: CaseSpecs, state: FanState, zoneId: string, size:
  * Which way radiator fans blow by default. Front and bottom radiators take cool air in, as builders and case makers set
  * them up; everywhere else (top, rear, side brackets) they push the CPU's heat straight out of the case.
  */
-export const radiatorFanDir = (z: Zone): 'in' | 'out' => ((z.ax === 'v' && z.inw[0] < 0) || (z.ax === 'h' && z.inw[1] < 0) ? 'in' : 'out');
+export const radiatorFanDir = (z: Zone): 'in' | 'out' => ((z.ax === 'v' && z.inw[0] < 0) || (z.ax === 'h' && z.dir === 'in') ? 'in' : 'out');
 
 /**
  * Turn on and size the fans that the chosen AIO radiator needs. With setDir (when the radiator has just moved or

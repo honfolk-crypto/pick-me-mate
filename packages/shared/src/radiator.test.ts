@@ -5,6 +5,7 @@ import {
   buildFanState,
   effectiveRadPos,
   radFanOffset,
+  radPriority,
   radiatorFanDir,
   radiatorRect,
   radTank,
@@ -40,6 +41,12 @@ describe('recommended radiator position', () => {
     const c = by('case-lian-li-o11-vision') as Part<CaseSpecs>;
     expect(recommendedRadPos({ case: c, cool: k360 })).toBe('side');
     expect(radiatorFanDir(zone(c, 'side'))).toBe('out');
+  });
+
+  it('blows out of the real top of a case described turned over', () => {
+    const c = by('case-fractal-design-era-2');
+    expect(radiatorFanDir(zone(c, 'top'))).toBe('out');
+    expect(radPriority(zone(c, 'top'))).toBeLessThan(radPriority(zone(c, 'bottom')));
   });
   it('recommends the top in most cases that take a 360 mm radiator there', () => {
     const fit = cases.filter((c) => zone(c, 'top')?.rad.includes(360));

@@ -13,6 +13,7 @@ import { FRACTAL } from './caseFractal';
 import { LIAN_LI } from './caseLianLi';
 import { MAKERS } from './caseMakers';
 import { A4_H2O } from './caseA4H2O';
+import { ERA2 } from './caseEra2';
 import { TERRA } from './caseTerra';
 import { VISION_M, VISION_M_DIGITAL } from './caseVisionM';
 import { INF } from './caseLancool217Inf';
@@ -513,6 +514,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'h2-flow': H2_FLOW,
   'a4-h2o': A4_H2O,
   terra: TERRA,
+  'era-2': ERA2,
   'o11-vision-m': VISION_M,
   'o11-vision-m-digital': VISION_M_DIGITAL,
   'retro-360': RETRO_360,
