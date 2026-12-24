@@ -53,16 +53,19 @@ export interface TrayDetails {
 const at = (xs: number[], ys: number[]): At[] => ys.flatMap((y) => xs.map((x): At => [x, y]));
 const ties = (xs: number[], ys: number[], len: number): [number, number, number][] => at(xs, ys).map(([x, y]) => [x, y, len]);
 
+const LANCOOL_207: TrayDetails = {
+  tiesU: ties([376], [110, 190], 20),
+  hooks: [[97, 36], [218, 36]],
+  screws: at([307.7, 370.5], [84, 218, 309]),
+  taps: [[118, 39.5], [239.5, 39.5]],
+  press: [[37.7, 227.7, 170.5, 332.7], [192, 227.7, 238, 332.7]],
+  cuts: [{ r: [408.6, 110.5, 411.8, 126.8] }, { r: [408.6, 251, 411.8, 268] }],
+};
+
 /** Read from Lian Li's own CAD files. */
 export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
-  'lancool-207': {
-    tiesU: ties([376], [110, 190], 20),
-    hooks: [[97, 36], [218, 36]],
-    screws: at([307.7, 370.5], [84, 218, 309]),
-    taps: [[118, 39.5], [239.5, 39.5]],
-    press: [[37.7, 227.7, 170.5, 332.7], [192, 227.7, 238, 332.7]],
-    cuts: [{ r: [408.6, 110.5, 411.8, 126.8] }, { r: [408.6, 251, 411.8, 268] }],
-  },
+  'lancool-207': LANCOOL_207,
+  'lancool-207-digital': LANCOOL_207,
   'lancool-iii': {
     tiesV: [[28, 322, 15]],
     hooks: [[72, 214], [124.8, 214], [165.7, 214], [218.6, 214]],

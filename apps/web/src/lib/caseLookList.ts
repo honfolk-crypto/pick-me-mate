@@ -3,7 +3,7 @@
  * photos and manuals. Models in caseStyles.ts, caseFractal.ts, caseLianLi.ts, caseMakers.ts and caseDeepCool.ts; sources, measurements and guesses in docs/CASE_LOOKS.md.
  * Every other case is drawn from its general look (specs.look): mesh, glass, wood or solid panels.
  */
-export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'nr200p' | 'lancool-207' | 'xt-pro-ultra'
+export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'nr200p' | 'lancool-207' | 'lancool-207-digital' | 'xt-pro-ultra'
   | 'lancool-iii' | 'lancool-217' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'torrent' | 'torrent-rgb' | 'torrent-compact' | 'torrent-compact-rgb' | 'torrent-2' | 'torrent-2-ambience' | 'h3-flow' | 'h2-flow' | 'a4-h2o' | 'retro-360' | 'retro-260' | 'flp02' | 'xt-view' | 'xt-view-matrix' | 'frame-4500x' | 'frame-5000d' | 'air-5400' | 'x50' | 'x50-air' | 'north-xl' | 'nv5-mkii' | 'ap201'
   | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x'
   | 'o11-evo-xl' | 'o11-evo-rgb' | 'o11-air-mini'
@@ -25,6 +25,8 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-hyte-y70': 'y70',
   'case-cooler-master-nr200p': 'nr200p',
   'case-lian-li-lancool-207': 'lancool-207',
+  'case-lian-li-lancool-207-digital': 'lancool-207-digital',
+  'case-lian-li-o11-dynamic-mini-v2-flow': 'o11-mini-v2',
   'case-phanteks-xt-pro-ultra': 'xt-pro-ultra',
   'case-lian-li-lancool-iii': 'lancool-iii',
   'case-lian-li-lancool-217': 'lancool-217',

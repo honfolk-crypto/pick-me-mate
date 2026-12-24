@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { applyRadiatorFans, buildFanState, fanBill, fanCount, fanPriceCents, fanTotalCents, fillPack, presetFanState, setZoneSize, zoneReverse, type CaseSpecs, type CoolSpecs, type FanProduct, type Part } from './index';
+import { applyRadiatorFans, buildFanState, fanBill, fanCount, fanPriceCents, fanTotalCents, fillPack, presetFanState, setZoneSize, stockReverse, zoneReverse, type CaseSpecs, type CoolSpecs, type FanProduct, type Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
 const verified = parts.find((p) => p.category === 'case' && p.specs.sv === 1 && p.specs.stock.length > 0) as Part<CaseSpecs>;
@@ -101,5 +101,17 @@ describe('fan products and packs', () => {
     expect(zoneReverse(z[id]!, single, lookup)).toBe(false);
     expect(zoneReverse({ ...z[id]!, model: 'fan-lian-li-uni-fan-sl-inf-120-reverse-blade' }, single, lookup)).toBe(true);
     expect(zoneReverse({ ...z[id]!, model: 'none' }, pack3, lookup)).toBe(false);
+  });
+});
+
+describe("the case's own reverse-blade fans", () => {
+  it('are turned round until another fan is picked, and only name positions that hold included fans', () => {
+    const flow = parts.find((p) => p.slug === 'case-lian-li-o11-dynamic-mini-v2-flow') as Part<CaseSpecs>;
+    const s = presetFanState(flow.specs, 'starter');
+    expect(stockReverse(flow.specs, 'side', s.side!)).toBe(true);
+    expect(stockReverse(flow.specs, 'side', { ...s.side!, model: 'none' })).toBe(false);
+    expect(stockReverse(flow.specs, 'side', { ...s.side!, model: 'fan-corsair-rs120' })).toBe(false);
+    expect(stockReverse(flow.specs, 'top', s.top!)).toBe(false);
+    for (const p of parts.filter((x) => x.specs.rs)) for (const id of p.specs.rs) expect(p.specs.stock.map((x: [string]) => x[0]), p.slug).toContain(id);
   });
 });

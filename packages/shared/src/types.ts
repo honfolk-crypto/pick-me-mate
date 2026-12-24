@@ -309,6 +309,8 @@ export interface CaseSpecs {
   zones: Zone[];
   /** Starter fans: [zoneId, count, size, style?]. */
   stock: [string, number, number, string?][];
+  /** Positions whose included fans have reverse blades (struts facing the air they take in). */
+  rs?: string[];
   /** 1 if the starter layout is the fans verified as included in the box. */
   sv: 0 | 1;
   inc: string;

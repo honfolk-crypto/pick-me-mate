@@ -312,7 +312,7 @@ export class CaseKit {
   constructor(
     size: { D: number; H: number; W: number; trayZ: number; floor: number; rx: number },
     readonly m: CaseMats,
-    private reg: CaseRegistry,
+    readonly reg: CaseRegistry,
   ) {
     ({ D: this.D, H: this.H, W: this.W, trayZ: this.trayZ, floor: this.floor, rx: this.rx } = size);
   }

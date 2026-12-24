@@ -4220,6 +4220,175 @@
  },
  {
   "category": "case",
+  "slug": "case-lian-li-lancool-207-digital",
+  "name": "Lancool 207 Digital Black",
+  "brand": "Lian Li",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "LAN207DX",
+  "makerUrl": "https://lian-li.com/product/lancool-207-digital/",
+  "specs": {
+   "D": 456,
+   "W": 219,
+   "H": 456,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 375,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "sfx": 1,
+    "pos": "front bottom, under the shroud, connector facing out (extension cable to the rear included)",
+    "at": "front",
+    "x1": 418
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16,
+    "y": 55.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 393,
+     "y": 49,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 20,
+     "y": 2,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 138.5,
+     "cz140": 128.3
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 68,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 141
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 15,
+     "y": 362,
+     "w": 245,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 117
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140
+    ],
+    [
+     "bottom",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 140 mm (front) and 2 × 120 mm (above the PSU shroud)",
+   "notes": [
+    "ATX boards up to 244 mm wide.",
+    "The PSU sits at the front, so PSUs longer than 160 mm do not fit.",
+    "A 6-inch 1600 × 720 screen is built into the front. It plugs into a USB header, or a USB-A port with the included cable. The readings shown in 3D are examples."
+   ],
+   "src": [
+    "Lian Li product page and CAD file",
+    "https://lian-li.com/product/lancool-207-digital/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "Lian Li Vertical GPU Kit VG4-4-V2X / V2W",
+     "y": 188
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   },
+   "ft": 12,
+   "tz": 14
+  }
+ },
+ {
+  "category": "case",
   "slug": "case-lian-li-lancool-iii",
   "name": "Lancool III Black",
   "brand": "Lian Li",
@@ -10671,6 +10840,10 @@
      120
     ]
    ],
+   "rs": [
+    "side",
+    "bottom"
+   ],
    "sv": 1,
    "inc": "3 × 120 mm ARGB reverse (side), 3 × 120 mm ARGB reverse (bottom) and 1 × 120 mm ARGB (rear)",
    "notes": [
@@ -10847,6 +11020,10 @@
      1,
      120
     ]
+   ],
+   "rs": [
+    "side",
+    "bottom"
    ],
    "sv": 1,
    "inc": "3 × 120 mm ARGB reverse (side), 3 × 120 mm ARGB reverse (bottom) and 1 × 120 mm ARGB (rear)",
@@ -15131,6 +15308,10 @@
      120
     ]
    ],
+   "rs": [
+    "side",
+    "bottom"
+   ],
    "sv": 1,
    "inc": "4 × Aspect 12X Reverse: 2 (front-right) and 2 (bottom); RGB versions have RGB fans",
    "notes": [
@@ -15299,6 +15480,10 @@
      2,
      120
     ]
+   ],
+   "rs": [
+    "side",
+    "bottom"
    ],
    "sv": 1,
    "inc": "4 × Aspect 12X Reverse: 2 (front-right) and 2 (bottom); RGB versions have RGB fans",
@@ -44507,6 +44692,341 @@
  },
  {
   "category": "case",
+  "slug": "case-lian-li-o11-dynamic-mini-v2-flow",
+  "name": "O11 Dynamic Mini V2 Flow Black",
+  "brand": "Lian Li",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "O11DMIV2FX",
+  "makerUrl": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+  "specs": {
+   "D": 424,
+   "W": 273,
+   "H": 392,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 70
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 17.5,
+    "y": 52.5
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 290,
+     "y": 60,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": [
+      240
+     ],
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 9,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "cz": 202,
+     "cz140": 192.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [],
+     "cz": 199
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 16,
+     "y": 340,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 196
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120
+    ],
+    [
+     "bottom",
+     3,
+     120
+    ]
+   ],
+   "rs": [
+    "side",
+    "bottom"
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm (side) and 3 × 120 mm (bottom), all with reverse blades",
+   "notes": [
+    "A 280 mm top radiator needs the motherboard mounted one slot lower.",
+    "Takes back-connect ATX boards as well as standard ones.",
+    "Comes with height-adjustable graphics card support brackets; there is no vertical card mount."
+   ],
+   "src": [
+    "Lian Li O11 Dynamic Mini V2 spec page",
+    "https://lian-li.com/product/o11-dynamic-mini-v2/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   },
+   "tz": 93,
+   "ft": 24,
+   "rx": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-o11-dynamic-mini-v2-flow-white",
+  "name": "O11 Dynamic Mini V2 Flow White",
+  "brand": "Lian Li",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "O11DMIV2FW",
+  "makerUrl": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+  "specs": {
+   "D": 424,
+   "W": 273,
+   "H": 392,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 70
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 17.5,
+    "y": 52.5
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 290,
+     "y": 60,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": [
+      240
+     ],
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 9,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "cz": 202,
+     "cz140": 192.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [],
+     "cz": 199
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 16,
+     "y": 340,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 196
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120
+    ],
+    [
+     "bottom",
+     3,
+     120
+    ]
+   ],
+   "rs": [
+    "side",
+    "bottom"
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm (side) and 3 × 120 mm (bottom), all with reverse blades",
+   "notes": [
+    "A 280 mm top radiator needs the motherboard mounted one slot lower.",
+    "Takes back-connect ATX boards as well as standard ones.",
+    "Comes with height-adjustable graphics card support brackets; there is no vertical card mount."
+   ],
+   "src": [
+    "Lian Li O11 Dynamic Mini V2 spec page",
+    "https://lian-li.com/product/o11-dynamic-mini-v2/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos",
+    "fans": "White"
+   },
+   "tz": 93,
+   "ft": 24,
+   "rx": 0
+  }
+ },
+ {
+  "category": "case",
   "slug": "case-be-quiet-light-base-600-lx",
   "name": "Light Base 600 LX Black",
   "brand": "be quiet!",
@@ -44643,6 +45163,9 @@
      1,
      120
     ]
+   ],
+   "rs": [
+    "side"
    ],
    "sv": 1,
    "inc": "3×120 mm side + 1×120 mm rear",
@@ -44821,6 +45344,9 @@
      1,
      120
     ]
+   ],
+   "rs": [
+    "side"
    ],
    "sv": 1,
    "inc": "3×120 mm side + 1×120 mm rear",
@@ -45638,6 +46164,9 @@
      120
     ]
    ],
+   "rs": [
+    "side"
+   ],
    "sv": 1,
    "inc": "2×140 mm side + 1×120 mm rear",
    "notes": [
@@ -45806,6 +46335,9 @@
      1,
      120
     ]
+   ],
+   "rs": [
+    "side"
    ],
    "sv": 1,
    "inc": "2×140 mm side + 1×120 mm rear",
@@ -53555,6 +54087,9 @@
      "rgb"
     ]
    ],
+   "rs": [
+    "side"
+   ],
    "sv": 1,
    "inc": "3× RS120-R ARGB (side)",
    "notes": [
@@ -53753,6 +54288,9 @@
      120,
      "rgb"
     ]
+   ],
+   "rs": [
+    "side"
    ],
    "sv": 1,
    "inc": "3× RS120-R ARGB (side)",
@@ -54981,6 +55519,9 @@
      "rgb"
     ]
    ],
+   "rs": [
+    "bottom"
+   ],
    "sv": 1,
    "inc": "3× RS120-R ARGB (bottom)",
    "notes": [
@@ -55144,6 +55685,9 @@
      120,
      "rgb"
     ]
+   ],
+   "rs": [
+    "bottom"
    ],
    "sv": 1,
    "inc": "3× RS120-R ARGB (bottom)",
@@ -55310,6 +55854,9 @@
      "rgb"
     ]
    ],
+   "rs": [
+    "bottom"
+   ],
    "sv": 1,
    "inc": "3× LX120-R RGB (bottom), iCUE LINK System Hub",
    "notes": [
@@ -55473,6 +56020,9 @@
      120,
      "rgb"
     ]
+   ],
+   "rs": [
+    "bottom"
    ],
    "sv": 1,
    "inc": "3× LX120-R RGB (bottom), iCUE LINK System Hub",

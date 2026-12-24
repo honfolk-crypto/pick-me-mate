@@ -159,6 +159,7 @@ export const specSchemas = {
     tz: num(4, 200).optional(), ft: num(0, 60).optional(), sh: num(100, 800).optional(), sx: num(50, 800).optional(), rx: num(0, 60).optional(),
     zones: z.array(zoneSchema).min(1).max(12),
     stock: z.array(z.tuple([z.string(), z.number(), z.number()]).rest(z.string())),
+    rs: z.array(z.string()).optional(),
     sv: flag,
     inc: z.string(),
     notes: z.array(z.string()),

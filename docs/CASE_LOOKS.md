@@ -22,6 +22,7 @@ not in this repository or on the site.
 | `y70` | HYTE Y70 | [Store page](https://hyte.com/store/y70/cs-hyte-y70-tm) | Underside |
 | `nr200p` | Cooler Master NR200P | [Product page](https://www.coolermaster.com/en-global/products/masterbox-nr200p/) | Whether the stripe on the top is solid steel |
 | `lancool-207` | Lian Li Lancool 207 | [Product page](https://lian-li.com/product/lancool-207/) and Lian Li's CAD file | Hole size of the fine mesh |
+| `lancool-207-digital` | Lian Li Lancool 207 Digital | The Lancool 207 with the foot of its front, and the screen in it, from Lian Li's CAD file for it ([product page](https://lian-li.com/product/lancool-207-digital/)) | What the screen shows: our own example, not one of Lian Li's themes |
 | `xt-pro-ultra` | Phanteks XT Pro Ultra | [Product page](https://phanteks.com/product/xt-pro-ultra/) and manual | Underside, hole size of the mesh |
 | `lancool-iii` | Lian Li Lancool III | [Product page](https://lian-li.com/product/lancool-iii/), manual and Lian Li's CAD file | Hole size of the fine mesh |
 | `lancool-217` | Lian Li Lancool 217 | [Product page](https://lian-li.com/product/lancool-217/), manual and Lian Li's CAD file | Hole size of the fine mesh |

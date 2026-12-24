@@ -249,6 +249,11 @@ export function zoneReverse(zs: FanZoneState, caseFan: FanProduct | null | undef
   return !!p && p.specs.size === zs.size && p.specs.rev === 1;
 }
 
+/** Whether a position holds the case's own fans and those have reverse blades (CaseSpecs.rs). */
+export function stockReverse(c: CaseSpecs | null | undefined, id: string, zs: FanZoneState, caseFan?: FanProduct | null): boolean {
+  return !!c?.rs?.includes(id) && zs.model !== 'none' && !zoneFanSlug(zs, caseFan) && c.stock.some(([z, , size]) => z === id && size === zs.size);
+}
+
 /** One fan product in the build: how many of its fans are installed, and how many boxes that takes. */
 export interface FanLine {
   slug: string;

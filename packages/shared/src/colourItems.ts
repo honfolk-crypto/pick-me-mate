@@ -168,6 +168,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-asus-tuf-gaming-gt502': { c: ['Black', 'White'] },
   'case-thermaltake-view-270-tg-argb': { c: ['Black', 'White'] },
   'case-lian-li-o11-dynamic-mini-v2': { c: ['Black', 'White'] },
+  'case-lian-li-o11-dynamic-mini-v2-flow': { c: ['Black', 'White'] },
   'case-be-quiet-light-base-600-lx': { c: ['Black', 'White'] },
   'case-phanteks-evolv-x2': { c: ['Black', 'White'] },
   'case-deepcool-ch780': { c: ['Black', 'White'] },

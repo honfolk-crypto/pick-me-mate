@@ -1,4 +1,4 @@
-import { CATEGORIES, fanCount, formatPrice, zoneFanSlug, zoneReverse, type FanSpecs, type FanState, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type Problem } from '@pcbuilder/shared';
+import { CATEGORIES, fanCount, formatPrice, zoneFanSlug, stockReverse, zoneReverse, type FanSpecs, type FanState, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type Problem } from '@pcbuilder/shared';
 import { lazy, Suspense, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { buildTotal, totalNote } from '../lib/total';
 import { asFan, useFanCatalog } from '../lib/fanCatalog';
@@ -44,9 +44,9 @@ export function Preview({ state, problems, onSelect, onLcd, onChooseCase, fanEdi
   // Positions whose fans are reverse-blade, so both views turn them round (air still flows the way the position is set).
   const reverse = useMemo(() => {
     const out: Record<string, boolean> = {};
-    for (const [id, zs] of Object.entries(state.fans)) if (zoneReverse(zs, asFan(p.fan), (slug) => asFan(fanCat.get(slug)) ?? undefined)) out[id] = true;
+    for (const [id, zs] of Object.entries(state.fans)) if (zoneReverse(zs, asFan(p.fan), (slug) => asFan(fanCat.get(slug)) ?? undefined) || stockReverse(c?.specs, id, zs, asFan(p.fan))) out[id] = true;
     return out;
-  }, [state.fans, p.fan, fanCat]);
+  }, [c, state.fans, p.fan, fanCat]);
   // A position with a fan model picked takes its colour from that model: one of the colours it is sold in (the fan
   // editor's colour choice), else the one its name gives.
   const fans = useMemo(() => {
