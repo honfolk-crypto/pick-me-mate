@@ -30,6 +30,7 @@ not in this repository or on the site.
 | `h9-flow` | NZXT H9 Flow (2025) | [Product page](https://nzxt.com/en-intl/products/h9-flow) and manual | Underside |
 | `h7-flow` | NZXT H7 Flow (2024) | [Product page](https://nzxt.com/en-intl/products/h7-flow) and manual | Underside |
 | `y60` | HYTE Y60 | [Product page](https://hyte.com/store/y60), manual and [Tom's Hardware review](https://www.tomshardware.com/reviews/hyte-y60) | Hole size of the fine mesh |
+| `x50`, `x50-air` | HYTE X50 and X50 Air | [Product page](https://hyte.com/store/x50) photos (both sides straight on, front, exploded view) and the drawings in the [manual](https://content.ibuypower.com/hyte/product-page-pdfs/x50-case.pdf). Both side photos put the standoffs in the same place within 1 mm | Depth of the space behind the tray (64 mm, from three readings of 60 to 73); rear panel drawn 12 mm in, it is nearly flush; where the floor fans start; hole pitch of the mesh. The photos only fit HYTE's 485 mm height if it leaves out the 25 mm feet |
 | `north-xl` | Fractal Design North XL | [Product page](https://www.fractal-design.com/products/cases/north/north-xl/) and user guide | Underside |
 | `nv5-mkii` | Phanteks NV5 MkII | [Product page](https://phanteks.com/product/nv5-mk2-black/) and manual | Underside, hole size of the mesh |
 | `ap201` | ASUS Prime AP201 | [Product page](https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/) and TweakTown review photos | Inside of the glass version |

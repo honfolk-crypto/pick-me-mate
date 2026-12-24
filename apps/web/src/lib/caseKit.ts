@@ -21,7 +21,7 @@ export type FaceId = 'front' | 'back' | 'side' | 'far' | 'top' | 'bottom' | 'tra
 export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: number } | { pts: [number, number][] };
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
-  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'brick' | 'y' | 'half';
+  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'level' | 'brick' | 'y' | 'half';
   /** Spacing across, and down where it differs. */
   p: number;
   q?: number;
@@ -117,6 +117,9 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
     }
   } else if (k === 'bars') {
     g.fillRect((w * (1 - open)) / 2, 0, w * open, h);
+  } else if (k === 'level') {
+    // Louvres lying level, one a repeat.
+    g.fillRect(0, (h * (1 - open)) / 2, w, h * open);
   } else if (k === 'brick') {
     // Two rows a repeat, every other one shifted by half a brick.
     const [bw, bh] = [w * 0.82, (h / 2) * 0.62];
@@ -494,6 +497,26 @@ export class CaseKit {
     g.setAttribute('uv', new THREE.Float32BufferAttribute(new Array(12).fill(0), 2));
     g.computeVertexNormals();
     this.put(new THREE.Matrix4(), g, m);
+  }
+
+  /**
+   * A curved skin through a grid of points [mm from the back, mm down, mm from the far side], shaded smoothly: rows of the
+   * same length, seen from outside with the rows one below the other and each row running left to right. With a
+   * perforation, `at` gives each point's place (mm) on the flat sheet it was bent from.
+   */
+  skin(rows: [number, number, number][][], m: THREE.Material, bent?: { pat: Pattern; at: [number, number][][] }) {
+    const n = rows[0]!.length;
+    const g = new THREE.BufferGeometry().setFromPoints(rows.flat().map(([x, y, z]) => new THREE.Vector3(x - this.D / 2, this.H / 2 - y, z - this.W / 2)));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(bent ? bent.at.flat(2) : new Array(rows.length * n * 2).fill(0), 2));
+    const ix: number[] = [];
+    for (let i = 0; i + 1 < rows.length; i++)
+      for (let j = 0; j + 1 < n; j++) {
+        const a = i * n + j;
+        ix.push(a, a + n, a + 1, a + 1, a + n, a + n + 1);
+      }
+    g.setIndex(ix);
+    g.computeVertexNormals();
+    this.put(new THREE.Matrix4(), g, bent ? this.perforated(bent.pat, m) : m);
   }
 
   /** A round piece standing on a side: a button, a socket, a foot. */

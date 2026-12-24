@@ -233,11 +233,12 @@ export interface CaseSpecs {
      * Where the preview draws the power supply when it isn't at the bottom rear (under a shroud or behind the tray):
      * 'front' lies flat at the bottom front with no shroud (ASUS AP201); 'front-up' stands against the front panel,
      * above the graphics card (Lian Li A3-mATX); 'side' stands on its side at the bottom rear, against the far side
-     * panel and behind an upright wall instead of under a shroud (H7 Flow).
+     * panel and behind an upright wall instead of under a shroud (H7 Flow); 'top' lies flat at the top rear, above the
+     * motherboard, its fan facing down (HYTE X50).
      */
-    at?: 'front' | 'front-up' | 'side';
+    at?: 'front' | 'front-up' | 'side' | 'top';
     /**
-     * How far below the case top the power supply starts (mm): for 'front-up' (60 when left out), or in a rear chamber
+     * How far below the case top the power supply starts (mm): for 'top', for 'front-up' (60 when left out), or in a rear chamber
      * that holds it high up (H6 Flow; at the floor when left out).
      */
     y?: number;

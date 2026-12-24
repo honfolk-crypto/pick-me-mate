@@ -11,6 +11,7 @@ import { across, bar, flap, openBracket, sails, sideFans, sideFrame, type CaseOp
 import { FRACTAL } from './caseFractal';
 import { LIAN_LI } from './caseLianLi';
 import { MAKERS } from './caseMakers';
+import { HYTE_X50 } from './caseHyteX50';
 import { DEEPCOOL } from './caseDeepCool';
 
 /** The long rounded edges of a roof (`low` 0) or base rail (`low` 1), R mm in radius (the North: 10), on both sides, `on` mm further than the curve. */
@@ -289,6 +290,7 @@ function pureBase501(dx: boolean): CaseStyle {
 const STYLES: Record<CaseLookId, CaseStyle> = {
   ...FRACTAL,
   ...MAKERS,
+  ...HYTE_X50,
   ...DEEPCOOL,
   ...LIAN_LI,
   'lancool-216': {

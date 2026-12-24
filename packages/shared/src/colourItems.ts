@@ -141,6 +141,8 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-lian-li-vector-v100-mini': { c: ['Black', 'White'] },
   'case-lian-li-vector-v100r-mini': { c: ['Black', 'White'] },
   'case-lian-li-sup-01': { c: ['Black', 'White'] },
+  'case-hyte-x50': { c: ['Pitch Black', 'Snow White', 'Wild Cherry', 'Taro Milk', 'Strawberry Milk', 'Matcha Milk'] },
+  'case-hyte-x50-air': { c: ['Pitch Black', 'Snow White'] },
   'case-hyte-y40': { c: ['Black', 'Snow White', 'Red'] },
   'case-corsair-6500x': { c: ['Black', 'White'] },
   'case-phanteks-nv7': { c: ['Black', 'White'] },

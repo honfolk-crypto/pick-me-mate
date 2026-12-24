@@ -48282,5 +48282,1277 @@
    "sh": 396,
    "sx": 282
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-x50",
+  "name": "X50 Pitch Black",
+  "brand": "HYTE",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CS-HYTE-X50G-BB",
+  "makerUrl": "https://hyte.com/store/x50",
+  "specs": {
+   "D": 510,
+   "W": 255,
+   "H": 485,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 430,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 223,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 7
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.8,
+    "y": 124.7
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 137
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 310.2,
+     "y": 64.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 42,
+     "y": 446,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 132,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 181
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "None: HYTE sells the fans separately",
+   "notes": [
+    "The power supply hangs at the top, above the motherboard.",
+    "E-ATX boards up to 10.6 in (269 mm) wide.",
+    "The graphics card can be up to 160 mm tall.",
+    "The front takes a radiator and fans up to 105 mm thick, the side up to 70 mm.",
+    "HYTE's height of 485 mm is without the feet, going by its own photos."
+   ],
+   "src": [
+    "HYTE store page and manual",
+    "https://hyte.com/store/x50"
+   ],
+   "look": {
+    "col": [
+     [
+      "Pitch Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker product page photos and manual"
+   },
+   "tz": 64,
+   "rx": 12,
+   "ft": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-x50-snow-white",
+  "name": "X50 Snow White",
+  "brand": "HYTE",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CS-HYTE-X50G-WW",
+  "makerUrl": "https://hyte.com/store/x50",
+  "specs": {
+   "D": 510,
+   "W": 255,
+   "H": 485,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 430,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 223,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 7
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.8,
+    "y": 124.7
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 137
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 310.2,
+     "y": 64.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 42,
+     "y": 446,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 132,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 181
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "None: HYTE sells the fans separately",
+   "notes": [
+    "The power supply hangs at the top, above the motherboard.",
+    "E-ATX boards up to 10.6 in (269 mm) wide.",
+    "The graphics card can be up to 160 mm tall.",
+    "The front takes a radiator and fans up to 105 mm thick, the side up to 70 mm.",
+    "HYTE's height of 485 mm is without the feet, going by its own photos."
+   ],
+   "src": [
+    "HYTE store page and manual",
+    "https://hyte.com/store/x50"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow White",
+      "#f3f3f1"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker product page photos and manual"
+   },
+   "tz": 64,
+   "rx": 12,
+   "ft": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-x50-wild-cherry",
+  "name": "X50 Wild Cherry",
+  "brand": "HYTE",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CS-HYTE-X50G-RR",
+  "makerUrl": "https://hyte.com/store/x50",
+  "specs": {
+   "D": 510,
+   "W": 255,
+   "H": 485,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 430,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 223,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 7
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.8,
+    "y": 124.7
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 137
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 310.2,
+     "y": 64.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 42,
+     "y": 446,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 132,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 181
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "None: HYTE sells the fans separately",
+   "notes": [
+    "The power supply hangs at the top, above the motherboard.",
+    "E-ATX boards up to 10.6 in (269 mm) wide.",
+    "The graphics card can be up to 160 mm tall.",
+    "The front takes a radiator and fans up to 105 mm thick, the side up to 70 mm.",
+    "HYTE's height of 485 mm is without the feet, going by its own photos."
+   ],
+   "src": [
+    "HYTE store page and manual",
+    "https://hyte.com/store/x50"
+   ],
+   "look": {
+    "col": [
+     [
+      "Wild Cherry",
+      "#b3122b"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker product page photos and manual"
+   },
+   "tz": 64,
+   "rx": 12,
+   "ft": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-x50-taro-milk",
+  "name": "X50 Taro Milk",
+  "brand": "HYTE",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CS-HYTE-X50G-TM",
+  "makerUrl": "https://hyte.com/store/x50",
+  "specs": {
+   "D": 510,
+   "W": 255,
+   "H": 485,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 430,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 223,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 7
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.8,
+    "y": 124.7
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 137
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 310.2,
+     "y": 64.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 42,
+     "y": 446,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 132,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 181
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "None: HYTE sells the fans separately",
+   "notes": [
+    "The power supply hangs at the top, above the motherboard.",
+    "E-ATX boards up to 10.6 in (269 mm) wide.",
+    "The graphics card can be up to 160 mm tall.",
+    "The front takes a radiator and fans up to 105 mm thick, the side up to 70 mm.",
+    "HYTE's height of 485 mm is without the feet, going by its own photos."
+   ],
+   "src": [
+    "HYTE store page and manual",
+    "https://hyte.com/store/x50"
+   ],
+   "look": {
+    "col": [
+     [
+      "Taro Milk",
+      "#6a5fd0"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker product page photos and manual"
+   },
+   "tz": 64,
+   "rx": 12,
+   "ft": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-x50-strawberry-milk",
+  "name": "X50 Strawberry Milk",
+  "brand": "HYTE",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CS-HYTE-X50G-SM",
+  "makerUrl": "https://hyte.com/store/x50",
+  "specs": {
+   "D": 510,
+   "W": 255,
+   "H": 485,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 430,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 223,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 7
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.8,
+    "y": 124.7
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 137
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 310.2,
+     "y": 64.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 42,
+     "y": 446,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 132,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 181
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "None: HYTE sells the fans separately",
+   "notes": [
+    "The power supply hangs at the top, above the motherboard.",
+    "E-ATX boards up to 10.6 in (269 mm) wide.",
+    "The graphics card can be up to 160 mm tall.",
+    "The front takes a radiator and fans up to 105 mm thick, the side up to 70 mm.",
+    "HYTE's height of 485 mm is without the feet, going by its own photos."
+   ],
+   "src": [
+    "HYTE store page and manual",
+    "https://hyte.com/store/x50"
+   ],
+   "look": {
+    "col": [
+     [
+      "Strawberry Milk",
+      "#f08fb4"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker product page photos and manual"
+   },
+   "tz": 64,
+   "rx": 12,
+   "ft": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-x50-matcha-milk",
+  "name": "X50 Matcha Milk",
+  "brand": "HYTE",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CS-HYTE-X50G-MM",
+  "makerUrl": "https://hyte.com/store/x50",
+  "specs": {
+   "D": 510,
+   "W": 255,
+   "H": 485,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 430,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 223,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 7
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.8,
+    "y": 124.7
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 137
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 310.2,
+     "y": 64.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 42,
+     "y": 446,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 132,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 181
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "None: HYTE sells the fans separately",
+   "notes": [
+    "The power supply hangs at the top, above the motherboard.",
+    "E-ATX boards up to 10.6 in (269 mm) wide.",
+    "The graphics card can be up to 160 mm tall.",
+    "The front takes a radiator and fans up to 105 mm thick, the side up to 70 mm.",
+    "HYTE's height of 485 mm is without the feet, going by its own photos."
+   ],
+   "src": [
+    "HYTE store page and manual",
+    "https://hyte.com/store/x50"
+   ],
+   "look": {
+    "col": [
+     [
+      "Matcha Milk",
+      "#a3cb62"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker product page photos and manual"
+   },
+   "tz": 64,
+   "rx": 12,
+   "ft": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-x50-air",
+  "name": "X50 Air Pitch Black",
+  "brand": "HYTE",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CS-HYTE-X50A-BB",
+  "makerUrl": "https://hyte.com/store/x50",
+  "specs": {
+   "D": 510,
+   "W": 255,
+   "H": 485,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 430,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 223,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 7
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.8,
+    "y": 124.7
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 137
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 310.2,
+     "y": 64.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 42,
+     "y": 446,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 132,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 181
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "None: HYTE sells the fans separately",
+   "notes": [
+    "The power supply hangs at the top, above the motherboard.",
+    "E-ATX boards up to 10.6 in (269 mm) wide.",
+    "The graphics card can be up to 160 mm tall.",
+    "The front takes a radiator and fans up to 105 mm thick, the side up to 70 mm.",
+    "HYTE's height of 485 mm is without the feet, going by its own photos."
+   ],
+   "src": [
+    "HYTE store page and manual",
+    "https://hyte.com/store/x50"
+   ],
+   "look": {
+    "col": [
+     [
+      "Pitch Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos and manual"
+   },
+   "tz": 64,
+   "rx": 12,
+   "ft": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-x50-air-snow-white",
+  "name": "X50 Air Snow White",
+  "brand": "HYTE",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CS-HYTE-X50A-WW",
+  "makerUrl": "https://hyte.com/store/x50",
+  "specs": {
+   "D": 510,
+   "W": 255,
+   "H": 485,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 430,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 223,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 7
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.8,
+    "y": 124.7
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 137
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 310.2,
+     "y": 64.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 42,
+     "y": 446,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 132,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 181
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "None: HYTE sells the fans separately",
+   "notes": [
+    "The power supply hangs at the top, above the motherboard.",
+    "E-ATX boards up to 10.6 in (269 mm) wide.",
+    "The graphics card can be up to 160 mm tall.",
+    "The front takes a radiator and fans up to 105 mm thick, the side up to 70 mm.",
+    "HYTE's height of 485 mm is without the feet, going by its own photos."
+   ],
+   "src": [
+    "HYTE store page and manual",
+    "https://hyte.com/store/x50"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow White",
+      "#f3f3f1"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos and manual"
+   },
+   "tz": 64,
+   "rx": 12,
+   "ft": 0
+  }
  }
 ]

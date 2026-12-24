@@ -27,9 +27,9 @@ function bare(c: Part<CaseSpecs>) {
 }
 
 describe('cases drawn in their own look', () => {
-  it('covers seventy-eight cases, each with all its colours', () => {
+  it('covers eighty cases, each with all its colours', () => {
     // The Vector V100 Mini and V100R Mini share one look: the same case without and with fans.
-    expect(new Set(styled.map((c) => caseLookFor(c.slug))).size).toBe(75);
+    expect(new Set(styled.map((c) => caseLookFor(c.slug))).size).toBe(77);
     for (const c of cases) expect(caseLookFor(c.slug), c.slug).toBe(caseLookFor(colourBase(c.slug)));
   });
 
@@ -56,7 +56,8 @@ describe('cases drawn in their own look', () => {
         ['height', box.min.y, box.max.y, H / 2],
         ['width', box.min.z, box.max.z, W / 2],
       ] as const) {
-        expect(-half - lo, `${c.slug} ${name}`).toBeLessThan(13);
+        // HYTE's height for the X50 leaves out its feet, 25 mm.
+        expect(-half - lo, `${c.slug} ${name}`).toBeLessThan(name === 'height' && c.slug.startsWith('case-hyte-x50') ? 28 : 13);
         expect(hi - half, `${c.slug} ${name}`).toBeLessThan(5);
         expect(lo + half, `${c.slug} ${name}`).toBeLessThan(5);
         expect(half - hi, `${c.slug} ${name}`).toBeLessThan(5);

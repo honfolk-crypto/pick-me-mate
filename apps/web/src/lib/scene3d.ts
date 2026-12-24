@@ -282,9 +282,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * to reach down beside it (Lancool 205 Mesh).
    */
   const psuMid = (ph: number, pw: number) => {
-    const beside = !!s.mobo && C.bd.y + boardSize(s.mobo)[1] > B - 9 - ph;
+    const beside = C.psu.at !== 'top' && !!s.mobo && C.bd.y + boardSize(s.mobo)[1] > B - 9 - ph;
     return Math.min(beside ? Math.max(midZ, boardZ + 15 + pw / 2) : midZ, W - t - 4 - pw / 2);
   };
+
+  /** How far down its underside is: on the floor, or hanging under the roof (HYTE X50). */
+  const psuFoot = (ph: number) => (C.psu.at === 'top' ? (C.psu.y ?? 9) + ph : B - 9);
 
   /** A box given by its case-frame extents (mm). */
   const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, m: THREE.Material, parent: THREE.Object3D = group) => {
@@ -677,7 +680,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // Drawn as the real unit (psuStyles.ts): fan grille underneath, vent and AC socket on the end against the case
       // wall, cable sockets (or fixed cables) on the end facing into the case, label or lights on the glass side.
       const rear = !(itx || C.psu.at === 'front');
-      placePsu([rear ? 1 : -1, 0, 0], [0, 1, 0], rear ? P(px, B - 9, pz - pw / 2) : P(px + len, B - 9, pz + pw / 2), !rear);
+      placePsu([rear ? 1 : -1, 0, 0], [0, 1, 0], rear ? P(px, psuFoot(ph), pz - pw / 2) : P(px + len, psuFoot(ph), pz + pw / 2), !rear);
     }
   }
   void bl;
@@ -728,9 +731,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       boardZ,
       boards: { takes: C.ff, set: s.mobo?.specs.ff ?? (['ATX', 'mATX', 'ITX'] as const).find((q) => C.ff.includes(q)) ?? 'ATX' },
       rear: rz0 ? { y: rz0.y + fitted / 2, z: Math.min(W - t - rs / 2 - 2, Math.max(trayZ + rs / 2 + 2, rz0.cz ?? midZ)), size: rs } : null,
-      psu: C.psu.at && C.psu.at !== 'side' ? null : behind ? [th0 + 3, y0 + 3, th0 + ph - 3, y0 + pw - 3] : [pz - pw / 2 + 3, B - 9 - ph + 3, pz + pw / 2 - 3, B - 12],
+      psu: C.psu.at && C.psu.at !== 'side' && C.psu.at !== 'top' ? null : behind ? [th0 + 3, y0 + 3, th0 + ph - 3, y0 + pw - 3] : [pz - pw / 2 + 3, psuFoot(ph) - ph + 3, pz + pw / 2 - 3, psuFoot(ph) - 3],
       // Behind the tray it lies on its side, its fan to the far panel; under a shroud its fan faces down.
-      psuScrews: { at: psuHoles.map(([u, v]): [number, number] => (behind ? [th0 + v, y0 + pw - u] : [pz + pw / 2 - u, B - 9 - v])), fitted: !!s.psu },
+      psuScrews: { at: psuHoles.map(([u, v]): [number, number] => (behind ? [th0 + v, y0 + pw - u] : [pz + pw / 2 - u, psuFoot(ph) - v])), fitted: !!s.psu },
       // A card standing upright at the front leaves the slots at the back closed.
       taken: s.gpu && s.mobo && cardAt !== 'upright' ? [first, first + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
       vertical: cardAt === 'vertical',
@@ -802,7 +805,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       look,
       shellSize,
       caseLayout(),
-      { white, side: sidePanel, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, light: () => glow('#ff2d95', 'rainbow') },
+      { white, colour: colour[0], side: sidePanel, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, light: () => glow('#ff2d95', 'rainbow') },
       caseMats(),
       reg,
     );

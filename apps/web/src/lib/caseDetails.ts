@@ -1060,8 +1060,20 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
     press: [[195.1, 116, 252.8, 208.9], [33.8, 269.7, 77.6, 367.9], [94, 269.7, 110.4, 367.9], [209.1, 269.7, 225.5, 367.9]],
     etch: [['ATX A', 53.9, 277, 3.6], ['Micro ATX M', 54.7, 283.8, 3.6], ['Mini ITX I', 52.7, 290.6, 3.6], ['SSI EEB S', 53.5, 297.4, 3.6]],
   },
+  // Read from HYTE's straight-on photo through the glass side, by the standoffs. The two openings under the canopy are
+  // partly hidden there and come from the photo of the other side.
+  x50: {
+    open: [{ r: [66.2, 143.1, 218.0, 267.4], rad: 24 }, { r: [27.2, 101.8, 109.2, 123.3], rad: 9 }, { r: [135.7, 101.8, 217.3, 123.3], rad: 9 }],
+    tiesU: [[39.5, 130.7, 26], [123.5, 130.7, 26], [216.4, 130.7, 26], [100.5, 414.8, 22], [157.1, 414.8, 22]],
+    tiesV: [[249.2, 172.2, 26], [249.2, 250.6, 26], [249.2, 328.5, 26], [249.2, 408.8, 26]],
+    screws: [[140.7, 292.9]],
+    taps: [[266.3, 162.3], [266.3, 251.6], [266.3, 340.9]],
+    press: [[86.3, 318.4, 146.5, 366.4]],
+    etch: [['HYTE', 116.4, 327.2, 5], ['A  ATX', 107.5, 340.9, 3.4], ['M  Micro-ATX', 116.6, 350.0, 3.4], ['I  Mini-ITX', 113.9, 358.7, 3.4]],
+  },
 };
 CASE_DETAILS['pb501-dx'] = CASE_DETAILS.pb501;
+CASE_DETAILS['x50-air'] = CASE_DETAILS.x50;
 CASE_DETAILS['h9-elite'] = CASE_DETAILS['h9-2023'];
 // The CH510 is the CH560's frame with another front; its own photos show the same eight drive screws.
 CASE_DETAILS.ch510 = { screws: CASE_DETAILS.ch560!.screws, wells: CASE_DETAILS.ch560!.wells };

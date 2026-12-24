@@ -5,6 +5,8 @@ import type { BackSpec, CaseLayout, FootSpec, ShroudSpec, TraySpec } from './cas
 
 export interface CaseOptions {
   white: boolean;
+  /** The colour's name, where a detail goes with it (the X50's feet). */
+  colour?: string;
   /** Which side panel is on the glass side. */
   side: 'glass' | 'mesh' | 'solid';
   /** Whether a fan position (its id) has any fans switched on, for panels that change with it. */
