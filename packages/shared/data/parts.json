@@ -79991,5 +79991,374 @@
     "side"
    ]
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-msi-mag-pano-m110r",
+  "name": "MAG PANO M110R Black",
+  "brand": "MSI",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.msi.com/PC-Case/MAG-PANO-M110R-WHITE",
+  "specs": {
+   "D": 434,
+   "W": 225,
+   "H": 444,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 120
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17.5,
+    "y": 36
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 277,
+     "y": 39.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "tray": 1,
+     "at": {
+      "120": [
+       49.4,
+       194.4
+      ],
+      "140": [
+       39.4,
+       184.4
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 7,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 47,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 163
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU cover)",
+     "ax": "h",
+     "x": 28,
+     "y": 300.5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 146
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 14,
+   "tz": 47,
+   "ft": 14,
+   "sh": 326,
+   "sx": 416,
+   "inc": "2 × 140 mm ARGB reverse-blade at the side and 1 × 120 mm ARGB at the rear",
+   "src": [
+    "MSI datasheet",
+    "https://storage-asset.msi.com/datasheet/pcc/au/MAG-PANO-M110R-WHITE.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "rs": [
+    "side"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-msi-mag-pano-m110r-white",
+  "name": "MAG PANO M110R White",
+  "brand": "MSI",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.msi.com/PC-Case/MAG-PANO-M110R-WHITE",
+  "specs": {
+   "D": 434,
+   "W": 225,
+   "H": 444,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 120
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17.5,
+    "y": 36
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 277,
+     "y": 39.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "tray": 1,
+     "at": {
+      "120": [
+       49.4,
+       194.4
+      ],
+      "140": [
+       39.4,
+       184.4
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 7,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 47,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 163
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU cover)",
+     "ax": "h",
+     "x": 28,
+     "y": 300.5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 146
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 14,
+   "tz": 47,
+   "ft": 14,
+   "sh": 326,
+   "sx": 416,
+   "inc": "2 × 140 mm ARGB reverse-blade at the side and 1 × 120 mm ARGB at the rear",
+   "src": [
+    "MSI datasheet",
+    "https://storage-asset.msi.com/datasheet/pcc/au/MAG-PANO-M110R-WHITE.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eceded"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "rs": [
+    "side"
+   ]
+  }
  }
 ]
