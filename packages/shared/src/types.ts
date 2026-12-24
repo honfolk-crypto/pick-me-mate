@@ -119,6 +119,8 @@ export interface Zone {
    * breathe through the vented panel on the far side. Only used with ax 'fv'.
    */
   tray?: 1;
+  /** For a second row of 120 mm fans beside another position (its id), which has room only while that one's fans are 120 mm too (Corsair 9000D: 8 x 120, 3 x 140 or 2 x 200 mm). */
+  row2?: string;
   /** With `tray`: 1 where the fans are screwed to the tray's own face, in a shallow recess, and the tray runs on behind them (View 270); or how deep (mm) their bracket stands behind it, where that is less than the fans' thickness (O11 Vision-M). */
   on?: number;
   /** The side panel this position needs, when it only exists with that panel (the North's side bracket: mesh). */

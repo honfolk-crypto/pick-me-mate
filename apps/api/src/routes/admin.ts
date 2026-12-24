@@ -63,6 +63,7 @@ const zoneSchema = z.object({
   radIn: z.literal(1).optional(),
   turn: z.object({ x: num(0, 700), z: num(0, 400) }).optional(),
   back: z.literal(1).optional(),
+  row2: z.string().max(20).optional(),
   tray: z.literal(1).optional(),
   on: num(1, 60).optional(),
   need: z.literal('mesh').optional(),

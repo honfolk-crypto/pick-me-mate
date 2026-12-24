@@ -21,6 +21,7 @@ import {
   effectiveGpuMount,
   hungPsuTop,
   zoneBlockedByCooler,
+  rowBlocked,
   zoneBlockedByGpu,
   effectiveTubeEnd,
   hasShroud,
@@ -1163,7 +1164,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const radCount = rz && L?.specs.r ? radFans(L.specs.r) : 0;
   /** A position that only exists with another side panel (the North's mesh-panel bracket) is left empty. */
   // A position the card's mount rules out (NR200P left side with a vertical card) is left empty too.
-  const hidden = (z: Zone) => (z.need === 'mesh' && sidePanel !== 'mesh') || zoneBlockedByGpu(cp, z, s.gpuMount) || zoneBlockedByCooler(cp, z, s.cool, s.ram);
+  const hidden = (z: Zone) => (z.need === 'mesh' && sidePanel !== 'mesh') || rowBlocked(z, s.fans) || zoneBlockedByGpu(cp, z, s.gpuMount) || zoneBlockedByCooler(cp, z, s.cool, s.ram);
 
   /**
    * What fan slot i of a position draws: the maker's model, a look of its own (and its share of a one-piece frame), and

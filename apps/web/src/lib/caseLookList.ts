@@ -4,7 +4,7 @@
  * Every other case is drawn from its general look (specs.look): mesh, glass, wood or solid panels.
  */
 export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'y70-touch' | 'nr200p' | 'lancool-207' | 'lancool-207-digital' | 'xt-pro-ultra'
-  | 'lancool-iii' | 'lancool-217' | 'lancool-217-inf' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'torrent' | 'torrent-rgb' | 'torrent-compact' | 'torrent-compact-rgb' | 'torrent-2' | 'torrent-2-ambience' | 'h3-flow' | 'h2-flow' | 'a4-h2o' | 'terra' | 'era-2' | 'ridge' | 'q58' | 'o11-vision-m' | 'o11-vision-m-digital' | 'retro-360' | 'retro-260' | 'flp02' | 'xt-view' | 'xt-view-matrix' | 'frame-4500x' | 'frame-5000d' | '7000d-airflow' | 'frame-5000d-wood' | 'frame-5000d-workstation' | 'air-5400' | 'x50' | 'x50-air' | 'north-xl' | 'nv5-mkii' | 'ap201'
+  | 'lancool-iii' | 'lancool-217' | 'lancool-217-inf' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'torrent' | 'torrent-rgb' | 'torrent-compact' | 'torrent-compact-rgb' | 'torrent-2' | 'torrent-2-ambience' | 'h3-flow' | 'h2-flow' | 'a4-h2o' | 'terra' | 'era-2' | 'ridge' | 'q58' | 'o11-vision-m' | 'o11-vision-m-digital' | 'retro-360' | 'retro-260' | 'flp02' | 'xt-view' | 'xt-view-matrix' | 'frame-4500x' | 'frame-5000d' | '7000d-airflow' | '9000d' | 'frame-5000d-wood' | 'frame-5000d-workstation' | 'air-5400' | 'x50' | 'x50-air' | 'north-xl' | 'nv5-mkii' | 'ap201'
   | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x'
   | 'o11-evo-xl' | 'o11-evo-rgb' | 'o11-air-mini'
   | 'c5' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'view-380' | 'view-390-air' | 'view-390-tg' | 'mood' | 'tower-300' | 'tower-600' | 'tower-250' | 'tower-200' | 'tower-100' | 'ncore-100-air' | 'ncore-100-max' | 'pb501' | 'pb501-dx' | 'gt502'
@@ -137,6 +137,7 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-corsair-frame-5000d-wood-rs': 'frame-5000d-wood',
   'case-corsair-frame-5000d-workstation': 'frame-5000d-workstation',
   'case-corsair-7000d-airflow': '7000d-airflow',
+  'case-corsair-9000d-rgb-airflow': '9000d',
   'case-corsair-frame-5000d-rs': 'frame-5000d',
   'case-corsair-frame-5000d-rs-argb': 'frame-5000d',
   'case-corsair-air-5400-rs-r-argb': 'air-5400',

@@ -13,6 +13,7 @@ import { Q58_TRAY } from './caseQ58';
 import { TERRA_TRAY } from './caseTerra';
 import { AIR_5400_TRAY } from './caseAir5400';
 import { CORSAIR_7000D_TRAY } from './case7000d';
+import { CORSAIR_9000D_TRAY } from './case9000d';
 import { FRAME_5000D_TRAY } from './caseFrame5000d';
 import type { Hole, Rect } from './caseKit';
 import { H2_FLOW_TRAY } from './caseH2Flow';
@@ -33,7 +34,7 @@ export type TrayOpening = Hole & {
   /** Width of the grommet's rim. */
   rim?: number;
   /** How the rubber inside is slit. */
-  slit?: 'grid' | 'zigzag' | 'slant' | 'cross' | 'chevron' | 'line';
+  slit?: 'grid' | 'zigzag' | 'slant' | 'cross' | 'chevron' | 'line' | 'wave';
   /** White rubber in the white case. */
   white?: 1;
 };
@@ -1261,6 +1262,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   },
   // Read from the true drawing of the far side in Corsair's build guide (0.58 mm a pixel); its photo of the glass side puts the board screws within 1 mm of it.
   '7000d-airflow': CORSAIR_7000D_TRAY,
+  '9000d': CORSAIR_9000D_TRAY,
   'frame-5000d': FRAME_5000D_TRAY,
   'frame-5000d-wood': FRAME_5000D_TRAY,
   'frame-5000d-workstation': FRAME_5000D_TRAY,

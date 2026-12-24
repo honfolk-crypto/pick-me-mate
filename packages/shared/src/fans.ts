@@ -37,6 +37,12 @@ export const fanPriceCents = (f: FanSlot) => 1200 + (f.rgb !== 'none' ? 800 : 0)
 export const newSlot = (): FanSlot => ({ on: false, color: 'Black', rgb: 'none', glow: '#00e5ff' });
 const sizes = (z: Zone) => Object.keys(z.opts).map(Number);
 
+/** True for a second row that has no room, because the row beside it holds fans larger than 120 mm. */
+export const rowBlocked = (z: Zone, state: FanState): boolean => {
+  const main = z.row2 ? state[z.row2] : undefined;
+  return !!main && main.size !== 120 && main.slots.some((s) => s.on);
+};
+
 /** Fan state for a case, keeping any settings from a previous state for zones that still exist. */
 export function buildFanState(c: CaseSpecs | undefined, prev: FanState = {}): FanState {
   const next: FanState = {};
@@ -121,6 +127,7 @@ export function presetFanState(c: CaseSpecs, preset: FanPreset): FanState {
       on(z.id, 99, { color: 'White', rgb: 'rainbow' });
     }
   }
+  for (const z of c.zones) if (rowBlocked(z, state)) state = { ...state, [z.id]: { ...state[z.id]!, slots: state[z.id]!.slots.map((f) => ({ ...f, on: false })) } };
   return state;
 }
 

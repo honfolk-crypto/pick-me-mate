@@ -23,7 +23,7 @@ export type FaceId = 'front' | 'back' | 'side' | 'far' | 'top' | 'bottom' | 'tra
 export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: number } | { pts: [number, number][] };
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
-  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'level' | 'pill' | 'brick' | 'y' | 'half';
+  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'level' | 'pill' | 'brick' | 'y' | 'y-up' | 'half';
   /** Spacing across, and down where it differs. */
   p: number;
   q?: number;
@@ -54,7 +54,7 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
   const hit = patternCache.get(key);
   if (hit) return hit;
   const c = document.createElement('canvas');
-  const fine = k === 'weave' || k === 'cut';
+  const fine = k === 'weave' || k === 'cut' || k === 'y-up';
   const w = fine ? 256 : 64;
   const h = Math.max(16, Math.min(fine ? 512 : 256, 2 ** Math.round(Math.log2(w * ratio))));
   c.width = w;
@@ -158,6 +158,19 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
       }
       g.restore();
     }
+  } else if (k === 'y-up') {
+    // Its later ones: straight arms, one pointing down (the canvas is upside down), the next column half a step along (`open` is the arm's width again).
+    g.strokeStyle = '#000';
+    g.lineWidth = open * w;
+    g.lineCap = 'round';
+    const arm = w * (0.105 + open / 2);
+    for (const [x, y] of spots)
+      for (const a of [30, 150, 270]) {
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + Math.cos((a * Math.PI) / 180) * arm, y + ((Math.sin((a * Math.PI) / 180) * arm) / w) * h * Math.sqrt(3));
+        g.stroke();
+      }
   } else if (k === 'tri') {
     // Upright bars crossed by two diagonals: triangles pointing left and right in turn (`open` is the bar's width here,
     // as a part of the repeat across).
@@ -560,7 +573,7 @@ export class CaseKit {
 
   /** The material of a perforated sheet, its holes at their real spacing (shape outlines carry mm as texture units). */
   private perforated(pat: Pattern, base: THREE.Material): THREE.Material {
-    const q = pat.q ?? (pat.k === 'hex' || pat.k === 'round' || pat.k === 'y' ? pat.p * Math.sqrt(3) : pat.k === 'tri' ? pat.p / Math.sqrt(3) : pat.k === 'tri-up' ? pat.p * Math.sqrt(3) : pat.p);
+    const q = pat.q ?? (pat.k === 'hex' || pat.k === 'round' || pat.k === 'y' ? pat.p * Math.sqrt(3) : pat.k === 'tri' || pat.k === 'y-up' ? pat.p / Math.sqrt(3) : pat.k === 'tri-up' ? pat.p * Math.sqrt(3) : pat.p);
     const key = `${base.uuid}:${JSON.stringify(pat)}`;
     let m = this.meshMats.get(key);
     if (!m) {

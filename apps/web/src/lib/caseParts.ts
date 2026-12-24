@@ -512,9 +512,11 @@ function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening[
   const { m } = k;
   const rubber = white ? k.paint(plain ? '#dfe0e4' : k.shade(-0.07), { roughness: 0.9 }) : m.rubber;
   const line = white ? k.paint('#5b5f66', { roughness: 0.9 }) : m.dark;
+  // The later Corsair cases' have a grey rim and light flaps in the white case.
+  const rim2 = white && slit === 'wave' ? k.paint('#a3a1a1', { roughness: 0.9 }) : rubber;
   const inner = shrink(h, rim);
   const out = 'r' in h ? h.r : h.pts;
-  k.plate(f, out, d0, d0 + 1.6, rubber, [inner], 9);
+  k.plate(f, out, d0, d0 + 1.6, rim2, [inner], 9);
   k.plate(f, 'r' in inner ? inner.r : (inner as { pts: [number, number][] }).pts, d0 - 0.6, d0 + 0.6, rubber, [], 3);
   const [a, b, c, d] = 'r' in inner ? inner.r : bounds((inner as { pts: [number, number][] }).pts);
   const up = d - b > c - a;
@@ -539,6 +541,13 @@ function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening[
       cutAt(at(i), mid + s * amp, at(i + 1), mid - s * amp);
       cutAt(at(i + 1), mid - s * amp, at(i + 1), s > 0 ? w0 : w1);
     }
+  } else if (slit === 'wave') {
+    // Five interlocking tongues: along one edge, across, along the other, and back.
+    const step = (u1 - u0 - 2) / 5;
+    const [lo, hi] = [w0 + 0.6, w1 - 0.6];
+    const way: [number, number][] = [];
+    for (let i = 0; i < 5; i++) way.push([u0 + 1 + i * step + (i ? step * 0.2 : 0), i % 2 ? hi : lo], [u0 + 1 + (i + 1) * step - (i < 4 ? step * 0.2 : 0), i % 2 ? hi : lo]);
+    for (let i = 1; i < way.length; i++) cutAt(...way[i - 1]!, ...way[i]!);
   } else if (slit === 'slant') {
     for (let i = 1; i < n; i++) cutAt(at(i) + 5, w0 + 1, at(i) - 5, w1 - 1);
   } else if (slit === 'chevron') {

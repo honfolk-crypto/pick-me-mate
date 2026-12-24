@@ -70454,5 +70454,549 @@
    "sx": 488,
    "rx": 11
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-9000d-rgb-airflow",
+  "name": "9000D RGB AIRFLOW Black",
+  "brand": "Corsair",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011273-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011273-ww/9000d-rgb-airflow-super-full-tower-pc-case-cc-9011273-ww",
+  "specs": {
+   "D": 698,
+   "W": 307,
+   "H": 698,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 580,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 225,
+    "pos": "bottom rear, under a cover of its own",
+    "z": 171
+   },
+   "lay": "std",
+   "bd": {
+    "x": 36.2,
+    "y": 199.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 624.8,
+     "y": 132,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420,
+      480
+     ],
+     "opts": {
+      "120": 4,
+      "140": 3,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       132,
+       252,
+       372,
+       492
+      ],
+      "140": [
+       162,
+       302,
+       442
+      ],
+      "200": [
+       172,
+       372
+      ]
+     },
+     "cz": 216.5,
+     "cz140": 153.5,
+     "own": {
+      "200": {
+       "cz": 153.5
+      }
+     }
+    },
+    {
+     "id": "front2",
+     "label": "Front, second row",
+     "ax": "v",
+     "x": 624.8,
+     "y": 132,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4
+     },
+     "at": {
+      "120": [
+       132,
+       252,
+       372,
+       492
+      ]
+     },
+     "cz": 90.5,
+     "row2": "front"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 82,
+     "y": 16.5,
+     "w": 480,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420,
+      480
+     ],
+     "opts": {
+      "120": 4,
+      "140": 3,
+      "200": 2
+     },
+     "cz": 216.5,
+     "cz140": 153.5,
+     "own": {
+      "200": {
+       "cz": 153.5
+      }
+     },
+     "over": 1
+    },
+    {
+     "id": "top2",
+     "label": "Top, second row",
+     "ax": "h",
+     "x": 82,
+     "y": 16.5,
+     "w": 480,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 4
+     },
+     "cz": 90.5,
+     "over": 1,
+     "row2": "top"
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 85,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       85,
+       205
+      ],
+      "140": [
+       120
+      ]
+     },
+     "cz": 216.6
+    },
+    {
+     "id": "sidepanel",
+     "label": "Side (above the motherboard tray)",
+     "ax": "fh",
+     "x": 81,
+     "y": 60,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 30.6,
+     "back": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Also takes SSI-EEB boards.",
+    "Eight slots, and two more for a card standing upright on a riser cable (sold separately).",
+    "A second, Mini-ITX system fits with Corsair's own kit (sold separately).",
+    "A radiator at the side needs 140 mm or larger fans at the top, or no second row of 120 mm fans there."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011273-ww/9000d-rgb-airflow-super-full-tower-pc-case-cc-9011273-ww"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); two upright slots"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "tz": 87,
+   "ft": 17,
+   "sh": 583,
+   "sx": 302,
+   "rx": 14
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-9000d-rgb-airflow-white",
+  "name": "9000D RGB AIRFLOW White",
+  "brand": "Corsair",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011274-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011274-ww/9000d-rgb-airflow-super-full-tower-pc-case-cc-9011274-ww",
+  "specs": {
+   "D": 698,
+   "W": 307,
+   "H": 698,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 580,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 225,
+    "pos": "bottom rear, under a cover of its own",
+    "z": 171
+   },
+   "lay": "std",
+   "bd": {
+    "x": 36.2,
+    "y": 199.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 624.8,
+     "y": 132,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420,
+      480
+     ],
+     "opts": {
+      "120": 4,
+      "140": 3,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       132,
+       252,
+       372,
+       492
+      ],
+      "140": [
+       162,
+       302,
+       442
+      ],
+      "200": [
+       172,
+       372
+      ]
+     },
+     "cz": 216.5,
+     "cz140": 153.5,
+     "own": {
+      "200": {
+       "cz": 153.5
+      }
+     }
+    },
+    {
+     "id": "front2",
+     "label": "Front, second row",
+     "ax": "v",
+     "x": 624.8,
+     "y": 132,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4
+     },
+     "at": {
+      "120": [
+       132,
+       252,
+       372,
+       492
+      ]
+     },
+     "cz": 90.5,
+     "row2": "front"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 82,
+     "y": 16.5,
+     "w": 480,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420,
+      480
+     ],
+     "opts": {
+      "120": 4,
+      "140": 3,
+      "200": 2
+     },
+     "cz": 216.5,
+     "cz140": 153.5,
+     "own": {
+      "200": {
+       "cz": 153.5
+      }
+     },
+     "over": 1
+    },
+    {
+     "id": "top2",
+     "label": "Top, second row",
+     "ax": "h",
+     "x": 82,
+     "y": 16.5,
+     "w": 480,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 4
+     },
+     "cz": 90.5,
+     "over": 1,
+     "row2": "top"
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 85,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       85,
+       205
+      ],
+      "140": [
+       120
+      ]
+     },
+     "cz": 216.6
+    },
+    {
+     "id": "sidepanel",
+     "label": "Side (above the motherboard tray)",
+     "ax": "fh",
+     "x": 81,
+     "y": 60,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 30.6,
+     "back": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Also takes SSI-EEB boards.",
+    "Eight slots, and two more for a card standing upright on a riser cable (sold separately).",
+    "A second, Mini-ITX system fits with Corsair's own kit (sold separately).",
+    "A radiator at the side needs 140 mm or larger fans at the top, or no second row of 120 mm fans there."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011273-ww/9000d-rgb-airflow-super-full-tower-pc-case-cc-9011273-ww"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); two upright slots"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "tz": 87,
+   "ft": 17,
+   "sh": 583,
+   "sx": 302,
+   "rx": 14
+  }
  }
 ]

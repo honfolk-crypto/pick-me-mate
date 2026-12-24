@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { fanBill, type CaseSpecs, type PartDto } from '@pcbuilder/shared';
+import { fanBill, setZoneSize, type CaseSpecs, type PartDto } from '@pcbuilder/shared';
 import { boardEffect, initialState, reducer } from './store';
 import { renderScene, type SceneInput } from './lib/renderSvg';
 
@@ -88,5 +88,18 @@ describe('starting a new build', () => {
     expect(cleared.parts).toEqual({});
     expect(cleared.fans).toEqual({});
     expect(reducer(cleared, { type: 'restore', state: s })).toEqual(s);
+  });
+});
+
+describe('a case with two rows of 120 mm fans (Corsair 9000D)', () => {
+  it('takes the second row away while the first holds larger fans, and brings it back', () => {
+    let s = reducer(initialState, { type: 'setPart', cat: 'case', part: by('case-corsair-9000d-rgb-airflow') });
+    const c = s.parts.case!.specs as unknown as CaseSpecs;
+    s = reducer(s, { type: 'preset', preset: 'show' });
+    expect(s.fans.front2).toBeDefined();
+    s = reducer(s, { type: 'setFans', fans: setZoneSize(c, s.fans, 'front', 140) });
+    expect(s.fans.front2).toBeUndefined();
+    s = reducer(s, { type: 'setFans', fans: setZoneSize(c, s.fans, 'front', 120) });
+    expect(s.fans.front2?.slots).toHaveLength(4);
   });
 });
