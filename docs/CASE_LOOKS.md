@@ -123,7 +123,12 @@ The power supply's four screws go through the back at the places in Intel's
 into the opening; an SFX unit's are at its own four corners. That is so in every case with the unit at the back. The tabs'
 size is a guess, and so is an SFX unit screwed straight to the back of an ATX case, where a real one needs an adapter plate.
 
-- Not measured yet: the cable holes in the power supply shroud's top.
+- The openings for cables in the power supply shroud's top are read from photos taken at an angle, against the tie bridges and
+  hooks right above them. Along the case they fit within about 5 mm; how deep they are is judged by eye. That was possible for
+  the Lancool 216, 4000D and 3000D Airflow, FRAME 4000D and 4500X, 3500X, North, Define 7, Meshify 2, H3 Flow, H5 Flow,
+  TD500 Mesh, Montech XR and AIR 903, Eclipse G400A and XT View. The View 270's are only good to about 15 mm, and the 3000D's
+  rear one is hidden in its photo, so it has the 4000D's place. The 5000D Core, Evolv X2 and NV5's openings are in the tray, just
+  above the shroud. For the other cases no photo shows them, so none are drawn rather than guessed.
 - The CH510 is the only one of these designs with no square-on photo. It gets the CH560's screws, since it is the same frame and its
   own photos show the same eight drive screws; its openings are measured less exactly.
 - The G360A was only found with a computer in it, seen from the back, so its two cable openings beside the board are a guess.

@@ -475,16 +475,16 @@ export function within(h: Hole, x: number, y: number): boolean {
 /** A cut-out made n mm smaller all round. */
 const shrink = (h: Hole, n: number): Hole => ('r' in h ? { r: inset(h.r, n), rad: 3 } : 'c' in h ? { c: h.c, rad: h.rad - n } : { pts: insetPts(h.pts, n) });
 
-/** A rubber grommet filling a cut-out: its rim, and the flaps inside with their slits. */
-function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening['slit']>, white: boolean) {
+/** A rubber grommet filling a cut-out: its rim, and the flaps inside with their slits; on the tray, or `d` out from another face. */
+function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening['slit']>, white: boolean, f: 'tray' | 'top' = 'tray', d0 = 0) {
   if ('c' in h) return;
   const { m } = k;
   const rubber = white ? k.paint(k.shade(-0.07), { roughness: 0.9 }) : m.rubber;
   const line = white ? k.paint('#5b5f66', { roughness: 0.9 }) : m.dark;
   const inner = shrink(h, rim);
   const out = 'r' in h ? h.r : h.pts;
-  k.plate('tray', out, 0, 1.6, rubber, [inner], 9);
-  k.plate('tray', 'r' in inner ? inner.r : (inner as { pts: [number, number][] }).pts, -0.6, 0.6, rubber, [], 3);
+  k.plate(f, out, d0, d0 + 1.6, rubber, [inner], 9);
+  k.plate(f, 'r' in inner ? inner.r : (inner as { pts: [number, number][] }).pts, d0 - 0.6, d0 + 0.6, rubber, [], 3);
   const [a, b, c, d] = 'r' in inner ? inner.r : bounds((inner as { pts: [number, number][] }).pts);
   const up = d - b > c - a;
   /** A slit from one point to another, given along the grommet and across it. */
@@ -492,7 +492,7 @@ function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening[
     const [x0, y0, x1, y1] = up ? [w0, u0, w1, u1] : [u0, w0, u1, w1];
     const l = Math.hypot(x1 - x0, y1 - y0) || 1;
     const [nx, ny] = [(-(y1 - y0) / l) * 0.45, ((x1 - x0) / l) * 0.45];
-    k.plate('tray', [[x0 + nx, y0 + ny], [x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]], 0.6, 0.75, line);
+    k.plate(f, [[x0 + nx, y0 + ny], [x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]], d0 + 0.6, d0 + 0.75, line);
   };
   const [u0, u1, w0, w1] = up ? [b, d, a, c] : [a, c, b, d];
   const mid = (w0 + w1) / 2;
@@ -560,7 +560,7 @@ function grommet(k: CaseKit, r: Rect, d: number) {
 
 export interface ShroudSpec {
   /** Vents in its top [x0, z0, x1, z1]. */
-  top: { r: Rect; p?: Pattern; rad?: number }[];
+  top: { r: Rect; p?: Pattern; rad?: number; /** Its own outline [x, z], inside `r`. */ pts?: [number, number][]; /** Filled by a rubber grommet, with a rim this wide. */ rim?: number }[];
   /** Openings and vents in its side facing the glass [x0, y0, x1, y1]. */
   side: { r: Rect; p?: Pattern; rad?: number }[];
   /** No side of its own: the case's outer panel covers it (Lancool 216). */
@@ -589,9 +589,10 @@ export function shroud(k: CaseKit, L: CaseLayout, s: ShroudSpec, into: THREE.Obj
   // Drawn on the case's outer faces' axes, set back to where the shroud is.
   const bend = s.nose?.rad ?? 0;
   const turn = Array.from({ length: bend ? 9 : 0 }, (_, i): [number, number] => [x1 - bend + bend * Math.sin((i * Math.PI) / 16), y0 + bend - bend * Math.cos((i * Math.PI) / 16)]);
-  k.plate('top', [x0, trayZ, x1 - bend, z1], -y0 - 1.5, -y0, mt, tops.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
+  k.plate('top', [x0, trayZ, x1 - bend, z1], -y0 - 1.5, -y0, mt, tops.map((q) => (q.pts ? { pts: q.pts } : { r: q.r, rad: q.rad ?? 2 })));
   if (!s.open) k.plate('side', bend ? [[x0, y0], ...turn, [x2, y1], [x0, y1]] : [x0, y0, x2, y1], z1 - W - 1.5, z1 - W, mt, sides.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
-  for (const q of tops) if (q.p) k.mesh('top', q.r, -y0 - 0.7, q.p, [], q.rad ?? 2, mt);
+  for (const q of tops) if (q.p) k.mesh('top', q.pts ?? q.r, -y0 - 0.7, q.p, [], q.rad ?? 2, mt);
+  for (const q of tops) if (q.rim) sleeve(k, { r: q.r }, q.rim, 'zigzag', false, 'top', -y0);
   for (const q of sides) if (q.p) k.mesh('side', q.r, z1 - W - 0.7, q.p, [], q.rad ?? 2, mt);
   if (s.end) k.box('front', [W - z1, y0, W - trayZ, y1], x1 - k.D - 1.5, x1 - k.D, mt);
   if (s.nose) {

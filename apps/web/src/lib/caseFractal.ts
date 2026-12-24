@@ -75,6 +75,8 @@ interface Seven {
   cover: [number, number];
   /** The plate over the storage space, from here to the front fans. */
   open?: number;
+  /** The shroud's top has a cable grommet by the tray and a second vent in front of it. */
+  deck?: 1;
   /** Feet [d0, d1] of both pairs. */
   feet: [Rect[0], number][];
   /** Louvred strip [d0, d1] (Define). */
@@ -116,7 +118,10 @@ function seven(s: Seven): CaseStyle {
     back,
     tray: {},
     shroud: {
-      top: define ? [] : [{ r: [35 + rx, 60, 170 + rx, W - 45], p: WEAVE, rad: 3 }],
+      top: [
+        ...(define && !s.deck ? [] : [{ r: [35 + rx, s.deck ? 66 : 60, 170 + rx, W - 45] as Rect, p: WEAVE, rad: 3 }]),
+        ...(s.deck ? [{ r: [203, 36, 328, 62] as Rect, rad: 9, rim: 5.6 }, { r: [272, 84, 368, 158] as Rect, p: WEAVE, rad: 3 }] : []),
+      ],
       side: [],
     },
     shroudTo: [s.cover[0] + rx, s.cover[1] + rx],
@@ -446,7 +451,7 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
   'define-7': seven({
     rx: 14, W: 240, body: 533, floor: 452, sh: 352, slots: 7,
     vent: [12, 48, 150, 185], up: { n: 2, r: [33, 240, 77, 345] },
-    glass: 490, cover: [457, 486], open: 314, feet: [[50, 95], [420, 465]], fins: [497, 517], ports: D7_PORTS,
+    glass: 490, cover: [457, 486], open: 314, deck: 1, feet: [[50, 95], [420, 465]], fins: [497, 517], ports: D7_PORTS,
   }),
   'define-7-compact': seven({
     rx: 12, W: 210, body: 415, floor: 451, sh: 352, slots: 7,
@@ -461,7 +466,7 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
   'meshify-2': seven({
     rx: 11, W: 240, body: 531, floor: 451, sh: 352, slots: 7,
     vent: [12, 48, 148, 185], up: { n: 2, r: [33, 240, 77, 345] },
-    glass: 494, cover: [455, 485], open: 314, feet: [[50, 97], [418, 463]], ports: { d: 517, jacks: [66, 81], reset: 141, c: 97, power: 121, usb: [157, 177] },
+    glass: 494, cover: [455, 485], open: 314, deck: 1, feet: [[50, 97], [418, 463]], ports: { d: 517, jacks: [66, 81], reset: 141, c: 97, power: 121, usb: [157, 177] },
     mesh: [13, 12, 227, 425], plate: [11, 362, 74, 383], topMesh: [35, 28, 220, 485],
   }),
   'meshify-2-compact': seven({

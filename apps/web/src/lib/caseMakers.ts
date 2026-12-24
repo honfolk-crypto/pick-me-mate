@@ -278,7 +278,14 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screwLen: 10,
     },
     tray: {},
-    shroud: { top: [{ r: [28, 60, 410, 190], p: BRICK }], side: [], open: 1 },
+    shroud: { top: [
+        { r: [28, 60, 183, 190], p: BRICK },
+        { r: [227, 60, 410, 190], p: BRICK },
+        { r: [186, 60, 224, 106], p: BRICK },
+        { r: [186, 140, 224, 190], p: BRICK },
+        { r: [186, 109, 224, 137] },
+        { r: [44, 34, 112, 50] },
+      ], side: [], open: 1 },
     front(k) {
       const { W, D, m } = k;
       // The bezel leans back a little: 20 mm shallower at the top than at the foot.
@@ -750,7 +757,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screwLen: 9,
     },
     tray: {},
-    shroud: { top: [], side: [] },
+    shroud: { top: [{ r: [26, 30, 188, 190], pts: [[26, 30], [188, 30], [100, 190], [26, 190]], p: { k: 'diag', p: 11, open: 0.5 } }], side: [] },
     front(k, _L, o) {
       const { W, D, m } = k;
       // Diamonds pressed into the mesh: the corners of a lattice stand at different depths, so each one catches the light its own way.
@@ -911,7 +918,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screwLen: 8,
     },
     tray: {},
-    shroud: { top: [{ r: [28, 60, 328, 190], p: { k: 'hex', p: 8.4, open: 0.65 } }], side: [] },
+    shroud: { top: [{ r: [28, 58, 288, 190], p: { k: 'hex', p: 8.4, open: 0.65 } }, { r: [30, 31, 88, 46] }, { r: [138, 31, 200, 46] }, { r: [250, 31, 312, 46] }, { r: [296, 170, 338, 188] }], side: [] },
     shroudTo: [345, 440],
     front(k) {
       const { W, D, m } = k;
@@ -1168,7 +1175,15 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screws: [30, 420],
     },
     tray: {},
-    shroud: { open: 1, top: [{ r: [30, 40, 432, 205], p: { k: 'round', p: 7, open: 0.5 } }], side: [] },
+    shroud: { open: 1, top: [
+        { r: [36, 58, 303, 205], p: { k: 'round', p: 7, open: 0.5 } },
+        { r: [337, 58, 404, 205], p: { k: 'round', p: 7, open: 0.5 } },
+        { r: [306, 58, 334, 132], p: { k: 'round', p: 7, open: 0.5 } },
+        { r: [306, 135, 334, 192] },
+        { r: [55, 33, 162, 49] },
+        { r: [177, 33, 286, 49] },
+        { r: [303, 33, 352, 49] },
+      ], side: [] },
     front(k) {
       const { W, D, m } = k;
       k.plate('front', [0.5, 1, 190, 361], -4, 0, m.glass);

@@ -314,6 +314,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       open: 1,
       top: [
         { r: [48, 62, 178, 200], p: { k: 'slot', p: 9, q: 26, open: 0.42 } },
+        { r: [48, 38, 132, 52] },
+        { r: [216, 38, 296, 57] },
         { r: [190, 62, 322, 200], p: { k: 'slot', p: 9, q: 26, open: 0.42 } },
       ],
       side: [],
@@ -390,7 +392,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     },
     feet: { len: 36, wid: 34, h: 25, rear: 0, front: 0, side: 6, slope: [4, 9], frontPair: null, cap: 'shell' },
     tray: { bar: { x: [291, 321], y: [44, 342], d: 22, m: 'inner' } },
-    shroud: { top: [{ r: [30, 60, 250, 200], p: { k: 'tri', p: 20.9, bar: 2.2 } }], side: [] },
+    shroud: { top: [{ r: [30, 60, 250, 200], p: { k: 'tri', p: 20.9, bar: 2.2 } }, { r: [42, 34, 130, 53] }, { r: [175, 34, 261, 53] }], side: [] },
     front(k, L) {
       const { W, D, m } = k;
       // The bezel: a frame round the plate, its inner sides slanting back into a dark channel.
@@ -634,7 +636,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screwLen: 8,
     },
     tray: {},
-    shroud: { mat: 'inner', top: [{ r: [30, 70, 190, 190], p: { k: 'slot', p: 14, q: 44, open: 0.45 } }], side: [] },
+    shroud: { mat: 'inner', top: [{ r: [28, 60, 140, 186], p: { k: 'slot', p: 14, q: 44, open: 0.45 } }, { r: [46, 32, 82, 48], rad: 7.5 }, { r: [149, 32, 209, 48], rad: 7.5 }], side: [] },
     front(k, _L, o) {
       const { W, D, m } = k;
       const deep = k.paint('#25262a', { roughness: 0.7 });
@@ -2082,7 +2084,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     back: { slots: 7, vent: { k: 'tri', p: 12, bar: 1.4 }, ventShape: 'square', covers: { k: 'tri', p: 9, bar: 1.2 }, screws: [31, 402], screwLen: 10 },
     feet: { len: 38, wid: 41, h: 23, rear: 0, front: 0, side: 5, slope: [3, 8], cap: 'shell' },
     tray: {},
-    shroud: { top: [{ r: [30, 50, 320, 205], p: { k: 'tri', p: 15, bar: 1.8 } }], side: [] },
+    shroud: { top: [{ r: [30, 60, 320, 205], p: { k: 'tri', p: 15, bar: 1.8 } }, { r: [42, 34, 130, 53] }, { r: [175, 34, 261, 53] }], side: [] },
     front(k) {
       const { W, D, m } = k;
       // A deep steel panel, its sheet folded back all round.
@@ -2203,7 +2205,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     },
     feet: { len: 28, wid: 28, h: 26, rear: 0, front: 0, side: 0, frontPair: null, cap: 'shell', rad: 2 },
     tray: {},
-    shroud: { open: 1, top: [{ r: [36, 60, 256, 200], p: { k: 'y', p: 11, open: 0.3 } }], side: [], mat: 'inner' },
+    shroud: { open: 1, top: [{ r: [36, 78, 256, 205], p: { k: 'y', p: 11, open: 0.3 } }, { r: [30, 42, 119, 68] }, { r: [141, 42, 239, 68] }], side: [], mat: 'inner' },
     front(k) {
       const { W, D, H, m } = k;
       // The frame: four square edges, sloping in to a panel set back 14 mm.
@@ -2287,7 +2289,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       rotates: 1,
     },
     tray: {},
-    shroud: { top: [{ r: [28, 60, 264, 195], p: { k: 'y', p: 11, open: 0.3 } }], side: [], end: 1 },
+    shroud: { top: [{ r: [28, 84, 264, 205], p: { k: 'y', p: 11, open: 0.3 } }, { r: [61, 46, 134, 70] }, { r: [161, 46, 249, 70] }], side: [], end: 1 },
     front(k) {
       const { W, D, m } = k;
       k.plate('front', [0.5, 1, W, 480], -4, 0, m.glass);
@@ -2901,7 +2903,13 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       screwLen: 9,
     },
     tray: {},
-    shroud: { open: 1, top: [{ r: [28, 44, 380, 214], p: { k: 'slot', p: 7, q: 24, open: 0.45 } }], side: [], mat: 'inner' },
+    shroud: { open: 1, top: [
+        { r: [28, 62, 266, 208], p: { k: 'slot', p: 7, q: 24, open: 0.45 } },
+        { r: [315, 62, 380, 208], p: { k: 'slot', p: 7, q: 24, open: 0.45 } },
+        { r: [269, 62, 312, 157], p: { k: 'slot', p: 7, q: 24, open: 0.45 } },
+        { r: [269, 160, 312, 184] },
+        { r: [72, 38, 158, 54] },
+      ], side: [], mat: 'inner' },
     front(k) {
       const { W, D, m } = k;
       const band = { k: 'square', p: 3.6, open: 0.4 } as const;

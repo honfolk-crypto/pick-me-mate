@@ -783,6 +783,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
       { r: [188.3, 42.2, 233.1, 59.2], rad: 6 },
       { r: [17.7, 42.2, 52.2, 58], rad: 5 },
       { r: [341.7, 43.4, 369.5, 56.8], rad: 2 },
+      { r: [40, 360, 101, 376], rad: 2 },
+      { r: [124, 360, 182, 376], rad: 2 },
       { r: [272.5, 79, 307.7, 152.4], rim: 5.9, slit: 'chevron' },
       { r: [272.8, 169.4, 307.7, 243.5], rim: 5.9, slit: 'chevron' },
       { r: [272.5, 260.8, 307.7, 335.2], rim: 5.9, slit: 'chevron' },
