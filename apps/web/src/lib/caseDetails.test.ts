@@ -6,7 +6,7 @@ import { boardSize, buildFanState, trayDepth, type CaseSpecs, type FormFactor, t
 import { boardHoles } from './boardHoles';
 import { CASE_DETAILS } from './caseDetails';
 import type { Hole } from './caseKit';
-import { within } from './caseParts';
+import { within, withTabs } from './caseParts';
 import { caseLookFor } from './caseLookList';
 import type { SceneInput } from './renderSvg';
 
@@ -79,6 +79,24 @@ describe('measured tray details', () => {
       cuts.forEach((a, i) => {
         for (const b of cuts.slice(i + 1)) expect(meet(a, b), `${c.slug} ${JSON.stringify([a, b])}`).toBe(false);
       });
+    }
+  });
+});
+
+describe('power supply opening', () => {
+  it('leaves steel round each of the four screws', () => {
+    // An ATX unit standing up (u across, v down), its fan at the top, and lying the other way round.
+    const at: [number, number][] = [[6, 6], [144, 6], [6, 70], [120, 80]];
+    for (const [rect, screws] of [
+      [[3, 3, 147, 83], at],
+      [[3, 3, 83, 147], at.map(([u, v]): [number, number] => [v, 150 - u])],
+    ] as [[number, number, number, number], [number, number][]][]) {
+      const pts = withTabs(rect, screws);
+      for (const [x, y] of screws) for (let i = 0; i < 16; i++) expect(within({ pts }, x + 4.5 * Math.cos((i * Math.PI) / 8), y + 4.5 * Math.sin((i * Math.PI) / 8)), `${x},${y}`).toBe(false);
+      expect(within({ pts }, (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2)).toBe(true);
+      const area = Math.abs(pts.reduce((sum, [x, y], i) => sum + x * pts[(i + 1) % pts.length]![1] - pts[(i + 1) % pts.length]![0] * y, 0)) / 2;
+      // The four tabs take less than 6 % of the opening.
+      expect(area).toBeGreaterThan(144 * 80 * 0.94);
     }
   });
 });

@@ -22,6 +22,8 @@ export interface CaseLayout {
   rear: { y: number; z: number; size: number } | null;
   /** Rear opening of the power supply [z0, y0, z1, y1], when its end faces the back. */
   psu: Rect | null;
+  /** Where the screws that hold the power supply go through the back [z, y], and whether they are in. */
+  psuScrews: { at: [number, number][]; fitted: boolean };
   /** Slots (0 = nearest the CPU) taken by the graphics card, whose covers are out. */
   taken: [number, number] | null;
   /** Whether the card stands on edge facing the glass. */
@@ -35,6 +37,35 @@ export interface CaseLayout {
 }
 
 const inset = ([a, b, c, d]: Rect, n: number): Rect => [a + n, b + n, c - n, d - n];
+
+/**
+ * The power supply's opening: a rectangle with a 10 mm tab left standing round each screw, at a corner or part way along
+ * an edge.
+ */
+export function withTabs([a, b, c, d]: Rect, screws: [number, number][]): [number, number][] {
+  const T = 5;
+  const near = (p: number, q: number) => Math.abs(p - q) < 2 * T;
+  const corners: [number, number][] = [[a, b], [c, b], [c, d], [a, d]];
+  const atCorner = ([u, v]: [number, number]) => corners.some(([x, y]) => near(u, x) && near(v, y));
+  const out: [number, number][] = [];
+  corners.forEach(([x, y], i) => {
+    /** Going round clockwise: along the top and bottom edge, or down and up the sides. */
+    const flat = i % 2 === 0;
+    const way = i < 2 ? 1 : -1;
+    const into = i === 0 || i === 3 ? 1 : -1;
+    const s = screws.find(([u, v]) => near(u, x) && near(v, y));
+    if (s) {
+      const [u, v] = [s[0] + (x === a ? T : -T), s[1] + (y === b ? T : -T)];
+      out.push(...((flat ? [[x, v], [u, v], [u, y]] : [[u, y], [u, v], [x, v]]) as [number, number][]));
+    } else out.push([x, y]);
+    const along = screws.filter((q) => (flat ? near(q[1], y) : near(q[0], x)) && !atCorner(q)).sort((p, q) => way * (flat ? p[0] - q[0] : p[1] - q[1]));
+    for (const [u, v] of along) {
+      if (flat) out.push([u - way * T, y], [u - way * T, v + into * T], [u + way * T, v + into * T], [u + way * T, y]);
+      else out.push([x, v - way * T], [u + into * T, v - way * T], [u + into * T, v + way * T], [x, v + way * T]);
+    }
+  });
+  return out;
+}
 
 export interface BackSpec {
   slots: number;
@@ -88,7 +119,13 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   const block: Rect = [z0, slotV(0) - 10.5, z1, slotV(s.slots - 1) + 10.5];
   holes.push({ r: block });
   if (s.vertical) holes.push({ r: vertBlock(k, L, s, z1) });
-  if (L.psu) holes.push({ r: L.psu, rad: 3 });
+  if (L.psu) {
+    holes.push({ pts: withTabs(L.psu, L.psuScrews.at) });
+    for (const [z, y] of L.psuScrews.at) {
+      if (L.psuScrews.fitted) (k.disc('back', z, y, 3.6, 0, 1.8, m.metal, 3), k.disc('back', z, y, 1.5, 1.8, 1.9, m.dark));
+      else holes.push({ c: [z, y], rad: 1.9 });
+    }
+  }
   if (L.rear) {
     // Never into the I/O opening or past the panel's edge.
     const { y, z, size } = L.rear;
