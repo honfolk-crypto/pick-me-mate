@@ -17,15 +17,18 @@ const BACK = 12;
 const BASE = 511;
 const FRONT = 526;
 
+/** One of Corsair's square pegboard holes, its corners cut. */
+export const pegHole = (x: number, y: number, a = 2.75, b = 1.7): Hole => ({
+  pts: [[x - b, y - a], [x + b, y - a], [x + a, y - b], [x + a, y + b], [x + b, y + a], [x - b, y + a], [x - a, y + b], [x - a, y - b]],
+});
+
 /** The pegboard: every hole stands on one grid, counted from the front and from the top, across both pieces of the tray. */
 const peg = (cols: [number, number], rows: [number, number], out: Pt[] = []): Hole[] => {
   const holes: Hole[] = [];
   for (let i = rows[0]; i <= rows[1]; i++)
     for (let j = cols[0]; j <= cols[1]; j++) {
       if (out.some(([c, r]) => c === j && r === i)) continue;
-      const [x, y] = [346.9 - 10.98 * j, 27.5 + 10.98 * i];
-      const [a, b] = [2.75, 1.7];
-      holes.push({ pts: [[x - b, y - a], [x + b, y - a], [x + a, y - b], [x + a, y + b], [x + b, y + a], [x - b, y + a], [x - a, y + b], [x - a, y - b]] });
+      holes.push(pegHole(346.9 - 10.98 * j, 27.5 + 10.98 * i));
     }
   return holes;
 };

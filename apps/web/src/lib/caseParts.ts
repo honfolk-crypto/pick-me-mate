@@ -90,6 +90,10 @@ export interface BackSpec {
   areas?: { r: Rect; p: Pattern; rad?: number }[];
   /** The maker's own screw slots and holes for the fan. */
   cuts?: Hole[];
+  /** Where the fan's bracket is screwed on [z, y], where that isn't at the fan's own corners (AIR 5400). */
+  ventScrews?: [number, number][];
+  /** Where the panel ends on the glass side (mm from the far side), where the glass turns in across the back (AIR 5400). */
+  to?: number;
   /** Thumbscrews holding the side panels: heights, on both edges. */
   screws?: number[];
   screwLen?: number;
@@ -145,7 +149,8 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
       holes.push({ c: [z, y], rad: r });
       k.mesh('back', sq, -0.8, s.vent, [], r);
     }
-    for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
+    if (s.ventScrews) for (const [a, b] of s.ventScrews) (k.disc('back', a, b, 4.4, -0.2, 0.4, m[s.mat ?? 'shell']), k.disc('back', a, b, 2.8, 0.4, 1.8, m.metal));
+    else for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
       const o = (size === 140 ? 124.5 : size === 92 ? 82.5 : 105) / 2;
       if (z + a * o > io[2] + 5 && z + a * o < W - 5) k.disc('back', z + a * o, y + b * o, 3.4, 0, 1.6, m.dark, 2.6);
     }
@@ -155,7 +160,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
     k.mesh('back', a.r, -0.8, a.p, [], a.rad ?? 2);
   }
   holes.push(...(s.cuts ?? []));
-  k.plate('back', s.tilt ? [[0, 0], [W, 0], [W, k.floor], [0, k.floor - s.tilt]] : [0, s.from ?? s.cut ?? 0, W, k.floor - (s.cut ?? 0)], -1.5, 0, m[s.mat ?? 'shell'], holes, s.rad ?? 2);
+  k.plate('back', s.tilt ? [[0, 0], [W, 0], [W, k.floor], [0, k.floor - s.tilt]] : [0, s.from ?? s.cut ?? 0, s.to ?? W, k.floor - (s.cut ?? 0)], -1.5, 0, m[s.mat ?? 'shell'], holes, s.rad ?? 2);
   // A folded lip round the I/O and slot openings.
   frame(k, 'back', block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
   if (L.board) ioShield(k, io, L.boardZ, L.board);
@@ -294,7 +299,7 @@ export function feet(k: CaseKit, s: FootSpec) {
 }
 
 /** What stands at a place on the ports strip: USB sockets lie along the strip unless `cross`. */
-export type Port = 'usb' | 'usb3' | 'usbY' | 'c' | 'jack' | 'power' | 'reset' | 'button' | 'led';
+export type Port = 'usb' | 'usb3' | 'usbY' | 'c' | 'cY' | 'jack' | 'power' | 'reset' | 'button' | 'led';
 /**
  * Front ports in a line: [what, position along the line, and size for buttons]. `at` is the fixed coordinate; `along`
  * says which way the line runs on that side.
@@ -312,10 +317,10 @@ export function ports(k: CaseKit, f: Face, along: 'u' | 'v', at: number, list: [
       k.box(f, rect(p, 13, 5.6), d, d + 0.15, m.dark);
       const [a, b, c, e] = rect(p, 11.6, 2);
       k.box(f, c - a > e - b ? [a, b - 1, c, e - 1] : [a - 1, b, c - 1, e], d + 0.15, d + 0.4, t === 'usb3' ? m.lamp : t === 'usbY' ? m.accent : m.rubber);
-    } else if (t === 'c') {
+    } else if (t === 'c' || t === 'cY') {
       k.plate(f, rect(p, 10.4, 4.6), d, d + 0.5, m.metal, [{ r: rect(p, 9, 3.2), rad: 1.6 }], 2.3);
       k.plate(f, rect(p, 9, 3.2), d, d + 0.15, m.dark, [], 1.6);
-      k.box(f, rect(p, 6.4, 0.7), d + 0.15, d + 0.35, m.metal);
+      k.box(f, rect(p, 6.4, t === 'cY' ? 1.4 : 0.7), d + 0.15, d + 0.35, t === 'cY' ? m.accent : m.metal);
     } else if (t === 'jack') {
       k.disc(f, u, v, 3.6, d, d + 0.5, m.metal);
       k.disc(f, u, v, 1.9, d + 0.5, d + 0.6, m.dark);

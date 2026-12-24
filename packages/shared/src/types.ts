@@ -252,7 +252,10 @@ export interface CaseSpecs {
      * that holds it high up (H6 Flow; at the floor when left out).
      */
     y?: number;
-    /** For 'top': its middle, mm from the far side panel, where it isn't the main chamber's middle (Torrent 2). */
+    /**
+     * Its middle, mm from the far side panel: for 'top', where it isn't the main chamber's middle (Torrent 2), or in a
+     * rear chamber, where it isn't that chamber's (AIR 5400).
+     */
     z?: number;
     /** For 'front-up': set where it lies flat against the tray beside the board instead (NR200P): its rear side, mm from the back. */
     x?: number;

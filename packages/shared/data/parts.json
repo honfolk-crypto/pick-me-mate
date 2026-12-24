@@ -52105,7 +52105,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker guide drawings and product photos"
+    "ref": "maker guide drawings and product photos",
+    "fans": "White"
    },
    "tz": 43,
    "ft": 31,
@@ -52633,13 +52634,672 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker guide drawings and product photos"
+    "ref": "maker guide drawings and product photos",
+    "fans": "White"
    },
    "tz": 43,
    "ft": 31,
    "sh": 400,
    "sx": 351,
    "rx": 12
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-air-5400-rs-r-argb",
+  "name": "AIR 5400 RS-R ARGB Black",
+  "brand": "Corsair",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CC-9011318-WW",
+  "makerUrl": "https://www.corsair.com/uk/en/explorer/diy-builder/cases/air-5400-triple-chamber-mid-tower-case/",
+  "specs": {
+   "D": 470,
+   "W": 340,
+   "H": 467,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 88,
+    "z": 88
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 28.7,
+    "y": 75.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front (behind the mesh panel)",
+     "ax": "v",
+     "x": 409,
+     "y": 41,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 83
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 53.5,
+     "y": 11,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 239.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 92.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 229
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 53.5,
+     "y": 406,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 239.5
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3× RS120-R ARGB (bottom)",
+   "notes": [
+    "Three chambers: a front radiator has its own, and its warm air leaves through the opening in the far side.",
+    "The graphics card can only sit flat. E-ATX boards up to 277 mm wide. Takes rear-connector (BTF, Project Zero, Stealth) motherboards.",
+    "Takes 120 mm fans only."
+   ],
+   "src": [
+    "Corsair's quick start guide",
+    "https://www.corsair.com/uk/en/explorer/diy-builder/cases/air-5400-triple-chamber-mid-tower-case/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker guide drawings and product photos"
+   },
+   "tz": 137,
+   "ft": 24,
+   "rx": 10
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-air-5400-rs-r-argb-white",
+  "name": "AIR 5400 RS-R ARGB White",
+  "brand": "Corsair",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CC-9011319-WW",
+  "makerUrl": "https://www.corsair.com/uk/en/explorer/diy-builder/cases/air-5400-triple-chamber-mid-tower-case/",
+  "specs": {
+   "D": 470,
+   "W": 340,
+   "H": 467,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 88,
+    "z": 88
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 28.7,
+    "y": 75.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front (behind the mesh panel)",
+     "ax": "v",
+     "x": 409,
+     "y": 41,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 83
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 53.5,
+     "y": 11,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 239.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 92.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 229
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 53.5,
+     "y": 406,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 239.5
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3× RS120-R ARGB (bottom)",
+   "notes": [
+    "Three chambers: a front radiator has its own, and its warm air leaves through the opening in the far side.",
+    "The graphics card can only sit flat. E-ATX boards up to 277 mm wide. Takes rear-connector (BTF, Project Zero, Stealth) motherboards.",
+    "Takes 120 mm fans only."
+   ],
+   "src": [
+    "Corsair's quick start guide",
+    "https://www.corsair.com/uk/en/explorer/diy-builder/cases/air-5400-triple-chamber-mid-tower-case/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker guide drawings and product photos",
+    "fans": "White"
+   },
+   "tz": 137,
+   "ft": 24,
+   "rx": 10
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-air-5400-lx-r-rgb",
+  "name": "AIR 5400 LX-R RGB Black",
+  "brand": "Corsair",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CC-9011320-WW",
+  "makerUrl": "https://www.corsair.com/uk/en/explorer/diy-builder/cases/air-5400-triple-chamber-mid-tower-case/",
+  "specs": {
+   "D": 470,
+   "W": 340,
+   "H": 467,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 88,
+    "z": 88
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 28.7,
+    "y": 75.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front (behind the mesh panel)",
+     "ax": "v",
+     "x": 409,
+     "y": 41,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 83
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 53.5,
+     "y": 11,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 239.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 92.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 229
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 53.5,
+     "y": 406,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 239.5
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3× LX120-R RGB (bottom), iCUE LINK System Hub",
+   "notes": [
+    "Three chambers: a front radiator has its own, and its warm air leaves through the opening in the far side.",
+    "The graphics card can only sit flat. E-ATX boards up to 277 mm wide. Takes rear-connector (BTF, Project Zero, Stealth) motherboards.",
+    "Takes 120 mm fans only."
+   ],
+   "src": [
+    "Corsair's quick start guide",
+    "https://www.corsair.com/uk/en/explorer/diy-builder/cases/air-5400-triple-chamber-mid-tower-case/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker guide drawings and product photos"
+   },
+   "tz": 137,
+   "ft": 24,
+   "rx": 10
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-air-5400-lx-r-rgb-white",
+  "name": "AIR 5400 LX-R RGB White",
+  "brand": "Corsair",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CC-9011321-WW",
+  "makerUrl": "https://www.corsair.com/uk/en/explorer/diy-builder/cases/air-5400-triple-chamber-mid-tower-case/",
+  "specs": {
+   "D": 470,
+   "W": 340,
+   "H": 467,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 88,
+    "z": 88
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 28.7,
+    "y": 75.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front (behind the mesh panel)",
+     "ax": "v",
+     "x": 409,
+     "y": 41,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 83
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 53.5,
+     "y": 11,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 239.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 92.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 229
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 53.5,
+     "y": 406,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 239.5
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3× LX120-R RGB (bottom), iCUE LINK System Hub",
+   "notes": [
+    "Three chambers: a front radiator has its own, and its warm air leaves through the opening in the far side.",
+    "The graphics card can only sit flat. E-ATX boards up to 277 mm wide. Takes rear-connector (BTF, Project Zero, Stealth) motherboards.",
+    "Takes 120 mm fans only."
+   ],
+   "src": [
+    "Corsair's quick start guide",
+    "https://www.corsair.com/uk/en/explorer/diy-builder/cases/air-5400-triple-chamber-mid-tower-case/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker guide drawings and product photos",
+    "fans": "White"
+   },
+   "tz": 137,
+   "ft": 24,
+   "rx": 10
   }
  }
 ]

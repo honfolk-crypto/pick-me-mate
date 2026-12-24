@@ -289,6 +289,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     return Math.min(beside ? Math.max(midZ, boardZ + 15 + pw / 2) : (C.psu.z ?? midZ), W - t - 4 - pw / 2);
   };
 
+  /** Where one on its side behind the tray starts, off the far side panel: in the middle of its chamber, or where measured. */
+  const psuBack = (ph: number) => (C.psu.at === 'side' ? 10 : Math.max(3, C.psu.z !== undefined ? C.psu.z - ph / 2 : (trayZ - ph) / 2));
+
   /** How far down its underside is: on the floor, or hanging under the roof (HYTE X50). */
   const psuFoot = (ph: number) => (C.psu.at === 'top' ? (C.psu.y ?? 9) + ph : B - 9);
 
@@ -671,7 +674,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     } else if ((dual && !shrouded) || C.psu.at === 'side') {
       // On its side in the rear chamber.
       const th = atx ? 86 : 64;
-      const z0 = C.psu.at === 'side' ? 10 : Math.max(3, (trayZ - th) / 2);
+      const z0 = psuBack(th);
       // Low down, or as high as the case holds it (H6 Flow).
       const y0 = C.psu.y ?? B - 9 - (atx ? 150 : 125);
       // Its fan breathes through the panel behind the tray; the AC end is at the wall it is screwed to.
@@ -723,7 +726,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const [ph, pw] = psuW as [number, number];
     const pz = psuMid(ph, pw);
     const behind = (dual && !shrouded) || C.psu.at === 'side';
-    const th0 = C.psu.at === 'side' ? 10 : Math.max(3, (trayZ - ph) / 2);
+    const th0 = psuBack(ph);
     const cardAt = s.gpu && effectiveGpuMount(cp, s.gpuMount);
     const first = (s.mobo?.specs.pcie ?? 1) - 1;
     // The unit's threaded holes, from the corner by its fan: Intel's ATX12V design guide 2.2, figure 9, and SFX units' own.
@@ -772,7 +775,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     if (!((dual && !shrouded) || C.psu.at === 'side')) return null;
     const small = !!s.psu && s.psu.specs.ff !== 'ATX';
     const [ph, pw] = small ? [64, 125] : [86, 150];
-    const z0 = C.psu.at === 'side' ? 10 : Math.max(3, (trayZ - ph) / 2);
+    const z0 = psuBack(ph);
     const y0 = C.psu.y ?? B - 9 - pw;
     return { x0: rx + 7, x1: rx + 9 + Math.max(s.psu?.specs.len ?? 0, Math.min(C.psu.len, 160)), y0, y1: y0 + pw, front: z0 + ph };
   }
@@ -1674,14 +1677,14 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const z0 = boardZ + 2;
       put(styled(ht, th, fs), X, Z, Y.clone().negate(), P(gx, p.y, z0));
       // PCIe bracket at the rear.
-      put(bracket(ht, th), X, Z, Y.clone().negate(), P(1, p.y, z0));
+      put(bracket(ht, th), X, Z, Y.clone().negate(), P(1 + rx, p.y, z0));
     } else if (p.mount === 'vertical') {
       // Fans face the glass, about 20 mm behind it (8 mm in a small case, where the card fills the width); the
       // backplate faces the board and the top edge faces up.
       const zf = W - t - (itx ? 8 : 20);
       const zb = Math.max(boardZ + 12, zf - th);
       put(styled(p.h, zf - zb, Math.round(Math.min(fs, p.h - 20))), X, Y, Z, P(p.x, p.y + p.h, zb));
-      put(bracket(p.h, zf - zb), X, Y, Z, P(1, p.y + p.h, zb));
+      put(bracket(p.h, zf - zb), X, Y, Z, P(1 + rx, p.y + p.h, zb));
       if (slotAt) riser(slotAt, P(p.x + 40, p.y + p.h, zb + 8));
     } else {
       // Standing on its end with fans facing the front panel, centred across the case, the top edge facing the glass.

@@ -17,6 +17,7 @@ import { FLP02 } from './caseFlp02';
 import { RETRO_260, RETRO_360 } from './caseRetro';
 import { XT_VIEW } from './caseXtView';
 import { FRAME_4500X } from './caseFrame4500x';
+import { AIR_5400 } from './caseAir5400';
 import { FRAME_5000D } from './caseFrame5000d';
 import { HYTE_X50 } from './caseHyteX50';
 import { TORRENT } from './caseTorrent2';
@@ -298,6 +299,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   ...HYTE_X50,
   ...FRAME_4500X,
   'frame-5000d': FRAME_5000D,
+  'air-5400': AIR_5400,
   ...XT_VIEW,
   'h3-flow': H3_FLOW,
   'retro-360': RETRO_360,

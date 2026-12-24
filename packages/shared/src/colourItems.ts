@@ -148,6 +148,8 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-corsair-frame-4500x': { c: ['Black', 'White'] },
   'case-corsair-frame-5000d-rs': { c: ['Black', 'White'] },
   'case-corsair-frame-5000d-rs-argb': { c: ['Black', 'White'] },
+  'case-corsair-air-5400-rs-r-argb': { c: ['Black', 'White'] },
+  'case-corsair-air-5400-lx-r-rgb': { c: ['Black', 'White'] },
   'case-hyte-x50': { c: ['Pitch Black', 'Snow White', 'Wild Cherry', 'Taro Milk', 'Strawberry Milk', 'Matcha Milk'] },
   'case-hyte-x50-air': { c: ['Pitch Black', 'Snow White'] },
   'case-hyte-y40': { c: ['Black', 'Snow White', 'Red'] },
