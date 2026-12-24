@@ -196,6 +196,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-be-quiet-light-base-600-lx': { c: ['Black', 'White'] },
   'case-phanteks-evolv-x2': { c: ['Black', 'White'] },
   'case-deepcool-ch780': { c: ['Black', 'White'] },
+  'case-deepcool-cg580-4f-v2': { c: ['Black', 'White'] },
   'case-deepcool-ch160': { c: ['Black', 'White'] },
   'case-deepcool-ch160-mesh': { c: ['Black', 'White'] },
   'case-deepcool-ch160-plus': { c: ['Black', 'White'] },

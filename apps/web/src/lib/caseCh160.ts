@@ -157,10 +157,10 @@ function outerBack(k: CaseKit, s: Size, fans: boolean) {
   }
 }
 
-/** DeepCool's sign on the strip, two bent strokes. */
-function sign(k: CaseKit, u: number, v: number, m: ReturnType<CaseKit['paint']>) {
-  const s = 1 / 5.917;
-  const p = (pts: Pt[]) => k.plate('side', pts.map(([a, b]): Pt => [u + (a - 182.5) * s, v + (b - 1455.5) * s]), 0.2, 0.4, m);
+/** DeepCool's sign, two bent strokes, `h` mm tall. */
+export function sign(k: CaseKit, f: FaceId, u: number, v: number, m: ReturnType<CaseKit['paint']>, h = 12.3, d = 0.2) {
+  const s = h / 73;
+  const p = (pts: Pt[]) => k.plate(f, pts.map(([a, b]): Pt => [u + (a - 182.5) * s, v + (b - 1455.5) * s]), d, d + 0.2, m);
   p([[172, 1419], [183, 1419], [183, 1445], [165, 1445], [165, 1455], [183, 1455], [183, 1464], [155, 1464], [155, 1437], [172, 1437]]);
   p([[183, 1464], [210, 1464], [210, 1474], [192, 1474], [192, 1492], [183, 1492]]);
 }
@@ -245,7 +245,7 @@ function ch160(s: Size, side: 'glass' | 'mesh'): CaseStyle {
       const p = s.ports;
       k.plate('side', [BACK, s.strip, edge, base - 0.4], -1.8, 0.2, m.shell, [], 0.6);
       const teal = k.paint(TEAL, { roughness: 0.4 });
-      sign(k, p.logo, p.v, teal);
+      sign(k, 'side', p.logo, p.v, teal);
       ports(k, 'side', 'u', p.v, [['jack', p.jack], ['c', p.c], ['usbY', p.usb[0]], ['usbY', p.usb[1]]], 0.2, true);
       k.plate('side', [p.power - 7.1, p.v - 7.1, p.power + 7.1, p.v + 7.1], 0.2, 0.7, teal, [], 1.6);
       k.plate('side', [p.power - 6.4, p.v - 6.4, p.power + 6.4, p.v + 6.4], 0.7, 1.2, m.trim, [], 1.2);
