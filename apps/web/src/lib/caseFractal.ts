@@ -398,6 +398,47 @@ function screwBox(k: CaseKit, [w0, h0, w1, h1]: Rect, deep = 14) {
 }
 /** The thumbscrews of the power supply's frame, which with the panels' own make up the published depth behind the back plate. */
 const frameScrews = (k: CaseKit, h: number, w: [number, number]) => w.forEach((q) => thumb(k, 'back', k.W - q, h, k.rx - 1));
+/** The Meshify 3's front: a chamfered frame round folded fine mesh, on a base with two feet; the fan wall behind it stands `wall` from the back. */
+function m3Front(k: CaseKit, o: CaseOptions, wall: number) {
+  const { W, D, H, m } = k;
+  // The same design on both sizes: 229 x 507 mm, and 245 x 515 mm for the XL.
+  const h = H - 507;
+  const cut = (n: number): [number, number][] => [[28 + n, n], [W - 28 - n, n], [W - n, 28 + n], [W - n, 440 + h], [W - 26 - n, 478 + h - n], [26 + n, 478 + h - n], [n, 440 + h], [n, 28 + n]];
+  const [a, b, c, d] = [20, 12, W - 19, 465 + h];
+  const face: [number, number][] = [[a + 14, b], [c - 14, b], [c, b + 34], [c, d - 26], [c - 24, d], [a + 24, d], [a, d - 26], [a, b + 34]];
+  k.plate('front', cut(0), -48, -3, m.shell, [{ pts: cut(8) }]);
+  k.plate('front', cut(3), -10, -2, m.dark, [{ pts: face.map(([u, v]) => [u + (u < W / 2 ? -1 : 1), v + (v < 230 ? -1 : 1)] as [number, number]) }]);
+  k.plate('front', cut(1), -3, 0, m.shell, [{ pts: cut(5) }]);
+  // Large, shallow folds.
+  const v = ([[a, b, 0], [c, b, 0], [a, d, 0], [c, d, 0], [a, 195, 3], [c, 60, -2], [c, 178, 3], [a, 95, -3], [66, 150, 4], [190, 95, 4], [150, 200, -3], [62, 262, -3], [c, 290, -2], [120, 330, 4], [a, 330, 2], [186, 385, 4], [66, 400, -2], [115, 60, 4]] as [number, number, number][]).map(([x, y, z]): [number, number, number] => [x === c ? x : x === a ? x : (x * W) / 229, y === d ? y : (y * H) / 507, z]);
+  const t = [[0, 1, 17], [0, 17, 7], [1, 5, 17], [17, 5, 9], [7, 17, 8], [17, 9, 8], [7, 8, 4], [5, 6, 9], [8, 9, 10], [9, 6, 10], [4, 8, 11], [8, 10, 11], [4, 11, 14], [11, 10, 13], [10, 6, 12], [10, 12, 13], [14, 11, 16], [11, 13, 16], [13, 12, 15], [13, 15, 16], [12, 3, 15], [14, 16, 2], [16, 15, 3], [16, 3, 2]];
+  k.facets('front', t.map((q) => q.map((i): [number, number, number] => [v[i]![0], v[i]![1], -8 + v[i]![2]])), { k: 'hex', p: 2.6, open: 0.36 }, face, o.white ? m.shell : m.trim);
+  mark(k, 'front', 42, 411 + h, 27, -2.2, m.dark);
+  // The base: two feet with a wide gap between them.
+  k.plate('front', [[0, 462 + h], [26, 478 + h], [W - 26, 478 + h], [W, 462 + h], [W, H - 3], [W - 40, H - 3], [W - 56, H - 18], [56, H - 18], [40, H - 3], [0, H - 3]], -46, -1, m.shell);
+  k.plate('front', [6, 30, W - 6, 470 + h], wall - D, wall + 2 - D, m.inner, [{ r: [36, 36, W - 36, 462 + h], rad: 8 }]);
+}
+/** Its roof, open mesh from x0 to x1 and the bar with the ports in front; the ports are given from the middle: jack, USB, button, USB, USB-C. */
+function m3Top(k: CaseKit, x0: number, x1: number, at: number, p: [number, number, number, number, number]) {
+  const { W, D, m } = k;
+  // A roof peaked like a tray turned over: flat mesh, its long sides sloping 25 mm down, and a smooth bar in front.
+  const r: Rect = [x0, 26, x1, W - 26];
+  k.mesh('top', r, -0.4, { k: 'round', p: 3, open: 0.5 });
+  for (const g of [0, 1]) {
+    const e = (d: number, w: number, h: number): [number, number, number] => [d, h, g ? w : W - w];
+    k.quad([e(x1, 26, 0.4), e(D - 3, 26, 0.4), e(D - 3, 0.5, 24), e(x1, 0.5, 24)], m.shell);
+    k.facets(g ? 'side' : 'far', [g ? [[x0, 24, -0.4], [x1, 24, -0.4], [x1, 0.4, -26], [x0, 0.4, -26]] : [[D - x1, 24, -0.4], [D - x0, 24, -0.4], [D - x0, 0.4, -26], [D - x1, 0.4, -26]]], { k: 'round', p: 3, open: 0.5 }, g ? corners([x0, 0, x1, 25]) : corners([D - x1, 0, D - x0, 25]));
+  }
+  k.plate('top', [x1, 26, D - 3, W - 26], -2, 0, m.shell);
+  k.plate('back', [[0, 25], [26, 0.6], [W - 26, 0.6], [W, 25]], -1.5, 0, m.shell);
+  for (const v of [40, W - 44]) k.box('top', [x0 + 6, v, x1 - 4, v + 4], -24, -22, m.inner);
+  const c = W / 2;
+  ports(k, 'top', 'v', at, [['jack', c + p[0]], ['usb', c + p[1]], ['usb', c + p[3]], ['c', c + p[4]]]);
+  k.disc('top', at, c + p[2], 10, 0, 1, m.trim);
+  k.ring('top', at, c + p[2], 9.4, 0.6, 1, m.logo);
+  k.plate('top', [x0 - 6, W / 2 - 11, x0 + 4, W / 2 + 11], -16, -3, m.dark, [], 2);
+}
+
 /** The recessed plate's raised edge on the back. */
 const recess = (k: CaseKit, r: Rect) => frame(k, 'back', onBack(k.W, r), 2, 0, 1.4, k.m.shell);
 
@@ -430,6 +471,68 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
     mesh: [14, 12, 196, 423], plate: [13, 362, 76, 382], topMesh: [30, 28, 195, 370],
   }),
 
+  'meshify-3-xl': {
+    front1: 508,
+    trayEnd: 336,
+    back: {
+      slots: 7,
+      slotW: 98,
+      from: 27,
+      vent: SLOTS,
+      ventPts: [[99, 83], [228, 83], [228, 378], [203, 378], [203, 228], [99, 228]],
+      covers: { k: 'bars', p: 7.4, open: 0.56 },
+    },
+    tray: {},
+    shroud: { top: [{ r: [30, 90, 205, 220], p: { k: 'diag', p: 9, open: 0.5 }, rad: 2 }], side: [] },
+    front: (k, _L, o) => m3Front(k, o, 484),
+    top: (k) => m3Top(k, 0, 492, 530, [47, 26, 0, -26, -47]),
+    bottom(k) {
+      const { W, D, H, m } = k;
+      floorPlate(k, 0, 520);
+      const h = H - k.floor;
+      for (const [d0, d1, back] of [[0, 63, 1], [D - 76, D - 48, 0]] as const)
+        for (const v of [0, W - 46]) {
+          k.taper('bottom', [d0, v, d1, v + 46], [d0 + (back ? 3 : 14), v + (v ? 12 : 0), d1 - (back ? 34 : 0), v + (v ? 46 : 34)], 0, h - 3, m.shell);
+          k.box('bottom', [d0 + (back ? 6 : 16), v + (v ? 16 : 6), d1 - (back ? 37 : 3), v + (v ? 40 : 30)], h - 3, h, m.rubber);
+        }
+    },
+    sides(k) {
+      const { D, m } = k;
+      sideFrame(k, 508, [16, 42, 506, 455], 6, 25);
+      glassPanel(k, 'side', [0, 28, 546, 468], -4, 0, [16, 18, 48, 28]);
+      // Steel with a band of mesh beside the side fans.
+      const band: Rect = [D - 481, 30, D - 328, 466];
+      k.plate('far', [D - 546, 28, D, 468], -2, 0, m.shell, [{ r: band }]);
+      k.mesh('far', band, -1, FINE);
+      for (const f of ['side', 'far'] as const) k.box(f, f === 'side' ? [0, 469, D - 46, 489] : [46, 469, D, 489], -2, 0, m.shell);
+    },
+    inside(k) {
+      const { W, m } = k;
+      // The plate for the side fans, level with the tray, and what hides its cables.
+      const fans = [109, 249, 389];
+      k.plate('tray', [336, 41, 484, 461], -3, -1.5, m.inner, fans.map((v) => ({ c: [409.5, v] as [number, number], rad: 67 })));
+      for (const v of fans) for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) k.disc('tray', 409.5 + a * 62.25, v + b * 62.25, 3, -1.5, 0, m.dark);
+      // Smooth covers over the cable openings, the lower one with the mark.
+      for (const [d0, h0, h1] of [[254, 85, 239.5], [248, 242, 390.6]] as const) {
+        k.plate('tray', [d0, h0, 290, h1], 0, 20, m.shell, [], 3);
+        k.quad([[290, h0 + 3, k.trayZ + 20], [316, h0 + 3, k.trayZ + 3], [316, h1 - 3, k.trayZ + 3], [290, h1 - 3, k.trayZ + 20]], m.shell, true);
+      }
+      // The hatch over the upper one, for the processor's power cable.
+      k.plate('tray', [254, 49, 313, 83], 0, 3, m.inner, [{ r: [269, 65, 293, 76], rad: 2 }], 6);
+      mark(k, 'tray', 273, 358, 17, 20, k.paint(k.shade(-0.25)));
+      // In front of the power supply the shroud slopes down to a low shelf.
+      const z1 = W - 5;
+      k.quad([[282, 397, k.trayZ], [282, 397, z1], [338, 417, z1], [338, 417, k.trayZ]], m.shell, true);
+      k.plate('top', [338, k.trayZ, 484, z1], -418.5, -417, m.shell);
+      k.plate('side', [[282, 397], [295, 399], [330, 414], [345, 417], [506, 417], [506, k.floor - 3], [282, k.floor - 3]], -6.5, -5, m.shell);
+      shroudName(k, 18, 71, 407, 424);
+      recess(k, [11, 74, 232, 395]);
+      // The cover over the slots' screws.
+      k.taper('back', [153, 235, 190, 384], [155, 237, 176, 382], 0, 11, m.shell);
+      for (const u of [18, W - 18]) thumb(k, 'back', u, 443, 8);
+      for (const v of [89, 235, 481]) k.box('back', [W - 25, v - 5, W - 13, v + 5], 0, 2.4, m.rubber);
+    },
+  },
   'meshify-3': {
     front1: 340 + 19 - 2,
     back: {
@@ -442,43 +545,8 @@ export const FRACTAL: Record<Extract<CaseLookId, `define-7${string}` | `meshify-
     },
     tray: {},
     shroud: { top: [{ r: [30, 90, 180, 205], p: { k: 'diag', p: 9, open: 0.5 }, rad: 2 }], side: [] },
-    front(k, _L, o) {
-      const { W, D, H, m } = k;
-      const cut = (n: number): [number, number][] => [[28 + n, n], [W - 28 - n, n], [W - n, 28 + n], [W - n, 440], [W - 26 - n, 478 - n], [26 + n, 478 - n], [n, 440], [n, 28 + n]];
-      const [a, b, c, d] = [20, 12, 210, 465];
-      const face: [number, number][] = [[a + 14, b], [c - 14, b], [c, b + 34], [c, d - 26], [c - 24, d], [a + 24, d], [a, d - 26], [a, b + 34]];
-      k.plate('front', cut(0), -48, -3, m.shell, [{ pts: cut(8) }]);
-      k.plate('front', cut(3), -10, -2, m.dark, [{ pts: face.map(([u, v]) => [u + (u < W / 2 ? -1 : 1), v + (v < 230 ? -1 : 1)] as [number, number]) }]);
-      k.plate('front', cut(1), -3, 0, m.shell, [{ pts: cut(5) }]);
-      // Large, shallow folds.
-      const v: [number, number, number][] = [[a, b, 0], [c, b, 0], [a, d, 0], [c, d, 0], [a, 195, 3], [c, 60, -2], [c, 178, 3], [a, 95, -3], [66, 150, 4], [190, 95, 4], [150, 200, -3], [62, 262, -3], [c, 290, -2], [120, 330, 4], [a, 330, 2], [186, 385, 4], [66, 400, -2], [115, 60, 4]];
-      const t = [[0, 1, 17], [0, 17, 7], [1, 5, 17], [17, 5, 9], [7, 17, 8], [17, 9, 8], [7, 8, 4], [5, 6, 9], [8, 9, 10], [9, 6, 10], [4, 8, 11], [8, 10, 11], [4, 11, 14], [11, 10, 13], [10, 6, 12], [10, 12, 13], [14, 11, 16], [11, 13, 16], [13, 12, 15], [13, 15, 16], [12, 3, 15], [14, 16, 2], [16, 15, 3], [16, 3, 2]];
-      k.facets('front', t.map((q) => q.map((i): [number, number, number] => [v[i]![0], v[i]![1], -8 + v[i]![2]])), { k: 'hex', p: 2.6, open: 0.36 }, face, o.white ? m.shell : m.trim);
-      mark(k, 'front', 42, 411, 27, -2.2, m.dark);
-      // The base: two feet with a wide gap between them.
-      k.plate('front', [[0, 462], [26, 478], [W - 26, 478], [W, 462], [W, H - 3], [W - 40, H - 3], [W - 56, 489], [56, 489], [40, H - 3], [0, H - 3]], -46, -1, m.shell);
-      k.plate('front', [6, 30, W - 6, 470], 366 + 19 - D, 368 + 19 - D, m.inner, [{ r: [36, 36, W - 36, 462], rad: 8 }]);
-    },
-    top(k) {
-      const { W, D, m } = k;
-      // A roof peaked like a tray turned over: flat mesh, its long sides sloping 25 mm down, and a smooth bar in front.
-      const [x0, x1] = [19, 362 + 19];
-      const r: Rect = [x0, 26, x1, W - 26];
-      k.mesh('top', r, -0.4, { k: 'round', p: 3, open: 0.5 });
-      for (const g of [0, 1]) {
-        const e = (d: number, w: number, h: number): [number, number, number] => [d, h, g ? w : W - w];
-        k.quad([e(x1, 26, 0.4), e(D - 3, 26, 0.4), e(D - 3, 0.5, 24), e(x1, 0.5, 24)], m.shell);
-        k.facets(g ? 'side' : 'far', [g ? [[x0, 24, -0.4], [x1, 24, -0.4], [x1, 0.4, -26], [x0, 0.4, -26]] : [[D - x1, 24, -0.4], [D - x0, 24, -0.4], [D - x0, 0.4, -26], [D - x1, 0.4, -26]]], { k: 'round', p: 3, open: 0.5 }, g ? corners([x0, 0, x1, 25]) : corners([D - x1, 0, D - x0, 25]));
-      }
-      k.plate('top', [x1, 26, D - 3, W - 26], -2, 0, m.shell);
-      k.plate('back', [[0, 25], [26, 0.6], [W - 26, 0.6], [W, 25]], -1.5, 0, m.shell);
-      for (const v of [40, W - 44]) k.box('top', [x0 + 6, v, x1 - 4, v + 4], -24, -22, m.inner);
-      const at = 394 + 19;
-      ports(k, 'top', 'v', at, [['jack', W - 75], ['usb', W - 95], ['usb', W - 150], ['c', W - 172]]);
-      k.disc('top', at, W - 123, 10, 0, 1, m.trim);
-      k.ring('top', at, W - 123, 9.4, 0.6, 1, m.logo);
-      k.plate('top', [x0 - 6, W / 2 - 11, x0 + 4, W / 2 + 11], -16, -3, m.dark, [], 2);
-    },
+    front: (k, _L, o) => m3Front(k, o, 366 + 19),
+    top: (k) => m3Top(k, 19, 362 + 19, 394 + 19, [39.5, 19.5, -8.5, -35.5, -57.5]),
     bottom(k) {
       const { W, D, H, m } = k;
       floorPlate(k, 0, 368);

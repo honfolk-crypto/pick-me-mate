@@ -47914,5 +47914,373 @@
     "ref": "SilverStone product photos (straight-on front measured at about 0.9 mm per pixel) and the APH Networks review"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-meshify-3-xl-rgb",
+  "name": "Meshify 3 XL RGB Black",
+  "brand": "Fractal Design",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-MES3X-04",
+  "makerUrl": "https://www.fractal-design.com/products/cases/meshify-series/meshify-3-xl/meshify-3-xl-black-rgb-tg-light-tint/",
+  "specs": {
+   "D": 567,
+   "W": 245,
+   "H": 515,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 512,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 230,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 6,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 484,
+     "y": 41,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "140": [
+       41,
+       180,
+       320
+      ],
+      "120": [
+       55,
+       193,
+       330
+      ]
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 25,
+     "y": 27,
+     "w": 440,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 140
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 339.5,
+     "y": 39,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "140": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 85,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × Momentum 14 RGB (front)",
+   "notes": [
+    "The front also takes 2 × 180 mm fans.",
+    "CPU cooler clearance is 180 mm with the glass panel and 182 mm with a solid one.",
+    "With a side radiator and fans thicker than 55 mm, the graphics card can be up to 332 mm.",
+    "Fractal lists 575 mm deep; 567 mm in the manual, without the parts that stick out."
+   ],
+   "src": [
+    "Fractal Design product page and manual",
+    "https://www.fractal-design.com/products/cases/meshify-series/meshify-3-xl/meshify-3-xl-black-rgb-tg-light-tint/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos and manual"
+   },
+   "tz": 38,
+   "ft": 25,
+   "sh": 396,
+   "sx": 282
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-meshify-3-xl-rgb-white",
+  "name": "Meshify 3 XL RGB White",
+  "brand": "Fractal Design",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-MES3X-06",
+  "makerUrl": "https://www.fractal-design.com/products/cases/meshify-series/meshify-3-xl/meshify-3-xl-white-rgb-tg-clear-tint/",
+  "specs": {
+   "D": 567,
+   "W": 245,
+   "H": 515,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 512,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 230,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 6,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 484,
+     "y": 41,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "140": [
+       41,
+       180,
+       320
+      ],
+      "120": [
+       55,
+       193,
+       330
+      ]
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 25,
+     "y": 27,
+     "w": 440,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 140
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 339.5,
+     "y": 39,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "140": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 85,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × Momentum 14 RGB (front)",
+   "notes": [
+    "The front also takes 2 × 180 mm fans.",
+    "CPU cooler clearance is 180 mm with the glass panel and 182 mm with a solid one.",
+    "With a side radiator and fans thicker than 55 mm, the graphics card can be up to 332 mm.",
+    "Fractal lists 575 mm deep; 567 mm in the manual, without the parts that stick out."
+   ],
+   "src": [
+    "Fractal Design product page and manual",
+    "https://www.fractal-design.com/products/cases/meshify-series/meshify-3-xl/meshify-3-xl-black-rgb-tg-light-tint/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos and manual"
+   },
+   "tz": 38,
+   "ft": 25,
+   "sh": 396,
+   "sx": 282
+  }
  }
 ]

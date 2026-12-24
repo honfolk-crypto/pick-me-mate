@@ -8,7 +8,7 @@ export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow'
   | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x'
   | 'o11-evo-xl' | 'o11-evo-rgb' | 'o11-air-mini'
   | 'c5' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'pb501' | 'pb501-dx' | 'gt502'
-  | 'define-7' | 'define-7-compact' | 'define-7-xl' | 'meshify-2' | 'meshify-2-compact' | 'meshify-3'
+  | 'define-7' | 'define-7-compact' | 'define-7-xl' | 'meshify-2' | 'meshify-2-compact' | 'meshify-3' | 'meshify-3-xl'
   | 'pop-air' | 'pop-mini-air' | 'pop-xl-air' | 'pop-2-air' | 'pop-2-vision' | 'epoch'
   | 'g400a' | 'nv7' | 'evolv-x2' | 'light-base-600' | 'y40' | '6500x' | 'td500-mesh' | 'lancool-205' | 'air-903' | 'king-95' | 'king-65' | 'sky-two' | 'air-100' | 'c8'
   | 'o11-vision' | 'o11-mini-v2' | 'v100' | 'v100-mini' | 'sup-01'
@@ -59,6 +59,7 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-fractal-design-meshify-2': 'meshify-2',
   'case-fractal-design-meshify-2-compact': 'meshify-2-compact',
   'case-fractal-design-meshify-3-rgb': 'meshify-3',
+  'case-fractal-design-meshify-3-xl-rgb': 'meshify-3-xl',
   'case-fractal-pop-air-rgb': 'pop-air',
   'case-fractal-design-pop-mini-air-rgb': 'pop-mini-air',
   'case-fractal-design-pop-xl-air-rgb': 'pop-xl-air',

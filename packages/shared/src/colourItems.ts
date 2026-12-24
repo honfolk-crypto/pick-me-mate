@@ -117,6 +117,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-deepcool-cc560-v2': { c: ['Black', 'White'] },
   'case-corsair-3500x-argb': { c: ['Black', 'White'] },
   'case-fractal-design-meshify-3-rgb': { c: ['Black', 'White'] },
+  'case-fractal-design-meshify-3-xl-rgb': { c: ['Black', 'White'] },
   'case-montech-air-100-argb': { c: ['Black', 'White'] },
   'case-be-quiet-pure-base-501-airflow': { c: ['Black', 'White'] },
   'case-phanteks-xt-pro': { c: ['Black', 'White'] },
