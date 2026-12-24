@@ -239,6 +239,7 @@ A perforated top has a dust filter drawn under it (`dustFilter` in `scene3d.ts`)
   below the top fans or radiator.
 - On the Define 7 and Meshify 2 the three front fan places are drawn 15 to 25 mm higher than they look in the photos, so all
   three fit above the floor. Roof fans on the Fractal cases sit towards the glass, clear of the board.
+- White cases come with white fans in the 3D view where a maker's or reviewer's photo shows them (`look.fans`). Left black because the photos show black ones: Corsair 3000D, 4000D and 7000D, Fractal North, North XL and Torrent, HYTE Y40 and Y60, NR200P, DeepCool CC360, CC560 V2 and CH510, Focus 2. No photo found, so also left black: Montech King 95 Pro, Sky Two and Air 100, Phanteks G360A and XT Pro, Fractal Meshify 2, Define 7, Ridge and Torrent Compact, Thermaltake Towers, NCORE 100 AIR, Prime AP201, SUP-01.
 - The Pop 2 Air's rear fan is drawn 6 mm lower on its slots than in Fractal's pictures, so a thick radiator clears it.
 - The XT Pro uses the XT Pro Ultra's look and the H5 Flow RGB the H5 Flow's: their makers use the same body for both.
 - White cases with rubber cable grommets have white ones, as photos of the Montech cases show. On the white TD500 Mesh and C8 that is a guess.

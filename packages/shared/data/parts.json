@@ -352,7 +352,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 12,
    "sh": 364,
@@ -719,7 +720,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 14,
    "sh": 350,
@@ -3529,7 +3531,8 @@
     ],
     "tp": "mesh",
     "cn": "pano",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 24,
    "tz": 100
@@ -3673,7 +3676,8 @@
     [
      "front",
      3,
-     140
+     140,
+     "rgb"
     ],
     [
      "rear",
@@ -3845,7 +3849,8 @@
     [
      "front",
      3,
-     140
+     140,
+     "rgb"
     ],
     [
      "rear",
@@ -3872,7 +3877,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 23,
    "tz": 25,
@@ -4004,7 +4010,8 @@
     [
      "front",
      2,
-     140
+     140,
+     "rgb"
     ],
     [
      "bottom",
@@ -4173,7 +4180,8 @@
     [
      "front",
      2,
-     140
+     140,
+     "rgb"
     ],
     [
      "bottom",
@@ -4211,7 +4219,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 12,
    "tz": 14
@@ -4758,7 +4767,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 32,
    "sh": 374,
@@ -4899,12 +4909,14 @@
     [
      "front",
      3,
-     140
+     140,
+     "rgb"
     ],
     [
      "rear",
      1,
-     140
+     140,
+     "rgb"
     ]
    ],
    "sv": 0,
@@ -5077,12 +5089,14 @@
     [
      "front",
      3,
-     140
+     140,
+     "rgb"
     ],
     [
      "rear",
      1,
-     140
+     140,
+     "rgb"
     ]
    ],
    "sv": 0,
@@ -5115,7 +5129,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 25,
    "sh": 372,
@@ -5282,12 +5297,14 @@
     [
      "front",
      3,
-     140
+     140,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -5475,12 +5492,14 @@
     [
      "front",
      3,
-     140
+     140,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -5502,7 +5521,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 19,
    "tz": 26,
@@ -6620,7 +6640,8 @@
     ],
     "tp": "mesh",
     "cn": "pano",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 26,
    "tz": 125
@@ -8230,12 +8251,14 @@
     [
      "sidepanel",
      2,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -8391,12 +8414,14 @@
     [
      "sidepanel",
      2,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -8419,7 +8444,8 @@
     ],
     "tp": "mesh",
     "cn": "pano",
-    "ref": "maker product page photos; the XR Wood version has a mesh and wood front instead"
+    "ref": "maker product page photos; the XR Wood version has a mesh and wood front instead",
+    "fans": "White"
    },
    "tz": 27,
    "ft": 15,
@@ -8792,7 +8818,8 @@
     ],
     "tp": "mesh",
     "ref": "Tom's Hardware hands-on: mesh front, wood trim round front and top",
-    "trim": 1
+    "trim": 1,
+    "fans": "White"
    },
    "ft": 14,
    "sh": 380,
@@ -9640,17 +9667,20 @@
     [
      "side",
      2,
-     140
+     140,
+     "rgb"
     ],
     [
      "bottom",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -9676,7 +9706,11 @@
     "ref": "TechPowerUp review: curved front glass; sold in black, white and red"
    },
    "ft": 14,
-   "tz": 99
+   "tz": 99,
+   "rs": [
+    "side",
+    "bottom"
+   ]
   }
  },
  {
@@ -9814,17 +9848,20 @@
     [
      "side",
      2,
-     140
+     140,
+     "rgb"
     ],
     [
      "bottom",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -9850,7 +9887,11 @@
     "ref": "TechPowerUp review: curved front glass; sold in black, white and red"
    },
    "ft": 14,
-   "tz": 99
+   "tz": 99,
+   "rs": [
+    "side",
+    "bottom"
+   ]
   }
  },
  {
@@ -9988,17 +10029,20 @@
     [
      "side",
      2,
-     140
+     140,
+     "rgb"
     ],
     [
      "bottom",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -10024,7 +10068,11 @@
     "ref": "TechPowerUp review: curved front glass; sold in black, white and red"
    },
    "ft": 14,
-   "tz": 99
+   "tz": 99,
+   "rs": [
+    "side",
+    "bottom"
+   ]
   }
  },
  {
@@ -10381,7 +10429,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 8,
    "tz": 37,
@@ -11190,17 +11239,20 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "bottom",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "rs": [
@@ -11371,17 +11423,20 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "bottom",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "rs": [
@@ -11410,7 +11465,8 @@
     ],
     "tp": "mesh",
     "cn": "pano",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 17,
    "tz": 99
@@ -11709,7 +11765,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "tz": 23,
    "ft": 17,
@@ -12475,7 +12532,8 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -12626,7 +12684,8 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -12660,7 +12719,8 @@
     ],
     "tp": "mesh",
     "cn": "pano",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 26,
    "sh": 377,
@@ -12970,7 +13030,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "tz": 34,
    "ft": 27,
@@ -13087,12 +13148,14 @@
     [
      "front",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -13232,12 +13295,14 @@
     [
      "front",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -13562,7 +13627,8 @@
      "solid"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "tz": 28,
    "ft": 14,
@@ -14038,17 +14104,20 @@
     [
      "side",
      2,
-     120
+     120,
+     "rgb"
     ],
     [
      "bottom",
      1,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -14085,7 +14154,11 @@
    },
    "tz": 21,
    "sh": 375,
-   "ft": 15
+   "ft": 15,
+   "rs": [
+    "side",
+    "bottom"
+   ]
   }
  },
  {
@@ -14211,17 +14284,20 @@
     [
      "side",
      2,
-     120
+     120,
+     "rgb"
     ],
     [
      "bottom",
      1,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -14258,7 +14334,11 @@
    },
    "tz": 21,
    "sh": 375,
-   "ft": 15
+   "ft": 15,
+   "rs": [
+    "side",
+    "bottom"
+   ]
   }
  },
  {
@@ -14863,7 +14943,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "tz": 14,
    "ft": 17,
@@ -15006,12 +15087,14 @@
     [
      "front",
      3,
-     140
+     140,
+     "rgb"
     ],
     [
      "rear",
      1,
-     140
+     140,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -15187,12 +15270,14 @@
     [
      "front",
      3,
-     140
+     140,
+     "rgb"
     ],
     [
      "rear",
      1,
-     140
+     140,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -15226,7 +15311,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 32,
    "tz": 27,
@@ -15524,7 +15610,8 @@
      "solid"
     ],
     "tp": "mesh",
-    "ref": "Club386 review: flat mesh front, glass or solid steel side"
+    "ref": "Club386 review: flat mesh front, glass or solid steel side",
+    "fans": "White"
    },
    "tz": 18,
    "ft": 19,
@@ -15872,7 +15959,8 @@
     ],
     "tp": "mesh",
     "cn": "pano",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "tz": 102,
    "ft": 24,
@@ -17619,7 +17707,8 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos",
-    "led": "edges"
+    "led": "edges",
+    "fans": "White"
    },
    "tz": 28,
    "ft": 14,
@@ -20087,7 +20176,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "Lian Li product page: 4 mm glass front and side"
+    "ref": "Lian Li product page: 4 mm glass front and side",
+    "fans": "White"
    },
    "tz": 29,
    "ft": 15,
@@ -20233,7 +20323,8 @@
     [
      "front",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
@@ -20416,7 +20507,8 @@
     [
      "front",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
@@ -20454,7 +20546,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 14,
    "sh": 350,
@@ -20902,12 +20995,14 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -21069,12 +21164,14 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -43575,7 +43672,8 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
@@ -43743,7 +43841,8 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
@@ -43773,7 +43872,8 @@
     ],
     "tp": "glass",
     "cn": "pano",
-    "ref": "maker product page photos; glass front, side and top"
+    "ref": "maker product page photos; glass front, side and top",
+    "fans": "White"
    },
    "tz": 103,
    "ft": 31
@@ -44507,7 +44607,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 22,
    "sh": 405,
@@ -44859,7 +44960,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 21,
    "tz": 94
@@ -45521,7 +45623,8 @@
     ],
     "tp": "mesh",
     "cn": "pano",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "tz": 29,
    "ft": 20,
@@ -46530,7 +46633,8 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos",
-    "led": "base"
+    "led": "base",
+    "fans": "White"
    },
    "ft": 19,
    "tz": 101
@@ -47168,7 +47272,8 @@
     ],
     "tp": "mesh",
     "cn": "pano",
-    "ref": "HWCooling review: glass front and side, perforated top"
+    "ref": "HWCooling review: glass front and side, perforated top",
+    "fans": "White"
    },
    "tz": 95,
    "ft": 20
@@ -47512,7 +47617,8 @@
     ],
     "tp": "mesh",
     "cn": "pano",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 14,
    "tz": 100
@@ -47853,7 +47959,8 @@
     ],
     "tp": "mesh",
     "cn": "pano",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "tz": 103,
    "ft": 31
@@ -48145,7 +48252,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "ft": 17,
    "tz": 17,
@@ -48457,7 +48565,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos"
+    "ref": "maker product page photos",
+    "fans": "White"
    },
    "tz": 23,
    "ft": 17,
@@ -50157,7 +50266,8 @@
     [
      "front",
      3,
-     140
+     140,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -50341,7 +50451,8 @@
     [
      "front",
      3,
-     140
+     140,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -50368,7 +50479,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "maker product page photos and manual"
+    "ref": "maker product page photos and manual",
+    "fans": "White"
    },
    "tz": 38,
    "ft": 25,
@@ -59540,7 +59652,8 @@
     ],
     "tp": "mesh",
     "cn": "pano",
-    "ref": "maker manual and review photos"
+    "ref": "maker manual and review photos",
+    "fans": "White"
    },
    "ft": 16,
    "tz": 104,
@@ -59923,7 +60036,8 @@
      "glass"
     ],
     "tp": "glass",
-    "ref": "maker manual and review photos"
+    "ref": "maker manual and review photos",
+    "fans": "White"
    },
    "ft": 38,
    "tz": 111,
@@ -71272,7 +71386,8 @@
      "mesh"
     ],
     "tp": "mesh",
-    "ref": "maker's straight-on pictures and review photos"
+    "ref": "maker's straight-on pictures and review photos",
+    "fans": "White"
    },
    "tz": 23,
    "ft": 16,
@@ -72558,7 +72673,8 @@
       "White",
       "#eceef0"
      ]
-    ]
+    ],
+    "fans": "White"
    },
    "rs": [
     "side"
@@ -73162,7 +73278,8 @@
       "White",
       "#eceef0"
      ]
-    ]
+    ],
+    "fans": "White"
    }
   }
  },
@@ -73240,9 +73357,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 83,
+     "x": 63,
      "y": 8,
-     "w": 240,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -73260,12 +73377,7 @@
       "140": 2
      },
      "cz": 125.1,
-     "cz140": 115.1,
-     "own": {
-      "140": {
-       "x": 63
-      }
-     }
+     "cz140": 115.1
     },
     {
      "id": "rear",
@@ -73427,9 +73539,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 83,
+     "x": 63,
      "y": 8,
-     "w": 240,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -73447,12 +73559,7 @@
       "140": 2
      },
      "cz": 125.1,
-     "cz140": 115.1,
-     "own": {
-      "140": {
-       "x": 63
-      }
-     }
+     "cz140": 115.1
     },
     {
      "id": "rear",
@@ -73615,9 +73722,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 83,
+     "x": 63,
      "y": 8,
-     "w": 240,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -73635,12 +73742,7 @@
       "140": 2
      },
      "cz": 125.1,
-     "cz140": 115.1,
-     "own": {
-      "140": {
-       "x": 63
-      }
-     }
+     "cz140": 115.1
     },
     {
      "id": "rear",
@@ -73804,9 +73906,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 83,
+     "x": 63,
      "y": 8,
-     "w": 240,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -73824,12 +73926,7 @@
       "140": 2
      },
      "cz": 125.1,
-     "cz140": 115.1,
-     "own": {
-      "140": {
-       "x": 63
-      }
-     }
+     "cz140": 115.1
     },
     {
      "id": "rear",
@@ -73914,7 +74011,8 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "drawings in the maker's manual and its straight-on pictures"
+    "ref": "drawings in the maker's manual and its straight-on pictures",
+    "fans": "White"
    }
   }
  },
@@ -74002,12 +74100,6 @@
      "opts": {
       "120": 3,
       "140": 2
-     },
-     "at": {
-      "140": [
-       74,
-       214
-      ]
      },
      "cz": 156,
      "cz140": 146
@@ -74150,12 +74242,6 @@
      "opts": {
       "120": 3,
       "140": 2
-     },
-     "at": {
-      "140": [
-       74,
-       214
-      ]
      },
      "cz": 156,
      "cz140": 146
@@ -74355,12 +74441,6 @@
       "120": 2,
       "140": 2
      },
-     "at": {
-      "120": [
-       181,
-       54
-      ]
-     },
      "rad": [],
      "cz": 141
     }
@@ -74555,12 +74635,6 @@
      "opts": {
       "120": 2,
       "140": 2
-     },
-     "at": {
-      "120": [
-       181,
-       54
-      ]
      },
      "rad": [],
      "cz": 141
@@ -76199,18 +76273,6 @@
       "140": 3
      },
      "cz": 145,
-     "at": {
-      "120": [
-       16,
-       136,
-       256
-      ],
-      "140": [
-       16,
-       156,
-       296
-      ]
-     },
      "cz140": 134
     },
     {
@@ -76358,18 +76420,6 @@
       "140": 3
      },
      "cz": 145,
-     "at": {
-      "120": [
-       16,
-       136,
-       256
-      ],
-      "140": [
-       16,
-       156,
-       296
-      ]
-     },
      "cz140": 134
     },
     {
@@ -77096,17 +77146,6 @@
       "120": 3,
       "140": 2
      },
-     "at": {
-      "120": [
-       24,
-       144,
-       264
-      ],
-      "140": [
-       64,
-       204
-      ]
-     },
      "cz": 151,
      "cz140": 142
     },
@@ -77275,17 +77314,6 @@
      "opts": {
       "120": 3,
       "140": 2
-     },
-     "at": {
-      "120": [
-       24,
-       144,
-       264
-      ],
-      "140": [
-       64,
-       204
-      ]
      },
      "cz": 151,
      "cz140": 142
@@ -77462,9 +77490,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 44,
+     "x": 18,
      "y": 25.5,
-     "w": 360,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -77482,18 +77510,6 @@
      "opts": {
       "120": 3,
       "140": 3
-     },
-     "at": {
-      "120": [
-       44,
-       164,
-       284
-      ],
-      "140": [
-       18,
-       158,
-       298
-      ]
      },
      "cz": 147,
      "cz140": 147
@@ -77630,9 +77646,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 44,
+     "x": 18,
      "y": 25.5,
-     "w": 360,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -77650,18 +77666,6 @@
      "opts": {
       "120": 3,
       "140": 3
-     },
-     "at": {
-      "120": [
-       44,
-       164,
-       284
-      ],
-      "140": [
-       18,
-       158,
-       298
-      ]
      },
      "cz": 147,
      "cz140": 147
@@ -77825,18 +77829,6 @@
      "opts": {
       "120": 3,
       "140": 3
-     },
-     "at": {
-      "120": [
-       95,
-       215,
-       335
-      ],
-      "140": [
-       65,
-       205,
-       345
-      ]
      },
      "cz": 155,
      "cz140": 155
@@ -78015,18 +78007,6 @@
      "opts": {
       "120": 3,
       "140": 3
-     },
-     "at": {
-      "120": [
-       95,
-       215,
-       335
-      ],
-      "140": [
-       65,
-       205,
-       345
-      ]
      },
      "cz": 155,
      "cz140": 155
@@ -78218,12 +78198,6 @@
       "120": 3,
       "140": 2
      },
-     "at": {
-      "140": [
-       82,
-       222
-      ]
-     },
      "cz": 133
     },
     {
@@ -78406,12 +78380,6 @@
       "120": 3,
       "140": 2
      },
-     "at": {
-      "140": [
-       82,
-       222
-      ]
-     },
      "cz": 133
     },
     {
@@ -78477,7 +78445,7 @@
    ],
    "src": [
     "Antec product page",
-    "https://www.antec.com/product/case/p20c-white"
+    "https://www.antec.com/product/case/p20c"
    ],
    "look": {
     "col": [
@@ -78594,12 +78562,6 @@
      "opts": {
       "120": 3,
       "140": 2
-     },
-     "at": {
-      "140": [
-       82,
-       222
-      ]
      },
      "cz": 133
     },
@@ -78784,12 +78746,6 @@
       "120": 3,
       "140": 2
      },
-     "at": {
-      "140": [
-       82,
-       222
-      ]
-     },
      "cz": 133
     },
     {
@@ -78960,12 +78916,6 @@
      "opts": {
       "120": 3,
       "140": 2
-     },
-     "at": {
-      "140": [
-       75,
-       215
-      ]
      },
      "cz": 145
     },
@@ -79147,12 +79097,6 @@
       "120": 3,
       "140": 2
      },
-     "at": {
-      "140": [
-       75,
-       215
-      ]
-     },
      "cz": 145
     },
     {
@@ -79324,12 +79268,6 @@
       "120": 3,
       "140": 2
      },
-     "at": {
-      "140": [
-       62,
-       202
-      ]
-     },
      "cz": 143
     },
     {
@@ -79499,12 +79437,6 @@
       "120": 3,
       "140": 2
      },
-     "at": {
-      "140": [
-       62,
-       202
-      ]
-     },
      "cz": 143
     },
     {
@@ -79669,9 +79601,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 48,
+     "x": 36,
      "y": 41,
-     "w": 360,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -79689,13 +79621,6 @@
      "opts": {
       "120": 3,
       "140": 3
-     },
-     "at": {
-      "140": [
-       36,
-       176,
-       316
-      ]
      },
      "cz": 200
     },
@@ -79866,9 +79791,9 @@
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 48,
+     "x": 36,
      "y": 41,
-     "w": 360,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -79886,13 +79811,6 @@
      "opts": {
       "120": 3,
       "140": 3
-     },
-     "at": {
-      "140": [
-       36,
-       176,
-       316
-      ]
      },
      "cz": 200
     },
@@ -80082,12 +80000,6 @@
       "120": 3,
       "140": 2
      },
-     "at": {
-      "140": [
-       70,
-       210
-      ]
-     },
      "cz": 150
     },
     {
@@ -80266,12 +80178,6 @@
       "120": 3,
       "140": 2
      },
-     "at": {
-      "140": [
-       70,
-       210
-      ]
-     },
      "cz": 150
     },
     {
@@ -80442,12 +80348,6 @@
      "opts": {
       "120": 3,
       "140": 2
-     },
-     "at": {
-      "140": [
-       70,
-       212
-      ]
      },
      "cz": 153
     },
@@ -80624,12 +80524,6 @@
      "opts": {
       "120": 3,
       "140": 2
-     },
-     "at": {
-      "140": [
-       70,
-       212
-      ]
      },
      "cz": 153
     },
