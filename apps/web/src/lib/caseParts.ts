@@ -3,8 +3,10 @@
  * opening, expansion slots, fan vent and power supply opening, the motherboard tray with cable holes, the power supply
  * shroud, feet, front ports and glass panels.
  */
+import { boardHoles } from './boardHoles';
+import type { TrayDetails, TrayOpening } from './caseDetails';
 import type { MoboPort } from './moboLayout';
-import { SLOT1_MM, SLOT_PITCH_MM } from '@pcbuilder/shared';
+import { SLOT1_MM, SLOT_PITCH_MM, type FormFactor } from '@pcbuilder/shared';
 import type * as THREE from 'three';
 import type { CaseKit, Face, FaceId, Hole, Pattern, Rect } from './caseKit';
 
@@ -14,6 +16,8 @@ export interface CaseLayout {
   bd: { x: number; y: number };
   /** Face of the motherboard, from the far side panel. */
   boardZ: number;
+  /** Board sizes the case takes, and the size its standoffs are set for: the board in it, or the largest it takes. */
+  boards: { takes: FormFactor[]; set: FormFactor };
   /** Rear fan: centre height, centre depth (from the far side panel) and the largest size it takes. */
   rear: { y: number; z: number; size: number } | null;
   /** Rear opening of the power supply [z0, y0, z1, y1], when its end faces the back. */
@@ -72,10 +76,11 @@ export interface BackSpec {
 export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   const { W, m } = k;
   const holes: Hole[] = [];
-  const slotV = (i: number) => L.bd.y + SLOT1_MM + i * SLOT_PITCH_MM - 1;
+  // A card's bracket sits 6 mm lower than the middle of its slot: so do the covers in ten of Lian Li's CAD files (4.5 to 7 mm).
+  const slotV = (i: number) => L.bd.y + SLOT1_MM + i * SLOT_PITCH_MM + 6;
   // Rear I/O opening: 158.75 x 44.45 mm (ATX), ending just above the first slot. The two must not touch: a plate with
   // overlapping holes is drawn with neither.
-  const ioEnd = slotV(0) - 12.5;
+  const ioEnd = slotV(0) - 13;
   const io: Rect = [L.boardZ - 3, ioEnd - 158.75, L.boardZ + 41.5, ioEnd];
   holes.push({ r: io });
   const z0 = L.boardZ + 2;
@@ -297,8 +302,11 @@ export function glassPanel(k: CaseKit, f: FaceId, r: Rect, d0: number, d1: numbe
 }
 
 export interface TraySpec {
-  /** Cable holes in the tray [x0, y0, x1, y1], with a rubber grommet or bare. */
-  holes: { r: Rect; rad?: number; grommet?: 1 }[];
+  /**
+   * Cable holes in the tray [x0, y0, x1, y1], with a rubber grommet or bare. Cases whose tray has been measured have
+   * theirs in caseDetails.ts instead (`open`).
+   */
+  holes?: { r: Rect; rad?: number; grommet?: 1 }[];
   /** A vertical cover in front of the cable holes: [x0, x1], how far it stands off the tray, and its colour. */
   bar?: { x: [number, number]; y: [number, number]; d: number; m: 'shell' | 'dark' | 'inner' };
   /** A raised cover plate with rubber grommets in it, standing d off the tray. */
@@ -312,14 +320,15 @@ export interface TraySpec {
   /** Perforated areas of the tray. */
   areas?: { r: Rect; p: Pattern }[];
 }
-export function tray(k: CaseKit, L: CaseLayout, s: TraySpec) {
+export function tray(k: CaseKit, L: CaseLayout, s: TraySpec, more: TrayDetails = {}, white = false) {
   const { m } = k;
   const y1 = s.bottom ?? k.floor - 3;
   const inside = ({ r }: { r: Rect }) => r[0] > 5 && r[2] < L.trayEnd - 2 && r[1] > 5 && r[3] < y1 - 2;
-  const hs = s.holes.filter(inside);
+  const hs = (s.holes ?? []).filter(inside);
   const as = (s.areas ?? []).filter(inside);
+  const cuts = [...(more.open ?? []).map((o) => (o.rim ? shrink(o, o.rim) : o)), ...(more.cuts ?? [])];
   const [x0, c] = [k.rx + 3, s.cut ?? 0];
-  k.plate('tray', c ? [[x0 + c, 3], [L.trayEnd, 3], [L.trayEnd, y1], [x0 + c, y1], [x0, y1 - c], [x0, 3 + c]] : [x0, 3, L.trayEnd, y1], -2, 0, m.inner, [...hs.map((h) => ({ r: h.r, rad: h.rad ?? 4 })), ...as.map((a) => ({ r: a.r, rad: 3 }))]);
+  k.plate('tray', c ? [[x0 + c, 3], [L.trayEnd, 3], [L.trayEnd, y1], [x0 + c, y1], [x0, y1 - c], [x0, 3 + c]] : [x0, 3, L.trayEnd, y1], -2, 0, m.inner, [...hs.map((h) => ({ r: h.r, rad: h.rad ?? 4 })), ...as.map((a) => ({ r: a.r, rad: 3 })), ...cuts]);
   for (const a of as) k.mesh('tray', a.r, -1, a.p, [], 3, m.inner);
   for (const h of hs) {
     if (!h.grommet) continue;
@@ -338,6 +347,160 @@ export function tray(k: CaseKit, L: CaseLayout, s: TraySpec) {
   }
   for (const r of s.marks ?? []) frame(k, 'tray', inset(r, 1), 1, 0, 0.8, m.inner);
   if (s.bar) k.box('tray', [s.bar.x[0], s.bar.y[0], s.bar.x[1], s.bar.y[1]], 0, s.bar.d, m[s.bar.m]);
+  for (const o of more.open ?? []) if (o.rim) sleeve(k, o, o.rim, o.slit ?? 'grid', white && !!o.white);
+  standoffs(k, L, [...hs, ...as], more.open ?? [], y1);
+  trayDetails(k, more);
+}
+
+/** The standoffs a board is screwed to, and the bare threaded holes for the other board sizes the case takes. */
+function standoffs(k: CaseKit, L: CaseLayout, holes: { r: Rect }[], open: Hole[], y1: number) {
+  const { m } = k;
+  const spots = (ff: FormFactor) => boardHoles(ff).map(([x, y]): [number, number] => [L.bd.x + x, L.bd.y + y]);
+  const solid = ([x, y]: [number, number]) => x < L.trayEnd - 4 && y < y1 - 4 && !holes.some(({ r: [a, b, c, d] }) => x > a - 3 && x < c + 3 && y > b - 3 && y < d + 3) && !open.some((h) => within(h, x, y));
+  const set = spots(L.boards.set).filter(solid);
+  for (const [x, y] of set) {
+    // A 6-32 brass standoff: a hexagon 6 mm across, its thread open at the top.
+    k.hex('tray', x, y, 3.2, 0, 6, m.brass);
+    k.disc('tray', x, y, 1.6, 6, 6.1, m.dark);
+  }
+  const seen = [...set];
+  for (const [x, y] of L.boards.takes.flatMap(spots).filter(solid)) {
+    if (seen.some(([a, b]) => Math.hypot(a - x, b - y) < 1)) continue;
+    seen.push([x, y]);
+    tap(k, x, y);
+  }
+}
+
+/** A threaded hole in a small raised collar. */
+function tap(k: CaseKit, x: number, y: number) {
+  k.disc('tray', x, y, 2.5, 0, 0.5, k.m.inner);
+  k.disc('tray', x, y, 1.5, 0.5, 0.6, k.m.dark);
+}
+
+/** Tie bridges, hooks, screws and holes, measured case by case (caseDetails.ts). */
+function trayDetails(k: CaseKit, s: TrayDetails) {
+  const { m } = k;
+  /** A strap of steel over a slot each side of it, its ends bent down into the tray. */
+  const tie = (x: number, y: number, len: number, up: boolean) => {
+    const r = (a: number, b: number, c: number, d: number): Rect => (up ? [x + b, y + a, x + d, y + c] : [x + a, y + b, x + c, y + d]);
+    const [h, w] = [len / 2, Math.min(2.6, len / 5)];
+    k.plate('tray', r(-h, -w - 2.2, h, w + 2.2), 0, 0.12, m.dark, [], 1);
+    k.box('tray', r(-h, -w, h, w), 1.6, 2.6, m.inner);
+    for (const e of [-1, 1]) k.box('tray', r(e < 0 ? -h : h - 1.6, -w, e < 0 ? -h + 1.6 : h, w), 0, 1.6, m.inner);
+  };
+  for (const [x, y, l] of s.tiesU ?? []) tie(x, y, l, false);
+  for (const [x, y, l] of s.tiesV ?? []) tie(x, y, l, true);
+  for (const [x, y] of s.hooks ?? []) {
+    k.plate('tray', [x - 6.5, y - 4, x + 6.5, y + 4], 0, 0.12, m.dark, [], 3);
+    k.box('tray', [x - 5, y - 4, x + 5, y - 2.8], 0, 3.4, m.inner);
+    k.plate('tray', [x - 5, y - 4, x + 5, y + 3], 2.4, 3.4, m.inner, [], 2.5);
+  }
+  const head = (x: number, y: number, r: number, d: number, mt: THREE.Material) => {
+    k.disc('tray', x, y, r, d, d + 1.4, mt, r * 0.82);
+    k.box('tray', [x - r * 0.5, y - 0.4, x + r * 0.5, y + 0.4], d + 1.4, d + 1.45, m.dark);
+    k.box('tray', [x - 0.4, y - r * 0.5, x + 0.4, y + r * 0.5], d + 1.4, d + 1.45, m.dark);
+  };
+  for (const [x, y] of s.screws ?? []) {
+    k.ring('tray', x, y, 4.4, 0.5, 0, m.inner);
+    head(x, y, 3, 0, m.metal);
+  }
+  for (const [x, y] of s.wells ?? []) {
+    k.ring('tray', x, y, 12, 0.7, 0, m.inner);
+    k.disc('tray', x, y, 5, 0, 3.4, m.dark, 4.6);
+    head(x, y, 3, 3.4, m.metal);
+  }
+  for (const [x, y] of s.taps ?? []) tap(k, x, y);
+  for (const [x, y, r] of s.holes ?? []) k.disc('tray', x, y, r, 0, 0.12, m.dark);
+  for (const [x, y] of s.keys ?? []) {
+    k.disc('tray', x, y, 5.6, 0, 0.12, m.dark);
+    k.plate('tray', [x - 11, y - 2, x, y + 2], 0, 0.12, m.dark, [], 2);
+  }
+  if (s.press?.length) {
+    const edge = k.paint(k.shade(-0.3));
+    for (const r of s.press) {
+      if (isRect(r)) k.plate('tray', r, 0, 0.3, edge, [{ r: inset(r, 0.7), rad: 3 }], 3.5);
+      else k.plate('tray', r, 0, 0.3, edge, [{ pts: insetPts(r, 0.7) }]);
+    }
+  }
+  for (const [t, x, y, h] of s.etch ?? []) k.text('tray', t, x, y, h, 0.15, { color: k.shade(-0.35), weight: 500 });
+}
+
+/** Whether a point lies in a cut-out. */
+export function within(h: Hole, x: number, y: number): boolean {
+  if ('r' in h) return x > h.r[0] && x < h.r[2] && y > h.r[1] && y < h.r[3];
+  if ('c' in h) return Math.hypot(x - h.c[0], y - h.c[1]) < h.rad;
+  return h.pts.reduce((n, [ax, ay], i) => {
+    const [bx, by] = h.pts[(i + 1) % h.pts.length]!;
+    return ay > y !== by > y && x < ax + ((y - ay) * (bx - ax)) / (by - ay) ? !n : n;
+  }, false);
+}
+
+/** A cut-out made n mm smaller all round. */
+const shrink = (h: Hole, n: number): Hole => ('r' in h ? { r: inset(h.r, n), rad: 3 } : 'c' in h ? { c: h.c, rad: h.rad - n } : { pts: insetPts(h.pts, n) });
+
+/** A rubber grommet filling a cut-out: its rim, and the flaps inside with their slits. */
+function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening['slit']>, white: boolean) {
+  if ('c' in h) return;
+  const { m } = k;
+  const rubber = white ? k.paint(k.shade(-0.07), { roughness: 0.9 }) : m.rubber;
+  const line = white ? k.paint('#5b5f66', { roughness: 0.9 }) : m.dark;
+  const inner = shrink(h, rim);
+  const out = 'r' in h ? h.r : h.pts;
+  k.plate('tray', out, 0, 1.6, rubber, [inner], 9);
+  k.plate('tray', 'r' in inner ? inner.r : (inner as { pts: [number, number][] }).pts, -0.6, 0.6, rubber, [], 3);
+  const [a, b, c, d] = 'r' in inner ? inner.r : bounds((inner as { pts: [number, number][] }).pts);
+  const up = d - b > c - a;
+  /** A slit from one point to another, given along the grommet and across it. */
+  const cutAt = (u0: number, w0: number, u1: number, w1: number) => {
+    const [x0, y0, x1, y1] = up ? [w0, u0, w1, u1] : [u0, w0, u1, w1];
+    const l = Math.hypot(x1 - x0, y1 - y0) || 1;
+    const [nx, ny] = [(-(y1 - y0) / l) * 0.45, ((x1 - x0) / l) * 0.45];
+    k.plate('tray', [[x0 + nx, y0 + ny], [x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]], 0.6, 0.75, line);
+  };
+  const [u0, u1, w0, w1] = up ? [b, d, a, c] : [a, c, b, d];
+  const mid = (w0 + w1) / 2;
+  const n = Math.max(2, Math.round((u1 - u0) / (slit === 'cross' ? 28 : slit === 'slant' ? 20 : 14)));
+  const at = (i: number) => u0 + ((u1 - u0) * i) / n;
+  if (slit === 'zigzag') {
+    const amp = (w1 - w0) / 4;
+    for (let i = 0; i < n; i++) {
+      const s = i % 2 ? 1 : -1;
+      cutAt(at(i), mid + s * amp, at(i + 1), mid - s * amp);
+      cutAt(at(i + 1), mid - s * amp, at(i + 1), s > 0 ? w0 : w1);
+    }
+  } else if (slit === 'slant') {
+    for (let i = 1; i < n; i++) cutAt(at(i) + 5, w0 + 1, at(i) - 5, w1 - 1);
+  } else if (slit === 'cross') {
+    // Stars: a slit down the middle, and two more across it in each half.
+    cutAt(u0 + 2, mid, u1 - 2, mid);
+    for (let i = 0; i < n; i++) (cutAt(at(i) + 5, w0 + 1, at(i + 1) - 5, w1 - 1), cutAt(at(i) + 5, w1 - 1, at(i + 1) - 5, w0 + 1));
+  } else {
+    cutAt(u0 + 4, mid, u1 - 4, mid);
+    for (let i = 1; i < n; i++) cutAt(at(i), w0 + 1, at(i), w1 - 1);
+  }
+}
+
+const bounds = (pts: [number, number][]): Rect => {
+  const [x, y] = [pts.map((q) => q[0]), pts.map((q) => q[1])];
+  return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)];
+};
+
+const isRect = (r: Rect | [number, number][]): r is Rect => typeof r[0] === 'number';
+
+/** An outline moved n mm inwards, each side by the same amount. */
+function insetPts(pts: [number, number][], n: number): [number, number][] {
+  const turn = Math.sign(pts.reduce((a, [x, y], i) => a + x * pts[(i + 1) % pts.length]![1] - pts[(i + 1) % pts.length]![0] * y, 0));
+  const sides = pts.map(([ax, ay], i) => {
+    const [bx, by] = pts[(i + 1) % pts.length]!;
+    const l = Math.hypot(bx - ax, by - ay);
+    const [nx, ny] = [(-(by - ay) / l) * turn, ((bx - ax) / l) * turn];
+    return { nx, ny, c: nx * ax + ny * ay + n };
+  });
+  return sides.map((b, i) => {
+    const a = sides[(i + sides.length - 1) % sides.length]!;
+    const det = a.nx * b.ny - a.ny * b.nx;
+    return [(a.c * b.ny - b.c * a.ny) / det, (a.nx * b.c - b.nx * a.c) / det];
+  });
 }
 
 /** An upright rubber grommet: a raised rim, flaps cut down the middle and across every 14 mm. */

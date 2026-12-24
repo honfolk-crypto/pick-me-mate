@@ -88,6 +88,42 @@ not in this repository or on the site.
 | `montech-xr` | Montech XR | Maker's pictures on Micro Center's page; KitGuru and Tom's Hardware reviews of the XR Wood (same frame) for the inside | The white one (from the white XR Wood), published size, about 4 mm either way elsewhere |
 | `g360a` | Phanteks Eclipse G360A | Basic Tutorials, Tom's Hardware and Overclocking.com reviews | Size of the opening behind the CPU, heights of the front fans, which button does what |
 
+## Motherboard tray: standoffs, screws, tie points
+
+`boardHoles.ts` has the motherboard's screw holes from Intel's
+[microATX interface specification 1.2](https://xdevs.com/doc/_PC_HW/Form_factors/matxspe1.2.pdf) (figures 2 and 3, which also
+show the ATX holes). Every case, with or without its own look, gets brass standoffs there for the board in it (or the
+largest it takes), bare threaded holes for the other sizes it takes, and screws in the board once one is fitted. A
+standoff that would fall in one of the tray's openings is left out.
+
+`caseDetails.ts` adds the small things: tie bridges, hooks, screws in their dimples, thumbscrew wells, threaded holes,
+keyholes, pressed outlines and the smaller cut-outs. They are read off Lian Li's CAD files (within about 1 mm) for the
+Lancool 207, Lancool III, Lancool 217, A3-mATX, O11 Vision Compact, O11 Dynamic EVO, EVO RGB, EVO XL, O11 Vision, O11
+Dynamic Mini V2, SUP01 and Vector V100R.
+
+37 more cases have these details, and all their cable openings and grommets (`open`), from the maker's square-on photo of
+the open case (a review's photo for the 6500X, Air 100, King 65 Pro, AIR 903 MAX and Sky Two). The screw points of the
+motherboard can be seen in the photo and their distances are standard, so each photo is scaled and placed by them. They lie
+on the tray, like everything measured here, so the camera's perspective cancels out. The screw points then fit within
+0.6 mm on most, and within about 1 mm on the Pure Base 501, FRAME 4000D, Air 100, NV7, O11 Air Mini, Sky Two and AIR 903
+MAX. The 6500X photo is dark and taken from slightly above: up to 2.3 mm. This replaced openings read straight off the
+photo, which were up to 15 mm out.
+
+**Still without these small details** (their large holes are measured less exactly): Lancool 216, 4000D Airflow, H5, H6, H7
+and H9 Flow, North, Y40, Y60, Y70, NR200P, AP201, King 95, XR, G360A, CH510, CH560, CH780, CC560 V2, Pop 2 Air, GT502, View
+270, Light Base 600, TD500 Mesh and Vector V100 Mini.
+
+- The board's place (`bd`) in nine of the Lian Li cases was worked out again from the CAD's standoffs, by up to 6 mm. Notes made
+  earlier took the first screw row as 10 mm under the board's edge; it is 6.35 mm.
+- The shroud's top (`sh`) on the Pure Base 501, 501 DX, Meshify 2 and Meshify 3 moved down by 4 to 20 mm: the photos show it
+  just under the board, and it was drawn through the lowest screw points.
+- Expansion slot covers sit 6 mm below the middle of their slot, the average of ten of those CAD files (4.5 to 7 mm).
+- Letters pressed into the tray are drawn in the site's own font, and the letters beside each screw point are left out.
+- Hidden behind something in the photo, so left out or guessed: holes behind the C5's bottom fans, and the 2500X's lower left
+  corner behind a caption.
+- Guesses: the standoffs' brass colour and hexagon size, how far hooks and tie bridges stand off the tray (the CAD
+  pictures are flat), and which board size's standoffs a case ships with.
+
 ## Cases without a look of their own
 
 `caseInside.ts` gives every other case (and cases added from photos) an inside from its catalogue sizes: a tray with cable

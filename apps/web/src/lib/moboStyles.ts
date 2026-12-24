@@ -14,6 +14,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { FormFactor } from '@pcbuilder/shared';
 
+import { boardHoles } from './boardHoles';
 import { MOBO_LOOKS, type CoverPattern, type MoboLook, type MoboLookId, type SlotSize } from './moboLookList';
 
 export interface MoboRegistry {
@@ -330,15 +331,12 @@ export function styledMobo(c: MoboInput, reg: MoboRegistry): MoboModel {
     pcb.position.set(w / 2, -h / 2, -1);
     pcb.receiveShadow = true;
     group.add(pcb);
-    // Mounting holes: plated rings with the case's standoff screws in them. Positions are the usual ATX ones.
-    const xs = itx ? [6.4, w - 6.4] : [6.4, Math.min(w - 6.4, 163), w - 6.4];
-    const ys = itx ? [10, h - 22] : c.ff === 'mATX' ? [10, 0.52 * h, h - 10] : [10, 0.54 * h, h - 10];
-    for (const x of xs)
-      for (const y of ys) {
-        if (x === w - 6.4 && !itx && y === ys[1]) continue;
-        cyl(x, y, 4, 0, 0.2, M.gold, 16);
-        cyl(x, y, 2.8, 0, 1.6, M.steel, 12);
-      }
+    // Mounting holes: plated rings round the holes the case's screws go through.
+    for (const [x, y] of boardHoles(c.ff)) {
+      if (x > w - 4 || y > h - 4) continue;
+      cyl(x, y, 4, 0, 0.2, M.gold, 16);
+      cyl(x, y, 1.9, 0.2, 0.25, M.plug, 12);
+    }
   }
 
   const sx = c.socket.x;
