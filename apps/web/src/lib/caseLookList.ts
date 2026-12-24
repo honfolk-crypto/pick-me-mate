@@ -12,7 +12,7 @@ export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow'
   | 'pop-air' | 'pop-mini-air' | 'pop-xl-air' | 'pop-2-air' | 'pop-2-vision' | 'epoch'
   | 'g400a' | 'nv7' | 'evolv-x2' | 'light-base-600' | 'y40' | '6500x' | 'td500-mesh' | 'lancool-205' | 'air-903' | 'king-95' | 'king-65' | 'sky-two' | 'air-100' | 'c8'
   | 'o11-vision' | 'o11-mini-v2' | 'v100' | 'v100-mini' | 'sup-01'
-  | 'ch160' | 'ch160-mesh' | 'ch160-plus' | 'cg580' | 'cg580-mesh' | 'cc560-v2' | 'ch510' | 'ch560' | 'ch780' | 'montech-xr' | 'g360a';
+  | 'ch160' | 'ch160-mesh' | 'ch160-plus' | 'cg530' | 'cg580' | 'cg580-mesh' | 'cc560-v2' | 'ch510' | 'ch560' | 'ch780' | 'montech-xr' | 'g360a';
 
 /** Catalogue slug of each look's first colour; its other colours share the look. */
 const SLUGS: Record<string, CaseLookId> = {
@@ -115,6 +115,7 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-deepcool-ch510': 'ch510',
   'case-deepcool-ch560': 'ch560',
   'case-deepcool-ch780': 'ch780',
+  'case-deepcool-cg530-4f': 'cg530',
   'case-deepcool-cg580-4f-v2': 'cg580',
   'case-deepcool-cg580-mesh-2f': 'cg580-mesh',
   'case-deepcool-ch160': 'ch160',

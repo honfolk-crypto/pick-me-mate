@@ -72787,5 +72787,377 @@
     ]
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-cg530-4f",
+  "name": "CG530 4F Black",
+  "brand": "DeepCool",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "R-CG530-BKADA4-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CG530-Panoramic-Tempered-Glass-Panels-Dual-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19604.shtml",
+  "specs": {
+   "D": 440,
+   "W": 285,
+   "H": 399,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "top rear, behind the motherboard tray",
+    "y": 78.6,
+    "z": 54
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 18.2,
+    "y": 62.7
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 302.8,
+     "y": 18.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "own": {
+      "140": {
+       "x": 283
+      }
+     },
+     "tray": 1,
+     "on": 56
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 208.9,
+     "cz140": 198.9
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.3,
+     "y": 62.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 215.3
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 45.5,
+     "y": 353,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 200.2
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "rx": 15.3,
+   "tz": 101.3,
+   "ft": 19,
+   "inc": "4 × 120 mm ARGB PWM (three at the side, with reversed blades, and one at the rear)",
+   "notes": [
+    "Takes rear-connector ATX and mATX motherboards.",
+    "A 3.5 inch or 2.5 inch drive can stand on the floor in place of the front fan there."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CG530-Panoramic-Tempered-Glass-Panels-Dual-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19604.shtml"
+   ],
+   "look": {
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "drawings in the maker's manual and its straight-on pictures",
+    "col": [
+     [
+      "Black",
+      "#1c1d20"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-cg530-4f-white",
+  "name": "CG530 4F White",
+  "brand": "DeepCool",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "R-CG530-WHADA4-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CG530-WH-Panoramic-Tempered-Glass-Panels-Dual-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19605.shtml",
+  "specs": {
+   "D": 440,
+   "W": 285,
+   "H": 399,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "top rear, behind the motherboard tray",
+    "y": 78.6,
+    "z": 54
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 18.2,
+    "y": 62.7
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 302.8,
+     "y": 18.4,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "own": {
+      "140": {
+       "x": 283
+      }
+     },
+     "tray": 1,
+     "on": 56
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 208.9,
+     "cz140": 198.9
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.3,
+     "y": 62.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 215.3
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 45.5,
+     "y": 353,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 200.2
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "rx": 15.3,
+   "tz": 101.3,
+   "ft": 19,
+   "inc": "4 × 120 mm ARGB PWM (three at the side, with reversed blades, and one at the rear)",
+   "notes": [
+    "Takes rear-connector ATX and mATX motherboards.",
+    "A 3.5 inch or 2.5 inch drive can stand on the floor in place of the front fan there."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CG530-Panoramic-Tempered-Glass-Panels-Dual-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19604.shtml"
+   ],
+   "look": {
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "drawings in the maker's manual and its straight-on pictures",
+    "col": [
+     [
+      "White",
+      "#eceef0"
+     ]
+    ]
+   }
+  }
  }
 ]
