@@ -20,6 +20,7 @@ import { C7_TRAY } from './caseC7';
 import { A21_TRAY } from './caseA21';
 import { GT302_TRAY } from './caseGt302';
 import { HYPERION_TRAY } from './caseHyperion';
+import { PANO130_TRAY } from './casePano';
 import { P20C_TRAY } from './caseP20c';
 import { AP202_TRAY } from './caseAp202';
 import { AP303_TRAY } from './caseAp303';
@@ -221,6 +222,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   a21: A21_TRAY,
   gt302: GT302_TRAY,
   hyperion: HYPERION_TRAY,
+  pano130: PANO130_TRAY,
   p20c: P20C_TRAY,
   p20ce: P20C_TRAY,
   ap202: AP202_TRAY,

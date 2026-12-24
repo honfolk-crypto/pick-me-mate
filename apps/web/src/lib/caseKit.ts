@@ -23,11 +23,15 @@ export type FaceId = 'front' | 'back' | 'side' | 'far' | 'top' | 'bottom' | 'tra
 export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: number } | { pts: [number, number][] };
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
-  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'level' | 'pill' | 'brick' | 'y' | 'y-up' | 'half';
+  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'level' | 'pill' | 'brick' | 'y' | 'y-up' | 'half' | 'truss';
   /** Spacing across, and down where it differs. */
   p: number;
   q?: number;
   open?: number;
+  /**
+   * 'truss' (MSI's Panos): slanting bars with triangles between them, `p` by `q` a repeat: two rows of triangles and one bar
+   * ('v'), or two columns ('u'). With `n: 1` only the bars, to lay over the rest a little higher.
+   */
   /** 'cut': how many long slots a repeat holds, side by side ('u', running down) or one under the other ('v', running across). */
   n?: number;
   side?: 'u' | 'v';
@@ -50,11 +54,11 @@ export interface CaseRegistry {
 const patternCache = new Map<string, HTMLCanvasElement>();
 /** One repeat of a perforation as an alpha map: white metal, black holes. */
 function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n: number; side: 'u' | 'v'; lean: 1 | -1 }): HTMLCanvasElement {
-  const key = `${k}:${ratio.toFixed(2)}:${open}${k === 'cut' ? Object.values(slots).join() : k === 'half' ? slots.lean : ''}`;
+  const key = `${k}:${ratio.toFixed(2)}:${open}${k === 'cut' ? Object.values(slots).join() : k === 'half' ? slots.lean : k === 'truss' ? Object.values(slots).join() : ''}`;
   const hit = patternCache.get(key);
   if (hit) return hit;
   const c = document.createElement('canvas');
-  const fine = k === 'weave' || k === 'cut' || k === 'y-up';
+  const fine = k === 'truss' || k === 'weave' || k === 'cut' || k === 'y-up';
   const w = fine ? 256 : 64;
   const h = Math.max(16, Math.min(fine ? 512 : 256, 2 ** Math.round(Math.log2(w * ratio))));
   c.width = w;
@@ -85,6 +89,18 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
   } else if (k === 'square') {
     const s = Math.sqrt(open);
     g.fillRect((w * (1 - s)) / 2, (h * (1 - s)) / 2, w * s, h * s);
+  } else if (k === 'truss') {
+    // Drawn for rows with the bars rising to the right; turned and mirrored for the others.
+    g.fillRect(0, 0, w, h);
+    if (slots.side === 'u') g.transform(0, h / w, w / h, 0, 0, 0);
+    if (slots.lean > 0) (g.translate(w, 0), g.scale(-1, 1));
+    g.strokeStyle = '#fff';
+    const run = (list: [number, number, number, number][], wide: number) => {
+      g.lineWidth = wide * Math.min(w, h);
+      for (const [a, b, c, d] of list) for (const dx of [-1, 0, 1]) (g.beginPath(), g.moveTo((a + dx) * w, b * h), g.lineTo((c + dx) * w, d * h), g.stroke());
+    };
+    run([[-0.2, 1.2, 1.2, -0.2]], 0.24);
+    if (slots.n !== 1) run([[0, 0, 1, 0], [0, 0.5, 1, 0.5], [0, 1, 1, 1], [0, 0, 0.5, 0.5], [0.5, 0.5, 1, 1]], 0.15);
   } else if (k === 'half') {
     // Antec's: a square cut in two by a diagonal.
     const s = Math.sqrt(open);
