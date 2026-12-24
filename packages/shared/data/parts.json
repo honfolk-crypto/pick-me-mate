@@ -70042,5 +70042,417 @@
    "sx": 284,
    "tz": 45
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-7000d-airflow",
+  "name": "7000D AIRFLOW Black",
+  "brand": "Corsair",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011218-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011218-ww/7000d-airflow-full-tower-atx-pc-case-black-cc-9011218-ww",
+  "specs": {
+   "D": 550,
+   "W": 248,
+   "H": 600,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 450,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 225,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 38.3,
+    "y": 118
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 491,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360,
+      420,
+      480
+     ],
+     "opts": {
+      "120": 4,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       48,
+       168,
+       288,
+       408
+      ],
+      "140": [
+       98,
+       238,
+       378
+      ]
+     },
+     "cz": 124
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 58,
+     "y": 36,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 140
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 13,
+     "y": 109.4,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       119.4
+      ],
+      "140": [
+       109.4
+      ]
+     },
+     "cz": 164.7
+    },
+    {
+     "id": "sidepanel",
+     "label": "Side (behind the motherboard tray)",
+     "ax": "fv",
+     "x": 366.7,
+     "y": 62,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360,
+      480
+     ],
+     "opts": {
+      "120": 4
+     },
+     "back": 1
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × AirGuide 140 mm (two at the front, one at the rear)",
+   "notes": [
+    "E-ATX boards up to 277 mm wide.",
+    "One 480 mm radiator at a time, at the front or the side.",
+    "Eight slots, and three more for a card standing upright on a riser cable (sold separately).",
+    "A radiator at the front takes the front half of the power supply's cover out."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011218-ww/7000d-airflow-full-tower-atx-pc-case-black-cc-9011218-ww"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); three upright slots"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures and review photos"
+   },
+   "tz": 38.7,
+   "ft": 22,
+   "sh": 446,
+   "sx": 488,
+   "rx": 11
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-7000d-airflow-white",
+  "name": "7000D AIRFLOW White",
+  "brand": "Corsair",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011219-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011219-ww/7000d-airflow-full-tower-atx-pc-case-white-cc-9011219-ww",
+  "specs": {
+   "D": 550,
+   "W": 248,
+   "H": 600,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 450,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 225,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 38.3,
+    "y": 118
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 491,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360,
+      420,
+      480
+     ],
+     "opts": {
+      "120": 4,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       48,
+       168,
+       288,
+       408
+      ],
+      "140": [
+       98,
+       238,
+       378
+      ]
+     },
+     "cz": 124
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 58,
+     "y": 36,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 140
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 13,
+     "y": 109.4,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       119.4
+      ],
+      "140": [
+       109.4
+      ]
+     },
+     "cz": 164.7
+    },
+    {
+     "id": "sidepanel",
+     "label": "Side (behind the motherboard tray)",
+     "ax": "fv",
+     "x": 366.7,
+     "y": 62,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360,
+      480
+     ],
+     "opts": {
+      "120": 4
+     },
+     "back": 1
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × AirGuide 140 mm (two at the front, one at the rear)",
+   "notes": [
+    "E-ATX boards up to 277 mm wide.",
+    "One 480 mm radiator at a time, at the front or the side.",
+    "Eight slots, and three more for a card standing upright on a riser cable (sold separately).",
+    "A radiator at the front takes the front half of the power supply's cover out."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011218-ww/7000d-airflow-full-tower-atx-pc-case-black-cc-9011218-ww"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); three upright slots"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures and review photos"
+   },
+   "tz": 38.7,
+   "ft": 22,
+   "sh": 446,
+   "sx": 488,
+   "rx": 11
+  }
  }
 ]

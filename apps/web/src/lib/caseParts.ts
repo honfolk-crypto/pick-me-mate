@@ -111,25 +111,30 @@ export interface BackSpec {
   outline?: [number, number][];
   /** How much higher (mm) the lower edge is on the far side, where the case's floor slopes (NV7). */
   tilt?: number;
-  /** Covers in the case's colour or black. */
-  coverMat?: 'shell' | 'dark' | 'inner';
+  /** Covers in the case's colour, black, or a colour of their own. */
+  coverMat?: 'shell' | 'dark' | 'inner' | `#${string}`;
+  /** The part round the board's ports and the slots, where it is pressed in: how deep (mm), and its outline of upright and level edges (7000D). */
+  sunk?: { d: number; pts: [number, number][] };
 }
 
 /** The back panel. */
 export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   const { W, m } = k;
   const holes: Hole[] = [];
+  /** What the ports and slots are cut in: the panel, or the part of it that is pressed in. */
+  const near: Hole[] = s.sunk ? [] : holes;
+  const f: Face = s.sunk ? k.corner([k.rx + s.sunk.d, W], [k.rx + s.sunk.d, 0]) : 'back';
   // A card's bracket sits 6 mm lower than the middle of its slot: so do the covers in ten of Lian Li's CAD files (4.5 to 7 mm).
   const slotV = (i: number) => L.bd.y + SLOT1_MM + i * SLOT_PITCH_MM + 6;
   // Rear I/O opening: 158.75 x 44.45 mm (ATX), ending just above the first slot. The two must not touch: a plate with
   // overlapping holes is drawn with neither.
   const ioEnd = slotV(0) - 13;
   const io: Rect = [L.boardZ - 3, ioEnd - 158.75, L.boardZ + 41.5, ioEnd];
-  if (!s.bare) holes.push({ r: io });
+  if (!s.bare) near.push({ r: io });
   const z0 = L.boardZ + 2;
   const z1 = Math.min(W - 14, L.boardZ + (s.slotW ?? 108) + 2);
   const block: Rect = [z0, slotV(0) - 10.5, z1, slotV(s.slots - 1) + 10.5];
-  if (s.slots) holes.push({ r: block });
+  if (s.slots) near.push({ r: block });
   if (s.vertical) holes.push({ r: vertBlock(k, L, s, z1) });
   if (L.psu) {
     holes.push({ pts: withTabs(L.psu, L.psuScrews.at) });
@@ -166,27 +171,37 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
     k.mesh('back', a.r, -0.8, a.p, [], a.rad ?? 2);
   }
   holes.push(...(s.cuts ?? []));
+  if (s.sunk) holes.push({ pts: s.sunk.pts });
   k.plate('back', s.outline ?? (s.tilt ? [[0, 0], [W, 0], [W, k.floor], [0, k.floor - s.tilt]] : [0, s.from ?? s.cut ?? 0, s.to ?? W, k.floor - (s.cut ?? 0)]), -1.5, 0, m[s.mat ?? 'shell'], holes, s.outline ? 0 : (s.rad ?? 2));
+  if (s.sunk) {
+    const { d, pts } = s.sunk;
+    const m1 = m[s.mat ?? 'shell'];
+    k.plate(f, pts, -1.5, 0, m1, near);
+    pts.forEach(([a, b], i) => {
+      const [c, e] = pts[(i + 1) % pts.length]!;
+      k.box('back', [Math.min(a, c) - 0.6, Math.min(b, e) - 0.6, Math.max(a, c) + 0.6, Math.max(b, e) + 0.6], -d - 1.5, -0.1, m1);
+    });
+  }
   // A folded lip round the I/O and slot openings.
-  if (s.slots) frame(k, 'back', block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
-  if (L.board) ioShield(k, io, L.boardZ, L.board);
+  if (s.slots) frame(k, f, block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
+  if (L.board) ioShield(k, f, io, L.boardZ, L.board);
 
-  const cover = m[s.coverMat ?? 'shell'];
+  const cover = s.coverMat?.startsWith('#') ? k.paint(s.coverMat) : m[(s.coverMat as 'shell' | undefined) ?? 'shell'];
   for (let i = 0; i < s.slots; i++) {
     const r: Rect = [z0 + 2, slotV(i) - 9.1, z1 - 2, slotV(i) + 9.1];
-    if (L.taken && !L.vertical && i >= L.taken[0] && i <= L.taken[1]) cardBracket(k, r, i === L.taken[0]);
-    else slotCover(k, r, s.covers, cover, false);
+    if (L.taken && !L.vertical && i >= L.taken[0] && i <= L.taken[1]) cardBracket(k, f, r, i === L.taken[0]);
+    else slotCover(k, f, r, s.covers, cover, false);
   }
   if (s.vertical) {
     const b = vertBlock(k, L, s, z1);
     for (let i = 0; i < s.vertical; i++) {
       if (L.vertical && i >= s.vertical - (L.taken ? L.taken[1] - L.taken[0] + 1 : 0)) continue;
-      slotCover(k, [b[0] + 1.2 + i * SLOT_PITCH_MM, b[1] + 2, b[0] + 1.2 + i * SLOT_PITCH_MM + 18.2, b[3] - 2], s.covers, cover, true);
+      slotCover(k, 'back', [b[0] + 1.2 + i * SLOT_PITCH_MM, b[1] + 2, b[0] + 1.2 + i * SLOT_PITCH_MM + 18.2, b[3] - 2], s.covers, cover, true);
     }
   }
   if (s.rotates) for (const [u, v] of [[block[0] - 4, block[1] - 6], [block[2] + 5, block[1] - 6], [block[0] - 4, block[3] + 6], [block[2] + 5, block[3] + 6]] as const) k.disc('back', u, v, 3, 0, 1.8, m.metal);
   // Screws down the slot block's outer edge.
-  for (let i = 0; i < s.slots; i++) if (z1 + 6 < W - 5) k.disc('back', z1 + 6, slotV(i), 2.8, 0, 2.4, m.metal);
+  for (let i = 0; i < s.slots; i++) if (z1 + 6 < W - 5 && !s.sunk) k.disc('back', z1 + 6, slotV(i), 2.8, 0, 2.4, m.metal);
   for (const v of s.screws ?? []) for (const u of [5.5, W - 5.5]) thumb(k, 'back', u, v, s.screwLen);
 }
 const vertBlock = (k: CaseKit, L: CaseLayout, s: BackSpec, z1: number): Rect => {
@@ -198,11 +213,11 @@ const vertBlock = (k: CaseKit, L: CaseLayout, s: BackSpec, z1: number): Rect => 
 };
 
 /** The motherboard's own shield in the I/O opening, with its ports, or a typical spread where they have not been read. */
-function ioShield(k: CaseKit, [a, b, c, d]: Rect, z: number, board: NonNullable<CaseLayout['board']>) {
+function ioShield(k: CaseKit, f: Face, [a, b, c, d]: Rect, z: number, board: NonNullable<CaseLayout['board']>) {
   const { m } = k;
   const u = (a + c) / 2;
   if (board.ports.length) {
-    k.plate('back', [a + 0.6, b + 0.6, c - 0.6, d - 0.6], -2.4, -1.7, k.paint(board.shield));
+    k.plate(f, [a + 0.6, b + 0.6, c - 0.6, d - 0.6], -2.4, -1.7, k.paint(board.shield));
     for (const p of board.ports) {
       const [w, h] = [p.z1 - p.z0, p.h];
       // Moved a little where the reading puts it over the opening's edge.
@@ -213,42 +228,42 @@ function ioShield(k: CaseKit, [a, b, c, d]: Rect, z: number, board: NonNullable<
       const inner = p.c ? k.paint(p.c) : m.rubber;
       if (/audio|jack|wifi|antenna|ps\/?2|button/i.test(p.t)) {
         const rad = Math.min(w, h) / 2;
-        k.disc('back', x, y, rad, -1.7, /wifi|antenna/i.test(p.t) ? 5 : -1.2, /wifi|antenna/i.test(p.t) ? k.paint('#b08a3c') : /button/i.test(p.t) ? inner : m.metal);
-        if (!/button/i.test(p.t)) k.disc('back', x, y, rad * 0.5, -1.2, /wifi|antenna/i.test(p.t) ? 5.1 : -1.1, inner);
+        k.disc(f, x, y, rad, -1.7, /wifi|antenna/i.test(p.t) ? 5 : -1.2, /wifi|antenna/i.test(p.t) ? k.paint('#b08a3c') : /button/i.test(p.t) ? inner : m.metal);
+        if (!/button/i.test(p.t)) k.disc(f, x, y, rad * 0.5, -1.2, /wifi|antenna/i.test(p.t) ? 5.1 : -1.1, inner);
         continue;
       }
       // A metal shell with its mouth, and the coloured tongue in it.
       const round = /usb-?c|type-?c|thunderbolt|usb4/i.test(p.t) ? Math.min(w, h) / 2 - 0.1 : 0.6;
-      k.plate('back', r, -1.7, -1.2, m.metal, [], round);
-      k.plate('back', inset(r, 0.9), -1.2, -1.1, m.rubber, [], Math.max(0.3, round - 0.9));
-      if (/usb/i.test(p.t) && round < 1) k.box('back', w > h ? [r[0] + 1.6, y - 0.4, r[2] - 1.6, y + 1.2] : [x - 0.4, r[1] + 1.6, x + 1.2, r[3] - 1.6], -1.1, -1, inner);
+      k.plate(f, r, -1.7, -1.2, m.metal, [], round);
+      k.plate(f, inset(r, 0.9), -1.2, -1.1, m.rubber, [], Math.max(0.3, round - 0.9));
+      if (/usb/i.test(p.t) && round < 1) k.box(f, w > h ? [r[0] + 1.6, y - 0.4, r[2] - 1.6, y + 1.2] : [x - 0.4, r[1] + 1.6, x + 1.2, r[3] - 1.6], -1.1, -1, inner);
     }
     return;
   }
-  k.plate('back', [a + 0.6, b + 0.6, c - 0.6, d - 0.6], -2.4, -1.7, m.dark);
-  const at = (v: number, h: number, w: number, mt: THREE.Material, du = 0) => k.box('back', [u + du - w / 2, b + v, u + du + w / 2, b + v + h], -1.7, -1.2, mt);
+  k.plate(f, [a + 0.6, b + 0.6, c - 0.6, d - 0.6], -2.4, -1.7, m.dark);
+  const at = (v: number, h: number, w: number, mt: THREE.Material, du = 0) => k.box(f, [u + du - w / 2, b + v, u + du + w / 2, b + v + h], -1.7, -1.2, mt);
   // Down the opening: video, four USB, USB and network, more USB, Wi-Fi and audio.
   at(10, 15, 5.5, m.metal, -9);
   at(30, 6.5, 14, m.metal, -7);
   for (const v of [44, 53, 68, 77, 104, 113]) (at(v, 6, 14, m.metal, -7), at(v + 1.4, 3.2, 12, v < 60 ? m.lamp : m.rubber, -7));
   at(86, 13, 15, m.metal, -7);
   at(87.5, 10, 12, m.rubber, -7);
-  for (const v of [128, 140]) for (const du of [-11, 2]) (k.disc('back', u + du, b + v, 3.6, -1.7, -1.2, m.metal), k.disc('back', u + du, b + v, 1.8, -1.2, -1.1, m.rubber));
+  for (const v of [128, 140]) for (const du of [-11, 2]) (k.disc(f, u + du, b + v, 3.6, -1.7, -1.2, m.metal), k.disc(f, u + du, b + v, 1.8, -1.2, -1.1, m.rubber));
 }
 
 /** A graphics card's bracket: display sockets on the first slot, vents on the rest. */
-function cardBracket(k: CaseKit, [a, b, c, d]: Rect, first: boolean) {
+function cardBracket(k: CaseKit, f: Face, [a, b, c, d]: Rect, first: boolean) {
   const { m } = k;
-  k.plate('back', [a, b, c, d], -1.2, -0.3, m.metal);
+  k.plate(f, [a, b, c, d], -1.2, -0.3, m.metal);
   const v = (b + d) / 2;
-  if (first) for (let i = 0; i < 4; i++) k.plate('back', [a + 14 + i * 22, v - 2.8, a + 30 + i * 22, v + 2.8], -0.3, -0.1, m.dark, [], 1);
-  else for (let u = a + 14; u < c - 14; u += 6) k.box('back', [u, v - 5, u + 3.4, v + 5], -0.3, -0.2, m.dark);
+  if (first) for (let i = 0; i < 4; i++) k.plate(f, [a + 14 + i * 22, v - 2.8, a + 30 + i * 22, v + 2.8], -0.3, -0.1, m.dark, [], 1);
+  else for (let u = a + 14; u < c - 14; u += 6) k.box(f, [u, v - 5, u + 3.4, v + 5], -0.3, -0.2, m.dark);
 }
 
-function slotCover(k: CaseKit, r: Rect, p: Pattern | null, m: THREE.Material, tall: boolean) {
+function slotCover(k: CaseKit, f: Face, r: Rect, p: Pattern | null, m: THREE.Material, tall: boolean) {
   const v = tall ? ([r[0] + 4, r[1] + 10, r[2] - 4, r[3] - 10] as Rect) : ([r[0] + 10, r[1] + 4, r[2] - 10, r[3] - 4] as Rect);
-  k.plate('back', r, -1.2, -0.2, m, p ? [{ r: v, rad: 2 }] : []);
-  if (p) k.mesh('back', v, -0.7, p, [], 2, m);
+  k.plate(f, r, -1.2, -0.2, m, p ? [{ r: v, rad: 2 }] : []);
+  if (p) k.mesh(f, v, -0.7, p, [], 2, m);
 }
 
 /** A knurled thumbscrew. */
