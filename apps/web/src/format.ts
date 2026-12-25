@@ -1,5 +1,7 @@
-import { CATEGORIES, FORM_FACTOR_LABEL, formatPrice, type CaseSpecs, type Category, type CoolSpecs, type CpuSpecs, type FanSpecs, type GpuSpecs, type MoboSpecs, type PartDto, type MonSpecs, type OsSpecs, type PsuSpecs, type RamSpecs, type StorSpecs } from '@pcbuilder/shared';
+import { caseSize, CATEGORIES, FORM_FACTOR_LABEL, formatPrice, type CaseSpecs, type Category, type CoolSpecs, type CpuSpecs, type FanSpecs, type GpuSpecs, type MoboSpecs, type PartDto, type MonSpecs, type OsSpecs, type PsuSpecs, type RamSpecs, type StorSpecs } from '@pcbuilder/shared';
 
+/** A case's real size, as shown: depth, width, height. */
+const caseDims = (c: CaseSpecs) => (({ D, W, H }) => `${D}×${W}×${H}`)(caseSize(c));
 const ffList = (a: string[]) => a.map((f) => FORM_FACTOR_LABEL[f as keyof typeof FORM_FACTOR_LABEL] ?? f).join(', ');
 
 /** Categories whose name is shown with the brand in front, because one chip is sold by many brands. */
@@ -18,7 +20,7 @@ export function specLine(p: PartDto): string {
   switch (p.category as Category) {
     case 'case': {
       const c = s as CaseSpecs;
-      return `${p.type} · ${c.D}×${c.W}×${c.H} mm · boards: ${ffList(c.ff)} · GPU ≤ ${c.gp} mm · cooler ≤ ${c.cc} mm`;
+      return `${p.type} · ${caseDims(c)} mm · boards: ${ffList(c.ff)} · GPU ≤ ${c.gp} mm · cooler ≤ ${c.cc} mm`;
     }
     case 'mobo': {
       const m = s as MoboSpecs;
@@ -273,7 +275,7 @@ const w = (v: unknown) => (v != null ? `${v} W` : null);
 export const COMPARE: Record<Category, CompareRow[]> = {
   case: [
     { label: 'Type', get: (p) => p.type },
-    { label: 'Size (D×W×H)', get: (p) => `${sp(p).D}×${sp(p).W}×${sp(p).H} mm` },
+    { label: 'Size (D×W×H)', get: (p) => `${caseDims(sp(p))} mm` },
     { label: 'Boards', get: (p) => ffList(sp(p).ff ?? []) },
     { label: 'Graphics card up to', get: (p) => mm(sp(p).gp) },
     { label: 'Graphics card mounting', get: (p) => [sp(p).noFlat ? null : 'standard', ...(sp(p).gm ?? []).map((m: { kind: string; riser: number }) => `${m.kind}${m.riser ? ' (riser included)' : ' (riser extra)'}`)].filter(Boolean).join(', ') },

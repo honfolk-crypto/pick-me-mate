@@ -160,7 +160,7 @@ export function Preview({ state, problems, onSelect, onLcd, onChooseCase, fanEdi
           <div className={`stage${state.spin ? '' : ' paused'}`}>
             <svg viewBox="0 0 580 580" aria-label="Schematic of the selected case, seen from the glass side panel" onClick={click} dangerouslySetInnerHTML={{ __html: svg }} />
           </div>
-          <p className="hint" style={{ margin: '8px 0 0' }}>Schematic drawn to scale (side panel view) from published specs, not a product photo. Click a fan to change it below. Arrows show which way the air goes.{c?.specs.inv ? ' The motherboard hangs upside down in this case; this drawing shows it the usual way up.' : ''}</p>
+          <p className="hint" style={{ margin: '8px 0 0' }}>Schematic drawn to scale (side panel view) from published specs, not a product photo. Click a fan to change it below. Arrows show which way the air goes.{c?.specs.inv ? ' The motherboard hangs upside down in this case; this drawing shows it the usual way up.' : c?.specs.stand ? ' The motherboard stands on its end in this case; this drawing shows it the usual way up.' : ''}</p>
         </>
       )}
       {c && mode !== '3d' && fanEditor}

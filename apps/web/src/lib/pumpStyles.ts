@@ -13,6 +13,7 @@
  * nothing behind the socket comes lower than 26 mm (16 mm close in), so they clear both. pumpStyles.test.ts holds
  * every look to that.
  */
+import type { PumpSide } from './tubeRoute';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { screenMm, type PumpScreen } from '@pcbuilder/shared';
@@ -48,7 +49,7 @@ export interface StyledPump {
    * Where the tubes come in (local), and how far from there the block's faces are along x and along y: the tube
    * fittings stand out of those faces.
    */
-  tube: { at: THREE.Vector3; face: [number, number] };
+  tube: { at: THREE.Vector3; face: [number, number]; sides?: readonly PumpSide[] };
 }
 
 /** Furthest forward (mm from the socket's middle) a head may reach below memory height, and that height. */
@@ -354,6 +355,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       mesh(ringGeo(r + 3.4, r + 6.4), lit(), 0, 0, H + 0.2);
       disc(r, H + 0.35, screenM);
       tube.face = [R - 1.5, R - 1.5];
+      tube.sides = ['top'];
       break;
     }
     // ----- NZXT -----
@@ -375,7 +377,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       const plate: THREE.BufferGeometry[] = [extrude(rrect(56, 56, 6), 0, 3)];
       legs({ put: (_, ...g) => plate.push(...g) }, Math.min(R, 34));
       mesh(merge(plate), black);
-      tube = { at: new THREE.Vector3(0, 0, elite ? 11 : 18), face: elite ? [31, 31] : [R, R] };
+      tube = { at: new THREE.Vector3(0, 0, 18), face: elite ? [31, 31] : [R, R] };
       break;
     }
     // ----- Corsair -----
@@ -447,6 +449,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       rbox(W, D, 0, 9, 9, body, 0, 0, 1.5);
       rbox(W - 14, D - 14, 9, H - 11, 6, body);
       tube.face = [(W - 14) / 2, (D - 14) / 2];
+      tube.sides = ['top'];
       const s = lw + 6;
       rbox(s, s, H - 10, H, 3, white ? body : black, 0, 0, 1);
       frame(s - 1, s - 1, 2.4, H - 9.5, H - 0.6, lit());
@@ -475,7 +478,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
         box(-W / 2 + 14, W / 2 - 14, sg * (D / 2 - 8) - 2.5, sg * (D / 2 - 8) + 2.5, 14, 25, body);
         box(sg * (W / 2 - 8) - 2.5, sg * (W / 2 - 8) + 2.5, -D / 2 + 14, D / 2 - 14, 14, 25, body);
       }
-      tube = { at: new THREE.Vector3(0, 0, 40), face: [s / 2, s / 2] };
+      tube = { at: new THREE.Vector3(0, 0, 40), face: [s / 2, s / 2], sides: ['top'] };
       break;
     }
     case 'hs2-oled': {
@@ -484,7 +487,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       base(30);
       // The OLED runs to the back edge of the face towards the glass (Lian Li's photos), the rest down the side.
       wrapHead({ x0: x1 - W, x1, z0: 30, d: D, r: 15, edge: 'glow', fillTop: true });
-      tube = { at: new THREE.Vector3(0, 0, 18), face: [30, 30] };
+      tube = { at: new THREE.Vector3(0, 0, 18), face: [30, 30], sides: ['top'] };
       break;
     }
 
@@ -602,8 +605,8 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       for (const sg of [-1, 1]) box(sg * (W / 2) - (sg > 0 ? 3 : 0), sg * (W / 2) + (sg < 0 ? 3 : 0), -D / 2, D / 2, 0, H - 12, grille);
       box(-W / 2 + 3, W / 2 - 3, -D / 2, -D / 2 + 3, 0, H - 12, body);
       cyl(26, 0, H - 13, dark);
-      // The tubes come in through the open side of the U to the pump inside it.
-      tube.face = [W / 2, 26];
+      // The tubes leave low down on the side below the lettering.
+      tube = { at: new THREE.Vector3(0, 0, 18), face: [W / 2, D / 2], sides: ['bottom'] };
       frame(W - 2, D - 2, 1, H - 12, H - 10, lit());
       rbox(W, D, H - 10, H, 3, white ? body : black, 0, 0, 1);
       flatScreen(H, 0, 0, 1.5);
@@ -616,7 +619,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       const sy = D / 2 - 3.5 - lh / 2;
       flatScreen(H, 0, sy, 1.5);
       thermalright(-D / 2 + (D - lh - 7) / 2, H, 0, 40);
-      tube = { at: new THREE.Vector3(0, 0, 28), face: [30, 30] };
+      tube = { at: new THREE.Vector3(0, 0, 28), face: [30, 30], sides: ['bottom'] };
       break;
     }
     case 'wonder-vision': {
@@ -626,7 +629,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       // The screen covers the whole face towards the glass (Thermalright's photos and drawing) and curves a little way round.
       // The block stops 1.5 mm short at the back so the frame's end across the face stays inside the head size.
       wrapHead({ x0: x1 - W + 1.5, x1, z0: 26, d: D, r: 16, edge: 'all', fillTop: true });
-      tube = { at: new THREE.Vector3(0, 0, 16), face: [30, 30] };
+      tube = { at: new THREE.Vector3(0, 0, 16), face: [30, 30], sides: ['bottom'] };
       break;
     }
     case 'core-matrix': {
@@ -678,7 +681,8 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       base(26);
       // The block stops 1.5 mm short at the back so the frame's end across the face stays inside the head size.
       wrapHead({ x0: x1 - W + 1.5, x1, z0: 26, d: D, r: 18, edge: 'all' });
-      tube = { at: new THREE.Vector3(0, 0, 16), face: [30, 30] };
+      // Two elbows on the block's upper side, low down behind the screen (Thermaltake's picture of the cold plate side).
+      tube = { at: new THREE.Vector3(0, 0, 16), face: [30, 30], sides: ['top'] };
       break;
     }
 
@@ -705,7 +709,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
         const z = z0 + 14 + i * ((H - z0 - 30) / 4);
         box(x0 + 8, x1 - 16, sg * (D / 2) - (sg > 0 ? 0 : 0.4), sg * (D / 2) + (sg > 0 ? 0.4 : 0), z - 0.6, z + 0.6, rib);
       }
-      tube = { at: new THREE.Vector3((x0 + x1) / 2, 0, 20), face: [(x1 - x0) / 2, D / 2] };
+      tube = { at: new THREE.Vector3((x0 + x1) / 2, 0, 20), face: [(x1 - x0) / 2, D / 2], sides: ['bottom'] };
       break;
     }
     case 'panorama-se': {
@@ -730,7 +734,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       mesh(wrapGeo(p, -wd / 2 - 3, wd / 2 + 3, 0), frameM);
       mesh(wrapGeo(p, -wd / 2 - 0.5, wd / 2 + 0.5, 0.2), glass);
       mesh(wrapGeo(p, -wd / 2, wd / 2, 0.4), screenM);
-      tube = { at: new THREE.Vector3(px1 - (W - mw) / 2, 0, 50), face: [(W - mw) / 2, D / 2] };
+      tube = { at: new THREE.Vector3(px1 - (W - mw) / 2, 0, 42), face: [(W - mw) / 2, D / 2], sides: ['bottom'] };
       break;
     }
     case 'stage': {
@@ -778,7 +782,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
         sc.position.z = 2.2;
         panel.add(sc);
       }
-      tube = { at: new THREE.Vector3(xc, 0, 22), face: [30, 30] };
+      tube = { at: new THREE.Vector3(xc, 0, 22), face: [30, 30], sides: ['bottom'] };
       break;
     }
     case 'holo': {
@@ -889,7 +893,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
         mesh(k, hm, 18 - 3.5, (y0 + y1) / 2, z0 - 3.5);
       }
       // The tubes plug into the pump block under the box (the fittings are drawn with the tubes).
-      tube = { at: new THREE.Vector3(-10, 0, 14), face: [28, 28] };
+      tube = { at: new THREE.Vector3(-10, 0, 18), face: [28, 28], sides: ['bottom'] };
       break;
     }
   }

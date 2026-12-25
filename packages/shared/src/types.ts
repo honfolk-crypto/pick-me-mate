@@ -90,13 +90,16 @@ export interface Zone {
   rh?: Record<string, number>;
   /** Where each fan of a size starts (mm below the case top) where an upright row's sizes don't all start at y, or it has gaps between its fans (Lancool 217: 170 mm). On a level face-on row: mm from the back (Ridge). */
   at?: Record<string, number[]>;
-  /** Fans turned 45 degrees across the front corner, away from the glass (H6 Flow): their centre line, mm from the rear and from the far side panel. */
-  turn?: { x: number; z: number };
-  /** Centre of an edge position across the case (mm from the far side panel), where measured. Left out: mid-chamber. With `back`: the middle of a 25 mm fan there, where its bracket stands in from the panel (Ridge). */
+  /** Fans turned across the front corner, away from the glass (H6 Flow, Light Base 500): their centre line, mm from the rear and from the far side panel, and how far they turn (`a` degrees, 45 if left out). */
+  turn?: { x: number; z: number; a?: number };
+  /** Centre of an edge position across the case (mm from the far side panel), where measured. Left out: mid-chamber. With `back`, or face-on at the glass side: the middle of a 25 mm fan there, where its bracket stands in from the panel (Ridge, Mood), or on a wall set further back than the tray (PANO 100R). */
   cz?: number;
   /** The same for 140 mm fans, where their screws share one side's slots with 120 mm fans, so their row sits 10 mm over. */
   cz140?: number;
-  /** `cz` with a radiator there, where a thick one has to stand further from the board (A3-mATX). */
+  /**
+   * `cz` with a radiator there, where a thick one has to stand further from the board (A3-mATX). With `tray`: where the fans
+   * of a 27 mm thick one stand, its far side on the bracket (Core P3).
+   */
   czRad?: number;
   /**
    * Fans of a size that sit in a place of their own (Torrent: its 180 mm ones, 38 mm thick, stand ahead of the bracket for
@@ -119,6 +122,15 @@ export interface Zone {
    * breathe through the vented panel on the far side. Only used with ax 'fv'.
    */
   tray?: 1;
+  /** Tallest air cooler (mm) that leaves room for fans here, where a tower cooler reaches up between them (CH160's top). */
+  ch?: number;
+  /**
+   * 1 where an ATX power supply takes up the place, which is free only with a smaller one (CH160); 'rad' where it leaves
+   * room for fans there but not for a radiator.
+   */
+  np?: 1 | 'rad';
+  /** For a second row of 120 mm fans beside another position (its id), which has room only while that one's fans are 120 mm too (Corsair 9000D: 8 x 120, 3 x 140 or 2 x 200 mm). */
+  row2?: string;
   /** With `tray`: 1 where the fans are screwed to the tray's own face, in a shallow recess, and the tray runs on behind them (View 270); or how deep (mm) their bracket stands behind it, where that is less than the fans' thickness (O11 Vision-M). */
   on?: number;
   /** The side panel this position needs, when it only exists with that panel (the North's side bracket: mesh). */
@@ -187,7 +199,7 @@ export interface CaseLook {
    */
   pic?: number;
   /** Colour of the fans it comes with, where they aren't black. */
-  fans?: 'White';
+  fans?: 'White' | 'Beige';
   /** Front panel. 'wood': wooden slats over mesh. 'solid': a closed panel (see gap). */
   fr: CasePanel;
   /** Side panels sold for the main (window) side, the usual one first. */
@@ -263,6 +275,13 @@ export interface CaseSpecs {
    * its long axis, so the board reads the usual way up; the 3D view turns the whole build back.
    */
   inv?: 1;
+  /**
+   * Where the motherboard stands on its end: which way its rear ports (`io`) and its top edge (`up`) point in the real case (Mood: ports
+   * down). Every place and size in these specs is then given with the board turned the usual way, as for `inv`: D runs from the
+   * ports, H down from the board's top, W from behind the board to the panel it faces, and `ft` is still under the real
+   * case. The 3D view turns the whole build back.
+   */
+  stand?: { io: 'top' | 'bottom'; up: 'front' | 'back' | 'left' | 'right' };
   /** Max CPU air cooler height (mm). */
   cc: number;
   psu: {
@@ -274,11 +293,15 @@ export interface CaseSpecs {
      * Where the preview draws the power supply when it isn't at the bottom rear (under a shroud or behind the tray):
      * 'front' lies flat at the bottom front with no shroud (ASUS AP201); 'front-up' stands against the front panel,
      * above the graphics card (Lian Li A3-mATX); 'side' stands on its side at the bottom rear, against the far side
-     * panel and behind an upright wall instead of under a shroud (H7 Flow); 'top' lies flat at the top rear, above the
+     * panel and behind an upright wall instead of under a shroud (H7 Flow), or with `x1` at the other end, its socket there (2000D); 'top' lies flat at the top rear, above the
      * motherboard, its fan facing down (HYTE X50); 'edge' stands on its edge at the bottom rear, in front of the tray,
-     * its fan facing the glass side (H2 Flow).
+     * its fan facing the glass side (H2 Flow), or with `x1` at the front, its socket there (Sugo 16); 'end', where the board stands on its end, lies on the real case's floor, its
+     * length running from the back (`z`) towards the board's face, its fan down (`x1`) and its side at `y` (Tower 300); 'foot',
+     * where it stands the same way, runs from its socket at the back (`y`) to the front, its fan down (`x1`) and its far side at `z` (CTE T500), or on its side with `x` as its upper side, its fan to the far panel (CTE C750); 'floor'
+     * stands in the open under the motherboard, its fan down, its top at `y` and its cable end always at `x1` (Core P3); 'cross' lies on the floor
+     * across the case, its socket at the far side panel (`z`) and its front side at `x1` (Flux Rear).
      */
-    at?: 'front' | 'front-up' | 'side' | 'top' | 'edge';
+    at?: 'front' | 'front-up' | 'side' | 'top' | 'edge' | 'end' | 'foot' | 'floor' | 'cross';
     /**
      * How far below the case top the power supply starts (mm): for 'top', 'edge', for 'front-up' (60 when left out), or in a rear chamber
      * that holds it high up (H6 Flow; at the floor when left out).
@@ -286,15 +309,22 @@ export interface CaseSpecs {
     y?: number;
     /**
      * Its middle, mm from the far side panel: for 'top', where it isn't the main chamber's middle (Torrent 2), or in a
-     * rear chamber, where it isn't that chamber's (AIR 5400). For 'edge', and 'front-up' with `x`: where its fan side stands.
+     * rear chamber, where it isn't that chamber's (AIR 5400). For 'edge', and 'front-up' with `x`: where its fan side stands (with `away`, the side towards the far panel: CH270).
+     * For 'front-up' with `dn`: its side nearest the far panel, on a bracket at one fixed height (CH160).
      */
     z?: number;
     /** For 'front-up' with `x`: 1 where its power socket is at the lower end, always in the same place, and its cables leave at the top. */
     turn?: 1;
+    /** For 'front-up' with `x`: 1 where its fan faces the tray and breathes through it (Mood); with `dn`: the front panel (CH160). */
+    away?: 1;
     /** For 'front-up': set where it lies flat against the tray beside the board instead (NR200P): its rear side, mm from the back. */
     x?: number;
     /** For 'front-up': 1 where it hangs behind the front panel with its length running down, its AC socket at the top (A3-mATX). */
     dn?: 1;
+    /** For `dn` with `z`: 1 where an SFX unit can be screwed on turned, its fan at the far panel, to free the front for a fan or a drive (CH160). */
+    sw?: 1;
+    /** Longest graphics card (mm) with an ATX power supply, where the maker gives another length for it. */
+    ga?: number;
     /** For 'front', or 'front-up' with `dn`: its front end (mm from the back), where measured. */
     x1?: number;
   };
@@ -314,8 +344,12 @@ export interface CaseSpecs {
   sh?: number;
   /** Where the shroud ends towards the front (mm from the back), leaving room for a front radiator. */
   sx?: number;
+  /** Where a 2.5 inch drive is screwed on, where measured: from the back, down and from the far side [x0, x1, y0, y1, z0, z1]. */
+  dr?: [number, number, number, number, number, number];
   /** How far (mm) the rear panel sits in from the back of the published depth, where thumbscrews or a lip stick out past it. */
   rx?: number;
+  /** How much further in (mm) the card's slots are, where they are in a deep recess in the rear panel. */
+  slotsIn?: number;
   zones: Zone[];
   /** Starter fans: [zoneId, count, size, style?]. */
   stock: [string, number, number, string?][];
@@ -560,7 +594,7 @@ export interface FanSpecs {
    * Frame colours the maker sells this fan in, as the fan editor offers them (Lian Li's "B" and "W" codes, TRYX's
    * black and white pages...). Left out when not checked: the fan editor then offers no colour choice.
    */
-  col?: ('Black' | 'White' | 'Red' | 'Grey')[];
+  col?: ('Black' | 'White' | 'Red' | 'Grey' | 'Beige')[];
 }
 
 /** Operating systems don't affect compatibility; these fields are for display and filtering. */
@@ -650,7 +684,7 @@ export interface PartDto extends Part {
 }
 
 /** The fan layout stored with a saved build. */
-export interface SavedFanSlot { on: boolean; color: 'Black' | 'White' | 'Red' | 'Grey'; rgb: 'none' | 'static' | 'rainbow'; glow: string }
+export interface SavedFanSlot { on: boolean; color: 'Black' | 'White' | 'Red' | 'Grey' | 'Beige'; rgb: 'none' | 'static' | 'rainbow'; glow: string }
 export interface SavedFanZone { size: number; dir: 'in' | 'out'; slots: SavedFanSlot[]; shift?: number; model?: string }
 
 /** The document stored for a saved build. */

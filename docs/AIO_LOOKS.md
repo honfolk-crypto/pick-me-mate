@@ -96,8 +96,20 @@ is tried and the one that needs the least bend is used, except that tubes from a
 radiators have their tubes at the top unless the user picks the bottom. The two tubes lie side by side, a little closer together midway.
 
 Each head says how high off the board its hose fittings sit. Many are low, under a wide cap, so the tubes run out from
-under it, then climb past the graphics card. Where low fittings have no clear way out (most Mini-ITX boards), the tubes
-plug in higher up the head's side instead: real fittings swivel and the hose climbs beside the head.
+under it, then climb past the graphics card. Where parts stand too close for that (tall heatsinks, most Mini-ITX
+boards), the fittings are drawn as elbows turned towards the glass, as the real ones swivel, and the tubes climb beside
+the head. Nothing is laid across the front of a head, over its screen or lights.
+
+Heads that only go one way up, because of a wrap-round or wide screen or the way they are built, have their fittings on
+one fixed side (`sides` in `pumpStyles.ts`), read off the makers' own photos on 25 Dec 2026:
+
+| Side | Heads | Seen in |
+| --- | --- | --- |
+| Top | MAGCurve; HydroShift LCD, HydroShift II LCD-C, LCD-S and OLED Curved | Thermaltake's cold plate and build photos; Lian Li's build and product photos |
+| Bottom | Panorama, Panorama SE, Stage, HOLO; Trofeo Vision, Hyper Vision, Wonder Vision | TRYX's product and build photos; Thermalright's photos and line drawings |
+
+Best guesses: the Wonder Vision's side (its drawing shows two fittings on a long side, not which one) and how high off
+the board most of these fittings sit. Other heads can be turned on their mount, so any side that has room is used.
 
 ## AIOs without a screen
 

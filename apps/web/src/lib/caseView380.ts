@@ -61,10 +61,12 @@ function badge(k: CaseKit, f: Face, u: number, v: number, d: number) {
   k.text(f, 'thermaltake', u, v + 11.5, 3.6, d + 0.1, { weight: 600, spacing: 0 });
 }
 
-export const VIEW_380: CaseStyle = {
+const BASE_380: CaseStyle = {
   front1: 442,
   trayEnd: 275,
   back: {
+    mat: 'inner',
+    coverMat: 'inner',
     slots: 7,
     slotW: 92,
     vent: BIG,
@@ -167,5 +169,34 @@ export const VIEW_380: CaseStyle = {
     for (const z of [32, 103, 176, 249]) k.disc('back', z, z === 32 ? 13 : 390, 2.6, 0, 1, m.metal);
     // The roof mesh's pull tab.
     k.box('back', [129, 9, 211, 18], 0, 9, m.trim);
+  },
+};
+
+export const VIEW_380: CaseStyle = {
+  ...BASE_380,
+  versions: {
+    'Bubble Pink': { ...BASE_380, inner: '#8fcad9' },
+    'Matcha Green': { ...BASE_380, inner: '#2c2d31' },
+    'Hydrangea Blue': { ...BASE_380, inner: '#e9eaed' },
+  },
+};
+
+/** The wooden version: four walnut slats up the strip beside the glass, and the maker's name on the glass itself. */
+export const VIEW_380_WS: CaseStyle = {
+  ...BASE_380,
+  front(k) {
+    const { m } = k;
+    glassPanel(k, 'front', [0, 0, STRIP - 0.6, FLOOR], -4, 0, [0.4, 26, 18, 26]);
+    k.plate('front', [STRIP, 0, W, FLOOR], -3.5, -2, m.shell);
+    k.box('front', [STRIP, 0, 233, FLOOR], -2, 0, m.shell);
+    k.box('front', [278.4, 0, W, FLOOR], -2, 0, m.shell);
+    // The gaps between the slats, set back a little between their ends.
+    for (const u of [240.9, 253.3, 266]) for (const [a, b] of [[0, 121.5], [374, FLOOR]] as const) k.box('front', [u, a, u + 4.6, b], -2, -1.2, m.shell);
+    for (const u of [233, 245.5, 258.2, 270.5]) k.plate('front', [u, 0.6, u + 7.9, FLOOR - 0.6], -2, 1.2, m.wood, [], 0.6);
+    k.box('front', [STRIP, 0, STRIP + 1.5, FLOOR], -26, -3.5, m.shell);
+    k.box('front', [STRIP - 7, 18, STRIP, FLOOR - 18], -26, -24, m.inner);
+    const ink = k.paint('#d9dbde', { roughness: 0.4 });
+    doubleT(k, 'front', 94.3, 355.5, 11.5, 0.05, ink);
+    k.text('front', 'thermaltake', 132, 355.5, 7.2, 0.1, { weight: 500, spacing: 0, color: '#d9dbde' });
   },
 };

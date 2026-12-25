@@ -44,6 +44,9 @@ export function rowAcross(C: { W: number }, z: Zone, size: number, trayZ: number
 /** Where fans behind the tray are screwed on (mm from the far side): just inside the panel, or on a bracket of their own. */
 export const backWall = (z: Zone, t: number) => (z.cz === undefined ? t + 1 : z.cz - 12.5);
 
+/** Where a face-on row at the glass side is screwed on (mm from the far side): just inside the panel, or its own bracket. */
+export const panelWall = (z: Zone, W: number, t: number) => (z.cz === undefined ? W - t - 1 : z.cz + 12.5);
+
 /** The slots of every fan position but the rear one, whose holes come with its vent. */
 export function railSlots(C: Pick<CaseSpecs, 'D' | 'H' | 'W' | 'zones'>, trayZ: number, skip: (z: Zone) => boolean, t = 3): RailSlot[] {
   const { D, H, W } = C;
@@ -78,7 +81,7 @@ export function railSlots(C: Pick<CaseSpecs, 'D' | 'H' | 'W' | 'zones'>, trayZ: 
           else if (z.ax === 'h') at = P(mid, z.inw[1] > 0 === !z.outer ? r.y : r.y + r.h, rowAcross(C, z, size, trayZ, t) + off);
           else {
             // Beside the board, fans sit just behind the tray's face; on a side panel, just inside it.
-            const face = z.back ? backWall(z, t) : z.on ? trayZ - onTray(z.on) : z.tray ? Math.max(trayZ - 27, t + 1) : W - t - 1;
+            const face = z.back ? backWall(z, t) : z.on ? trayZ - onTray(z.on) : z.tray ? (z.cz != null ? z.cz - 12.5 : Math.max(trayZ - 27, t + 1)) : panelWall(z, W, t);
             at = level ? P(mid, r.y + size / 2 + off, face) : P(r.x + size / 2 + off, mid, face);
           }
           out.push({ zone: z.id, line: `${z.id}:${size}:${side}`, at, along: level ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0), into, half: (g[g.length - 1]! - g[0]!) / 2 + spare, screws: g.map((q) => (level ? q - mid : mid - q)) });
@@ -100,9 +103,26 @@ function trimmed([a, b, c, d]: Rect, past: (p: [number, number]) => number): Rec
   });
 }
 
+/** Slots along one rail, those that touch made into one: two sizes of fan can share a rail. */
+export function joined<T extends { r: Rect; rad: number }>(slots: T[]): T[] {
+  const out: T[] = [];
+  for (const s of slots) {
+    let one = s;
+    for (let i = out.length - 1; i >= 0; i--) {
+      const [a, b] = [one.r, out[i]!.r];
+      if (a[0] > b[2] + 1 || b[0] > a[2] + 1 || a[1] > b[3] + 1 || b[1] > a[3] + 1) continue;
+      one = { ...one, r: [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] };
+      out.splice(i, 1);
+      i = out.length;
+    }
+    out.push(one);
+  }
+  return out;
+}
+
 /** Steel rails for the slots no plate of the case has, one along each side of the row. */
 export function drawRails(k: CaseKit, slots: RailSlot[], lim: { x: [number, number]; y: [number, number]; z: [number, number] }, cut?: [number, number]) {
-  const { D, H, W } = k;
+  const { D, H, W } = k.built;
   // One rail along a side with no slots at all; just an ear round each missing one where a plate has some of them.
   const side = (s: RailSlot) => `${s.zone}:${s.line.split(':')[2]}`;
   const some = new Set(slots.filter((s) => s.cut).map(side));
@@ -143,6 +163,18 @@ export function drawRails(k: CaseKit, slots: RailSlot[], lim: { x: [number, numb
       const [e, n] = [D - cut[0], cut[1]];
       return ((d - cut[0]) * n - w * e) / Math.hypot(e, n) + 14;
     }) : r;
-    k.plate(mx, shape, 0.07, 0.93, k.m.inner, holes, 2);
+    // Past the cut corner the rail ends sooner, and its slots with it.
+    const poly = typeof shape[0] === 'number' ? null : (shape as [number, number][]);
+    const on = (u: number, v: number) => !poly || poly.every(([x, y], i) => {
+      const [p, q] = poly[(i + 1) % poly.length]!;
+      return ((p - x) * (v - y) - (q - y) * (u - x)) / Math.hypot(p - x, q - y) > 1.5;
+    });
+    const ends = joined(holes).flatMap((h) => {
+      let [a, b, c, d] = h.r;
+      while (c - a > SLOT_W && !(on(a, b) && on(a, d))) a += 1;
+      while (c - a > SLOT_W && !(on(c, b) && on(c, d))) c -= 1;
+      return c - a > SLOT_W ? [{ ...h, r: [a, b, c, d] as Rect }] : [];
+    });
+    k.plate(mx, shape, 0.07, 0.93, k.m.inner, ends, 2);
   }
 }

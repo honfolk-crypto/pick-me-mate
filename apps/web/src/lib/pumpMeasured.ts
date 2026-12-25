@@ -6,6 +6,7 @@
  * Same frame as pumpStyles.ts: x towards the front of the case, y up, z off the CPU towards the glass, in mm, origin on
  * the CPU's top face at the middle of the socket.
  */
+import type { PumpSide } from './tubeRoute';
 import * as THREE from 'three';
 
 import { RAD, band, block, hueStrip, plate, shapeOf, turned, type P } from './fanKit';
@@ -29,7 +30,7 @@ class Head {
   readonly lights: Record<'full' | 'soft', THREE.BufferGeometry[]> = { full: [], soft: [] };
   readonly prints: { key: string; w: number; h: number; draw: Draw; at: [number, number, number]; glow: boolean; side?: number; lean?: number }[] = [];
   /** Middle of the tube fittings' height, and how far the block's faces are from the middle there. */
-  tube: { z: number; face: [number, number] } = { z: 20, face: [30, 30] };
+  tube: { z: number; face: [number, number]; sides?: readonly PumpSide[] } = { z: 20, face: [30, 30] };
   readonly paint: Partial<Record<Mat, Paint>> = {};
   constructor(
     readonly w: number,
@@ -1994,5 +1995,5 @@ function draw(design: (k: Head) => void, pump: { w: number; d: number; h: number
     else g.translate(p.at[0], p.at[2], 0.05).rotateX(Math.PI / 2).rotateZ(Math.PI / 2).translate((p.side % 2 ? pump.d : pump.w) / 2, 0, 0).rotateZ((p.side * Math.PI) / 2);
     mesh(g, reg.mat(p.glow ? new THREE.MeshBasicMaterial({ ...o, toneMapped: false }) : new THREE.MeshStandardMaterial({ ...o, roughness: 0.4 }))).castShadow = false;
   }
-  return { group, hueMaps, tube: { at: new THREE.Vector3(0, 0, k.tube.z), face: k.tube.face } };
+  return { group, hueMaps, tube: { at: new THREE.Vector3(0, 0, k.tube.z), face: k.tube.face, sides: k.tube.sides } };
 }

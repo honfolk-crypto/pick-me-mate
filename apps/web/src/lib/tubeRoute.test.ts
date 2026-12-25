@@ -35,7 +35,7 @@ describe('AIO tubes settling', () => {
   it('bends less than the route it was laid along, and hangs below a level run', () => {
     const corners = new THREE.CatmullRomCurve3(ways[0]!.points, false, 'centripetal');
     expect(bendOf(settled[0]!.curve)).toBeLessThan(bendOf(corners));
-    const level = { points: [v(0, 0, 0), v(25, 0, 0), v(325, 0, 0), v(350, 0, 0)], pumpSide: v(-1, 0, 0), clear: () => true, room: 15, parts: [], bounds: new THREE.Box3(v(-500, -500, -500), v(500, 500, 500)) };
+    const level = { points: [v(0, 0, 0), v(25, 0, 0), v(325, 0, 0), v(350, 0, 0)], pumpSide: v(-1, 0, 0), port: v(-1, 0, 0), clear: () => true, room: 15, parts: [], bounds: new THREE.Box3(v(-500, -500, -500), v(500, 500, 500)) };
     const sag = -settleTube(level)!.curve.getPoint(0.5).y;
     expect(sag).toBeGreaterThan(5);
     expect(sag).toBeLessThan(40);

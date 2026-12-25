@@ -42,6 +42,21 @@ describe('airflow streams', () => {
     for (const l of planAirflow({ ...base, solids: [card] })) for (const p of l.points) expect(card.clone().expandByScalar(-3).containsPoint(p)).toBe(false);
   });
 
+  it('reach a fan in the floor from the side, whichever way up the build is worked out', () => {
+    // The floor is where the real case stands: below, above (a case turned over) or at the back or front (a board on its end).
+    for (const up of [V(0, 1, 0), V(0, -1, 0), V(1, 0, 0), V(-1, 0, 0)]) {
+      const at = up.clone().multiplyScalar(-215);
+      const lines = planAirflow({ ...base, inner: outer.clone().expandByScalar(-15), fans: [fan(at, up.clone(), true), fan(up.clone().multiplyScalar(215), up.clone(), false)], up });
+      expect(lines.length).toBeGreaterThan(0);
+      const floor = Math.abs(outer.max.dot(up));
+      for (const l of lines) {
+        expect(l.points[0]!.dot(up)).toBeCloseTo(6 - floor, 0);
+        expect(Math.abs(l.points[0]!.z)).toBeGreaterThan(outer.max.z + 50);
+        for (const p of l.points) expect(p.dot(up)).toBeGreaterThan(-floor);
+      }
+    }
+  });
+
   it('are warmed by the cooler, the radiator and the graphics card, and never cool down again', () => {
     const last = (s: FlowScene) => planAirflow(s).map((l) => l.heat[l.heat.length - 1]!);
     expect(Math.max(...last(base))).toBe(0);

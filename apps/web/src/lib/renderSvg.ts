@@ -7,9 +7,11 @@ import {
   PCIE_X16_MM,
   effectiveGpuMount,
   zoneBlockedByCooler,
+  sfxTurned,
   zoneBlockedByGpu,
+  zoneBlockedByPsu,
   hasShroud,
-  GPU_REAR_X,
+  cardRear,
   caseFloor,
   shroudTop,
   PSU_UP_Y,
@@ -229,7 +231,7 @@ export function renderScene(s: SceneInput): string {
   // PSU bay and PSU
   const bl = C.psu.len;
   const up = C.psu.at === 'front-up';
-  const bx = itx || C.psu.at === 'front' ? (C.psu.x1 ?? D - 9) - bl : 9 + rx;
+  const bx = itx || C.psu.at === 'front' || C.psu.x1 !== undefined ? (C.psu.x1 ?? D - 9) - bl : 9 + rx;
   const pH = W && W.specs.ff === 'ATX' ? 86 : 64;
   if (hasShroud(C)) h += `<rect x="4" y="${shroudTop(C)}" width="${shroudEnd(C) - 4}" height="${B - 4 - shroudTop(C)}" fill="var(--shroud)" stroke="#0007"/>`;
   // In a dual-chamber case the power supply sits behind the motherboard tray, so it is drawn faintly.
@@ -240,7 +242,8 @@ export function renderScene(s: SceneInput): string {
     const y = C.psu.y ?? PSU_UP_Y;
     const x1 = C.psu.x1 ?? D - 9;
     h += `<rect x="${x1 - 86}" y="${y}" width="86" height="${Math.min(bl, B - y - 6)}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
-    if (W) h += `<rect x="${x1 - pH}" y="${y}" width="${pH}" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x1 - pH + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+    const deep = sfxTurned(C, W, s) ? 125 : pH;
+    if (W) h += `<rect x="${x1 - deep}" y="${y}" width="${deep}" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x1 - deep + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
   } else if (up && C.psu.x !== undefined) {
     // Flat against the tray beside the board (NR200P).
     const y = C.psu.y ?? PSU_UP_Y;
@@ -251,20 +254,38 @@ export function renderScene(s: SceneInput): string {
     const pw = W && W.specs.ff !== 'ATX' ? 125 : 150;
     h += `<rect x="${D - 9 - 86}" y="${C.psu.y ?? PSU_UP_Y}" width="86" height="150" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) h += `<rect x="${D - 9 - pH}" y="${C.psu.y ?? PSU_UP_Y}" width="${pH}" height="${pw}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${D - 9 - pH + 6}" y="${(C.psu.y ?? PSU_UP_Y) + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+  } else if (C.psu.at === 'end') {
+    // Seen from the end it plugs its cables in, at the far end from the board's ports (Tower 300).
+    const [x1, y] = [C.psu.x1 ?? D - 9, C.psu.y ?? 60];
+    h += `<rect x="${x1 - 86}" y="${y}" width="86" height="150" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${x1 - pH}" y="${y}" width="${pH}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x1 - pH + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+  } else if (C.psu.at === 'foot') {
+    // On the real case's floor, from its socket at the back towards the front, flat (CTE T500) or on its side (C750).
+    const pH = C.psu.x === undefined ? 86 : 150;
+    const [x1, y] = [C.psu.x === undefined ? (C.psu.x1 ?? D - 9) : C.psu.x + pH, C.psu.y ?? B - 9];
+    h += `<rect x="${x1 - pH}" y="${y - bl}" width="${pH}" height="${bl}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${x1 - pH}" y="${y - W.specs.len}" width="${pH}" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x1 - pH + 6}" y="${y - W.specs.len + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+  } else if (C.psu.at === 'cross') {
+    // Seen from the end it plugs its cables in, on the floor at the front (Flux Rear).
+    const x = (C.psu.x1 ?? D - 9) - 150;
+    h += `<rect x="${x}" y="${B - 95}" width="150" height="86" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${x}" y="${B - 9 - pH}" width="${pH === 86 ? 150 : 125}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x + 8}" y="${B - 9 - pH + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
   } else if (C.psu.at === 'edge') {
-    // On its edge at the back, under the motherboard (H2 Flow).
+    // On its edge at the back, under the motherboard (H2 Flow), or behind the front panel (Sugo 16).
+    const ex = (l: number) => (C.psu.x1 !== undefined ? C.psu.x1 - l : 2 + rx);
     const y = C.psu.y ?? B - 134;
-    h += `<rect x="${2 + rx}" y="${y}" width="${bl}" height="125" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
-    if (W) h += `<rect x="${2 + rx}" y="${y}" width="${W.specs.len}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${10 + rx}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
-  } else if (C.psu.at === 'top') {
-    // Flat under the roof, above the motherboard (HYTE X50).
-    const y = C.psu.y ?? 9;
+    h += `<rect x="${ex(bl)}" y="${y}" width="${bl}" height="125" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${ex(W.specs.len)}" y="${y}" width="${W.specs.len}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${ex(W.specs.len) + 8}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
+  } else if (C.psu.at === 'top' || C.psu.at === 'floor') {
+    // Flat under the roof, above the motherboard (HYTE X50), or in the open under it, its cable end in one place (Core P3).
+    const y = C.psu.y ?? (C.psu.at === 'top' ? 9 : B - 95);
+    const px = W && C.psu.x1 !== undefined ? C.psu.x1 - W.specs.len : 9 + rx;
     h += `<rect x="${bx}" y="${y}" width="${bl}" height="86" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
-    if (W) h += `<rect x="${9 + rx}" y="${y}" width="${W.specs.len}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${17 + rx}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
+    if (W) h += `<rect x="${px}" y="${y}" width="${W.specs.len}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${px + 8}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
   } else {
     h += `<rect x="${bx}" y="${dualPsu ? (C.psu.y ?? B - 95) : B - 95}" width="${bl}" height="${dualPsu && C.psu.y !== undefined ? 150 : 86}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) {
-      const px = itx || C.psu.at === 'front' ? (C.psu.x1 ?? D - 9) - W.specs.len : 9 + rx;
+      const px = itx || C.psu.at === 'front' || C.psu.x1 !== undefined ? (C.psu.x1 ?? D - 9) - W.specs.len : 9 + rx;
       if (dualPsu && C.psu.y !== undefined) h += `<rect x="${px}" y="${C.psu.y}" width="${W.specs.len}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${px + 8}" y="${C.psu.y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
       else h += `<rect x="${px}" y="${B - 9 - pH}" width="${W.specs.len}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${px + 8}" y="${B - 9 - pH + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
     }
@@ -273,7 +294,7 @@ export function renderScene(s: SceneInput): string {
 
   // Motherboard, memory, storage, CPU
   let gy = C.bd.y + (itx ? 100 : 92);
-  const gx = GPU_REAR_X + rx;
+  const gx = cardRear(C);
   let b: { x: number; y: number; w: number; h: number } | null = null;
   let sx = 0;
   let sy = 0;
@@ -449,7 +470,7 @@ export function renderScene(s: SceneInput): string {
   // Fans (clickable slots)
   for (const z of C.zones) {
     const zs = s.fans[z.id];
-    if (!zs || zoneBlockedByGpu(cp, z, s.gpuMount) || zoneBlockedByCooler(cp, z, s.cool, s.ram)) continue;
+    if (!zs || zoneBlockedByGpu(cp, z, s.gpuMount) || zoneBlockedByCooler(cp, z, s.cool, s.ram) || zoneBlockedByPsu(z, W)) continue;
     const front = h;
     if (z.back) h = '';
     // The radiator takes the spot against the wall, so the fans on it sit on its inner side.
@@ -481,7 +502,7 @@ export function renderScene(s: SceneInput): string {
     h += `<text x="${rr.x + rr.w / 2}" y="${face ? rr.y + rr.h + 15 : rr.y + rr.h / 2 + 4}" text-anchor="middle" fill="#cfd5e3" font-size="11" stroke="#14161c" stroke-width="3" paint-order="stroke" ${rot}>${L.specs.r} mm radiator${face ? ` on the ${esc(rz.label.replace(/\s*\(.*\)$/, '').toLowerCase())}` : ''} · ${s.fans[rz.id]?.dir === 'in' ? 'intake' : 'exhaust'}</text>`;
   }
   if (!dualPsu) h += `<text x="${bx + 6}" y="${H - 100}" fill="#8a93a6" font-size="11">PSU bay · max ${bl} mm</text>`;
-  h += `<text x="0" y="${H + 30}" fill="var(--muted)" font-size="12">◀ REAR</text><text x="${D}" y="${H + 30}" text-anchor="end" fill="var(--muted)" font-size="12">FRONT ▶</text><line x1="${D / 2 - 50}" y1="${H + 24}" x2="${D / 2 + 50}" y2="${H + 24}" stroke="var(--muted)" stroke-width="2"/><text x="${D / 2}" y="${H + 38}" text-anchor="middle" fill="var(--muted)" font-size="11">100 mm</text>`;
+  h += `<text x="0" y="${H + 30}" fill="var(--muted)" font-size="12">◀ ${C.stand ? C.stand.io.toUpperCase() : 'REAR'}</text><text x="${D}" y="${H + 30}" text-anchor="end" fill="var(--muted)" font-size="12">${C.stand ? (C.stand.io === 'top' ? 'BOTTOM' : 'TOP') : 'FRONT'} ▶</text><line x1="${D / 2 - 50}" y1="${H + 24}" x2="${D / 2 + 50}" y2="${H + 24}" stroke="var(--muted)" stroke-width="2"/><text x="${D / 2}" y="${H + 38}" text-anchor="middle" fill="var(--muted)" font-size="11">100 mm</text>`;
   h += `</g>`;
   return h.slice(0, backAt) + back + h.slice(backAt);
 }

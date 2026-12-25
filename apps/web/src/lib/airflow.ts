@@ -31,8 +31,8 @@ export interface FlowScene {
   solids: THREE.Box3[];
   /** Middle of the expansion slot covers, where air leaves (or enters) a case whose fans all blow one way. */
   slots: THREE.Vector3;
-  /** -1 for a case drawn standing on its head and turned over by the viewer (its floor is at the top). */
-  up?: 1 | -1;
+  /** Which way is up in the real case, along x or y, where the viewer turns the build over or on its end. Left out: +y. */
+  up?: THREE.Vector3;
 }
 export interface FlowLine {
   points: THREE.Vector3[];
@@ -128,18 +128,20 @@ export function planAirflow(s: FlowScene): FlowLine[] {
   const lines: FlowLine[] = [];
   const ins = s.fans.filter((f) => f.intake);
   const outs = s.fans.filter((f) => !f.intake);
-  const up = s.up ?? 1;
-  const floor = up > 0 ? s.outer.min.y : s.outer.max.y;
+  const up = s.up ?? new THREE.Vector3(0, 1, 0);
+  /** Height above the case's floor, and a point moved to a given height. */
+  const base = s.outer.clampPoint(up.clone().multiplyScalar(-1e5), new THREE.Vector3()).dot(up);
+  const height = (p: THREE.Vector3) => p.dot(up) - base;
+  const atHeight = (p: THREE.Vector3, h: number) => p.clone().addScaledVector(up, h - height(p));
 
   /** The way in from outside to a fan: straight at it, or from the side under a case that stands on its feet. */
   const approach = (f: FlowFan, q: THREE.Vector3, i: number) => {
     const back = f.at.clone().sub(q).dot(f.dir);
     const face = q.clone().addScaledVector(f.dir, back - 14 - f.rad);
-    if (f.dir.y * up > 0.8) {
+    if (f.dir.dot(up) > 0.8) {
       const side = i % 2 ? 1 : -1;
-      const y = up * Math.max(up * floor + 6, up * face.y - 26);
       const z = side > 0 ? s.outer.max.z : s.outer.min.z;
-      return [new THREE.Vector3(q.x, floor + up * 6, z + side * 70), new THREE.Vector3(q.x, floor + up * 7, z), new THREE.Vector3(q.x, y, (z + q.z) / 2), face];
+      return [atHeight(q, 6).setZ(z + side * 70), atHeight(q, 7).setZ(z), atHeight(q, Math.max(6, height(face) - 26)).setZ((z + q.z) / 2), face];
     }
     const wall = wallAt(face, f.dir.clone().negate());
     return [wall.clone().addScaledVector(f.dir, -RUN), wall, face];

@@ -80,14 +80,18 @@ describe('radiator against the wall, fans on its inner side', () => {
 
 describe('fan positions match the real cases', () => {
   it('has no edge-on front fan position behind a glass front', () => {
-    const bad = cases.filter((c) => c.specs.look?.fr === 'glass').flatMap((c) => c.specs.zones.filter((z) => z.ax === 'v' && z.inw[0] < 0).map((z) => `${c.slug}:${z.id}`));
+    // Where the motherboard stands on its end, the far end from its ports isn't the front (Tower 300: the cover over the power supply).
+    // These have a row of fans behind the glass, which breathe through slots along its edges (seen in the maker's pictures).
+    const slotted = /^case-thermaltake-(view-200-plus-tg-argb|ceres-350-mx|v350-tg-argb)/;
+    const bad = cases.filter((c) => c.specs.look?.fr === 'glass' && !c.specs.stand && !slotted.test(c.slug)).flatMap((c) => c.specs.zones.filter((z) => z.ax === 'v' && z.inw[0] < 0).map((z) => `${c.slug}:${z.id}`));
     expect(bad).toEqual([]);
   });
   it('puts side-panel positions behind the tray, beside the board, or on a mesh panel only', () => {
     // Measured from Lian Li's own CAD file: the A3-mATX hangs its side fans on a bracket just inside the open side.
     const inside = ['case-lian-li-a3-matx:side', 'case-lian-li-a3-matx-white:side'];
     const bad = cases
-      .filter((c) => c.specs.lay !== 'itx')
+      // Nor where the only panel there is mesh (2000D).
+      .filter((c) => c.specs.lay !== 'itx' && !c.specs.look?.sd.every((q) => q === 'mesh'))
       .flatMap((c) => c.specs.zones.filter((z) => (z.ax === 'fv' || z.ax === 'fh') && !z.back && !z.tray && z.need !== 'mesh').map((z) => `${c.slug}:${z.id}`));
     expect(bad).toEqual(inside);
   });

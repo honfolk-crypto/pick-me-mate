@@ -276,6 +276,7 @@ export default function Viewer3D({ scene, below }: Props) {
         c.model.dispose();
       }
       c.model = m;
+      if (m.over) m.group.quaternion.setFromRotationMatrix(m.over);
       c.root.add(m.group);
       const [D, H, W] = m.size;
       c.ground(m.size);

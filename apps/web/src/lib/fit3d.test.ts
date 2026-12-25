@@ -35,6 +35,9 @@ const BOARDS: [string, string, string][] = [
   ['mATX', 'mobo-msi-pro-b650m-a-wifi', 'psu-corsair-rm850e'],
   ['ITX', 'mobo-asus-rog-strix-b850-i-gaming-wifi', 'psu-corsair-sf850-platinum'],
 ];
+/** The same, with an ATX power supply beside the Mini-ITX board where a case takes no other pair (Tower 200). */
+const boardsFor = (c: Part<CaseSpecs>) =>
+  c.specs.ff.join() === 'ITX' && !c.specs.psu.t.some((t) => t.startsWith('SFX')) ? BOARDS.map(([ff, mobo, psu]) => [ff, mobo, ff === 'ITX' ? 'psu-corsair-rm850e' : psu] as const) : BOARDS;
 const CPU = 'cpu-amd-ryzen-5-7600';
 const RAM = 'ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30';
 /** A thick 360, a 240 with a screen, and a tall air cooler. */
@@ -52,7 +55,7 @@ type Build = { c: Part<CaseSpecs>; ff: string; cool: Part<any>; gpu: Part<any>; 
 /** Every compatible build, with the AIO radiator in each position it fits (positions needing another panel left out). */
 function* builds(): Generator<Build & { s: SceneInput }> {
   for (const c of cases)
-    for (const [ff, mobo, psu] of BOARDS)
+    for (const [ff, mobo, psu] of boardsFor(c))
       for (const cool of COOLERS.map(by))
         for (const gpu of GPUS.map(by))
           // Cases shown with a riser card by default (NR200P) are checked with the card both ways, since the mount
@@ -99,6 +102,12 @@ const KNOWN: string[] = [
    * from the maker (or a measured photo) to tell whether these pairs fit together at all.
    */
   'case-deepcool-ch510 front radiator: fans (top)',
+  /*
+   * Really too close: a 240 mm radiator inside the mesh side with long end tanks (286 mm in all) is longer than
+   * the 273 mm between the rear fan and the front fan. The case's notes say so.
+   */
+  'case-deepcool-ch160-mesh side radiator: fans (front)',
+  'case-deepcool-ch160-mesh side radiator: fans (rear)',
   /*
    * Odd one: a rear 240 beside the card (O11 Vision). It needs a look at whether the checks or the model are wrong.
    */
@@ -158,7 +167,9 @@ function thickProblems(thin: boolean) {
     for (const f of all.filter((x) => x.part === 'fans')) {
       // A fan turned across a corner (H6 Flow) has a box around it that says nothing about its thickness.
       const turned = b.c.specs.zones.some((z) => z.id === f.zone && z.turn);
-      if (!turned) thickest = Math.max(thickest, Math.min(...f.box.getSize(new THREE.Vector3()).toArray()));
+      // Nor do fans that the case gives a thickness of its own: the PA602's 200 mm ones are 38 mm.
+      const own = b.c.specs.zones.some((z) => z.id === f.zone && z.own?.[(b.s.fans as Record<string, { size: number }>)[z.id]!.size]?.t);
+      if (!turned && !own) thickest = Math.max(thickest, Math.min(...f.box.getSize(new THREE.Vector3()).toArray()));
       if (!shell.containsBox(f.box)) out.add(`${name(b)}: fan (${f.zone}) pokes out`);
       for (const r of rad) {
         const i = r.box.clone().intersect(f.box);
