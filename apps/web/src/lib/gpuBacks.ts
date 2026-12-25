@@ -269,7 +269,7 @@ function pny(b: BackPen, argb: boolean) {
   }
   for (let i = 0; i < 7; i++) b.line('#33353a', 0.9, ...Array.from({ length: 25 }, (_, k): Pt => [60 + k * 16, 420 + Math.sin(k / 3.2 + 0.4) * (28 + i * 9)]));
   b.spring(160, 334, 248, 464);
-  b.text(`${b.family} ${b.chip}`, 153, b.fans < 3 ? 484 : 514, 244, W, { style: '700' });
+  b.text(`${b.family} ${b.chip}`, 160, b.fans < 3 ? 484 : 514, 204, W, { style: '700' });
   if (argb) b.line('#6b6e75', 1.2, [334, 466], [334, 448], [344, 442], [433, 442], [433, 466], [334, 466]);
   b.mark(pnyMark, 384, 455, 84, W);
   b.window([441, 370], [455, 362], [516, 427], [455, 492], [441, 484]);
@@ -559,16 +559,23 @@ export const BACKS: Record<GpuLookId, Back> = {
         b.window([382, 158], [445, 220], [394, 220], [382, 208]);
         return;
       }
-      b.mark(fox, 710, 681, 34, '#a3a6aa');
-      b.text('NITRO+', 776, 688, 92, '#a3a6aa', { style: '900', stretch: 1.15 });
-      b.text('SAPPHIRE', 752, 674, 44, '#a3a6aa', { style: '700' });
-      b.spring(822, 623, 927, 730, '#5d5a57');
-      b.window([1064, 617], [1198, 617], [1198, 800], [1064, 800]);
-      b.raise('#1d1e21', 'plastic', [1076, 641], [1178, 641], [1196, 692], [1186, 724], [1076, 724]);
-      b.raise('#1d1e21', 'plastic', [1076, 733], [1186, 733], [1196, 762], [1160, 786], [1076, 786]);
-      b.over();
-      for (const y of [662, 684, 746, 768]) for (let i = 0; i < 6; i++) b.line('#050506', 3, [1086 + i * 14, y - 4], [1086 + i * 14, y + 4]);
-      b.screws([[750, 626], [1015, 627], [747, 794], [938, 795], [746, 657], [992, 643], [992, 785]]);
+      // The cover that clips over the plate and hides the power plug: rows of holes and five wide vents.
+      b.from(0, 0, 1000, 384);
+      amd(b, 168, 178, 170, '#36383c');
+      for (let i = 0; i < 22; i++)
+        for (let j = 0; j < 14; j++) {
+          if (i > 0 && i < 10 && j > 3 && j < 10) continue;
+          const [x, y] = [40 + i * 28.4, 26 + j * 25.5];
+          b.poly('#26272a', ...Array.from({ length: 6 }, (_, k): Pt => [x + Math.cos((k * Math.PI) / 3) * 4, y + Math.sin((k * Math.PI) / 3) * 4]));
+        }
+      for (let i = 0; i < 5; i++) {
+        const y = 76 + i * 50;
+        b.window([706, y], [882, y], [889, y + 7], [889, y + 29], [882, y + 36], [706, y + 36], [699, y + 29], [699, y + 7]);
+      }
+      // Pressed edges, and the strip that holds the cover, with its two screws.
+      for (const [y, d] of [[12, 1], [372, -1]] as const) b.raise('#8b8e91', 'plastic', [674, y], [886, y], [886, y + d * 14], [878, y + d * 22], [684, y + d * 22], [674, y + d * 12]);
+      b.line('#3a3c3f', 2.2, [918, 4], [918, 96], [906, 116], [906, 268], [918, 288], [918, 380]);
+      b.screws([[948, 60], [948, 324]]);
     },
   },
 
