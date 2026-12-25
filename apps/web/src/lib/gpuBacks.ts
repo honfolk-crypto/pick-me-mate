@@ -1,0 +1,858 @@
+/**
+ * The backplate of each graphics card line: its colour, the cut-outs over the fins, the small slots, the bracket or
+ * screws behind the chip, and everything printed on it. Traced from straight-on photos (docs/GPU_LOOKS.md);
+ * gpuStyles.ts turns it into the model.
+ *
+ * Positions are read straight off the photo, which has the bracket on the left and the slot contacts at the top: x runs
+ * to the far end, y down to the top edge. `box` is the backplate in that photo, so one drawing suits every length.
+ */
+import type { GpuLookId } from './gpuLookList';
+import type { Pt } from './gpuShapes';
+import type { Finish } from './gpuShrouds';
+import { amdArrow, both, dragonMark, falcon, fox, icon, pnyMark, pulseWord, ROG, steelLegend, tuf, type Draw } from './gpuBadges';
+
+export interface TextOpts {
+  /** Turned this many degrees clockwise. */
+  rot?: number;
+  /** Canvas font style and weight. */
+  style?: string;
+  /** Narrow or widen the letters. */
+  stretch?: number;
+  /** Outline only, this wide. */
+  hollow?: number;
+}
+
+export interface BackPen {
+  fans: number;
+  len: number;
+  /** 'GEFORCE RTX', 'RADEON' or 'INTEL ARC', and the chip's own number ('5070 Ti'). */
+  family: string;
+  chip: string;
+  /** Read positions off another photo from here on (the line's two fan card): the backplate's box in it. */
+  from(x0: number, y0: number, x1: number, y1: number): void;
+  /** A big cut-out showing the fins. */
+  window(...p: Pt[]): void;
+  /** A small slot, dark inside. */
+  slot(...p: Pt[]): void;
+  /** Screws, plain or with a coloured washer. */
+  screws(at: Pt[], washer?: string): void;
+  /** The sprung X bracket behind the chip, by its outer corners. */
+  spring(x0: number, y0: number, x1: number, y1: number, colour?: string): void;
+  /** The fan on the backplate side. */
+  fan(x: number, y: number, r: number): void;
+  /** A thin raised piece. */
+  raise(colour: string, fin: Finish, ...p: Pt[]): void;
+  /** Printing. Widths are in photo pixels; text and marks are placed by their middle and never stretched. */
+  poly(colour: string, ...p: Pt[]): void;
+  line(colour: string, w: number, ...p: Pt[]): void;
+  text(s: string, x: number, y: number, w: number, colour: string, o?: TextOpts): void;
+  mark(d: Draw, x: number, y: number, size: number, colour: string): void;
+  /** What is printed from here on lies over the cut-outs too (MSI's dragon). */
+  over(): void;
+}
+
+export interface Back {
+  col: string;
+  fin?: Finish;
+  box: [x0: number, y0: number, x1: number, y1: number];
+  /** Corners: cut this many mm (4 when left out), or rounded. */
+  cut?: number;
+  round?: number;
+  /** Drawn for a white card already: its colours stay as they are. */
+  pale?: 1;
+  /** No gap in the edge for the power plug. */
+  closed?: 1;
+  draw(b: BackPen): void;
+}
+
+const W = '#e4e6e9';
+const RED = '#d3262f';
+const TURN = Math.PI / 180;
+
+/** Rounded or cut rectangle. */
+const rr = (x0: number, y0: number, x1: number, y1: number, r: number): Pt[] =>
+  ([[x0 + r, y0 + r, 180], [x1 - r, y0 + r, 270], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90]] as const).flatMap(([x, y, a]) =>
+    [0, 30, 60, 90].map((d): Pt => [x + Math.cos((a + d) * TURN) * r, y + Math.sin((a + d) * TURN) * r]),
+  );
+const cutBox = (x0: number, y0: number, x1: number, y1: number, c: number): Pt[] => [[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1, y1 - c], [x1 - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]];
+const disc = (x: number, y: number, r: number, n = 48): Pt[] => Array.from({ length: n }, (_, i): Pt => [x + Math.cos((i / n) * Math.PI * 2) * r, y + Math.sin((i / n) * Math.PI * 2) * r]);
+
+/** A convex outline filled with slanted bars: what is left of it inside each strip. `deg` is the bars' direction. */
+export function hatch(p: Pt[], deg: number, w: number, gap: number): Pt[][] {
+  const [nx, ny] = [-Math.sin(deg * TURN), Math.cos(deg * TURN)];
+  const d = ([x, y]: Pt) => x * nx + y * ny;
+  const clip = (q: Pt[], at: number, s: 1 | -1): Pt[] =>
+    q.flatMap((a, i): Pt[] => {
+      const b = q[(i + 1) % q.length]!;
+      const [da, db] = [(d(a) - at) * s, (d(b) - at) * s];
+      const hit: Pt = [a[0] + ((b[0] - a[0]) * da) / (da - db), a[1] + ((b[1] - a[1]) * da) / (da - db)];
+      return da >= 0 ? (db >= 0 ? [a] : [a, hit]) : db >= 0 ? [hit] : [];
+    });
+  const ds = p.map(d);
+  const out: Pt[][] = [];
+  for (let a = Math.min(...ds) + gap / 2; a < Math.max(...ds) - w * 0.4; a += w + gap) {
+    const q = clip(clip(p, a, 1), a + w, -1);
+    const size = Math.abs(q.reduce((s, [x, y], i) => s + x * q[(i + 1) % q.length]![1] - q[(i + 1) % q.length]![0] * y, 0)) / 2;
+    if (q.length > 2 && size > 10) out.push(q);
+  }
+  return out;
+}
+
+/** ZOTAC GAMING's horns, in outline. */
+const hornLines: Draw = (g, ink) => {
+  g.strokeStyle = ink;
+  g.lineWidth = 0.075;
+  for (const p of [...both([[-0.4, -0.95], [-0.62, -0.42], [-0.74, -0.2], [-0.62, 0.08], [-0.02, 0.7], [-0.02, 0.42], [-0.3, 0.08], [-0.44, -0.2], [-0.4, -0.95]]), ...both([[-0.74, 0.42], [-0.34, 0.5], [-0.04, 0.9], [-0.44, 0.76], [-0.74, 0.42]])]) {
+    g.beginPath();
+    p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.closePath();
+    g.stroke();
+  }
+};
+/** A toothed wheel with a hub and three spokes. */
+const gear = (teeth: number): Draw => (g, ink) => {
+  g.strokeStyle = ink;
+  g.lineWidth = 0.05;
+  g.beginPath();
+  for (let i = 0; i < teeth * 4; i++) {
+    const a = ((i + 0.5) / (teeth * 4)) * Math.PI * 2;
+    const r = i % 4 < 2 ? 0.97 : 0.82;
+    g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  g.closePath();
+  g.stroke();
+  for (const r of [0.6, 0.24]) {
+    g.beginPath();
+    g.arc(0, 0, r, 0, Math.PI * 2);
+    g.stroke();
+  }
+};
+
+const amd = (b: BackPen, x: number, y: number, w: number, col: string) => {
+  // 'AMD' with its arrow over 'RADEON', w wide.
+  b.text('AMD', x - w * 0.17, y - w * 0.13, w * 0.62, col, { style: '900', stretch: 1.15 });
+  b.mark(amdArrow, x + w * 0.36, y - w * 0.13, w * 0.23, col);
+  b.text('RADEON', x, y + w * 0.14, w, col, { style: '800', stretch: 1.25 });
+};
+/** The four screws of a plain cooler mount. */
+const four = (x0: number, y0: number, x1: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x0, y1], [x1, y1]];
+
+/** MSI Gaming: the dragon over a cut-out crossed by two slanted bars. */
+function msiGaming(b: BackPen) {
+  if (b.fans < 3) {
+    b.from(43, 577, 622, 869);
+    b.poly('#3b3c42', [43, 600], [560, 869], [43, 869]);
+    b.screws(four(168, 626, 281, 739));
+    b.text(b.family, 175, 823, 217, W, { style: '700' });
+    b.window([406, 628], [425, 610], [560, 610], [592, 618], [440, 700], [406, 700]);
+    b.window([406, 716], [440, 716], [590, 640], [590, 740], [478, 806], [406, 768]);
+    b.window([505, 820], [590, 762], [590, 820]);
+    b.over();
+    b.mark(dragonMark, 482, 760, 172, W);
+    return;
+  }
+  b.poly('#3b3c42', [671, 322], [1165, 543], [671, 543]);
+  b.text(b.family, 796, 511, 162, W, { style: '700' });
+  b.window([1008, 376], [1038, 347], [1192, 347], [1212, 352], [1046, 430], [1008, 430]);
+  b.window([1008, 446], [1046, 446], [1228, 364], [1228, 448], [1098, 516], [1008, 468]);
+  b.window([1122, 522], [1228, 466], [1228, 522]);
+  b.over();
+  b.mark(dragonMark, 1124, 455, 158, '#cdd2da');
+}
+
+const PULSE_BLACK = '#36383d';
+/** Sapphire Pulse, RX 7000: the heartbeat right across the plate. */
+function pulse7(b: BackPen) {
+  const R = '#b3474c';
+  if (b.fans > 2) {
+    b.from(42, 602, 612, 820);
+    b.line(R, 4, [42, 691], [85, 691], [103, 719], [122, 662], [130, 672], [148, 628], [175, 716], [182, 691], [430, 691]);
+    b.spring(187, 613, 344, 768, '#b9b4ac');
+    b.mark(pulseWord, 110, 730, 104, W);
+    b.text('RADEON', 494, 691, 84, R, { style: '800', stretch: 1.2 });
+    for (const q of hatch([[62, 627], [106, 627], [100, 639], [58, 639]], 125, 7, 7)) b.slot(...q);
+    for (const q of hatch([[366, 654], [400, 654], [394, 667], [360, 667]], 125, 7, 7)) b.slot(...q);
+    for (const q of hatch([[488, 650], [527, 650], [520, 668], [480, 668]], 125, 7, 6)) b.slot(...q);
+    for (const q of hatch([[412, 727], [450, 727], [442, 748], [402, 748]], 125, 7, 6)) b.slot(...q);
+    for (const q of hatch([[555, 625], [588, 625], [588, 775], [555, 775]], 125, 15, 7)) b.window(...q);
+    for (let i = 0; i < 5; i++) b.slot([64 + i * 71, 798], [122 + i * 71, 798], [134 + i * 71, 810], [76 + i * 71, 810]);
+    return;
+  }
+  if (b.len < 265) {
+    b.from(674, 586, 1260, 840);
+    b.line(R, 6, [676, 690], [694, 690], [709, 735], [735, 672], [745, 706], [764, 638], [792, 724], [803, 690], [1002, 690]);
+    b.spring(824, 612, 975, 770, '#4a4a4d');
+    b.text('RADEON', 1070, 691, 120, R, { style: '800', stretch: 1.2 });
+    b.mark(pulseWord, 960, 802, 116, W);
+    for (const [y, x] of [[655, 1062], [722, 1068]] as const) for (const q of hatch([[x - 20, y - 12], [x + 40, y - 12], [x + 24, y + 13], [x - 36, y + 13]], 125, 9, 6)) b.slot(...q);
+    for (const q of hatch([[1160, 605], [1233, 605], [1240, 690], [1240, 820], [1160, 820]], 135, 22, 11)) b.window(...q);
+    for (let i = 0; i < 5; i++) b.slot([720 + i * 78, 822], [778 + i * 78, 822], [790 + i * 78, 832], [732 + i * 78, 832]);
+    return;
+  }
+  b.line('#55575c', 1.2, [850, 356], [705, 356], [692, 386], [692, 470], [704, 482], [830, 482]);
+  b.line('#55575c', 1.2, [985, 356], [1205, 356], [1228, 374], [1228, 462], [1212, 480], [1075, 480]);
+  b.line('#55575c', 1.2, [1142, 358], [1038, 492]);
+  b.line(R, 5, [690, 420], [706, 420], [717, 392], [743, 457], [766, 400], [770, 410], [790, 347], [822, 446], [832, 420], [1110, 420]);
+  b.spring(835, 348, 970, 485, '#4a4a4d');
+  b.mark(pulseWord, 776, 494, 110, W);
+  b.text('RADEON', 1178, 420, 92, '#c96a6c', { style: '800', stretch: 1.2 });
+  for (const y of [368, 481]) for (const q of hatch([[1130, y - 7], [1158, y - 7], [1148, y + 7], [1120, y + 7]], 125, 7, 6)) b.slot(...q);
+  // Trapezoids leaning in turn along the edge.
+  const x = [722, 806, 893, 975, 1038, 1090];
+  for (let i = 0; i < 5; i++) {
+    const [a, c, s] = [x[i]! + 4, x[i + 1]! - 4, i % 2 ? 1 : -1];
+    b.slot([a + (s > 0 ? 0 : 22), 518], [c - (s > 0 ? 22 : 0), 518], [c, 542], [a, 542]);
+  }
+}
+
+/** Sapphire Pulse, RX 9000. */
+function pulse9(b: BackPen) {
+  if (b.fans < 3) {
+    b.from(46, 597, 621, 846);
+    b.screws(four(210, 608, 318, 717));
+    b.line('#54565b', 1, [90, 660], [120, 632], [200, 632]);
+    b.line('#54565b', 1, [240, 800], [290, 760], [290, 700]);
+    b.line(RED, 6, [503, 598], [402, 703], [336, 662], [362, 716], [345, 711], [374, 773], [309, 740], [326, 771], [272, 824]);
+    amd(b, 122, 706, 104, W);
+    b.mark(pulseWord, 176, 799, 110, W);
+    b.window([522, 625], [570, 625], [583, 640], [583, 682]);
+    b.window([480, 625], [506, 625], [583, 697], [583, 810], [570, 824], [550, 824], [466, 742], [466, 640]);
+    b.window([466, 757], [533, 824], [480, 824], [466, 810]);
+    for (const q of hatch([[118, 828], [308, 828], [314, 839], [110, 839]], 120, 22, 8)) b.slot(...q);
+    return;
+  }
+  b.line('#54565b', 1, [905, 470], [985, 470], [1040, 420]);
+  b.line('#54565b', 1, [700, 350], [760, 350], [790, 380]);
+  b.line(RED, 7, [678, 515], [712, 457], [750, 480], [722, 383], [792, 419], [868, 325]);
+  b.spring(787, 329, 903, 444, '#8f8a87');
+  amd(b, 965, 420, 86, W);
+  b.mark(pulseWord, 824, 471, 104, W);
+  for (const q of hatch([[1052, 364], [1070, 347], [1230, 347], [1238, 356], [1238, 386], [1052, 386]], 130, 25, 8)) b.window(...q);
+  b.window(...rr(1052, 397, 1236, 470, 6));
+  for (const q of hatch([[1052, 480], [1238, 480], [1238, 505], [1226, 517], [1092, 517]], 130, 25, 8)) b.window(...q);
+  for (const q of hatch([[712, 510], [890, 510], [885, 530], [706, 530]], 125, 13, 6)) b.slot(...q);
+}
+
+/** ZOTAC: horns, slanted name, two hooks and a field of slits beside a crossed window. */
+function zotac2(b: BackPen, ink: string, washer?: string) {
+  b.mark(hornLines, 766, 122, 92, ink);
+  b.text(b.family, 916, 140, 188, ink, { rot: -45, style: '700' });
+  b.line(ink, 1.6, [790, 279], [852, 212]);
+  b.poly(ink, [970, 18], [1052, 18], [1000, 76], [986, 76], [1008, 44], [952, 44]);
+  b.poly(ink, [882, 216], [896, 216], [872, 247], [930, 247], [900, 276], [828, 276]);
+  b.text('ZOTAC GAMING', 1249, 148, 78, ink, { rot: -90, style: '900', stretch: 0.8 });
+  b.screws(four(825, 60, 952, 186), washer);
+  for (const q of hatch([[990, 96], [1012, 90], [1062, 150], [1062, 262], [1000, 250], [935, 180]], 45, 6, 8)) for (const r of hatch(q, -45, 42, 7)) b.slot(...r);
+  b.window([1088, 26], [1192, 26], [1206, 42], [1131, 120]);
+  b.window([1073, 42], [1116, 132], [1073, 176]);
+  b.window([1216, 60], [1216, 215], [1141, 131]);
+  b.window([1073, 196], [1129, 143], [1206, 232], [1176, 266], [1073, 266]);
+  b.slot([1229, 90], [1236, 98], [1236, 230], [1229, 236]);
+}
+
+/** PNY's plate with the big arrow; the EPIC-X has it outlined in silver. */
+function pny(b: BackPen, argb: boolean) {
+  for (let i = 0; i < 7; i++) b.line('#33353a', 0.9, ...Array.from({ length: 25 }, (_, k): Pt => [60 + k * 16, 420 + Math.sin(k / 3.2 + 0.4) * (28 + i * 9)]));
+  b.spring(160, 334, 248, 464);
+  b.text(`${b.family} ${b.chip}`, 153, b.fans < 3 ? 484 : 514, 244, W, { style: '700' });
+  if (argb) b.line('#6b6e75', 1.2, [334, 466], [334, 448], [344, 442], [433, 442], [433, 466], [334, 466]);
+  b.mark(pnyMark, 384, 455, 84, W);
+  b.window([441, 370], [455, 362], [516, 427], [455, 492], [441, 484]);
+  b.window([470, 332], [583, 332], [599, 348], [599, 404], [530, 342], [480, 342]);
+  b.window([470, 522], [583, 522], [599, 506], [599, 450], [530, 512], [480, 512]);
+  if (argb) for (const d of [0]) b.line('#aeb2b8', 3, [460 + d, 354], [522, 354], [603, 427], [522, 500], [460, 500], [533, 427], [460, 354], [522, 354]);
+}
+
+/** XFX: a plain window and grooves pressed across the rest. */
+function xfxLong(b: BackPen, ends: boolean) {
+  for (let i = 0; i < 13; i++) {
+    const y = 92 + i * 9.3;
+    b.line('#1b1c1f', 3.4, [52 + i * 2.4, y - 26 + i * 1.6], [84, y - 26 + i * 1.6], [140, y], [456, y]);
+  }
+  b.window([463, 74], [578, 60], [578, 202], [463, 217]);
+  if (ends) for (let i = 0; i < 13; i++) b.slot([605, 66 + i * 10], [616, 70 + i * 10], [616, 75 + i * 10], [605, 71 + i * 10]);
+}
+
+export const BACKS: Record<GpuLookId, Back> = {
+  // Two bays of fins and the silver X are built with the frame; only the chip's name is printed.
+  fe: {
+    col: '#3f4147',
+    fin: 'metal',
+    box: [46, 316, 620, 546],
+    closed: 1,
+    draw: (b) => b.text(`RTX ${b.chip}`, 277, 505, 62, '#d5d5d6', { rot: -46, style: '400' }),
+  },
+
+  'asus-tuf': {
+    col: '#6a656d',
+    fin: 'metal',
+    box: [33, 32, 625, 257],
+    draw(b) {
+      for (const y of [72, 100, 128, 157, 186, 213]) {
+        b.line('#48444b', 1.6, [78, y], [422, y]);
+        b.line('#85808a', 1, [78, y + 2], [422, y + 2]);
+      }
+      b.text(b.family, 60, 130, 176, W, { rot: -90, style: '700' });
+      b.text('TUF', 138, 139, 86, '#2a292d', { style: '900', stretch: 1.05 });
+      b.text('GAMING', 138, 181, 83, '#2a292d', { style: '900', stretch: 0.85 });
+      for (const q of hatch([[102, 197], [144, 197], [138, 207], [96, 207]], 122, 7, 4)) b.poly('#2a292d', ...q);
+      b.spring(181, 79, 272, 210);
+      b.window([469, 70], [583, 70], [546, 118], [506, 118]);
+      b.window([450, 88], [497, 134], [497, 156], [450, 200]);
+      b.window([602, 88], [555, 134], [555, 156], [602, 200]);
+      b.window([469, 218], [583, 218], [546, 172], [506, 172]);
+      b.mark(tuf, 526, 145, 58, '#121214');
+      b.screws([[439, 97], [439, 193]]);
+    },
+  },
+
+  'asus-prime': {
+    col: '#222327',
+    fin: 'brushed',
+    box: [682, 44, 1262, 250],
+    draw(b) {
+      b.poly('#45474c', [1010, 44], [1262, 44], [1262, 250], [1010, 250]);
+      b.line('#d5d7da', 1.6, [734, 46], [734, 60], [737, 67], [745, 71], [1009, 71]);
+      b.line('#d5d7da', 1.4, [682, 228], [1009, 228]);
+      b.line('#e8eaec', 2.4, [1009, 44], [1009, 250]);
+      b.text(b.family, 714, 137, 176, W, { rot: -90, style: '700' });
+      b.text('PRIME', 1241, 150, 74, '#8a8d94', { rot: -90, style: '700', stretch: 1.2 });
+      b.screws(four(828, 97, 920, 189));
+      b.window(...rr(1023, 67, 1099, 170, 11));
+      b.window(...rr(1023, 185, 1099, 229, 11));
+      b.window(...rr(1113, 67, 1223, 229, 14));
+    },
+  },
+
+  'asus-dual': {
+    col: '#303237',
+    box: [1640, 107, 1976, 266],
+    draw: (b) => BACKS['asus-dual-silver'].draw(b),
+  },
+  'asus-dual-silver': {
+    col: '#36383d',
+    box: [1640, 107, 1976, 266],
+    draw(b) {
+      const G = '#8f9298';
+      b.text(b.family, 1666, 189, 142, G, { rot: -90, style: '700' });
+      for (const [x, y] of four(1749, 143, 1829, 224)) b.line(G, 1, ...disc(x, y, 8, 20), [x + 8, y]);
+      b.screws(four(1749, 143, 1829, 224));
+      b.line(G, 1.2, [1836, 147], [1862, 124], [1928, 124]);
+      b.line(G, 1.2, [1754, 217], [1764, 206], [1764, 168], [1770, 162], [1808, 162], [1822, 150]);
+      b.line(G, 1.2, [1822, 217], [1812, 206], [1770, 206], [1764, 200]);
+      b.line(G, 1.2, [1814, 164], [1814, 206]);
+      b.line(G, 1.4, [1835, 230], [1866, 264]);
+      b.poly(G, [1729, 170], [1741, 158], [1741, 163], [1734, 171], [1734, 204], [1729, 204]);
+      // The angular mark in the middle.
+      b.line(G, 3.4, [1788, 177], [1777, 177], [1773, 181], [1773, 190], [1777, 193], [1787, 193], [1794, 176], [1803, 176], [1803, 194]);
+      for (const q of hatch([[1782, 220], [1812, 220], [1810, 226], [1780, 226]], 120, 2.4, 2.4)) b.poly(G, ...q);
+      b.window([1905, 158], [1926, 134], [1952, 134], [1952, 160]);
+      b.window([1905, 166], [1952, 168], [1952, 180], [1920, 206], [1905, 192]);
+      b.window([1926, 208], [1952, 186], [1952, 247], [1934, 247]);
+      for (const y of [178, 186, 194]) for (const x of [1960, 1965]) b.slot(...disc(x, y, 1.8, 8));
+    },
+  },
+
+  'rog-astral': {
+    col: '#414348',
+    box: [36, 318, 624, 544],
+    draw(b) {
+      const D = '#2d2f33';
+      b.text(b.family, 46, 430, 172, '#9a9da2', { rot: -90, style: '700' });
+      b.line(D, 1, [80, 334], [395, 334], [432, 366]);
+      b.line(D, 1, [68, 348], [68, 520], [80, 532], [330, 532], [396, 470], [430, 470]);
+      b.line(D, 1, [110, 334], [172, 396]);
+      b.line(D, 1, [250, 480], [290, 440], [290, 380], [330, 334]);
+      b.line(D, 1, [150, 532], [180, 500]);
+      b.mark(icon(ROG, 1.9), 273, 426, 17, '#a9acb1');
+      b.text('A S T R A L', 348, 426, 104, '#8a8d92', { style: '400' });
+      b.spring(175, 362, 260, 488);
+      b.fan(523, 437, 93);
+      b.window([582, 334], [600, 334], [600, 372]);
+      b.window([600, 506], [600, 528], [582, 528]);
+      b.screws([[413, 381], [413, 470]]);
+    },
+  },
+
+  'msi-gaming': { col: '#2a2b30', fin: 'brushed', box: [671, 310, 1262, 543], draw: msiGaming },
+
+  'msi-ventus': {
+    col: '#3b3d42',
+    box: [674, 607, 1267, 819],
+    draw(b) {
+      const D = '#2a2c30';
+      b.line(D, 1.2, [678, 660], [800, 660], [820, 640], [1020, 640]);
+      b.line(D, 1.2, [678, 775], [945, 775], [962, 760], [962, 640]);
+      b.text(b.family, 1142, 626, 182, W, { style: '700' });
+      b.line(W, 1.8, [861, 671], [886, 681], [884, 712], [861, 734], [838, 712], [836, 681], [861, 671], [886, 681]);
+      b.mark(dragonMark, 861, 701, 40, W);
+      b.screws(four(822, 637, 903, 764));
+      b.window([1023, 640], [1168, 640], [1084, 705], [1023, 705]);
+      b.window([1118, 718], [1200, 652], [1212, 645], [1241, 645], [1241, 754], [1226, 754], [1190, 722]);
+      b.window([1023, 742], [1160, 742], [1222, 772], [1222, 793], [1023, 793]);
+      for (const [x, y] of [[1060, 722], [1069, 722], [1078, 722], [1087, 722], [1064, 731], [1073, 731], [1082, 731]] as const) b.slot(...disc(x, y, 3, 10));
+    },
+  },
+
+  'msi-shadow': {
+    col: '#2c2e33',
+    cut: 8,
+    box: [75, 601, 550, 770],
+    draw(b) {
+      const D = '#1f2024';
+      b.line(D, 1.2, [88, 768], [88, 640], [112, 612], [280, 612], [322, 646], [330, 690]);
+      b.text('GEFORCE', 185, 649, 98, W, { style: '700' });
+      b.text('RTX', 156, 669, 41, W, { style: '700' });
+      b.text('msi', 135, 727, 76, W, { style: 'italic 900', stretch: 1.2 });
+      b.screws(four(193, 627, 258, 727));
+      b.window([333, 622], [342, 612], [419, 612], [419, 624], [386, 660], [386, 672], [333, 722]);
+      b.window([440, 612], [500, 612], [506, 618], [362, 744], [346, 744], [336, 736], [400, 680], [400, 660]);
+      b.window([516, 628], [534, 652], [538, 690], [530, 726], [516, 744], [392, 744]);
+    },
+  },
+
+  'msi-suprim': {
+    col: '#9b9498',
+    fin: 'brushed',
+    box: [33, 31, 621, 254],
+    draw(b) {
+      b.poly('#8b8489', [33, 31], [310, 31], [33, 176]);
+      b.poly('#3a3c42', [486, 31], [621, 31], [621, 254], [398, 254]);
+      b.text(b.family, 145, 46, 152, '#3a373b', { style: '700' });
+      for (const q of hatch([[494, 40], [612, 40], [612, 190], [500, 247], [412, 247]], -26, 7.5, 7)) b.window(...q);
+      b.raise('#c9cacd', 'metal', [532, 98], [557, 113], [557, 166], [532, 181], [508, 166], [508, 113]);
+      b.over();
+      b.line('#6f7175', 0.9, [508, 113], [557, 166]);
+      b.line('#6f7175', 0.9, [557, 113], [508, 166]);
+      b.line('#6f7175', 0.9, [532, 98], [532, 181]);
+      b.line('#6f7175', 0.9, [508, 140], [557, 140]);
+    },
+  },
+
+  'msi-vanguard': {
+    col: '#a29b9e',
+    fin: 'brushed',
+    box: [672, 37, 1258, 254],
+    draw(b) {
+      const K = '#1b1b1e';
+      b.text(b.family, 793, 46, 153, '#38363a', { style: '700' });
+      b.mark(dragonMark, 790, 176, 166, K);
+      b.raise('#26272b', 'carbon', [908, 48], [1046, 40], [1083, 62], [1052, 80], [950, 84]);
+      b.raise('#26272b', 'carbon', [923, 114], [1038, 143], [1041, 214], [1012, 230], [918, 160]);
+      b.line('#77727a', 1.2, [900, 40], [880, 60], [1070, 254]);
+      b.window([1062, 78], [1163, 78], [1140, 104], [1084, 103]);
+      b.window([1172, 80], [1228, 80], [1228, 142], [1128, 142]);
+      b.window([1130, 146], [1228, 146], [1228, 202], [1114, 158]);
+      b.window([1046, 157], [1080, 157], [1136, 200], [1120, 214], [1046, 214]);
+      b.window([1064, 41], [1190, 41], [1172, 53], [1082, 53]);
+      b.window([1066, 236], [1192, 236], [1192, 246], [1074, 246]);
+      b.poly('#2d2e32', [1200, 37], [1258, 37], [1258, 60], [1242, 60]);
+      b.poly('#2d2e32', [1200, 254], [1258, 254], [1258, 232], [1242, 232]);
+      b.over();
+      b.text('msi', 1008, 177, 54, W, { style: 'italic 900', stretch: 1.2 });
+    },
+  },
+
+  'sapphire-pulse': { col: PULSE_BLACK, box: [676, 326, 1265, 543], draw: pulse9 },
+  'sapphire-pulse-7': { col: PULSE_BLACK, box: [670, 314, 1268, 557], draw: pulse7 },
+
+  'sapphire-pure': {
+    col: '#dcdee2',
+    box: [1398, 1152, 1866, 1326],
+    pale: 1,
+    draw(b) {
+      const K = '#26272b';
+      const G = '#8b8f97';
+      amd(b, 1445, 1204, 64, K);
+      b.text('PURE', 1445, 1278, 62, K, { style: '900', stretch: 1.1 });
+      b.text('SAPPHIRE', 1430, 1266, 30, K, { style: '700' });
+      b.spring(1481, 1154, 1579, 1250, '#54565b');
+      // Circuit traces running up to the right, each ending in a dot.
+      for (const [x, y, l] of [[1580, 1254, 78], [1592, 1262, 60], [1566, 1282, 96], [1612, 1262, 86], [1600, 1294, 70], [1640, 1252, 44], [1606, 1212, 46]] as const) {
+        b.line(G, 0.9, [x, y], [x + l, y - l]);
+        b.line(G, 0.9, ...disc(x - 2, y + 2, 2.4, 10), [x + 0.4, y + 2]);
+      }
+      b.window(...rr(1712, 1170, 1832, 1188, 4));
+      b.window([1675, 1203], [1690, 1198], [1832, 1198], [1832, 1236], [1716, 1236], [1716, 1226], [1675, 1222]);
+      b.window(...rr(1712, 1244, 1832, 1282, 4));
+      b.window(...rr(1712, 1290, 1832, 1306, 4));
+      b.slot(...rr(1422, 1300, 1568, 1310, 4));
+    },
+  },
+
+  'sapphire-nitro': {
+    col: '#84878b',
+    box: [682, 604, 1250, 825],
+    closed: 1,
+    draw(b) {
+      if (b.len < 310) {
+        // RX 9060 XT.
+        b.from(40, 32, 620, 262);
+        amd(b, 116, 90, 108, '#36383c');
+        b.screws(four(170, 45, 258, 134));
+        for (let i = 0; i < 9; i++) b.line('#75787c', 0.7, [250 + i * 8, 60 + i * 9], [300, 110 + i * 9], [350 - i * 8, 60 + i * 9]);
+        b.window([396, 64], [490, 64], [570, 142], [570, 206], [557, 220], [462, 220], [382, 143], [382, 78]);
+        b.window([506, 64], [560, 64], [570, 74], [570, 127]);
+        b.window([382, 158], [445, 220], [394, 220], [382, 208]);
+        return;
+      }
+      b.mark(fox, 710, 681, 34, '#a3a6aa');
+      b.text('NITRO+', 776, 688, 92, '#a3a6aa', { style: '900', stretch: 1.15 });
+      b.text('SAPPHIRE', 752, 674, 44, '#a3a6aa', { style: '700' });
+      b.spring(822, 623, 927, 730, '#5d5a57');
+      b.window([1064, 617], [1198, 617], [1198, 800], [1064, 800]);
+      b.raise('#1d1e21', 'plastic', [1076, 641], [1178, 641], [1196, 692], [1186, 724], [1076, 724]);
+      b.raise('#1d1e21', 'plastic', [1076, 733], [1186, 733], [1196, 762], [1160, 786], [1076, 786]);
+      b.over();
+      for (const y of [662, 684, 746, 768]) for (let i = 0; i < 6; i++) b.line('#050506', 3, [1086 + i * 14, y - 4], [1086 + i * 14, y + 4]);
+      b.screws([[750, 626], [1015, 627], [747, 794], [938, 795], [746, 657], [992, 643], [992, 785]]);
+    },
+  },
+
+  'sapphire-nitro-7': {
+    col: '#6d6f71',
+    box: [678, 38, 1258, 258],
+    draw(b) {
+      const K = '#232427';
+      for (const x0 of [731, 1049])
+        for (let i = 0; i < (x0 < 800 ? 6 : 9); i++) for (let j = 0; j < 11; j++) if (j < 4 || j > 6) b.poly(K, ...disc(x0 + i * 12.4, 69 + j * 12.8, 2.4, 10));
+      b.line('#8d9092', 1, [840, 119], [718, 119], [714, 123], [714, 140], [718, 144], [840, 144]);
+      b.text('RADEON', 765, 131, 84, '#b9bcbe', { style: '700', stretch: 1.25, hollow: 1 });
+      b.poly('#56585c', ...rr(1061, 121, 1153, 143, 4));
+      b.text('SAPPHIRE', 1107, 132, 78, '#7d8084', { style: '900', stretch: 1.2, hollow: 0.9 });
+      b.spring(820, 69, 938, 190, '#232326');
+      for (const [a, c] of [[745, 785], [797, 829], [839, 928], [937, 975], [984, 1022]] as const) b.slot(...rr(a, 217, c, 234, 3));
+      b.window(...rr(1190, 65, 1230, 234, 8));
+      b.raise('#1e1f22', 'plastic', [1177, 146], [1218, 146], [1218, 178], [1190, 178], [1177, 170]);
+    },
+  },
+  'sapphire-nitro-79': {
+    col: '#868783',
+    box: [33, 320, 620, 543],
+    draw(b) {
+      const K = '#2a2b2d';
+      for (const x0 of [78, 440])
+        for (let i = 0; i < (x0 < 100 ? 7 : 8); i++) for (let j = 0; j < 11; j++) if (j < 4 || j > 6) b.poly(K, ...disc(x0 + i * 12.4, 348 + j * 12.2, 2.3, 10));
+      b.line('#a3a4a0', 1, [205, 396], [76, 396], [72, 400], [72, 418], [76, 422], [205, 422]);
+      b.text('RADEON', 152, 409, 88, '#c3c4c0', { style: '700', stretch: 1.25, hollow: 1 });
+      b.poly('#5f605e', ...rr(438, 398, 530, 420, 4));
+      b.text('SAPPHIRE', 484, 409, 80, '#8d8e8b', { style: '900', stretch: 1.2, hollow: 0.9 });
+      b.spring(175, 328, 338, 490, '#5b5855');
+      for (let i = 0; i < 25; i++) for (const y of [521, 532]) b.poly(K, ...disc(138 + i * 12, y, 2.2, 10));
+      b.window([547, 352], [592, 352], [592, 508], [547, 508]);
+      b.screws([[97, 411], [410, 403], [410, 486], [257, 505]]);
+    },
+  },
+
+  'gb-windforce': {
+    col: '#232528',
+    box: [35, 128, 900, 448],
+    draw(b) {
+      for (let i = 0; i < 4; i++) b.line(W, 4.2, [35, 239 + i * 8.5], [398 + i * 3, 239 + i * 8.5], [508 + i * 12, 128]);
+      for (let i = 0; i < 7; i++) {
+        const x = i * 13;
+        b.line(i > 4 ? '#a9acb1' : W, 6, [304 + x, 448], [566 + x, 170]);
+      }
+      b.line('#c3c6ca', 1.3, [395, 440], [456, 376], [456, 384], [606, 232], [606, 218]);
+      b.text('GIGABYTE', 141, 293, 156, '#d5d7da', { style: '800' });
+      b.text(b.family, 711, 150, 262, '#a4a7ac', { style: '700' });
+      b.spring(236, 160, 383, 369, '#18191c');
+      b.window([645, 184], [657, 172], [842, 172], [842, 382], [820, 405], [645, 405]);
+      b.poly('#a4a7ac', [612, 340], [620, 332], [620, 396], [612, 388]);
+      b.screws([[529, 334], [608, 310], [514, 143], [196, 141], [196, 387]]);
+    },
+  },
+
+  'gb-eagle': {
+    col: '#45484c',
+    round: 9,
+    box: [935, 128, 1800, 448],
+    draw(b) {
+      const D = '#34363a';
+      for (let i = 0; i < 19; i++) for (let j = 0; j < 13; j++) b.poly('#8b8e93', [986 + i * 8.6, 230 + j * 8.8], [991 + i * 8.6, 230 + j * 8.8], [991 + i * 8.6, 235 + j * 8.8], [986 + i * 8.6, 235 + j * 8.8]);
+      b.poly('#45484c', [1016, 252], [1148, 252], [1148, 284], [1016, 284]);
+      b.poly('#2f3135', [986, 300], [1000, 256], [1018, 292], [1002, 282], [1010, 312], [996, 298]);
+      b.line(D, 2, [1140, 176], [994, 176], [984, 186], [984, 370], [994, 380], [1110, 380], [1140, 350]);
+      b.line(D, 2, [1262, 132], [1320, 190], [1060, 446]);
+      b.line(D, 2, [1325, 190], [1545, 410]);
+      b.line('#a4a7ac', 1.4, [1322, 198], [1498, 372], [1498, 382], [1396, 382], [1388, 390], [1144, 390], [1137, 384], [1137, 376], [1322, 198]);
+      b.text('EAGLE', 1083, 267, 118, '#4a9ccc', { style: '700', stretch: 1.4 });
+      b.text(b.family, 1611, 150, 262, '#a4a7ac', { style: '700' });
+      b.text('GIGABYTE', 1663, 427, 158, '#a4a7ac', { style: '800' });
+      b.text('RISE TO THE TOP', 1186, 398, 84, '#a4a7ac', { style: '400', stretch: 1.2 });
+      for (const q of hatch([[1502, 416], [1562, 416], [1576, 440], [1516, 440]], 60, 7, 6)) b.poly(D, ...q);
+      b.spring(1136, 160, 1283, 369, '#18191c');
+      b.window([1525, 172], [1741, 172], [1741, 406], [1540, 406], [1525, 392]);
+      b.screws([[1428, 334], [1507, 310], [1414, 143], [1096, 141], [1096, 387]]);
+    },
+  },
+
+  'gb-gaming': {
+    col: '#74747a',
+    box: [33, 603, 624, 830],
+    draw(b) {
+      const D = '#4b4c51';
+      for (let i = 0; i < 8; i++) b.line(D, 1.8, [82 + i * 5, 612], [82 + i * 5, 778 - i * 3], [122 + i * 3, 820 - i * 5], [330 - i * 4, 820 - i * 5], [420 - i * 4, 730 - i * 5]);
+      b.text('GAMING', 97, 684, 118, '#3b3c40', { rot: -90, style: 'italic 900', stretch: 1.5 });
+      b.line('#8d8e94', 1.1, [276, 660], [290, 652], [438, 652]);
+      b.line('#8d8e94', 1.1, [276, 768], [420, 768], [440, 750]);
+      b.poly(D, [130, 706], [146, 700], [150, 736], [130, 752]);
+      b.text('GIGABYTE', 361, 709, 116, '#dfe0e3', { style: '800' });
+      b.text(b.family, 608, 720, 156, '#cfd0d3', { rot: -90, style: '700' });
+      b.spring(153, 640, 278, 783);
+      b.window([442, 642], [592, 642], [592, 803], [466, 803], [442, 779]);
+    },
+  },
+
+  aorus: {
+    col: '#34373b',
+    box: [30, 618, 900, 947],
+    draw(b) {
+      b.poly('#0e0f11', [76, 654], [570, 654], [570, 885], [160, 885], [76, 800]);
+      // Rays from the falcon's eye.
+      for (let i = 0; i < 88; i++) {
+        const a = (i / 88) * Math.PI * 2;
+        const [c, s] = [Math.cos(a), Math.sin(a)];
+        const far = Math.min(c > 0 ? 98 / c : -372 / c, s > 0 ? 100 / s : -128 / s);
+        if (far > 60) b.line('#6b6f75', 1.4, [456 + c * 58, 784 + s * 58], [456 + c * far, 784 + s * far]);
+      }
+      b.mark(falcon, 452, 776, 130, '#3a3d42');
+      b.line('#5b5f66', 1.6, [384, 764], [410, 850], [450, 836], [520, 770]);
+      b.line('#6b6f75', 2, [76, 654], [780, 654], [852, 700], [852, 905], [190, 905], [76, 800], [76, 654]);
+      b.poly('#0b0c0e', [558, 654], [588, 654], [588, 885], [558, 885]);
+      b.poly('#b7c3d8', [588, 654], [601, 654], [601, 885], [588, 885]);
+      b.text('AORUS', 571, 746, 92, '#c78fd8', { rot: 90, style: 'italic 900', stretch: 1.2 });
+      b.text(b.family, 875, 785, 216, '#a4a7ac', { rot: 90, style: '700' });
+      b.spring(196, 658, 378, 874, '#3a3d42');
+      b.window([602, 655], [780, 655], [850, 700], [850, 903], [602, 903]);
+    },
+  },
+
+  'aorus-elite': {
+    col: '#2a2c30',
+    box: [937, 626, 1800, 944],
+    draw(b) {
+      b.poly('#4a4d53', [1090, 626], [1800, 626], [1800, 884]);
+      b.poly('#b4b8bf', [1100, 626], [1420, 626], [1440, 750]);
+      b.poly('#2a2c30', [1400, 660], [1500, 626], [1520, 790], [1440, 756]);
+      b.mark(falcon, 1484, 722, 124, '#141518');
+      for (const [x, w] of [[1022, 32], [1142, 22]] as const) b.poly('#a9adb4', [x, 944], [x + w, 944], [x + w + 262, 626], [x + 262, 626]);
+      b.line('#17181b', 2, [1160, 944], [1440, 640]);
+      amd(b, 1059, 720, 132, '#c9ccd0');
+      b.screws(four(1101, 646, 1240, 788));
+      for (let i = 0; i < 13; i++) for (const y of [908, 922]) b.slot([958 + i * 19, y], [970 + i * 19, y], [964 + i * 19, y + 8], [952 + i * 19, y + 8]);
+      for (const q of hatch([[1636, 668], [1754, 668], [1754, 866], [1560, 790], [1560, 762]], -50, 12, 9)) b.window(...q);
+      for (const q of hatch([[1516, 836], [1590, 872], [1754, 888], [1754, 928], [1516, 928]], 50, 12, 9)) b.window(...q);
+      b.poly('#8d9197', [1520, 784], [1684, 846], [1684, 880], [1502, 812]);
+      b.text('AORUS', 1595, 832, 104, '#d9c7f0', { rot: 20, style: 'italic 900', stretch: 1.2 });
+    },
+  },
+
+  'zotac-solid': {
+    col: '#69676a',
+    cut: 8,
+    box: [41, 50, 626, 250],
+    draw(b) {
+      const G = '#b08e68';
+      b.mark(hornLines, 126, 143, 92, G);
+      b.text(b.family, 332, 143, 148, '#a5a3a6', { rot: -45, style: '700' });
+      b.poly(G, [402, 62], [467, 62], [424, 108], [412, 108], [431, 82], [388, 82]);
+      b.poly(G, [340, 173], [351, 173], [331, 199], [374, 199], [351, 221], [292, 221]);
+      b.text('ZOTAC GAMING', 618, 148, 58, G, { rot: -90, style: '900', stretch: 0.8 });
+      b.screws(four(184, 77, 265, 203));
+      for (const q of hatch([[398, 110], [414, 106], [505, 196], [505, 232], [395, 232], [344, 172]], 45, 5, 6.5)) for (const r of hatch(q, -45, 32, 5)) b.slot(...r);
+      b.window([453, 66], [582, 66], [591, 76], [519, 140]);
+      b.window([436, 82], [507, 149], [476, 177], [436, 138]);
+      b.window([601, 84], [601, 214], [532, 149]);
+      b.window([520, 160], [588, 224], [578, 235], [512, 235], [512, 200], [492, 187]);
+      b.slot([605, 80], [610, 86], [610, 196], [605, 202]);
+    },
+  },
+  'zotac-amp': { col: '#5f5d60', cut: 10, box: [692, 8, 1262, 278], draw: (b) => zotac2(b, '#b99470', '#b2714e') },
+  // The AMP's plate in the Twin Edge's grey.
+  'zotac-twin': { col: '#33353a', cut: 10, box: [692, 8, 1262, 278], draw: (b) => zotac2(b, '#a4a7ad') },
+
+  pny: { col: '#26282c', box: [28, 318, 625, 534], draw: (b) => pny(b, false) },
+  'pny-argb': { col: '#2a2c31', box: [28, 318, 625, 534], draw: (b) => pny(b, true) },
+  'pny-slim': {
+    col: '#2b2d32',
+    round: 9,
+    box: [677, 304, 1267, 567],
+    draw(b) {
+      b.mark(pnyMark, 750, 401, 126, W);
+      b.text(b.family.split(' ')[0]!, 748, 498, 122, W, { style: '700' });
+      b.text(`RTX ${b.chip}`, 752, 524, 130, W, { style: '700' });
+      b.spring(815, 320, 913, 465);
+      b.window(...disc(1138, 438, 103, 64));
+      b.line('#15161a', 3, ...disc(1138, 438, 107, 64), [1245, 438]);
+    },
+  },
+
+  'xfx-swift': {
+    col: '#45464a',
+    box: [680, 600, 1255, 840],
+    draw(b) {
+      for (let i = 0; i < 10; i++) {
+        const y = 638 + i * 11.6;
+        b.line('#26272a', 4.2, [735, y], [822 - i * 7, y], [848 - i * 5, y + 58], [866 + i * 5, y + 58], [895 + i * 7, y], [1040, y]);
+      }
+      for (let i = 0; i < 11; i++) b.slot([697, 636 + i * 11.6], [733, 636 + i * 11.6], [733, 641 + i * 11.6], [697, 641 + i * 11.6]);
+      b.window([1051, 639], [1221, 639], [1221, 806], [1051, 806]);
+      b.screws([[1015, 740], [870, 783]]);
+    },
+  },
+  'xfx-quicksilver': { col: '#303135', box: [36, 37, 625, 247], draw: (b) => xfxLong(b, false) },
+  'xfx-mercury': { col: '#303135', box: [36, 37, 625, 247], draw: (b) => xfxLong(b, true) },
+
+  'asrock-steel-legend': {
+    col: '#dfe2e8',
+    box: [677, 25, 1255, 257],
+    pale: 1,
+    draw(b) {
+      const G = '#bcc2cc';
+      const D = '#757b85';
+      b.poly(G, [684, 80], [780, 80], [812, 112], [812, 150], [790, 176], [700, 176], [684, 160]);
+      b.poly(G, [925, 90], [960, 50], [1030, 50], [1072, 92], [1072, 150], [1030, 192], [960, 192], [925, 150]);
+      b.poly(D, [680, 40], [740, 40], [752, 52], [680, 52]);
+      b.poly(D, [920, 32], [1050, 32], [1062, 44], [932, 44]);
+      b.poly(G, [780, 206], [940, 206], [960, 186], [1000, 214], [780, 214]);
+      amd(b, 752, 122, 78, '#7f858f');
+      b.spring(800, 33, 921, 155, '#4b4a4d');
+      b.mark(steelLegend, 995, 121, 76, D);
+      for (const s of [-1, 1]) for (const d of [44, 58]) b.line(D, 5, [995 + s * d, 106], [995 + s * (d + 12), 121], [995 + s * d, 136]);
+      for (const q of hatch([[822, 178], [890, 178], [874, 202], [806, 202]], 123, 9, 5)) b.poly(D, ...q);
+      b.window([1079, 62], [1090, 52], [1225, 52], [1225, 68], [1160, 68], [1118, 120], [1079, 120]);
+      b.window([1079, 134], [1160, 134], [1112, 188], [1090, 188], [1079, 176]);
+      b.window([1186, 96], [1204, 80], [1243, 80], [1243, 186], [1128, 186], [1176, 134], [1186, 134]);
+      for (const q of hatch([[1108, 235], [1150, 235], [1142, 249], [1100, 249]], 120, 8, 5)) b.poly('#33363b', ...q);
+      b.text('ASRock', 1180, 243, 56, D, { style: 'italic 900', stretch: 1.2 });
+      b.slot([704, 226], [944, 226], [936, 238], [714, 238]);
+    },
+  },
+
+  'asrock-challenger': {
+    col: '#2c2e31',
+    box: [682, 304, 1255, 562],
+    draw(b) {
+      const D = '#1f2023';
+      for (const q of hatch([[770, 345], [900, 345], [980, 380], [980, 470], [800, 470], [700, 420]], 125, 17, 12)) b.poly(D, ...q);
+      b.line('#424449', 1.5, [1030, 345], [960, 345], [1000, 388], [1030, 345]);
+      b.raise('#26272a', 'plastic', ...cutBox(719, 386, 886, 430, 6));
+      b.poly('#222326', [840, 464], [1060, 464], [1040, 490], [866, 490]);
+      b.over();
+      b.text('CHALLENGER', 802, 408, 150, W, { style: '900', stretch: 0.72 });
+      b.text('ASRock', 978, 481, 64, '#8a8b8f', { style: 'italic 900', stretch: 1.2 });
+      for (const [x, y] of [[955, 424], [752, 492], [1060, 508]] as const) for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) b.poly('#b9bbbf', ...disc(x + i * 7 - j * 3, y + j * 6, 1.8, 8));
+      b.screws(four(812, 356, 961, 443));
+      b.window([1084, 342], [1100, 324], [1146, 324], [1146, 336], [1096, 388], [1084, 378]);
+      b.window([1084, 410], [1160, 336], [1206, 380], [1206, 515], [1104, 515], [1084, 495]);
+      for (const [a, c] of [[740, 806], [816, 856], [868, 910], [922, 968]] as const) b.slot([a, 530], [c, 530], [c - 5, 544], [a + 5, 544]);
+      b.slot([1092, 536], [1200, 536], [1200, 546], [1100, 546]);
+    },
+  },
+
+  'asrock-taichi': {
+    col: '#2d2d30',
+    box: [37, 326, 621, 548],
+    draw(b) {
+      const G = '#c79a55';
+      const S = '#57585d';
+      b.poly(S, [37, 372], [80, 372], [150, 440], [250, 440], [262, 452], [140, 452], [70, 384], [37, 384]);
+      b.poly(S, [621, 340], [621, 400], [470, 548], [432, 548]);
+      for (const [x, y, r, n] of [[79, 384, 40, 12], [268, 365, 42, 12], [321, 416, 96, 26], [200, 487, 66, 18], [396, 412, 30, 10]] as const) b.mark(gear(n), x, y, r, G);
+      amd(b, 90, 438, 92, G);
+      b.text('TAICHI', 362, 341, 64, G, { style: '700', stretch: 1.3 });
+      b.line(G, 1.8, [486, 330], [402, 410], [390, 428], [346, 428], [226, 545], [88, 545]);
+      b.spring(143, 332, 252, 440, '#a9a39c');
+      b.window([420, 347], [470, 347], [415, 402]);
+      b.window([490, 347], [512, 347], [415, 452], [415, 420]);
+      b.window([532, 347], [578, 347], [588, 358], [588, 368], [444, 526], [420, 512], [420, 470]);
+      b.window([588, 394], [588, 448], [508, 531], [464, 531]);
+      b.window([588, 470], [588, 520], [578, 531], [528, 531]);
+      for (const q of hatch([[80, 500], [330, 500], [330, 530], [80, 530]], 128, 32, 12)) b.slot(...q);
+      b.screws([[321, 416], [432, 515], [85, 484], [248, 489]]);
+    },
+  },
+
+  'intel-le': {
+    col: '#25262a',
+    round: 9,
+    box: [43, 615, 617, 823],
+    closed: 1,
+    draw(b) {
+      // Four arcs of small squares, growing towards the corner.
+      for (let j = 0; j < 4; j++)
+        for (let i = 0; i < 22; i++) {
+          const a = (180 + (i / 21) * 82) * TURN;
+          const r = 132 - j * 9;
+          const s = 1.1 + 2 * Math.sin(((i + 2) / 25) * Math.PI) - j * 0.35;
+          b.poly('#e9ebee', ...([[-s, -s], [s, -s], [s, s], [-s, s]] as Pt[]).map(([x, y]): Pt => [190 + Math.cos(a) * r + x, 752 + Math.sin(a) * r + y]));
+        }
+      b.text('intel', 187, 713, 70, '#eceef0', { style: '700' });
+      b.text('ARC', 243, 736, 55, '#eceef0', { style: '400', stretch: 1.15 });
+      b.text(b.chip, 260, 751, 27, '#eceef0', { style: '400' });
+      b.poly('#141518', ...rr(371, 631, 593, 804, 9));
+      b.window(...rr(394, 637, 589, 798, 7));
+    },
+  },
+};
+
+/** A name, mark or light on the top edge, read with the backplate up: x runs from the bracket to the far end. */
+export interface EdgePrint {
+  /** Words ({family} and {chip} are filled in from the card), or a mark. */
+  s?: string;
+  d?: Draw;
+  /** Middle and width, as fractions of the card's length. */
+  x: number;
+  w: number;
+  ink?: string;
+  /** Glows on cards that have lighting. */
+  lit?: 1;
+  style?: string;
+  stretch?: number;
+  /** Colour of a raised strip it sits on. */
+  strip?: string;
+}
+
+const B7 = '700';
+const IT = 'italic 900';
+const fam = (x: number, w = 0.24, more: Partial<EdgePrint> = {}): EdgePrint => ({ s: '{family}', x, w, style: B7, ...more });
+
+export const EDGES: Record<GpuLookId, EdgePrint[]> = {
+  fe: [fam(0.8, 0.24, { lit: 1 })],
+  'asus-tuf': [fam(0.16), { d: tuf, x: 0.9, w: 0.045, lit: 1 }],
+  'asus-prime': [fam(0.16), { s: 'ASUS', x: 0.88, w: 0.1, style: IT, stretch: 1.4 }],
+  'asus-dual': [fam(0.27, 0.34), { s: 'ASUS', x: 0.58, w: 0.16, style: IT, stretch: 1.4 }],
+  'asus-dual-silver': [fam(0.27, 0.34), { s: 'ASUS', x: 0.58, w: 0.16, style: IT, stretch: 1.4 }],
+  'rog-astral': [{ d: icon(ROG, 2), x: 0.05, w: 0.04 }, fam(0.2, 0.22)],
+  'msi-gaming': [{ d: dragonMark, x: 0.06, w: 0.035, lit: 1 }, { s: 'msi', x: 0.14, w: 0.09, style: IT, stretch: 1.2, lit: 1 }, fam(0.8)],
+  'msi-ventus': [fam(0.2), { s: 'msi', x: 0.88, w: 0.11, style: IT, stretch: 1.2 }],
+  'msi-shadow': [{ s: 'msi', x: 0.1, w: 0.11, style: IT, stretch: 1.2 }, fam(0.7)],
+  'msi-suprim': [fam(0.16, 0.22), { s: 'SUPRIM', x: 0.86, w: 0.17, style: B7, stretch: 1.3, lit: 1 }],
+  'msi-vanguard': [fam(0.17, 0.22), { s: 'msi', x: 0.86, w: 0.1, style: IT, stretch: 1.2, lit: 1 }],
+  'sapphire-pulse': [{ s: 'SAPPHIRE', x: 0.42, w: 0.17, style: B7, stretch: 1.3, ink: '#b6b9be' }, fam(0.87, 0.18, { ink: '#d3262f', style: '800', stretch: 1.2 })],
+  'sapphire-pulse-7': [{ s: 'SAPPHIRE', x: 0.3, w: 0.2, style: B7, stretch: 1.3, ink: '#b6b9be' }, fam(0.86, 0.2, { ink: '#d3262f', style: '800', stretch: 1.2 })],
+  'sapphire-pure': [fam(0.87, 0.18, { ink: '#54585f', style: '800', stretch: 1.2 })],
+  'sapphire-nitro': [fam(0.5, 0.18, { style: '800', stretch: 1.2 })],
+  'sapphire-nitro-7': [{ s: 'SAPPHIRE', x: 0.68, w: 0.17, style: B7, stretch: 1.3 }, fam(0.88, 0.16, { style: '800', stretch: 1.2 })],
+  'sapphire-nitro-79': [{ s: 'SAPPHIRE', x: 0.68, w: 0.17, style: B7, stretch: 1.3 }, fam(0.88, 0.16, { style: '800', stretch: 1.2 })],
+  'gb-windforce': [{ s: 'GIGABYTE', x: 0.16, w: 0.24, style: '800' }, fam(0.83, 0.26)],
+  'gb-eagle': [{ s: 'GIGABYTE', x: 0.15, w: 0.22, style: '800' }, fam(0.84, 0.24)],
+  'gb-gaming': [fam(0.17), { s: 'GIGABYTE', x: 0.8, w: 0.24, style: '800', lit: 1 }],
+  aorus: [fam(0.16, 0.22), { s: 'AORUS', x: 0.42, w: 0.16, style: IT, stretch: 1.3, lit: 1 }],
+  'aorus-elite': [fam(0.15, 0.19, { style: '800', stretch: 1.2 }), { s: 'AORUS', x: 0.83, w: 0.2, style: IT, stretch: 1.3, lit: 1 }],
+  'zotac-solid': [fam(0.21, 0.24, { ink: '#26241f', strip: '#b59c7d' }), { s: 'ZOTAC GAMING', x: 0.8, w: 0.2, style: '900', lit: 1 }],
+  'zotac-twin': [fam(0.24, 0.32, { ink: '#1f2125', strip: '#8d9096' }), { s: 'ZOTAC GAMING', x: 0.8, w: 0.27, style: '900' }],
+  'zotac-amp': [fam(0.24, 0.32, { ink: '#26241f', strip: '#b99470' }), { s: 'ZOTAC GAMING', x: 0.8, w: 0.27, style: '900', lit: 1 }],
+  pny: [{ d: pnyMark, x: 0.32, w: 0.085 }, { s: '{family} {chip}', x: 0.77, w: 0.36, style: B7 }],
+  'pny-slim': [{ s: '{family} {chip}', x: 0.22, w: 0.34, style: B7 }, { d: pnyMark, x: 0.9, w: 0.08 }],
+  'pny-argb': [{ d: pnyMark, x: 0.42, w: 0.085 }, { s: '{family} {chip}', x: 0.77, w: 0.36, style: B7 }],
+  'xfx-swift': [fam(0.12, 0.17, { style: '800', stretch: 1.25 }), { s: 'XFX', x: 0.89, w: 0.12, style: IT, stretch: 1.7, lit: 1 }],
+  'xfx-quicksilver': [fam(0.12, 0.17, { style: '800', stretch: 1.25 }), { s: 'XFX', x: 0.89, w: 0.12, style: IT, stretch: 1.7 }],
+  // The Mercury wears its names on the front.
+  'xfx-mercury': [],
+  'asrock-steel-legend': [{ s: 'STEEL LEGEND', x: 0.17, w: 0.26, style: '800', lit: 1, ink: '#5b6069' }, fam(0.86, 0.18, { ink: '#5b6069', style: '800', stretch: 1.2 })],
+  'asrock-challenger': [{ s: 'CHALLENGER', x: 0.2, w: 0.3, style: '900', stretch: 0.9 }, fam(0.86, 0.2, { style: '800', stretch: 1.2 })],
+  'asrock-taichi': [{ s: 'TAICHI', x: 0.13, w: 0.15, style: B7, stretch: 1.3, ink: '#c79a55' }, fam(0.87, 0.17, { ink: '#c79a55', style: '800', stretch: 1.2 })],
+  'intel-le': [{ s: 'ARC', x: 0.52, w: 0.12, style: '400', stretch: 1.2, lit: 1 }],
+};
