@@ -12,7 +12,7 @@ import type { FanSlot } from '@pcbuilder/shared';
 
 import { RAD, arcPts, band, block, dome, edgePath, hueStrip, hueWheel, octagon, plate, ribbon, shapeOf, sideLine, smooth, spun, turnPts, turned, whiteDisc, withHole, type P } from './fanKit';
 import { LOOK_INFO, type FanLookId, type MeasuredLookId } from './fanLookList';
-import { arctic, beQuiet, both, coolerMaster, corsair, corsairDisc, deepcool, dot, iconMark, label, lianLi, lianLiDisc, notchedRing, printTexture, rainbowRing, thermalright, thermalrightBlocks, thinRing, tufMark, word, type Draw } from './fanMarks';
+import { crossedScythes, arctic, beQuiet, both, coolerMaster, corsair, corsairDisc, deepcool, dot, iconMark, label, lianLi, lianLiDisc, notchedRing, printTexture, rainbowRing, thermalright, thermalrightBlocks, thinRing, tufMark, word, type Draw } from './fanMarks';
 import { ASUS, ROG } from './gpuBadges';
 import { merge, roundedSquare } from './fanModel';
 import type { Registry, StyledFan } from './fanStyles';
@@ -343,6 +343,7 @@ const R9: Blades = { n: 9, r: [21, 30, 38, 46, 55], sweep: [0, 17, 31, 43, 54], 
 /** TL-H12-X28 and TL-HD13-X28: seven wide blades. */
 const H12: Blades = { n: 7, r: [21, 30, 38, 46, 55], sweep: [0, 13, 25, 35, 44], gap: [16, 14, 13, 13, 15], point: 0.3 };
 const H15: Blades = { n: 11, r: [21.5, 30, 38, 46, 55.5], sweep: [0, 6, 14, 24, 37], gap: [17, 17, 17, 17, 19], point: 0.2 };
+const WT12: Blades = { n: 9, r: [25, 30, 35, 40, 45, 50, 55.5], sweep: [0, -6, -13, -22, -31, -40, -47], gap: [11, 11, 12, 12, 13, 15, 21], point: 0.45 };
 const ID12: Blades = { n: 7, r: [20.5, 30, 40, 50, 56], sweep: [0, 15, 30, 42, 49], gap: [12, 15.5, 14, 13, 12], point: 0.2 };
 const M12Q: Blades = { n: 7, r: [20.5, 30, 40, 50, 53.2], sweep: [0, 9, 20, 32, 39], gap: [13, 15, 18, 22, 26] };
 const E12: Blades = { n: 7, r: [21, 28, 36, 45, 55], sweep: [0, 4, 9, 15, 21], gap: [22, 20, 18, 18, 24], point: 0.3 };
@@ -1707,6 +1708,26 @@ const LOOKS: Record<MeasuredLookId, Look> = {
       g.restore();
     },
     body: (k) => plainBody(k, 4),
+  },
+  // Scythe WONDER TORNADO 120 (Mugen 6 Black Edition), measured from Scythe's straight-on picture.
+  'wonder-tornado': {
+    blades: WT12, hub: 25, cap: 19.5, open: 56.8, back: 25, struts: { n: 4, w: 4.5, a: 60, bend: -55 },
+    frame: ['#2a2b2f', '#2a2b2f'], blade: ['#303136', '#303136'], capCol: ['#1d1e21', '#1d1e21'], hubCol: ['#36373c', '#36373c'],
+    print: () => both(crossedScythes(19, '#d5d7db'), word('SCYTHE', 17, 8.4, '#d5d7db', '700')),
+    body: (k) => {
+      const { h, f, b } = k;
+      k.duct(1.6, 2.4);
+      k.flange(roundedSquare(h - 0.8, 4), f - 5, f - 0.5, [7.5, 2.4]);
+      k.flange(roundedSquare(h - 0.8, 4), b + 0.5, b + 5, [7.5, 2.4]);
+      // Rubber blocks wrap the corners from front to back, two slots pressed into each face.
+      const pad = k.corner([[4, 0], [28, 0], [26.5, 3], [18, 8.5], [8.5, 18], [3, 26.5], [0, 28], [0, 4], [1.2, 1.2]]);
+      k.piece('pad', pad, f - 6, f, 0.3);
+      k.piece('pad', pad, b, b + 6, 0.3);
+      k.blind(7.5, 2.4, 0.2);
+      k.screws(7.5, 2.4, 4.4, 'pad', 0.3);
+      for (const slot of [[[15, 2.2], [22, 2.2], [21, 4], [15.5, 6]], [[2.2, 15], [2.2, 22], [4, 21], [6, 15.5]]] as P[][]) k.piece('dark', k.corner(slot), f - 0.4, f + 0.05, 0);
+      sideWedges(k, 5, 28, 42, 1.2);
+    },
   },
   'kaze-flex': {
     blades: KAZE, hub: 18.5, cap: 17, open: 56.5, back: 19, struts: { n: 4, w: 4.5, a: 60, bend: 40 },

@@ -33100,7 +33100,7 @@
   "type": "Air",
   "samplePriceCents": null,
   "mpn": "SCFM-3000",
-  "makerUrl": null,
+  "makerUrl": "https://www.scythe.co.jp/category/product/cpu-cooler/air-cooling/high-end/scfm-3000/",
   "specs": {
    "h": 154,
    "sk": [
@@ -33120,6 +33120,34 @@
    }
   },
   "image": "/parts/maker/cool-scythe-fuma-3.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-scythe-mugen-6-black-edition",
+  "name": "Mugen 6 Black Edition",
+  "brand": "Scythe",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "SCMG-6000DBE",
+  "makerUrl": "https://www.scythe.co.jp/category/product/cpu-cooler/air-cooling/high-end/scmg-6000dbe/",
+  "specs": {
+   "h": 154,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
  },
  {
   "category": "cool",

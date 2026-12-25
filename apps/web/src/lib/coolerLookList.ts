@@ -52,6 +52,7 @@ export type CoolerLookId =
   | 'frozn-a620-black'
   | 'se-214'
   | 'fuma-3'
+  | 'mugen-6'
   | 'nh-d15'
   | 'nh-d15s'
   | 'nh-d15-g2'
@@ -140,6 +141,7 @@ export const COOLER_LOOKS: Record<string, Entry> = {
   'cool-id-cooling-frozn-a620-black': ['frozn-a620-black', 'black'],
   'cool-id-cooling-frozn-a620-pro-se': ['frozn-a620', 'silver'],
   'cool-id-cooling-se-214-xt': ['se-214', 'silver'],
+  'cool-scythe-mugen-6-black-edition': ['mugen-6', 'black'],
   'cool-scythe-fuma-3': ['fuma-3', 'silver'],
   'cool-noctua-nh-d15': ['nh-d15', 'silver'],
   'cool-noctua-nh-d15-chromax-black': ['nh-d15', 'black'],

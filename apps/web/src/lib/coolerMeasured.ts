@@ -13,7 +13,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { RAD, arcPts, block, dome, hueStrip, plate, shapeOf, withHole, type P } from './fanKit';
 import type { FanLookId } from './fanLookList';
 import type { CoolerFinish, CoolerLookId } from './coolerLookList';
-import { arctic, beQuiet, both, coolerMaster, deepcool, printTexture, thermalrightBlocks, word, type Draw } from './fanMarks';
+import { arctic, beQuiet, both, coolerMaster, crossedScythes, deepcool, printTexture, thermalrightBlocks, word, type Draw } from './fanMarks';
 import { merge } from './fanModel';
 import type { Registry } from './fanStyles';
 
@@ -1045,6 +1045,17 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
       c.art('se214', 60, 14, c.top + 1.96, 0, both(word('ID-COOLING', 40, 0.35, '#3b3e44', '700'), word('ID-COOLING', 40, 0, '#08090b', '700')));
     },
     fans: [{ at: 'front', size: 120, bot: 28, look: 'id-214' }],
+  }),
+  // The tower stands back from the memory, and 5 mm up from the graphics card.
+  'mugen-6': T({
+    h: 154, w: 132, lean: 5, towers: one(-62.5, 17.5, [49.5, 8.7]), fins: [37.5, 151, 50], edge: 'zig', pipes: { n: 6, pins: [[44, -41], [30, -31], [44, -21], [30, -12], [44, -3.5], [30, 5]] }, base: { w: 39, d: 40, h: 15 },
+    // A thin plate with a slot for the screwdriver and the maker's mark pressed in beside it.
+    cover: slab('mugen 6', { inset: [15, 9], screw: 'cover', bevel: 0.3, draw: (_, d) => (g) => {
+      for (const s of [1, -1]) for (const e of [1, -1]) line(g, [[s * 38, e * (d / 2 - 5)], [s * 62, e * (d / 2 - 5)]], 0.6, '#0b0c0e');
+      fill(g, soft(8, d / 2 - 26, d / 2 - 19, 3.4), '#050607');
+      moved(0, d / 2 - 10, crossedScythes(17, '#0a0b0d'))(g);
+    } }),
+    fans: [{ at: 'front', size: 120, bot: 32, look: 'wonder-tornado' }, { at: 'back', size: 120, bot: 32, look: 'wonder-tornado' }],
   }),
   'fuma-3': T({
     h: 154, w: 120, lean: 6, towers: [{ z: [13.5, 43.5] }, { z: [-69, -13.5], cut: [52, 26] }], fins: [40, 150, 50], edge: 'zig', folds: [[0.3, 0.7]], pipes: { n: 6, sp: 17 }, base: { w: 44, d: 40, h: 15 },

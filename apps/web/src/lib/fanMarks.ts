@@ -275,6 +275,24 @@ export const thermalrightBlocks = (w: number, ink: string): Draw => (g) => {
   g.fillRect(-w / 2, w * 0.02, w * 0.46, w * 0.48);
   g.fillRect(w * 0.04, w * 0.02, w * 0.46, w * 0.48);
 };
+/** Scythe's two crossed scythes, `w` mm wide. */
+export const crossedScythes = (w: number, ink: string): Draw => (g) => {
+  const k = w / 2;
+  g.strokeStyle = g.fillStyle = ink;
+  for (const s of [1, -1]) {
+    g.lineWidth = 0.05 * w;
+    g.beginPath();
+    g.moveTo(-s * 0.72 * k, 0.5 * k);
+    g.lineTo(s * 0.68 * k, -0.78 * k);
+    g.stroke();
+    // The blade hangs down from the top of the handle on the outside, thinning to its tip.
+    g.beginPath();
+    g.moveTo(s * 0.62 * k, -0.9 * k);
+    g.quadraticCurveTo(s * 1.25 * k, -0.35 * k, s * 0.3 * k, 0.36 * k);
+    g.quadraticCurveTo(s * 0.92 * k, -0.3 * k, s * 0.5 * k, -0.68 * k);
+    g.fill();
+  }
+};
 /** DeepCool's two hooked strokes, `h` mm tall. */
 export const deepcool = (h: number, ink: string): Draw => (g) => {
   const k = h / 53;
