@@ -1178,6 +1178,24 @@ const cube: Draw = (g) => {
   }
   dot(2.7, '#b8935a')(g);
 };
+/** The TL-P12's hub plate: thin lines running out from a brass centre, two of them bolder. */
+const rays = (ink: string, bold: string): Draw => (g) => {
+  for (const [a, w, from] of [[-6, 0.25, 3], [60, 0.25, 3], [104, 0.25, 3], [160, 0.25, 3], [262, 0.25, 3], [306, 0.25, 3], [32, 0.7, 5], [216, 0.7, 5]] as [number, number, number][]) {
+    g.strokeStyle = w > 0.5 ? bold : ink;
+    g.lineWidth = w;
+    g.beginPath();
+    g.moveTo(from * Math.cos(a * RAD), -from * Math.sin(a * RAD));
+    g.lineTo(15.6 * Math.cos(a * RAD), -15.6 * Math.sin(a * RAD));
+    g.stroke();
+  }
+  both(dot(2.9, '#b8935a'), dot(1.2, '#d9dbde'))(g);
+};
+const P12_FAN: Look = {
+  blades: { ...H12, r: [18.5, 28, 37, 46, 55] }, hub: 18.6, cap: 17, open: 56.5, back: 20, struts: { n: 4, w: 5, a: 60, bend: 55 },
+  frame: ['#1c1d1f', '#e9ebee'], blade: ['#17181a', '#eceef0'], capCol: ['#101113', '#e3e5e8'],
+  print: (w) => rays(w ? '#c3c6cb' : '#6d7077', w ? '#aeb2b8' : '#f2f3f5'),
+  body: c12cBody,
+};
 /** Cooler Master's hexagon as an outline. */
 const hexagon = (w: number, ink: string): Draw => (g) => {
   g.strokeStyle = ink;
@@ -2441,6 +2459,34 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     frame: ['#26272a', '#e6e8eb'], blade: ['#2a2b2f', '#e9ebee'], capCol: ['#222326', '#dfe1e4'],
     print: slots,
     body: (k) => threeFanBody(k, false),
+  },
+  // Fans that only come with Thermalright's and Lian Li's AIOs, from the makers' pictures of the whole cooler.
+  // TL-P12 (Frozen Warframe) and its lit version (Frozen Warframe Pro).
+  'tl-p12': P12_FAN,
+  'tl-p12-s': { ...P12_FAN, milky: 1, blade: ['#eceef0', '#eef0f2'], capCol: ['#101113', '#d6d8dc'] },
+  // Grand Vision: a dark plate with a brass centre inside the lit hub.
+  'tl-h12': {
+    blades: H12, hub: 20.6, cap: 18.6, open: 57, back: 21, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#1f2022', '#e6e8eb'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#f1f3f5', '#f1f3f5'],
+    print: () => both(dot(15.3, '#17181a'), thinRing(12.4, 0.5, '#3a3c40'), hexagon(17, '#55585e'), thinRing(6.4, 0.5, '#0c0d0e'), dot(3.6, '#b8935a'), dot(1.4, '#d9dbde')),
+    body: (k) => closedBody(k, false),
+  },
+  // Hyper Vision: the TL-K12's lit corners with a wide grooved hub.
+  'tr-arc': {
+    blades: { ...K12, r: [25, 32, 40, 48, 55.5] }, hub: 25, cap: 24, open: 56, back: 24, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#2b2c2e', '#e6e8eb'], blade: ['#1c1d1f', '#e9ebee'], capCol: ['#34363a', '#d9dbdf'],
+    print: (w) => both(...[21.5, 19, 16.5, 13].map((r) => thinRing(r, 0.4, w ? '#b3b7bd' : '#232427')), thinRing(8, 1, w ? '#9ea2a8' : '#151618'), dot(4.3, '#b8935a'), dot(1.5, '#d9dbde')),
+    body: (k) => {
+      closedBody(k, true);
+      cornerArcs(k);
+    },
+  },
+  // Galahad II: a black hub with a spun metal disc in a bright ring.
+  'galahad-rgb': {
+    blades: { ...K12, r: [20.6, 29, 38, 47, 56] }, hub: 22, cap: 20.6, open: 57, back: 21, struts: { n: 4, w: 4.5, a: 45, bend: 30 },
+    frame: ['#1d1e20', '#e6e8eb'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#141517', '#141517'],
+    print: () => both(dot(12.2, '#8f9297'), ...[10.4, 8.6, 6.8, 5].map((r) => thinRing(r, 0.5, '#75787d')), dot(3, '#6b6e73'), dot(0.8, '#2a2b2e'), thinRing(12.4, 0.8, '#e6e8eb')),
+    body: (k) => closedBody(k, false),
   },
   // ID-COOLING AF-125-K (FROZN coolers), measured from their straight-on picture.
   'id-af125': {

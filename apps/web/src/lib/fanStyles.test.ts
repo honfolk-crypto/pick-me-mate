@@ -64,7 +64,7 @@ describe('fan looks', () => {
   }
 
   it('draws one-piece frames as one piece: the shares of a FOBR 360 or Air Fusion 3 make one 360 mm frame', () => {
-    for (const look of ['fobr', 'air-fusion-3', 'tt-uni', 'tr-uni'] as const) {
+    for (const look of ['fobr', 'air-fusion-3', 'tt-uni', 'tl-ub36', 'f360-core', 'f360-rgb'] as const) {
       const row = new THREE.Group();
       for (let i = 0; i < 3; i++) {
         const f = styledFan(look, 120, lookDepth(look, 120), slot('rainbow'), i / 3, reg, { i, n: 3 });

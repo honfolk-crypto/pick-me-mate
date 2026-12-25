@@ -91,18 +91,8 @@ const SPECS: Record<Exclude<FanLookId, MeasuredLookId>, Spec> = {
   'toughfan-ex': { frame: 'octagon', chamfer: 0.1, blades: 9, hub: 'black', cap: 0.14, faceOutline: true, struts: 4 },
   // Thermaltake TH360 V3 / LB360 Ultra: one frame for three fans, milky blades lit in rainbow, white TT caps.
   'tt-uni': { frame: 'uni-square', blades: 9, milky: true, hub: 'white', cap: 0.12, disc: true, struts: 4 },
-  // Thermalright TL-P12 ARGB (Frozen Warframe): dark blades, a glowing ring round the hub.
-  'tl-p12': { frame: 'open', blades: 9, hub: 'plain', cap: 0.14, hubRing: true, struts: 4 },
-  // Thermalright TL-H12-X28 (Grand Vision): 28 mm, lit translucent blades, small gold centre.
-  'tl-h12': { frame: 'open', blades: 9, milky: true, hub: 'gold', cap: 0.13, disc: true, struts: 4 },
-  // Thermalright Hyper Vision fans: solid black blades, short curved light arcs in the frame's corners.
-  'tr-arc': { frame: 'open', blades: 9, hub: 'plain', cap: 0.14, cornerArcs: true, struts: 4 },
-  // Thermalright TL-UB36 and the Wonder Vision unibody: one frame for three fans, black blades, short lit corner strips.
-  'tr-uni': { frame: 'uni-square', blades: 9, hub: 'plain', cap: 0.13, cornerArcs: true, struts: 4 },
   // NZXT F360P and F420P (Kraken Core without lights): one plain black frame, nothing on the hubs.
   f360p: { frame: 'uni-square', blades: 7, hub: 'plain', cap: 0.145, bladeCol: ['#232427', '#232427'], struts: 4 },
-  // Lian Li Galahad II LCD's RGB fans: lit translucent blades in a colour wheel, metal hub cap.
-  'galahad-rgb': { frame: 'open', blades: 9, milky: true, hub: 'brushed', cap: 0.13, disc: true, struts: 4 },
 };
 
 /**

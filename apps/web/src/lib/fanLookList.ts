@@ -14,6 +14,12 @@ export type MeasuredLookId =
   | 'f240-rgb-core'
   | 'f360-rgb-core'
   | 'f360-rgb'
+  // Fans that only come with an AIO.
+  | 'tl-p12'
+  | 'tl-p12-s'
+  | 'tl-h12'
+  | 'tr-arc'
+  | 'galahad-rgb'
   | 'tl-m12q'
   | 'p14'
   | 'p12-max'
@@ -162,12 +168,7 @@ export type FanLookId =
   | 'swafan-ex'
   | 'toughfan-ex'
   | 'tt-uni'
-  | 'tl-p12'
-  | 'tl-h12'
-  | 'tr-arc'
-  | 'tr-uni'
-  | 'f360p'
-  | 'galahad-rgb';
+  | 'f360p';
 
 interface LookInfo {
   /** Mount sizes the maker sells this line in, so a 120 mm pick also shows in the line's look at 140 mm. */
@@ -222,10 +223,10 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'swafan-ex': { sizes: [120, 140] },
   'toughfan-ex': { sizes: [120] },
   'tt-uni': { sizes: [120], uni: 3 },
-  'tl-p12': { sizes: [120] },
+  'tl-p12': { sizes: [120], unlit: 1 },
+  'tl-p12-s': { sizes: [120] },
   'tl-h12': { sizes: [120], depth: { 120: 28 } },
   'tr-arc': { sizes: [120] },
-  'tr-uni': { sizes: [120], uni: 3 },
   'tl-m12q': { sizes: [120] },
   'galahad-rgb': { sizes: [120, 140] },
   'f240-core': { sizes: [120, 140], depth: { 120: 26, 140: 26 }, uni: 2 },
@@ -536,12 +537,12 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-thermaltake-lb360-ultra-argb-sync': 'tt-uni',
   'cool-thermalright-frozen-warframe-240-black': 'tl-p12',
   'cool-thermalright-frozen-warframe-360-black': 'tl-p12',
-  'cool-thermalright-frozen-warframe-pro-360': 'tl-p12',
+  'cool-thermalright-frozen-warframe-pro-360': 'tl-p12-s',
   'cool-thermalright-grand-vision-240': 'tl-h12',
   'cool-thermalright-grand-vision-360': 'tl-h12',
   'cool-thermalright-hyper-vision-360': 'tr-arc',
-  'cool-thermalright-trofeo-vision-360': 'tr-uni',
-  'cool-thermalright-wonder-vision-360': 'tr-uni',
+  'cool-thermalright-trofeo-vision-360': 'tl-ub36',
+  'cool-thermalright-wonder-vision-360': 'tl-ub36',
   'cool-thermalright-core-matrix-240-vision': 'tl-m12q',
   'cool-thermalright-core-matrix-360-vision': 'tl-m12q',
   'cool-lian-li-galahad-ii-lcd-280': 'galahad-rgb',
