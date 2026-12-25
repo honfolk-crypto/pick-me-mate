@@ -360,19 +360,26 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
     fronts.push(q);
     return q;
   };
-  const same = [mapped(block(D.body, f1 - PLATE, f1, 0.35, true)), mapped(block(D.body, f0, f0 + PLATE, 0.35, true))];
+  /** The same outline for the far plate: turned about where the plates are twins, or else simply behind the near one. */
+  const far = (pts: Pt[]): Pt[] => (D.twist === undefined ? pts : pts.map(([x, y]): Pt => [fx0 + fx1 - x, y]).reverse());
+  const same = [mapped(block(D.body, f1 - PLATE, f1, 0.35, true)), mapped(block(far(D.body), f0, f0 + PLATE, 0.35, true))];
   // The closed top, a little lower than the plates so the seam between them shows.
   const line = Math.min(top + 0.4, h - 1.6);
-  const lid = clipAbove(D.body.map(([x, y]): Pt => [X(x), Y(y)]), line);
+  const low = D.twist === undefined ? h : Y(D.twist);
+  const lid = clipAbove(D.body.map(([x, y]): Pt => [X(x), Math.min(low, Y(y))]), line);
   if (lid.length > 2) same.push(mapped(new THREE.ExtrudeGeometry(cut(new THREE.Shape(lid.map(([x, y]) => new THREE.Vector2(Math.min(len - 0.3, Math.max(0.3, x)), Math.max(line, y - 0.35))))), { depth: STICK_T - 2 * INSET - 0.6, bevelEnabled: false }).translate(0, 0, INSET + 0.3)));
   const others = new Map<string, THREE.BufferGeometry[]>();
   for (const r of D.raised ?? []) {
     const d = INSET * r.up * 0.95;
-    const pair = [mapped(rise(r.pts, f1, d, r.slope ?? 0.2)), mapped(rise(r.pts, f0, d, r.slope ?? 0.2))];
-    if (!r.col && (r.finish ?? 'paint') === 'paint') same.push(...pair);
-    else {
-      const id = `${r.col ?? colour}|${r.finish ?? 'paint'}`;
-      others.set(id, [...(others.get(id) ?? []), ...pair]);
+    for (const back of [false, true]) {
+      const q = mapped(back ? rise(far(r.pts), f0, d, r.slope ?? 0.2) : rise(r.pts, f1, d, r.slope ?? 0.2));
+      const col = (back && r.back?.col) || r.col;
+      const finish = (back && r.back?.finish) || r.finish || 'paint';
+      if (!col && finish === 'paint') same.push(q);
+      else {
+        const id = `${col ?? colour}|${finish}`;
+        others.set(id, [...(others.get(id) ?? []), q]);
+      }
     }
   }
   add(same, reg.mat({ color: colour, ...FINISH.paint, ...bump }));
@@ -442,7 +449,7 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
     });
     const hues = (light as THREE.MeshStandardMaterial).emissiveMap;
     const over = { color: '#000000', emissive: '#ffffff', transparent: true, depthWrite: false, roughness: 1, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 } as const;
-    const skins = (from: THREE.BufferGeometry[]) => ([1, -1] as const).flatMap((sign) => decal(from, 'z', sign, len, H) ?? []);
+    const skins = (from: THREE.BufferGeometry[]) => ([1, -1] as const).flatMap((sign) => decal(from, 'z', sign, len, H, D.twist === undefined) ?? []);
     if (lamps) add(skins(bars), reg.mat({ ...over, emissiveMap: lamps }), false);
     if (!spill || !hues) return;
     // The shape of the glow on one set of picture coordinates, the drifting colours on the other.
@@ -460,14 +467,27 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
   // ----- light bar: frosted plastic with the colours running along it -----
   const bars: THREE.BufferGeometry[] = [];
   if (D.light) {
-    const parts = D.light.map((l) => {
-      const q = block(l, INSET - 0.15, STICK_T - INSET + 0.15, 0.45);
-      bars.push(q.clone());
+    const hued = (q: THREE.BufferGeometry) => {
       const at = q.getAttribute('position');
       const uv = q.getAttribute('uv');
       for (let i = 0; i < at.count; i++) uv.setXY(i, (at.getX(i) / len) * 0.8, 0.5);
+    };
+    // Between twin plates the light comes forward over the low part of each, and stops against the high part of the other.
+    const at: [Pt[], number, number][] = D.twist === undefined
+      ? D.light.map((l) => [l, INSET - 0.15, STICK_T - INSET + 0.15])
+      : D.light.flatMap((l): [Pt[], number, number][] => [[l, f0 + PLATE, f1 - 0.1], [far(l), f0 + 0.1, f1 - PLATE]]);
+    const parts = at.map(([l, z0, z1]) => {
+      const q = block(l, z0, z1, 0.45);
+      bars.push(q.clone());
+      hued(q);
       return q;
     });
+    for (const l of D.lamps ?? []) {
+      const q = block(l, f1 - 0.4, f1 + 0.12, 0.05);
+      bars.push(q.clone());
+      hued(q);
+      parts.push(q);
+    }
     const light = lit ? reg.light() : null;
     add(parts, light ?? reg.mat({ color: '#d9dce1', roughness: 0.4 }));
     if (light) glow(light);
@@ -484,11 +504,11 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
     };
     const w = 0.3 / mm;
     for (const back of [false, true])
-      print(face('print', (p) => {
+      print(face(back ? 'back' : 'print', (p) => {
         pressed(p, D.dents ?? [], false, pale, w);
         pressed(p, D.emboss ?? [], true, pale, w);
         (back && D.back ? D.back : D.art)(p, ink);
-      }, back), 'z', back ? -1 : 1);
+      }, back && D.twist === undefined), 'z', back ? -1 : 1);
     if (D.top) {
       const t = printTexture(`ram|top|${c.look}|${pale}|${len}`, len, STICK_T, (g2) => {
         g2.translate(-len / 2, -STICK_T / 2);
@@ -512,8 +532,11 @@ function clipAbove(pts: Pt[], y: number): Pt[] {
   return out;
 }
 
-/** A skin over every surface facing one way, with picture coordinates across the whole face (or the top edge). */
-function decal(parts: THREE.BufferGeometry[], axis: 'y' | 'z', sign: 1 | -1, len: number, H: number): THREE.BufferGeometry | null {
+/**
+ * A skin over every surface facing one way, with picture coordinates across the whole face (or the top edge). The far
+ * face's picture is the way round it is read there, unless it is the near one's seen `through` the stick.
+ */
+function decal(parts: THREE.BufferGeometry[], axis: 'y' | 'z', sign: 1 | -1, len: number, H: number, through = false): THREE.BufferGeometry | null {
   const pos: number[] = [];
   const nor: number[] = [];
   const uvs: number[] = [];
@@ -529,7 +552,7 @@ function decal(parts: THREE.BufferGeometry[], axis: 'y' | 'z', sign: 1 | -1, len
         v.fromBufferAttribute(at, j);
         n.fromBufferAttribute(nn, j);
         const x = v.x / len;
-        uvs.push(axis === 'y' ? x : sign > 0 ? x : 1 - x, axis === 'y' ? 1 - v.z / STICK_T : (v.y + SEAT) / H);
+        uvs.push(axis === 'y' ? x : sign > 0 || through ? x : 1 - x, axis === 'y' ? 1 - v.z / STICK_T : (v.y + SEAT) / H);
         v.addScaledVector(n, 0.004);
         pos.push(v.x, v.y, v.z);
         nor.push(n.x, n.y, n.z);

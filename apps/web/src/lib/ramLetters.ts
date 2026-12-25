@@ -42,6 +42,8 @@ const G: Record<string, [number, Stroke[]]> = {
   // Trident's N is an arch, Corsair's A is pointed.
   n: [1, [[[0, 1], [0, 0], [1, 0], [1, 1]]]],
   a: [1.1, [[[0, 1], [0.5, 0], [1, 1]], [[0.2, 0.66], [0.8, 0.66]]]],
+  // Lexar's A for ARES: no bar, its foot cut free.
+  Λ: [1.1, [[[0, 1], [0.62, 0], [0.82, 0]], [[1, 0.1], [1, 1]]]],
   // Three bars with no upright, the middle one in the accent colour.
   e: [0.9, [[[0, 0], [1, 0]], [[0, 1], [1, 1]]]],
 };
