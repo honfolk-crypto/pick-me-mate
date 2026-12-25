@@ -13,7 +13,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { RAD, arcPts, block, dome, hueStrip, plate, shapeOf, withHole, type P } from './fanKit';
 import type { FanLookId } from './fanLookList';
 import type { CoolerFinish, CoolerLookId } from './coolerLookList';
-import { arctic, beQuiet, both, coolerMaster, crossedScythes, deepcool, printTexture, thermalrightBlocks, word, type Draw } from './fanMarks';
+import { arctic, beQuiet, both, coolerMaster, crossedScythes, deepcool, digits, printTexture, thermalrightBlocks, word, type Draw } from './fanMarks';
 import { merge } from './fanModel';
 import type { Registry } from './fanStyles';
 
@@ -313,22 +313,6 @@ const hexagon = (w: number, ink: string, t = 0.9): Draw => (g) => {
   const h = w * 0.76;
   const p: P[] = [[-w / 2, h * 0.28], [-w / 2, -h * 0.28], [0, -h / 2], [w / 2, -h * 0.28], [w / 2, h * 0.28], [0, h / 2]];
   line(g, [...p, p[0]!, p[1]!], t, ink);
-};
-/** The seven strokes of a display digit. */
-const SEGMENTS = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
-const digits = (text: string, x: number, y: number, h: number, ink: string): Draw => (g) => {
-  const w = h * 0.5;
-  const at: Record<string, [P, P]> = { a: [[0, 0], [w, 0]], b: [[w, 0], [w, h / 2]], c: [[w, h / 2], [w, h]], d: [[0, h], [w, h]], e: [[0, h / 2], [0, h]], f: [[0, 0], [0, h / 2]], g: [[0, h / 2], [w, h / 2]] };
-  [...text].forEach((ch, i) => {
-    for (const s of SEGMENTS[Number(ch)] ?? '') {
-      const [p, q] = at[s]!;
-      const e = h * 0.05;
-      const ux = Math.sign(q[0] - p[0]) * e;
-      const uy = Math.sign(q[1] - p[1]) * e;
-      const ox = x + i * h * 0.74;
-      line(g, [[ox + p[0] + ux, y + p[1] + uy], [ox + q[0] - ux, y + q[1] - uy]], h * 0.12, ink);
-    }
-  });
 };
 /** Thermalright's temperature display with example readings, as in its own pictures. */
 const readout = (white: boolean, rows: [label: string, big: string, unit: string, small: string, unit2: string, y: number, ink: string, ink2: string][]): Draw => (g) => {

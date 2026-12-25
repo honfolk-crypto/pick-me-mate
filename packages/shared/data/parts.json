@@ -28139,6 +28139,33 @@
  },
  {
   "category": "cool",
+  "slug": "cool-deepcool-lt720-white",
+  "name": "LT720 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LT720-WH-360mm-Liquid-Cooler-1851-1700-AM5/2024/16749.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 68
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-deepcool-le720",
   "name": "LE720",
   "brand": "DeepCool",
@@ -28164,6 +28191,139 @@
    }
   },
   "image": "/parts/maker/cool-deepcool-le720.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-le720-white",
+  "name": "LE720 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LE720-WH-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/17147.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 52
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-le360-v2",
+  "name": "LE360 V2",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LE360-V2-Liquid-CPU-Cooler-1851-1700-AM5/2025/20138.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-le360-v2-white",
+  "name": "LE360 V2 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LE360-WH-V2-Liquid-CPU-Cooler-1851-1700-AM5/2025/20139.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ld360",
+  "name": "LD360",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LD360-Liquid-Cooler-with-a-Multi-Line-Display-1851-1700-AM5/2024/17717.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 53
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ld360-white",
+  "name": "LD360 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LD360-WH-360mm-Liquid-Cooler-With-Status-Display-1851-1700-AM5/2024/18651.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 53
+   }
+  }
  },
  {
   "category": "cool",
@@ -31428,6 +31588,139 @@
  },
  {
   "category": "cool",
+  "slug": "cool-deepcool-le520-white",
+  "name": "LE520 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LE520-WH-240mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/17146.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 52
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-le240-v2",
+  "name": "LE240 V2",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LE240-V2-Liquid-CPU-Cooler-1851-1700-AM5/2025/20136.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-le240-v2-white",
+  "name": "LE240 V2 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LE240-WH-V2-Liquid-CPU-Cooler-1851-1700-AM5/2025/20137.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ld240",
+  "name": "LD240",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LD240-Liquid-Cooler-with-a-Multi-Line-Display-1851-1700-AM5/2024/18030.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 53
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ld240-white",
+  "name": "LD240 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LD240-WH-240mm-Liquid-Cooler-With-Status-Display-1851-1700-AM5/2024/18650.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 53
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-lian-li-hydroshift-ii-lcd-c-360tl",
   "name": "HydroShift II LCD-C 360TL Black",
   "brand": "Lian Li",
@@ -32750,6 +33043,86 @@
  },
  {
   "category": "cool",
+  "slug": "cool-deepcool-ls520-white",
+  "name": "LS520 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS520-WH-High-Performance-240mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/15984.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 74,
+    "d": 74,
+    "h": 57
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ls520-se-digital",
+  "name": "LS520 SE Digital",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS520-SE-DIGITAL-240mm-Liquid-Cooler-With-Status-Display-1851-1700-AM5/2024/17351.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 73,
+    "d": 73,
+    "h": 55
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ls520-se-digital-white",
+  "name": "LS520 SE Digital White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS520-SE-DIGITAL-WH-240mm-Liquid-Cooler-With-Status-Display-1851-1700-AM5/2024/17352.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 73,
+    "d": 73,
+    "h": 55
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-thermalright-phantom-spirit-120-vision-evo",
   "name": "Phantom Spirit 120 Vision EVO",
   "brand": "Thermalright",
@@ -32803,6 +33176,33 @@
    }
   },
   "image": "/parts/maker/cool-deepcool-lt520.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lt520-white",
+  "name": "LT520 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LT520-WH-240mm-Liquid-Cooler-1851-1700-AM5/2024/16748.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 68
+   }
+  }
  },
  {
   "category": "cool",
@@ -35566,6 +35966,113 @@
    }
   },
   "image": "/parts/maker/cool-deepcool-ls720.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ls720-se-white",
+  "name": "LS720 SE White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS720-SE-WH-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2022/16470.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 73,
+    "d": 73,
+    "h": 55
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ls720-white",
+  "name": "LS720 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS720-WH-High-Performance-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/15985.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 74,
+    "d": 74,
+    "h": 57
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ls720-se-digital",
+  "name": "LS720 SE Digital",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS720-SE-DIGITAL-360mm-Liquid-Cooler-With-Status-Display-1851-1700-AM5/2024/17234.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 73,
+    "d": 73,
+    "h": 55
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ls720-se-digital-white",
+  "name": "LS720 SE Digital White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS720-SE-DIGITAL-WH-360mm-Liquid-Cooler-With-Status-Display-1851-1700-AM5/2024/17353.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 73,
+    "d": 73,
+    "h": 55
+   }
+  }
  },
  {
   "category": "cool",

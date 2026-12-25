@@ -330,3 +330,28 @@ export const lianLiDisc = (r: number, ink: string): Draw => (g) => {
   );
   g.restore();
 };
+
+type Point = [x: number, y: number];
+/** The seven strokes of a display digit. */
+const SEGMENTS = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
+/** Figures `h` mm tall made of seven strokes, their top left corner at x, y. */
+export const digits = (text: string, x: number, y: number, h: number, ink: string): Draw => (g) => {
+  const w = h * 0.5;
+  const at: Record<string, [Point, Point]> = { a: [[0, 0], [w, 0]], b: [[w, 0], [w, h / 2]], c: [[w, h / 2], [w, h]], d: [[0, h], [w, h]], e: [[0, h / 2], [0, h]], f: [[0, 0], [0, h / 2]], g: [[0, h / 2], [w, h / 2]] };
+  [...text].forEach((ch, i) => {
+    for (const s of SEGMENTS[Number(ch)] ?? '') {
+      const [p, q] = at[s]!;
+      const e = h * 0.05;
+      const ux = Math.sign(q[0] - p[0]) * e;
+      const uy = Math.sign(q[1] - p[1]) * e;
+      const ox = x + i * h * 0.74;
+      g.strokeStyle = ink;
+      g.lineWidth = h * 0.12;
+      g.lineJoin = 'miter';
+      g.beginPath();
+      g.moveTo(ox + p[0] + ux, y + p[1] + uy);
+      g.lineTo(ox + q[0] - ux, y + q[1] - uy);
+      g.stroke();
+    }
+  });
+};

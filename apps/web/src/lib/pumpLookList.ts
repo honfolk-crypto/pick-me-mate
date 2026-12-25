@@ -211,6 +211,9 @@ export type MeasuredPumpId =
   | 'deepcool-ls'
   | 'deepcool-ls-se'
   | 'deepcool-le'
+  | 'deepcool-le-v2'
+  | 'deepcool-ld'
+  | 'deepcool-ls-digital'
   | 'deepcool-lt'
   | 'deepcool-lp'
   | 'deepcool-lq';
@@ -313,6 +316,25 @@ export const MEASURED_PUMPS: Record<string, MeasuredPumpId> = {
   'cool-deepcool-ls520': 'deepcool-ls',
   'cool-deepcool-ls720': 'deepcool-ls',
   'cool-deepcool-ls520-se-white': 'deepcool-ls-se',
+  'cool-deepcool-le240-v2': 'deepcool-le-v2',
+  'cool-deepcool-ld240': 'deepcool-ld',
+  'cool-deepcool-le240-v2-white': 'deepcool-le-v2',
+  'cool-deepcool-ld240-white': 'deepcool-ld',
+  'cool-deepcool-le360-v2': 'deepcool-le-v2',
+  'cool-deepcool-ld360': 'deepcool-ld',
+  'cool-deepcool-le360-v2-white': 'deepcool-le-v2',
+  'cool-deepcool-ld360-white': 'deepcool-ld',
+  'cool-deepcool-ls520-se-digital': 'deepcool-ls-digital',
+  'cool-deepcool-ls520-se-digital-white': 'deepcool-ls-digital',
+  'cool-deepcool-ls520-white': 'deepcool-ls',
+  'cool-deepcool-le520-white': 'deepcool-le',
+  'cool-deepcool-lt520-white': 'deepcool-lt',
+  'cool-deepcool-ls720-se-digital': 'deepcool-ls-digital',
+  'cool-deepcool-ls720-se-digital-white': 'deepcool-ls-digital',
+  'cool-deepcool-ls720-white': 'deepcool-ls',
+  'cool-deepcool-le720-white': 'deepcool-le',
+  'cool-deepcool-lt720-white': 'deepcool-lt',
+  'cool-deepcool-ls720-se-white': 'deepcool-ls-se',
   'cool-deepcool-le520': 'deepcool-le',
   'cool-deepcool-le720': 'deepcool-le',
   'cool-deepcool-lt520': 'deepcool-lt',

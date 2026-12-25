@@ -74,6 +74,7 @@ export type MeasuredLookId =
   | 'fk120'
   | 'fk120-argb'
   | 'fc120'
+  | 'fk120-argb-grey'
   | 'fd12'
   | 'fd12-argb'
   | 'fl12-se'
@@ -214,6 +215,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   fk120: { sizes: [120], unlit: 1 },
   'fk120-argb': { sizes: [120] },
   fc120: { sizes: [120] },
+  'fk120-argb-grey': { sizes: [120] },
   fd12: { sizes: [120], unlit: 1 },
   'fd12-argb': { sizes: [120, 140] },
   'fl12-se': { sizes: [120] },
@@ -549,11 +551,30 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-deepcool-lt360-argb': 'fd12-argb',
   'cool-deepcool-mystique-360': 'fd12',
   'cool-deepcool-lm360': 'fl12-se',
-  'cool-deepcool-ls520': 'fc120',
-  'cool-deepcool-ls720': 'fc120',
-  'cool-deepcool-ls520-se-white': 'fc120',
-  'cool-deepcool-le520': 'fc120',
-  'cool-deepcool-le720': 'fc120',
+  'cool-deepcool-le240-v2': 'fk120-argb-grey',
+  'cool-deepcool-ld240': 'fd12-argb',
+  'cool-deepcool-le240-v2-white': 'fk120-argb-grey',
+  'cool-deepcool-ld240-white': 'fd12-argb',
+  'cool-deepcool-le360-v2': 'fk120-argb-grey',
+  'cool-deepcool-ld360': 'fd12-argb',
+  'cool-deepcool-le360-v2-white': 'fk120-argb-grey',
+  'cool-deepcool-ld360-white': 'fd12-argb',
+  'cool-deepcool-ls520-se-digital': 'fk120-argb',
+  'cool-deepcool-ls520-se-digital-white': 'fk120-argb',
+  'cool-deepcool-ls520-white': 'fk120-argb',
+  'cool-deepcool-le520-white': 'fk120-argb',
+  'cool-deepcool-lt520-white': 'fk120',
+  'cool-deepcool-ls720-se-digital': 'fk120-argb',
+  'cool-deepcool-ls720-se-digital-white': 'fk120-argb',
+  'cool-deepcool-ls720-white': 'fk120-argb',
+  'cool-deepcool-le720-white': 'fk120-argb',
+  'cool-deepcool-lt720-white': 'fk120',
+  'cool-deepcool-ls720-se-white': 'fk120-argb',
+  'cool-deepcool-ls520': 'fk120-argb',
+  'cool-deepcool-ls720': 'fk120-argb',
+  'cool-deepcool-ls520-se-white': 'fk120-argb',
+  'cool-deepcool-le520': 'fk120-argb',
+  'cool-deepcool-le720': 'fk120-argb',
   'cool-lian-li-galahad-ii-trinity-240': 'galahad-rgb',
   'cool-lian-li-galahad-ii-trinity-360': 'galahad-rgb',
   'cool-lian-li-galahad-ii-trinity-240-sl-inf': 'sl-inf',

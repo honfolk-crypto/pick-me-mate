@@ -1262,6 +1262,13 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     print: () => deepcool(17, '#1fd0ca'),
     body: deepcoolBody,
   },
+  // The LE V2's: the same with a grey logo.
+  'fk120-argb-grey': {
+    blades: FK120, hub: 21, cap: 18, open: 56.5, back: 21, struts: { n: 4, w: 4, a: 50, bend: -40 },
+    frame: DARK, blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#1c1d1f', '#eceef0'],
+    print: (w) => deepcool(15, w ? '#c9cdd2' : '#c3c6ca'),
+    body: deepcoolBody,
+  },
   fc120: {
     blades: FK120, hub: 22.6, cap: 21, open: 56.5, back: 21, struts: { n: 4, w: 4, a: 50, bend: -40 },
     frame: DARK, blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#0b0c0d', '#eceef0'],

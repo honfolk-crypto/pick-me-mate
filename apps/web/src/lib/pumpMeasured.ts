@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 
 import { RAD, band, block, hueStrip, plate, shapeOf, turned, type P } from './fanKit';
-import { arctic, beQuiet, both, coolerMaster, corsair, deepcool, iconMark, printTexture, thermalrightBlocks, TUF_SLABS, tufMark, word, type Draw } from './fanMarks';
+import { arctic, beQuiet, both, coolerMaster, corsair, deepcool, digits, iconMark, printTexture, thermalrightBlocks, TUF_SLABS, tufMark, word, type Draw } from './fanMarks';
 import { merge } from './fanModel';
 import { ASUS, ROG } from './gpuBadges';
 import type { MeasuredPumpId } from './pumpLookList';
@@ -1080,6 +1080,24 @@ function deepcoolLq(k: Head) {
   k.print('deepcool lq', 60, 60, lqDash, 0, 0, h, true);
   k.tube = { z: 20, face: [k.w / 2 - 1.6, k.w / 2 - 1.6] };
 }
+/** The LD's three rows as DeepCool pictures them: power, processor temperature and load. */
+const ldRows: Draw = (g) => {
+  const ink = '#f4f6f8';
+  const small = (t: string, w: number, x: number, y: number, turn = 0) => {
+    g.save();
+    g.translate(x, y);
+    g.rotate(turn);
+    word(t, w, 0, ink, '600')(g);
+    g.restore();
+  };
+  ([['176', 'POWER', 'W'], ['058', 'TEMP.', '°C'], ['100', 'USAGE', '%']] as const).forEach(([n, label, unit], i) => {
+    const y = -24 + i * 16.4;
+    digits(n, -11, y + 0.8, 13.6, ink)(g);
+    small(label, 8.4, -16.4, y + 7.6, -Math.PI / 2);
+    small(unit, unit === '°C' ? 4 : 2.8, 21.6, y + 12.8);
+  });
+  small('CPU', 6, -21.4, 0, -Math.PI / 2);
+};
 /** The LQ's dashboard as DeepCool pictures it: load, clock, power and temperature. */
 const lqDash: Draw = (g) => {
   const [teal, white] = ['#4fb8bd', '#f4f6f8'];
@@ -1592,7 +1610,7 @@ const DESIGNS: Record<MeasuredPumpId, (k: Head) => void> = {
     const o = (i: number, r = 16) => rrectPts(74 - i, 74 - i, r);
     coldPlate(k, 50, 6);
     k.put('body', ...solid([o(16, 14), 6], [o(4, 15), 18], [o(0), h - 8]), loft(o(0), h - 8, o(0), h - 1), loft(o(0), h - 1, o(1.4), h), loft(o(1.4), h, o(7, 14), h));
-    k.paint.body = { color: '#6c6d6f', metalness: 0.75, roughness: 0.38 };
+    k.paint.body = k.white ? { color: '#e9ebee', roughness: 0.4 } : { color: '#6c6d6f', metalness: 0.75, roughness: 0.38 };
     // The lit channel steps down in four levels to the glass in the middle.
     for (let i = 0; i < 4; i++) {
       const [a, b, z] = [7 + i * 4.2, 7 + (i + 1) * 4.2, h - 1 - i * 1.5];
@@ -1619,9 +1637,64 @@ const DESIGNS: Record<MeasuredPumpId, (k: Head) => void> = {
     coldPlate(k, 54, 6);
     k.put('body', ...solid([o(12), 6], [o(6), 16], [o(0), h - 5]), loft(o(0), h - 5, o(1), h - 2.4), loft(o(1), h - 2.4, o(10), h));
     k.light(loft(o(10), h, o(14), h));
-    k.put('gloss', face(o(14), h - 0.02));
-    k.print('deepcool 10', 11, 12, deepcool(11, '#8fdcff'), 13, -13, h + 0.05, true);
+    k.put(k.white ? 'body' : 'gloss', face(o(14), h - 0.02));
+    k.print(`deepcool 10 ${k.white}`, 11, 12, deepcool(11, k.white ? '#5b9fe0' : '#8fdcff'), 13, -13, h + 0.05, true);
     k.tube = { z: 22, face: [37.5, 37.5] };
+  },
+  'deepcool-le-v2': (k) => {
+    const { h } = k;
+    const o = (i: number) => rrectPts(78 - i, 78 - i, Math.max(6, 18 - i * 0.3));
+    coldPlate(k, 52, 6);
+    k.put('body', ...solid([o(12), 6], [o(4), 12], [o(0), 18], [o(0), h - 34]));
+    // The smoky upper half glows from inside, brighter towards the top.
+    for (let i = 0; i < 6; i++) k.light(loft(o(0), h - 34 + i * 5, o(0), h - 29 + i * 5), wheel, (k.white ? 0.5 : 0.06) + i * 0.07, true);
+    k.put('body', loft(o(0), h - 4, o(1.6), h - 0.6), loft(o(1.6), h - 0.6, o(5), h));
+    // The lit slope down to the raised plate in the middle.
+    k.light(loft(o(5), h, o(9), h - 1.6), wheel, 0.6, true);
+    k.light(loft(o(9), h - 1.6, o(16), h - 3.6), wheel, 1, true);
+    k.light(loft(o(16), h - 3.6, o(24), h - 4.2), wheel, 0.85, true);
+    k.light(loft(o(24), h - 4.2, o(24), h - 1.4), wheel, 1);
+    k.light(loft(o(24), h - 1.4, o(25), h - 1), () => 0, 0);
+    k.put(k.white ? 'body' : 'gloss', face(o(24.6), h - 1.1));
+    k.print(`deepcool le2 ${k.white}`, 11, 12, deepcool(10.5, k.white ? '#3f9fe6' : '#35c3f3'), 14.5, -14.5, h - 1, true);
+    k.tube = { z: 22, face: [36.5, 36.5] };
+  },
+  'deepcool-ld': (k) => {
+    const { h } = k;
+    const o = (i: number) => rrectPts(78 - i, 78 - i, Math.max(6, 18 - i * 0.4));
+    coldPlate(k, 52, 6);
+    k.put('body', ...solid([o(20), 6], [o(4), 14], [o(0), 17], [o(0), h - 3]), loft(o(0), h - 3, o(3), h));
+    k.put('gloss', face(o(3), h - 0.1));
+    // Three lit lines side by side under the glass.
+    for (const [i, dim] of [[8.4, 0.7], [10.8, 1], [13.6, 0.8]] as const) k.light(loft(o(i), h - 0.04, o(i + 1.9), h - 0.04), wheel, dim, true);
+    k.print('deepcool ld', 56, 56, ldRows, 0, 0, h, true);
+    k.tube = { z: 20, face: [37, 37] };
+  },
+  'deepcool-ls-digital': (k) => {
+    const { h } = k;
+    const o = (i: number) => rrectPts(73 - i, 73 - i, Math.max(6, 17 - i * 0.35));
+    coldPlate(k, 50, 6);
+    k.put('body', ...solid([o(14), 6], [o(4), 18], [o(0), h - 8]).slice(0, 2), loft(o(0), h - 8, o(0), h - 1.4), loft(o(0), h - 1.4, o(1.6), h));
+    k.put('gloss', face(o(1.6), h - 0.1));
+    k.light(loft(o(5), h - 0.04, o(8.4), h - 0.04), wheel, 1, true);
+    k.light(loft(o(8.4), h - 0.04, o(10), h - 0.04), wheel, 0.45, true);
+    k.print('deepcool ls digital', 54, 54, both(
+      (g) => {
+        g.save();
+        g.translate(0.5, -9.5);
+        deepcool(17, '#1fb5b0')(g);
+        g.restore();
+        g.fillStyle = '#1fb5b0';
+        g.fillRect(-13.6, 6, 2.4, 2.2);
+        g.fillRect(-10, 6, 2.4, 2.2);
+        g.save();
+        g.translate(14.6, 13);
+        word('°C', 3.6, 0, '#f4f6f8', '600')(g);
+        g.restore();
+      },
+      digits('28', -5, 11.6, 10, '#f4f6f8'),
+    ), 0, 0, h, true);
+    k.tube = { z: 20, face: [35, 35] };
   },
   'deepcool-lp': deepcoolLp,
   'deepcool-lq': deepcoolLq,
