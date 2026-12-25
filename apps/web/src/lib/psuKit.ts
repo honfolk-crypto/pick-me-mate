@@ -402,7 +402,8 @@ export class PsuKit extends CaseKit {
     const t = this.r.tex(new THREE.CanvasTexture(c));
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
-    const m = this.r.own(new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.55, metalness: 0.05, depthWrite: false }));
+    // Half the usual shine, or black print turns grey under the lights and vanishes against the steel.
+    const m = this.r.own(new THREE.MeshPhysicalMaterial({ map: t, transparent: true, roughness: 0.62, metalness: 0, specularIntensity: 0.35, depthWrite: false }));
     this.sheet(f, size, d, m);
   }
   /** Something lit, in its own colours. Set behind a perforated side, it shines through the holes. */
