@@ -331,6 +331,9 @@ const MOBIUS_7: Blades = { n: 7, r: [22.5, 31, 41, 50, 55], sweep: [0, 16, 34, 5
 const MOBIUS: Blades = { n: 9, r: [22, 30, 38, 46, 55], sweep: [0, 14, 26, 36, 45], gap: [12, 13, 14, 16, 18], point: 0 };
 /** Phanteks M25 Gen2. */
 const M25: Blades = { n: 9, r: [22, 30, 38, 46, 55], sweep: [0, 10, 20, 29, 36], gap: [9, 11, 14, 17, 22], point: 0.25 };
+const F120X: Blades = { n: 7, r: [22.5, 25, 30, 35, 40, 45, 50, 55], sweep: [0, 4, 14, 23, 30, 36, 42, 45], gap: [9, 9, 8, 8, 10, 11, 12, 12], point: 0 };
+const F120U: Blades = { n: 11, r: [17, 20, 25, 30, 40, 51], sweep: [0, 4, 12, 19, 29, 36], gap: [10, 10, 11, 12, 13, 14], point: 0 };
+const DUO: Blades = { n: 7, r: [17.5, 25, 35, 45, 51], sweep: [0, 0, -1, -1.6, -2], gap: [7.6, 8.2, 9, 9, 9], point: 0 };
 const F120P: Blades = { n: 7, r: [17, 28, 40, 55], sweep: [0, 8, 15, 22], gap: [12, 12, 13, 14], point: 0.15 };
 /** be quiet! Light Wings LX: nine ridged blades. */
 const LWLX: Blades = { n: 9, r: [22, 30, 38, 46, 55], sweep: [0, 9, 18, 27, 36], gap: [8, 11, 13, 15, 16], ridges: 9, point: 0.35 };
@@ -887,6 +890,48 @@ function nzxtBody(k: Kit, window: boolean) {
   if (!window) k.print(`nzxt corner ${k.white}`, 18, 6, word('NZXT', 16, 0, k.white ? '#c9ccd1' : '#17181a', '700'), new THREE.Matrix4().makeRotationZ(Math.PI / 4).premultiply(new THREE.Matrix4().makeTranslation(c, -c, f + 0.3)));
 }
 
+/**
+ * NZXT's fans with a lit ring standing round the opening on both faces: closed sides that draw in towards the middle.
+ * `pads` are the F120U's three-sided corners; the F120 RGB Duo's holes sit in raised rings.
+ */
+function nzxtRing(k: Kit, pads: boolean) {
+  const { h, f, b } = k;
+  const s = k.size / 120;
+  const [r0, r1] = [k.open + 0.6, 58.3 * s];
+  k.duct(1.6, 2);
+  const [c, dip] = [h - 0.3, h - 1.8];
+  const curve = (sx: number): P[] => [[c, sx * 26 * s], [dip, sx * 10 * s]];
+  const side: P[] = [...curve(-1), ...curve(1).reverse()];
+  const pts: P[] = [0, 1, 2, 3].flatMap((i) => [...side, ...arcPts(4, 0, 90, 5).map(([x, y]) => [c - 4 + x, c - 4 + y] as P)].map(([x, y]) => (i === 0 ? [x, y] : i === 1 ? [-y, x] : i === 2 ? [-x, -y] : [y, -x]) as P));
+  k.put('frame', block(withHole(shapeOf(pts), r0), b + 1.4, f - 1.4, 48, 0.8));
+  for (const [z, q] of [[f - 1.4, 1], [b + 1.4, -1]] as const) {
+    const lap = (r: number) => 1 / (2 * Math.PI * r);
+    const m = (r0 + r1) / 2;
+    k.light(ribbon(arcPts(m, 0, 360, 72), r1 - r0, z + q * 1.6, k.phase, lap(m), true));
+    for (const r of [r0, r1]) k.light(litWall(arcPts(r, 0, 360, 72), Math.min(z, z + q * 1.6), Math.max(z, z + q * 1.6), k.phase, lap(r)), 0.8);
+  }
+  if (pads) k.piece('pad', k.tri(2.4, 25, r1 + 1.6), f - 1.5, f - 1);
+  k.blind(7.5, 2.4, 0.3);
+  k.screws(7.5, 2.4, 4, 'frame', 0.4);
+  k.sideWord('NZXT', 9, -h + 9, h - 0.2, k.white ? '#b9bdc3' : '#0d0e0f', 2);
+}
+/** NZXT's 30 mm F120X: closed sides with a long panel, dark corners, and four short lights over the corners. */
+function nzxtX(k: Kit) {
+  const { h, f, b } = k;
+  const s = k.size / 120;
+  k.duct(1.6, 2);
+  k.put('frame', block(withHole(roundedSquare(h - 0.3, 5), k.open + 1.2), b, f, 48, 0.6));
+  k.piece('pad', k.tri(2.6, 21, 65.5 * s), f - 0.1, f + 0.25);
+  k.blind(7.5, 2.4, 0.3);
+  k.screws(7.5, 2.4, 4, 'pad', 0.4);
+  for (let i = 0; i < 4; i++) {
+    k.light(ribbon(arcPts(61.3 * s, i * 90 + 26, i * 90 + 64, 16), 3.2, f + 0.3, k.phase + i / 4, 1 / (2 * Math.PI * 61.3 * s)));
+    k.put('pad', plate(roundedSquareBar(82 * s, k.d - 7), 0, 0.14, 0).rotateX(-Math.PI / 2).translate(0, h - 0.3, 0).rotateZ((i * Math.PI) / 2));
+  }
+  k.sideWord('NZXT', 9, -h + 9.5, h - 0.2, k.white ? '#b9bdc3' : '#0d0e0f', 2);
+}
+const roundedSquareBar = (w: number, t: number): P[] => [[-w / 2, -t / 2], [w / 2, -t / 2], [w / 2, t / 2], [-w / 2, t / 2]];
+
 /** DeepCool FK120 and FC120: a closed square frame with thick rubber blocks for corners. */
 /** DeepCool FL12 SE: a lit ring round the opening, a lit bar down two sides, and corners cut by an arc. */
 function fl12Body(k: Kit) {
@@ -1300,6 +1345,25 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     blades: F120Q, hub: 18.5, cap: 16, open: 56.5, back: 18, struts: { n: 4, w: 6, a: 45, bend: 32 },
     frame: ['#1f2023', '#e4e6e9'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#c4c6ca', '#d6d8dc'],
     body: (k) => nzxtBody(k, true),
+  },
+  // NZXT F120X, F120U and F120 RGB Duo: straight-on pictures of the X and the Duo, angled ones of the U.
+  f120x: {
+    blades: F120X, hub: 22.5, cap: 21.4, open: 57.4, back: 20, struts: { n: 4, w: 4, a: 45, bend: 30 },
+    frame: ['#26272a', '#e4e6e9'], blade: ['#1c1d1f', '#e9ebee'], capCol: ['#2b2c2f', '#dfe1e4'],
+    print: (w) => both(dot(20.4, w ? '#eceef0' : '#0e0f10'), dot(9.4, '#c3c6ca'), dot(8.4, '#dcdee1'), dot(5, '#b08d43'), dot(3.8, '#e9e4d4'), dot(2.4, '#b08d43'), dot(1, '#f4f1e6')),
+    body: nzxtX,
+  },
+  f120u: {
+    blades: F120U, hub: 17, cap: 16.4, open: 51.6, back: 17, struts: { n: 4, w: 4.5, a: 45, bend: 55 },
+    frame: ['#2b2c2f', '#eceef0'], blade: ['#dfe1e4', '#eef0f2'], milky: 1, capCol: ['#a9acb0', '#b9bcc0'],
+    print: () => both(...[15, 13, 11, 9, 7, 5, 3].map((r) => thinRing(r, 0.35, '#8a8d92'))),
+    body: (k) => nzxtRing(k, true),
+  },
+  'f120-duo': {
+    blades: DUO, hub: 17.5, cap: 17, open: 51.4, back: 19, struts: { n: 4, w: 6, a: 45, bend: 25 },
+    frame: ['#232427', '#eceef0'], blade: ['#28292c', '#eceef0'], capCol: ['#2b2c2f', '#eceef0'],
+    print: (w) => word('NZXT', 22, 0, w ? '#c9ccd1' : '#0c0d0e', '800', 1),
+    body: (k) => nzxtRing(k, false),
   },
   // Cooler Master's case fans, from angled pictures lit and unlit.
   'sickleflow-edge': { ...EDGE, body: (k) => coolerMasterBody(k, false) },

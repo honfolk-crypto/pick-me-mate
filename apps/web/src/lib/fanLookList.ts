@@ -51,6 +51,9 @@ export type MeasuredLookId =
   | 'rog-ryujin-x'
   | 'f120q'
   | 'f120-rgb'
+  | 'f120x'
+  | 'f120u'
+  | 'f120-duo'
   | 'sickleflow-edge'
   | 'mobius-120p'
   | 'mobius-120'
@@ -225,7 +228,10 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'fl12-se': { sizes: [120] },
   f120p: { sizes: [120, 140], unlit: 1 },
   f120q: { sizes: [120, 140], unlit: 1 },
-  'f120-rgb': { sizes: [120] },
+  'f120-rgb': { sizes: [120, 140] },
+  f120x: { sizes: [120, 140], depth: { 120: 30, 140: 30 } },
+  f120u: { sizes: [120, 140] },
+  'f120-duo': { sizes: [120, 140] },
   'sickleflow-edge': { sizes: [120] },
   'mobius-120p': { sizes: [120, 140] },
   'm25-rgb': { sizes: [120, 140] },
@@ -420,8 +426,16 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-nzxt-f120q': 'f120q',
   'fan-nzxt-f140q': 'f120q',
   'fan-nzxt-f120-rgb': 'f120-rgb',
+  'fan-nzxt-f140-rgb': 'f120-rgb',
+  'fan-nzxt-f120x': 'f120x',
+  'fan-nzxt-f140x': 'f120x',
+  'fan-nzxt-f120u': 'f120u',
+  'fan-nzxt-f140u': 'f120u',
+  'fan-nzxt-f120-rgb-duo': 'f120-duo',
   'fan-nzxt-f240-rgb-core': 'f240-rgb-core',
   'fan-nzxt-f280-rgb-core': 'f240-rgb-core',
+  'fan-nzxt-f360-rgb': 'f360-rgb-core',
+  'fan-nzxt-f420-rgb': 'f360-rgb-core',
   'fan-nzxt-f360-rgb-core': 'f360-rgb-core',
   'fan-nzxt-f420-rgb-core': 'f360-rgb-core',
   'fan-deepcool-fc120-3-in-1': 'fc120',
@@ -608,6 +622,7 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-nzxt-kraken-elite-240': 'f120p',
   'cool-nzxt-kraken-elite-360': 'f120p',
   'cool-nzxt-kraken-plus-360': 'f120p',
+  'cool-nzxt-kraken-plus-280': 'f120p',
   'cool-nzxt-kraken-core-240-rgb': 'f240-core',
   'cool-nzxt-kraken-core-360-rgb': 'f360-core',
   'cool-nzxt-kraken-core-360': 'f360p',

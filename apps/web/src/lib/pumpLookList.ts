@@ -143,6 +143,7 @@ export const PUMP_LOOKS: Record<string, PumpLookId> = {
   'cool-nzxt-kraken-360': 'kraken',
   'cool-nzxt-kraken-plus-240': 'kraken',
   'cool-nzxt-kraken-plus-360': 'kraken',
+  'cool-nzxt-kraken-plus-280': 'kraken',
   'cool-nzxt-kraken-plus-240-rgb': 'kraken',
   'cool-nzxt-kraken-plus-360-rgb': 'kraken',
   'cool-nzxt-kraken-elite-240': 'kraken-elite',
