@@ -31,6 +31,11 @@ export type MeasuredLookId =
   | 't30'
   | 'rs120'
   | 'rs140-max'
+  | 'rs120-max'
+  | 'rx-max'
+  | 'rx-max-rgb'
+  | 'lx120-r'
+  | 'rs120-r'
   | 'rx120'
   | 'rx360-ii'
   | 'sickleflow-edge-2'
@@ -209,7 +214,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'msi-argb': { sizes: [120] },
   cycloblade7: { sizes: [120] },
   cycloblade9: { sizes: [120] },
-  'rs120-black': { sizes: [120], unlit: 1 },
+  'rs120-black': { sizes: [120, 140], unlit: 1 },
   'galahad-p28': { sizes: [120], depth: { 120: 28 }, unlit: 1 },
   // The P12 PWM PST is the P14 PWM PST's smaller sister.
   p14: { sizes: [120, 140], depth: { 140: 27 }, unlit: 1 },
@@ -233,6 +238,11 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'cl-wireless': { sizes: [120], depth: { 120: 28 } },
   t30: { sizes: [120, 140], depth: { 120: 30, 140: 30 }, unlit: 1 },
   rs120: { sizes: [120] },
+  'rs120-max': { sizes: [120], depth: { 120: 30 }, unlit: 1 },
+  'rx-max': { sizes: [120, 140], depth: { 120: 30, 140: 30 }, unlit: 1 },
+  'rx-max-rgb': { sizes: [120, 140], depth: { 120: 30, 140: 30 } },
+  'lx120-r': { sizes: [120, 140] },
+  'rs120-r': { sizes: [120] },
   'rs140-max': { sizes: [140], depth: { 140: 30 }, unlit: 1 },
   'tl-c12c': { sizes: [120], unlit: 1 },
   'tl-c12c-s': { sizes: [120] },
@@ -340,6 +350,22 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-phanteks-t30-120-3-pack': 't30',
   'fan-phanteks-t30-140': 't30',
   'fan-corsair-rs120-argb-3-pack': 'rs120',
+  'fan-corsair-rs120-argb': 'rs120',
+  'fan-corsair-rs120': 'rs120-black',
+  'fan-corsair-rs120-3-pack': 'rs120-black',
+  'fan-corsair-rs140': 'rs120-black',
+  'fan-corsair-rs120-max': 'rs120-max',
+  'fan-corsair-rs120-max-3-pack': 'rs120-max',
+  'fan-corsair-rs140-max': 'rs140-max',
+  'fan-corsair-rs120-r-argb-reverse-3-pack': 'rs120-r',
+  'fan-corsair-icue-link-lx120-rgb': 'lx120',
+  'fan-corsair-icue-link-lx140-rgb': 'lx120',
+  'fan-corsair-icue-link-lx120-r-rgb-reverse': 'lx120-r',
+  'fan-corsair-icue-link-lx120-r-rgb-reverse-3-pack': 'lx120-r',
+  'fan-corsair-icue-link-lx140-r-rgb-reverse': 'lx120-r',
+  'fan-corsair-icue-link-rx120-max': 'rx-max',
+  'fan-corsair-icue-link-rx140-max': 'rx-max',
+  'fan-corsair-icue-link-rx140-max-rgb': 'rx-max-rgb',
   'fan-corsair-rs140-max-2-pack': 'rs140-max',
   'fan-corsair-icue-link-rx120-rgb-3-pack': 'rx120',
   'fan-corsair-icue-link-rx140-rgb-2-pack': 'rx120',

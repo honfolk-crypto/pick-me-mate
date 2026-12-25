@@ -43521,6 +43521,597 @@
  },
  {
   "category": "fan",
+  "slug": "fan-corsair-rs120-argb",
+  "name": "RS120 ARGB Black",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050180-WW",
+  "makerUrl": "https://www.corsair.com/uk/en/p/case-fans/co-9050181-ww/rs120-argb-120mm-pwm-fans-triple-pack-co-9050181-ww",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 72.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs120-argb-white",
+  "name": "RS120 ARGB White",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050184-WW",
+  "makerUrl": "https://www.corsair.com/uk/en/p/case-fans/co-9050181-ww/rs120-argb-120mm-pwm-fans-triple-pack-co-9050181-ww",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 72.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs120",
+  "name": "RS120 Black",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050188-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9050188-ww/rs120-120mm-pwm-fan-co-9050188-ww",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 72.8,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs120-white",
+  "name": "RS120 White",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050192-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9050188-ww/rs120-120mm-pwm-fan-co-9050188-ww",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 72.8,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs120-3-pack",
+  "name": "RS120 Black (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050189-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9050188-ww/rs120-120mm-pwm-fan-co-9050188-ww",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 72.8,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs120-3-pack-white",
+  "name": "RS120 White (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050193-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9050188-ww/rs120-120mm-pwm-fan-co-9050188-ww",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 72.8,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs140",
+  "name": "RS140 Black",
+  "brand": "Corsair",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050190-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9050190-ww/rs140-140mm-pwm-fan-co-9050190-ww",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1700,
+   "cfm": 95.5,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs140-white",
+  "name": "RS140 White",
+  "brand": "Corsair",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050194-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9050190-ww/rs140-140mm-pwm-fan-co-9050190-ww",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1700,
+   "cfm": 95.5,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs120-max",
+  "name": "RS120 MAX",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050170-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9050170-ww/rs120-max-120mm-pwm-thick-fan-co-9050170-ww",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 30,
+   "rpm": 2000,
+   "cfm": 72,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs120-max-3-pack",
+  "name": "RS120 MAX (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050171-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9050170-ww/rs120-max-120mm-pwm-thick-fan-co-9050170-ww",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 30,
+   "rpm": 2000,
+   "cfm": 72,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs140-max",
+  "name": "RS140 MAX",
+  "brand": "Corsair",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050174-WW",
+  "makerUrl": "https://www.corsair.com/uk/en/p/case-fans/co-9050175-ww/rs140-max-140mm-pwm-thick-fans-dual-pack-co-9050175-ww",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 30,
+   "rpm": 1600,
+   "cfm": 104,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs120-r-argb-reverse-3-pack",
+  "name": "RS120-R ARGB Reverse Black (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050196-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9050196-ww/rs120-r-argb-120mm-pwm-reverse-fans-triple-pack-co-9050196-ww",
+  "specs": {
+   "rev": 1,
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 65.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs120-r-argb-reverse-3-pack-white",
+  "name": "RS120-R ARGB Reverse White (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050197-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9050196-ww/rs120-r-argb-120mm-pwm-reverse-fans-triple-pack-co-9050196-ww",
+  "specs": {
+   "rev": 1,
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 65.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-lx120-rgb",
+  "name": "iCUE LINK LX120 RGB Black",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051025-WW",
+  "makerUrl": "https://www.corsair.com/eu/en/p/case-fans/co-9051026-ww/icue-link-lx120-rgb-120mm-pwm-fans-starter-kit-co-9051026-ww",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 69.9,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-lx120-rgb-white",
+  "name": "iCUE LINK LX120 RGB White",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051029-WW",
+  "makerUrl": "https://www.corsair.com/eu/en/p/case-fans/co-9051026-ww/icue-link-lx120-rgb-120mm-pwm-fans-starter-kit-co-9051026-ww",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 69.9,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-lx140-rgb",
+  "name": "iCUE LINK LX140 RGB Black",
+  "brand": "Corsair",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051027-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9051027-ww/icue-link-lx140-rgb-140mm-pwm-fan-expansion-co-9051027-ww",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 84.7,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-lx140-rgb-white",
+  "name": "iCUE LINK LX140 RGB White",
+  "brand": "Corsair",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051031-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9051027-ww/icue-link-lx140-rgb-140mm-pwm-fan-expansion-co-9051027-ww",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 84.7,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-lx120-r-rgb-reverse",
+  "name": "iCUE LINK LX120-R RGB Reverse Black",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051049-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/CO-9051050-WW/icue-link-lx120-r-rgb-120mm-pwm-reverse-fans-starter-kit-co-9051050-ww",
+  "specs": {
+   "rev": 1,
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 66.7,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-lx120-r-rgb-reverse-white",
+  "name": "iCUE LINK LX120-R RGB Reverse White",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051053-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/CO-9051050-WW/icue-link-lx120-r-rgb-120mm-pwm-reverse-fans-starter-kit-co-9051050-ww",
+  "specs": {
+   "rev": 1,
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 66.7,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-lx120-r-rgb-reverse-3-pack",
+  "name": "iCUE LINK LX120-R RGB Reverse Black (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051050-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/CO-9051050-WW/icue-link-lx120-r-rgb-120mm-pwm-reverse-fans-starter-kit-co-9051050-ww",
+  "specs": {
+   "rev": 1,
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 66.7,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (included)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-lx120-r-rgb-reverse-3-pack-white",
+  "name": "iCUE LINK LX120-R RGB Reverse White (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051054-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/CO-9051050-WW/icue-link-lx120-r-rgb-120mm-pwm-reverse-fans-starter-kit-co-9051050-ww",
+  "specs": {
+   "rev": 1,
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 66.7,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (included)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-lx140-r-rgb-reverse",
+  "name": "iCUE LINK LX140-R RGB Reverse Black",
+  "brand": "Corsair",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051051-WW",
+  "makerUrl": "https://www.corsair.com/ww/en/p/case-fans/co-9051051-ww/icue-link-lx140-r-rgb-140mm-pwm-reverse-fan-expansion-co-9051051-ww",
+  "specs": {
+   "rev": 1,
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 90.6,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-lx140-r-rgb-reverse-white",
+  "name": "iCUE LINK LX140-R RGB Reverse White",
+  "brand": "Corsair",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051055-WW",
+  "makerUrl": "https://www.corsair.com/ww/en/p/case-fans/co-9051051-ww/icue-link-lx140-r-rgb-140mm-pwm-reverse-fan-expansion-co-9051051-ww",
+  "specs": {
+   "rev": 1,
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 90.6,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-rx120-max",
+  "name": "iCUE LINK RX120 MAX",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051041-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9051041-ww/icue-link-rx120-max-120mm-pwm-thick-fan-expansion-co-9051041-ww",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 30,
+   "rpm": 2000,
+   "cfm": 71.6,
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-rx140-max",
+  "name": "iCUE LINK RX140 MAX",
+  "brand": "Corsair",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051043-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9051043-ww/icue-link-rx140-max-140mm-pwm-thick-fan-expansion-co-9051043-ww",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 30,
+   "rpm": 1600,
+   "cfm": 103.5,
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-rx140-max-rgb",
+  "name": "iCUE LINK RX140 MAX RGB Black",
+  "brand": "Corsair",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051035-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9051035-ww/icue-link-rx140-max-rgb-140mm-pwm-thick-fan-expansion-black-co-9051035-ww",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 30,
+   "rpm": 1600,
+   "cfm": 102.9,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-rx140-max-rgb-white",
+  "name": "iCUE LINK RX140 MAX RGB White",
+  "brand": "Corsair",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051039-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9051035-ww/icue-link-rx140-max-rgb-140mm-pwm-thick-fan-expansion-black-co-9051035-ww",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 30,
+   "rpm": 1600,
+   "cfm": 102.9,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-arctic-p14-pwm-pst",
   "name": "P14 PWM PST Black",
   "brand": "ARCTIC",

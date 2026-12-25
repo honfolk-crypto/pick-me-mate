@@ -311,6 +311,9 @@ const QX: Blades = { n: 7, r: [20, 25, 30, 35, 40, 45, 49], sweep: [0, 7, 13, 18
 const T30: Blades = { n: 7, r: [24, 28, 33, 37, 42, 46, 51], sweep: [0, 7, 15, 22, 28, 34, 41], gap: [9, 8, 9, 8, 9, 9, 10], point: 0.3 };
 /** Seen only at an angle: wide, with rounded tips. The sweep is read by eye. */
 const RS120: Blades = { n: 7, r: [22, 30, 38, 46, 54], sweep: [0, 8, 16, 24, 31], gap: [14, 12, 11, 11, 14], point: 0.25 };
+/** RS120 MAX, straight-on, and RS120-R, from one angled picture. */
+const RS120_MAX: Blades = { n: 7, r: [25, 30, 35, 40, 45, 50, 55], sweep: [0, 5, 10.5, 16, 21.5, 28.5, 37.5], gap: [11.4, 9.5, 8.4, 7.3, 7, 8.4, 12], point: 0.2 };
+const RS120_R: Blades = { n: 7, r: [22, 29, 36, 43, 50, 55.5], sweep: [0, 14, 28, 41, 53, 62], gap: [24, 20, 14, 9, 7, 11], point: 0.35 };
 const RS140: Blades = { n: 7, r: [25, 31, 36, 42, 47, 53, 58, 64], sweep: [0, 9, 16, 22, 28, 33, 38, 44], gap: [17, 18, 19, 20, 20, 20, 19, 20], point: 0.45 };
 /** DeepCool FK120 and FC120, read off angled pictures: wide blades ending in a point on the leading side. */
 /** DeepCool FD12 and FD12 ARGB, straight on. */
@@ -551,7 +554,7 @@ function loopFrame(k: Kit, bars: number[], back: boolean) {
   const out = open + 7.8 * s;
   const mid = back ? b + 4 : b;
   // The LX360's three fans share one frame.
-  const r = k.seg ? 1 : 6.5;
+  const r = k.seg.n > 1 ? 1 : 6.5;
   k.put('frame', block(withHole(roundedSquare(h - 0.4, r), out), f - 4, f, 48, 0.4), block(withHole(roundedSquare(h - 0.4, r), open), mid, f - 4, 48));
   if (back) k.put('frame', block(withHole(roundedSquare(h - 0.4, r), out), b, mid, 48, 0.4));
   const turnsTo = (r: number) => 1 / (2 * Math.PI * r);
@@ -1678,6 +1681,36 @@ const LOOKS: Record<MeasuredLookId, Look> = {
   },
   lx120: LX,
   lx360: LX,
+  'rs120-max': {
+    blades: RS120_MAX, hub: 22.5, cap: 19.6, open: 57.2, back: 22, struts: { n: 9, w: 2.4, a: 10, bend: -38 },
+    // Sold in black only.
+    frame: ['#2a2c2e', '#2a2c2e'], blade: ['#313336', '#313336'], capCol: ['#26272a', '#26272a'],
+    print: () => corsair(11, '#0c0d0e'),
+    backLabel: () => corsair(14, '#0c0d0e'),
+    body: (k) => LOOKS['rs140-max'].body(k),
+  },
+  // Corsair iCUE LINK RX MAX: the RX in 30 mm; the plain one has black blades and closed sides.
+  'rx-max': {
+    blades: RS120, hub: 23.5, cap: 19.5, open: 56.5, back: 21, struts: { n: 9, w: 2.6, a: 0, bend: -24 },
+    frame: ['#232529', '#e2e4e8'], blade: BLADE, capCol: ['#3f4043', '#cfd2d6'],
+    print: (w) => corsairDisc(w),
+    body: (k) => corsairFrame(k, { r: 6 }),
+  },
+  'rx-max-rgb': {
+    blades: RS120, hub: 23.5, cap: 19.5, open: 56.5, back: 21, struts: { n: 9, w: 2.6, a: 0, bend: -24 },
+    frame: ['#232529', '#e2e4e8'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#3f4043', '#cfd2d6'],
+    print: (w) => corsairDisc(w),
+    body: (k) => corsairFrame(k, { r: 6, window: true }),
+  },
+  // Corsair's reverse-blade fans stand on four straight struts, like a pinwheel.
+  'lx120-r': { ...LX, struts: { n: 4, w: 5, a: 14, off: 15 } },
+  'rs120-r': {
+    blades: RS120_R, hub: 23, cap: 18.6, open: 56.5, back: 21, struts: { n: 4, w: 5, a: 14, off: 15 },
+    frame: ['#232529', '#d2d4d8'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#1a1b1e', '#eceef0'],
+    print: (w) => corsair(12, w ? '#4a4d53' : '#4b4e54'),
+    backLabel: (w) => corsair(15, w ? '#c4c8cd' : '#3b3d42'),
+    body: (k) => corsairFrame(k),
+  },
   'rs140-max': {
     blades: RS140, hub: 23, cap: 21.6, open: 67.5, back: 23, struts: { n: 9, w: 2.5, a: 0, bend: -38 },
     // Sold in black only.
