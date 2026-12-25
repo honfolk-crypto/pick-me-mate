@@ -320,9 +320,9 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
       const last = k.gaps.length > 1;
       // The top rolls over into the edge, with the names wrapping round it (gpuTops.ts).
       // White lines: under the roll, down between the fans, and curling up from the bottom edge.
-      k.line(at([68, 78], [1586, 78]), 1, W);
+      k.line(at([76, 78], [1582, 78]), 1, W);
       const turn = Array.from({ length: 7 }, (_, i): Pt => [538 - Math.cos((i / 12) * Math.PI) * 45, 515 - Math.sin((i / 12) * Math.PI) * 44]);
-      k.line(at([493, 552], ...turn, [1588, 471]), 1, W);
+      k.line(at([493, 552], ...turn, [1586, 471]), 1, W);
       k.line(at([580, 82], [580, 471]), 0.8, W);
       k.line(at([580, 82], [580, 180]), 2.4, W);
       if (last) k.line(at([1080, 82], [1080, 556]), 0.8, W);

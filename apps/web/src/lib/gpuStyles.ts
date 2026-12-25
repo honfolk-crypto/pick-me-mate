@@ -89,7 +89,7 @@ class Pile {
         }
         n.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
       }
-      for (const k of Object.keys(n.attributes)) if (!['position', 'normal', 'uv'].includes(k)) n.deleteAttribute(k);
+      for (const k of Object.keys(n.attributes)) if (!['position', 'normal', 'uv', ...((m as THREE.MeshStandardMaterial).vertexColors ? ['color'] : [])].includes(k)) n.deleteAttribute(k);
       n.clearGroups();
       list.push(n);
     }
@@ -128,6 +128,42 @@ function cubes(list: Box[]): THREE.BufferGeometry {
   return g;
 }
 const cube = (...b: Box) => cubes([b]);
+
+/**
+ * Heatsink fins that go dark a little way in from the open edges (backplate side, bottom and top), as a real stack does
+ * because its fins shade each other.
+ */
+function shadedFins(list: Box[], deep = 4.5, dark = 0.06): THREE.BufferGeometry {
+  const pos: number[] = [];
+  const nor: number[] = [];
+  const col: number[] = [];
+  type V = [x: number, y: number, z: number, light: number];
+  const quad4 = (a: V, b: V, c: V, d: V, n: [number, number, number]) => {
+    for (const [x, y, z, l] of [a, b, c, a, c, d]) {
+      pos.push(x, y, z);
+      nor.push(...n);
+      col.push(l, l, l);
+    }
+  };
+  for (const [x0, x1, y0, y1, z0, z1] of list) {
+    const ys = [y0, y0 + deep, y1 - deep, y1];
+    const zs = [z0, Math.min(z0 + deep, z1), z1];
+    const lit = (i: number, k: number) => (i % 3 && k ? dark : 0.42);
+    for (let i = 0; i < 3; i++) for (let k = 0; k < 2; k++) {
+      const at = (x: number, di: number, dk: number): V => [x, ys[i + di]!, zs[k + dk]!, lit(i + di, k + dk)];
+      quad4(at(x1, 0, 0), at(x1, 1, 0), at(x1, 1, 1), at(x1, 0, 1), [1, 0, 0]);
+      quad4(at(x0, 0, 0), at(x0, 0, 1), at(x0, 1, 1), at(x0, 1, 0), [-1, 0, 0]);
+    }
+    quad4([x0, y0, z0, 1.25], [x0, y1, z0, 1.25], [x1, y1, z0, 1.25], [x1, y0, z0, 1.25], [0, 0, -1]);
+    quad4([x0, y1, z0, 1.25], [x0, y1, z1, 1.25], [x1, y1, z1, 1.25], [x1, y1, z0, 1.25], [0, 1, 0]);
+    quad4([x0, y0, z0, 1.25], [x1, y0, z0, 1.25], [x1, y0, z1, 1.25], [x0, y0, z1, 1.25], [0, -1, 0]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  return g;
+}
 const rod = (r: number, l: number, seg = 14) => new THREE.CylinderGeometry(r, r, l, seg);
 /** A solid drawn in (x, z) standing from height y0 to y1. */
 const upright = (p: Pt[], y0: number, y1: number, slots?: Pt[][], bevel = 0.4) => solid({ outer: p, holes: [] }, 0, y1 - y0, { slots, bevel }).rotateX(Math.PI / 2).translate(0, y1, 0);
@@ -559,7 +595,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   // ----- heatsink: separate thin fins in two stacks, heat pipes crossing the gap between them -----
   {
     // The offset keeps fins seen exactly edge-on from bleeding through the plates in front of them.
-    const finM = reg.mat({ color: c.fe || c.look === 'intel-le' || c.look === 'rog-astral' ? '#1f2023' : '#6a6660', metalness: 0.75, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: 2 });
+    const finM = reg.mat({ color: c.fe || c.look === 'intel-le' || c.look === 'rog-astral' ? '#1f2023' : '#6a6660', metalness: 0.75, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: 2, vertexColors: !c.fe });
     const top = c.fe ? th - 6.2 : sinkTop;
     const mid = c.fe ? len / 2 : (gaps[0] ?? len * 0.7);
     const half = c.fe ? len * 0.05 : 4;
@@ -589,13 +625,14 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
         if (fy - d > yb + 6) fins.push([x - 0.25, x + 0.25, yb + 4, fy - d, sinkTop, top], [x - 0.25, x + 0.25, fy + d, yt - 4, sinkTop, top]);
       } else fins.push([x - 0.2, x + 0.2, span(x)[0] + 2.5, span(x)[1] - 2.5, z0, sinkTop]);
     }
-    pile.add(finM, cubes(fins));
+    pile.add(finM, c.fe ? cubes(fins) : shadedFins(fins));
     // Closes the sliver between the last fin and the frame.
     if (c.fe) pile.add(finM, cube(len - 7.4, len - 3, yb + 5, yt - 5, BACK, sinkTop));
     // Between the fins it goes dark a little way in, as it does in a real stack.
     if (!c.fe) {
       const deep = reg.mat({ color: '#08090a', roughness: 1 });
-      for (const [a, b] of [[5, mid - half], [mid + half, len - 5]] as const) {
+      // Behind an open window the fan shows through the fins, so it stays open there.
+      for (const [a, b] of [[5, mid - half], [mid + half, L.backFan ? len - 5 : Math.min(len - 5, cutX - 2)]] as const) {
         if (b - a < 6) continue;
         const z0 = BACK + (L.backFan ? 20 : 7);
         if (sinkTop - 4 - z0 <= 1) continue;
@@ -611,6 +648,11 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       for (let i = 0; i < n; i++) {
         const y = yb + 9 + ((yt - yb - 18) * i) / (n - 1);
         pile.add(pipeM, rod(3, half * 2 + 6).rotateZ(Math.PI / 2).translate(mid, y, Math.max(BACK + 8, sinkTop - 6)));
+      }
+      // The pipes running on through the fins behind the window.
+      if (len - 9 - cutX > 20 && !L.backFan) for (let i = 0; i < n - 1; i++) {
+        const y = yb + 15 + ((yt - yb - 30) * i) / (n - 2);
+        pile.add(pipeM, rod(3, len - 9 - cutX).rotateZ(Math.PI / 2).translate((cutX + len - 9) / 2, y, BACK + 9 + (i % 2) * 5));
       }
       // A nickel base plate under the stacks, over the chip.
       pile.add(reg.mat({ color: '#4d4a46', metalness: 0.7, roughness: 0.5 }), cube(Math.max(20, mid - 60), Math.min(cutX - 4, mid + 40), yb + 14, yt - 14, BACK + 4.4, BACK + 6.4));
