@@ -32,12 +32,14 @@ export interface RailSlot {
   screws: number[];
   /** Set once a plate of the case has it. */
   cut?: 1;
+  /** Set where fans of another size, or none, are fitted there now: no ear of its own is drawn for it. */
+  idle?: 1;
 }
 
 /** Middle (mm from the far side) of a fan in a front, top or bottom row: where it was measured, kept inside the chamber. */
 export function rowAcross(C: { W: number }, z: Zone, size: number, trayZ: number, t = 3): number {
-  // A measured front row stands ahead of the tray, so it may reach past it to the far side; so may a top row over it.
-  const from = z.cz !== undefined && ((z.ax === 'v' && z.inw[0] < 0) || (z.ax === 'h' && (z.outer || z.over))) ? t : trayZ;
+  // A measured front row stands ahead of the tray, so it may reach past it to the far side; so may a top row over it, and a rear fan in a chamber behind it.
+  const from = z.cz !== undefined && ((z.ax === 'v' && (z.inw[0] < 0 || z.over)) || (z.ax === 'h' && (z.outer || z.over))) ? t : trayZ;
   return Math.min(C.W - t - size / 2 - 2, Math.max(from + size / 2 + 2, z.own?.[size]?.cz ?? (size === 140 ? z.cz140 : undefined) ?? z.cz ?? (trayZ + C.W) / 2));
 }
 
@@ -129,7 +131,9 @@ export function drawRails(k: CaseKit, slots: RailSlot[], lim: { x: [number, numb
   const sides = new Map<string, RailSlot[]>();
   for (const [i, s] of slots.entries()) {
     if (s.cut) continue;
-    const key = some.has(side(s)) ? `${i}` : side(s);
+    const ear = some.has(side(s));
+    if (ear && s.idle) continue;
+    const key = ear ? `${i}` : side(s);
     sides.set(key, [...(sides.get(key) ?? []), s]);
   }
   for (const list of sides.values()) {

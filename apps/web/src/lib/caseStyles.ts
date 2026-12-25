@@ -64,7 +64,7 @@ import { FLUX_M } from './caseFluxM';
 import { SILENT_802 } from './caseSilent802';
 import { FARA_514X } from './caseFara514x';
 import { FARA_511Z, FARA_512Z } from './caseFara51xz';
-import { FARA_312Z } from './caseFara312z';
+import { FARA_312X, FARA_312Z } from './caseFara312z';
 import { FARA_513 } from './caseFara513';
 import { FARA_311 } from './caseFara311';
 import { A5 } from './caseInwinA5';
@@ -98,6 +98,18 @@ import { G300A } from './caseG300a';
 import { X5, X5M } from './caseX5';
 import { KING_45 } from './caseKing45';
 import { HS02 } from './caseHs02';
+import { AX1000 } from './caseAx1000';
+import { S300 } from './caseS300';
+import { H200 } from './caseH200';
+import { TT_V100 } from './caseTtV100';
+import { CORE_W100 } from './caseCoreW100';
+import { CORE_P3_TG } from './caseCoreP3Tg';
+import { SETA_H2 } from './caseSetaH2';
+import { SETA_H2M } from './caseSetaH2m';
+import { FARA_H1M } from './caseFaraH1m';
+import { FARA_R1_V2 } from './caseFaraR1';
+import { FARA_515XR } from './caseFara515xr';
+import { FARA_313, FARA_314 } from './caseFara313';
 import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
 import { FLUX_REAR } from './caseFluxRear';
 import { SUGO_16 } from './caseSugo16';
@@ -518,7 +530,7 @@ const lancool217 = (inf: boolean): CaseStyle => ({
     k.plate('front', [[80, 8], [160, 8], [148, 33], [92, 33]], -4, -0.8, m.trim);
     k.plate('front', [[83, 482], [92, 467], [147, 467], [156, 482]], -4, -0.8, m.trim);
     k.text('front', 'LIAN LI', W / 2, 474.5, 8, -0.5, { color: o.white ? '#5b5e64' : '#dfe2e6', weight: 800, spacing: 0.12 });
-    k.plate('front', [6, 14, W - 6, 488], 450 - D, 452 - D, m.inner, [{ r: [40, 56, W - 40, 470], rad: 60 }]);
+    k.plate('front', [6, 14, W - 6, 488], 457 - D, 458.5 - D, m.inner, [{ r: [40, 56, W - 40, 470], rad: 60 }]);
   },
   top(k) {
     const { W, m } = k;
@@ -1539,8 +1551,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     inside(k) {
       const { W, m } = k;
       // The drive plate beside the board, with its keyhole slots.
-      const keys: Hole[] = [266, 328, 346].flatMap((u) => [{ c: [u, 140] as [number, number], rad: 5 }, { r: [u - 2.5, 143, u + 2.5, 153] as Rect, rad: 2 }]);
-      k.plate('tray', [263, 56, 426, 193], -4, -2.6, m.inner, [{ r: [274, 84, 338, 126], rad: 3 }, ...keys]);
+      const keys: Hole[] = [266, 328, 346].map((u) => ({ pts: [[u - 2.5, 153], [u - 2.5, 144.3], ...Array.from({ length: 13 }, (_, i): [number, number] => [u - 5 * Math.sin(Math.PI / 6 + (i * Math.PI * 5) / 36), 140 + 5 * Math.cos(Math.PI / 6 + (i * Math.PI * 5) / 36)]), [u + 2.5, 144.3], [u + 2.5, 153]] as [number, number][] }));
+      k.plate('tray', [258, 56, 426, 193], -4, -2.6, m.inner, [{ r: [274, 84, 338, 126], rad: 3 }, ...keys]);
       // The wall socket, the badge, upright fan slots and the cover beside the card slots, all on the back.
       k.plate('back', [11, 15, 42, 40], 0, 1.6, m.dark, [], 3);
       for (const u of [19.5, 26.5, 33.5]) k.box('back', [u - 0.9, 24, u + 0.9, 31], 1.6, 1.8, m.metal);
@@ -2718,6 +2730,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'fara-511z': FARA_511Z,
   'fara-512z': FARA_512Z,
   'fara-312z': FARA_312Z,
+  'fara-312x': FARA_312X,
   'fara-513': FARA_513,
   'fara-311': FARA_311,
   'inwin-a5': A5,
@@ -2758,6 +2771,19 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'x5m': X5M,
   'king-45': KING_45,
   'hs02': HS02,
+  'ax1000': AX1000,
+  's300': S300,
+  'h200': H200,
+  'tt-v100': TT_V100,
+  'core-w100': CORE_W100,
+  'core-p3-tg': CORE_P3_TG,
+  'seta-h2': SETA_H2,
+  'seta-h2m': SETA_H2M,
+  'fara-h1m': FARA_H1M,
+  'fara-r1-v2': FARA_R1_V2,
+  'fara-515xr': FARA_515XR,
+  'fara-313': FARA_313,
+  'fara-314': FARA_314,
   'shadow-800': SHADOW_800,
   'shadow-800-dx': SHADOW_800_DX,
   'shadow-800-fx': SHADOW_800_FX,

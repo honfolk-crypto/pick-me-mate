@@ -158,6 +158,10 @@ describe('3D view: parts never pass through each other', () => {
               // Really too close: the H3 Flow's top fans hang below the board's top edge, 6 mm into this wide cooler on
               // Mini-ITX. The case's notes say so.
               if (c.slug === 'case-nzxt-h3-flow' && ff === 'ITX' && cool.slug === 'cool-noctua-nh-c14s') continue;
+              // And the H200 TG's, 1 mm into the NH-D15 G2; its notes say so too.
+              if (c.slug.startsWith('case-thermaltake-h200-tg-rgb') && ff === 'ITX' && cool.slug === 'cool-noctua-nh-d15-g2') continue;
+              // And in the Core W100, whose rear fan sits 4 mm into the back of a wide cooler on Mini-ITX; its notes say so.
+              if (c.slug === 'case-thermaltake-core-w100' && ff === 'ITX' && cool.slug === 'cool-noctua-nh-d15-g2') continue;
               // The same in the Tower 100, with a second top fan under the plate; its notes say so too.
               if (c.slug.startsWith('case-thermaltake-the-tower-100') && cool.slug === 'cool-noctua-nh-c14s') continue;
               // Every fan position filled, so fans are checked against the parts too.

@@ -103,14 +103,14 @@ export interface Zone {
   czRad?: number;
   /**
    * Fans of a size that sit in a place of their own (Torrent: its 180 mm ones, 38 mm thick, stand ahead of the bracket for
-   * smaller ones): mm from the back for an edge-on position, thickness, and middle across the case where not `cz`. `y` is for a level face-on row whose sizes share their middle (Ridge).
+   * smaller ones): mm from the back for an edge-on position, thickness, and middle across the case where not `cz`. `y` is for a level face-on row whose sizes share their middle (Ridge), as `x` is for an upright one (King 95).
    */
   own?: Record<string, { x?: number; y?: number; t?: number; cz?: number }>;
   /** 1 where the front fans stand ahead of the steel frame they are screwed to, under the front panel (Retro 360); or the top fans stand on a shelf that runs over the motherboard tray (H2 Flow). */
   outer?: 1;
-  /** 1 for a top position over the chamber behind the tray, which stops short below it (O11 Vision-M). */
+  /** 1 for a top position over the chamber behind the tray, which stops short below it (O11 Vision-M), or a rear one in that chamber (AX1000). */
   over?: 1;
-  /** 'top' where the bottom end of a side radiator is hemmed in by the shroud's fans (Retro 360); 'rear' where that is the only end of a top radiator with a way out for them (O11 Vision-M). */
+  /** 'top' where the bottom end of a side radiator is hemmed in by the shroud's fans (Retro 360); on a front radiator, the only end, where its foot stands too close to other parts (V100); 'rear' where that is the only end of a top radiator with a way out for them (O11 Vision-M). */
   tubeEnd?: 'top' | 'rear';
   /** 1 where a front radiator hangs on the inner face of its bracket and its fans stay ahead of it (H2 Flow), instead of the other way round. */
   radIn?: 1;
