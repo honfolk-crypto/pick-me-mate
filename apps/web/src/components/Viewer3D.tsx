@@ -149,6 +149,8 @@ export default function Viewer3D({ scene, below }: Props) {
     const tick = (now: number) => {
       raf = onScreen ? requestAnimationFrame(tick) : 0;
       const c = ctx.current!;
+      // An empty stage isn't worth the time it takes from the first build.
+      if (!c.model) return;
       // update() is true while the camera still moves (damping after a drag, or the turntable).
       // Glides take the same time on slow and fast screens: `beat` is the time since the last call in 60ths of a second.
       const beat = Math.min(8, Math.max(0, now - called) * 0.06);
