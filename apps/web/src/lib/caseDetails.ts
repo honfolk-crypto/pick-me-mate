@@ -347,6 +347,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'fara-511z': FARA_51XZ_TRAY,
   'fara-512z': FARA_51XZ_TRAY,
   'fara-312z': FARA_312Z_TRAY,
+  'fara-312x': FARA_312Z_TRAY,
   'fara-513': FARA_513_TRAY,
   'fara-311': FARA_311_TRAY,
   'inwin-a5': A5_TRAY,

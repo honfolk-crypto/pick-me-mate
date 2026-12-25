@@ -64,7 +64,7 @@ import { FLUX_M } from './caseFluxM';
 import { SILENT_802 } from './caseSilent802';
 import { FARA_514X } from './caseFara514x';
 import { FARA_511Z, FARA_512Z } from './caseFara51xz';
-import { FARA_312Z } from './caseFara312z';
+import { FARA_312X, FARA_312Z } from './caseFara312z';
 import { FARA_513 } from './caseFara513';
 import { FARA_311 } from './caseFara311';
 import { A5 } from './caseInwinA5';
@@ -2726,6 +2726,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'fara-511z': FARA_511Z,
   'fara-512z': FARA_512Z,
   'fara-312z': FARA_312Z,
+  'fara-312x': FARA_312X,
   'fara-513': FARA_513,
   'fara-311': FARA_311,
   'inwin-a5': A5,

@@ -113123,149 +113123,6 @@
  },
  {
   "category": "case",
-  "slug": "case-silverstone-fara-312z",
-  "name": "FARA 312Z",
-  "brand": "SilverStone",
-  "type": "Micro tower",
-  "samplePriceCents": null,
-  "mpn": "SST-FA312Z-BG",
-  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_312z/",
-  "specs": {
-   "D": 412.5,
-   "W": 220,
-   "H": 410,
-   "ff": [
-    "mATX",
-    "ITX"
-   ],
-   "gp": 365,
-   "cc": 173,
-   "psu": {
-    "t": [
-     "ATX"
-    ],
-    "len": 217,
-    "pos": "bottom rear, under the PSU shroud"
-   },
-   "lay": "std",
-   "bd": {
-    "x": 5,
-    "y": 47.5
-   },
-   "zones": [
-    {
-     "id": "front",
-     "label": "Front",
-     "ax": "v",
-     "x": 367,
-     "y": 58,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      -1,
-      0
-     ],
-     "dir": "in",
-     "rad": [
-      120,
-      140,
-      240,
-      280
-     ],
-     "opts": {
-      "120": 2,
-      "140": 2
-     },
-     "cz": 110
-    },
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 30,
-     "y": 7,
-     "w": 284,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      140,
-      240,
-      280
-     ],
-     "opts": {
-      "120": 2,
-      "140": 2
-     },
-     "cz": 136
-    },
-    {
-     "id": "rear",
-     "label": "Rear",
-     "ax": "v",
-     "x": 2,
-     "y": 52.5,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      1,
-      0
-     ],
-     "dir": "out",
-     "rad": [
-      120
-     ],
-     "opts": {
-      "120": 1
-     },
-     "cz": 143
-    }
-   ],
-   "stock": [
-    [
-     "front",
-     2,
-     140,
-     "rgb"
-    ]
-   ],
-   "sv": 1,
-   "tz": 22.5,
-   "ft": 20.4,
-   "sh": 296,
-   "sx": 327,
-   "inc": "2 × 140 mm ARGB (front)",
-   "notes": [
-    "PSU up to 193 mm with the drive cage in its front position.",
-    "Memory must be under 24 mm tall for a 280 mm top radiator."
-   ],
-   "src": [
-    "SilverStone",
-    "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_312z/"
-   ],
-   "look": {
-    "col": [
-     [
-      "Black",
-      "#1d1e21"
-     ]
-    ],
-    "fr": "mesh",
-    "sd": [
-     "glass"
-    ],
-    "tp": "mesh",
-    "ref": "maker's straight-on pictures of the front, back and sides"
-   }
-  }
- },
- {
-  "category": "case",
   "slug": "case-silverstone-fara-311",
   "name": "FARA 311",
   "brand": "SilverStone",
@@ -136052,6 +135909,342 @@
     ],
     "tp": "mesh",
     "ref": "maker's scale line drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-312z",
+  "name": "FARA 312Z",
+  "brand": "SilverStone",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FA312Z-BG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_312z/",
+  "specs": {
+   "D": 412.5,
+   "W": 220,
+   "H": 410,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 365,
+   "cc": 173,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 217,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 2.6,
+    "y": 46.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371.4,
+     "y": 58,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       14,
+       134,
+       254
+      ],
+      "140": [
+       58,
+       198
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 7,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 141,
+     "own": {
+      "120": {
+       "cz": 151
+      }
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 52.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       52.5
+      ]
+     },
+     "cz": 143
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 22.5,
+   "ft": 20.4,
+   "sh": 295,
+   "sx": 304,
+   "inc": "2 × 140 mm ARGB (front)",
+   "notes": [
+    "PSU up to 193 mm with the drive cage in its front position.",
+    "Memory must be under 24 mm tall for a 280 mm top radiator."
+   ],
+   "src": [
+    "SilverStone FARA 312 manual",
+    "https://www.regard.ru/api/site/files/goodspdf/download/6303"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1d1e21"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings and straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-312x",
+  "name": "FARA 312X RGB",
+  "brand": "SilverStone",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FA312X-BG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_312x/",
+  "specs": {
+   "D": 412.5,
+   "W": 220,
+   "H": 410,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 365,
+   "cc": 173,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 217,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 2.6,
+    "y": 46.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371.4,
+     "y": 58,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       14,
+       134,
+       254
+      ],
+      "140": [
+       58,
+       198
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 7,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 141,
+     "own": {
+      "120": {
+       "cz": 151
+      }
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 52.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       52.5
+      ]
+     },
+     "cz": 143
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 22.5,
+   "ft": 20.4,
+   "sh": 295,
+   "sx": 304,
+   "inc": "2 × 140 mm ARGB (front), 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "PSU up to 193 mm with the drive cage in its front position.",
+    "Memory must be under 24 mm tall for a 280 mm top radiator."
+   ],
+   "src": [
+    "SilverStone FARA 312 manual",
+    "https://www.regard.ru/api/site/files/goodspdf/download/6303"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1d1e21"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings and straight-on pictures"
    }
   }
  }
