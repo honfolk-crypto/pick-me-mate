@@ -183,6 +183,8 @@ export type MeasuredPumpId =
   | 'asus-proart'
   | 'noctua-lc1'
   | 'rog-strix'
+  | 'glacier-one-d30'
+  | 'glacier-one-s25'
   | 'l-core'
   | 'atmos'
   | 'core-nex'
@@ -308,6 +310,13 @@ export const MEASURED_PUMPS: Record<string, MeasuredPumpId> = {
   'cool-nzxt-kraken-core-360': 'kraken-core-plain',
   'cool-nzxt-kraken-core-420': 'kraken-core-plain',
   'cool-phanteks-glacier-one-360m25g2': 'glacier-one-m25',
+  'cool-phanteks-glacier-one-360s25-se': 'glacier-one-s25',
+  'cool-phanteks-glacier-one-240d30': 'glacier-one-d30',
+  'cool-phanteks-glacier-one-240d30-white': 'glacier-one-d30',
+  'cool-phanteks-glacier-one-360d30': 'glacier-one-d30',
+  'cool-phanteks-glacier-one-360d30-white': 'glacier-one-d30',
+  'cool-phanteks-glacier-one-420d30': 'glacier-one-d30',
+  'cool-phanteks-glacier-one-420d30-white': 'glacier-one-d30',
   'cool-arctic-liquid-freezer-iii-240': 'liquid-freezer-iii',
   'cool-arctic-liquid-freezer-iii-280': 'liquid-freezer-iii',
   'cool-arctic-liquid-freezer-iii-360': 'liquid-freezer-iii',

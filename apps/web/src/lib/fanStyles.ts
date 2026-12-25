@@ -101,7 +101,6 @@ const SPECS: Record<Exclude<FanLookId, MeasuredLookId>, Spec> = {
   'light-wings': { frame: 'open', blades: 9, hub: 'plain', cap: 0.15, rings: true, struts: 4 },
   // Phanteks D30-120: 30 mm thick, 7 blades, a lighting ring in the frame seen from every side ("HALOS" ring at the
   // front and back, a band round the sides). Phanteks' text gives no strip layout, so the band is a best guess.
-  d30: { frame: 'open', blades: 7, hub: 'plain', cap: 0.14, rings: true, sideBand: true, struts: 4 },
   // ARCTIC P12 / P14 PWM PST A-RGB: standard frame, 12 LEDs in the hub lighting milky blades; frame not lit. Blade
   // count isn't published: 5, as on the plain P12 / P14, is a best guess.
   'p12-argb': { frame: 'open', blades: 5, milky: true, hub: 'white', cap: 0.15, disc: true, struts: 4 },

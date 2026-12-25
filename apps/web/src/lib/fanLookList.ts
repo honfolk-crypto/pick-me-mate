@@ -107,6 +107,8 @@ export type MeasuredLookId =
   | 'ak-g2'
   | 'ag300'
   | 'cm-92'
+  | 'd30'
+  | 's25-3'
   | 'sickleflow-argb'
   | 'silencio-120'
   | 'mobius-navy'
@@ -141,7 +143,6 @@ export type FanLookId =
   | 'light-wings'
   | 'fobr'
   | 'air-fusion-3'
-  | 'd30'
   | 'p12-argb'
   // Fans that come with an AIO (see AIO_FAN_LOOKS):
   | 'swafan-ex'
@@ -203,7 +204,8 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'apex-metal': { sizes: [120], unlit: 1 },
   'rog-ryujin': { sizes: [120] },
   'rog-ryujin-x': { sizes: [120], depth: { 120: 30 } },
-  d30: { sizes: [120], depth: { 120: 30 } },
+  d30: { sizes: [120, 140], depth: { 120: 30, 140: 30 } },
+  's25-3': { sizes: [120], uni: 3 },
   'p12-argb': { sizes: [120, 140], depth: { 140: 27 } },
   'swafan-ex': { sizes: [120, 140] },
   'toughfan-ex': { sizes: [120] },
@@ -349,6 +351,7 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-formula-v-line-air-fusion-3': 'air-fusion-3',
   'fan-formula-v-line-air-fusion-3-reverse': 'air-fusion-3',
   'fan-phanteks-d30-120': 'd30',
+  'fan-phanteks-d30-140': 'd30',
   'fan-arctic-p12-pwm-pst-a-rgb-0db': 'p12-argb',
   'fan-arctic-p14-pwm-pst-a-rgb': 'p12-argb',
   'fan-arctic-p14-pwm-pst': 'p14',
@@ -628,6 +631,13 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-nzxt-kraken-core-360': 'f360p',
   'cool-nzxt-kraken-core-420': 'f360p',
   'cool-phanteks-glacier-one-360m25g2': 'm25-rgb',
+  'cool-phanteks-glacier-one-360s25-se': 's25-3',
+  'cool-phanteks-glacier-one-240d30': 'd30',
+  'cool-phanteks-glacier-one-240d30-white': 'd30',
+  'cool-phanteks-glacier-one-360d30': 'd30',
+  'cool-phanteks-glacier-one-360d30-white': 'd30',
+  'cool-phanteks-glacier-one-420d30': 'd30',
+  'cool-phanteks-glacier-one-420d30-white': 'd30',
   'cool-nzxt-kraken-plus-240-rgb': 'f240-core',
   'cool-nzxt-kraken-plus-360-rgb': 'f360-core',
   'cool-nzxt-kraken-elite-240-rgb': 'f240-core',

@@ -22,7 +22,6 @@ are close estimates, not measurements.
 | `fobr` | TRYX FOBR ARGB 360 | One plain frame holding three fans, one thin light loop round all three on the front (straight along the top and bottom, turning round the end fans, as on TRYX's photos), a long light bar on each long side, scimitar blades in the frame colour, small hub cap with a lit ring | The TRYX "X" logo in the middle of the side bars is left as a gap |
 | `air-fusion-3` | Formula V Line Air Fusion 3, Reverse | The Air Fusion block for three fans: rounded-square openings, one lit outline round all three, stacked side lines on the long sides and both ends, spun-metal hubs with lit rings | Blade count (about 9) read off renders |
 | `rx120` | Corsair iCUE LINK RX120 RGB (the fans of the iCUE LINK TITAN 360 RX RGB) | Plain square frame, 7 frosted blades lit from 8 hub LEDs, black cap, 9 vanes at the back | The back vanes are drawn straight, not curved |
-| `d30` | Phanteks D30-120 D-RGB | 30 mm frame, 7 blades, a lit ring round the duct front and back and a lit band round the side faces | Phanteks' page says the light is in the frame and seen from every side but shows no layout we could read: the band is a best guess |
 | `p12-argb` | ARCTIC P12 PWM PST A-RGB 0dB, P14 PWM PST A-RGB (27 mm) | Standard frame (not lit), milky blades lit from 12 hub LEDs, white hub | Blade count isn't published: 5, as on the plain P12 / P14 |
 
 ## Fans built from measurements
@@ -67,6 +66,8 @@ Every catalogue fan now has its own look or a maker CAD model.
 | `f120x` | NZXT F120X, F140X | 30 mm; four short lights over the corners, gold shaft in a silver dish | [NZXT](https://nzxt.com/products/f120x) | Side panel depth |
 | `f120u` | NZXT F120U, F140U | Lit ring standing out on both faces, eleven clear blades, turned metal cap | [NZXT](https://nzxt.com/products/f120u) | Blades (lit up in every picture) |
 | `f120-duo` | NZXT F120 RGB Duo | Lit ring on both faces, seven plain blades, name on the hub | [NZXT](https://nzxt.com/products/f120-rgb-duo) | |
+| `d30` | Phanteks D30-120, D30-140 | 30 mm; lit lines along both faces of the long sides, four short lights on the front, turned metal hub | [Phanteks](https://phanteks.com/product/d30-120-black/) front and side pictures | Metal contacts at the ends are left out |
+| `s25-3` | Fans of the Glacier One 360S25 SE | Three fans in one frame, frosted hubs | [Phanteks](https://phanteks.com/product/glacier-one-360s25-se-black/) | Blades, from an angled picture |
 | `f240-rgb-core`, `f360-rgb-core` | NZXT F240 / F280, F360 / F420 RGB Core, and F360 / F420 RGB | One frame for two or three fans, 25 mm. `f240-core` and `f360-core` are the 26 mm ones on the Kraken coolers | [NZXT](https://nzxt.com/products/f360-rgb-core) | |
 | `fc120`, `fk120` | DeepCool FC120 and FK120 (3 packs) | FC120: frosted lit blades, name and mark on the hub | [DeepCool](https://www.deepcool.com/products/Cooling/fans/FC120-3-IN-1-Daisy-Chain-Performance-ARGB-Fan/2021/13582.shtml) | |
 | `m25`, `m25-rgb` | Phanteks M25-120 / 140 Gen2, plain and D-RGB | Closed square frame with cut corner lines; the D-RGB has an infinity mirror in the hub | [Phanteks](https://phanteks.com/product/m25g2-120-black-d-rgb/) | Blade sweep (angled pictures only) |

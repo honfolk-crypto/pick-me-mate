@@ -331,6 +331,9 @@ const MOBIUS_7: Blades = { n: 7, r: [22.5, 31, 41, 50, 55], sweep: [0, 16, 34, 5
 const MOBIUS: Blades = { n: 9, r: [22, 30, 38, 46, 55], sweep: [0, 14, 26, 36, 45], gap: [12, 13, 14, 16, 18], point: 0 };
 /** Phanteks M25 Gen2. */
 const M25: Blades = { n: 9, r: [22, 30, 38, 46, 55], sweep: [0, 10, 20, 29, 36], gap: [9, 11, 14, 17, 22], point: 0.25 };
+const D30: Blades = { n: 7, r: [20.7, 25, 30, 35, 40, 45, 50, 51.2], sweep: [0, 7.5, 14.5, 22.5, 29, 36, 43, 43.5], gap: [9.5, 9.5, 10.5, 10.5, 11.5, 13, 15, 20], point: 0 };
+/** Phanteks's S25 SE, from an angled picture. */
+const S25: Blades = { n: 9, r: [21, 28, 36, 45, 55], sweep: [0, 9, 18, 26, 33], gap: [16, 18, 19, 20, 22], point: 0.2 };
 const F120X: Blades = { n: 7, r: [22.5, 25, 30, 35, 40, 45, 50, 55], sweep: [0, 4, 14, 23, 30, 36, 42, 45], gap: [9, 9, 8, 8, 10, 11, 12, 12], point: 0 };
 const F120U: Blades = { n: 11, r: [17, 20, 25, 30, 40, 51], sweep: [0, 4, 12, 19, 29, 36], gap: [10, 10, 11, 12, 13, 14], point: 0 };
 const DUO: Blades = { n: 7, r: [17.5, 25, 35, 45, 51], sweep: [0, 0, -1, -1.6, -2], gap: [7.6, 8.2, 9, 9, 9], point: 0 };
@@ -668,9 +671,9 @@ function sickleBody(k: Kit) {
 /**
  * Two or three fans in one frame: solid sides, corner panels at the ends only. Between two fans, top and bottom:
  * Cooler Master's SickleFlow Edge has a lit bar over a dark three-sided opening, ASUS's Prime only the opening, and
- * its TUF Gaming a panel with a screw for each fan.
+ * its TUF Gaming a panel with a screw for each fan. Phanteks's S25 SE has nothing there.
  */
-function edgeBody(k: Kit, gap: 'light' | 'open' | 'screws' = 'light') {
+function edgeBody(k: Kit, gap: 'light' | 'open' | 'screws' | 'none' = 'light') {
   const { h, f, b, open } = k;
   const [first, last] = [k.seg.i === 0, k.seg.i === k.seg.n - 1];
   k.duct(1.6, 2);
@@ -689,6 +692,7 @@ function edgeBody(k: Kit, gap: 'light' | 'open' | 'screws' = 'light') {
         crossHead(k, s * (h - 7.5), u * (h - 7.5));
         continue;
       }
+      if (gap === 'none') continue;
       if (gap === 'open') {
         k.put('dark', plate(at([[0, 7.4], [10, 7.4], [0, 19.5]]), f, f + 0.25, 0));
         k.put('pad', plate(at([[0, 6], [13.4, 6], [12.2, 7.4], [0, 7.4]]), f, f + 0.4, 0.1));
@@ -914,6 +918,33 @@ function nzxtRing(k: Kit, pads: boolean) {
   k.blind(7.5, 2.4, 0.3);
   k.screws(7.5, 2.4, 4, 'frame', 0.4);
   k.sideWord('NZXT', 9, -h + 9, h - 0.2, k.white ? '#b9bdc3' : '#0d0e0f', 2);
+}
+/**
+ * Phanteks D30, straight-on and side pictures: 30 mm, a raised block over each corner, two short lights by each end and
+ * a lit line along both faces of the two long sides of a row, stepping out round a name plate.
+ */
+function phanteksD30(k: Kit) {
+  const { h, f, b } = k;
+  const s = k.size / 120;
+  k.duct(1.6, 2);
+  const mm = (pts: P[]): P[] => pts.map(([x, y]) => [x * s, y * s]);
+  const half: P[] = [[60, 60], [33, 60], [30.6, 57.6], [-30.6, 57.6], [-33, 60], [-60, 60]];
+  const body = shapeOf(mm([...half, ...half.map(([x, y]) => [-x, -y] as P)].map(([x, y]) => [x * 0.996, y * 0.996] as P)));
+  k.put('frame', block(withHole(body, k.open + 1.2), b + 0.8, f - 0.8, 48, 0.4));
+  for (const z of [f - 0.8, b + 0.3]) for (const x of [-1, 1]) for (const y of [-1, 1]) k.put('pad', plate(([[60, 60], [33, 60], [48.5, 44.1], [60, 44.1]] as P[]).map(([a, c]) => [x * a * s * 0.996, y * c * s * 0.996] as P), z, z + 0.5, 0.3));
+  k.blind(7.5, 2.4, 0);
+  k.screws(7.5, 2.4, 4, 'pad', 0);
+  const lap = 1 / (k.size * 3);
+  for (const x of [-1, 1]) for (const y of [-1, 1]) k.light(ribbon(mm([[x * 43.9, y * 32.9], [x * 55, y * 32.9]]), 2.7 * s, f - 0.7, k.phase, lap));
+  for (const y of [1, -1]) {
+    for (const z of [1, -1]) {
+      const path: P[] = [[-37.5, 10.4], [-30, 10.4], [-26, 12.9], [26, 12.9], [30, 10.4], [37.5, 10.4]].map(([x, q]) => [x! * s, z * q!] as P);
+      k.light(onSide(ribbon(path, 2, 0, k.phase, lap), y, 59.6 * s));
+      k.put('pad', onSide(plate([[-25.6 * s, z * 11.8], [25.6 * s, z * 11.8], [21 * s, z * 6.4], [-21 * s, z * 6.4]], 0, 0.6, 0.2), y, 57.6 * s));
+    }
+    k.light(ribbon(mm([[-26, y * 58.9], [26, y * 58.9]]), 1.5 * s, f - 0.7, k.phase, lap));
+  }
+  for (const z of [9.2, -9.2]) k.sideWord('PHANTEKS', 30 * s, z, 58.35 * s, k.white ? '#a9adb3' : '#050506', 2);
 }
 /** NZXT's 30 mm F120X: closed sides with a long panel, dark corners, and four short lights over the corners. */
 function nzxtX(k: Kit) {
@@ -1345,6 +1376,21 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     blades: F120Q, hub: 18.5, cap: 16, open: 56.5, back: 18, struts: { n: 4, w: 6, a: 45, bend: 32 },
     frame: ['#1f2023', '#e4e6e9'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#c4c6ca', '#d6d8dc'],
     body: (k) => nzxtBody(k, true),
+  },
+  // Phanteks D30, its hub a turned metal disc in a clear rim.
+  d30: {
+    blades: D30, hub: 20.7, cap: 19, open: 51.8, back: 20, struts: { n: 4, w: 5, a: 58, bend: 0 },
+    frame: ['#26272a', '#eceef0'], blade: ['#e4e6ea', '#eef0f2'], milky: 1, capCol: ['#4a4c50', '#b9bcc0'],
+    print: (w) => both(...[17.5, 15.5, 13.5, 11.5, 9.5, 7.5, 5.5, 3.5, 1.5].map((r) => thinRing(r, 0.4, w ? '#8f9297' : '#26272a'))),
+    backLabel: (w) => word('PHANTEKS', 28, 0, w ? '#9a9ea4' : '#0a0b0c', '700'),
+    body: phanteksD30,
+  },
+  // Three fans in one frame, the frosted motor showing through the hub.
+  's25-3': {
+    blades: S25, hub: 21, cap: 17, open: 56.5, back: 20, struts: { n: 4, w: 4, a: 45 },
+    frame: ['#2b2c2f', '#2b2c2f'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#b5b8bc', '#b5b8bc'],
+    print: () => dot(1.4, '#77797e'),
+    body: (k) => edgeBody(k, 'none'),
   },
   // NZXT F120X, F120U and F120 RGB Duo: straight-on pictures of the X and the Duo, angled ones of the U.
   f120x: {

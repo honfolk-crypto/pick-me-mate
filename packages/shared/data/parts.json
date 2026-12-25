@@ -33365,6 +33365,204 @@
  },
  {
   "category": "cool",
+  "slug": "cool-phanteks-glacier-one-240d30",
+  "name": "Glacier One 240D30",
+  "brand": "Phanteks",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "PH-GO240D30_DBK01",
+  "makerUrl": "https://phanteks.com/product/glacierone-240d30-black/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 30,
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 64,
+    "h": 51.4
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-phanteks-glacier-one-240d30-white",
+  "name": "Glacier One 240D30 White",
+  "brand": "Phanteks",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "PH-GO240D30_DWT01",
+  "makerUrl": "https://phanteks.com/product/glacierone-240d30-white/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 30,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 64,
+    "h": 51.4
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-phanteks-glacier-one-360d30",
+  "name": "Glacier One 360D30",
+  "brand": "Phanteks",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "PH-GO360D30_DBK01",
+  "makerUrl": "https://phanteks.com/product/glacier-one-360d30-black/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 30,
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 64,
+    "h": 51.4
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-phanteks-glacier-one-360d30-white",
+  "name": "Glacier One 360D30 White",
+  "brand": "Phanteks",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "PH-GO360D30_DWT01",
+  "makerUrl": "https://phanteks.com/product/glacier-one-360d30-white/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 30,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 64,
+    "h": 51.4
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-phanteks-glacier-one-420d30",
+  "name": "Glacier One 420D30",
+  "brand": "Phanteks",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "PH-GO420D30_DBK01",
+  "makerUrl": "https://phanteks.com/product/glacier-one-420d30-black/",
+  "specs": {
+   "r": 420,
+   "rl": 456,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 30,
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 64,
+    "h": 51.4
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-phanteks-glacier-one-420d30-white",
+  "name": "Glacier One 420D30 White",
+  "brand": "Phanteks",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "PH-GO420D30_DWT01",
+  "makerUrl": "https://phanteks.com/product/glacier-one-420d30-white/",
+  "specs": {
+   "r": 420,
+   "rl": 456,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 30,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 64,
+    "h": 51.4
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-phanteks-glacier-one-360s25-se",
+  "name": "Glacier One 360S25 SE",
+  "brand": "Phanteks",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "PH-GO360S25SE_DBK01",
+  "makerUrl": "https://phanteks.com/product/glacier-one-360s25-se-black/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 70,
+    "d": 66,
+    "h": 50.9
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-nzxt-kraken-elite-240",
   "name": "Kraken Elite 240",
   "brand": "NZXT",
@@ -45701,6 +45899,50 @@
    ]
   },
   "image": "/parts/maker/fan-phanteks-d30-120-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-phanteks-d30-140",
+  "name": "D30-140 D-RGB Black",
+  "brand": "Phanteks",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "PH-F140D30_DRGB_PWM_BK01",
+  "makerUrl": "https://phanteks.com/product/d30-140-black/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 30,
+   "rpm": 1800,
+   "cfm": 71.93,
+   "led": "ARGB",
+   "conn": "4-pin daisy-chain PWM + 3-pin daisy-chain D-RGB",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-phanteks-d30-140-white",
+  "name": "D30-140 D-RGB White",
+  "brand": "Phanteks",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "PH-F140D30_DRGB_PWM_WT01",
+  "makerUrl": "https://phanteks.com/product/d30-140-black/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 30,
+   "rpm": 1800,
+   "cfm": 71.93,
+   "led": "ARGB",
+   "conn": "4-pin daisy-chain PWM + 3-pin daisy-chain D-RGB",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",

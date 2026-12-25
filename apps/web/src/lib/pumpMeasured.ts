@@ -449,6 +449,66 @@ function atmosHead(k: Head, screen: boolean) {
   k.paint.rib = { color: '#4d49b4', roughness: 0.95 };
   k.put('rib', tag);
 }
+/** Phanteks Glacier One D30: a block folded down at the top and bottom, with a lit rim along both folds and four lit bars. */
+function glacierD30(k: Head) {
+  const { h } = k;
+  const [w, d] = [k.w / 2, k.d / 2];
+  coldPlate(k, 56, 7);
+  const drop = 5.4;
+  const fold = 19;
+  const zt = (y: number) => h - Math.max(0, Math.abs(y) - fold) * (drop / (d - fold));
+  const drape = (pts: P[], up = 0) => {
+    const g = new THREE.ShapeGeometry(shapeOf(pts));
+    const p = g.getAttribute('position');
+    for (let i = 0; i < p.count; i++) p.setZ(i, zt(p.getY(i)) + up);
+    g.computeVertexNormals();
+    return g;
+  };
+  const [cx, cy] = [w - 11, d - 8];
+  const rim: P[] = [[w, -cy], [w, -fold], [w, fold], [w, cy], [cx, d], [-cx, d], [-w, cy], [-w, fold], [-w, -fold], [-w, -cy], [-cx, -d], [cx, -d]];
+  k.put('foot', ...solid([rrectPts(58, 58, 6), 7], [rrectPts(58, 58, 6), 16]));
+  const out = chamfered(k.w, k.d, 9);
+  k.put('body', loft(chamfered(k.w - 4, k.d - 4, 8), 15, out, 17), face(chamfered(k.w - 4, k.d - 4, 8), 15));
+  const wall: number[] = [];
+  rim.forEach((p, i) => {
+    const q = rim[(i + 1) % rim.length]!;
+    const [a, b, c, e] = [[...p, 17], [...q, 17], [...q, zt(q[1])], [...p, zt(p[1])]];
+    wall.push(...a, ...b, ...c, ...a, ...c, ...e);
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(wall, 3));
+  g.computeVertexNormals();
+  k.put('body', g, drape([[w, -fold], [w, fold], [-w, fold], [-w, -fold]]));
+  for (const s of [1, -1]) {
+    const up = (pts: P[]): P[] => (s > 0 ? pts : pts.map(([x, y]) => [-x, -y] as P));
+    k.put('body', drape(up([[w, fold], [w, cy], [cx, d], [-cx, d], [-w, cy], [-w, fold]])));
+    k.light(drape(up([[w, cy], [cx, d], [-cx, d], [-w, cy], [-w, cy - 2.4], [-cx - 0.6, d - 1.8], [cx + 0.6, d - 1.8], [w, cy - 2.4]]), 0.06), across(150), 1);
+    for (const [y, l] of [[4.7, 54], [2.2, 50]] as const) k.light(face([[-l / 2, s * y - 0.45], [l / 2, s * y - 0.45], [l / 2, s * y + 0.45], [-l / 2, s * y + 0.45]], h + 0.06), across(150), 1);
+  }
+  for (const s of [1, -1])
+    k.print(`glacier one ${k.white} ${s}`, 34, 5, (g) => {
+      if (s < 0) g.rotate(Math.PI);
+      word('PHANTEKS', 27, 0, k.white ? '#a4a8ae' : '#0a0b0c', 'italic 700')(g);
+    }, 0, s * 25.4, zt(23.6) + 0.1);
+  k.tube = { z: 20, face: [w - 0.4, d - 0.4] };
+}
+/** Phanteks's three-part mark, each part a list of points in mm (y up). */
+const PHANTEKS_MARK: P[][] = [
+  [[174, 1060], [248, 1017], [248, 983], [272, 969], [272, 1032], [198, 1075], [198, 1090], [272, 1048], [272, 1080], [174, 1137]],
+  [[290, 969], [357, 1008], [357, 1084], [386, 1100], [386, 1137], [332, 1106], [332, 1030], [314, 1019], [314, 1094], [290, 1080]],
+  [[281, 1097], [377, 1152], [309, 1191], [240, 1151], [207, 1167], [184, 1152], [240, 1119], [309, 1160], [323, 1152], [252, 1113]],
+].map((p) => p.map(([x, y]) => [(x! - 280) * 0.123, (1080 - y!) * 0.123] as P));
+/** Phanteks Glacier One S25 SE: a plain rounded block, a lit square ring sunk round its face and the lit mark. */
+function glacierS25(k: Head) {
+  const { h } = k;
+  const o = (i: number) => rrectPts(k.w - 2 * i, k.d - 2 * i, 16 - i);
+  coldPlate(k, 54, 6);
+  k.put('body', ...solid([o(1.4), 6], [o(0), 7.6], [o(0), h - 1.4]).slice(0, 2), face(o(1.4), 6), loft(o(0), h - 1.4, o(1.4), h), loft(o(1.4), h, o(2.2), h), loft(o(2.2), h, o(2.2), h - 1.6));
+  k.light(loft(o(2.2), h - 1.6, o(6), h - 1.6), across(110), 1);
+  k.put('body', loft(o(6), h - 1.6, o(6), h - 0.6), loft(o(6), h - 0.6, o(6.6), h - 0.2), face(o(6.6), h - 0.2));
+  for (const p of PHANTEKS_MARK) k.light(new THREE.ShapeGeometry(shapeOf(p)).translate(0, 0, h - 0.14), across(110), 0.9);
+  k.tube = { z: 20, face: [k.w / 2, k.d / 2] };
+}
 /** The MasterLiquid L Core's sunken slants and stripes, off the maker's straight-on picture (y down). */
 const L_CORE: P[][] = [
   [[-12.0, -24.1], [-8.8, -24.1], [-16.8, -16.2], [-20.0, -16.2]],
@@ -1435,6 +1495,8 @@ const DESIGNS: Record<MeasuredPumpId, (k: Head) => void> = {
   'rog-strix': (k) => strixHead(k, false),
   'asus-proart': proartHead,
   'noctua-lc1': noctuaHead,
+  'glacier-one-d30': glacierD30,
+  'glacier-one-s25': glacierS25,
   'l-core': lCore,
   atmos: atmosFirst,
   'core-nex': (k) => coreNex(k, false),

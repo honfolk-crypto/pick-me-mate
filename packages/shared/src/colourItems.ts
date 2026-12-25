@@ -132,6 +132,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'fan-lian-li-uni-fan-tl-140': { c: ['Black', 'White'], size: 140 },
   'fan-lian-li-uni-fan-sl-inf-120': { c: ['Black', 'White'], size: 120 },
   'fan-phanteks-d30-120': { c: ['Black', 'White'], size: 120 },
+  'fan-phanteks-d30-140': { c: ['Black', 'White'], size: 140 },
   'fan-lian-li-uni-fan-sl-inf-140': { c: ['Black', 'White'], size: 140 },
   'fan-thermalright-tl-c12-pro': { c: ['Black', 'White'], size: 120 },
   'fan-thermalright-tl-h12-x28': { c: ['Black', 'White'], size: 120 },
