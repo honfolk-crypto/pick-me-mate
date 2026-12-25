@@ -116,6 +116,7 @@ import { SETA_A1 } from './caseSetaA1';
 import { N515 } from './caseInwinN515';
 import { I127 } from './caseInwin127';
 import { A1_PRIME } from './caseA1Prime';
+import { CM721 } from './caseCm721';
 import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
 import { FLUX_REAR } from './caseFluxRear';
 import { SUGO_16 } from './caseSugo16';
@@ -2796,6 +2797,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'n515': N515,
   'i127': I127,
   'a1-prime': A1_PRIME,
+  'cm721': CM721,
   'shadow-800': SHADOW_800,
   'shadow-800-dx': SHADOW_800_DX,
   'shadow-800-fx': SHADOW_800_FX,

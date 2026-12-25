@@ -140082,5 +140082,158 @@
     "ref": "maker's straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-inwin-cm721",
+  "name": "CM721 Black",
+  "brand": "InWin",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "IW-CM721",
+  "makerUrl": "https://www.in-win.com/en/computer-chassis/cm-series/APAC",
+  "specs": {
+   "D": 435,
+   "W": 205,
+   "H": 411,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 155,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 38.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371.4,
+     "y": 88.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       88.6,
+       208.6
+      ]
+     },
+     "cz": 103
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 35,
+     "y": 10.6,
+     "w": 260,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       42,
+       164
+      ],
+      "140": [
+       38
+      ]
+     },
+     "cz": 104
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 57,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.6
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "tz": 26.5,
+   "ft": 21,
+   "sh": 287.6,
+   "sx": 331,
+   "dr": [
+    219,
+    321,
+    329,
+    355,
+    28,
+    175
+   ],
+   "inc": "No fans included",
+   "notes": [
+    "The glass side panel is an optional extra. The standard one is steel.",
+    "InWin gives 330 mm for the graphics card with fans or a radiator at the front, 360 mm without.",
+    "Takes one slim disc drive (9.5 mm), two 3.5-inch drives under the power supply cover and two 2.5-inch drives behind the motherboard."
+   ],
+   "src": [
+    "InWin CM series product page",
+    "https://www.in-win.com/en/computer-chassis/cm-series/APAC"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "solid",
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
  }
 ]
