@@ -28,10 +28,14 @@ export interface GpuTop {
   sign?: [from: number, to: number, v0: number, v1: number];
   /** A name plate with cut corners and two screws, its name behind a lit mesh window (Steel Legend): written like `bar`. */
   frame?: [from: number, to: number, v0: number, v1: number];
+  /** What fills that window when it isn't lit, where it isn't mesh. */
+  window?: string;
   /** A raised block cut into ribs: [from, to, v0, v1, ribs]. */
   ribs?: [from: number, to: number, v0: number, v1: number, n: number];
-  /** Raised pieces of another colour: corners as [along the card, share of the thickness from the fan side], and how many mm they stand up. */
-  pieces?: (Paint & { p: [x: number, v: number][]; up?: number })[];
+  /** Raised pieces of another colour: corners as [along the card, share of the thickness from the fan side], and how many mm they stand up. `long`: only on the three fan cards. */
+  pieces?: (Paint & { p: [x: number, v: number][]; up?: number; long?: 1 })[];
+  /** Screws standing on those pieces, by place along the card and share of the thickness. */
+  screws?: [x: number, v: number][];
   /** The front rolls over into the top edge with this radius (mm). */
   roll?: number;
 }
@@ -64,9 +68,24 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   'sapphire-nitro': { low: [[0, 1], [0.012, 1], [0.016, 0.3], [0.984, 0.3], [0.988, 1], [1, 1]], lattice: 1 },
   'sapphire-nitro-7': NITRO_7,
   'sapphire-nitro-79': NITRO_7,
-  'sapphire-pulse': STEPS,
+  'sapphire-pulse': {
+    low: [[0, 1], [0.012, 1], [0.02, 0.33], [0.9, 0.33], [0.955, 0.93], [1, 0.95]],
+    ribs: [0.305, 0.615, 0, 0.14, 9],
+    // The steel name plate, held by two screws, over a post that carries it from the backplate.
+    pieces: [
+      { col: '#1b1c1f', up: 0.4, long: 1, p: [[0.365, 0.4], [0.43, 0.4], [0.43, 0.95], [0.365, 0.95]] },
+      { col: '#a3a5aa', fin: 'metal', up: 0.9, p: [[0.3, 0.16], [0.62, 0.16], [0.62, 0.36], [0.5, 0.36], [0.478, 0.48], [0.36, 0.48], [0.36, 0.36], [0.3, 0.36]] },
+    ],
+    screws: [[0.32, 0.26], [0.6, 0.26]],
+  },
   'sapphire-pulse-7': plain(0.5),
-  'sapphire-pure': STEPS,
+  'sapphire-pure': {
+    low: [[0, 1], [0.012, 1], [0.02, 0.33], [0.9, 0.33], [0.955, 0.93], [1, 0.95]],
+    ribs: [0.305, 0.615, 0, 0.1, 9],
+    pieces: [{ col: '#e6e7ea', up: 0.4, long: 1, p: [[0.365, 0.4], [0.43, 0.4], [0.43, 0.95], [0.365, 0.95]] }],
+    frame: [0.3, 0.63, 0.1, 0.42],
+    window: '#cfcbe0',
+  },
   'gb-windforce': { ...plain(0.48), struts: [[0.34, 0.34, 14], [0.68, 0.68, 14]] },
   'gb-eagle': { ...plain(0.48), struts: [[0.34, 0.34, 14], [0.68, 0.68, 14]] },
   'gb-gaming': {
@@ -80,7 +99,11 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
       { col: '#77787b', fin: 'metal', up: 1.2, p: [[0.4, 0], [0.88, 0], [0.85, 0.3], [0.44, 0.3], [0.4, 0.16]] },
     ],
   },
-  aorus: { low: [[0, 1], [0.025, 1], [0.055, 0.5], [0.945, 0.5], [0.975, 1], [1, 1]] },
+  aorus: {
+    low: [[0, 1], [0.025, 1], [0.045, 0.5], [0.955, 0.5], [0.975, 1], [1, 1]],
+    // One long glossy panel with cut lower corners holds the names and the side screen.
+    pieces: [{ col: '#0b0c0e', fin: 'gloss', up: 0.4, p: [[0.012, 0.28], [0.085, 0.07], [0.915, 0.07], [0.988, 0.28], [0.95, 0.48], [0.05, 0.48]] }],
+  },
   'aorus-elite': { low: [[0, 1], [0.02, 1], [0.045, 0.44], [0.95, 0.44], [0.975, 1], [1, 1]], rail: [[0.02, 0.37, 0.12], [0.66, 0.975, 0.12]] },
   // A long slim window between two closed halves.
   'intel-le': { low: [[0, 1], [0.033, 1], [0.034, 0.52], [0.12, 0.33], [0.9, 0.33], [0.966, 0.52], [0.967, 1], [1, 1]], under: [[0, 0.48], [0.02, 0.48], [0.12, 0.38], [0.9, 0.38], [0.985, 0.48], [1, 0.48]] },

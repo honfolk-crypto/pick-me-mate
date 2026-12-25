@@ -163,7 +163,7 @@ function msiGaming(b: BackPen) {
   b.mark(dragonMark, 1124, 455, 158, '#cdd2da');
 }
 
-const PULSE_BLACK = '#36383d';
+const PULSE_BLACK = '#232428';
 /** Sapphire Pulse, RX 7000: the heartbeat right across the plate. */
 function pulse7(b: BackPen) {
   const R = '#b3474c';
@@ -213,9 +213,9 @@ function pulse9(b: BackPen) {
   if (b.fans < 3) {
     b.from(46, 597, 621, 846);
     b.screws(four(210, 608, 318, 717));
-    b.line('#54565b', 1, [90, 660], [120, 632], [200, 632]);
-    b.line('#54565b', 1, [240, 800], [290, 760], [290, 700]);
-    b.line(RED, 6, [503, 598], [402, 703], [336, 662], [362, 716], [345, 711], [374, 773], [309, 740], [326, 771], [272, 824]);
+    b.line('#3a3b40', 1, [90, 660], [120, 632], [200, 632]);
+    b.line('#3a3b40', 1, [240, 800], [290, 760], [290, 700]);
+    b.line('#d93c30', 6, [503, 598], [402, 703], [336, 662], [362, 716], [345, 711], [374, 773], [309, 740], [326, 771], [272, 824]);
     amd(b, 122, 706, 104, W);
     b.mark(pulseWord, 176, 799, 110, W);
     b.window([522, 625], [570, 625], [583, 640], [583, 682]);
@@ -224,10 +224,10 @@ function pulse9(b: BackPen) {
     for (const q of hatch([[118, 828], [308, 828], [314, 839], [110, 839]], 120, 22, 8)) b.slot(...q);
     return;
   }
-  b.line('#54565b', 1, [905, 470], [985, 470], [1040, 420]);
-  b.line('#54565b', 1, [700, 350], [760, 350], [790, 380]);
-  b.line(RED, 7, [678, 515], [712, 457], [750, 480], [722, 383], [792, 419], [868, 325]);
-  b.spring(787, 329, 903, 444, '#8f8a87');
+  b.line('#3a3b40', 1, [905, 470], [985, 470], [1040, 420]);
+  b.line('#3a3b40', 1, [700, 350], [760, 350], [790, 380]);
+  b.line('#d93c30', 7, [678, 515], [712, 457], [750, 480], [722, 383], [792, 419], [868, 325]);
+  b.spring(787, 329, 903, 444, '#3b3134');
   amd(b, 965, 420, 86, W);
   b.mark(pulseWord, 824, 471, 104, W);
   for (const q of hatch([[1052, 364], [1070, 347], [1230, 347], [1238, 356], [1238, 386], [1052, 386]], 130, 25, 8)) b.window(...q);
@@ -533,7 +533,7 @@ export const BACKS: Record<GpuLookId, Back> = {
       amd(b, 1445, 1204, 64, K);
       b.text('PURE', 1445, 1278, 62, K, { style: '900', stretch: 1.1 });
       b.text('SAPPHIRE', 1430, 1266, 30, K, { style: '700' });
-      b.spring(1481, 1154, 1579, 1250, '#6e7075');
+      b.spring(1481, 1154, 1579, 1250, '#45423f');
       // Circuit traces running up to the right, each ending in a dot.
       for (const [x, y, l] of [[1580, 1254, 78], [1592, 1262, 60], [1566, 1282, 96], [1612, 1262, 86], [1600, 1294, 70], [1640, 1252, 44], [1606, 1212, 46]] as const) {
         b.line(G, 0.9, [x, y], [x + l, y - l]);
@@ -996,16 +996,16 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'msi-shadow': [{ s: 'msi', x: 0.14, w: 0.13, style: IT, stretch: 1.2 }, fam(0.72, 0.3)],
   'msi-suprim': [{ s: 'SUPRIM', x: 0.19, w: 0.19, v: 0.46, style: B7, stretch: 1.3, lit: 1, plate: 1.22 }, fam(0.63, 0.23, { v: 0.88 }), { d: suprimGem, x: 0.87, w: 0.07, v: 0.56, tall: 0.42, lit: 1 }],
   'msi-vanguard': [fam(0.175, 0.24, { v: 0.89, ink: '#1d1e21' }), { s: 'msi', x: 0.78, w: 0.13, v: 0.5, style: IT, stretch: 1.2, lit: 1, plate: 1.6 }],
-  'sapphire-pulse': [{ s: 'SAPPHIRE', x: 0.42, w: 0.17, style: B7, stretch: 1.3, ink: '#b6b9be' }, fam(0.87, 0.18, { ink: '#d3262f', style: '800', stretch: 1.2 })],
+  'sapphire-pulse': [{ s: 'SAPPHIRE', x: 0.46, w: 0.155, v: 0.26, tall: 0.2, style: B7, stretch: 1.4, ink: '#d8411f' }, fam(0.875, 0.14, { v: 0.17, ink: '#e0523c', style: '800', stretch: 1.2 })],
   'sapphire-pulse-7': [{ s: 'SAPPHIRE', x: 0.3, w: 0.2, style: B7, stretch: 1.3, ink: '#b6b9be' }, fam(0.86, 0.2, { ink: '#d3262f', style: '800', stretch: 1.2 })],
-  'sapphire-pure': [fam(0.87, 0.18, { ink: '#54585f', style: '800', stretch: 1.2 })],
+  'sapphire-pure': [{ s: 'SAPPHIRE', x: 0.45, w: 0.12, v: 0.27, tall: 0.18, style: B7, stretch: 1.4, ink: '#3a3c42' }, fam(0.875, 0.14, { v: 0.17, ink: '#a3a6ac', style: '800', stretch: 1.2 })],
   'sapphire-nitro': [{ s: 'RADEON', x: 0.1, w: 0.12, v: 0.72, style: '800', stretch: 1.2, ink: '#c9c5bd', plate: 1.2 }],
   'sapphire-nitro-7': NITRO_BAR,
   'sapphire-nitro-79': NITRO_BAR,
   'gb-windforce': [{ s: 'GIGABYTE', x: 0.17, w: 0.26, style: '800' }, fam(0.8, 0.32)],
   'gb-eagle': [{ s: 'GIGABYTE', x: 0.17, w: 0.25, style: '800' }, fam(0.8, 0.31)],
   'gb-gaming': [fam(0.29, 0.16, { v: 0.2, ink: '#c9cbcd', stretch: 1.3 }), { s: 'GIGABYTE', x: 0.74, w: 0.11, v: 0.15, tall: 0.2, style: '800', ink: '#eceef0' }],
-  aorus: [fam(0.22, 0.25, { v: 0.29 }), { s: 'AORUS', x: 0.68, w: 0.16, v: 0.28, style: IT, stretch: 1.3, ink: '#84878d' }],
+  aorus: [fam(0.24, 0.24, { v: 0.32 }), { s: 'AORUS', x: 0.685, w: 0.18, v: 0.28, tall: 0.3, style: IT, stretch: 1.3, ink: '#84878d' }],
   'aorus-elite': [{ s: 'RADEON', x: 0.15, w: 0.19, v: 0.24, tall: 0.24, style: '700', stretch: 1.25 }, { s: 'AORUS', x: 0.87, w: 0.16, v: 0.25, tall: 0.28, style: IT, stretch: 1.25, ink: '#77797e' }],
   'zotac-solid': [fam(0.24, 0.31, { ink: '#f4f2ec', strip: '#a8966f' }), { d: dashes(5, 0.9), x: 0.5, w: 0.07, ink: '#2b2b29' }, { s: 'ZOTAC GAMING', x: 0.7, w: 0.15, style: '900', stretch: 0.85, lit: 1 }, { d: hornMark, x: 0.88, w: 0.06, v: 0.38, lit: 1 }],
   'zotac-twin': [fam(0.24, 0.36), { d: dashes(3, 0.8), x: 0.46, w: 0.055, ink: '#1b1c1e' }, { s: 'ZOTAC GAMING', x: 0.62, w: 0.22, style: '900', stretch: 0.85, ink: '#8d9096' }, { d: hornMark, x: 0.87, w: 0.075, v: 0.4, ink: '#8d9096' }],

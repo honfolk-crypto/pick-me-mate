@@ -216,13 +216,23 @@ const shift = (x: number, d: Draw): Draw => (g, ink) => {
   g.restore();
 };
 /** Sapphire's PULSE, a heartbeat for its L, in a red ring. */
-const pulse: Draw = (g, ink) => {
-  circle(g, '#e0561f', 0.09, 0.93);
-  shift(-0.42, word('PU', 0.66, 0, '900'))(g, ink);
-  shift(0.49, word('SE', 0.6, 0, '900'))(g, ink);
-  stroke(g, '#d9202c', 0.09, [[-0.1, 0.13], [-0.02, 0.13], [0.03, -0.06], [0.09, 0.26], [0.13, 0.13], [0.2, 0.13]]);
-  shift(-0.46, word('SAPPHIRE', 0.5, -0.28, '700'))(g, ink);
+/** PULSE in its own square letters, the L a red heartbeat, one unit to each side of the middle. */
+const pulseLetters = (size: number): Draw => (g, ink) => {
+  g.save();
+  g.scale(size, size);
+  for (const p of [
+    [[-0.96, 0.115], [-0.96, -0.08], [-0.72, -0.08], [-0.72, 0.02], [-0.9, 0.02]],
+    [[-0.6, -0.115], [-0.6, 0.08], [-0.31, 0.08], [-0.31, -0.115]],
+    [[0.66, -0.08], [0.31, -0.08], [0.31, 0], [0.62, 0], [0.62, 0.08], [0.27, 0.08]],
+    [[1, -0.08], [0.73, -0.08], [0.73, 0.08], [1, 0.08]],
+    [[0.73, 0], [0.98, 0]],
+  ] as P[][]) stroke(g, ink, 0.072, p);
+  stroke(g, '#dc3626', 0.07, [[-0.2, -0.115], [-0.2, 0.08], [-0.05, 0.08], [0.02, -0.1], [0.08, 0.24], [0.14, 0.09], [0.25, 0.09]]);
+  shift(-0.6, word('SAPPHIRE', 0.72, -0.21, '600'))(g, ink);
+  g.restore();
 };
+export const pulseWord = pulseLetters(1);
+const pulse = all((g) => circle(g, '#e0461f', 0.07, 0.95), pulseLetters(0.82));
 const pure: Draw = (g, ink) => {
   circle(g, '#8d9299', 0.05, 0.8);
   word('PURE', 1.05, 0.02, '900')(g, ink);
@@ -254,12 +264,6 @@ export const falcon: Draw = (g, ink) => fill(g, ink, [[0.56, -0.62], [0.02, -0.2
 
 /** Marks printed on backplates and edges, about 2 wide. */
 export const dragonMark = icon(DRAGON, 2);
-export const pulseWord: Draw = (g, ink) => {
-  shift(-0.6, word('PU', 0.74, 0, '900'))(g, ink);
-  shift(0.62, word('SE', 0.72, 0, '900'))(g, ink);
-  stroke(g, '#d9202c', 0.11, [[-0.21, 0.17], [-0.1, 0.17], [-0.03, -0.04], [0.05, 0.36], [0.12, 0.17], [0.24, 0.17]]);
-  shift(-0.6, word('SAPPHIRE', 0.72, -0.34, '700'))(g, ink);
-};
 /** The arrow in AMD's name. */
 export const amdArrow: Draw = (g, ink) => fill(g, ink, [[-1, -1], [1, -1], [1, 1], [0.42, 0.42], [0.42, -0.42], [-0.42, -0.42]], [[-0.42, -0.2], [-0.42, 0.42], [0.2, 0.42], [-0.36, 1], [-1, 1], [-1, 0.38]]);
 

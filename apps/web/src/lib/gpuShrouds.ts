@@ -214,14 +214,27 @@ function zotac(k: Kit, accent: Paint, rail: Paint) {
 /** Sapphire's RX 9000 front (Pulse and Pure share it): seams and marks running round the fans, louvres at the top. */
 function sapphire9(k: Kit, line: Paint, w: number, low: Paint, seam: Paint) {
   if (k.xs.length < 3) {
-    const at = photo(k, [157, 98, 662, 316], 409);
-    k.panel(at([160, 256], [350, 256], [385, 300], [440, 300], [470, 256], [659, 256], [659, 290], [638, 313], [180, 313], [160, 292]), low, { down: 0.8 });
-    for (let i = 0; i < 7; i++) k.panel(at([350 + i * 24, 101], [363 + i * 24, 101], [383 + i * 24, 124], [370 + i * 24, 124]), seam, { down: 0.5 });
-    k.line(at([163, 121], [320, 121], [446, 246], [656, 246]), w, line);
-    k.line(at([656, 246], [656, 214]), w, line);
-    k.line(at([420, 131], [452, 131]), w, line);
-    k.line(at([594, 121], [618, 121], [658, 162]), w, line);
-    k.line(at([334, 104], [462, 232]), w * 0.7, seam);
+    const at = photo(k, [215, 152, 1375, 690], 795);
+    // The lower part steps down in darker pieces, and louvres run along the top between the fans.
+    k.panel(at([217, 524], [300, 524], [330, 600], [430, 645], [610, 645], [680, 560], [900, 560], [985, 660], [1170, 660], [1270, 600], [1290, 530], [1372, 530], [1372, 688], [217, 688]), low, { down: 0.8 });
+    k.panel(at([575, 164], [1078, 164], [1050, 200], [960, 232], [645, 232]), low, { down: 0.6 });
+    for (let i = 0; i < 8; i++) k.panel(at([604 + i * 55, 166], [622 + i * 55, 166], [666 + i * 55, 226], [654 + i * 55, 226]), seam, { down: 0.2 });
+    k.line(at([700, 286], [750, 286], [820, 350]), w * 0.6, seam);
+    k.line(at([540, 156], [576, 190], [650, 190]), w * 0.6, seam);
+    // The coloured lines.
+    k.line(at([222, 207], [363, 207], [385, 224]), w, line);
+    k.line(at([222, 235], [306, 317]), w, line);
+    k.line(at([268, 284], [276, 300], [300, 322]), w * 0.6, line);
+    k.line(at([665, 239], [825, 239], [880, 298]), w, line);
+    k.line(at([930, 238], [850, 238]), w, line);
+    k.line(at([844, 246], [884, 288]), w, line);
+    k.line(at([738, 362], [854, 480]), w, line);
+    k.line(at([756, 392], [796, 432], [812, 440]), w * 0.6, line);
+    k.line(at([728, 468], [765, 505], [860, 505]), w, line);
+    k.line(at([1172, 204], [1255, 204], [1366, 316]), w, line);
+    k.line(at([1256, 214], [1290, 250]), w * 0.6, line);
+    k.line(at([1310, 408], [1357, 458], [1312, 503], [1294, 503]), w, line);
+    k.pen(at([700, 566], [722, 590]), 1, '#55575c');
     return;
   }
   const at = photo(k, [0, 0, 1475, 587], 508, 957);
@@ -526,11 +539,11 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'sapphire-pulse': {
-    body: { col: '#303136' },
+    body: { col: '#222327' },
     corners: [{ cut: 10 }, { cut: 12 }, { cut: 4 }, { cut: 3 }],
     lip: { col: '#1b1c1f', fin: 'gloss' },
     ink: '#d3202f',
-    face: (k) => sapphire9(k, { col: '#d8452c', fin: 'gloss' }, 0.9, { col: '#26272b' }, { col: '#17181b' }),
+    face: (k) => sapphire9(k, { col: '#d93a30', fin: 'gloss' }, 0.9, { col: '#1b1c1f' }, { col: '#101113' }),
   },
 
   'sapphire-pulse-7': {
@@ -569,8 +582,9 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
 
   'sapphire-pure': {
     corners: [{ cut: 10 }, { cut: 12 }, { cut: 4 }, { cut: 3 }],
-    lip: { col: '#7f848c' },
-    face: (k) => sapphire9(k, { col: '#8b9097' }, 0.7, { col: '#33363b' }, STEEL),
+    // White all over: the Pulse's lines are only moulded in. Greys here turn round on a white card, so near black is off white.
+    lip: { col: '#030303' },
+    face: (k) => sapphire9(k, { col: '#1f2022' }, 0.6, { col: '#070708' }, { col: '#19191b' }),
   },
 
   'sapphire-nitro': {

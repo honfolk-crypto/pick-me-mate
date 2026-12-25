@@ -410,10 +410,11 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       const window = (d: number): Pt[] => [[a - d, za + 3], [a + 3, za - d], [b - 3, za - d], [b + d, za + 3], [b + d, zb - 3], [b - 3, zb + d], [a + 3, zb + d], [a - d, zb - 3]];
       const outer: Pt[] = [[x0 + cut, z0], [x1 - cut, z0], [x1 - 1, z0 + cut], [x1 - 1, z1], [x0, z1], [x0, z0 + cut]];
       pile.add(body, upright(outer, h - 0.6, h + 0.95, [window(0.6)], 0.5));
-      pile.add(light ?? paint({ col: '#a9adb4', fin: 'mesh' }), upright(window(0.5), h, h + 0.6, undefined, 0.1));
+      pile.add(light ?? paint(T.window ? { col: T.window } : { col: '#a9adb4', fin: 'mesh' }), upright(window(0.5), h, h + 0.6, undefined, 0.1));
       for (const x of [(x0 + a) / 2 - 0.5, (x1 + b) / 2]) pile.add(steel, ...screw(1.9).map((g) => g.translate(x, h + 0.95, z1 - (z1 - z0) * 0.36)));
     }
-    for (const { p, up = 0.7, ...q } of T?.pieces ?? []) pile.add(paint(q), upright(p.map(([x, v]): Pt => [x * len, th * (1 - v)]), h - 0.8, h + up, undefined, 0.3));
+    for (const { p, up = 0.7, long, ...q } of T?.pieces ?? []) if (!long || xs.length > 2) pile.add(paint(q), upright(p.map(([x, v]): Pt => [x * len, th * (1 - v)]), h - 0.8, h + up, undefined, 0.3));
+    for (const [x, v] of T?.screws ?? []) pile.add(steel, ...screw(1.9).map((g) => g.translate(x * len, h + 0.95, th * (1 - v))));
     if (T?.ribs) {
       const [x0, x1, z0, z1, n] = [T.ribs[0] * len, T.ribs[1] * len, th * (1 - T.ribs[3]), th * (1 - T.ribs[2]), T.ribs[4]];
       const w = (x1 - x0) / n;
@@ -757,7 +758,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
         if (T?.lattice) pile.add(lens, upright(quad(l.x0 * len, l.x1 * len, z - t, z + t), h - 0.6, h + 0.15, undefined, 0.1));
         else bar(l.x0 * len, l.x1 * len, lens, z - t, z + t);
       }
-      else if (l.k === 'screen' && light) pile.add(reg.mat({ color: '#05070c', emissive: '#28508c', emissiveIntensity: 0.22, roughness: 0.15 }), upright(quad(l.x0 * len, l.x1 * len, T ? th * (1 - coverAt(T, l.x0)) + 4 : BACK + 3, zBody - 4), h - 0.5, h + 0.4));
+      else if (l.k === 'screen' && light) pile.add(reg.mat({ color: '#05070c', emissive: '#28508c', emissiveIntensity: 0.22, roughness: 0.15 }), upright(quad(l.x0 * len, l.x1 * len, T ? th * (1 - coverAt(T, l.x0)) + 4 : BACK + 3, zBody - 4), h - 0.5, h + 0.45));
       else if (l.k === 'rings' && light && !(l.geforce && !/GEFORCE/i.test(c.family ?? '')))
         xs.forEach((x, i) => {
           // Fewer, longer arcs leave wide gaps; many short ones sit nearly end to end.

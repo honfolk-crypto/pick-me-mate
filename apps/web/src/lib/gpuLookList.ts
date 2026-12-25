@@ -192,9 +192,9 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     ring: true,
     hub: '#c9ccd2',
     hubRing: '#c3c6cc',
-    lights: [{ k: 'edge', x0: 0.37, x1: 0.55 }],
+    lights: [],
     open: true,
-    plug: { at: 0.54 },
+    plug: { dark: 1, at: 0.54 },
   },
   // Nitro+ RX 9000: warm grey perforated metal, an RGB zone along the top edge, a metal backplate cover that hides the power plug.
   'sapphire-nitro': {
