@@ -92,7 +92,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#2a2d33',
     lights: [],
     open: true,
-    plug: { at: 0.62 },
+    plug: { at: 0.59, chips: { '5070': 0.63, '9070': 0.56, '9070 XT': 0.56, '9060 XT': 0.555 } },
   },
   // Prime: flat plastic front with white accent lines, 11-blade fans joined by an outer ring, no lights.
   'asus-prime': {
@@ -108,7 +108,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#2a2d33',
     lights: [],
     open: true,
-    plug: { at: 0.7 },
+    plug: { at: 0.83 },
   },
   // Dual RTX 5060 / 5060 Ti / 5070: gloss black with silver panels round the lower half of the fans, no lights.
   'asus-dual-silver': {
@@ -116,7 +116,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#2a2d33',
     lights: [],
     open: true,
-    plug: { at: 0.7 },
+    plug: { at: 0.715 },
   },
   // ROG Astral: four fans (three on the front with chrome rings, one on the back over the blow-through), a soft light
   // bar along the whole top edge above the ROG logo.

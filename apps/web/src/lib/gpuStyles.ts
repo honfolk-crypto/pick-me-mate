@@ -1011,7 +1011,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     for (const e of (c.look && EDGES[c.look]) || []) {
       const text = e.s?.replace('{family}', c.family ?? '').replace('{chip}', c.chip ?? '').trim();
       if (!e.d && !text) continue;
-      if ((e.wrap && roll) || (e.fans && e.fans !== (c.fans < 3 ? 2 : 3)) || (e.chip && (e.chip[0] === '!' ? e.chip.slice(1) === c.chip : e.chip !== c.chip))) continue;
+      if ((e.wrap && roll) || (e.fans && e.fans !== (c.fans < 3 ? 2 : 3)) || (e.of && !c.family?.startsWith(e.of)) || (e.chip && (e.chip[0] === '!' ? e.chip.slice(1) === c.chip : e.chip !== c.chip))) continue;
       const w = e.w * len;
       // Between the shroud's lower edge under this name and the front.
       const cover = T ? Math.min(...[-0.5, -0.25, 0, 0.25, 0.5].map((k) => coverAt(T, Math.min(1, Math.max(0, e.x + e.w * k))))) : 0;

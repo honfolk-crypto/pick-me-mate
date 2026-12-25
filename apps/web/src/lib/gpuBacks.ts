@@ -341,7 +341,7 @@ function xfxLong(b: BackPen, ends: boolean) {
 const asusMark = icon(ASUS, 2);
 
 
-const TUF_INK = '#1f1e1e';
+const TUF_INK = '#0f0f10';
 /** The TUF mark cut through the plate, `w` wide. */
 function tufSlots(b: BackPen, x: number, y: number, w: number) {
   const m = (...q: Pt[]) => b.slot(...q.map(([u, v]): Pt => [x + ((u - 443) * w) / 107, y + ((v - 344) * w) / 107]));
@@ -377,25 +377,22 @@ function tufRadeon(b: BackPen) {
 function tufFlat(b: BackPen) {
   b.from(0, 0, 1024, 380);
   const q = (...p: Pt[]) => p.map(([x, y]): Pt => [1028 - x, 1702 - y]);
-  for (const y of [1418, 1432, 1446]) b.line('#383634', 2.2, ...q([262, y], [1012, y]));
-  b.poly('#555351', ...q([372, 1405], [568, 1405], [568, 1456], [372, 1456]));
+  for (const y of [1418, 1432, 1446]) {
+    b.line('#383634', 2.2, ...q([262, y], [372, y]));
+    b.line('#383634', 2.2, ...q([568, y], [1012, y]));
+  }
   b.text('GAMING', 1028 - 470, 1702 - 1432, 190, TUF_INK, { style: '900', stretch: 0.8 });
   b.text('TUF', 1028 - 478, 1702 - 1562, 206, TUF_INK, { style: '900', stretch: 0.95 });
   for (const h of hatch(q([452, 1467], [564, 1467], [556, 1486], [444, 1486]), 122, 11, 6)) b.poly(TUF_INK, ...h);
   b.mark(tuf, 1028 - 397, 1702 - 1477, 36, TUF_INK);
   amd(b, 1028 - 892, 1702 - 1558, 130, W);
   for (const h of hatch(q([978, 1467], [1012, 1467], [1012, 1660], [978, 1660]), 135, 17, 18)) b.poly('#33312f', ...h);
-  b.poly('#0d0d0e', ...q([648, 1402], [775, 1402], [775, 1433], [648, 1433]));
-  for (let i = 0; i < 26; i++) b.line('#c9cacc', 0.8 + (i % 3) * 0.6, ...q([682 + i * 3.3, 1420], [682 + i * 3.3, 1429]));
-  b.text('HDMI', 1028 - 667, 1702 - 1411, 34, '#d9dadc', { style: '800' });
-  b.poly('#d8d9db', ...q([713, 1365], [768, 1365], [768, 1395], [713, 1395]));
   b.window(...q([190, 1363], [257, 1363], [257, 1435]));
   b.window(...q([72, 1363], [140, 1363], [257, 1490], [257, 1582], [52, 1395], [52, 1380]));
   b.window(...q([52, 1450], [90, 1470], [257, 1628], [257, 1665], [190, 1665], [52, 1530]));
   b.window(...q([52, 1580], [140, 1665], [52, 1665]));
   b.window(...q([882, 1350], [915, 1350], [922, 1357], [922, 1386], [915, 1393], [882, 1393], [875, 1386], [875, 1357]));
-  b.screws(q([635, 1498], [787, 1498], [787, 1650]), '#8f6040');
-  b.screws(q([635, 1650]), '#e4e5e7');
+  b.screws(q([635, 1498], [787, 1498], [787, 1650], [635, 1650]), '#8f6040');
   b.screws(q([350, 1424], [350, 1615], [535, 1338], [513, 1680]), '#1c1c1d');
 }
 /** Four short strokes pointing in from the corners of a box (Challenger). */
@@ -633,6 +630,7 @@ export const BACKS: Record<GpuLookId, Back> = {
     col: '#555351',
     fin: 'coated',
     box: [57, 157, 866, 466],
+    gap: (chip) => (chip.startsWith('9070') ? [0.437, 0.675, 0.15, 3] : chip === '9060 XT' ? [0.51, 0.595, 0.19, 3] : chip === '5070' ? [0.54, 0.7, 0.1, 3] : [0.51, 0.64, 0.13, 3]),
     draw(b) {
       if (b.family === 'RADEON') return b.chip.startsWith('9060') ? tufFlat(b) : tufRadeon(b);
       // Eight long grooves pressed into the plate: dark above, catching the light below.
@@ -643,9 +641,9 @@ export const BACKS: Record<GpuLookId, Back> = {
         b.poly('#77757a', [103, y + 14], [561, y + 14], [567, y + 19], [97, y + 19]);
       }
       b.text(b.family, 77, 291, 226, W, { rot: -90, style: '700' });
-      b.text('TUF', 170, 292, 116, '#1f2022', { style: '900', stretch: 0.95 });
-      b.text('GAMING', 170, 347, 106, '#1f2022', { style: '900', stretch: 0.8 });
-      for (const q of hatch([[122, 369], [181, 369], [176, 381], [117, 381]], 122, 7, 4)) b.poly('#1f2022', ...q);
+      b.text('TUF', 170, 292, 116, TUF_INK, { style: '900', stretch: 0.95 });
+      b.text('GAMING', 170, 347, 106, TUF_INK, { style: '900', stretch: 0.8 });
+      for (const q of hatch([[122, 369], [181, 369], [176, 381], [117, 381]], 122, 7, 4)) b.poly(TUF_INK, ...q);
       b.spring(246, 216, 369, 389);
       // The cooler shows through four openings and the mark between them.
       b.window([647, 197], [803, 197], [803, 222], [757, 268], [698, 268], [647, 212]);
@@ -760,6 +758,7 @@ export const BACKS: Record<GpuLookId, Back> = {
     fin: 'brushed',
     far: 24,
     box: [85, 185, 1112, 725],
+    gap: [0.738, 0.845, 0.1, 1],
     draw(b) {
       b.text(b.family, 129, 443, 440, W, { rot: -90, style: '700' });
       b.mark(asusMark, 819, 482, 172, W);
@@ -781,26 +780,67 @@ export const BACKS: Record<GpuLookId, Back> = {
     },
   },
   'asus-dual-silver': {
-    col: '#36383d',
-    box: [1640, 107, 1976, 266],
+    col: '#26272a',
+    box: [56, 118, 1000, 571],
+    gap: (chip) => (chip === '5070' ? [0.652, 0.764, 0.145, 1] : [0.66, 0.747, 0.06, 1]),
     draw(b) {
-      const G = '#8f9298';
-      b.text(b.family, 1666, 189, 142, G, { rot: -90, style: '700' });
-      for (const [x, y] of four(1749, 143, 1829, 224)) b.line(G, 1, ...disc(x, y, 8, 20), [x + 8, y]);
-      b.screws(four(1749, 143, 1829, 224));
-      b.line(G, 1.2, [1836, 147], [1862, 124], [1928, 124]);
-      b.line(G, 1.2, [1754, 217], [1764, 206], [1764, 168], [1770, 162], [1808, 162], [1822, 150]);
-      b.line(G, 1.2, [1822, 217], [1812, 206], [1770, 206], [1764, 200]);
-      b.line(G, 1.2, [1814, 164], [1814, 206]);
-      b.line(G, 1.4, [1835, 230], [1866, 264]);
-      b.poly(G, [1729, 170], [1741, 158], [1741, 163], [1734, 171], [1734, 204], [1729, 204]);
-      // The angular mark in the middle.
-      b.line(G, 3.4, [1788, 177], [1777, 177], [1773, 181], [1773, 190], [1777, 193], [1787, 193], [1794, 176], [1803, 176], [1803, 194]);
-      for (const q of hatch([[1782, 220], [1812, 220], [1810, 226], [1780, 226]], 120, 2.4, 2.4)) b.poly(G, ...q);
-      b.window([1905, 158], [1926, 134], [1952, 134], [1952, 160]);
-      b.window([1905, 166], [1952, 168], [1952, 180], [1920, 206], [1905, 192]);
-      b.window([1926, 208], [1952, 186], [1952, 247], [1934, 247]);
-      for (const y of [178, 186, 194]) for (const x of [1960, 1965]) b.slot(...disc(x, y, 1.8, 8));
+      /** A ring round a screw, open where the white lines run into it. */
+      const ring = (ink: string, x: number, y: number, r: number, w: number) => {
+        for (const a of [0, 90, 180, 270]) b.line(ink, w, ...arcAt(x, y, r, a + 12, a + 78));
+      };
+      /** The box, the slashes and 2049 under the chip. */
+      const code = (ink: string, x: number, y: number) => {
+        b.line(ink, 3, [x, y], [x + 17, y], [x + 17, y + 17], [x, y + 17], [x, y]);
+        for (const q of hatch([[x + 30, y], [x + 122, y], [x + 122, y + 17], [x + 30, y + 17]], 50, 6, 4)) b.poly(ink, ...q);
+        for (const [i, d] of ['2', '0', '4', '9'].entries()) b.text(d, x + 9 + i * 36, y + 29, 11, ink, { style: '700', stretch: 1.4 });
+      };
+      if (b.chip === '5070') {
+        b.from(55, 110, 997, 533);
+        b.text(b.family, 141, 324, 362, W, { rot: -90, style: '700' });
+        for (const [x, y] of four(351, 169, 508, 413)) ring(W, x, y, 32, 6);
+        b.line(W, 3.4, [383, 158], [477, 158]);
+        b.line(W, 3.4, [325, 185], [272, 236]);
+        b.poly(W, [266, 232], [277, 236], [277, 340], [271, 347], [266, 344]);
+        b.poly(W, [271, 222], [289, 194], [299, 194], [299, 200], [277, 222]);
+        b.line(W, 3.4, [271, 347], [340, 279]);
+        b.line(W, 3.4, [520, 275], [583, 211], [735, 211], [540, 408]);
+        b.poly(W, [641, 211], [736, 211], [728, 219], [652, 219]);
+        b.mark(asusMark, 684, 196, 86, W);
+        b.line(W, 3.4, [334, 434], [262, 516]);
+        b.poly(W, [257, 524], [263, 506], [276, 518]);
+        code(W, 376, 456);
+        b.text('MODE', 536, 500, 32, W, { style: '700', stretch: 1.2 });
+        b.spring(351, 169, 508, 413);
+        b.window([798, 148], [930, 148], [942, 160], [942, 169], [810, 259], [798, 257]);
+        b.window([820, 297], [930, 215], [942, 222], [942, 372], [932, 378], [820, 303]);
+        b.window([798, 338], [808, 336], [942, 418], [942, 450], [798, 450]);
+        b.screws([[80, 124], [633, 131], [964, 136], [964, 192], [80, 446], [727, 371], [888, 371], [964, 410], [964, 480], [80, 511], [608, 511]], '#17181b');
+        return;
+      }
+      const G = '#97989a';
+      b.text(b.family, 125, 336, 396, G, { rot: -90, style: '700' });
+      for (const [x, y] of [[587, 213], [361, 440], [587, 440]] as const) ring(G, x, y, 27, 4);
+      b.line(G, 3.6, [565, 215], [396, 215], [306, 302]);
+      b.poly(G, [300, 288], [300, 276], [322, 253], [334, 253]);
+      b.poly(G, [301, 304], [312, 306], [312, 378], [306, 389], [301, 386]);
+      b.line(G, 3.6, [306, 388], [411, 283]);
+      b.line(G, 3.6, [427, 263], [525, 263], [541, 279], [541, 376], [525, 392], [427, 392], [411, 376], [411, 279], [427, 263]);
+      b.line(G, 3.6, [411, 391], [380, 422]);
+      b.line(G, 3.6, [342, 474], [262, 557]);
+      b.line(G, 3.6, [606, 194], [637, 162], [865, 162], [606, 422]);
+      b.poly(G, [766, 162], [868, 162], [860, 171], [774, 171]);
+      // The angular mark in the box.
+      b.line(G, 12, [482, 310], [444, 310], [435, 319], [435, 341], [444, 349], [476, 349], [496, 309], [512, 309], [512, 352]);
+      b.line(G, 2.4, ...disc(490, 347, 5, 16), [495, 347]);
+      code(G, 414, 427);
+      b.text('MODE', 454, 527, 34, G, { style: '700', stretch: 1.2 });
+      for (const [x, y] of [[421, 195], [508, 195], [528, 195]] as const) b.poly(G, [x - 5, y], [x + 4, y - 5], [x + 4, y + 5]);
+      b.screws(four(361, 213, 587, 440), '#6d452c');
+      b.screws([[199, 133], [308, 146], [733, 141], [941, 150], [941, 523], [76, 536], [203, 541], [625, 541]], '#1b1b1c');
+      b.window([866, 204], [908, 158], [941, 190], [941, 300]);
+      b.window([799, 262], [834, 229], [846, 229], [935, 320], [935, 345], [852, 440], [836, 444], [799, 408]);
+      b.window([941, 362], [941, 494], [900, 498], [858, 462]);
+      for (const [x, y] of [[967, 324], [955, 331], [967, 337], [955, 343], [967, 350]] as const) b.slot(...disc(x, y, 3.4, 8));
     },
   },
 
@@ -1365,6 +1405,8 @@ export const BACKS: Record<GpuLookId, Back> = {
 export interface EdgePrint {
   /** Only on this chip's card, or with a ! in front on every other. */
   chip?: string;
+  /** Only on cards of this family. */
+  of?: 'GEFORCE' | 'RADEON';
   /** Words ({family} and {chip} are filled in from the card), or a mark. */
   s?: string;
   d?: Draw;
@@ -1417,8 +1459,8 @@ const tufLamp: Draw = (g, ink) => {
   g.lineWidth = 0.09;
   for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
     g.beginPath();
-    g.moveTo(x * 0.92, y * 0.66);
-    g.lineTo(x * 0.76, y * 0.52);
+    g.moveTo(x * 0.96, y * 0.43);
+    g.lineTo(x * 0.8, y * 0.3);
     g.stroke();
   }
 };
@@ -1444,10 +1486,13 @@ const NITRO_BAR: EdgePrint[] = [{ s: 'RADEON', x: 0.1, w: 0.1, v: 0.24, tall: 0.
 
 export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   fe: [fam(0.84, 0.22, { lit: 1, v: 0.5, tall: 0.4 })],
-  'asus-tuf': [{ d: tufTicks, x: 0.13, w: 0.185, v: 0.28, tall: 0.7, ink: '#d8d9d8' }, fam(0.5, 0.33, { v: 0.2, tall: 0.3, ink: '#d3d3d0' }), { d: tufLamp, x: 0.875, w: 0.12, v: 0.4, tall: 0.62, lit: 1 }],
+  'asus-tuf': [{ d: tufTicks, x: 0.13, w: 0.185, v: 0.28, tall: 0.7, ink: '#d8d9d8' }, 
+    fam(0.425, 0.29, { v: 0.21, tall: 0.3, ink: '#c9c9c5', of: 'GEFORCE' }), { d: dashes(6, 0.24), x: 0.645, w: 0.12, v: 0.21, tall: 0.3, ink: '#c9c9c5', of: 'GEFORCE' }, fam(0.5, 0.29, { v: 0.21, tall: 0.36, ink: '#d3d3d0', of: 'RADEON' }),
+    { d: tufLamp, x: 0.875, w: 0.15, v: 0.25, tall: 0.42, lit: 1, chip: '!9060 XT' }, { d: tufLamp, x: 0.875, w: 0.15, v: 0.36, tall: 0.5, lit: 1, chip: '9060 XT' },
+  ],
   'asus-prime': [fam(0.255, 0.35, { wrap: 1 }), { s: 'PRIME', x: 0.71, w: 0.5, style: '900', stretch: 2, ink: '#0b0c0e', wrap: 1 }, { s: 'ASUS', x: 0.812, w: 0.125, v: 0.855, tall: 0.2, style: IT, stretch: 1.4 }],
-  'asus-dual': [fam(0.24, 0.36), { s: 'ASUS', x: 0.56, w: 0.17, style: IT, stretch: 1.4 }],
-  'asus-dual-silver': [fam(0.22, 0.36), { s: 'ASUS', x: 0.56, w: 0.17, style: IT, stretch: 1.4 }],
+  'asus-dual': [fam(0.24, 0.39, { v: 0.27, tall: 0.34 }), { s: 'ASUS', x: 0.77, w: 0.28, v: 0.27, tall: 0.34, style: IT, stretch: 1.4, ink: '#2b2c2f' }],
+  'asus-dual-silver': [fam(0.225, 0.35), { s: 'ASUS', x: 0.565, w: 0.177, style: IT, stretch: 1.4, chip: '!5070' }, { s: 'ASUS', x: 0.845, w: 0.16, style: IT, stretch: 1.4, chip: '5070' }],
   'rog-astral': [{ d: icon(ROG, 2), x: 0.08, w: 0.055, v: 0.125, tall: 0.2, ink: '#c9c7c2' }, fam(0.235, 0.265, { v: 0.125, tall: 0.18, ink: '#c9c7c2' }), { s: 'REPUBLIC  OF  GAMERS', x: 0.755, w: 0.4, v: 0.22, tall: 0.08, style: B7, stretch: 1.9, ink: '#2b2d31' }],
   'msi-gaming': [
     { d: dragonMark, x: 0.31, w: 0.07, v: 0.17, lit: 1, fans: 3 },

@@ -74,6 +74,15 @@ const NITRO_9: GpuTop = {
   ],
 };
 
+/** ASUS TUF: a window at each end, the far one closed up to `far`, and the raised name plate in the middle. */
+const tufTop = (far: number, ...struts: [number, number, number][]): GpuTop => ({
+  low: [[0, 1], [0.022, 1], [0.03, 0.5], [0.17, 0.5], [0.19, 0.88], [0.205, 0.88], [0.285, 0.45], [0.715, 0.45], [0.785, 1], [0.8, 1], [far < 0.6 ? 0.835 : 0.812, far], [0.945, far], [0.957, 1], [1, 1]],
+  struts,
+  rail: [[0.01, 0.215, 0.14], [0.68, 0.975, 0.14]],
+  railDark: 1,
+  pieces: [{ col: '#3b3a39', up: 0.8, p: [[0.292, 0], [0.708, 0], [0.708, 0.38], [0.292, 0.38]] }],
+});
+
 /** ASUS Prime: a bridge over the fins, and the far part folding over from the back with the maker's name on it. */
 const prime = (fold: number, strut: number, wide: number): GpuTop => ({
   low: [[0, 1], [0.055, 1], [0.06, 0.62], [0.08, 0.46], [0.905, 0.46], [0.925, 0.6], [0.935, 1], [1, 1]],
@@ -86,18 +95,18 @@ const prime = (fold: number, strut: number, wide: number): GpuTop => ({
 export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   // Closed pods at both ends, each with a long opening, and a raised plate between them for the name.
   'asus-tuf': {
-    low: [[0, 1], [0.022, 1], [0.03, 0.58], [0.17, 0.58], [0.185, 0.88], [0.205, 0.88], [0.285, 0.42], [0.715, 0.42], [0.785, 1], [0.8, 1], [0.812, 0.72], [0.945, 0.72], [0.957, 1], [1, 1]],
-    struts: [[0.475, 0.475, 8]],
-    rail: [[0.01, 0.215, 0.14], [0.775, 0.975, 0.13]],
-    railDark: 1,
-    pieces: [{ col: '#3b3a39', up: 0.8, p: [[0.292, 0], [0.708, 0], [0.708, 0.36], [0.292, 0.36]] }],
+    ...tufTop(0.5, [0.437, 0.437, 9]),
+    chips: { '5080': tufTop(0.5, [0.415, 0.415, 9], [0.5, 0.385, 9]), '5090': tufTop(0.5, [0.415, 0.415, 9], [0.5, 0.385, 9]), '9060 XT': tufTop(0.72, [0.49, 0.49, 10]) },
   },
   'asus-prime': {
     ...prime(0.64, 0.478, 15),
     chips: { '5060 Ti': prime(0.578, 0.454, 12), '5070 Ti': prime(0.709, 0.468, 14.5), '5080': prime(0.709, 0.468, 14.5), '9060 XT': prime(0.665, 0.453, 25), '9070': prime(0.71, 0.464, 15), '9070 XT': prime(0.71, 0.464, 15), '9070 EVO': prime(0.695, 0.476, 15) },
   },
-  'asus-dual': plain(0.52),
-  'asus-dual-silver': { low: [[0, 1], [0.012, 1], [0.03, 0.52], [0.4, 0.52], [0.425, 0.6], [0.445, 0.6], [0.47, 0.52], [0.86, 0.52], [0.9, 0.85], [1, 1]] },
+  'asus-dual': { low: [[0, 1], [0.02, 1], [0.03, 0.5], [0.56, 0.5], [0.725, 0.97], [0.765, 0.97], [0.775, 0.5], [0.955, 0.5], [0.965, 1], [1, 1]] },
+  'asus-dual-silver': {
+    low: [[0, 1], [0.085, 1], [0.1, 0.45], [0.565, 0.45], [0.575, 1], [0.66, 1], [0.67, 0.45], [0.875, 0.45], [0.885, 1], [1, 1]],
+    chips: { '5070': { low: [[0, 1], [0.07, 1], [0.08, 0.45], [0.525, 0.45], [0.535, 1], [0.61, 1], [0.62, 0.45], [0.905, 0.45], [0.915, 1], [1, 1]] } },
+  },
   // The names sit on the backplate's fold, over a thin shroud that is silver at the corners and the middle fan.
   'msi-ventus': {
     low: [[0, 1], [0.012, 1], [0.025, 0.24], [0.975, 0.24], [0.988, 1], [1, 1]],
