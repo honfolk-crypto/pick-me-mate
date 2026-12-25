@@ -57,7 +57,7 @@ import { fanGeometry, type FanGeometry } from './fanModel';
 import { drawAirflow, planAirflow, type AirflowMesh, type FlowFan } from './airflow';
 import { LOW_PROFILE_MM } from './coolerFlow';
 import { braid, braidUv, buildRadiator } from './radiator';
-import { FITTING_LEN, faceOn, routeTubes, smoothPath, tubePair, type PumpFace } from './tubeRoute';
+import { FITTING_LEN, bendOf, faceOn, pairGap, routeTubes, settleTube, smoothPath, tubePair, type PumpFace } from './tubeRoute';
 import { cadFanForSize } from './cadList';
 import { cadModel, cadSize, noctuaFan } from './cadModels';
 import { COOLER_LOOKS, coolerCadFan } from './coolerLookList';
@@ -1949,32 +1949,41 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const find = (pump: THREE.Vector3, pumpFace: PumpFace) => routeTubes({ start: a0, startDir: d, pump, pumpFace, startArm, bounds, obstacles });
     // A small board can hem the pump in with heatsinks, memory and the card, so low fittings have no way out sideways, or a tight one.
     // Real ones swivel and the tubes climb beside the head; here they plug in further up instead.
-    let route = find(pumpAt, face);
-    const spare = (!route || route.room < 15) && high?.();
+    let routes = find(pumpAt, face);
+    const spare = (!routes[0] || routes[0].room < 15) && high?.();
     if (spare && spare.at.z > pumpAt.z) {
       const up = find(spare.at, spare.face);
-      if (up && (!route || up.room > route.room)) route = up;
-    }
-    let curve: THREE.Curve<THREE.Vector3>;
-    let side: THREE.Vector3;
-    if (route) {
-      curve = smoothPath(route.points, route.clear);
-      side = route.pumpSide;
-    } else {
-      const dx = a0.x - pumpAt.x;
-      const dy = a0.y - pumpAt.y;
-      side = Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
-      const e = pumpAt.clone().addScaledVector(side, faceOn(face, side) + FITTING_LEN);
-      const arm = Math.max(30, Math.min(110, a0.distanceTo(pumpAt) * 0.4));
-      curve = new THREE.CubicBezierCurve3(a0, a0.clone().addScaledVector(d, arm), e.clone().addScaledVector(side, arm), e);
+      if (up[0] && (!routes[0] || up[0].room > routes[0].room)) routes = up;
     }
     // The two fittings stand side by side on the block's face, level with each other (parallel to the board).
-    const level = new THREE.Vector3().crossVectors(side, new THREE.Vector3(0, 0, 1)).normalize();
+    const pairOf = (curve: THREE.Curve<THREE.Vector3>, side: THREE.Vector3, open?: number) => tubePair(curve, across, 9, new THREE.Vector3().crossVectors(side, new THREE.Vector3(0, 0, 1)).normalize(), bounds, open);
+    // Of the pump's sides, the one the tubes lie easiest in: the least bend, without going a long way round for it.
+    const effort = (c: THREE.Curve<THREE.Vector3>) => bendOf(c) + c.getLength() * 2e-5;
+    const ways = [...routes.flatMap((r) => settleTube(r) ?? []).sort((p, q) => effort(p.curve) - effort(q.curve)), ...routes.map((r) => ({ curve: smoothPath(r.points, r.clear), side: r.pumpSide }))];
+    if (!ways.length) {
+      const dx = a0.x - pumpAt.x;
+      const dy = a0.y - pumpAt.y;
+      const side = Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
+      const e = pumpAt.clone().addScaledVector(side, faceOn(face, side) + FITTING_LEN);
+      const arm = Math.max(30, Math.min(110, a0.distanceTo(pumpAt) * 0.4));
+      ways.push({ curve: new THREE.CubicBezierCurve3(a0, a0.clone().addScaledVector(d, arm), e.clone().addScaledVector(side, arm), e), side });
+    }
+    // The first where neither tube of the pair touches a part, or else the one that comes nearest to that.
+    const others = obstacles.filter((b) => !b.containsPoint(pumpAt));
+    let best: { pair: THREE.Curve<THREE.Vector3>[]; side: THREE.Vector3; gap: number } | undefined;
+    for (const { curve, side } of ways)
+      for (const open of [0.7, 0]) {
+        if (best && best.gap >= 5) break;
+        const pair = pairOf(curve, side, open);
+        const gap = pairGap(pair, others);
+        if (!best || gap > best.gap) best = { pair, side, gap };
+      }
+    const { pair, side } = best!;
     // Fittings in the cooler's colour: black, or white on the white versions with white sleeves.
     const white = sleeve !== '#121318';
     const fitM = mat(white ? { color: '#e9ebee', metalness: 0.2, roughness: 0.35 } : { color: '#191b21', metalness: 0.7, roughness: 0.3 });
     const nutM = mat(white ? { color: '#d4d7dc', metalness: 0.3, roughness: 0.3 } : { color: '#2a2d35', metalness: 0.85, roughness: 0.25 });
-    for (const c of tubePair(curve, across, 9, level, bounds)) {
+    for (const c of pair) {
       const tg = new THREE.TubeGeometry(c, Math.max(48, Math.ceil(c.getLength() / 6)), 6, 12, false);
       braidUv(tg, c.getLength());
       geos.add(tg);
