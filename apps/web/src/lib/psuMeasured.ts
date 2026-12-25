@@ -8,7 +8,7 @@ import type { Rect } from './caseKit';
 import { beQuiet, corsair, deepcool, lianLi, type Draw } from './fanMarks';
 import { DRAGON, ROG, tuf } from './gpuBadges';
 import {
-  acOpening, area, at, block, COND, cutRect, FOLD, hexes, inCut, inRects, inRound, label, line, outline, PsuKit, slots, socketOpening, squares, triangles, turned, words, ys,
+  acOpening, area, at, block, COND, cutRect, FOLD, hexes, inCut, inRects, inRound, label, line, outline, PsuKit, slots, socketOpening, splitDiamonds, squares, triangles, turned, words, ys,
   type AcEdge, type FanEdge, type Pt, type PsuKitRegistry,
 } from './psuKit';
 import { psuInside } from './psuInside';
@@ -41,7 +41,7 @@ interface PsuSpec {
   /** Clear long sides and cable end; what is seen through them is drawn by those sides' `more`. */
   clear?: 1;
   fan: { ac: AcEdge; holes: (size: Pt) => Draw; at: [u: number, v: number, r: number, blades: number, colour?: string, hub?: number, grooved?: boolean]; ink?: Draw; more?: (k: PsuKit, f: Frame) => void };
-  ac: { fan: FanEdge; holes: (size: Pt) => Draw; socket: Rect; ears?: 'h' | 'v'; sw: Rect; swColour?: string; /** The switch's O is at its top or left end. */ oFirst?: true; ink?: Draw; more?: (k: PsuKit, f: Frame) => void };
+  ac: { fan: FanEdge; holes: (size: Pt) => Draw; socket: Rect; /** The socket's earth blade is at its bottom or right. */ flip?: true; ears?: 'h' | 'v'; sw: Rect; swColour?: string; /** The switch's O is at its top or left end. */ oFirst?: true; ink?: Draw; more?: (k: PsuKit, f: Frame) => void };
   cables: { fan: FanEdge; rows?: Row[]; hole?: Pt; screws?: Pt[]; ink?: Draw; more?: (k: PsuKit, f: Frame) => void };
   near?: Side;
   far?: Side;
@@ -419,6 +419,18 @@ const slashes = (r: Rect, dir: 1 | -1, step: number, wide: number, keep: (x: num
   }
   g.restore();
 };
+/** Round-ended slots `l` x `t` standing at `deg`, on a square grid `p` apart: MSI's BN. */
+const slants = (p: number, l: number, t: number, deg: number) => ([w, h]: Pt, inside: (x: number, y: number) => boolean): Draw => (g) => {
+  for (let y = p / 2; y < h; y += p) for (let x = p / 2; x < w; x += p) if (inside(x, y)) at(g, x, y, () => block(g, '#000', [-l / 2, -t / 2, l / 2, t / 2], t * 0.42), (-deg * Math.PI) / 180);
+};
+/** `rows` of triangles in `r`, up and down in turn along a row and down one: `p` from one to the next that points the same way. */
+const triangleRow = ([a, b, c, e]: Rect, rows: number, p: number, w: number, h: number): Draw => (g) => {
+  const q = (e - b) / rows;
+  for (let j = 0; j < rows; j++) for (let i = 0; (i + 1) * (p / 2) <= c - a; i++) {
+    const [x, y, up] = [a + (i + 0.5) * (p / 2), b + (j + 0.5) * q, (i + j) % 2 ? 1 : -1];
+    area(g, '#000', [[x - w / 2, y + (up * h) / 2], [x, y - (up * h) / 2], [x + w / 2, y + (up * h) / 2]]);
+  }
+};
 /** Four times round a middle point, a quarter turn each: Seasonic's pinwheel grilles. */
 const pinwheel = (u: number, v: number, d: Draw): Draw => (g) => {
   for (let i = 0; i < 4; i++)
@@ -435,6 +447,12 @@ const circle = (u: number, v: number, r: number): Draw => (g) => {
   g.fill();
 };
 const cornerScrews = (...p: Pt[]) => (k: PsuKit, f: Frame) => p.forEach(([u, v]) => k.screwHead(f, u, v));
+/** The outline of a soft knob with six shallow lobes, `size` mm to the top of one. */
+const softKnob = (u: number, v: number, size: number): Pt[] => Array.from({ length: 48 }, (_, i): Pt => {
+  const t = (i / 48) * Math.PI * 2;
+  const at = size * (0.955 + 0.045 * Math.cos(6 * t));
+  return [u + at * Math.cos(t), v + at * Math.sin(t)];
+});
 /** The smaller screws near the edges that hold the casing shut. */
 const shellScrews = (...p: Pt[]) => (k: PsuKit, f: Frame) => p.forEach(([u, v]) => k.screwHead(f, u, v, 2));
 /** A raised lip along the fan edge with its screws, as where the two halves of the casing overlap. */
@@ -469,8 +487,14 @@ const V12 = 12.6;
 
 // ----- the designs -----
 
-const Y_RME = ys(7.6, 11.2, 3);
+const Y_CRYSTAL = ys(7.6, 11.2, 3);
+/** On the fan sides the foot points at the mains end: to the left of the picture, or to the right. */
+const Y_LEFT = turned(ys(10.65, 12.3, 3.4, -1, 0.475));
+const Y_RIGHT = turned(ys(11, 12.7, 3.4, 1, 0.475));
 const Y_SMALL = ys(6, 9, 2.3);
+/** The mains ends' own, closer set. */
+const Y_AC = ys(6.15, 6.95, 2.1, 1, 0.41);
+const Y_AC_UP = ys(6.15, 6.95, 2.1, -1, 0.41);
 const TYPE4 = 'DESIGNED FOR USE WITH GENUINE CORSAIR TYPE 4 CABLE SETS ONLY';
 type ByWatts = Record<number, Ratings>;
 const RME_RATED: ByWatts = { 650: rated('100 - 240V a.c. • 10 - 5A • 47 - 63Hz', '20 20 54.2 - 3', '110 650 - 15'), 750: rated('100 - 240V a.c. • 10 - 5A • 47 - 63Hz', '20 20 62.5 - 3', '110 750 - 15'), 1000: rated('100 - 240V a.c. • 12 - 6A • 47 - 63Hz', '20 20 83.3 - 3', '150 1000 - 15') };
@@ -480,7 +504,7 @@ const rme = (w: number): PsuSpec => ({
   cut: 5,
   fan: {
     ac: 'right', at: [66, 75, 58, 9],
-    holes: (s) => Y_RME(s, (x, y) => inRound(70, 75, 66)(x, y) && x > 8 && x < 132 && y > 15 && y < 136 && !(x > 98 && Math.abs(y - 75) < 7)),
+    holes: (s) => Y_RIGHT(s, (x, y) => inRound(70, 75, 66)(x, y) && x > 8 && x < 132 && y > 18 && y < 134 && !(x > 98 && Math.abs(y - 75) < 7)),
     ink: (g) => {
       corsairWord([101, 73.4, 130.5, 76.8])(g);
       for (const y of [1, -1]) { const v = (q: number) => 75 - y * (75 - q); pressed([[[32, v(13.6)], [36, v(10.4)], [104, v(10.4)], [108, v(13.6)], [132, v(13.6)], [132, v(13.2)], [108.4, v(13.2)], [104.2, v(9.6)], [35.8, v(9.6)], [31.6, v(13.2)], [8, v(13.2)], [8, v(13.6)]]], false, 0.5)(g); }
@@ -489,7 +513,7 @@ const rme = (w: number): PsuSpec => ({
   },
   ac: {
     fan: 'fan-up', socket: [112, 31, 144, 55], sw: [95, 32, 110, 53], oFirst: true,
-    holes: (s) => Y_SMALL(s, inRects([6, 9, 146, 27], [6, 27, 84, 82])),
+    holes: (s) => Y_AC_UP(s, inRects([5, 9, 146, 27], [5, 27, 84, 82])),
     ink: all(uprightWord(`// RM${w}e`, 102, 60, 79, 2.8, WHITE, 1, '500'), (g) => at(g, 127.2, 68, corsair(17, WHITE), Math.PI)),
   },
   cables: { more: lip(19, 131, 4, false), screws: [[14.5, 52], [135.5, 52]],
@@ -519,7 +543,7 @@ const rmx = (w: number): PsuSpec => ({
   cut: 5,
   fan: {
     ac: 'left', at: [80, 75, 67, 7, '#8f8c86', 21],
-    holes: (s) => Y_SMALL(s, but(inCut([9, 6, 151, 144], 16), [8, 68, 35, 82])),
+    holes: (s) => Y_LEFT(s, but(inCut([9, 6, 151, 144], 16), [8, 68, 35, 82])),
     ink: (g) => {
       at(g, 22, 75, (c) => corsairWord([-11.5, -1.4, 11.5, 1.4])(c), Math.PI);
       at(g, 143, 138, (c) => { block(c, '#0d0d0e', [-5.5, -5.5, 5.5, 5.5], 5.5); outline(c, WHITE, 0.4, [-4.7, -4.7, 4.7, 4.7], 4.7); area(c, WHITE, [[0.6, -2.6], [-1.6, 0.5], [-0.1, 0.5], [-0.6, 2.6], [1.6, -0.5], [0.1, -0.5]]); });
@@ -527,9 +551,9 @@ const rmx = (w: number): PsuSpec => ({
     more: cornerScrews([17, 12], [143, 12], [17, 138]),
   },
   ac: {
-    fan: 'fan-up', socket: [116, 29, 139, 58], ears: 'v', sw: [95, 30, 112, 42],
-    holes: (s) => Y_SMALL(s, but(inRects([5, 9, 146, 27], [5, 27, 91, 81], [91, 71, 146, 81]), [112, 16, 143, 72])),
-    more: (k, f) => { k.disc(f, 104, 61, 8.5, 0, 1.4, k.p.plastic, 7.8); k.flat(f, [103.6, 53.5, 104.4, 57.5], 1.45, k.paint('#c9ccd0')); },
+    fan: 'fan-up', socket: [116, 29, 139, 58], flip: true, ears: 'v', sw: [95, 30, 112, 42],
+    holes: (s) => Y_AC(s, but(inRects([5, 9, 146, 27], [5, 27, 91, 81], [91, 71, 146, 81]), [112, 16, 143, 72])),
+    more: (k, f) => { for (const [size, d0, d1] of [[8.4, 0, 1.1], [7.5, 1.1, 1.45]] as const) k.plate(f, softKnob(104, 61, size), d0, d1, k.p.plastic); },
   },
   cables: { more: lip(18, 132, 5, false), screws: [[20, 52], [126, 52]],
     fan: 'fan-down',
@@ -590,9 +614,9 @@ const sf = (w: number): PsuSpec => {
     },
     ac: {
       fan: 'fan-up', socket: [11, 18, 42, 42], sw: [12, 43, 33, 57],
-      holes: (s) => hexes(4.6, 1.3)(s, inRects([48, 12, 119, 61], [6, 12, 119, 16])),
+      holes: (s) => hexes(3.4, 0.85)(s, inRects([48, 12, 119, 61], [6, 12, 119, 16])),
       ink: all(uprightWord(`// SF${w}`, 37.5, 44, 59, 2.4, WHITE, 1, '500'), (g) => at(g, 46, 52, corsair(9, WHITE), Math.PI)),
-      more: lip(14, 111, 9, true, 64, [24, 100]),
+      more: (k, f) => { lip(14, 111, 9, true, 64, [24, 100])(k, f); shellScrews([6.5, 24], [46, 24])(k, f); },
     },
     cables: { screws: [[5, 5], [120, 5], [12.5, 41], [119, 41]],
       fan: 'fan-down',
@@ -703,7 +727,7 @@ const msiModel = (line: string, model: string) => (r: Rect): Draw => (g) => {
 const agl = (w: number): PsuSpec => ({
   fan: {
     ac: 'left', at: [70.5, 75, 58, 7],
-    holes: (s) => hexes(7, 1.3)(s, inCut([18, 24, 123, 126], 26)),
+    holes: (s) => hexes(6, 0.95)(s, inCut([19, 24, 122, 126], 28)),
     ink: (g) => {
       pressed([cutRect([10, 16, 129, 134], 1.5), cutRect([18, 20.5, 124, 129.5], 15)], false, 0.8)(g);
       // The factory seal over a corner.
@@ -712,7 +736,7 @@ const agl = (w: number): PsuSpec => ({
     },
     more: (k, f) => { cornerScrews([17, 22], [123, 22], [17, 128], [123, 128])(k, f); for (const [u, v] of [[4, 10], [135.5, 15], [135.5, 135]] as const) k.screwHead(f, u, v, 2.2); badge(70.5, 75, 18.5, '#131416')(k, f); k.print('fan-badge', f, [140, 150], (g) => { outline(g, '#85888d', 0.8, [53, 57.5, 88, 92.5], 17.5); words(g, 'msi', [57, 70.5, 84, 80], WHITE, 'italic 900'); }, 1); },
   },
-  ac: { fan: 'fan-up', socket: [105, 35, 136, 58], ears: 'h', sw: [79, 36, 93, 57], oFirst: true, holes: (s) => hexes(4.9, 1.1)(s, but(inRects([10, 7, 141, 81]), [76, 32, 148, 61])) },
+  ac: { fan: 'fan-up', socket: [105, 35, 136, 58], ears: 'h', sw: [79, 36, 93, 57], oFirst: true, holes: (s) => hexes(4, 0.95)(s, but(inRects([10, 7, 141, 81]), [76, 32, 148, 61])) },
   cables: { screws: [[9, 36], [141, 36]],
     fan: 'fan-up',
     rows: [six([42, 53], 't', [10, 9, 32], [8, 32, 51], [V12, 60, 79], [8, 83, 102], [6, 105, 120], [6, 123, 138]), six([60, 71], 'b', [18, 11, 51], [8, 61, 80], [8, 83, 102], [6, 105, 120], [6, 124, 138])],
@@ -733,7 +757,7 @@ const meg: PsuSpec = {
   steel: '#17181a',
   fan: {
     ac: 'bottom', at: [79, 80, 66, 9, undefined, 22],
-    holes: (s) => all(slashes([7, 13, 143, 124], -1, 12.5, 8, (x, y) => x + y > 74), (g) => { block(g, '#fff', [4, 124, 146, 149]); triangles(9.4, 1.5)(s, inRects([9, 127, 141, 147]))(g); }),
+    holes: () => all((g) => { g.save(); g.transform(0, 1, 1, 0, 0, 0); slashes([13, 7, 124, 143], -1, 14.4, 10.4, (x, y) => x + y > 78)(g); g.restore(); }, (g) => { block(g, '#fff', [4, 124, 146, 149]); block(g, '#000', [8, 126, 142, 147]); }),
     ink: (g) => {
       line(g, '#34363a', 0.5, [[4, 11], [146, 11], [146, 124]], [[4, 11], [4, 62], [56, 11]]);
       g.save();
@@ -742,9 +766,9 @@ const meg: PsuSpec = {
       msiName('^=G', [-16, -4.5, 16, 4.5], GOLD)(g);
       g.restore();
     },
-    more: (k, f) => { k.holed('strip', f, [150, 160], (g) => { area(g, '#000', flat([0, 0, 150, 124]), flat([0, 149, 150, 160]), flat([0, 124, 4, 149]), flat([146, 124, 150, 149])); triangles(6.4, 1.2)([150, 160], inRects([8, 126, 142, 148]))(g); }, 0.8, k.paint(GOLD, { metalness: 0.55, roughness: 0.42 })); cornerScrews([75, 3.6], [138, 27])(k, f); k.disc(f, 75, 154, 4, 0, 0.3, k.p.black); },
+    more: (k, f) => { k.holed('strip', f, [150, 160], (g) => { area(g, '#000', flat([0, 0, 150, 124]), flat([0, 149, 150, 160]), flat([0, 124, 4, 149]), flat([146, 124, 150, 149])); triangleRow([8, 126.2, 142, 146.6], 4, 8.7, 5.3, 3.5)(g); }, 0.8, k.paint('#a8a28b', { metalness: 0.4, roughness: 0.5 })); cornerScrews([75, 3.6], [138, 27])(k, f); k.disc(f, 75, 154, 4, 0, 0.3, k.p.black); },
   },
-  ac: { fan: 'fan-up', socket: [110, 29, 143, 56], sw: [94, 30, 109, 52], holes: (s) => triangles(6.6, 1.1)(s, inRects([7, 4, 143, 25], [7, 25, 88, 83], [88, 58, 108, 83])) },
+  ac: { fan: 'fan-up', socket: [110, 29, 143, 56], sw: [94, 30, 109, 52], holes: (s) => splitDiamonds(7.5, 4.15, 6.2, 1.2)(s, (x, y) => inRects([6.5, 4, 143.5, 25], [6.5, 25, 88, 83], [88, 58, 108, 83])(x, y) && x + y > 20 && 150 - x + y > 20) },
   cables: { screws: [[6, 9], [111, 9]],
     fan: 'fan-up',
     rows: [
@@ -808,10 +832,10 @@ const mpg = (w: number): PsuSpec => ({
     },
   },
   ac: {
-    fan: 'fan-down', socket: [12, 38, 44, 63], sw: [45, 39, 60, 61], oFirst: true,
-    holes: (s) => hexes(5, 1.3)(s, inRects([10, 10, 146, 34], [81, 34, 146, 66], [10, 66, 146, 73])),
+    fan: 'fan-down', socket: [12, 38, 44, 63], flip: true, sw: [45, 39, 60, 61], oFirst: true,
+    holes: (s) => hexes(3.78, 0.95)(s, inRects([10, 10, 146, 34], [81, 34, 146, 66], [10, 66, 146, 73])),
     ink: (g) => at(g, 70, 42, () => label(g, 'Zero Fan', 0, 0, 1.8, WHITE), Math.PI),
-    more: (k, f) => { k.box(f, [63, 48, 77, 60], 0, 0.7, k.p.plastic); k.box(f, [66, 50.5, 74, 57.5], 0.7, 1.3, k.p.black); },
+    more: (k, f) => { k.button(f, [62.5, 47, 77, 61], true); },
   },
   cables: { screws: [[18, 55], [140, 57]],
     fan: 'fan-down',
@@ -838,7 +862,7 @@ const mpg = (w: number): PsuSpec => ({
   top: acUp(150, msiLabel([15.7, 73, 125.7, 136], w, msiMark, msiModel('MPG', `A${w}G PCIE5`), w === 1000 ? rated('100-240V~, 13A, 50-60Hz', '22.0 22.0 83.5 0.3 3.0', '120 1000 3.6 15') : undefined)),
 });
 
-const TT_SLOTS = slots(12.4, 2.8, 15.4, 4.9);
+const TT_SLOTS = slots(11.6, 2.8, 14.4, 4.9);
 const gfa3Side = (w: number): Side => ({
   fan: 'fan-up',
   holes: (s) => TT_SLOTS(s, inRects([12, 9, 128, 23.5])),
@@ -918,9 +942,10 @@ const tufGold: PsuSpec = {
     },
   },
   ac: {
-    fan: 'fan-up', socket: [110, 32, 141, 57], sw: [116, 60, 136, 74], oFirst: true,
-    holes: (s) => hexes(4.6, 1.3)(s, inRects([8, 5, 92, 81], [92, 5, 147, 17], [140, 74, 147, 81], [96, 76, 112, 81])),
+    fan: 'fan-up', socket: [110, 32, 141, 57], flip: true, sw: [116, 60, 136, 74], oFirst: true,
+    holes: (s) => hexes(3.83, 1)(s, inRects([8, 5, 92, 81], [92, 5, 147, 17], [140, 74, 147, 81], [96, 76, 112, 81])),
     ink: (g) => { outline(g, '#3a3c40', 0.5, [95, 18, 143, 29], 1.5); at(g, 104, 23.6, () => { g.scale(6.5, 6.5); tuf(g, SILVER); }); words(g, 'TUF GAMING', [111, 21.5, 133, 25.5], SILVER, '700', COND); },
+    more: shellScrews([105.8, 44.5], [145, 44.5]),
   },
   cables: { screws: [[11, 38], [145, 36]],
     fan: 'fan-up',
@@ -983,7 +1008,7 @@ const ud850: PsuSpec = {
       k.print('badge', f, [140, 150], (g) => { words(g, 'GIGABYTE', [57, 72, 83, 76], WHITE, '800'); area(g, '#8e9196', [[63, 91], [77, 91], [86, 80]]); }, 1);
     },
   },
-  ac: { fan: 'fan-up', socket: [108, 26, 139, 50], sw: [91, 27, 106, 48], oFirst: true, holes: (s) => hexes(5, 1.2)(s, inRects([6, 7, 90, 80], [90, 57, 146, 80])) },
+  ac: { fan: 'fan-up', socket: [108, 26, 139, 50], flip: true, sw: [91, 27, 106, 48], oFirst: true, holes: (s) => hexes(3.6, 0.9)(s, inRects([6, 7, 90, 80], [90, 57, 146, 80])) },
   cables: { screws: [[47, 50], [142, 50]],
     fan: 'fan-down',
     rows: [six([20, 30], 'b', [8, 43, 61.5], [8, 62, 80], [8, 80.5, 99], [6, 101, 115], [6, 116, 130], [6, 131, 145]), six([43, 55], 'b', [V12, 53, 73], [10, 75, 97], [18, 98, 138])],
@@ -1008,7 +1033,7 @@ const pn: PsuSpec = {
     holes: (s) => squares(11.5, 10, 1.6, 12.5, 17)(s, (x, y) => inRects([13, 17, 128, 132])(x, y) && !((x < 24 || x > 116) && (y < 28 || y > 120))),
     more: (k, f) => { cornerScrews([18.2, 22.7], [121.8, 22.7], [18.2, 126.3], [121.8, 126.3])(k, f); shellScrews([5, 16], [135.5, 16], [5, 135], [135.5, 135])(k, f); k.print('hub', f, [140, 150], (g) => at(g, 70, 74.5, deepcool(15, TEAL), 1.5), -5.9); },
   },
-  ac: { fan: 'fan-up', socket: [105, 36, 136, 58], ears: 'h', sw: [79, 36, 93, 57], oFirst: true, swColour: '#2fb9c3', holes: (s) => squares(4.4, 3.2, 0.5, 4, 5)(s, inRects([4, 5, 146, 23.5], [4, 23, 74, 81], [73, 66, 146, 81])) },
+  ac: { fan: 'fan-up', socket: [105, 36, 136, 58], ears: 'h', sw: [79, 36, 93, 57], oFirst: true, swColour: '#2fb9c3', holes: (s) => squares(3.75, 2.75, 0.4, 4, 5)(s, inRects([4, 5, 146, 23.5], [4, 23, 74, 81], [73, 66, 146, 81])) },
   cables: { screws: [[10, 50], [140, 50]],
     fan: 'fan-down',
     rows: [six([15, 26], 't', [6, 10, 25], [8, 26, 45], [8, 48, 67], [8, 70, 90], [18, 98, 139]), six([33, 44], 'b', [6, 11, 26], [6, 30, 45], [8, 48, 67], [8, 98, 117], [10, 118, 141]), { at: [33, 44], tab: 'b', s: [[V12, 70, 90]], mat: '#2fb9c3' }],
@@ -1135,7 +1160,7 @@ const a1000gl: PsuSpec = {
   steel: '#191a1c',
   fan: {
     ac: 'left', at: [75, 75, 66, 9],
-    holes: (s) => hexes(6.4, 1.5)(s, inCut([12, 12, 138, 138], 24)),
+    holes: (s) => turned(hexes(6.05, 1.5))(s, inCut([12, 12, 138, 138], 24)),
     ink: (g) => { const p = cutRect([7, 7, 143, 143], 20); line(g, '#8c8f94', 0.6, [...p, p[0]!]); },
     more: (k, f) => { cornerScrews([11, 11], [139, 11], [11, 139], [139, 139])(k, f); badge(75, 75, 19, '#0f1011')(k, f); k.print('badge', f, [150, 150], (g) => words(g, 'msi', [61, 70.5, 89, 80], WHITE, 'italic 900'), 1); },
   },
@@ -1170,8 +1195,8 @@ const a1000gl2: PsuSpec = { ...a1000gl, ...a1000Sides(a1000Sticker2), top: msiLa
 
 const bn = (w: number): PsuSpec => ({
   steel: '#212226',
-  fan: { ac: 'left', at: [71, 64, 57, 7], holes: (s) => hexes(5.6, 1.7)(s, inCut([14, 4, 129, 123], 36)), more: cornerScrews([19, 9], [123, 9], [19, 117], [123, 117]) },
-  ac: { fan: 'fan-up', socket: [97, 30, 124, 53], sw: [104, 57, 119, 69], oFirst: true, holes: (s) => hexes(5.2, 1.3)(s, inRects([4, 3, 145, 25], [4, 25, 92, 70], [4, 70, 145, 79])) },
+  fan: { ac: 'left', at: [71, 64, 57, 7], holes: (s) => slants(5.5, 6.1, 3.1, 50)(s, inCut([13, 3, 129, 124], 34)), more: cornerScrews([19, 9], [123, 9], [19, 117], [123, 117]) },
+  ac: { fan: 'fan-up', socket: [97, 30, 124, 53], flip: true, sw: [104, 57, 119, 69], oFirst: true, holes: (s) => hexes(4.75, 1.15)(s, inRects([4, 3, 145, 25], [4, 25, 92, 70], [4, 70, 145, 79])) },
   cables: { fan: 'fan-up', hole: [30, 43] },
   far: {
     fan: 'fan-up',
@@ -1252,9 +1277,9 @@ const focus = (w: number): PsuSpec => ({
   },
   ac: {
     fan: 'fan-up', socket: [110, 30, 142, 53], sw: [95, 30, 109, 51],
-    holes: (s) => hexes(3.9, 1.1, 1.35)(s, inRects([4, 7, 146, 27], [4, 27, 72, 82], [72, 76, 146, 82])),
-    ink: (g) => { outline(g, '#3a3c40', 0.5, [94, 56, 140, 72], 1.5); at(g, 117, 64, (c) => seasonic([-18, -4.5, 18, 4.5], SILVER)(c), Math.PI); at(g, 83, 47, (c) => label(c, 'HYBRID MODE', 0, 0, 1.4, WHITE), Math.PI); },
-    more: (k, f) => { k.box(f, [76, 30, 90, 44], 0, 0.6, k.p.plastic); k.box(f, [79, 33, 87, 41], 0.6, 1.2, k.p.black); },
+    holes: (s) => turned(hexes(4.5, 0.9, 0.555))(s, inRects([4, 7, 146, 27], [4, 27, 72, 82], [72, 76, 146, 82])),
+    ink: (g) => { line(g, '#3a3c40', 0.6, [[94, 56], [140, 56], [140, 69], [137, 72], [94, 72], [94, 56]]); at(g, 117, 64, (c) => seasonic([-18, -4.5, 18, 4.5], SILVER)(c), Math.PI); hybrid(83, 47, 92.3)(g); },
+    more: (k, f) => { k.button(f, [76, 30, 90, 44]); },
   },
   cables: { more: lip(13, 141, 4, false), screws: [[37, 37], [99, 34]],
     fan: 'fan-down',
@@ -1304,8 +1329,8 @@ const core = (w: number): PsuSpec => ({
     more: cornerScrews([22, 17], [127, 17], [22, 122], [127, 122]),
   },
   ac: {
-    fan: 'fan-down', socket: [8, 34, 38, 58], sw: [39, 34, 54, 57], oFirst: true,
-    holes: (s) => hexes(4.6, 1.2)(s, but(inRects([4, 3, 147, 83]), [5, 13, 57, 60])),
+    fan: 'fan-down', socket: [8, 34, 38, 58], flip: true, sw: [39, 34, 54, 57], oFirst: true,
+    holes: (s) => turned(hexes(3.2, 0.75))(s, but(inRects([4, 3, 147, 83]), [5, 13, 57, 60])),
     ink: (g) => { outline(g, '#3a3c40', 0.6, [8, 15, 54, 31], 2); seasonic([15, 19, 47, 27], '#4a4d52')(g); },
   },
   cables: { screws: [[36, 37], [97, 34]],
@@ -1326,6 +1351,11 @@ const core = (w: number): PsuSpec => ({
   top: acUp(150, seasonicLabel([8.9, 55, 143.5, 126], `GX-${w}`, w, (r) => seasonic(r, WHITE), (r) => coreName(r[0] + 70, (r[1] + r[3]) / 2, 66, WHITE), `CORE GX-${w}`)),
 });
 
+/** Seasonic's words by the fan button, upside down with the fan up: a rounded frame at `u`, `v` and its two marks in line at `x`. */
+const hybrid = (u: number, v: number, x: number): Draw => (g) => {
+  at(g, u, v, () => { outline(g, WHITE, 0.3, [-10.4, -1.5, 10.4, 1.5], 1.5); words(g, 'HYBRID MODE', [-9.2, -0.95, 9.2, 0.95], WHITE, '500'); }, Math.PI);
+  for (const [s, y, w] of [['ON', 38.7, 0.9], ['OFF', 32, 0]] as const) at(g, x, y, () => { label(g, s, 0, 0, 1.35, WHITE); outline(g, WHITE, 0.3, [-1.5, -4.6, 1.5, -1.6], 1.5); block(g, WHITE, [-0.9, -3.4, 0.9, -2.9]); if (w) block(g, WHITE, [-w / 2, -4, w / 2, -3.2]); }, Math.PI);
+};
 const vertexSide = (fan: FanEdge): Side => ({
   fan,
   ink: (g) => {
@@ -1367,9 +1397,9 @@ const vertex = (w: number): PsuSpec => ({
   },
   ac: {
     fan: 'fan-up', socket: [110, 29, 142, 53], sw: [94, 31, 108, 53],
-    holes: (s) => hexes(5, 1.2, 1.15)(s, but(inRects([4, 5, 146, 82]), [71, 27, 146, 55], [91, 53, 146, 74])),
-    ink: (g) => { block(g, '#5d6066', [94, 55, 141, 71], 1.5); at(g, 117, 64.5, (c) => seasonic([-19, -4, 19, 4], WHITE)(c), Math.PI); at(g, 81, 48.5, (c) => label(c, 'HYBRID MODE', 0, 0, 1.6, WHITE), Math.PI); },
-    more: (k, f) => { k.box(f, [73, 29, 89, 45], 0, 0.6, k.p.plastic); k.box(f, [76.5, 32.5, 85.5, 41.5], 0.6, 1.2, k.p.black); },
+    holes: (s) => turned(hexes(5.35, 0.9, 0.65))(s, but(inRects([4, 4, 146, 82]), [71, 27.5, 146, 50], [89, 49, 146, 74], [114.5, 74, 125.5, 83])),
+    ink: (g) => { area(g, '#17181a', [[94.5, 54], [140, 54], [140, 67], [136.5, 70.5], [94.5, 70.5]]); area(g, '#8d9095', [[95.2, 59.5], [139.3, 59.5], [139.3, 66.7], [136.2, 69.8], [95.2, 69.8]]); at(g, 117.5, 64.6, (c) => seasonic([-18, -3.9, 18, 3.9], WHITE)(c), Math.PI); at(g, 117, 56.9, (c) => words(c, 'Input Voltage: 100-240VAC', [-19, -1.1, 19, 1.1], WHITE, '500'), Math.PI); hybrid(81.2, 48.3, 91)(g); },
+    more: (k, f) => { k.button(f, [74, 30, 88.5, 44]); },
   },
   cables: { screws: [[14, 9], [139, 9], [68, 47], [13, 74], [137, 74]],
     fan: 'fan-down',
@@ -1403,14 +1433,14 @@ const honeycomb = ([a, b, c, d]: Rect): Draw => (g) => {
 };
 const mweAc = {
   fan: 'fan-up' as const, socket: [104, 30, 136, 54] as Rect, sw: [87, 31, 101, 51] as Rect,
-  holes: (s: Pt) => hexes(4.7, 1.1)(s, but(inRects([7, 13, 144, 79]), [85, 28, 139, 57])),
+  holes: (s: Pt) => hexes(3.5, 0.85)(s, but(inRects([7, 13, 144, 79]), [85, 28, 139, 57])),
   more: lip(14, 136, 10, true, 86, [22, 126]),
 };
 const mweGold = (w: number): PsuSpec => ({
   steel: '#202124',
   fan: {
     ac: 'top', at: [75, 80, 58, 7],
-    holes: (s) => hexes(4.3, 1.1)(s, but(inRects([9, 14, 141, 146]), [16, 21, 28, 33], [122, 21, 134, 33], [16, 127, 28, 139], [122, 127, 134, 139])),
+    holes: (s) => hexes(3.3, 0.6)(s, but(inRects([9, 14, 141, 146]), [16, 21, 28, 33], [122, 21, 134, 33], [16, 127, 28, 139], [122, 127, 134, 139])),
     ink: (g) => { g.strokeStyle = '#4a4c50'; g.lineWidth = 0.6; g.beginPath(); g.moveTo(6, 14); g.quadraticCurveTo(75, 9, 144, 14); g.lineTo(144, 146); g.quadraticCurveTo(75, 151, 6, 146); g.closePath(); g.stroke(); },
     more: (k, f) => { cornerScrews([22, 27], [128, 27], [22, 133], [128, 133])(k, f); k.print('badge', f, [150, 160], coolerMaster(75, 80, 30, 24, '#c9cbce', '#5b5d61'), 0.8); },
   },
@@ -1554,8 +1584,8 @@ const v850: PsuSpec = {
     more: (k, f) => { wireOct(62, 50, 14, 39, 5, 42)(k, f); k.print('badge', f, [125, 100], coolerMaster(61.5, 50.5, 31, 23, '#c9cbce', '#5b5d61'), 1.3); },
   },
   ac: {
-    fan: 'fan-down', socket: [83, 21, 115, 45], sw: [88, 11, 109, 20], oFirst: true,
-    holes: (s) => hexes(4.8, 1.2)(s, but(inRects([5, 4, 85, 58]), [80, 18, 125, 48])),
+    fan: 'fan-down', socket: [83, 21, 115, 45], flip: true, sw: [88, 11, 109, 20], oFirst: true,
+    holes: (s) => hexes(3.6, 0.9)(s, but(inRects([5, 4, 85, 58]), [80, 18, 125, 48])),
     ink: coolerMaster(99, 53, 18, 13, '#8d9096', '#212326'),
   },
   cables: { screws: [[23, 41], [119, 41]],
@@ -1775,9 +1805,9 @@ const nzxtC = (w: number): PsuSpec => ({
   },
   ac: {
     fan: 'fan-up', socket: [109, 29, 140, 52], sw: [93, 30, 107, 50],
-    holes: (s) => hexes(5.2, 1.5)(s, but(inRects([7, 13, 143, 83]), [75, 26, 143, 57])),
-    ink: (g) => at(g, 83, 53, () => label(g, 'ZERO FAN', 0, 0, 1.5, GREY), Math.PI),
-    more: (k, f) => { lip(12, 138, 9, true, 86, [20, 76, 130])(k, f); k.box(f, [77, 30, 90, 44], 0, 0.6, k.p.plastic); k.box(f, [79.5, 33, 87.5, 41], 0.6, 1.2, k.p.black); },
+    holes: (s) => turned(hexes(4.03, 1))(s, but(inRects([7, 13, 143, 83]), [75, 26, 143, 57])),
+    ink: (g) => { at(g, 83.8, 51.3, () => words(g, 'ZERO FAN', [-6.4, -0.95, 6.4, 0.95], GREY, '600'), Math.PI); for (const [t, x] of [['OFF', 80], ['ON', 88.3]] as const) { at(g, x, 45.8, () => label(g, t, 0, 0, 1.7, GREY, '600'), Math.PI); block(g, GREY, [x - 1.8, 47.4, x + 1.8, 48.1]); block(g, GREY, [x - 1, 48, x + 1, t === 'ON' ? 49.3 : 48.7]); } },
+    more: (k, f) => { lip(12, 138, 9, true, 86, [20, 76, 130])(k, f); k.button(f, [77, 29.5, 90.5, 43], true); },
   },
   cables: { screws: [[9, 51], [138, 51]],
     fan: 'fan-down',
@@ -1808,10 +1838,10 @@ const c750: PsuSpec = {
   steel: '#212225',
   fan: { ac: 'left', at: [75, 75, 66, 9], holes: (s) => hexes(9, 1.5)(s, (x, y) => inRects([7, 7, 143, 143])(x, y) && Math.hypot(Math.abs(x - 75) - 60, Math.abs(y - 75) - 60) > 9), more: cornerScrews([15, 15], [135, 15], [15, 135], [135, 135]) },
   ac: {
-    fan: 'fan-down', socket: [9, 31, 42, 58], sw: [45, 34, 60, 56],
-    holes: (s) => hexes(4.6, 1.2)(s, but(inRects([62, 7, 146, 62], [5, 62, 146, 81]), [127, 40, 145, 61])),
+    fan: 'fan-down', socket: [9, 31, 42, 58], flip: true, sw: [45, 34, 60, 56],
+    holes: (s) => hexes(3.75, 0.95)(s, but(inRects([62, 7, 146, 62], [5, 62, 146, 81]), [127, 40, 145, 61])),
     ink: (g) => label(g, 'ZERO RPM FAN', 135.5, 59.5, 1.3, GREY),
-    more: (k, f) => { k.box(f, [129, 42, 142, 57], 0, 0.6, k.p.plastic); k.box(f, [131, 45, 140, 54], 0.6, 1.2, k.p.black); },
+    more: (k, f) => { k.button(f, [129, 42.5, 142, 56.5]); },
   },
   cables: { screws: [[7, 50]],
     fan: 'fan-down',
@@ -1905,8 +1935,8 @@ const gls: PsuSpec = {
     },
   },
   ac: {
-    fan: 'fan-up', socket: [115, 28, 138, 58], sw: [100, 29, 112, 49],
-    holes: (s) => hexes(4.7, 1.3)(s, but(inRects([5, 14, 146, 83]), [88, 26, 142, 61])),
+    fan: 'fan-up', socket: [115, 28, 138, 58], flip: true, sw: [100, 29, 112, 49],
+    holes: (s) => turned(hexes(3.6, 0.9))(s, but(inRects([5, 14, 146, 83]), [88, 26, 142, 61])),
     ink: uprightWord('msi', 93, 30, 50, 5, WHITE, -1, 'italic 900'),
     more: lip(12, 138, 9, true, 86, [20, 75, 130]),
   },
@@ -1941,7 +1971,7 @@ const bronze: PsuSpec = {
       for (const [x, y] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as Pt[]) { k.wire(f, [83 + x * 3, 70 + y * 3], [83 + x * 52.5, 70 + y * 52.5], 1.6, -0.8, m); k.screwHead(f, 83 + x * 52.5, 70 + y * 52.5, 4); }
     },
   },
-  ac: { fan: 'fan-up', socket: [104, 31, 132, 54], ears: 'h', sw: [108, 55.5, 128, 68], oFirst: true, holes: (s) => hexes(5, 1.3)(s, but(inRects([5, 6, 145, 79]), [92, 28, 146, 58], [104, 54, 132, 71])) },
+  ac: { fan: 'fan-up', socket: [104, 31, 132, 54], ears: 'h', sw: [108, 55.5, 128, 68], oFirst: true, holes: (s) => hexes(3.6, 0.8)(s, but(inRects([5, 6, 145, 79]), [92, 28, 146, 58], [104, 54, 132, 71])) },
   cables: { fan: 'fan-up', hole: [18, 42] },
   near: {
     fan: 'fan-down',
@@ -1993,7 +2023,7 @@ const sp = (w: number): PsuSpec => ({
       shellScrews([6, 4.5], [94, 4.5], [6, 116], [94, 116])(k, f);
     },
   },
-  ac: { fan: 'fan-up', socket: [74, 18, 105, 42], sw: [50, 19, 71, 28], holes: (s) => hexes(5, 1.3)(s, but(inRects([4, 5, 121, 60]), [47, 16, 108, 31], [71, 16, 108, 45])) },
+  ac: { fan: 'fan-up', socket: [74, 18, 105, 42], sw: [50, 19, 71, 28], holes: (s) => turned(hexes(3.75, 0.95))(s, but(inRects([4, 5, 121, 60]), [47, 16, 108, 31], [71, 16, 108, 45])) },
   cables: { screws: [[117, 26], [9.5, 40], [117, 40]],
     fan: 'fan-up',
     rows: [six([25, 36], 't', [24, 12, 52], [6, 53, 67], [6, 68, 82], [6, 83, 97]), six([43, 54], 't', [10, 12, 35], [8, 37, 55.5], [8, 56, 74], [8, 75, 93], [8, 94, 112])],
@@ -2103,12 +2133,12 @@ const shiftLabel = (w: number): Draw => (g) => {
 const shift = (w: number): PsuSpec => ({
   fan: {
     ac: 'left', at: [80, 75, 67, 7],
-    holes: (s) => Y_RME(s, inCut([10, 7, 150, 143], 15)),
+    holes: (s) => Y_LEFT(s, inCut([10, 7, 150, 143], 15)),
     more: cornerScrews([12, 11], [148, 11], [12, 139], [148, 139]),
   },
   ac: {
-    fan: 'fan-up', socket: [108, 31, 139, 54], ears: 'h', sw: [114, 58, 132, 72],
-    holes: (s) => Y_SMALL(s, but(inRects([3, 11, 147, 26], [3, 26, 80, 82], [80, 48, 105, 82]), [82, 26, 104, 46])),
+    fan: 'fan-up', socket: [108, 31, 139, 54], sw: [114, 58, 132, 72],
+    holes: (s) => Y_AC(s, but(inRects([3, 11, 147, 26], [3, 26, 80, 82], [80, 48, 105, 82]), [82, 26, 104, 46])),
     ink: (g) => {
       line(g, '#0c0d0e', 0.5, [[9, 0], [9, 7], [11, 9.5], [137, 9.5], [139, 7], [139, 0]]);
       uprightWord(`// RM${w}x`, 109.3, 58, 74, 2.2, WHITE, 1, '500')(g);
@@ -2116,7 +2146,8 @@ const shift = (w: number): PsuSpec => ({
       at(g, 140.5, 65, corsair(9, WHITE), Math.PI / 2);
     },
     more: (k, f) => {
-      k.disc(f, 93, 35.5, 9, 0, 1.4, k.p.plastic, 8.4);
+      for (const [size, d0, d1] of [[9, 0, 1.1], [8, 1.1, 1.45]] as const) k.plate(f, softKnob(93, 35.5, size), d0, d1, k.p.plastic);
+      shellScrews([103, 42.5], [144, 42.5])(k, f);
       k.screwHead(f, 129, 5, 2.4);
     },
   },
@@ -2229,13 +2260,13 @@ const shiftCrystal = (w: number): PsuSpec => {
     clear: 1,
     fan: {
       ac: 'top', at: [75, 100, 64, 7, '#e4e6ea', 21],
-      holes: (s) => Y_RME(s, but(inCut([11, 31, 139, 171], 12), [8, 32, 17, 42], [133, 32, 142, 42], [8, 158, 17, 168], [133, 158, 142, 168])),
+      holes: (s) => Y_CRYSTAL(s, but(inCut([11, 31, 139, 171], 12), [8, 32, 17, 42], [133, 32, 142, 42], [8, 158, 17, 168], [133, 158, 142, 168])),
       ink: (g) => {
         corsairWord([61, 189.2, 92, 192.8])(g);
         // The pattern runs on past the holes, only pressed in.
         g.save();
         g.globalAlpha = 0.45;
-        Y_RME([150, 200], inRects([18, 14, 132, 28], [18, 174, 132, 186]))(g);
+        Y_CRYSTAL([150, 200], inRects([18, 14, 132, 28], [18, 174, 132, 186]))(g);
         g.restore();
       },
       more: cornerScrews([12, 37], [138, 37], [12, 163], [138, 163]),
@@ -2901,8 +2932,8 @@ export function measuredPsu(look: MeasuredPsuId, c: { len: number; h: number; w:
 
   // ----- AC end -----
   const ac = F.ac(s.ac.fan);
-  k.holed('ac', ac, end, all(s.ac.holes(end), (g) => area(g, '#000', acOpening(s.ac.socket))));
-  k.acSocket(ac, s.ac.socket, s.ac.ears);
+  k.holed('ac', ac, end, all(s.ac.holes(end), (g) => area(g, '#000', acOpening(s.ac.socket, s.ac.flip))));
+  k.acSocket(ac, s.ac.socket, s.ac.ears, s.ac.flip);
   // The fan is out of the light behind the lowest rows of holes.
   const g0 = 1 + k.cut;
   const low: Rect = s.ac.fan === 'fan-up' ? [g0, 1, w - g0, 32] : [g0, h - 32, w - g0, h - 1];

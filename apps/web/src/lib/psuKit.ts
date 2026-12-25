@@ -170,12 +170,12 @@ export const squares = (p: number, s: number, rad = 0.4, x0 = 0, y0 = 0): Holes 
 /** Round-ended slots `l` x `t` in rows `q` apart, every other row shifted by half. */
 export const slots = (l: number, t: number, p: number, q: number): Holes => (size, inside) => (g) =>
   staggered(size, p, q, inside, (x, y) => block(g, '#000', [x - l / 2, y - t / 2, x + l / 2, y + t / 2], t / 2));
-/** Corsair's three-armed holes, standing like a Y in columns `p` apart, each foot nested between the arms of the one `q` below. */
-export const ys = (p: number, q: number, t: number): Holes => ([w, h], inside) => (g) => {
+/** Corsair's three-armed holes, standing like a Y (`way` -1: on its head) in columns `p` apart, each foot nested between the arms of the one `q` below. */
+export const ys = (p: number, q: number, t: number, way: 1 | -1 = 1, reach = 0.36): Holes => ([w, h], inside) => (g) => {
   g.strokeStyle = '#000';
   g.lineWidth = t;
   g.lineCap = 'round';
-  const arm = q * 0.36;
+  const arm = q * reach;
   for (let i = 0, x = p / 2; x < w; i++, x += p)
     for (let y = i % 2 ? q : q / 2; y < h; y += q) {
       if (!inside(x, y)) continue;
@@ -183,7 +183,7 @@ export const ys = (p: number, q: number, t: number): Holes => ([w, h], inside) =
         const a = (k * Math.PI * 2) / 3;
         g.beginPath();
         g.moveTo(x, y);
-        g.lineTo(x + arm * Math.sin(a), y + arm * Math.cos(a));
+        g.lineTo(x + arm * Math.sin(a), y + way * arm * Math.cos(a));
         g.stroke();
       }
     }
@@ -199,6 +199,12 @@ export const triangles = (p: number, bar: number): Holes => ([w, h], inside) => 
       if (inside(x, yc)) area(g, '#000', [0, 1, 2].map((n): Pt => [x + r * Math.sin((n * 2 * Math.PI) / 3), yc - up * r * Math.cos((n * 2 * Math.PI) / 3)]));
     }
 };
+
+/** Lying diamonds split by an upright bar, `p` apart in rows `q` apart, every other row shifted by half: MSI's MEG. */
+export const splitDiamonds = (p: number, q: number, w: number, bar: number): Holes => (size, inside) => (g) =>
+  staggered(size, p, q, () => true, (x, y) => {
+    for (const s of [-1, 1]) if (inside(x + s * w * 0.3, y)) area(g, '#000', [[x + (s * bar) / 2, y - q * 0.52], [x + (s * w) / 2, y], [x + (s * bar) / 2, y + q * 0.52]]);
+  });
 
 // ----- the unit -----
 
@@ -555,11 +561,13 @@ export class PsuKit extends CaseKit {
 
   /**
    * The AC socket: its moulded surround `r` (on a flange with a screw at either end, along or across, when it is screwed
-   * in), a sunk opening and three blades. The opening is where the end's sheet must be left open: `acOpening`.
+   * in), a sunk opening and three blades; `flip` where the earth blade and the two cut corners are at the bottom, or at the
+   * right of an upright one. The opening is where the end's sheet must be left open: `acOpening`.
    */
-  acSocket(f: THREE.Matrix4, r: Rect, ears?: 'h' | 'v') {
+  acSocket(f: THREE.Matrix4, r: Rect, ears?: 'h' | 'v', flip = false) {
     const [a, b, c, e] = r;
-    const o = acOpening(r);
+    const o = acOpening(r, flip);
+    const way = flip ? -1 : 1;
     const upright = e - b > c - a;
     const [u, v] = [(a + c) / 2, (b + e) / 2];
     if (ears) {
@@ -580,10 +588,21 @@ export class PsuKit extends CaseKit {
     // Its own walls, so the coils beside it don't show through the opening.
     this.sunk(f, [a + 2, b + 2, c - 2, e - 2], -10, 0, this.p.black, [{ pts: o }], 1.5);
     for (const [du, dv] of [[-7, 2], [7, 2], [0, -3]] as Pt[]) {
-      const [x0, y0] = upright ? [u + dv, v + du] : [u + du, v + dv];
+      const [x0, y0] = upright ? [u + way * dv, v + du] : [u + du, v + way * dv];
       const [hx, hy] = upright ? [2, 0.8] : [0.8, 2];
       this.box(f, [x0 - hx, y0 - hy, x0 + hx, y0 + hy], -10, -2.4, this.p.pin);
     }
+  }
+  /** A square push button sunk in a sloping frame; `dished` where its middle is pressed in. */
+  button(f: THREE.Matrix4, r: Rect, dished = false) {
+    const [a, b, c, e] = r;
+    const i = Math.min(c - a, e - b) * 0.17;
+    const [x0, y0, x1, y1] = [a + i, b + i, c - i, e - i];
+    this.bezel(f, cutRect(r, 0.4), i * 0.75, 1.2, this.p.moulded, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
+    this.flat(f, [x0, y0, x1, y1], 0.06, this.p.well);
+    const face: Rect = [x0 + 0.35, y0 + 0.35, x1 - 0.35, y1 - 0.35];
+    this.box(f, face, 0.1, 0.8, this.p.moulded);
+    if (dished) this.disc(f, (a + c) / 2, (b + e) / 2, (face[2] - face[0]) * 0.36, 0.8, 0.95, this.p.moulded, (face[2] - face[0]) * 0.3);
   }
   /** A rocker switch in its frame, the I end pressed in; `first` where the O is at its top or left end. */
   rocker(f: THREE.Matrix4, r: Rect, m: THREE.Material = this.p.black, first = false) {
@@ -709,11 +728,12 @@ export class PsuKit extends CaseKit {
   }
 }
 
-/** The opening of an AC socket with surround `r`: a rectangle with two corners cut, as on every C14 inlet. */
-export function acOpening([a, b, c, e]: Rect): Pt[] {
+/** The opening of an AC socket with surround `r`: a rectangle with two corners cut, as on every C14 inlet; `flip` turns it half round. */
+export function acOpening([a, b, c, e]: Rect, flip = false): Pt[] {
   const i = 3;
   const [x0, y0, x1, y1] = [a + i, b + i, c - i, e - i];
-  return e - b > c - a ? [[x0 + 4, y0], [x1, y0], [x1, y1], [x0 + 4, y1], [x0, y1 - 5], [x0, y0 + 5]] : [[x0 + 5, y0], [x1 - 5, y0], [x1, y0 + 4], [x1, y1], [x0, y1], [x0, y0 + 4]];
+  const pts: Pt[] = e - b > c - a ? [[x0 + 4, y0], [x1, y0], [x1, y1], [x0 + 4, y1], [x0, y1 - 5], [x0, y0 + 5]] : [[x0 + 5, y0], [x1 - 5, y0], [x1, y0 + 4], [x1, y1], [x0, y1], [x0, y0 + 4]];
+  return flip ? pts.map(([x, y]): Pt => [a + c - x, b + e - y]) : pts;
 }
 
 /** What a panel must leave open for a socket: a hair inside its outline, so the socket's rim covers the cut. */

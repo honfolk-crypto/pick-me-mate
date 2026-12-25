@@ -16,6 +16,7 @@ the fan behind it, the AC end, the cable sockets where they sit, and the print o
 - `psuLabels.ts` has the specification labels, by maker.
 - `psuInside.ts` has what shows through the grilles: the filter's coils and capacitors, heatsinks and transformer.
 
+Hole spacing was measured from square-on review photos, so copy the numbers from a photo, not from a neighbour.
 The holes are painted at 7 pixels a mm and cut out of the sheet by the picture, so the fan shows through them. The same holes
 are drawn three more times within the next millimetre, which gives the sheet its thickness. The casing's edges are folded
 over (1 mm), its paint has a fine grain, and each cable socket is a block of wells 6.5 mm deep with a pin in each. The photos
