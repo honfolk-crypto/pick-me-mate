@@ -128,7 +128,6 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-thermaltake-view-600-tg': { c: ['Black', 'Snow', 'Future Dusk', 'Butter Caramel', 'Mint Strawberry', 'Transformative Teal'] },
   'case-msi-mpg-velox-300r-airflow-pz': { c: ['Black', 'White'] },
   'case-msi-mag-forge-320r-airflow': { c: ['Black', 'White'] },
-  'case-cooler-master-masterframe-600': { c: ['Black', 'Silver'] },
   'case-cooler-master-masterframe-600-mesh-argb': { c: ['Black', 'Silver'] },
   'case-cooler-master-td300-mesh': { c: ['Black', 'White'] },
   'case-cooler-master-nr200p-v2': { c: ['Black', 'White'] },
