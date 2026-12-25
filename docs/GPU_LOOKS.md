@@ -89,11 +89,16 @@ is drawn from its own photo (`from`). The photos are the "The Card" pages of Tec
 product pages (PNY, Sapphire Pure, ASUS Dual, XFX, Gigabyte, MSI Shadow). We only looked at them: none is stored here, and
 nothing is copied from another site's 3D models.
 
-The plates of the ASUS Dual RTX 5050, ASUS Prime RTX 5070 and PNY's two fan cards are drawn from their own photos, and
-ZOTAC's pictures confirm that the Twin Edge has the AMP's plate in dark grey. One is still a guess: PNY's single fan card
-uses the two fan card's plate, because no photo of its back was found.
+ASUS and PNY sell one name with different coolers from chip to chip, so their backs, plug places and top edges are drawn
+chip by chip from the makers' own pages (`chips`, and `gap` by chip). A chip without its own entry uses the line's general
+one. PNY's single fan card has its own back from PNY's pictures. The Gigabyte Gaming RTX 5070 Ti and 5090 follow the 5080.
 
-The Nitro+ RX 9070 is drawn with the clip-on cover it ships with, which hides the power plug.
+Sapphire's site (its pictures too) and TechPowerUp ask automated tools to stay away, so don't fetch from them: for
+Sapphire use HWCooling, OC3D, Club386 and LanOC.
+
+The Nitro+ RX 9070 is drawn with the clip-on cover it ships with, which hides the power plug. Its cable
+leaves the edge that faces the motherboard, near the far end, and goes straight back to the tray (HWCooling's photos), so it
+can't be seen past the card and no cable is drawn.
 
 The top edges were drawn from photos taken at an angle (OC3D: Astral, Suprim, Nitro+ RX 9070 XT, AORUS Master RTX 5080,
 and MSI's stand at CES 2025; ThinkComputers: Gaming Trio RTX 5070 Ti), so the names and the open part over the fins are placed to within
@@ -106,6 +111,15 @@ slots, and none on the Founders Edition.
 ## Far ends
 
 The end that faces the front glass is in `gpuEnds.ts`, one entry per line, read off reviewers' end-on photos (mostly HWCooling). PNY's three fan cards, XFX, Steel Legend and Challenger stop short there and show the heatsink. Lines without a clear photo of the end (Nitro+ 7000, AORUS Master, Taichi, PNY's slim cards, Gigabyte low profile) stay plain rather than guessed.
+
+## The power cable in a build
+
+`powerCables()` in `scene3d.ts` brings the card's cable up from below, as builders route it: out of the case's own opening
+nearest the socket (the tray, or the power supply's cover, as recorded in `CaseKit.cableHoles` while the case is drawn), under
+the card and up past its edge to the socket. Openings behind the board, too small for the cable, meant for a fan or along the
+glass don't count. Where none is clear a hole is drawn beside or below the board, or in the cover. Only when nothing below is
+clear (fans in every place, glass close to the card, an upright card) does it come from above the card, and with no way at all
+it is left out.
 
 ## Under the fins
 
