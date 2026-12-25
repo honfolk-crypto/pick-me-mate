@@ -93,7 +93,7 @@ const kept = (img: HTMLImageElement, k: 'lit' | 'face' | 'under' | 'quiet', make
 };
 
 /** What a piece of the board wears: the photo, the photo without its tall parts, the painted underside, the rear ports' picture, the light, or a plain "colour:metalness:roughness". */
-type Skin = 'photo' | 'face' | 'under' | 'rear' | 'lit' | `#${string}`;
+type Skin = 'photo' | 'plastic' | 'face' | 'under' | 'rear' | 'lit' | `#${string}`;
 type Rows = [x0: number, x1: number, y0: number, y1: number][];
 type Tall = { x0: number; x1: number; y0: number; y1: number; z: number };
 interface Shapes {
@@ -162,9 +162,11 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
     const img = c.photo;
     // Part metal: black parts then keep their black in the studio's light, and bare metal shines in its own colour.
     if (m === 'photo') return reg.mat({ ...relief(picture(plain()), depth), metalness: 0.45, roughness: 0.46 });
+    // Matt, or a black slot turns grey in the light from the side.
+    if (m === 'plastic') return reg.mat({ ...relief(picture(plain()), 0.8), metalness: 0, roughness: 0.85 });
     if (m === 'face') return reg.mat({ ...relief(picture(kept(img!, 'face', () => boardFace(plain(), L, c.w, c.h))), 0.5), metalness: 0.3, roughness: 0.55 });
     if (m === 'under') return reg.mat({ map: picture(kept(img!, 'under', () => underside(L, c.w, c.h, c.holes ?? []))), metalness: 0.1, roughness: 0.55 });
-    if (m === 'rear') return reg.mat({ map: picture(c.rear!), alphaTest: 0.5, metalness: 0.25, roughness: 0.5 });
+    if (m === 'rear') return reg.mat({ map: picture(c.rear!), alphaTest: 0.5, metalness: 0, roughness: 0.9 });
     if (m === 'lit') {
       const lit = reg.light() as THREE.MeshStandardMaterial;
       if (img) {
@@ -245,11 +247,12 @@ function shape(c: TracedInput): Shapes {
     return g;
   };
   /** Split a shape into what a camera above it sees, which wears the photo, and its sides in their own colour. */
-  const dress = (g0: THREE.BufferGeometry, col: string, solo: boolean, rows?: Rows, sides = mat(col, 0.35, 0.5)) => {
+  const dress = (g0: THREE.BufferGeometry, col: string, solo: boolean, rows?: Rows, matt = false) => {
     const g = g0.index ? g0.toNonIndexed() : g0;
     if (g !== g0) g0.dispose();
     const pos = g.attributes.position!.array;
     const nor = g.attributes.normal!.array;
+    const plastic = matt && new THREE.Color(col).getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace).l < 0.3;
     const part = { top: { p: [] as number[], n: [] as number[] }, side: { p: [] as number[], n: [] as number[] } };
     for (let i = 0; i < pos.length; i += 9) {
       const nz = nor[i + 2]!;
@@ -258,7 +261,7 @@ function shape(c: TracedInput): Shapes {
       for (let j = i; j < i + 9; j++) (t.p.push(pos[j]!), t.n.push(nor[j]!));
     }
     g.dispose();
-    for (const [t, m] of [[part.top, skin(col)], [part.side, sides]] as const) {
+    for (const [t, m] of [[part.top, plastic && c.photo ? 'plastic' : skin(col)], [part.side, plastic ? mat(col, 0, 0.85) : mat(col, 0.35, 0.5)]] as const) {
       if (!t.p.length) continue;
       const q = new THREE.BufferGeometry();
       q.setAttribute('position', new THREE.Float32BufferAttribute(t.p, 3));
@@ -269,7 +272,7 @@ function shape(c: TracedInput): Shapes {
     }
   };
   /** An upright shape from an outline, z0 to z1, with its top edge taken off. */
-  const block = (p: Pt[], z0: number, z1: number, col: string, solo = z1 > 8, edge = 0.7, sides?: Skin) => {
+  const block = (p: Pt[], z0: number, z1: number, col: string, solo = z1 > 8, edge = 0.7, matt = false) => {
     const q = bbox(p);
     const bev = Math.min(edge, (z1 - z0) * 0.3, Math.min(q.x1 - q.x0, q.y1 - q.y0) * 0.12);
     const shape = new THREE.Shape(p.map(([x, y]) => new THREE.Vector2(x, -y)));
@@ -279,13 +282,13 @@ function shape(c: TracedInput): Shapes {
     for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.max(0, pos.getZ(i)) + z0);
     const rows = solo ? rowsOf(p) : undefined;
     if (z1 > 8) for (const [x0, x1, y0, y1] of rows ?? rowsOf(p)) tall.push({ x0, x1, y0, y1, z: z1 });
-    dress(g, col, solo, rows, sides);
+    dress(g, col, solo, rows, matt);
   };
   const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, col: string, own?: Skin) => {
     const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
     g.translate((x0 + x1) / 2, -(y0 + y1) / 2, (z0 + z1) / 2);
     if (z1 > 8) tall.push({ x0, x1, y0, y1, z: z1 });
-    if (!own) dress(g, col, z1 > 8);
+    if (!own) dress(g, col, z1 > 8, undefined, true);
     else if (z1 > 8) mesh(g, own);
     else put(own, g);
   };
@@ -419,7 +422,7 @@ function shape(c: TracedInput): Shapes {
       const side = new THREE.Shape([[near, 0], [near, 8], [near + (far - near) * 0.45, 8], [far, 5], [far, 0]].map(([u, v]) => new THREE.Vector2(u, v)));
       const g = new THREE.ExtrudeGeometry(side, { depth: 5.8, bevelEnabled: false });
       g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0))).translate(x + 2.9, 0, 0);
-      dress(g, L.dimmC, false);
+      dress(g, L.dimmC, false, undefined, true);
     }
   }
   // Card slots likewise, with the bar that keys the card a little way in.
@@ -431,7 +434,7 @@ function shape(c: TracedInput): Shapes {
     const key = s.x + 14;
     const wall = upright(rect(s.x, x1, s.y - r, s.y + r), 0, 11, [rect(s.x + 1.6, key, s.y - 1, s.y + 1), rect(key + 1.8, x1 - 1.6, s.y - 1, s.y + 1)]);
     tall.push({ x0: at[0], x1: at[1], y0: at[2], y1: at[3], z: 11 });
-    dress(wall, col, true, [at]);
+    dress(wall, col, true, [at], true);
     put(HOLLOW, slab(s.x + 1, x1 - 1, s.y - 1.2, s.y + 1.2, 0, 4));
     // The clip that holds a graphics card: a neck, and the paddle you press, split down its middle.
     const pad = x1 + 11;
@@ -441,7 +444,7 @@ function shape(c: TracedInput): Shapes {
       const foot = paddle[0]![0];
       box(x1 + 0.3, x1 + foot, s.y - 2.8, s.y + 2.8, 0, 6, col);
       const side = (k: number) => paddle.map(([u, v]): Pt => [x1 + u, Math.min(h, s.y + v * k)]);
-      block([...side(-1), ...side(1).reverse(), [x1 + foot, s.y + 1], [x1 + 13.6, s.y + 1], [x1 + 13.6, s.y - 1], [x1 + foot, s.y - 1]], 0, 8, col, false, 0.7, mat(col, 0, 0.9));
+      block([...side(-1), ...side(1).reverse(), [x1 + foot, s.y + 1], [x1 + 13.6, s.y + 1], [x1 + 13.6, s.y - 1], [x1 + foot, s.y - 1]], 0, 8, col, false, 0.7, true);
     }
   }
 

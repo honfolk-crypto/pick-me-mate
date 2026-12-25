@@ -30,6 +30,9 @@ KIND = {'io': 'io', 'vrmTop': 'vrm', 'vrmSide': 'vrm', 'm2': 'm2', 'chipset': 'c
 # Heights off the board (mm) of plugs and headers, by what the research calls them; 7 for anything else.
 HEADER_Z = [('usb3', 9), ('usbc', 6.5), ('hdmi', 5.5), ('pcie-8pin', 12.6), ('qcode', 3), ('debug', 1), ('button', 5), ('chip', 1.5)]
 
+# The sleeve of the audio capacitors: the photo shows only their silver tops.
+GOLD = '#b08a3c'
+
 # Nothing stands taller than the opening for the rear I/O.
 TOP = 43.8
 
@@ -250,6 +253,7 @@ def compact(d, w, h, img):
         boxes.append([x - 4.6, y - 4.6, 9.2, 9.2, 6])
     # Behind a cover, by more than e.
     under = lambda x, y, e=0: any(cv2.pointPolygonTest(np.float32(c['p']), (float(x), float(y)), True) > e for c in covers)
+    gold = [q[:2] for q in d.get('goldCaps') or []]
     rounds = [[x, y, *(r or [3.2]), 7.6] for x, y, *r in (d.get('caps') or []) + (d.get('goldCaps') or [])]
     if d.get('battery') and not under(*d['battery']):
         rounds.append([*d['battery'], 10, 4.6])
@@ -263,7 +267,7 @@ def compact(d, w, h, img):
         'dimmC': colour(min(d['dimm']), d['dimmY'][0] + 9, max(d['dimm']), d['dimmY'][1] - 9, 4),
         'slots': [{'y': r1(s['y']), 'x': r1(s['x0']), 's': connector(s), **({} if s.get('clip', True) else {'open': 1}), **({'a': 1} if s.get('armour') else {'c': colour(s['x0'] + 2, s['y'] - 3, s['x0'] + 22, s['y'] + 3, 11)})} for s in d['slots']],
         'boxes': [[*(r1(v) for v in b), colour(b[0] + 0.8, b[1] + 0.8, b[0] + b[2] - 0.8, b[1] + b[3] - 0.8, b[4])] for b in boxes if 1 - b[2] < b[0] < w - 1 and 1 - b[3] < b[1] < h - 1 and min(b[2:4]) > 0.5],
-        'rounds': [[*(r1(v) for v in b), colour(b[0] - 2, b[1] - 2, b[0] + 2, b[1] + 2, b[3], 0.9)] for b in rounds if not under(b[0], b[1], 1.5)],
+        'rounds': [[*(r1(v) for v in b), GOLD if b[:2] in gold else colour(b[0] - 2, b[1] - 2, b[0] + 2, b[1] + 2, b[3], 0.9)] for b in rounds if not under(b[0], b[1], 1.5)],
     }
     if margin(d) != 8:
         out['m'] = margin(d)

@@ -17,7 +17,7 @@ export type Bit = [colour: `#${string}`, g: Geo];
 export const STEEL = '#b4b8be:0.85:0.32' as const;
 export const GOLD = '#c9a04a:0.9:0.32' as const;
 export const HOLLOW = '#08080a:0:0.9' as const;
-const PLASTIC = ':0.4:0.52';
+const PLASTIC = ':0:0.85';
 
 export const slab = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Geo =>
   new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, -(y0 + y1) / 2, (z0 + z1) / 2);
