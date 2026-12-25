@@ -24,7 +24,10 @@ export const RETAILERS: { name: string; website: string | null }[] = [
   { name: 'Technology Centre', website: null },
 ];
 
-/** Insert or update the parts catalogue, retailers and the prices in prices.csv. Safe to run repeatedly. */
+/**
+ * Insert or update the parts catalogue, retailers and the prices in prices.csv. Safe to run repeatedly.
+ * A part keeps its saved picture when the catalogue has none, except the old Wikimedia ones (/parts/commons/), which are gone.
+ */
 export async function seedDatabase(db: Db) {
   const parts = readJson<Part[]>('parts.json');
   const prices = readPriceCsv();
@@ -37,7 +40,7 @@ export async function seedDatabase(db: Db) {
          values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
          on conflict (slug) do update set name = excluded.name, brand = excluded.brand, type = excluded.type,
            mpn = coalesce(excluded.mpn, parts.mpn), specs = excluded.specs, sample_price_cents = excluded.sample_price_cents,
-           image = coalesce(excluded.image, parts.image), maker_url = coalesce(excluded.maker_url, parts.maker_url)`,
+           image = coalesce(excluded.image, case when parts.image like '/parts/commons/%' then null else parts.image end), maker_url = coalesce(excluded.maker_url, parts.maker_url)`,
         [p.category, p.slug, p.name, p.brand, p.type, p.mpn ?? null, JSON.stringify(p.specs), p.samplePriceCents, p.image ?? null, p.makerUrl ?? null],
       );
     }
