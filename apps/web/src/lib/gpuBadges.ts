@@ -273,6 +273,35 @@ const grooved = (dark: string, light: string, ring: string): Draw => (g, ink) =>
   for (let i = 0; i < 9; i++) circle(g, ring, 0.02, 0.18 + i * 0.09);
 };
 const silver = spun('#74787e', '#cdd0d4');
+/** The Eagle's silver discs: EAGLE on a dark band over fine rings and dots, GIGABYTE in black inside two dial rings. */
+const eagleDisc: Draw = (g, ink) => {
+  spun('#74776f', '#b9bcb4')(g, ink);
+  for (let i = 0; i < 12; i++) circle(g, '#5b5e59', 0.02, 0.14 + i * 0.07);
+  g.fillStyle = '#34363a';
+  for (let r = 0.21; r < 0.93; r += 0.09) {
+    const n = Math.round(r * 40);
+    // The dots cover all but the right hand side, where the rings show alone.
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      if (Math.cos(a) > 0.55) continue;
+      g.beginPath();
+      g.arc(Math.cos(a) * r, Math.sin(a) * r, 0.026, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  circle(g, '#d0d2cc', 0.02, 0.66);
+  g.fillStyle = '#26282a';
+  g.fillRect(-0.98, -0.2, 1.96, 0.4);
+  circle(g, '#3a3c3e', 0.07, 0.96);
+  word('EAGLE', 1.6, 0, '700')(g, ink);
+};
+const eagleMaker: Draw = (g, ink) => {
+  spun('#7b7e80', '#b4b7b9')(g, ink);
+  circle(g, '#a9b0b8', 0.12, 0.83);
+  circle(g, '#cfd2d4', 0.02, 0.6);
+  circle(g, '#3a3c3e', 0.07, 0.96);
+  word('GIGABYTE', 1.72, 0, '900')(g, ink);
+};
 const shift = (x: number, d: Draw): Draw => (g, ink) => {
   g.save();
   g.translate(x, 0);
@@ -397,7 +426,7 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'sapphire-nitro-79': [plainHub, { draw: all(silver, fox), ink: '#565b66' }, plainHub],
   'gb-windforce': [gigabyte],
   'gb-low': [{ draw: word('GIGABYTE', 1.7, 0, '900'), ink: PALE, disc: '#434448' }],
-  'gb-eagle': [{ draw: all(grooved('#3f4346', '#7d8286', '#6a6e72'), word('EAGLE', 1.45, 0, '700')), ink: '#4fd0f0', keep: 1 }, { draw: all(grooved('#3f4346', '#7d8286', '#6a6e72'), word('GIGABYTE', 1.55, 0, '900')), ink: '#e6e8ea', keep: 1 }],
+  'gb-eagle': [{ draw: eagleDisc, ink: '#4fc4e4', keep: 1 }, { draw: eagleMaker, ink: '#141517', keep: 1 }],
   'gb-gaming': [{ draw: word('GIGABYTE', 1.6, 0, '900'), ink: '#ffffff', disc: '#46525f' }, { draw: gigabyteG, ink: '#ffffff', disc: '#46525f' }],
   aorus: [
     { draw: master(word('AORUS', 1.45, 0, 'italic 900'), false), ink: '#c9c4ba', disc: '#101114' },
