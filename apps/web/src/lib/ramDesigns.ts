@@ -345,6 +345,11 @@ const kingstonSticker = (p: Pen, x: number, y: number, w: number) => p.group(x, 
   p.word('CA', ...at(62, 14), 30 * k, '#1a1b1e', { weight: 800 });
   p.word('CE', ...at(120, 0), 58 * k, '#1a1b1e', { weight: 500 });
 });
+/** Ripjaws V: slots under each wing's edge and round the name, both sides alike. */
+const ripjawsV = (p: Pen) => {
+  p.line('rgba(0,0,0,0.9)', 7, [[950, 124], [1094, 120]], [[2726 - 950, 124], [2726 - 1094, 120]], [[1168, 116], [1198, 180], [1528, 180], [1558, 116]]);
+  p.line('rgba(255,255,255,0.16)', 1.5, [[966, 129.5], [1096, 125.5]], [[2726 - 966, 129.5], [2726 - 1096, 125.5]], [[1200, 185.5], [1526, 185.5]]);
+};
 /** Small print nobody could read at this size: strokes the height and spacing of letters, broken into words. */
 const smallPrint = (p: Pen, x0: number, x1: number, ys: number[], h: number, col: string) => {
   // Strokes of a few plain letters in shuffled order, as shares of a letter's width and height.
@@ -451,16 +456,32 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
   'ripjaws-v': () => ({
     frame: [940, 1786, 305, 49],
     ddr4: true,
-    body: [[943, 104], [1072, 68], [1086, 90], [1140, 72], [1150, 50], [1208, 50], [1216, 68], [1508, 68], [1518, 50], [1576, 50], [1588, 72], [1640, 90], [1654, 68], [1783, 104], [1783, 236], [1610, 240], [1570, 262], [1158, 262], [1116, 240], [943, 236]],
+    body: mirrored([[1160, 262], [1152, 246], [968, 231], [964, 226], [964, 126], [946, 122], [946, 100], [1075, 70], [1079, 88], [1087, 88], [1087, 66], [1140, 51], [1149, 72], [1154, 50], [1210, 50], [1224, 67]], 2726),
     raised: [
-      { pts: [[952, 142], [1100, 138], [1138, 232], [960, 230]], up: 0.6, slope: 0.7 },
-      { pts: [[1774, 142], [1626, 138], [1588, 232], [1766, 230]], up: 0.6, slope: 0.7 },
-      { pts: [[1090, 92], [1140, 74], [1202, 190], [1524, 190], [1586, 74], [1636, 92], [1572, 254], [1156, 254]], up: 0.9, slope: 0.6 },
-      { pts: [[1172, 78], [1554, 78], [1522, 146], [1204, 146]], up: 0.5, col: '#0a0a0c', finish: 'gloss' },
+      { pts: [[1090, 76], [1636, 76], [1564, 258], [1162, 258]], up: 0.7, slope: 0.25 },
+      { pts: [[1172, 78], [1554, 78], [1522, 146], [1204, 146]], up: 0.8, col: '#0a0a0c', finish: 'gloss', slope: 0.1, back: { col: '#eceded', finish: 'satin' } },
     ],
+    top: (p) => p.tech('G.SKILL', 1363, 3.5, 76, '#e4e6e9', { ...GSKILL, h: 13 }),
+    back: (p) => {
+      ripjawsV(p);
+      const ink = '#1a1b1e';
+      p.group(1363, () => {
+        smallPrint(p, 1254, 1392, [88], 9, ink);
+        smallPrint(p, 1420, 1540, [88], 6, ink);
+        smallPrint(p, 1194, 1250, [103], 8, ink);
+        code(p, 1258, 95, 1450, 108, ink);
+        smallPrint(p, 1200, 1465, [117], 8, ink);
+        smallPrint(p, 1206, 1522, [132], 9, ink);
+        p.word('CE', 1504, 108, 30, ink, { weight: 500 });
+      });
+    },
     art: (p) => {
+      ripjawsV(p);
       // The scales behind the name.
-      for (const y of range(5)) for (const x of range(12)) p.poly('#1b1c21', rect(1190 + x * 31 + (y % 2) * 15, 83 + y * 13, 1210 + x * 31 + (y % 2) * 15, 91 + y * 13));
+      for (const y of range(5)) for (const x of range(12)) {
+        const [u, v] = [1190 + x * 31 + (y % 2) * 15, 83 + y * 13];
+        if (Math.abs(u + 13 - 1363) < 172 - (v - 78) * 0.47) p.poly('#17181c', [[u, v], [u + 20, v], [u + 26, v + 8], [u + 6, v + 8]]);
+      }
       p.group(1363, () => {
         p.line(RED, 4, [[1242, 96], [1220, 98], [1206, 112], [1206, 126], [1218, 136]]);
         p.dots(RED, 4, [[1200, 103], [1210, 94]]);

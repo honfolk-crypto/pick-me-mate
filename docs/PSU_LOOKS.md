@@ -37,7 +37,8 @@ steel by their lit and shaded edges.
 | `corsair-shift-crystal` | HX1000i SHIFT Crystal | [Hardware Busters](https://hwbusters.com/psus/corsair-hx1000i-shift-crystal-1000w-atx-v3-1-psu-review/2/) |
 | `corsair-cx` | CX650 | [Corsair](https://www.corsair.com/ww/en/p/psu/cp-9020278-na/cx-series-cx650-650-watt-80-plus-bronze-atx-power-supply-cp-9020278-na) |
 | `msi-agl` | MAG A750GL, A850GL PCIE5 | [MSI datasheet](https://storage-asset.msi.com/datasheet/power-supply/au/MAG-A850GL-PCIE5.pdf), [Hardware Busters](https://hwbusters.com/psus/) |
-| `msi-a1000gl` | MAG A1000GL PCIE5, and II | MSI datasheets ([first](https://storage-asset.msi.com/datasheet/power-supply/tr/MAG-A1000GL-PCIE5.pdf), [II](https://storage-asset.msi.com/datasheet/power-supply/id/MAG-A1000GL-PCIE5-II.pdf)) |
+| `msi-a1000gl` | MAG A1000GL PCIE5 | [Tech4Gamers](https://tech4gamers.com) (every side), [MSI datasheet](https://storage-asset.msi.com/datasheet/power-supply/tr/MAG-A1000GL-PCIE5.pdf) |
+| `msi-a1000gl-2` | MAG A1000GL PCIE5 II | [MSI datasheet](https://storage-asset.msi.com/datasheet/power-supply/id/MAG-A1000GL-PCIE5-II.pdf) for the sticker and socket end; the rest as the first version |
 | `msi-gls` | MAG A1000GLS PCIE5 | [Hardware Busters](https://hwbusters.com/psus/msi-mag-a1000gls-pcie5-atx-v3-1-psu-review/2/), [MSI datasheet](https://storage-asset.msi.com/datasheet/power-supply/es/MAG-A1000GLS-PCIE5.pdf) |
 | `msi-bn` | MAG A650BN, A750BN PCIE5 III | [MSI datasheet](https://storage-asset.msi.com/datasheet/power-supply/us/MAG-A750BN-PCIE5-III.pdf) |
 | `msi-mpg` | MPG A850G, A1000G PCIE5 | [Tom's Hardware](https://www.tomshardware.com/pc-components/power-supplies/msi-mpg-a1000g-pcie-5-psu-review), [MSI datasheet](https://storage-asset.msi.com/datasheet/power-supply/us/MPG-A850G-PCIE5.pdf) |
@@ -86,8 +87,8 @@ Two shapes to know about:
 - The SHIFT Crystal's parts inside are the ones seen through its three clear sides, simplified. Its lights are drawn off.
 - The ROG Strix Aura's eye is lit in the colours of ASUS's pictures and doesn't follow the build's lighting. The side away
   from its fan wasn't seen.
-- **No picture of the AC end was found** for the CX650, MAG A1000GL and II, MWE Gold 1050 V2 and Pure Power 12. They borrow a
-  sister model's (MAG A850GL, MWE Gold V3, Pure Power 13 M). The Smart BX1's was only seen at an angle.
+- **No picture of the AC end was found** for the CX650, MAG A1000GL PCIE5 II, MWE Gold 1050 V2 and Pure Power 12. They borrow a
+  sister model's (the first A1000GL, MWE Gold V3, Pure Power 13 M). The Smart BX1's was only seen at an angle.
 - One wattage was measured per design. The others in the line have the same sockets here, which isn't confirmed. The SF750
   has one 8-pin socket fewer than the SF850, as in its pictures.
 - Where only one long side was seen, the other has a specification label, or the same print on both sides where the

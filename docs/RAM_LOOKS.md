@@ -28,7 +28,7 @@ Read by eye from these pictures; nothing is copied from them. The marks remain t
 | --- | --- |
 | Trident Z5, Z5 Neo | gskill.com: [Z5](https://www.gskill.com/product/165/374/1692167090), [Z5 Neo](https://www.gskill.com/product/165/390/1661410135); both sides from KitGuru's Z5 RGB review |
 | Trident Z Neo | [gskill.com](https://www.gskill.com/product/165/326/1562839473), Windows Central's review |
-| Ripjaws V, M5, Flare X5 | gskill.com: [Ripjaws V](https://www.gskill.com/product/165/184/1536110676), [M5](https://www.gskill.com/product/165/421/1735193644), [Flare X5](https://www.gskill.com/product/165/396/1673491242); the M5's far side from KitGuru |
+| Ripjaws V, M5, Flare X5 | gskill.com: [Ripjaws V](https://www.gskill.com/product/165/184/1536110676), [M5](https://www.gskill.com/product/165/421/1735193644), [Flare X5](https://www.gskill.com/product/165/396/1673491242); the M5's far side from KitGuru; the Ripjaws V's outline, slots and far side from [aphnetworks.com](https://aphnetworks.com), the name on its top edge from TweakTown |
 | Ripjaws S5 | [LanOC](https://lanoc.org/review/pc-hardware/g-skill-ripjaws-s5-ddr5-6400-2x16?start=1), Tech4Gamers |
 | Kingston FURY Beast, Beast RGB, Renegade | Kingston's own datasheets, which hold square-on pictures: KF560C30BBEK2-32, KF560C30BBEAK2-32, KF432C16BB1K2_32, KF564C32RSK2-32; Tech4Gamers (Renegade) |
 | Vengeance RGB, Vengeance (DDR5) | StorageReview, YugaTech |
@@ -60,7 +60,7 @@ stickers are drawn as marks that only look like print: no part or serial number 
 - Viper Venom's top edge: only the RGB kit was seen, and the catalogue kit has no light. Its faces are read off the RGB kit.
 - The board under every heatspreader is laid out like the Crucial Pro's; DDR4 boards differ from the key notch only.
 - Memory chips are drawn on both sides of every board that has a heatspreader, whatever the kit's size.
-- Far sides not seen, and drawn with the near side's names: Ripjaws V and the lines not named above.
+- Far sides not seen, and drawn with the near side's names: the lines not named above.
 - The Crucial Pro's label is drawn on the far side only; the photo of it shows one side.
 - How far each part stands out from the plate, on every line.
 

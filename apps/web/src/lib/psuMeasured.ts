@@ -148,6 +148,8 @@ const coreName = (x: number, y: number, r: number, ink: string): Draw => (g) => 
  */
 const pressed = (shapes: Pt[][], sunk = false, w = 0.7): Draw => (g) => {
   g.lineCap = 'round';
+  // A faint light rim all round, so a rib shows on black steel too.
+  for (const s of shapes) line(g, 'rgba(255,255,255,0.1)', w * 1.6, [...s, s[0]!]);
   for (const s of shapes)
     s.forEach(([x0, y0], i) => {
       const [x1, y1] = s[(i + 1) % s.length]!;
@@ -172,7 +174,7 @@ const STROKES: Record<string, Pt[][]> = {
   '=': [[[0, 0], [1, 0]], [[0, 0.5], [0.9, 0.5]], [[0, 1], [1, 1]]],
   N: [[[0, 1], [0, 0], [1, 0], [1, 1]]],
   A: [[[0, 1], [0, 0], [1, 0], [1, 1]], [[0.3, 0.6], [1, 0.6]]],
-  P: [[[0, 1], [0, 0.55], [1, 0.55], [1, 0], [0, 0]]],
+  P: [[[0, 1], [0, 0], [1, 0], [1, 0.58], [0, 0.58]]],
   E: [[[1, 0], [0, 0], [0, 1], [1, 1]], [[0, 0.5], [0.9, 0.5]]],
   G: [[[1, 0], [0, 0], [0, 1], [1, 1], [1, 0.5], [0.55, 0.5]]],
   L: [[[0, 0], [0, 1], [1, 1]]],
@@ -187,8 +189,16 @@ const STROKES: Record<string, Pt[][]> = {
   '7': [[[0, 0], [1, 0], [1, 1]]],
   '8': [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0], [1, 0]], [[0, 0.5], [1, 0.5]]],
 };
+/** MAG as MSI draws it, traced from a sticker: in tenths across a 77 x 19 box, the A's point standing above it. */
+const MAG: Pt[][] = [
+  [[0, 18.9], [9.8, 0], [27, 0], [29.6, 3.6], [21.6, 18.9], [16.4, 18.9], [24.2, 4.2], [20.6, 4.2], [16.8, 11.6], [12.2, 11.6], [16, 4.2], [12.6, 4.2], [4.8, 18.9]],
+  [[24.6, 18.9], [34.8, 0.4], [37.8, 4], [29.8, 18.9]],
+  [[38, -2.4], [42.8, -2.4], [54.2, 18.9], [48.8, 18.9], [46.2, 13.8], [36, 13.8], [38.4, 9.4], [43.8, 9.4]],
+  [[51.6, 0], [68.4, 0], [70.4, 3.8], [55.6, 3.8], [54.8, 5.2], [60.8, 14.4], [70.8, 14.4], [71.4, 13.4], [70, 11.4], [62.6, 11.4], [60.2, 7.2], [73.2, 7.2], [77.2, 14.4], [75, 18.9], [57.8, 18.9], [49.2, 3.8]],
+];
 /** `word` in those letters; MEG is written '^=G'. */
 const msiName = (word: string, [a, b, c, d]: Rect, ink: string, lean = (d - b) * 0.25): Draw => (g) => {
+  if (word === 'MAG') return area(g, ink, ...MAG.map((l) => l.map(([x, y]): Pt => [a + (x / 77.2) * (c - a), b + (y / 18.9) * (d - b)])));
   const h = d - b;
   const t = h * 0.2;
   /** Letter widths: an I is only its stroke, a space half a letter. */
@@ -554,19 +564,35 @@ const cx: PsuSpec = {
   far: { fan: 'fan-up', ink: spec([4, 14, 121, 72], 'CX650', 650, '#101112', '#c6c8cb', '#b8763a') },
 };
 
-/** The MAG GL sticker: a grey angular frame round the dragon and the name. */
+/** The MAG GL sticker: a grey angular frame round the dragon and the name, its corners full of thin slanted lines. */
 const glSticker = (w: number): Side => ({
   fan: 'fan-up',
   ink: (g) => {
-    block(g, '#8f9297', [7, 6, 133, 72], 1);
-    area(g, '#232428', [[8, 11], [28, 11], [31, 7], [100, 7], [108, 14], [132, 32], [132, 67], [118, 67], [115, 71], [40, 71], [37, 67], [8, 67]]);
-    for (let i = 0; i < 3; i++) { line(g, '#232428', 0.8, [[11 + i * 3, 7.5], [9.5 + i * 3, 9], [11 + i * 3, 10.5]]); line(g, '#232428', 0.8, [[122 + i * 3, 68], [123.5 + i * 3, 69.5], [122 + i * 3, 71]]); }
-    for (let i = 0; i < 16; i++) line(g, '#8f9297', 0.7, [[44 + i * 3, 70], [46 + i * 3, 68]]);
+    const [grey, dark] = ['#8f9297', '#232428'];
+    block(g, dark, [7, 6, 133, 72]);
+    area(g, grey, [[7, 6.2], [102, 6.2], [108.5, 13], [90, 13], [86, 9.6], [26, 9.6], [24.4, 11.2], [7, 11.2]], [[102.8, 6.2], [133, 6.2], [133, 36]], [[7, 64], [24.4, 64], [26.4, 66], [113, 66], [115, 64.2], [133, 64.2], [133, 72], [7, 72]]);
+    line(g, grey, 0.4, [[7, 12.6], [25, 12.6], [27, 10.7], [85.4, 10.7], [89.2, 14.4], [109.6, 14.4]], [[7, 62.6], [27, 62.6], [28.4, 64.2], [111, 64.2], [112.6, 62.6], [133, 62.6]]);
+    for (const [x, y, q] of [[10.5, 8.2, -1], [122, 70, 1]] as const) for (let i = 0; i < 3; i++) line(g, dark, 1.1, [[x + i * 3.6 - q * 0.9, y - 1.4], [x + i * 3.6 + q * 0.6, y], [x + i * 3.6 - q * 0.9, y + 1.4]]);
+    // The corner: a dark band with light slants, dark slants above and below it.
+    area(g, dark, [[111.8, 10.4], [133, 10.4], [133, 17.4], [118, 17.4]]);
+    for (let i = 0; i < 7; i++) line(g, grey, i % 3 ? 0.3 : 0.8, [[112.6 + i * 2.4, 16.8 - Math.max(0, 3 - i * 1.6)], [Math.min(133, 118 + i * 2.6), 10.6]]);
+    for (let i = 0; i < 8; i++) line(g, dark, i % 3 === 1 ? 0.9 : 0.3, [[118 + i * 1.65, 9.6], [120.4 + i * 1.65, 6.8]]);
+    for (let i = 0; i < 5; i++) line(g, dark, i % 2 ? 0.9 : 0.3, [[119.4 + i * 1.9, 20.4 + i * 1.7], [121.4 + i * 1.9, 18.2 + i * 1.2]]);
+    line(g, dark, 0.35, [[106, 7], [112, 9.8]], [[106.6, 9.4], [109.6, 7]], [[113, 9.6], [111, 6.8]], [[121, 24], [133, 18.6]], [[126, 28.4], [133, 28.4]], [[128, 28.4], [133, 33.4]]);
+    // Two rows along the foot: short slants above, wide and narrow ones below.
+    for (let i = 0; i < 23; i++) line(g, dark, i > 6 && i < 15 ? 0.3 : 0.9, [[42 + i * 2.75, 68.2], [43.8 + i * 2.75, 66.4]]);
+    line(g, dark, 0.35, [[7, 68.8], [94, 68.8]], [[8, 64.8], [12, 68.2]], [[13, 68.2], [15.4, 64.8]], [[15.4, 68.2], [13.4, 64.8]]);
+    area(g, dark, [[18, 65], [20.4, 65], [22.4, 68.2], [20, 68.2]]);
+    for (let i = 0; i < 17; i++) {
+      const [x, l] = [8 + i * 5, i % 2 ? 2.4 : 1];
+      area(g, dark, [[x + 2.2, 69.2], [x + 2.2 + l, 69.2], [x + l, 71.8], [x, 71.8]]);
+    }
     dragon(38, 40, 36, WHITE)(g);
     msiName('MAG', [67, 25, 88, 31], WHITE)(g);
     msiName(`A${w}GL`, [66.5, 35.5, 116, 44.5], WHITE, 0)(g);
     msiName('PCIE5', [66.5, 46.5, 104, 55.5], WHITE, 0)(g);
     shellSeam(77, 140, [58, 81])(g);
+    for (const x of [4.6, 134.4]) block(g, '#050506', [x, 47.5, x + 1.6, 54], 0.7);
   },
 });
 const agl = (w: number): PsuSpec => ({
@@ -870,17 +896,113 @@ const pn: PsuSpec = {
   top: spec([12, 25, 128, 125], 'PN850M', 850, '#141416', '#b9bbbf', '#d9a441'),
 };
 
-const a1000Side: Side = {
-  fan: 'fan-up',
-  ink: (g) => {
-    area(g, '#17181b', cutRect([5, 6, 143, 74], 9));
-    for (const [r, c] of [[[12, 11, 136, 69], 8], [[25, 19, 123, 62], 6]] as [Rect, number][]) { const p = cutRect(r, c); line(g, '#9a9da2', 0.6, [...p, p[0]!]); }
-    dragon(47, 41, 34, '#c4c7cb')(g);
-    msiName('MAG', [79, 35, 106, 43], '#c4c7cb')(g);
-    msiName('MSI ARSENAL GAMING', [77, 46, 109, 48.3], '#9a9da2', 0)(g);
-    for (const [y, s] of [[23, 1], [58, 1]] as const) for (let i = 0; i < 16; i++) line(g, '#9a9da2', 0.6, [[76 + i * 2.3, y + 1.2 * s], [77.2 + i * 2.3, y - 1.2 * s]]);
-    line(g, '#c9d93a', 0.8, [[16, 18], [19, 15]], [[129, 15], [132, 18]], [[16, 62], [19, 65]], [[129, 65], [132, 62]]);
-  },
+/** A line of print too small to read: words of uneven length. */
+const dashes = (g: Ctx, x: number, y: number, w: number, h: number, ink: string, seed: number) => {
+  for (let u = 0, i = seed; u < w - 1.5; i++) {
+    const l = Math.min(1.8 + ((i * 7) % 5) * 1.1, w - u);
+    block(g, ink, [x + u, y - h / 2, x + u + l, y + h / 2], h * 0.3);
+    u += l + 0.7;
+  }
+};
+/** The first A1000GL's sticker, measured from a picture. */
+const a1000Sticker: Draw = (g) => {
+  const [grey, faint] = ['#777a7f', '#1d1e20'];
+  block(g, faint, [12.5, 16, 139, 81]);
+  area(g, grey,
+    [[20.8, 23], [26, 18], [47.4, 18], [42.3, 23]],
+    [[14.9, 29], [19, 25], [43.2, 25], [50.5, 17.8], [55.3, 17.8], [44.4, 28.8], [25.5, 29.2], [22, 32.5], [22, 63.8], [25.7, 67.5], [20.1, 73.3], [14.8, 68.2], [14.8, 59], [17.4, 56.6], [17.4, 40.2], [14.9, 37.8]],
+    [[24.5, 47.2], [26.9, 49.6], [26.9, 61.5], [35.2, 69.8], [47.1, 69.8], [49.4, 72.3], [34, 72.3], [24.5, 62.7]],
+    [[76, 25.4], [111.4, 25.4], [123.1, 36.6], [123.1, 42.7], [120.7, 40.3], [120.7, 37.9], [110.5, 27.8], [78.4, 27.8]],
+    [[123.2, 50.7], [123.2, 59.3], [111.4, 71.3], [106.6, 71.3], [119.4, 58.4], [119.4, 54.2]],
+    ...[76.3, 84, 91.5, 99].map((x): Pt[] => [[x, 71.4], [x + 5, 66], [x + 9.9, 66], [x + 4.6, 71.4]]),
+    [[130.7, 23], [136.4, 28.5], [136.4, 37.4], [134, 39.8], [134, 56.4], [136.7, 58.8], [136.7, 67.6], [125.6, 78.9], [107.7, 78.9], [125.8, 60.6], [125.8, 35.8], [121.8, 32]],
+    [[24.1, 70.4], [27.1, 69.2], [34, 78], [29.4, 78]],
+    [[116.6, 17.8], [118.8, 17.8], [124.6, 23.6], [121.8, 23.6]]);
+  line(g, grey, 0.35,
+    [[54.2, 22.7], [59.2, 17.7], [125.2, 17.7], [128.5, 21], [120, 29.7], [112.3, 22.7], [54.2, 22.7]],
+    [[27.3, 69.2], [32.9, 74.8], [107.8, 74.8], [103.6, 79], [26.2, 79], [21.4, 74.8], [27.3, 69.2]],
+    [[113.6, 23.6], [122.9, 23.6]], [[118.2, 28.2], [120.4, 26], [114.8, 24.8]], [[117.2, 23.4], [119, 20.6], [120.3, 23.4]], [[23.8, 72.8], [28.2, 78]], [[23, 76.4], [27.6, 77.8], [29, 74.6]]);
+  for (let i = 0; i < 6; i++) line(g, grey, i < 2 ? 0.3 : 0.7, [[94.6 + i * 2.5, 18.1], [97.2 + i * 2.5, 20.8]]);
+  for (let i = 0; i < 14; i++) line(g, grey, i > 1 && i < 9 ? 0.25 : 0.7, [[37 + i * 2.1, 77.8], [39.5 + i * 2.1, 75.1]]);
+  dragon(59.5, 48.5, 32, WHITE)(g);
+  msiName('MAG', [82.2, 45.4, 107.9, 51.8], WHITE)(g);
+  at(g, 130.2, 48.2, () => words(g, 'msi', [-8, -2.1, 8, 2.1], '#17181a', 'italic 900'), -Math.PI / 2);
+};
+/** Both long sides read with the AC end at the left, so one has the fan above and the other below. The folded edge is away from it. */
+const a1000Sides = (art: Draw, top = 0): Pick<PsuSpec, 'near' | 'far'> => {
+  const side = (fan: FanEdge, y: number, seam: number): Side => ({
+    fan,
+    ink: (g) => {
+      shellSeam(seam, 150)(g);
+      block(g, '#050506', [8.7, y + 16.5, 10.6, y + 23], 0.8);
+      at(g, 0, y - top, () => art(g));
+    },
+  });
+  return { near: side('fan-down', 16, 9), far: side('fan-up', 5.5, 77) };
+};
+/** Its label underneath, with the maker's own figures. */
+const a1000Label: Draw = (g) => {
+  const [paper, cell, dark] = ['#232427', '#55575c', '#17181a'];
+  block(g, '#eceded', [14, 62, 64.3, 72.2], 0.3);
+  for (let i = 0; i < 56; i++) block(g, dark, [18.2 + i * 0.75, 63.6, 18.4 + i * 0.75 + ((i * 7) % 4) * 0.12, 68.6]);
+  block(g, paper, [14, 72.6, 125.2, 138.2]);
+  words(g, 'msi', [17.2, 76.8, 33.8, 80.9], WHITE, 'italic 900');
+  msiName('MAG', [48.4, 76.6, 65, 80.9], WHITE)(g);
+  words(g, 'A1000GL PCIE5', [67.5, 76.2, 121.8, 81], WHITE, 'italic 900');
+  const put = (t: string, x: number, y: number, h = 1.7) => label(g, t, x, y, h, WHITE, '600');
+  const boxes: [Rect, string][] = [
+    [[17.3, 85.2, 38.8, 89.8], 'AC INPUT'], [[17.3, 90.1, 38.8, 97.7], 'DC OUTPUT'], [[17.3, 98, 38.8, 105.6], 'TOTAL POWER'],
+    [[39.2, 85.2, 109, 89.8], ''], [[39.2, 98, 66.8, 101.8], '120W'], [[67.1, 98, 80.8, 101.8], '999.6W'], [[81.1, 98, 94.7, 101.8], '3.6W'], [[95, 98, 109, 101.8], '15W'], [[39.2, 102.1, 109, 105.6], '1000W'],
+    ...(['+5V', '+3.3V', '+12V', '-12V', '+5Vsb'].map((t, i): [Rect, string] => [[39.2 + i * 13.95, 90.1, 52.8 + i * 14.05, 93.8], t])),
+    ...(['22.0A', '22.0A', '83.3A', '0.3A', '3.0A'].map((t, i): [Rect, string] => [[39.2 + i * 13.95, 94.1, 52.8 + i * 14.05, 97.7], t])),
+  ];
+  for (const [r, t] of boxes) {
+    block(g, cell, r);
+    if (t) put(t, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2);
+  }
+  put('100-240V~, 13A, 50-60Hz', 74, 86.4, 1.4);
+  put('200-240V~, 6.5A, 50-60Hz', 74, 88.6, 1.4);
+  block(g, '#f0b92a', [111.3, 86.6, 122, 101.2], 1.6);
+  block(g, dark, [111.9, 87.2, 121.4, 100.6], 1.3);
+  block(g, '#f0b92a', [112.4, 87.7, 120.9, 97.9], 0.9);
+  label(g, '80', 116.7, 92, 5.4, dark, '900');
+  label(g, 'PLUS', 116.7, 96.5, 1.7, dark, '800');
+  label(g, 'GOLD', 116.7, 99.3, 1.4, '#f0b92a', '800');
+  // Small print in two columns, then the approval marks.
+  for (const [x, n, w] of [[22.5, 6, 39], [65, 6, 44]] as const) for (let i = 0; i < n; i++) dashes(g, x, 107.5 + i * 2.1, w - ((i * 11) % 9), 1.05, 'rgba(231,232,234,0.75)', i + n);
+  for (let i = 0; i < 9; i++) outline(g, WHITE, 0.5, [20 + i * 7.3, 122.4, 25 + i * 7.3, 127.4], i % 3 ? 2.4 : 0.4);
+  for (const i of [0, 1]) outline(g, WHITE, 0.4, [91.6 + i * 8, 121.2, 98.6 + i * 8, 128.4], 0.5);
+  outline(g, WHITE, 0.6, [111, 122.4, 116.8, 128.6], 0.8);
+  for (let i = 0; i < 4; i++) dashes(g, 20, 129.8 + i * 2.2, 24 + ((i * 13) % 17), 1.1, 'rgba(231,232,234,0.75)', i);
+};
+/** The second version's sticker, from its datasheet. */
+const a1000Sticker2: Draw = (g) => {
+  const [grey, thin] = ['#888b90', '#7a7d82'];
+  area(g, '#1a1b1d', cutRect([4.5, 0, 143, 68.5], 13));
+  area(g, grey,
+    [[16.5, 20], [25, 10.8], [122, 11.8], [130, 19.5], [130.6, 50], [123, 58], [25, 57.2], [16.5, 49]]);
+  // The frame is broad at the ends and thin along the top and bottom.
+  area(g, '#1a1b1d', [[20, 20.4], [26, 12.2], [121.3, 13], [126.7, 20.2], [127.2, 49.4], [121.6, 57], [25.8, 56.2], [20, 48.6]]);
+  area(g, grey, [[109.6, 12.6], [111, 12.6], [117.8, 20.6], [118.4, 49.2], [112.4, 57.2], [111, 57.2], [116.2, 49], [115.8, 20.8]]);
+  line(g, thin, 0.5, [[20.3, 17.4], [25.6, 13.6], [109, 13.6], [114.2, 20.4], [114.8, 49], [109.6, 55.6], [25.6, 55.6], [20.4, 50.6]]);
+  for (const s of [0, 1]) {
+    const y = (v: number) => (s ? 68.5 - v : v);
+    const [a, b] = s ? [54, 114] : [31, 91];
+    line(g, thin, 0.5, [[a, y(1.6)], [a + 2.6, y(4.2)], [b, y(4.2)], [b + 2.6, y(1.6)]]);
+    line(g, thin, 0.9, [[s ? 28 : 27, y(1.6)], [a, y(1.6)]], [[b + 2.6, y(1.6)], [s ? 119 : 114, y(1.6)]]);
+    for (let i = 0; i < 4; i++) line(g, thin, 0.9, [[18.5 + i * 2.6, y(1.6)], [20.2 + i * 2.6, y(1.6)]], [[(s ? 121 : 116) + i * 2.6, y(1.6)], [(s ? 122.7 : 117.7) + i * 2.6, y(1.6)]]);
+    for (let i = 0; i < 17; i++) line(g, thin, 0.6, [[74 + i * 2.1, y(15.2)], [75.4 + i * 2.1, y(16.9)]]);
+  }
+  line(g, '#d3dc5a', 1.3, [[14.4, 8.8], [17, 11.6]], [[128.6, 12.6], [131, 10]], [[15, 58.6], [17.6, 55.8]], [[130.2, 56.4], [132.8, 59]]);
+  // The frame hides the dragon's tail.
+  g.save();
+  g.beginPath();
+  g.rect(20, 14, 90, 40.8);
+  g.clip();
+  dragon(48.4, 42.3, 39.5, grey)(g);
+  g.restore();
+  msiName('MAG', [79, 29.4, 106.6, 36.4], grey)(g);
+  words(g, 'MSI ARSENAL GAMING', [76.5, 38.2, 108.5, 40.4], grey, '600');
 };
 const a1000gl: PsuSpec = {
   steel: '#191a1c',
@@ -890,7 +1012,15 @@ const a1000gl: PsuSpec = {
     ink: (g) => { const p = cutRect([7, 7, 143, 143], 20); line(g, '#8c8f94', 0.6, [...p, p[0]!]); },
     more: (k, f) => { cornerScrews([11, 11], [139, 11], [11, 139], [139, 139])(k, f); badge(75, 75, 19, '#0f1011')(k, f); k.print('badge', f, [150, 150], (g) => words(g, 'msi', [61, 70.5, 89, 80], WHITE, 'italic 900'), 1); },
   },
-  ac: { fan: 'fan-up', socket: [105, 35, 136, 58], ears: 'h', sw: [79, 36, 93, 57], oFirst: true, holes: (s) => hexes(4.9, 1.1)(s, but(inRects([10, 7, 141, 81]), [76, 32, 148, 61])) },
+  ac: {
+    fan: 'fan-up', socket: [108.7, 27.2, 140, 51.2], sw: [92.3, 28.7, 107.4, 49.2],
+    holes: (s) => hexes(3.6, 0.75)(s, but(inRects([10, 16.5, 140, 76.5]), [73.4, 23.5, 142, 54])),
+    more: (k, f) => {
+      lip(10, 140, 11, true, 86, [16, 75, 134.5])(k, f);
+      // The threaded holes that hold it to a case.
+      for (const [u, v] of [[5.8, 5.4], [144.8, 6], [5.2, 69.8], [119.8, 80.5]] as const) k.plate(f, cutRect([u - 1.9, v - 1.9, u + 1.9, v + 1.9], 1.1), 0, 0.12, k.p.well);
+    },
+  },
   cables: { screws: [[8.5, 34], [136, 34]],
     fan: 'fan-up',
     rows: [six([40, 51], 'b', [V12, 7, 27], [8, 29, 49], [8, 52, 72], [6, 73, 88], [6, 89, 104], [6, 106, 120], [6, 122, 137]), six([60, 72], 'b', [8, 7, 27], [8, 30, 49], [18, 52, 93], [10, 95, 119])],
@@ -905,10 +1035,11 @@ const a1000gl: PsuSpec = {
     },
     more: (k, f) => { lip(8, 142, 11, true, 86, [14, 74, 135])(k, f); k.box(f, [11, 9.6, 138, 10.2], 0.5, 0.6, k.paint('#a9acb1', { metalness: 0.6 })); },
   },
-  far: a1000Side,
-  near: a1000Side,
-  top: spec([15, 25, 135, 125], 'MAG A1000GL PCIE5', 1000, '#141517', '#c6c8cb', '#d9a441'),
+  ...a1000Sides(a1000Sticker, 16),
+  top: a1000Label,
 };
+/** The second version has its own sticker; its AC end and label have not been seen. */
+const a1000gl2: PsuSpec = { ...a1000gl, ...a1000Sides(a1000Sticker2), top: spec([15, 25, 135, 125], 'MAG A1000GL PCIE5 II', 1000, '#141517', '#c6c8cb', '#d9a441') };
 
 const bn = (w: number): PsuSpec => ({
   steel: '#212226',
@@ -1411,7 +1542,7 @@ const glsSide: Side = {
     for (const s of [-1, 1]) {
       const y = (v: number) => 38 + s * v;
       const box = (a: number, b: number, c: number, d: number): Pt[] => [[a, Math.min(y(b), y(d))], [c, Math.min(y(b), y(d))], [c, Math.max(y(b), y(d))], [a, Math.max(y(b), y(d))]];
-      pressed([box(20, 32, 130, 34), ...Array.from({ length: 12 }, (_, i) => box(36.5 + i * 6.8, 15.5, 40 + i * 6.8, 30)), box(31, 22, 33.5, 30), box(118, 22, 120.5, 30), box(25, 27, 27.5, 30), box(124, 27, 126.5, 30)])(g);
+      pressed([box(20, 32, 130, 34), ...Array.from({ length: 12 }, (_, i) => box(36.5 + i * 6.8, 15.5, 40 + i * 6.8, 30)), box(31, 22, 33.5, 30), box(118, 22, 120.5, 30), box(25, 27, 27.5, 30), box(124, 27, 126.5, 30)], false, 1)(g);
       for (const m of [0, 1]) {
         const x = (u: number) => (m ? 150 - u : u);
         for (const [q, c] of [[0, 'rgba(255,255,255,0.18)'], [0.7, 'rgba(0,0,0,0.6)']] as const) line(g, c, 0.6, [[x(7), y(32 + q)], [x(7), y(28 + q)], [x(12), y(23 + q)], [x(12), y(2)], [x(30), y(2)]], [[x(10), y(34 + q)], [x(36), y(10 + q)], [x(75), y(10 + q)]]);
@@ -2139,6 +2270,7 @@ const DESIGNS: Record<MeasuredPsuId, (watts: number) => PsuSpec> = {
   'corsair-shift-crystal': shiftCrystal,
   'msi-agl': agl,
   'msi-a1000gl': () => a1000gl,
+  'msi-a1000gl-2': () => a1000gl2,
   'msi-gls': () => gls,
   'msi-bn': bn,
   'msi-mpg': mpg,
@@ -2168,7 +2300,7 @@ const DESIGNS: Record<MeasuredPsuId, (watts: number) => PsuSpec> = {
 
 /** The long side with the unit's name on it, where that is not the near one. */
 const NAMED_FAR: MeasuredPsuId[] = [
-  'corsair-rmx', 'msi-agl', 'msi-a1000gl', 'msi-bn', 'msi-mpg', 'msi-meg', 'tt-gfa3', 'asus-tuf', 'rog-aura', 'giga-ud', 'seasonic-core', 'cm-v-sfx',
+  'corsair-rmx', 'msi-agl', 'msi-a1000gl', 'msi-a1000gl-2', 'msi-bn', 'msi-mpg', 'msi-meg', 'tt-gfa3', 'asus-tuf', 'rog-aura', 'giga-ud', 'seasonic-core', 'cm-v-sfx',
   'bq-pp13', 'bq-pp12', 'lianli-sp', 'lianli-edge-gold', 'lianli-edge-platinum', 'sf-leadex',
 ];
 /**
