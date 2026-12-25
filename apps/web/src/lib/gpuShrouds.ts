@@ -1087,38 +1087,45 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     },
   },
 
+  // Drawn over Club386's photo, straightened: satin plates reaching in from the corners as an X between the fans, glossy
+  // black panels with gold traces behind it, and a clear bar at the end of each arm.
   'asrock-taichi': {
-    body: { col: '#2a2c31', fin: 'metal' },
-    corners: chamfer(12),
+    body: { col: '#1d1e22', fin: 'metal' },
+    corners: chamfer(9),
     lip: { col: '#141518', fin: 'gloss' },
     face(k) {
-      const S: Paint = { col: '#85888d', fin: 'coated' };
-      for (const right of [false, true])
-        for (const top of [true, false]) {
-          corner(k, right, top, 58, 26, 11, S, { slope: (_, y) => -Math.abs(y - k.fy) * 0.02 });
-          const w = right ? k.len - 62 : 62;
-          const d = right ? -1 : 1;
-          const p: Pt[] = [[w, k.yt - 2], [w - 12 * d, k.yt - 13], [w + 16 * d, k.yt - 13], [w + 24 * d, k.yt - 2]];
-          k.panel(top ? p : mirror(k, p), SLATE);
-        }
-      for (const m of k.gaps)
-        for (const top of [true, false]) {
-          gapTri(k, m, top, GLOSS, 0.5, 0.2, { down: 0.8 });
-          const p: Pt[] = [[m - 15, k.yt - 6], [m - 4, k.fy + k.r * 0.6], [m + 4, k.fy + k.r * 0.6], [m + 15, k.yt - 6]];
-          k.line(top ? p : mirror(k, p), 1.2, GOLD);
-          const q: Pt[] = [[m - 9, k.yt - 6], [m + 5, k.yt - 6], [m + 3, k.yt - 9.5], [m - 7, k.yt - 9.5]];
-          k.lamp(top ? q : mirror(k, q));
-        }
-      // A bright hexagonal plate over the middle fan, and gold traces running round it.
-      const c = k.xs[(k.xs.length / 2) | 0]!;
-      for (const top of [true, false]) {
-        const p: Pt[] = [[c - 20, k.yt - 1.5], [c - 14, k.yt - 8], [c + 14, k.yt - 8], [c + 20, k.yt - 1.5]];
-        k.panel(top ? p : mirror(k, p), top ? { col: '#c3c6ca', fin: 'coated' } : SLATE, { down: -0.3 });
-        for (const f of [1, -1])
-          for (const [i, d] of [5.5, 7.5, 10].entries()) {
-            const q = arcOf(k, c, k.r + d, 0.55 + i * 0.12, 0.95).map(([x, y]): Pt => [c + (x - c) * f, y]);
-            if (q.length > 2) k.pen(top ? q : mirror(k, q), 0.7, '#c9a54a');
-          }
+      const P = photo(k, [0, -6, 1664, 666], 555, 1109);
+      const S: Paint = { col: '#6f7075', fin: 'metal' };
+      const DEEP: Paint = { col: '#2d3036', fin: 'metal' };
+      const all = (p: Pt[], paint: Paint, o?: PanelOpts) => {
+        for (const right of [false, true]) for (const low of [false, true]) k.panel(P(...p.map(([x, y]): Pt => [right ? 1664 - x : x, low ? 660 - y : y])), paint, o);
+      };
+      for (const f of [false, true]) k.panel(P(...([[500, 176], [606, 98], [745, 70], [745, 590], [606, 562], [500, 484]] as Pt[]).map(([x, y]): Pt => [f ? 1664 - x : x, y])), GLOSS, { down: 0.9 });
+      all([[4, 66], [64, 0], [500, 0], [536, 44], [500, 44], [466, 13], [98, 13], [34, 66]], S);
+      all([[4, 72], [214, 72], [48, 214], [4, 236]], S, { down: 0.2 });
+      all([[4, 242], [40, 226], [40, 300], [4, 300]], DEEP, { down: 0.5 });
+      all([[226, 26], [462, 26], [486, 46], [430, 86], [330, 86], [310, 56], [244, 56]], DEEP, { down: 0.7 });
+      all([[436, 118], [532, 52], [724, 52], [744, 68], [622, 68], [566, 94], [482, 166]], S);
+      all([[484, 170], [566, 98], [612, 98], [502, 180]], { col: '#c6c9ce', fin: 'gloss' }, { down: 0.3 });
+      all([[510, 0], [716, 0], [764, 47], [548, 47]], DEEP, { down: 0.5 });
+      for (const low of [false, true]) k.panel(P(...([[724, 0], [940, 0], [892, 50], [772, 50]] as Pt[]).map(([x, y]): Pt => [x, low ? 660 - y : y])), { col: '#7b7d83', fin: 'metal' });
+      const gold = '#c08f45';
+      const mid = k.xs[(k.xs.length / 2) | 0]!;
+      const arc = (c: number, r: number, a: number, b: number, f: number): Pt[] => Array.from({ length: 13 }, (_, i) => {
+        const t = (a + ((b - a) * i) / 12) * TURN;
+        return [c + f * r * Math.cos(t), k.fy + r * Math.sin(t)];
+      });
+      for (const f of [-1, 1]) {
+        const side = (p: Pt[]): Pt[] => P(...p.map(([x, y]): Pt => [f > 0 ? 1664 - x : x, y]));
+        const outer = f < 0 ? k.xs[0]! : k.xs.at(-1)!;
+        k.pen(arc(outer, k.r + 2.6, 12, 40, -f), 1.2, '#b98a55');
+        k.pen(arc(mid, k.r + 2.8, 22, -32, f), 1.9, gold);
+        k.pen(side([[588, 470], [548, 464]]), 2, gold);
+        k.pen(side([[522, 502], [612, 556], [664, 556]]), 2, gold);
+        // Fine traces running off the ring, and paler ones above.
+        for (const [x, y, d] of [[572, 300, 4], [570, 330, 6], [572, 362, 9], [576, 392, 13], [584, 426, 17]] as const) k.pen(side([[x, y], [x - 16, y], [x - 16 - d, y + d], [x - 38 - d, y + d]]), 0.45, gold);
+        for (const d of [0, 14, 28]) k.pen(side([[520 + d * 0.6, 478 + d * 0.2], [606 + d * 0.5, 536 - d], [650, 536 - d]]), 0.45, gold);
+        for (const d of [0, 1, 2]) k.pen(side([[668 - d * 34, 96 + d * 22], [628 - d * 34, 96 + d * 22], [560 - d * 14, 146 + d * 20]]), 0.4, '#4d483f');
       }
     },
   },

@@ -182,8 +182,9 @@ const eagle: Draw = (g, ink) => {
   g.restore();
 };
 export const taichi: Draw = (g, ink) => {
-  const half: P[] = [[0.12, -0.4], [-0.26, -0.4], [-0.5, 0], [-0.26, 0.4], [-0.16, 0.4], [0.06, -0.18]];
-  stroke(g, ink, 0.09, half, turn(half));
+  // A tall hexagon in two halves, each closing on a bar down the middle.
+  const half: P[] = [[0.08, -0.64], [-0.44, -0.34], [-0.44, 0.3], [-0.12, 0.48], [-0.12, -0.2], [-0.24, -0.13]];
+  stroke(g, ink, 0.1, half, turn(half));
 };
 /** Steel Legend's mark as printed on the backplate: an outlined diamond with the S cut out of it. */
 export const diamondS: Draw = (g, ink) => {
@@ -423,8 +424,8 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
     { draw: all(cross, scaled(challenger, 0.72)), ink: '#8d9196' },
   ],
   'asrock-taichi': [
-    { draw: all(dashRing(6, 0.12), taichi), ink: '#d0ad5c', disc: '#101114' },
-    { draw: word('TAICHI', 1.2, 0, '700'), ink: '#d0ad5c', disc: '#101114' },
+    { draw: all(dashRing(4, 0.32, 0.06), taichi), ink: '#d0a468', disc: '#101114' },
+    { draw: all(dashRing(1, 0, 0.02), word('TAICHI', 1.3, 0, '700')), ink: '#d0a468', disc: '#101114' },
   ],
 };
 

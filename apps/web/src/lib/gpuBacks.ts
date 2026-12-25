@@ -1631,6 +1631,6 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'xfx-mercury': [{ s: 'RADEON', x: 0.095, w: 0.125, style: '800', stretch: 1.25, ink: '#f4f5f7', wrap: 1 }, { d: xfxWord, x: 0.912, w: 0.1, ink: '#f4f5f7', wrap: 1 }],
   'asrock-steel-legend': [{ s: 'STEEL LEGEND', x: 0.322, w: 0.215, v: 0.285, style: '900', stretch: 1.15, ink: '#2b2d33' }, { d: steelLegend, x: 0.184, w: 0.04, v: 0.285, ink: '#2b2d33' }, fam(0.897, 0.13, { v: 0.15, ink: '#7a7e8c', style: '800', stretch: 1.2 })],
   'asrock-challenger': [{ s: 'ASRock', x: 0.218, w: 0.155, v: 0.365, tall: 0.24, style: 'italic 900', stretch: 1.25 }, { d: corners, x: 0.565, w: 0.17, v: 0.2, tall: 0.2 }, fam(0.835, 0.19, { v: 0.24, tall: 0.24, style: '800', stretch: 1.2 })],
-  'asrock-taichi': [{ d: taichi, x: 0.115, w: 0.05, v: 0.245, tall: 0.26, lit: 1 }, { s: 'TAICHI', x: 0.24, w: 0.17, v: 0.245, tall: 0.26, style: B7, stretch: 1.3, lit: 1 }, fam(0.86, 0.16, { v: 0.26, tall: 0.26, ink: '#d9a552', style: '800', stretch: 1.2 })],
+  'asrock-taichi': [{ d: taichi, x: 0.115, w: 0.05, v: 0.245, tall: 0.26, lit: 1 }, { s: 'TAICHI', x: 0.24, w: 0.17, v: 0.245, tall: 0.26, style: B7, stretch: 1.3, lit: 1 }, fam(0.83, 0.2, { v: 0.27, tall: 0.3, ink: '#d59a3c', style: '800', stretch: 1.35 })],
   'intel-le': [{ s: 'intel ARC', x: 0.31, w: 0.125, v: 0.8, tall: 0.2, style: '500' }],
 };

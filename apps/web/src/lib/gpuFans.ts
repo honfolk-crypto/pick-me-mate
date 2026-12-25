@@ -71,7 +71,7 @@ export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   'xfx-mercury': XFX,
   'asrock-steel-legend': { ...NARROW, n: 9, tip: 0.8, sweep: 34, hub: 0.34, hoops: 4, gloss: 1, cap: 0.9 },
   'asrock-challenger': { n: 13, root: 0.62, tip: 0.86, sweep: 30, curl: 4, hub: 0.32, hoops: 5, gloss: 1, round: 1, rim: 1, cap: 0.9 },
-  'asrock-taichi': { n: 13, root: 0.62, tip: 0.72, sweep: 30, curl: 4, hub: 0.33, gloss: 1, cap: 0.9 },
+  'asrock-taichi': { n: 13, root: 0.62, tip: 0.72, sweep: 30, curl: 4, hub: 0.33, gloss: 1, cap: 0.9, counter: 1, hoops: 2 },
   'intel-le': { ...NARROW, hub: 0.38, size: 0.34 },
 };
 const PLAIN: GpuFan = { ...NARROW, n: 9, hub: 0.34 };
