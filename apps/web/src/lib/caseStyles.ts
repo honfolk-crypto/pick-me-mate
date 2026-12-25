@@ -104,6 +104,7 @@ import { H200 } from './caseH200';
 import { TT_V100 } from './caseTtV100';
 import { CORE_W100 } from './caseCoreW100';
 import { CORE_P3_TG } from './caseCoreP3Tg';
+import { SETA_H2 } from './caseSetaH2';
 import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
 import { FLUX_REAR } from './caseFluxRear';
 import { SUGO_16 } from './caseSugo16';
@@ -2770,6 +2771,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'tt-v100': TT_V100,
   'core-w100': CORE_W100,
   'core-p3-tg': CORE_P3_TG,
+  'seta-h2': SETA_H2,
   'shadow-800': SHADOW_800,
   'shadow-800-dx': SHADOW_800_DX,
   'shadow-800-fx': SHADOW_800_FX,

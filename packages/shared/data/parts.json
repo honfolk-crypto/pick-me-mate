@@ -135250,6 +135250,104 @@
  },
  {
   "category": "case",
+  "slug": "case-thermaltake-core-p3-tg-red",
+  "name": "Core P3 TG Red Edition",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1G4-00M3WN-03",
+  "makerUrl": "https://thermaltake.com/core-p3-tempered-glass-red-edition.html",
+  "specs": {
+   "D": 470,
+   "W": 333,
+   "H": 512,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 280,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "in the open, under the motherboard",
+    "at": "floor",
+    "x1": 226,
+    "y": 370,
+    "z": 200
+   },
+   "lay": "std",
+   "bd": {
+    "x": 21.9,
+    "y": 23.6
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 303,
+     "y": 19,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1,
+     "cz": 137.4,
+     "czRad": 164.6
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "rx": 1.4,
+   "tz": 124,
+   "ft": 42,
+   "inc": "No fans included",
+   "notes": [
+    "An open frame: glass on one side only, open at the top, the back, the front and the bottom.",
+    "The 280 mm for graphics cards is with fans or a radiator beside the motherboard. With nothing there, Thermaltake allows 450 mm.",
+    "The slot bracket turns, so a card can stand upright (riser cable sold separately).",
+    "It can also lie flat on four rubber feet or hang on a wall."
+   ],
+   "src": [
+    "Thermaltake Core P3 manual",
+    "https://file.thermaltake.com/pub/media/productattach/c/a/ca-1g4-00m1wn-00_core_p3_manual_160919.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Red",
+      "#b3262f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings and straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
   "slug": "case-thermaltake-core-w100",
   "name": "Core W100 Black",
   "brand": "Thermaltake",
@@ -135573,50 +135671,59 @@
  },
  {
   "category": "case",
-  "slug": "case-thermaltake-core-p3-tg-red",
-  "name": "Core P3 TG Red Edition",
-  "brand": "Thermaltake",
-  "type": "Mid tower",
+  "slug": "case-silverstone-seta-h2",
+  "name": "SETA H2 Black",
+  "brand": "SilverStone",
+  "type": "Full tower",
   "samplePriceCents": null,
-  "mpn": "CA-1G4-00M3WN-03",
-  "makerUrl": "https://thermaltake.com/core-p3-tempered-glass-red-edition.html",
+  "mpn": "SST-SEH2-B",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_h2/",
   "specs": {
-   "D": 470,
-   "W": 333,
-   "H": 512,
+   "D": 543.2,
+   "W": 244.9,
+   "H": 528.3,
+   "rx": 10.6,
+   "slotsIn": 13,
    "ff": [
+    "EATX",
     "ATX",
     "mATX",
     "ITX"
    ],
-   "gp": 280,
-   "cc": 180,
+   "gp": 483,
+   "gpRad": {
+    "front:120": 428,
+    "front:140": 428,
+    "front:240": 428,
+    "front:280": 428,
+    "front:360": 428,
+    "front:420": 428
+   },
+   "cc": 188,
    "psu": {
     "t": [
      "ATX"
     ],
-    "len": 200,
-    "pos": "in the open, under the motherboard",
-    "at": "floor",
-    "x1": 226,
-    "y": 370,
-    "z": 200
+    "z": 120,
+    "len": 220,
+    "pos": "bottom rear, under the PSU cover"
    },
    "lay": "std",
    "bd": {
-    "x": 21.9,
-    "y": 23.6
+    "x": 31.6,
+    "y": 66.5
    },
    "zones": [
     {
-     "id": "side",
-     "label": "Side (beside the motherboard)",
-     "ax": "fv",
-     "x": 303,
-     "y": 19,
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 484.4,
+     "y": 45,
+     "w": 25,
      "from": "t",
      "inw": [
-      0,
+      -1,
       0
      ],
      "dir": "in",
@@ -135632,40 +135739,123 @@
       "120": 3,
       "140": 3
      },
-     "tray": 1,
-     "cz": 137.4,
-     "czRad": 164.6
+     "at": {
+      "120": [
+       75,
+       195,
+       315
+      ],
+      "140": [
+       45,
+       185,
+       325
+      ]
+     },
+     "cz": 122.4,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 56,
+     "y": 12,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       86,
+       206,
+       326
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 122.4
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 64.4,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       75.9
+      ],
+      "140": [
+       65.9
+      ]
+     },
+     "cz": 160.7
     }
    ],
    "stock": [],
    "sv": 1,
-   "rx": 1.4,
-   "tz": 124,
-   "ft": 42,
+   "tz": 37,
+   "ft": 19.9,
+   "sh": 387.6,
+   "sx": 452,
    "inc": "No fans included",
    "notes": [
-    "An open frame: glass on one side only, open at the top, the back, the front and the bottom.",
-    "The 280 mm for graphics cards is with fans or a radiator beside the motherboard. With nothing there, Thermaltake allows 450 mm.",
-    "The slot bracket turns, so a card can stand upright (riser cable sold separately).",
-    "It can also lie flat on four rubber feet or hang on a wall."
+    "Up to 15 drives. A card longer than 328 mm needs some of the drive trays beside it taken out, and a front radiator needs them all out.",
+    "Two 120 mm fans fit beside the motherboard in place of the drive trays, with cards up to 330 mm; they are not shown.",
+    "Two 160 mm fans fit at the top as well.",
+    "Both side panels are steel, without a window."
    ],
    "src": [
-    "Thermaltake Core P3 manual",
-    "https://file.thermaltake.com/pub/media/productattach/c/a/ca-1g4-00m1wn-00_core_p3_manual_160919.pdf"
+    "SilverStone SETA H2 manual",
+    "https://serverflow.ru/upload/iblock/711/v5ljgthkr05mn9wq9nng9791atftbuvc/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20SilverStone%20SETA-H2.pdf"
    ],
    "look": {
     "col": [
      [
-      "Red",
-      "#b3262f"
+      "Black",
+      "#2b2c2f"
      ]
     ],
     "fr": "mesh",
     "sd": [
-     "glass"
+     "solid"
     ],
     "tp": "mesh",
-    "ref": "maker's line drawings and straight-on pictures"
+    "ref": "maker's scale line drawings"
    }
   }
  }
