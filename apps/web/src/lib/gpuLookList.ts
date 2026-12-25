@@ -46,9 +46,9 @@ export type GpuLookId =
   | 'asrock-taichi'
   | 'intel-le';
 
-/** A light. `edge` is a bar on the top edge (lit names are in gpuBacks.ts), `hubs` lights the fans (or `only` one). Lights on the front are in gpuShrouds.ts. */
+/** A light. `edge` is a bar on the top edge, `v` its place from the fan side and `tall` its height as shares of the thickness (lit names are in gpuBacks.ts), `hubs` lights the fans (or `only` one). Lights on the front are in gpuShrouds.ts. */
 export type GpuLight =
-  | { k: 'edge'; x0: number; x1: number }
+  | { k: 'edge'; x0: number; x1: number; v?: number; tall?: number }
   | { k: 'hubs'; only?: number }
   /** Light round each fan opening, in this many arcs; `geforce` leaves the line's Radeon cards without. */
   | { k: 'rings'; arcs: number; geforce?: 1 }
@@ -120,7 +120,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   'rog-astral': {
     ring: true,
     hub: '#33353b',
-    lights: [{ k: 'edge', x0: 0.35, x1: 0.95 }],
+    lights: [{ k: 'edge', x0: 0.56, x1: 0.965, v: 0.29, tall: 0.1 }],
     open: false,
     plug: { at: 0.65 },
     backFan: 1,
@@ -130,7 +130,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   'msi-gaming': {
     ring: true,
     hub: '#25272c',
-    lights: [{ k: 'edge', x0: 0.22, x1: 0.64 }],
+    lights: [],
     open: false,
     plug: { at: 0.5 },
   },
@@ -154,7 +154,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   'msi-suprim': {
     ring: true,
     hub: '#b9bcc1',
-    lights: [{ k: 'edge', x0: 0.32, x1: 0.72 }],
+    lights: [],
     open: false,
     plug: { at: 0.42 },
   },
@@ -199,7 +199,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   'sapphire-nitro': {
     ring: true,
     hub: '#9ea3ab',
-    lights: [{ k: 'edge', x0: 0.03, x1: 0.97 }],
+    lights: [{ k: 'edge', x0: 0.035, x1: 0.965, v: 0.3, tall: 0.17 }],
     open: false,
     plug: { at: 0.85, hidden: 1 },
   },
@@ -248,7 +248,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   aorus: {
     ring: false,
     hub: '#2a2d33',
-    lights: [{ k: 'rings', arcs: 14 }, { k: 'screen', x0: 0.76, x1: 0.94 }],
+    lights: [{ k: 'rings', arcs: 14 }, { k: 'screen', x0: 0.8, x1: 0.93 }, { k: 'edge', x0: 0.2, x1: 0.78, v: 0.1, tall: 0.025 }],
     open: false,
     plug: { at: 0.58 },
   },
@@ -354,7 +354,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   'asrock-taichi': {
     ring: true,
     hub: '#2a2d33',
-    lights: [{ k: 'hubs', only: 1 }, { k: 'edge', x0: 0.24, x1: 0.74 }],
+    lights: [{ k: 'hubs', only: 1 }, { k: 'edge', x0: 0.03, x1: 0.32, v: 0.36, tall: 0.03 }],
     open: false,
     plug: { at: 0.58 },
   },

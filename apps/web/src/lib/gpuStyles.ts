@@ -132,6 +132,27 @@ const rod = (r: number, l: number, seg = 14) => new THREE.CylinderGeometry(r, r,
 const upright = (p: Pt[], y0: number, y1: number, slots?: Pt[][], bevel = 0.4) => solid({ outer: p, holes: [] }, 0, y1 - y0, { slots, bevel }).rotateX(Math.PI / 2).translate(0, y1, 0);
 /** A solid drawn in (y, z) running along the card from x0 to x1. */
 const alongX = (p: Pt[], x0: number, x1: number) => solid({ outer: p, holes: [] }, 0, x1 - x0, { bevel: 0.2 }).applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0))).translate(x0, 0, 0);
+/** A framed grille of slanted and level bars, facing up at height y. */
+function lattice(x0: number, x1: number, z0: number, z1: number, y: number): THREE.BufferGeometry[] {
+  const rows = 4;
+  const a = (z1 - z0) / rows;
+  const n = Math.round((x1 - x0) / (a * 1.15));
+  const p = (x1 - x0) / n;
+  const bar = (ax: number, az: number, bx: number, bz: number, w: number) =>
+    new THREE.BoxGeometry(Math.hypot(bx - ax, bz - az), 0.9, w).rotateY(-Math.atan2(bz - az, bx - ax)).translate((ax + bx) / 2, y - 0.45, (az + bz) / 2);
+  const out: THREE.BufferGeometry[] = [];
+  for (let j = 0; j <= rows; j++) out.push(bar(x0 - 1, z0 + j * a, x1 + 1, z0 + j * a, j % rows ? 1.1 : 2.4));
+  for (const x of [x0, x1]) out.push(bar(x, z0 - 1.2, x, z1 + 1.2, 2.4));
+  // Zigzags, mirrored from row to row.
+  for (let j = 0; j < rows; j++) {
+    const [foot, tip] = j % 2 ? [z0 + (j + 1) * a, z0 + j * a] : [z0 + j * a, z0 + (j + 1) * a];
+    for (let i = 0; i < n; i++) {
+      const [l, m, r] = [x0 + i * p, x0 + (i + 0.5) * p, x0 + (i + 1) * p];
+      out.push(bar(l, foot, m, tip, 1.2), bar(m, tip, r, foot, 1.2));
+    }
+  }
+  return out;
+}
 const quad = (x0: number, x1: number, y0: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
 const GRAINS = new Map<string, Uint8Array<ArrayBuffer>>();
@@ -347,6 +368,17 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     for (const [a, b, w] of T?.struts ?? []) {
       const [z0, z1] = [BACK + 0.4, th * (1 - coverAt(T!, a)) + 1];
       pile.add(body, upright([[b * len - w / 2, z0], [b * len + w / 2, z0], [a * len + w / 2, z1], [a * len - w / 2, z1]], h - 1.6, h - 0.1));
+    }
+    const metal = T?.railDark ? body : paint({ col: c.white && !B.pale ? '#cfd1d6' : B.col, fin: B.fin ?? 'plastic' });
+    for (const [a, b, cover] of T?.rail ?? []) {
+      // Where the backplate folds over the edge, its corners cut at a slant.
+      const z1 = BACK + th * cover;
+      pile.add(metal, upright([[a * len, BACK], [b * len, BACK], [b * len - 8, z1], [a * len + 8, z1]], h - 1.4, h + 0.1));
+    }
+    if (T?.lattice) {
+      const [x0, x1, z0, z1] = [2.5, len - 2.5, BACK + 1, zBody - 1.5];
+      pile.add(dark, upright(quad(x0, x1, zHigh - 1, z1), h - 0.4, h + 0.05));
+      pile.add(skin, ...lattice(x0, x1, z0, z1, h + 0.75));
     }
     // Vent slots in the far end.
     if (h > 90 && !c.fe) for (let i = 0; i < 6; i++) pile.add(dark, cube(len - 0.3, len + 0.15, fy - 32 + i * 11, fy - 24.5 + i * 11, BACK + 4, Math.max(BACK + 7, sinkTop - 2)));
@@ -585,6 +617,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   const hubRing = L.hubRing ? reg.mat({ color: L.hubRing, roughness: 0.4 }) : null;
   const bladeP = { color: c.white ? '#c9ccd1' : '#24262b', roughness: F.gloss ? 0.18 : 0.42, metalness: F.gloss ? 0.35 : 0.1, side: THREE.DoubleSide };
   const bladeM = reg.mat(bladeP);
+  // Walls seen at a glancing angle would shine white in a glossy finish.
+  const wallM = reg.mat({ ...bladeP, roughness: 0.85, metalness: 0, envMapIntensity: 0.45 });
   const clearM = light && lamps.length ? reg.mat({ color: c.white ? '#aeb9c0' : '#5d6470', emissive: light.emissive, emissiveMap: light.emissiveMap, emissiveIntensity: 0.4, roughness: 0.3, transparent: true, opacity: 0.8, side: THREE.DoubleSide }) : null;
   const bladeSets = new Map<string, THREE.BufferGeometry>();
   const makeRotor = (rad: number, lit: boolean, badge: Badge | null, hand: 1 | -1) => {
@@ -597,11 +631,6 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     let bg = bladeSets.get(set);
     if (!bg) {
       const parts = gpuBlades(hr - 0.6, rad - (L.ring ? 0.6 : 0), FAN_D - 3.5, F, hand);
-      if (L.ring) {
-        const tip = turned([[rad - 0.9, -2.6], [rad - 0.1, -2.8], [rad - 0.1, 2.2], [rad - 0.9, 2]], 72);
-        tip.deleteAttribute('uv');
-        parts.push(tip.toNonIndexed());
-      }
       bg = reg.geo(mergeGeometries(parts)!);
       // Clear blades carry the rainbow outwards from the hub.
       const at = bg.getAttribute('position');
@@ -613,9 +642,11 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const bladesMesh = new THREE.Mesh(bg, bm);
     bladesMesh.castShadow = bladesMesh.receiveShadow = true;
     rotor.add(bladesMesh);
+    if (L.ring) p.add(bm === bladeM ? wallM : bm, turned([[rad - 0.9, -2.6], [rad - 0.1, -2.8], [rad - 0.1, 2.2], [rad - 0.9, 2]], 72));
     // Hub: a cup with a rounded shoulder and a stepped cap, facing the inlet (-z).
     const f = -FAN_D / 2 + 0.6;
-    p.add(bladeM, turned([[hr, 4], [hr, f + 2.2], [hr - 0.5, f + 0.9], [hr - 1.6, f + 0.25], [hr * 0.86, f + 0.2], [hr * 0.83, f + 0.9], [0, f + 0.9]], 48));
+    p.add(wallM, turned([[hr, 4], [hr, f + 2.2]], 48));
+    p.add(bladeM, turned([[hr, f + 2.2], [hr - 0.5, f + 0.9], [hr - 1.6, f + 0.25], [hr * 0.86, f + 0.2], [hr * 0.83, f + 0.9], [0, f + 0.9]], 48));
     p.add(badge?.disc ? reg.mat({ color: badge.disc, metalness: 0.6, roughness: 0.35 }) : lit && light ? light : disc, turned([[0.01, f], [hr * 0.74, f], [hr * 0.79, f + 0.3], [hr * 0.8, f + 0.9]], 48));
     p.add(hubRing ?? (F.rim ? steel : dark), turned([[hr * 0.8, f + 0.3], [hr * 0.81, f - 0.05], [hr * 0.84, f - 0.05], [hr * 0.85, f + 0.3]], 48));
     p.into(rotor, reg);
@@ -672,8 +703,13 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const band = [z0, z1];
     const bar = (x0: number, x1: number, m: THREE.Material, a = z0 + 1.5, b = z1 - 1) => pile.add(m, upright([[x0 + 2, a], [x1 - 2, a], [x1, b], [x0, b]], h - 0.6, h + 0.7));
     for (const l of L.lights) {
-      if (l.k === 'edge') bar(l.x0 * len, l.x1 * len, lens, (z0 + z1) / 2 - 1.6, (z0 + z1) / 2 + 1.6);
-      else if (l.k === 'screen' && light) pile.add(reg.mat({ color: '#0b1020', emissive: '#28508c', emissiveIntensity: 0.45, roughness: 0.15 }), upright(quad(l.x0 * len, l.x1 * len, BACK + 3, zBody - 3), h - 0.5, h + 0.8));
+      if (l.k === 'edge') {
+        const [z, t] = l.v === undefined ? [(z0 + z1) / 2, 1.6] : [th * (1 - l.v), Math.max(0.6, (th * (l.tall ?? 0.05)) / 2)];
+        // Behind the Nitro+'s lattice; on the edge itself on the others.
+        if (T?.lattice) pile.add(lens, upright(quad(l.x0 * len, l.x1 * len, z - t, z + t), h - 0.6, h + 0.15, undefined, 0.1));
+        else bar(l.x0 * len, l.x1 * len, lens, z - t, z + t);
+      }
+      else if (l.k === 'screen' && light) pile.add(reg.mat({ color: '#05070c', emissive: '#28508c', emissiveIntensity: 0.22, roughness: 0.15 }), upright(quad(l.x0 * len, l.x1 * len, T ? th * (1 - coverAt(T, l.x0)) + 4 : BACK + 3, zBody - 4), h - 0.5, h + 0.4));
       else if (l.k === 'rings' && light && !(l.geforce && !/GEFORCE/i.test(c.family ?? '')))
         xs.forEach((x, i) => {
           // Fewer, longer arcs leave wide gaps; many short ones sit nearly end to end.
@@ -719,7 +755,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       const w = e.w * len;
       // Between the shroud's lower edge under this name and the front.
       const cover = T ? Math.min(...[-0.5, -0.25, 0, 0.25, 0.5].map((k) => coverAt(T, Math.min(1, Math.max(0, e.x + e.w * k))))) : 0;
-      const [z0, z1] = T ? (e.v ? [th * (1 - e.v) - 6, th * (1 - e.v) + 6] : [Math.min(th * (1 - cover) + 1, th - 13), th - 4]) : band;
+      const half = e.tall ? (th * e.tall) / 2 : 6;
+      const [z0, z1] = T ? (e.v ? [th * (1 - e.v) - half, th * (1 - e.v) + half] : [Math.min(th * (1 - cover) + 1, th - 13), th - 4]) : band;
       const tall = z1 - z0;
       let up = 0.08;
       if (e.glow) {
@@ -728,6 +765,12 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
         pile.add(m, upright([[(e.x - 0.18) * len, z0 + 0.5], [(e.x + 0.135) * len, z0 + 0.5], [(e.x + 0.12) * len, z1], [(e.x - 0.165) * len, z1]], h - 0.6, h + 0.25));
         up = 0.32;
       } else if (e.d && !e.lit && e.v && EDGES[c.look!].some((q) => q.glow)) up = 0.34;
+      if (e.plate) {
+        const [wide, zm] = [(w * e.plate) / 2, (z0 + z1) / 2];
+        const solidOne = !!T?.lattice;
+        pile.add(solidOne ? skin : reg.mat({ color: '#9fb4c8', metalness: 0.1, roughness: 0.15, transparent: true, opacity: 0.4 }), upright([[e.x * len - wide + (solidOne ? 0 : 7), zm - 5.5], [e.x * len + wide - (solidOne ? 0 : 7), zm - 5.5], [e.x * len + wide, zm + 5.5], [e.x * len - wide, zm + 5.5]], h - 0.6, h + 0.9));
+        up = 0.98;
+      }
       if (e.strip) {
         pile.add(paint({ col: e.strip, fin: 'metal' }), upright([[Math.max(3, e.x * len - w / 2 - 5), z0], [e.x * len + w / 2 + 5, z0], [e.x * len + w / 2 + 5 + tall * 0.6, z1], [Math.max(3, e.x * len - w / 2 - 5), z1]], h - 0.6, h + 0.8));
         up = 0.88;

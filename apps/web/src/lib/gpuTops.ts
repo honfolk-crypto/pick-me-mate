@@ -13,6 +13,12 @@ export interface GpuTop {
   low: [x: number, cover: number][];
   /** Struts from the shroud's edge to the backplate: where each starts and ends, and how wide it is in mm. */
   struts?: [from: number, to: number, wide: number][];
+  /** The backplate folding over the edge, on the other side of the fins: [from, to, share of the thickness it covers]. */
+  rail?: [from: number, to: number, cover: number][];
+  /** The fold is painted like the shroud, not the backplate. */
+  railDark?: 1;
+  /** A lattice of triangles over the whole edge (Nitro+ RX 9000). */
+  lattice?: 1;
   /** The front rolls over into the top edge with this radius (mm). */
   roll?: number;
 }
@@ -35,13 +41,19 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   'asus-dual-silver': { low: [[0, 1], [0.012, 1], [0.03, 0.52], [0.4, 0.52], [0.425, 0.6], [0.445, 0.6], [0.47, 0.52], [0.86, 0.52], [0.9, 0.85], [1, 1]] },
   'msi-ventus': { ...plain(0.45), struts: [[0.5, 0.5, 12]] },
   'msi-shadow': { ...plain(0.48), struts: [[0.36, 0.36, 10], [0.68, 0.68, 10]] },
-  'msi-vanguard': { low: [[0, 1], [0.03, 1], [0.05, 0.45], [0.6, 0.45], [0.66, 0.85], [0.95, 0.85], [1, 1]], struts: [[0.52, 0.52, 10]] },
+  // A long window with square corners; the ribbed strip along its lower side is part of the shroud.
+  'rog-astral': { low: [[0, 1], [0.02, 1], [0.032, 0.36], [0.962, 0.36], [0.974, 1], [1, 1]] },
+  'msi-gaming': { low: [[0, 1], [0.02, 1], [0.065, 0.4], [0.21, 0.4], [0.225, 0.34], [0.8, 0.34], [0.815, 0.4], [0.915, 0.4], [0.955, 1], [1, 1]], struts: [[0.395, 0.395, 13]], rail: [[0.6, 0.935, 0.32]] },
+  'msi-suprim': { low: [[0, 1], [0.03, 1], [0.042, 0.36], [0.765, 0.36], [0.777, 1], [1, 1]], rail: [[0.5, 0.77, 0.24]], railDark: 1 },
+  'msi-vanguard': { low: [[0, 1], [0.03, 1], [0.045, 0.36], [0.95, 0.36], [0.965, 1], [1, 1]], struts: [[0.56, 0.56, 10]], rail: [[0.04, 0.33, 0.22]] },
+  'sapphire-nitro': { low: [[0, 1], [0.012, 1], [0.016, 0.3], [0.984, 0.3], [0.988, 1], [1, 1]], lattice: 1 },
   'sapphire-pulse': STEPS,
   'sapphire-pulse-7': plain(0.5),
   'sapphire-pure': STEPS,
   'gb-windforce': { ...plain(0.48), struts: [[0.34, 0.34, 14], [0.68, 0.68, 14]] },
   'gb-eagle': { ...plain(0.48), struts: [[0.34, 0.34, 14], [0.68, 0.68, 14]] },
   'gb-gaming': { low: [[0, 1], [0.012, 1], [0.03, 0.48], [0.62, 0.48], [0.66, 0.85], [0.95, 0.85], [1, 1]], struts: [[0.32, 0.36, 10]] },
+  aorus: { low: [[0, 1], [0.025, 1], [0.055, 0.5], [0.945, 0.5], [0.975, 1], [1, 1]] },
   'zotac-solid': ZOTAC,
   'zotac-twin': ZOTAC,
   'zotac-amp': ZOTAC,
@@ -50,7 +62,9 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   'pny-argb': plain(0.52),
   'xfx-swift': plain(0.5),
   'xfx-quicksilver': plain(0.5),
+  'xfx-mercury': plain(0.42),
   'asrock-steel-legend': { low: [[0, 1], [0.012, 1], [0.03, 0.42], [0.06, 0.42], [0.09, 0.78], [0.4, 0.78], [0.43, 0.42], [0.62, 0.42], [0.66, 0.6], [0.97, 0.6], [1, 1]] },
+  'asrock-taichi': plain(0.48),
   'asrock-challenger': { low: [[0, 1], [0.03, 1], [0.05, 0.62], [0.42, 0.62], [0.46, 0.46], [0.95, 0.46], [0.98, 1], [1, 1]] },
 };
 

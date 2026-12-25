@@ -877,9 +877,13 @@ export interface EdgePrint {
   strip?: string;
   /** Middle, as a share of the thickness from the fan side; left out for the middle of the closed part. */
   v?: number;
+  /** Room for it across the edge, as a share of the thickness (with `v`). */
+  tall?: number;
   /** Printed over the rolled front edge (gpuTops.ts), on a dark patch this colour if given. */
   wrap?: 1;
   patch?: string;
+  /** A see-through plate standing over the fins, this many times the name's width, narrower along its top. */
+  plate?: number;
   /** Dark letters on a lit panel (Steel Legend). */
   glow?: 1;
 }
@@ -915,28 +919,44 @@ const tufLamp: Draw = (g, ink) => {
   }
 };
 
+/** Suprim's lit gem: a tall hexagon split into facets. */
+const suprimGem: Draw = (g, ink) => {
+  g.strokeStyle = ink;
+  g.lineWidth = 0.13;
+  g.lineJoin = 'round';
+  const [w, a] = [0.62, 0.52];
+  g.beginPath();
+  for (const [x, y] of [[0, -0.95], [w, -a], [w, a], [0, 0.95], [-w, a], [-w, -a]] as const) g.lineTo(x, y);
+  g.closePath();
+  for (const [x0, y0, x1, y1] of [[0, -0.95, 0, 0.95], [-w, -a, w, a * 0.4], [w, -a, -w, a * 0.4], [-w, a * 0.4, w, a * 0.4]] as const) {
+    g.moveTo(x0, y0);
+    g.lineTo(x1, y1);
+  }
+  g.stroke();
+};
+
 export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   fe: [fam(0.8, 0.24, { lit: 1 })],
   'asus-tuf': [{ d: dashes(5, 0.22), x: 0.085, w: 0.075, ink: '#a7abb0' }, fam(0.42, 0.31, { ink: '#c3c6ca' }), { d: dashes(5, 0.3), x: 0.665, w: 0.13, ink: '#c3c6ca' }, { d: tufLamp, x: 0.905, w: 0.1, lit: 1 }],
   'asus-prime': [fam(0.255, 0.35, { wrap: 1 }), { s: 'PRIME', x: 0.71, w: 0.46, style: '900', stretch: 2, ink: '#3f4146', wrap: 1, patch: '#101113' }, { s: 'ASUS', x: 0.79, w: 0.115, v: 0.84, style: IT, stretch: 1.4 }],
   'asus-dual': [fam(0.24, 0.36), { s: 'ASUS', x: 0.56, w: 0.17, style: IT, stretch: 1.4 }],
   'asus-dual-silver': [fam(0.22, 0.36), { s: 'ASUS', x: 0.56, w: 0.17, style: IT, stretch: 1.4 }],
-  'rog-astral': [{ d: icon(ROG, 2), x: 0.05, w: 0.04 }, fam(0.2, 0.22)],
-  'msi-gaming': [{ d: dragonMark, x: 0.06, w: 0.035, lit: 1 }, { s: 'msi', x: 0.14, w: 0.09, style: IT, stretch: 1.2, lit: 1 }, fam(0.8)],
+  'rog-astral': [{ d: icon(ROG, 2), x: 0.065, w: 0.06, v: 0.17 }, fam(0.24, 0.27, { v: 0.17 }), { s: 'REPUBLIC OF GAMERS', x: 0.77, w: 0.3, v: 0.29, style: B7, stretch: 1.3, ink: '#2b2d31' }],
+  'msi-gaming': [{ d: dragonMark, x: 0.295, w: 0.06, v: 0.17, lit: 1 }, { s: 'msi', x: 0.405, w: 0.13, v: 0.17, style: IT, stretch: 1.2, lit: 1 }, { d: dashes(3, 0.8), x: 0.68, w: 0.08, v: 0.17, lit: 1 }, fam(0.765, 0.29, { v: 0.84 })],
   'msi-ventus': [fam(0.24, 0.3), { s: 'msi', x: 0.86, w: 0.13, style: IT, stretch: 1.2 }],
   'msi-shadow': [{ s: 'msi', x: 0.14, w: 0.13, style: IT, stretch: 1.2 }, fam(0.72, 0.3)],
-  'msi-suprim': [fam(0.16, 0.22), { s: 'SUPRIM', x: 0.86, w: 0.17, style: B7, stretch: 1.3, lit: 1 }],
-  'msi-vanguard': [fam(0.17, 0.22), { s: 'msi', x: 0.86, w: 0.1, style: IT, stretch: 1.2, lit: 1 }],
+  'msi-suprim': [{ s: 'SUPRIM', x: 0.19, w: 0.19, v: 0.46, style: B7, stretch: 1.3, lit: 1, plate: 1.22 }, fam(0.63, 0.23, { v: 0.88 }), { d: suprimGem, x: 0.87, w: 0.07, v: 0.56, tall: 0.42, lit: 1 }],
+  'msi-vanguard': [fam(0.175, 0.24, { v: 0.89, ink: '#1d1e21' }), { s: 'msi', x: 0.78, w: 0.13, v: 0.5, style: IT, stretch: 1.2, lit: 1, plate: 1.6 }],
   'sapphire-pulse': [{ s: 'SAPPHIRE', x: 0.42, w: 0.17, style: B7, stretch: 1.3, ink: '#b6b9be' }, fam(0.87, 0.18, { ink: '#d3262f', style: '800', stretch: 1.2 })],
   'sapphire-pulse-7': [{ s: 'SAPPHIRE', x: 0.3, w: 0.2, style: B7, stretch: 1.3, ink: '#b6b9be' }, fam(0.86, 0.2, { ink: '#d3262f', style: '800', stretch: 1.2 })],
   'sapphire-pure': [fam(0.87, 0.18, { ink: '#54585f', style: '800', stretch: 1.2 })],
-  'sapphire-nitro': [fam(0.5, 0.18, { style: '800', stretch: 1.2 })],
+  'sapphire-nitro': [{ s: 'RADEON', x: 0.1, w: 0.12, v: 0.72, style: '800', stretch: 1.2, ink: '#c9c5bd', plate: 1.2 }],
   'sapphire-nitro-7': [{ s: 'SAPPHIRE', x: 0.68, w: 0.17, style: B7, stretch: 1.3 }, fam(0.88, 0.16, { style: '800', stretch: 1.2 })],
   'sapphire-nitro-79': [{ s: 'SAPPHIRE', x: 0.68, w: 0.17, style: B7, stretch: 1.3 }, fam(0.88, 0.16, { style: '800', stretch: 1.2 })],
   'gb-windforce': [{ s: 'GIGABYTE', x: 0.17, w: 0.26, style: '800' }, fam(0.8, 0.32)],
   'gb-eagle': [{ s: 'GIGABYTE', x: 0.17, w: 0.25, style: '800' }, fam(0.8, 0.31)],
   'gb-gaming': [fam(0.19, 0.3), { s: 'GIGABYTE', x: 0.81, w: 0.27, style: '800', lit: 1 }],
-  aorus: [fam(0.16, 0.22), { s: 'AORUS', x: 0.42, w: 0.16, style: IT, stretch: 1.3, lit: 1 }],
+  aorus: [fam(0.22, 0.25, { v: 0.29 }), { s: 'AORUS', x: 0.68, w: 0.16, v: 0.28, style: IT, stretch: 1.3, ink: '#84878d' }],
   'aorus-elite': [fam(0.15, 0.19, { style: '800', stretch: 1.2 }), { s: 'AORUS', x: 0.83, w: 0.2, style: IT, stretch: 1.3, lit: 1 }],
   'zotac-solid': [fam(0.23, 0.3, { ink: '#26241f', strip: '#b59c7d' }), { d: dashes(3, 0.8), x: 0.45, w: 0.05, ink: '#26272a' }, { s: 'ZOTAC GAMING', x: 0.62, w: 0.2, style: '900', stretch: 0.85, lit: 1 }, { d: hornMark, x: 0.86, w: 0.06, v: 0.4 }],
   'zotac-twin': [fam(0.24, 0.36), { d: dashes(3, 0.8), x: 0.46, w: 0.055, ink: '#1b1c1e' }, { s: 'ZOTAC GAMING', x: 0.62, w: 0.22, style: '900', stretch: 0.85, ink: '#8d9096' }, { d: hornMark, x: 0.87, w: 0.075, v: 0.4, ink: '#8d9096' }],
@@ -950,6 +970,6 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'xfx-mercury': [],
   'asrock-steel-legend': [{ s: 'STEEL LEGEND', x: 0.265, w: 0.24, v: 0.55, style: '900', stretch: 1.15, ink: '#33363c', glow: 1 }, { d: steelLegend, x: 0.125, w: 0.045, v: 0.55, ink: '#33363c' }, fam(0.86, 0.2, { ink: '#5b6069', style: '800', stretch: 1.2 })],
   'asrock-challenger': [{ s: 'CHALLENGER', x: 0.2, w: 0.3, style: '900', stretch: 0.9 }, fam(0.86, 0.2, { style: '800', stretch: 1.2 })],
-  'asrock-taichi': [{ s: 'TAICHI', x: 0.13, w: 0.15, style: B7, stretch: 1.3, ink: '#c79a55' }, fam(0.87, 0.17, { ink: '#c79a55', style: '800', stretch: 1.2 })],
+  'asrock-taichi': [{ s: 'TAICHI', x: 0.2, w: 0.18, v: 0.2, style: B7, stretch: 1.3, lit: 1 }, fam(0.86, 0.2, { v: 0.2, ink: '#c79a55', style: '800', stretch: 1.2 })],
   'intel-le': [{ s: 'ARC', x: 0.52, w: 0.12, style: '400', stretch: 1.2, lit: 1 }],
 };

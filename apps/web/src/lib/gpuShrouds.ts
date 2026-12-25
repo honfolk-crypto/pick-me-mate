@@ -541,19 +541,19 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'sapphire-nitro': {
-    body: { col: '#8f8a7a', fin: 'mesh' },
+    body: { col: '#87867f', fin: 'mesh' },
     corners: [{ cut: 1.5 }, { cut: 1.5 }, { cut: 1.5 }, { cut: 1.5 }],
     lip: { col: '#26272a', fin: 'gloss' },
     face(k) {
       // Perforated plate with a solid rail along the top, solid ends and a darker bar beside each gap.
-      const S: Paint = { col: '#827d6e', fin: 'metal' };
+      const S: Paint = { col: '#77797b', fin: 'coated' };
       const t = k.yt - (k.yt - k.yb) * 0.07;
       const box = (x0: number, x1: number, y0: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
       k.panel(box(1, k.len - 1, t, k.yt - 0.8), S);
       k.line([[2, t - 0.6], [k.len - 2, t - 0.6]], 0.8, { col: '#4c4a42' });
       k.panel(box(1, k.len * 0.045, k.yb + 1, t - 1.5), S, { down: 0.6 });
       k.panel(box(k.len * 0.965, k.len - 1, k.yb + 1, t - 1.5), S, { down: 0.6 });
-      for (const x of [0.273, 0.729]) k.panel(box(k.len * x - 3.2, k.len * x + 3.2, k.yb + 1, t - 1.5), { col: '#5a574f', fin: 'metal' }, { down: 0.6 });
+      for (const x of [0.273, 0.729]) k.panel(box(k.len * x - 3.2, k.len * x + 3.2, k.yb + 1, t - 1.5), { col: '#66686a', fin: 'coated' }, { down: 0.6 });
     },
   },
 
@@ -812,11 +812,6 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
       k.lamp(rail);
       k.text('RADEON', L * 0.082, k.yt - 7.6, L * 0.105, '#f4f5f7', { rot: -10, style: '800', stretch: 1.25, high: 1 });
       k.text('XFX', L * 0.915, k.yt - 7.6, L * 0.085, '#f4f5f7', { rot: 10, style: 'italic 900', stretch: 1.7, high: 1 });
-      // The light runs the full length of the top edge, narrow in the middle and flaring at both ends, and stops either side of the power plugs.
-      k.edge(k.len * 0.06, k.len * 0.2, 0, 1, 'lamp', -0.7);
-      k.edge(k.len * 0.2, k.len * 0.485, 0.36, 0.64, 'lamp');
-      k.edge(k.len * 0.675, k.len * 0.8, 0.36, 0.64, 'lamp');
-      k.edge(k.len * 0.8, k.len * 0.94, 0, 1, 'lamp', 0.7);
     },
   },
 
