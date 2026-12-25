@@ -10,7 +10,7 @@ the fan behind it, the AC end, the cable sockets where they sit, and the print o
 
 - `psuLookList.ts` says which catalogue entry gets which design.
 - `psuMeasured.ts` holds the designs. Numbers are mm from the top left corner of each side's picture.
-- `psuKit.ts` has the shared parts: hole patterns, fan, wire grille, AC socket, switch, cable sockets, print.
+- `psuKit.ts` has the shared parts: hole patterns, fan, wire grille, AC socket, switch, cable sockets, screws, print.
 - `psuStyles.test.ts` checks that each stays inside its own size and that every unit has a look.
 
 - `psuInside.ts` has what shows through the grilles: the filter's coils and capacitors, heatsinks and transformer.
@@ -20,6 +20,13 @@ are drawn three more times within the next millimetre, which gives the sheet its
 over (1 mm), its paint has a fine grain, and each cable socket is a block of wells 6.5 mm deep with a pin in each. The photos
 were only measured; none is in the repo. The names and logos are redrawn by eye and remain their owners' trademarks (the
 Corsair and MSI dragon outlines are from Simple Icons, CC0).
+
+On its own page each unit is turned so the side with its name faces the viewer and the cable sockets show beside it
+(`psuPose` in `psuMeasured.ts`; units whose name is only on the far side are listed there). In a build nothing is turned.
+
+A design can also say: `cut`, long edges cut at 45° (RMe, RMx); `cables.screws`, screws in the cable end; `oFirst`, the
+switch's O at its top or left end. Print is left out where a socket or its notch sits. `pressed()` draws marks embossed in the
+steel by their lit and shaded edges.
 
 | Design | Units | Measured from |
 | --- | --- | --- |

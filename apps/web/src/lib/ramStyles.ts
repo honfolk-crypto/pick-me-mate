@@ -46,6 +46,7 @@ const KEY = { ddr5: 0.509, ddr4: 0.466 };
 const CLIPS = [[4.2, 6.6], [10.9, 13.7]] as const;
 const CLIP_DEEP = 2;
 
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const PLAIN: RamDesign = { frame: [0, 400, 100, 0], body: [[8, 0], [392, 0], [392, 86], [8, 86]], art: () => {} };
 
 let brushedTex: THREE.DataTexture | null = null;
@@ -296,7 +297,24 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
     for (const [x0, x1] of [[7, key - 8], [key + 8, len - 7]] as const) for (let x = x0, i = 0; x < x1; x += 1.7, i++) if (i % 7 < 5) both(caps, x, x + 0.6, 0.1, 1, 0.35);
   }
   add(chips, reg.mat({ color: bare ? '#2e3034' : '#17181b', roughness: 0.6 }), bare);
-  add(caps, reg.mat({ color: '#a39b8c', metalness: 0.35, roughness: 0.45 }), false);
+  if (bare) {
+    // Each ceramic part has a bright solder end either side.
+    const ends = caps.flatMap((q) => {
+      q.computeBoundingBox();
+      const { min: a, max: b } = q.boundingBox!;
+      const wide = b.x - a.x > b.y - a.y;
+      const t = Math.max(b.x - a.x, b.y - a.y) * 0.24;
+      const o = 0.04;
+      return wide
+        ? [box(a.x - o, a.x + t, a.y - o, b.y + o, b1, b.z + o), box(b.x - t, b.x + o, a.y - o, b.y + o, b1, b.z + o)]
+        : [box(a.x - o, b.x + o, a.y - o, a.y + t, b1, b.z + o), box(a.x - o, b.x + o, b.y - t, b.y + o, b1, b.z + o)];
+    });
+    add(ends, reg.mat({ color: '#d5d7da', metalness: 0.55, roughness: 0.35 }), false);
+    // The legs of the power chip.
+    const legs = range(5).flatMap((i) => [box(66.7 + i * 0.75, 67 + i * 0.75, 18.05, 22.55, b1, b1 + 0.12), box(66.05, 70.55, 18.75 + i * 0.75, 19.05 + i * 0.75, b1, b1 + 0.12)]);
+    add(legs, reg.mat({ color: '#c9ccd1', metalness: 0.6, roughness: 0.35 }), false);
+  }
+  add(caps, reg.mat({ color: bare ? '#b39a72' : '#a39b8c', metalness: 0.35, roughness: 0.45 }), false);
 
   const H = h + SEAT;
   const [fx0, fx1, fy0, fy1] = D.frame;

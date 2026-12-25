@@ -812,7 +812,8 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
       const say = '#e4e6ea';
       p.word('16GB DDR5-5600 UDIMM 1.1V CL46', 600, 360, 108, say, { weight: 600 });
       p.word('CT16G56C46U5', 572, 351.5, 52, say, { weight: 600 });
-      smallPrint(p, 547, 640, [340.5], 5, say);
+      p.word('Product of Malaysia', 602, 343, 56, say, { weight: 600 });
+      p.poly(say, ...range(6).map((i) => rect(548 + i * 3.4, 341, 550.4 + i * 3.4, 345)));
       matrix(p, 547, 320, 16, say);
       matrix(p, 641, 320, 16, say);
       p.word('CE', 574, 328, 15, say, { weight: 500 });
@@ -1102,7 +1103,8 @@ function crucialLabel(p: Pen, x0: number, y0: number, x1: number, y1: number) {
     p.word('CE', ...at(120, 28), 46 * k, say, { weight: 500 });
     p.word('UK', ...at(123, 57), 34 * k, say, { weight: 700 });
     p.word('CA', ...at(123, 78), 34 * k, say, { weight: 700 });
-    for (const [i, end] of [150, 236, 136].entries()) smallPrint(p, at(150, 0)[0], at(150 + end, 0)[0], [at(0, 22 + i * 23)[1]], 13 * k, say);
+    for (const [i, end] of [150, 210].entries()) smallPrint(p, at(150, 0)[0], at(150 + end, 0)[0], [at(0, 22 + i * 23)[1]], 13 * k, say);
+    p.word('Assembled in Mexico', ...at(218, 74), 136 * k, say, { weight: 600 });
     p.dots(say, 14 * k, [at(right - 112, 28)]);
     p.dots('#0d0e10', 11 * k, [at(right - 112, 28)]);
     p.word('20', ...at(right - 112, 28), 14 * k, say, { weight: 700 });
