@@ -54,7 +54,7 @@ import type { SceneInput } from './renderSvg';
 import { cardBehind, placeGpu, shroudEnd } from './gpuPlace';
 import { paintScreen } from './pumpScreen';
 import { fanGeometry, type FanGeometry } from './fanModel';
-import { FITTING_LEN, routeTubes, smoothPath, tubePair } from './tubeRoute';
+import { FITTING_LEN, faceOn, routeTubes, smoothPath, tubePair, type PumpFace } from './tubeRoute';
 import { cadFanForSize } from './cadList';
 import { cadModel, cadSize, noctuaFan } from './cadModels';
 import { COOLER_LOOKS, coolerCadFan } from './coolerLookList';
@@ -81,7 +81,7 @@ import { fanMount, insides, plainShroud, sheet, type FanRow, type PsuBay } from 
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
 import { boardHoles } from './boardHoles';
-import { boardPhoto } from './boardPhotos';
+import { boardPhoto, rearPhoto } from './boardPhotos';
 import { boardPlace } from './boardPlace';
 import { moboLayoutFor, type MoboLayout } from './moboLayout';
 import { styledMobo, type MoboModel } from './moboStyles';
@@ -767,7 +767,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // A card standing upright at the front leaves the slots at the back closed.
       taken: s.gpu && ((s.mobo && cardAt !== 'upright') || farCard) ? [farCard ? 0 : first, (farCard ? 0 : first) + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
       vertical: cardAt === 'vertical',
-      board: s.mobo ? { top: bd.y, ports: moboLayoutFor(s.mobo)?.ports ?? [], shield: moboLayoutFor(s.mobo)?.shield ?? '#1b1c20' } : null,
+      board: s.mobo ? { top: bd.y, ports: moboLayoutFor(s.mobo)?.ports ?? [], shield: moboLayoutFor(s.mobo)?.shield ?? '#1b1c20', photo: rearPhoto(s.mobo) } : null,
       trayEnd: Math.min(D - R, ...zones.filter((z) => z.tray && !z.on).map((z) => z.x - 4)),
       shroud: shrouded ? { x1: shroudEnd(C), y: shroudTop(C) } : null,
     };
@@ -860,7 +860,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   let ramArea: { x0: number; x1: number; y0: number; y1: number; top: number } | null = null;
   /** Highest point (z off the board) of the board's heatsinks over a footprint (case mm), for a top-down cooler. */
   let boardTop = (_x0: number, _x1: number, _y0: number, _y1: number) => 0;
-  const boardLight = glow('#ff2d95', 'rainbow');
+  // Its colours flow across the board, in step with the memory's and the graphics card's.
+  const boardLight = mat({ color: '#0c0c0e', emissive: '#ffffff', emissiveMap: hueStrip(), emissiveIntensity: 1, roughness: 0.4 });
+  if (s.mobo && (moboLayoutFor(s.mobo)?.covers.some((v) => v.light) ?? true)) hueMaps.add(hueStrip());
   if (M) {
     const [bw, bh] = boardSize(M);
     b = { x: C.bd.x, y: C.bd.y, w: bw, h: bh };
@@ -878,7 +880,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const bs = boardSlots(M);
     const screwHoles = boardHoles(M.specs.ff).filter(([x, y]) => x < bw - 4 && y < bh - 4);
     const board = layout
-      ? tracedMobo({ layout, photo: boardPhoto(M), w: b.w, h: b.h, sk: M.specs.sk, ssd: !!s.stor?.specs.m, cpu: !!s.cpu, holes: screwHoles }, reg)
+      ? tracedMobo({ layout, photo: boardPhoto(M), rear: rearPhoto(M), w: b.w, h: b.h, sk: M.specs.sk, ssd: !!s.stor?.specs.m, cpu: !!s.cpu, holes: screwHoles }, reg)
       : styledMobo(
           {
             look: moboLookFor(M),
@@ -1863,7 +1865,19 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     }
     mark('pump');
     // Higher up the head's side, for boards where nothing gets out at the height of its own fittings.
-    const high = { at: P(sx, sy, z0 + pb.h * 0.6), face: [pb.w / 2, pb.d / 2] as [number, number] };
+    // Many heads are narrower there than at their widest, so the sides are felt for on the pump as drawn.
+    const high = () => {
+      const highAt = P(sx, sy, z0 + pb.h * 0.6);
+      const head = group.children.filter((o) => o.userData.part === 'pump');
+      for (const o of head) o.updateMatrixWorld(true);
+      const reach = (way: THREE.Vector3, most: number) => {
+        const from = [-8, 0, 8].map((o) => new THREE.Raycaster(highAt.clone().addScaledVector(way, most + 5).add(new THREE.Vector3(way.y, way.x, 0).multiplyScalar(o)), way.clone().negate(), 0, most + 5));
+        const hits = from.flatMap((r) => r.intersectObjects(head, true).slice(0, 1).map((q) => most + 5 - q.distance));
+        return hits.length ? Math.max(...hits) : most;
+      };
+      const [px, py] = [pb.w / 2, pb.d / 2];
+      return { at: highAt, face: [reach(new THREE.Vector3(1, 0, 0), px), reach(new THREE.Vector3(0, 1, 0), py), reach(new THREE.Vector3(-1, 0, 0), px), reach(new THREE.Vector3(0, -1, 0), py)] as PumpFace };
+    };
     if (radTube) addTubes(radTube.at, radTube.dir, tubeAt, tubeFace, radTube.across, sleeve, high);
   }
   mark('tubes');
@@ -1966,7 +1980,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * through the open space of the case around the other parts (see tubeRoute.ts), and come into whichever side of the
    * pump has a clear way in, as a builder would lay them. Should no clear way exist, they take a simple bend.
    */
-  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, face: [number, number], across: THREE.Vector3, sleeve = '#121318', high?: { at: THREE.Vector3; face: [number, number] }) {
+  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, face: PumpFace, across: THREE.Vector3, sleeve = '#121318', high?: () => { at: THREE.Vector3; face: PumpFace }) {
     const tubeM = mat({ color: sleeve, roughness: 0.75 });
     const avoid = new Set(['gpu', 'ram', 'fans', 'radiator', 'psu', 'shroud', 'board', 'pump', 'drive', 'cooler']);
     const obstacles: THREE.Box3[] = [];
@@ -1976,12 +1990,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // Out of an upright one they run straight past the fans (25 mm) before turning up in front of them.
     // Out of a flat radiator the tubes hang most of the way down (or up) to the pump's height before turning.
     const startArm = d.y !== 0 ? Math.abs(a0.y - pumpAt.y) * 0.8 : d.x !== 0 ? 40 : undefined;
-    const find = (pump: THREE.Vector3, pumpFace: [number, number]) => routeTubes({ start: a0, startDir: d, pump, pumpFace, startArm, bounds, obstacles });
+    const find = (pump: THREE.Vector3, pumpFace: PumpFace) => routeTubes({ start: a0, startDir: d, pump, pumpFace, startArm, bounds, obstacles });
     // A small board can hem the pump in with heatsinks, memory and the card, so low fittings have no way out sideways, or a tight one.
     // Real ones swivel and the tubes climb beside the head; here they plug in further up instead.
     let route = find(pumpAt, face);
-    if ((!route || route.room < 15) && high && high.at.z > pumpAt.z) {
-      const up = find(high.at, high.face);
+    const spare = (!route || route.room < 15) && high?.();
+    if (spare && spare.at.z > pumpAt.z) {
+      const up = find(spare.at, spare.face);
       if (up && (!route || up.room > route.room)) route = up;
     }
     let curve: THREE.Curve<THREE.Vector3>;
@@ -1993,7 +2008,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const dx = a0.x - pumpAt.x;
       const dy = a0.y - pumpAt.y;
       side = Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
-      const e = pumpAt.clone().addScaledVector(side, (side.x ? face[0] : face[1]) + FITTING_LEN);
+      const e = pumpAt.clone().addScaledVector(side, faceOn(face, side) + FITTING_LEN);
       const arm = Math.max(30, Math.min(110, a0.distanceTo(pumpAt) * 0.4));
       curve = new THREE.CubicBezierCurve3(a0, a0.clone().addScaledVector(d, arm), e.clone().addScaledVector(side, arm), e);
     }

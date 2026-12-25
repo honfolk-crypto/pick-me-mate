@@ -10,13 +10,16 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-import { fins, headerPins, HOLLOW, plugKind, PORT_OUT, powerPlug, rearPorts, sataBlock, sataUp, shroud, slab, STEEL, underside, upright, type Bit } from './moboDetail';
-import type { MoboLayout, Pt } from './moboLayout';
+import { fins, headerPins, HOLLOW, plugKind, PORT_OUT, powerPlug, rearPorts, sataBlock, sataUp, shroud, usbC, slab, STEEL, underside, upright, type Bit } from './moboDetail';
+import { REAR_VIEW, type MoboLayout, type Pt } from './moboLayout';
+import { lightMask, quiet, shinesUnder, SPREAD } from './moboLight';
 import type { MoboRegistry } from './moboStyles';
 
 export interface TracedInput {
   layout: MoboLayout;
   photo: HTMLImageElement | null;
+  /** The maker's picture of the rear ports, for boards that have one. */
+  rear?: HTMLImageElement | null;
   w: number;
   h: number;
   /** Socket type from the catalogue (AM5, AM4, LGA1700, LGA1851). */
@@ -39,33 +42,20 @@ const bbox = (p: Pt[]) => {
 };
 const rect = (x0: number, x1: number, y0: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
-/**
- * The photo in black and white with its darks pushed down, so a lit logo keeps its drawing in any colour. Plain white
- * (a white cover round the logo) is left see-through.
- */
-function litCopy(img: HTMLImageElement): HTMLCanvasElement {
-  const cv = document.createElement('canvas');
-  cv.width = Math.round(img.naturalWidth / 2);
-  cv.height = Math.round(img.naturalHeight / 2);
-  const g = cv.getContext('2d');
-  if (!g) return cv;
-  g.drawImage(img, 0, 0, cv.width, cv.height);
-  const d = g.getImageData(0, 0, cv.width, cv.height);
-  for (let i = 0; i < d.data.length; i += 4) {
-    const v = Math.max(d.data[i]!, d.data[i + 1]!, d.data[i + 2]!) / 255;
-    const sat = v ? 1 - Math.min(d.data[i]!, d.data[i + 1]!, d.data[i + 2]!) / 255 / v : 0;
-    d.data[i] = d.data[i + 1] = d.data[i + 2] = 255 * v * v;
-    d.data[i + 3] = 255 * (1 - THREE.MathUtils.smoothstep(v, 0.55, 0.8) * (1 - THREE.MathUtils.smoothstep(sat, 0.1, 0.35)));
-  }
-  g.putImageData(d, 0, 0);
-  return cv;
+/** Where the photo shows a point of the board that stands z off it: things nearer the camera look spread out, or lean. */
+function seenAt(L: MoboLayout, w: number, h: number) {
+  const [cx, cy] = L.cam ?? [w / 2, h / 2];
+  const [kx, ky] = L.shift ?? [0, 0];
+  return ([x, y]: Pt, z: number): Pt => {
+    const s = 1 / (1 - L.k * z);
+    return [(x - cx) * s + cx + kx * z, (y - cy) * s + cy + ky * z];
+  };
 }
 
 /** The photo without the tall parts, which reach over the board beside them in it: plain circuit board there. */
-function boardFace(img: HTMLImageElement, L: MoboLayout, w: number, h: number): HTMLCanvasElement {
+function boardFace(img: HTMLImageElement | HTMLCanvasElement, L: MoboLayout, w: number, h: number): HTMLCanvasElement {
   const cv = document.createElement('canvas');
-  cv.width = img.naturalWidth;
-  cv.height = img.naturalHeight;
+  [cv.width, cv.height] = img instanceof HTMLImageElement ? [img.naturalWidth, img.naturalHeight] : [img.width, img.height];
   const g = cv.getContext('2d');
   if (!g) return cv;
   g.drawImage(img, 0, 0);
@@ -74,34 +64,36 @@ function boardFace(img: HTMLImageElement, L: MoboLayout, w: number, h: number): 
   g.fillStyle = g.strokeStyle = L.pcb;
   g.lineWidth = 1.5 * px;
   g.lineJoin = 'round';
-  const [cx, cy] = L.cam ?? [w / 2, h / 2];
+  const at = seenAt(L, w, h);
   const hide = (p: Pt[], z: number) => {
     // Swept from the board up to its top.
     for (let i = 0; i <= 4; i++) {
-      const s = 1 / (1 - (L.k * z * i) / 4);
-      const [kx, ky] = [((L.shift?.[0] ?? 0) * z * i) / 4, ((L.shift?.[1] ?? 0) * z * i) / 4];
       g.beginPath();
-      for (const [x, y] of p) g.lineTo(((x - cx) * s + cx + kx + M) * px, ((y - cy) * s + cy + ky + M) * px);
+      for (const q of p) {
+        const [x, y] = at(q, (z * i) / 4);
+        g.lineTo((x + M) * px, (y + M) * px);
+      }
       g.closePath();
       g.fill();
       g.stroke();
     }
   };
   for (const v of L.covers) hide(v.p, v.h);
-  for (const [x, y, a, b, z] of L.boxes) if (z > 8) hide(rect(x, x + a, y, y + b), z);
+  for (const [x, y, a, b, z] of L.boxes) if (z >= 7) hide(rect(x, x + a, y, y + b), z);
+  for (const [x, y, r, z] of L.rounds) if (z > 6) hide(Array.from({ length: 16 }, (_, i): Pt => [x + r * Math.cos((i * Math.PI) / 8), y + r * Math.sin((i * Math.PI) / 8)]), z);
   return cv;
 }
 
 /** Each photo's worked-out copies, kept with it: the viewer redraws the board on every change to the build. */
-const copies = new WeakMap<HTMLImageElement, { lit?: HTMLCanvasElement; face?: HTMLCanvasElement; under?: HTMLCanvasElement }>();
-const kept = (img: HTMLImageElement, k: 'lit' | 'face' | 'under', make: () => HTMLCanvasElement) => {
+const copies = new WeakMap<HTMLImageElement, { lit?: HTMLCanvasElement; face?: HTMLCanvasElement; under?: HTMLCanvasElement; quiet?: HTMLCanvasElement }>();
+const kept = (img: HTMLImageElement, k: 'lit' | 'face' | 'under' | 'quiet', make: () => HTMLCanvasElement) => {
   const c = copies.get(img) ?? {};
   copies.set(img, c);
   return (c[k] ??= make());
 };
 
-/** What a piece of the board wears: the photo, the photo without its tall parts, the painted underside, the light, or a plain "colour:metalness:roughness". */
-type Skin = 'photo' | 'face' | 'under' | 'lit' | `#${string}`;
+/** What a piece of the board wears: the photo, the photo without its tall parts, the painted underside, the rear ports' picture, the light, or a plain "colour:metalness:roughness". */
+type Skin = 'photo' | 'plastic' | 'face' | 'under' | 'rear' | 'lit' | `#${string}`;
 type Rows = [x0: number, x1: number, y0: number, y1: number][];
 type Tall = { x0: number; x1: number; y0: number; y1: number; z: number };
 interface Shapes {
@@ -143,7 +135,7 @@ const shapes = new WeakMap<MoboLayout, Map<string, Shapes>>();
 
 export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
   const L = c.layout;
-  const key = `${c.w}:${c.h}:${c.sk}:${c.cpu}:${c.ssd}:${!!c.photo}`;
+  const key = `${c.w}:${c.h}:${c.sk}:${c.cpu}:${c.ssd}:${!!c.photo}:${!!c.rear}`;
   const known = shapes.get(L) ?? new Map<string, Shapes>();
   shapes.set(L, known);
   const s = known.get(key) ?? shape(c);
@@ -157,17 +149,33 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
     t.needsUpdate = true;
     return t;
   };
+  /** Its grooves, fins, screws and printing catch the light: what is dark in the photo lies deeper. */
+  const relief = (map: THREE.Texture, bumpScale: number) => ({ map, bumpMap: map, bumpScale });
   const made = new Map<Skin, THREE.Material>();
+  const M = L.m ?? MARGIN;
+  const at = seenAt(L, c.w, c.h);
+  const lights = L.lit || L.covers.some((v) => v.light);
+  // Pale metal shows its fine grain too; at full depth that looks like sandpaper from the side.
+  const depth = L.covers.filter((v) => new THREE.Color(v.c).getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace).l > 0.5).length * 2 > L.covers.length ? 0.4 : 1.1;
+  const plain = () => (lights ? kept(c.photo!, 'quiet', () => quiet(c.photo!, L, c.w, M, at)) : c.photo!);
   const material = (m: Skin): THREE.Material => {
     const img = c.photo;
-    if (m === 'photo') return reg.mat({ map: picture(img!), metalness: 0, roughness: 0.55 });
-    if (m === 'face') return reg.mat({ map: picture(kept(img!, 'face', () => boardFace(img!, L, c.w, c.h))), metalness: 0, roughness: 0.6 });
+    // Part metal: black parts then keep their black in the studio's light, and bare metal shines in its own colour.
+    if (m === 'photo') return reg.mat({ ...relief(picture(plain()), depth), metalness: 0.45, roughness: 0.46 });
+    // Matt, or a black slot turns grey in the light from the side.
+    if (m === 'plastic') return reg.mat({ ...relief(picture(plain()), 0.8), metalness: 0, roughness: 0.85 });
+    if (m === 'face') return reg.mat({ ...relief(picture(kept(img!, 'face', () => boardFace(plain(), L, c.w, c.h))), 0.5), metalness: 0.3, roughness: 0.55 });
     if (m === 'under') return reg.mat({ map: picture(kept(img!, 'under', () => underside(L, c.w, c.h, c.holes ?? []))), metalness: 0.1, roughness: 0.55 });
+    if (m === 'rear') return reg.mat({ map: picture(c.rear!), alphaTest: 0.5, metalness: 0, roughness: 0.9 });
     if (m === 'lit') {
       const lit = reg.light() as THREE.MeshStandardMaterial;
       if (img) {
+        const mask = reg.tex(new THREE.Texture(kept(img, 'lit', () => lightMask(img, L, c.w, c.h, M, at))));
+        mask.channel = 1;
+        mask.needsUpdate = true;
+        lit.alphaMap = mask;
         lit.transparent = true;
-        lit.emissiveMap = lit.map = picture(kept(img, 'lit', () => litCopy(img)));
+        lit.depthWrite = false;
       }
       return lit;
     }
@@ -225,29 +233,26 @@ function shape(c: TracedInput): Shapes {
   const mesh = (g: THREE.BufferGeometry, m: Skin, rows?: Rows) => {
     pieces.push({ g, m, rows });
   };
-  /**
-   * Lay the photo over a shape whose top is at height z. Things nearer the camera look spread out from the photo's
-   * centre, so the higher the part, the further out its picture is.
-   */
-  const wear = (g: THREE.BufferGeometry, z: number) => {
+  const at = seenAt(L, w, h);
+  /** Lay the photo over a shape: each point wears what the camera saw there, at its own height. */
+  const wear = (g: THREE.BufferGeometry, name = 'uv') => {
     const pos = g.attributes.position!;
     const uv = new Float32Array(pos.count * 2);
-    const s = 1 / (1 - L.k * z);
-    const [cx, cy] = L.cam ?? [w / 2, h / 2];
-    const [kx, ky] = [(L.shift?.[0] ?? 0) * z, (L.shift?.[1] ?? 0) * z];
     for (let i = 0; i < pos.count; i++) {
-      uv[i * 2] = ((pos.getX(i) - cx) * s + cx + kx + M) / (w + M * 2);
-      uv[i * 2 + 1] = 1 - ((-pos.getY(i) - cy) * s + cy + ky + M) / (h + M * 2);
+      const [x, y] = at([pos.getX(i), -pos.getY(i)], pos.getZ(i));
+      uv[i * 2] = (x + M) / (w + M * 2);
+      uv[i * 2 + 1] = 1 - (y + M) / (h + M * 2);
     }
-    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    g.setAttribute(name, new THREE.BufferAttribute(uv, 2));
     return g;
   };
   /** Split a shape into what a camera above it sees, which wears the photo, and its sides in their own colour. */
-  const dress = (g0: THREE.BufferGeometry, z: number, col: string, solo: boolean, rows?: Rows) => {
+  const dress = (g0: THREE.BufferGeometry, col: string, solo: boolean, rows?: Rows, matt = false) => {
     const g = g0.index ? g0.toNonIndexed() : g0;
     if (g !== g0) g0.dispose();
     const pos = g.attributes.position!.array;
     const nor = g.attributes.normal!.array;
+    const plastic = matt && new THREE.Color(col).getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace).l < 0.3;
     const part = { top: { p: [] as number[], n: [] as number[] }, side: { p: [] as number[], n: [] as number[] } };
     for (let i = 0; i < pos.length; i += 9) {
       const nz = nor[i + 2]!;
@@ -256,33 +261,34 @@ function shape(c: TracedInput): Shapes {
       for (let j = i; j < i + 9; j++) (t.p.push(pos[j]!), t.n.push(nor[j]!));
     }
     g.dispose();
-    for (const [t, m] of [[part.top, skin(col)], [part.side, mat(col, 0.35, 0.5)]] as const) {
+    for (const [t, m] of [[part.top, plastic && c.photo ? 'plastic' : skin(col)], [part.side, plastic ? mat(col, 0, 0.85) : mat(col, 0.35, 0.5)]] as const) {
       if (!t.p.length) continue;
       const q = new THREE.BufferGeometry();
       q.setAttribute('position', new THREE.Float32BufferAttribute(t.p, 3));
       q.setAttribute('normal', new THREE.Float32BufferAttribute(t.n, 3));
-      wear(q, z);
+      wear(q);
       if (solo) mesh(q, m, rows);
       else put(m, q);
     }
   };
   /** An upright shape from an outline, z0 to z1, with its top edge taken off. */
-  const block = (p: Pt[], z0: number, z1: number, col: string, solo = z1 > 8, edge = 0.7) => {
-    const bev = Math.min(edge, (z1 - z0) * 0.25);
+  const block = (p: Pt[], z0: number, z1: number, col: string, solo = z1 > 8, edge = 0.7, matt = false) => {
+    const q = bbox(p);
+    const bev = Math.min(edge, (z1 - z0) * 0.3, Math.min(q.x1 - q.x0, q.y1 - q.y0) * 0.12);
     const shape = new THREE.Shape(p.map(([x, y]) => new THREE.Vector2(x, -y)));
-    const g = new THREE.ExtrudeGeometry(shape, { depth: z1 - z0 - bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelOffset: -bev, bevelSegments: 1, curveSegments: 1 });
+    const g = new THREE.ExtrudeGeometry(shape, { depth: z1 - z0 - bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelOffset: -bev, bevelSegments: edge > 1 ? 3 : 1, curveSegments: 1 });
     // Press the bevel at the foot flat, and leave out what lies on the board.
     const pos = g.attributes.position!;
     for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.max(0, pos.getZ(i)) + z0);
     const rows = solo ? rowsOf(p) : undefined;
     if (z1 > 8) for (const [x0, x1, y0, y1] of rows ?? rowsOf(p)) tall.push({ x0, x1, y0, y1, z: z1 });
-    dress(g, z1, col, solo, rows);
+    dress(g, col, solo, rows, matt);
   };
   const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, col: string, own?: Skin) => {
     const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
     g.translate((x0 + x1) / 2, -(y0 + y1) / 2, (z0 + z1) / 2);
     if (z1 > 8) tall.push({ x0, x1, y0, y1, z: z1 });
-    if (!own) dress(g, z1, col, z1 > 8);
+    if (!own) dress(g, col, z1 > 8, undefined, true);
     else if (z1 > 8) mesh(g, own);
     else put(own, g);
   };
@@ -290,11 +296,11 @@ function shape(c: TracedInput): Shapes {
     const g = new THREE.CylinderGeometry(r, r, z, 18);
     g.rotateX(Math.PI / 2);
     g.translate(x, -y, z / 2);
-    dress(g, z, col, false);
+    dress(g, col, false);
   };
 
   // ----- circuit board -----
-  const outline: Pt[] = [[0, 0], ...(L.edge ?? [[w, 0], [w, h]]), [0, h]];
+  const outline = rounded([[0, 0], ...(L.edge ?? ([[w, 0], [w, h]] as Pt[])), [0, h]], 2.5);
   const holes = c.holes ?? [];
   {
     const drill = holes.map(([x, y]) => Array.from({ length: 16 }, (_, i): Pt => [x + 2 * Math.cos((i / 8) * Math.PI), y + 2 * Math.sin((i / 8) * Math.PI)]));
@@ -309,17 +315,33 @@ function shape(c: TracedInput): Shapes {
       g.setAttribute('position', new THREE.Float32BufferAttribute(part[k], 3));
       g.computeVertexNormals();
       if (k === 'under') g.setAttribute('uv', new THREE.Float32BufferAttribute(part.under.flatMap((v, i, a) => (i % 3 ? [] : [v / w, 1 + a[i + 1]! / h])), 2));
-      else wear(g, 0);
+      else wear(g);
       pieces.push({ g, m });
     }
   }
+
+  // ----- lights -----
+  /** A lit area at height z, with room round it for its glow, which fades out before the edge. */
+  const shine = (p: Pt[], z: number, room: number, x0: number) => {
+    const b = bbox(p);
+    const far = c.photo ? room : 0;
+    const [lx, ly] = [[Math.max(x0, b.x0 - far), Math.min(w, b.x1 + far)], [Math.max(0, b.y0 - far), Math.min(h, b.y1 + far)]] as [Pt, Pt];
+    if (lx[1] - lx[0] < 1 || ly[1] - ly[0] < 1) return;
+    const g = new THREE.PlaneGeometry(lx[1] - lx[0], ly[1] - ly[0]).translate((lx[0] + lx[1]) / 2, -(ly[0] + ly[1]) / 2, z);
+    wear(g, 'uv1');
+    // The colours run across the board, one round of them every 160 mm.
+    const [pos, uv] = [g.attributes.position!, g.attributes.uv!];
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) - pos.getY(i) * 0.7) / 160, 0.5);
+    put('lit', g);
+  };
+  for (const p of L.lit ?? []) shine(p, 0.2, 8, 0);
 
   // ----- heatsinks and covers -----
   for (const v of L.covers) {
     // Kept to the board: a real I/O cover reaches a few mm past its edge, into the case's rear opening.
     // It starts behind the plate its ports come through.
-    const x0 = v.k === 'io' && L.ports?.length ? PORT_OUT : 0;
-    const onBoard = (p: Pt[]) => p.map(([x, y]) => [Math.min(w, Math.max(x0, x)), Math.min(h, Math.max(0, y))] as Pt);
+    const io0 = v.k === 'io' && L.ports?.length ? PORT_OUT : 0;
+    const onBoard = (p: Pt[]) => p.map(([x, y]) => [Math.min(w, Math.max(io0, x)), Math.min(h, Math.max(0, y))] as Pt);
     const plate = Math.min(9, v.h * 0.28);
     const sides = v.k === 'vrm' && v.h >= 14 ? fins(onBoard(v.p), v.h, plate) : null;
     if (sides) {
@@ -327,23 +349,23 @@ function shape(c: TracedInput): Shapes {
       sides.forEach((q) => q.dispose());
       mesh(g, mat(v.c, 0.45, 0.45), rowsOf(onBoard(v.p)));
     }
-    block(onBoard(v.p), sides ? v.h - plate : 0, v.h, v.c, true, v.k === 'io' || v.k === 'vrm' ? 1.4 : 0.9);
+    block(onBoard(v.p), sides ? v.h - plate : 0, v.h, v.c, true, v.k === 'io' || v.k === 'vrm' ? 2.2 : 1.2);
     for (const s of v.steps ?? []) if (s.h > v.h) block(onBoard(s.p), v.h - 0.1, s.h, v.c, true);
     for (const p of v.light ?? []) {
       const b = bbox(p);
+      const under = shinesUnder(v, p);
       const [mx, my] = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
       const over = (v.steps ?? []).filter((s) => inside(s.p, mx, my)).map((s) => s.h);
-      const z = Math.max(v.h, ...over);
-      const g = new THREE.ShapeGeometry(new THREE.Shape(p.map(([x, y]) => new THREE.Vector2(Math.max(0.5, x), -Math.max(0.5, y)))));
-      g.translate(0, 0, z + 0.15);
-      put('lit', wear(g, z));
+      // Light from under a cover lies on the board.
+      if (under) shine(p, 0.2, SPREAD * 1.5, 0);
+      else shine(p, Math.max(v.h, ...over) + 0.15, 8, io0);
     }
   }
 
   // ----- CPU socket -----
   const [sx, sy] = L.socket;
   const black = '#17181b';
-  const steel = '#9ba0a7';
+  const steel = '#83868b';
   const am4 = c.sk === 'AM4';
   const intel = c.sk.startsWith('LGA');
   if (am4) {
@@ -354,8 +376,8 @@ function shape(c: TracedInput): Shapes {
     const [ox, oy] = intel ? [27, 34] : [28, 34];
     const [ix, iy] = intel ? [17.5, 21.5] : [18.5, 18.5];
     const corner = (x: number, y: number, q: number): Pt[] => [[sx - x + q, sy - y], [sx + x - q, sy - y], [sx + x, sy - y + q], [sx + x, sy + y - q], [sx + x - q, sy + y], [sx - x + q, sy + y], [sx - x, sy + y - q], [sx - x, sy - y + q]];
-    dress(upright(corner(ox, oy, 3), 0, 4.2, [corner(ix, iy, 1.5)]), 4.2, steel, false);
-    if (!c.cpu) dress(upright(corner(ix, iy, 1.5), 0, 3), 3, black, false);
+    dress(upright(corner(ox, oy, 3), 0, 4.2, [corner(ix, iy, 1.5)]), steel, false);
+    if (!c.cpu) dress(upright(corner(ix, iy, 1.5), 0, 3), black, false);
     // The lever that holds it down, along the right-hand side.
     const rod = new THREE.CylinderGeometry(0.95, 0.95, oy * 1.75, 8).translate(sx + ox + 2.6, -sy, 3);
     put(STEEL, rod);
@@ -385,19 +407,22 @@ function shape(c: TracedInput): Shapes {
 
   // ----- memory and expansion slots -----
   // Memory slots are channels: two walls with the contacts' gap between them, and a clip at each end.
+  // Measured from clip to clip: between them is room for a 133.35 mm stick.
+  const middle = (L.dimmY[0] + L.dimmY[1]) / 2;
+  const reach = Math.max(71.5, (L.dimmY[1] - L.dimmY[0]) / 2);
   for (const x of L.dimm) {
-    const [y0, y1] = L.dimmY;
+    const [y0, y1] = [middle - 66.9, middle + 66.9];
     for (const v of [-1, 1]) box(x + v * 2 - 1.2, x + v * 2 + 1.2, y0, y1, 0, 4, L.dimmC);
     put(HOLLOW, slab(x - 0.9, x + 0.9, y0, y1, 0, 1.4));
-    for (const [a, b, out] of [[y0 - 5, y0, -1], [y1, y1 + 5, 1]] as const) {
+    for (const [a, b, out] of [[middle - reach, y0, -1], [y1, middle + reach, 1]] as const) {
       const [p, q] = [Math.max(0, a), Math.min(h, b)];
       if (q - p < 1) continue;
       // Tallest next to the stick, sloping away from it.
       const [near, far] = out < 0 ? [q, p] : [p, q];
       const side = new THREE.Shape([[near, 0], [near, 8], [near + (far - near) * 0.45, 8], [far, 5], [far, 0]].map(([u, v]) => new THREE.Vector2(u, v)));
-      const g = new THREE.ExtrudeGeometry(side, { depth: 6.4, bevelEnabled: false });
-      g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0))).translate(x + 3.2, 0, 0);
-      dress(g, 8, L.dimmC, false);
+      const g = new THREE.ExtrudeGeometry(side, { depth: 5.8, bevelEnabled: false });
+      g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0))).translate(x + 2.9, 0, 0);
+      dress(g, L.dimmC, false, undefined, true);
     }
   }
   // Card slots likewise, with the bar that keys the card a little way in.
@@ -409,12 +434,17 @@ function shape(c: TracedInput): Shapes {
     const key = s.x + 14;
     const wall = upright(rect(s.x, x1, s.y - r, s.y + r), 0, 11, [rect(s.x + 1.6, key, s.y - 1, s.y + 1), rect(key + 1.8, x1 - 1.6, s.y - 1, s.y + 1)]);
     tall.push({ x0: at[0], x1: at[1], y0: at[2], y1: at[3], z: 11 });
-    dress(wall, 11, col, true, [at]);
+    dress(wall, col, true, [at], true);
     put(HOLLOW, slab(s.x + 1, x1 - 1, s.y - 1.2, s.y + 1.2, 0, 4));
-    // The clip that holds a graphics card.
-    if (s.s === 16 && x1 + 8 < w) {
-      box(x1 + 0.5, x1 + 8, s.y - 4, s.y + 4, 0, 5, s.c ?? black);
-      box(x1 + 3.4, x1 + 6, s.y - 4, s.y + 4, 5, 8, s.c ?? black);
+    // The clip that holds a graphics card: a neck, and the paddle you press, split down its middle.
+    const pad = x1 + 11;
+    if (s.s === 16 && !s.open && x1 + 17 < w && !L.covers.some((v) => rowsOf(v.p).some(([u0, u1, v0, v1]) => pad > u0 && pad < u1 && s.y > v0 && s.y < v1))) {
+      const col = s.c ?? black;
+      const paddle: Pt[] = { square: [[9, 5.6], [17, 5.6]], slim: [[5, 3.6], [16, 3.6]], wide: [[4.8, 2.8], [9.5, 7], [17, 7]] }[L.latch ?? 'wide'] as Pt[];
+      const foot = paddle[0]![0];
+      box(x1 + 0.3, x1 + foot, s.y - 2.8, s.y + 2.8, 0, 6, col);
+      const side = (k: number) => paddle.map(([u, v]): Pt => [x1 + u, Math.min(h, s.y + v * k)]);
+      block([...side(-1), ...side(1).reverse(), [x1 + foot, s.y + 1], [x1 + 13.6, s.y + 1], [x1 + 13.6, s.y - 1], [x1 + foot, s.y - 1]], 0, 8, col, false, 0.7, true);
     }
   }
 
@@ -424,10 +454,12 @@ function shape(c: TracedInput): Shapes {
   if (ports.length) {
     const top = Math.max(...ports.map((p) => p.z1));
     const span: Rows[number] = [0, PORT_OUT, Math.max(0, Math.min(...ports.map((p) => p.y)) - 1), Math.min(h, Math.max(...ports.map((p) => p.y + p.h)) + 1)];
-    putTall(rearPorts(ports.map((p) => ({ ...p, y: Math.max(0.2, p.y) }))), top, span);
+    putTall(rearPorts(ports.map((p) => ({ ...p, y: Math.max(0.2, p.y) })), !!c.rear), top, span);
     // Ports standing in the open need a body behind their mouth, where the layout has none: one for each stack.
+    // It ends where a cover over the ports begins.
+    const coverFrom = (y0: number, y1: number) => Math.min(...L.covers.filter((v) => v.h > 25).flatMap((v) => rowsOf(v.p).flatMap(([x, , a, b]) => (b > y0 && a < y1 ? [x] : []))), Infinity);
     const backed = (y0: number, y1: number) =>
-      L.covers.some((v) => v.h > 25 && rowsOf(v.p).some(([x, , a, b]) => x < 14 && b > y0 && a < y1)) ||
+      coverFrom(y0, y1) < 5 ||
       L.boxes.some(([x, y, , b, z]) => z > 9 && x < 12 && y < y1 && y + b > y0);
     const stacks: { y0: number; y1: number; z: number; audio: boolean }[] = [];
     for (const p of [...ports].sort((a, b) => a.y - b.y)) {
@@ -436,8 +468,21 @@ function shape(c: TracedInput): Shapes {
       if (last && p.y < last.y1 - 1) Object.assign(last, { y1: Math.max(last.y1, p.y + p.h), z: Math.max(last.z, p.z1), audio: last.audio && audio });
       else stacks.push({ y0: p.y, y1: p.y + p.h, z: p.z1, audio });
     }
-    for (const q of stacks) if (!backed(q.y0, q.y1)) box(PORT_OUT, q.audio ? 13 : 18, Math.max(0, q.y0 - 0.3), Math.min(h, q.y1 + 0.3), 0, q.z + 0.5, black, mat(q.audio ? '#1d1d20' : '#b4b8be', q.audio ? 0.05 : 0.8, q.audio ? 0.55 : 0.36));
-    for (const v of io) {
+    for (const q of stacks) if (!backed(q.y0, q.y1)) box(PORT_OUT, Math.min(q.audio ? 13 : 18, coverFrom(q.y0, q.y1)), Math.max(0, q.y0 - 0.3), Math.min(h, q.y1 + 0.3), 0, q.z + 0.5, black, mat(q.audio ? '#1d1d20' : '#b4b8be', q.audio ? 0.05 : 0.8, q.audio ? 0.55 : 0.36));
+    if (c.rear) {
+      // The maker's picture of the plate, or on the fronts of the bare ports, facing the rear.
+      const V = REAR_VIEW;
+      const plate = L.rear === 'plate';
+      const [y0, y1, z0, z1] = [Math.max(0, V.y0), Math.min(h, V.y1), plate ? -3 : 0, V.z1];
+      const x = plate ? PORT_OUT - 0.75 : PORT_OUT - 0.04;
+      const g = new THREE.PlaneGeometry(y1 - y0, z1 - z0);
+      const uv = g.attributes.uv!;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, (y0 + uv.getX(i) * (y1 - y0) - V.y0) / (V.y1 - V.y0), (z0 + uv.getY(i) * (z1 - z0) - V.z0) / (V.z1 - V.z0));
+      g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0))).translate(x, -(y0 + y1) / 2, (z0 + z1) / 2);
+      mesh(g, 'rear', [[x, x + 0.1, y0, y1]]);
+      if (plate) mesh(slab(x + 0.02, PORT_OUT, 0.4, Math.min(h, 156.6), -1.9, 42), mat(L.shield ?? '#1c1c1e', 0.3, 0.5), [[x, PORT_OUT, 0.4, 156.6]]);
+    }
+    for (const v of c.rear && L.rear === 'plate' ? [] : io) {
       const b = bbox(v.p);
       if (b.x0 > 4) continue;
       const [y0, y1] = [Math.max(0, b.y0), Math.min(h, b.y1)];
@@ -453,9 +498,13 @@ function shape(c: TracedInput): Shapes {
     const kind = whole ? plugKind(o) : null;
     const at: Rows[number] = [x0, x1, y0, y1];
     if (kind === 'power') putTall(powerPlug(o), z, at);
-    else if (kind === 'sata' && (x + a > w - 3 || y + b > h - 3)) putTall(sataBlock(o, w), z, at);
-    else if (kind === 'sataUp') putTall(sataUp(o), z, at);
+    else if (kind === 'sata' && (x + a > w - 3 || y + b > h - 3)) {
+      putTall(sataBlock(o, w), z, at);
+      // Its top as the photo shows it.
+      if (c.photo) put('photo', wear(new THREE.PlaneGeometry(x1 - x0, y1 - y0).translate((x0 + x1) / 2, -(y0 + y1) / 2, z + 0.05)));
+    } else if (kind === 'sataUp') putTall(sataUp(o), z, at);
     else if (kind === 'shroud') putTall(shroud(o), z, at);
+    else if (kind === 'usbC') putTall(usbC(o), z, at);
     else if (kind === 'pins') {
       box(x0, x1, y0, y1, 0, 2.4, col);
       for (const [m, g] of headerPins(o)) put(m, g);
@@ -465,6 +514,8 @@ function shape(c: TracedInput): Shapes {
       box(port ? PORT_OUT : x0, x1, y0, y1, 0, z, col);
     }
   }
+  // A coin battery sits in a holder.
+  for (const [x, y, r] of L.rounds) if (r > 8) round(Math.min(w - r - 0.9, Math.max(r + 0.9, x)), Math.min(h - r - 0.9, y), r + 0.9, 3.4, black);
   for (const [x, y, r, z, col] of L.rounds) round(Math.min(w - r, Math.max(r, x)), Math.min(h - r, Math.max(r, y)), r, z, col);
 
   if (c.ssd && L.ssd) {
@@ -489,6 +540,22 @@ function shape(c: TracedInput): Shapes {
     if (g) mesh(g, m);
   }
   return { pieces, tall };
+}
+
+/** An outline with its square corners rounded off. */
+function rounded(p: Pt[], r: number): Pt[] {
+  const n = p.length;
+  return p.flatMap(([x, y], i): Pt[] => {
+    const [a, b] = [p[(i + n - 1) % n]!, p[(i + 1) % n]!];
+    const [u, v] = [Math.hypot(a[0] - x, a[1] - y), Math.hypot(b[0] - x, b[1] - y)];
+    const [ax, ay, bx, by] = [(a[0] - x) / u, (a[1] - y) / u, (b[0] - x) / v, (b[1] - y) / v];
+    if (!(u > r * 2 && v > r * 2) || Math.abs(ax * bx + ay * by) > 0.1) return [[x, y]];
+    const [cx, cy] = [x + (ax + bx) * r, y + (ay + by) * r];
+    return Array.from({ length: 7 }, (_, k): Pt => {
+      const t = (k / 6) * (Math.PI / 2);
+      return [cx - (bx * Math.cos(t) + ax * Math.sin(t)) * r, cy - (by * Math.cos(t) + ay * Math.sin(t)) * r];
+    });
+  });
 }
 
 function inside(p: Pt[], x: number, y: number) {

@@ -20,6 +20,24 @@ describe('measured motherboards', () => {
     for (const m of boards) expect(existsSync(new URL(`../../public/boards/${boardPhotoFor(m)}.webp`, import.meta.url)), tag(m)).toBe(true);
   });
 
+  it('have a picture of their rear ports exactly where the layout says so', () => {
+    for (const m of boards) {
+      const file = new URL(`../../public/boards/rear/${boardPhotoFor(m)}.webp`, import.meta.url);
+      expect(existsSync(file), tag(m)).toBe(!!moboLayoutFor(m)!.rear);
+    }
+  });
+
+  it('have their lights on the board', () => {
+    for (const m of boards) {
+      const [w, h] = boardSize(m);
+      for (const v of moboLayoutFor(m)!.covers)
+        for (const p of v.light ?? []) {
+          expect(p.length, tag(m)).toBeGreaterThan(2);
+          for (const [x, y] of p) expect(Math.max(-x, x - w, -y, y - h), tag(m)).toBeLessThan(4);
+        }
+    }
+  });
+
   it('agree with the catalogue on memory slots and where the graphics card goes', () => {
     for (const m of boards) {
       const L = moboLayoutFor(m)!;
