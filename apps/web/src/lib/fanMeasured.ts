@@ -352,6 +352,9 @@ const E12: Blades = { n: 7, r: [21, 28, 36, 45, 55], sweep: [0, 4, 9, 15, 21], g
 const HYPER: Blades = { n: 7, r: [21, 30, 38, 46, 55], sweep: [0, 12, 23, 32, 40], gap: [14, 13, 13, 14, 16], point: 0.3 };
 const A620: Blades = { n: 5, r: [21, 30, 38, 46, 55], sweep: [0, 14, 27, 38, 48], gap: [16, 16, 17, 18, 20], point: 0.3 };
 const PW2: Blades = { n: 9, r: [22, 30, 38, 46, 55], sweep: [0, 5, 10, 14, 18], gap: [12, 13, 14, 15, 16], ridges: 9 };
+/** Fractal's Momentum, 7 blades (straight-on picture), and ARCTIC's BioniX P (its scale drawing). */
+const MOMENTUM: Blades = { n: 7, r: [21, 25, 30, 35, 40, 45, 50, 53.4], sweep: [0, 7.8, 17, 25.8, 35.4, 44.6, 53.4, 57.7], gap: [7.5, 11, 13, 16, 17.3, 18.4, 18.9, 23], point: 0.2 };
+const BIONIX: Blades = { n: 7, r: [26, 30, 35, 40, 45, 50, 55.6], sweep: [0, 6, 14, 21.3, 28.1, 34.6, 41.5], gap: [4.5, 4, 4, 3.8, 4.7, 4.7, 4.7], point: 0.1 };
 const KAZE: Blades = { n: 11, r: [18, 27, 36, 46, 55], sweep: [0, 6, 12, 17, 22], gap: [8, 9, 10, 11, 13], point: 0.15 };
 
 // ---------- frames ----------
@@ -1003,6 +1006,87 @@ function strixBody(k: Kit) {
   k.blind(7.5, 2.4, 0.3);
   k.screws(7.5, 2.4, 4.2, 'pad', 0.5);
 }
+/** Fractal's Momentum: a rounded square with a long rubber pad round each screw hole, and on the RGB one a lit ring at the opening. */
+function momentumBody(k: Kit, lit: boolean) {
+  const { h, f, b, open } = k;
+  const s = k.size / 120;
+  k.duct(1.6, 2);
+  for (const [z0, z1] of [[f - 4, f], [b, b + 4]] as const) k.flange(roundedSquare(h - 0.2, 8.5 * s), z0, z1, [7.5, 2.2], { bevel: 0.5 });
+  // Between the flanges the sides stand a little further in.
+  k.put('frame', block(withHole(roundedSquare(h - 1.6, 7.5 * s), open + 0.8), b + 4, f - 4));
+  const pad = (r: number): P[] => {
+    const arc = (at: number, from: number): P[] => Array.from({ length: 13 }, (_, i) => [at + r * Math.cos((from + i * 15) * RAD), at + r * Math.sin((from + i * 15) * RAD)]);
+    return k.corner([...arc(7.5, 135), ...arc(13.2 * s, -45)]);
+  };
+  k.faces((z, front) => {
+    const o = front ? 1 : -1;
+    for (const [r, up, m] of [[5.75, 0.25, 'dark'], [5.4, 0.55, 'pad'], [4.3, 0.75, 'pad']] as const) k.put(m, ...k.four(plate(pad(r), Math.min(z, z + o * up), Math.max(z, z + o * up), 0.1)));
+  });
+  k.blind(7.5, 2.2, 0.85);
+  if (!lit) return;
+  const r = open + 2.9 * s;
+  k.light(ribbon(arcPts(r, 0, 360, 72), 4.5 * s, f + 0.35, k.phase, 1 / (2 * Math.PI * r)));
+  k.put('frame', k.turned([[r + 2.25 * s, f - 0.1], [r + 2.25 * s, f + 0.34]]), k.turned([[r - 2.25 * s, f + 0.34], [r - 2.25 * s, f - 0.1]]));
+}
+/** ARCTIC's BioniX P: a solid square, sunk three-cornered pockets beside each screw plate, and a frosted bar on two sides. */
+function bionixBody(k: Kit) {
+  const { h, f, b, open } = k;
+  const s = k.size / 120;
+  const mm = (pts: P[]): P[] => pts.map(([x, y]) => [x * s, y * s]);
+  const flip = (pts: P[]): P[] => pts.map(([x, y]) => [y, x]);
+  const face = f - 0.25;
+  const low = 5;
+  k.duct(1.6, 2);
+  // The pocket's inner edge follows the opening's rim, 60 mm out on the 120 mm fan.
+  const rim: P[] = Array.from({ length: 9 }, (_, i) => {
+    const a = (123 + ((105.2 - 123) * i) / 8) * RAD;
+    return [60 + 60 * Math.cos(a), 60 - 60 * Math.sin(a)];
+  });
+  const pocket = mm([[14.3, 2], ...rim]);
+  const cut = [pocket, flip(pocket)].flatMap((p) => [0, 1, 2, 3].map((i) => k.corner(p).map(([x, y]): P => turnPts([[x, y]], i * 90)[0]!)));
+  k.flange(octagon(h - 0.1, 5), face - low, face, [7.5, 2.2], { cut, bevel: 0.3 });
+  k.flange(octagon(h - 0.1, 5), b, 0, [7.5, 2.2], { bevel: 0.3 });
+  k.put('frame', block(withHole(octagon(h - 0.25, 5.1), open + 0.8), -0.2, face - low + 0.2));
+  // Each pocket falls away to its deepest point half way along the outer wall.
+  const facets: number[] = [];
+  const at = ([x, y]: P, z: number): [number, number, number] => [h - x, h - y, z];
+  const deep = at([24.5 * s, 2 * s], face - low + 0.3);
+  for (let i = 0; i < pocket.length; i++) {
+    const p = at(pocket[i]!, face - 0.3);
+    const q = at(pocket[(i + 1) % pocket.length]!, face - 0.3);
+    facets.push(...p, ...q, ...deep, ...[q, p, deep].flatMap(([x, y, z]) => [y, x, z]));
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(facets, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((facets.length / 3) * 2), 2));
+  g.computeVertexNormals();
+  k.put('frame', ...k.four(g));
+  const platePts = mm([[8.9, 2], [25, 11.3], [19.5, 15.9], [15.9, 19.5], [11.3, 25], [2, 8.9], [2, 5.4], [5.4, 2]]);
+  k.piece('dark', k.corner(platePts.map(([x, y]): P => [x - 0.15, y - 0.15])), face - 0.2, face + 0.1, 0);
+  k.piece('frame', k.corner(platePts), face, f, 0.1);
+  k.blind(7.5, 2.2, 0.3);
+  const half = 49 * s;
+  const ink = k.white ? '#a4a8ae' : '#0b0c0d';
+  for (const y of [1, -1] as const) {
+    k.light(sideLine(y, h + 0.02, -half, half, 0, 6.2, k.phase, 1 / (k.size * 3)).rotateZ(-Math.PI / 2), 0.8);
+    const m = new THREE.Matrix4()
+      .makeRotationZ((-y * Math.PI) / 2)
+      .multiply(new THREE.Matrix4().makeTranslation(-y * (half - 9.5), h + 0.02, -6.4))
+      .multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2));
+    k.print(`bionix side ${ink}`, 20, 5.5, word('ARCTIC', 17.5, 0, ink, '600'), m);
+  }
+}
+/** Fractal's two folded strokes, drawn as a thin outline as on the hub. */
+const fractalMark = (ink: string): Draw => (g) => {
+  g.strokeStyle = ink;
+  g.lineWidth = 0.3;
+  for (const y of [-3.85, 3.85]) {
+    g.beginPath();
+    for (const [a, b] of [[-4.2, -0.7], [1.1, -3.85], [3.75, -2.25], [-1.5, 0.8], [-1.5, 3.85], [-4.2, 2.3]] as const) g.lineTo(a, b + y);
+    g.closePath();
+    g.stroke();
+  }
+};
 /** ROG's magnetic fans on the Ryujin III (straight-on and side pictures): cut corners with a flat pad in each and a dark gap beside it. */
 function ryujinBody(k: Kit, deep: boolean) {
   const { h, f, b } = k;
@@ -1049,6 +1133,13 @@ const rogHub = (white: boolean): Draw => (g) => {
   c.addColorStop(1, white ? '#5a49b8' : '#c79fe0');
   iconMark(ROG, 29, c)(g);
 };
+
+const MOMENTUM_FAN = {
+  blades: MOMENTUM, hub: 21.3, cap: 21, open: 54.6, back: 21, struts: { n: 4, w: 3.4, a: 45, off: 8 },
+  frame: ['#26272a', '#e9ebee'], blade: ['#26272a', '#e6e8eb'], capCol: ['#2b2c2f', '#eceef0'],
+  print: (w) => fractalMark(w ? '#b4b8be' : '#0d0e0f'),
+  backLabel: (w) => fractalMark(w ? '#b4b8be' : '#0d0e0f'),
+} satisfies Partial<Look>;
 
 const LX: Look = {
   blades: QX, hub: 20.5, cap: 17.3, open: 50.6, back: 19.8, struts: { n: 9, w: 2.4, a: 0, bend: -22 },
@@ -1275,6 +1366,15 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     backLabel: () => arctic(17, '#3b3d42'),
     body: p12ProBody,
   },
+  'bionix-p': {
+    blades: BIONIX, hub: 26, cap: 21, open: 56.4, back: 25, struts: { n: 4, w: 4.5, a: 41, off: 20 },
+    frame: DARK, blade: ['#e9ebee', '#e9ebee'], milky: 1, capCol: ['#1a1b1e', '#e9ebee'],
+    print: (w) => arctic(18, w ? '#a4a8ae' : '#050506'),
+    backLabel: () => arctic(17, '#3b3d42'),
+    body: bionixBody,
+  },
+  momentum: { ...MOMENTUM_FAN, body: (k) => momentumBody(k, false) },
+  'momentum-rgb': { ...MOMENTUM_FAN, body: (k) => momentumBody(k, true) },
   'p12-pro-rev': {
     blades: P12_REV, hub: 20.5, cap: 19.8, open: 55, back: 20, struts: { n: 4, w: 2.6, a: 52, off: 4 },
     frame: DARK, blade: ['#33353a', '#33353a'], capCol: ['#2b2d30', '#2b2d30'],

@@ -44308,6 +44308,266 @@
  },
  {
   "category": "fan",
+  "slug": "fan-arctic-bionix-p12-a-rgb",
+  "name": "BioniX P12 A-RGB Black",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00335A",
+  "makerUrl": "https://www.arctic.de/us/BioniX-P12-A-RGB/ACFAN00335A",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 26,
+   "rpm": 3000,
+   "cfm": 76,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-bionix-p12-a-rgb-white",
+  "name": "BioniX P12 A-RGB White",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00336A",
+  "makerUrl": "https://www.arctic.de/us/BioniX-P12-A-RGB-White/ACFAN00336A",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 26,
+   "rpm": 3000,
+   "cfm": 76,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-bionix-p14-a-rgb",
+  "name": "BioniX P14 A-RGB Black",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00339A",
+  "makerUrl": "https://www.arctic.de/us/BioniX-P14-A-RGB/ACFAN00339A",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 28,
+   "rpm": 2500,
+   "cfm": 110,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-bionix-p14-a-rgb-white",
+  "name": "BioniX P14 A-RGB White",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00340A",
+  "makerUrl": "https://www.arctic.de/us/BioniX-P14-A-RGB-White/ACFAN00340A",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 28,
+   "rpm": 2500,
+   "cfm": 110,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-fractal-design-momentum-12",
+  "name": "Momentum 12 Black",
+  "brand": "Fractal Design",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "FD-F-MO1-1201",
+  "makerUrl": "https://www.fractal-design.com/products/fans/momentum-series/momentum-12/momentum-12-black/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2200,
+   "cfm": 67.34,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-fractal-design-momentum-12-white",
+  "name": "Momentum 12 White",
+  "brand": "Fractal Design",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "FD-F-MO1-1202",
+  "makerUrl": "https://www.fractal-design.com/products/fans/momentum-series/momentum-12/momentum-12-white/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2200,
+   "cfm": 67.34,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-fractal-design-momentum-14",
+  "name": "Momentum 14 Black",
+  "brand": "Fractal Design",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "FD-F-MO1-1401",
+  "makerUrl": "https://www.fractal-design.com/products/fans/momentum-series/momentum-14/black/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 79.79,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-fractal-design-momentum-14-white",
+  "name": "Momentum 14 White",
+  "brand": "Fractal Design",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "FD-F-MO1-1402",
+  "makerUrl": "https://www.fractal-design.com/products/fans/momentum-series/momentum-14/white/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 79.79,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-fractal-design-momentum-12-rgb",
+  "name": "Momentum 12 RGB Black",
+  "brand": "Fractal Design",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "FD-F-MR1-1201",
+  "makerUrl": "https://www.fractal-design.com/products/fans/momentum-series/momentum-12/momentum-12-rgb-black/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2200,
+   "cfm": 62.44,
+   "led": "ARGB",
+   "conn": "Fractal Connect",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-fractal-design-momentum-12-rgb-white",
+  "name": "Momentum 12 RGB White",
+  "brand": "Fractal Design",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "FD-F-MR1-1202",
+  "makerUrl": "https://www.fractal-design.com/products/fans/momentum-series/momentum-12/momentum-12-rgb-white/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2200,
+   "cfm": 62.44,
+   "led": "ARGB",
+   "conn": "Fractal Connect",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-fractal-design-momentum-14-rgb",
+  "name": "Momentum 14 RGB Black",
+  "brand": "Fractal Design",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "FD-F-MR1-1401",
+  "makerUrl": "https://www.fractal-design.com/products/fans/momentum-series/momentum-14/momentum-14-rgb-black/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 74.39,
+   "led": "ARGB",
+   "conn": "Fractal Connect",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-fractal-design-momentum-14-rgb-white",
+  "name": "Momentum 14 RGB White",
+  "brand": "Fractal Design",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "FD-F-MR1-1402",
+  "makerUrl": "https://www.fractal-design.com/products/fans/momentum-series/momentum-14/momentum-14-rgb-white/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 74.39,
+   "led": "ARGB",
+   "conn": "Fractal Connect",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-arctic-p14-pro-reverse",
   "name": "P14 Pro Reverse",
   "brand": "ARCTIC",

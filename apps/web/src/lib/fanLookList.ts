@@ -16,6 +16,9 @@ export type MeasuredLookId =
   | 'p12-pro'
   | 'p12-pro-argb'
   | 'p12-pro-rev'
+  | 'bionix-p'
+  | 'momentum'
+  | 'momentum-rgb'
   | 'silent-wings-4'
   | 'silent-wings-pro-4'
   | 'pure-wings-3'
@@ -211,6 +214,9 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'p12-slim': { sizes: [120], depth: { 120: 15 }, unlit: 1 },
   'p12-pro': { sizes: [120, 140], depth: { 140: 27 }, unlit: 1 },
   'p12-pro-argb': { sizes: [120, 140], depth: { 140: 27 } },
+  'bionix-p': { sizes: [120, 140], depth: { 120: 26, 140: 28 } },
+  momentum: { sizes: [120, 140], unlit: 1 },
+  'momentum-rgb': { sizes: [120, 140] },
   'p12-pro-rev': { sizes: [120, 140], depth: { 120: 27, 140: 30 }, unlit: 1 },
   'silent-wings-4': { sizes: [120, 140], unlit: 1 },
   'silent-wings-pro-4': { sizes: [120, 140], unlit: 1 },
@@ -289,6 +295,12 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-arctic-p14-max': 'p12-max',
   'fan-arctic-p12-pwm-pst': 'p14',
   'fan-arctic-p12-slim-pwm-pst': 'p12-slim',
+  'fan-arctic-bionix-p12-a-rgb': 'bionix-p',
+  'fan-arctic-bionix-p14-a-rgb': 'bionix-p',
+  'fan-fractal-design-momentum-12': 'momentum',
+  'fan-fractal-design-momentum-14': 'momentum',
+  'fan-fractal-design-momentum-12-rgb': 'momentum-rgb',
+  'fan-fractal-design-momentum-14-rgb': 'momentum-rgb',
   'fan-arctic-p12-pro': 'p12-pro',
   'fan-arctic-p12-pro-pst': 'p12-pro',
   'fan-arctic-p14-pro-pst': 'p12-pro',
