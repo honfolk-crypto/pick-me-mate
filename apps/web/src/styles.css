@@ -256,6 +256,9 @@ tr.clk{cursor:pointer}
 .blades{transform-box:fill-box;transform-origin:center;animation:spin 1.2s linear infinite}
 .rainbow,.rgbr{animation:hue 5s linear infinite}
 .paused .blades,.paused .rainbow,.paused .rgbr{animation-play-state:paused}
+.air-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;font-size:13px}
+.air-key i{width:72px;height:6px;border-radius:3px;background:linear-gradient(90deg,#38a8ff,#c9b8ff 45%,#ff7a2e 85%)}
+.air-key .hint{flex-basis:100%}
 /* Flat plan airflow arrows: drift a few mm the way the air goes and fade, like a gentle breeze. */
 .airflow{animation:breeze 1.4s ease-in-out infinite}
 .paused .airflow{animation:none}

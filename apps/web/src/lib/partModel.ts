@@ -28,7 +28,8 @@ import type { SceneInput } from './renderSvg';
 import { hasCadModel } from './cadList';
 import { aioFanLookFor, LOOK_INFO } from './fanLookList';
 import { cpuModel, driveModel } from './looseParts';
-import { aioWhite, buildPcModel, caseLook, type PcModel } from './scene3d';
+import { aioWhite } from './pumpLookList';
+import { buildPcModel, caseLook, type PcModel } from './scene3d';
 
 export interface PartModel extends Pick<PcModel, 'rotors' | 'rainbow' | 'hueMaps'> {
   /** The part, turned the way it is shown and centred on the origin, in mm. */

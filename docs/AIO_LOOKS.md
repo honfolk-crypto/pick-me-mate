@@ -119,3 +119,17 @@ and 420 fans are drawn 27 mm thick, from a shop's listing; one review says 25 mm
 
 `parts.json` also got the makers' radiator lengths (396 to 397 mm) for the Aqua Elite 360 V3, Frozen Notte 360 and TITAN
 360 RX, and the LS520 SE White's radiator is now white.
+
+## Radiators
+
+`apps/web/src/lib/radiator.ts` draws every AIO's radiator at its catalogue size (`r`, `rl`, `t`; 27 mm thick when `t` is
+left out): two folded side rails with screw tabs at the fans' real hole spacing (105 mm on 120 mm fans, 124.5 mm on
+140 mm ones), a tank at each end, flat water channels every 8.7 mm and corrugated fins set 2.5 mm back. The proportions
+were read off Corsair's render of a bare TITAN radiator; other makers' may differ by a channel or two. The fins are one
+repeating picture, so their number per inch is not any one maker's.
+
+- The heads of the long fan screws show in the corners of fans with open corners. Black, or steel on white coolers.
+- A name on the side rails only where the maker's own pictures show one: ARCTIC, LIAN LI, NZXT (towards one end) and
+  THERMALRIGHT. DeepCool's and MSI's show none. Not seen from the side, so left plain: be quiet!, Corsair, Thermaltake, TRYX.
+- Tubes wear a woven sleeve, as in the makers' pictures, with a nut and collar at both ends.
+- An AIO's own fans are drawn in the cooler's colour in a build too, not only on its part page.

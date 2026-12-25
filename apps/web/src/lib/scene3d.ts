@@ -54,6 +54,9 @@ import type { SceneInput } from './renderSvg';
 import { cardBehind, placeGpu, shroudEnd } from './gpuPlace';
 import { paintScreen } from './pumpScreen';
 import { fanGeometry, type FanGeometry } from './fanModel';
+import { drawAirflow, planAirflow, type AirflowMesh, type FlowFan } from './airflow';
+import { LOW_PROFILE_MM } from './coolerFlow';
+import { braid, braidUv, buildRadiator } from './radiator';
 import { FITTING_LEN, routeTubes, smoothPath, tubePair } from './tubeRoute';
 import { cadFanForSize } from './cadList';
 import { cadModel, cadSize, noctuaFan } from './cadModels';
@@ -62,7 +65,7 @@ import { measuredCooler } from './coolerMeasured';
 import { LOOK_INFO, aioFanLookFor, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
 import { hueStrip } from './fanKit';
 import { styledFan } from './fanStyles';
-import { PUMP_LOOK_INFO, measuredPumpFor, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
+import { PUMP_LOOK_INFO, measuredPumpFor, pumpColour, pumpFinish, pumpLookFor, aioWhite } from './pumpLookList';
 import { screenCanvas, styledPump } from './pumpStyles';
 import { measuredPump } from './pumpMeasured';
 import { psuLookFor } from './psuLookList';
@@ -97,7 +100,7 @@ export interface Scene3dOptions {
   side?: CaseLook['sd'][number];
   /** The side panel is taken off, for a case whose only panel is solid (FLP02): nothing inside would show. */
   panelOff?: boolean;
-  /** Draw arrows showing which way each fan blows. */
+  /** Draw the air moving through the case (airflow.ts). */
   airflow: boolean;
 }
 
@@ -112,12 +115,8 @@ export interface PcModel {
    * Rainbow gradient textures on styled fans (fanStyles.ts): userData.hue 'scroll' drifts along u, 'turn' rotates.
    */
   hueMaps?: THREE.Texture[];
-  /**
-   * Airflow arrows, which the viewer drifts gently along the way the air goes (userData.base: start point, userData.dir:
-   * unit direction), fading in and out with arrowMat.
-   */
-  arrows?: THREE.Object3D[];
-  arrowMat?: THREE.MeshStandardMaterial;
+  /** The moving air, when it is shown: call its tick() for every frame. */
+  air?: AirflowMesh;
   /** Where the case's lit fans are and what colour, for the light they throw on the parts around them (fanGlow.ts). */
   fanLights?: FanLight[];
   /** Whether the case is white or light-coloured. */
@@ -154,17 +153,8 @@ function perforation(): THREE.Texture {
   return meshTex;
 }
 
-/**
- * Whether an AIO is a white version: drawn with a white radiator (and, without a pump look of its own, a white pump and
- * sleeves). Screen AIOs drawn in their own look are white when their catalogue item is; others say so with fin.
- */
-export function aioWhite(c: Part<CoolSpecs> | null | undefined): boolean {
-  if (!c || c.type !== 'AIO') return false;
-  return c.specs.fin === 'white' || (!!pumpLookFor(c.slug) && pumpFinish(c.slug) === 'white');
-}
-
 const finTex: Record<'alu' | 'black' | 'white', THREE.Texture | null> = { alu: null, black: null, white: null };
-/** Fine stripes for fins: bare aluminium for heatsinks, black-painted for radiators (as nearly all AIO radiators are). */
+/** Fine stripes for fins. */
 function fins(kind: 'alu' | 'black' | 'white' = 'alu'): THREE.Texture {
   const cached = finTex[kind];
   if (cached) return cached;
@@ -1126,28 +1116,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     place(g);
   };
 
-  const arrows: THREE.Object3D[] = [];
-  const arrowM = mat({ color: '#4f8cff', emissive: '#2f6bff', emissiveIntensity: 0.8, transparent: true, opacity: 0.8 });
-  const arrow = (from: THREE.Vector3, dir: THREE.Vector3, len: number) => {
-    const shaft = new THREE.CylinderGeometry(4.5, 4.5, len * 0.65, 10);
-    const head = new THREE.ConeGeometry(13, len * 0.35, 16);
-    geos.add(shaft);
-    geos.add(head);
-    const a = new THREE.Group();
-    const m1 = new THREE.Mesh(shaft, arrowM);
-    m1.position.y = len * 0.325;
-    const m2 = new THREE.Mesh(head, arrowM);
-    m2.position.y = len * 0.825;
-    a.add(m1, m2);
-    a.position.copy(from);
-    a.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
-    a.userData.base = from.clone();
-    a.userData.dir = dir.clone().normalize();
-    arrows.push(a);
-    // Guides, not parts: hidden when the view is sent for an AI photo.
-    a.userData.guide = true;
-    group.add(a);
-  };
+  /** Every case fan that is on, for the airflow. */
+  const flowFans: FlowFan[] = [];
 
   // The radiator, if any: it takes the spot against the case wall (or bracket) and its fans move to its inner side.
   const L = s.cool;
@@ -1414,14 +1384,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       if (f.rgb !== 'none' && !cad && !(look && LOOK_INFO[look].unlit)) fanLights.push({ row: z.id, at: P(cx, cy, cz), flow: flow.clone(), size: zs.size, depth: d, colour: f.rgb === 'rainbow' ? null : f.glow });
       addFan(zs.size, f, cx, cy, cz, flow, { cad, rev, look, row, phase: (seg?.i ?? i) / 3, seg, depth: d });
       group.children[group.children.length - 1]!.userData.zone = z.id;
-      if (opt.airflow) {
-        const c = P(cx, cy, cz);
-        // Intake arrows sit outside the case pointing in. Exhaust arrows sit just inside, on the fan's inner face,
-        // pointing out at it: outside they would be hidden behind the panel (or inside a radiator) from most angles.
-        const len = 56;
-        const start = zs.dir === 'in' ? c.clone().addScaledVector(inward, -(len + 18 + (withRad ? radT + 2 : 0))) : c.clone().addScaledVector(inward, d / 2 + 8 + len);
-        arrow(start, flow, len);
-      }
+      flowFans.push({ at: P(cx, cy, cz), dir: flow.clone(), size: zs.size, intake: zs.dir === 'in', rad: withRad ? radT + 2 : 0 });
     });
   }
 
@@ -1445,31 +1408,35 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   let radTube: { at: THREE.Vector3; dir: THREE.Vector3; across: THREE.Vector3 } | null = null;
   if (rz && L?.specs.r && !hidden(rz)) {
     // The fins cover the fan row; the end tanks stick out past it at both ends, so the tubes leave clear of the fans.
-    const { rr, long, face, z0, z1, t0, t1 } = radGeom(rz, radSlide);
+    const { rr, long, z0, z1, t0, t1 } = radGeom(rz, radSlide);
     const drawnFrom = group.children.length;
     // White versions of an AIO have a white radiator (see aioWhite).
     const white = aioWhite(L);
-    const ftx = fins(white ? 'white' : 'black').clone();
-    textures.add(ftx);
-    ftx.repeat.set(long ? rr.w / 6 : 1, long ? 1 : rr.h / 6);
-    if (!long) ftx.rotation = Math.PI / 2;
-    const core = mat({ map: ftx, metalness: 0.3, roughness: 0.7 });
-    const tank = mat({ color: white ? '#e6e8ec' : '#15171d', metalness: white ? 0.2 : 0.4, roughness: 0.5 });
-    const span = (p: [number, number], m: THREE.Material) =>
-      long ? box(p[0], p[1], rr.y, rr.y + rr.h, z0, z1, m) : box(rr.x, rr.x + rr.w, p[0], p[1], z0, z1, m);
-    span([t0[1], t1[0]], core);
-    span(t0, tank);
-    span(t1, tank);
-    // A radiator against a side panel is seen face-on through it: show the flat water channels running between the
-    // end tanks, about every 9 mm across the core, with the fins between them, as on a real radiator's face.
-    if (face) {
-      const fz = rz.back || rz.tray ? z0 - 0.6 : z1 + 0.6;
-      const chan = mat({ color: '#3a3f49', metalness: 0.6, roughness: 0.45 });
-      const [c0, c1] = long ? [rr.y + 4, rr.y + rr.h - 4] : [rr.x + 4, rr.x + rr.w - 4];
-      for (let c = c0; c <= c1; c += 9) {
-        if (long) box(t0[1], t1[0], c, c + 1.6, fz - 0.4, fz + 0.4, chan);
-        else box(c, c + 1.6, t0[1], t1[0], fz - 0.4, fz + 0.4, chan);
-      }
+    const [c0, c1] = [t0[1], t1[0]];
+    // Its frame: u along the row, w towards its fans (the inner side), v whichever way is left.
+    const alongRow = long ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, -1, 0);
+    const toFans = rz.turn ? new THREE.Vector3(0, 0, 1) : inwardOf(rz);
+    const middle = long ? P((c0 + c1) / 2, rr.y + rr.h / 2, (z0 + z1) / 2) : P(rr.x + rr.w / 2, (c0 + c1) / 2, (z0 + z1) / 2);
+    const zs = s.fans[rz.id]!;
+    const { radiator, screws } = buildRadiator(
+      {
+        core: c1 - c0,
+        tanks: [t0[1] - t0[0], t1[1] - t1[0]],
+        width: zs.size,
+        thick: radT,
+        white,
+        brand: L.brand,
+        fan: zs.size,
+        fansAt: Array.from({ length: radCount }, (_, i) => (long ? rr.x : rr.y) + ((i + 0.5) * (long ? rr.w : rr.h)) / radCount - (c0 + c1) / 2),
+        headsAt: 1 + slotFan(rz, 0).d,
+      },
+      { geo: (g) => (geos.add(g), g), mat },
+    );
+    const stand = new THREE.Matrix4().makeBasis(alongRow, new THREE.Vector3().crossVectors(toFans, alongRow), toFans).setPosition(middle);
+    screws.userData.part = 'fans';
+    for (const o of [radiator, screws]) {
+      o.applyMatrix4(stand);
+      group.add(o);
     }
 
     // Tubes leave the end tank the user picked (or the recommended one), from the face towards the inside of the case.
@@ -1501,7 +1468,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const up = new THREE.Vector3(0, 1, 0);
       const at = P(rr.x + rr.w / 2, 0, (z0 + z1) / 2).setY(0);
       const spin = (v: THREE.Vector3) => v.sub(at).applyAxisAngle(up, -Math.PI / 4).add(at);
-      for (const o of group.children.slice(drawnFrom)) (spin(o.position), o.rotateY(-Math.PI / 4));
+      for (const o of group.children.slice(drawnFrom)) (spin(o.position), o.rotateOnWorldAxis(up, -Math.PI / 4));
       spin(radTube.at);
       for (const v of [dir, across]) v.applyAxisAngle(up, -Math.PI / 4);
     }
@@ -1545,10 +1512,6 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         const own = cad ? noctuaFan(cad, f.size, f.d, { black: measured[1] === 'black', round: !!f.round }, (m) => (mats.add(m), m)) : null;
         const plain = measured[1] === 'black' ? {} : cad?.includes('redux') ? { frameColor: '#9a9fa5', bladeColor: '#4b5257' } : { frameColor: '#d9c7a7', bladeColor: '#7b4e3d' };
         addFan(f.size, slot, sx + z, sy - x, boardZ + y, flow, { ...o, cad: own, ...plain });
-      }
-      if (opt.airflow) {
-        if (f.down) arrow(at(x, y + f.d / 2 + 45, z), flow, 36);
-        else if (f === hs.fans[hs.fans.length - 1]) for (const q of [z + 72, z - 150]) arrow(at(x, y, q), flow, 36);
       }
     }
   } else if (b && L && L.type === 'Air') {
@@ -1601,7 +1564,6 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       for (const dy of [-12, 0, 12]) pipe(sx - 6, sy + dy, boardZ + 10, z1 - 2);
       box(sx - half, sx + half, sy - half, sy + half, z0, z1, finM);
       addFan(fan, slot, sx, sy, z1 + ft / 2, new THREE.Vector3(0, 0, -1), { ...fo, depth: ft });
-      if (opt.airflow) arrow(P(sx, sy, z1 + ft + 45), new THREE.Vector3(0, 0, -1), 36);
     } else {
       const dualT = lk.tw === 2;
       const td = dualT ? (big >= 140 ? 50 : 42) : big >= 140 ? 54 : big <= 92 ? 42 : 50;
@@ -1639,13 +1601,6 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         const zc = Math.max(Math.min(top - 4 - fan / 2, W - t - 4 - fan / 2), clear(x - 12.5, x + 12.5, boardZ + 14) + 4 + fan / 2);
         addFan(fan, slot, x, sy, zc, new THREE.Vector3(-1, 0, 0), fo);
       });
-      // Air goes in at the front fan and out of the back of the fins, towards the rear of the case.
-      if (opt.airflow) {
-        const mid = top - 4 - big / 2;
-        const back = new THREE.Vector3(-1, 0, 0);
-        arrow(P(front + 60, sy, mid), back, 36);
-        arrow(P(towers[0]![0] - 30, sy, mid), back, 36);
-      }
     }
   }
 
@@ -1863,7 +1818,15 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     }
     mark('pump');
     // Higher up the head's side, for boards where nothing gets out at the height of its own fittings.
-    const high = { at: P(sx, sy, z0 + pb.h * 0.6), face: [pb.w / 2, pb.d / 2] as [number, number] };
+    // Heads narrower up there than at their foot (HydroShift II LCD-S) are measured as drawn, so the fittings touch.
+    const highAt = P(sx, sy, z0 + pb.h * 0.6);
+    const head = group.children.filter((o) => o.userData.part === 'pump');
+    const reach = (dir: THREE.Vector3, usual: number) => {
+      const hit = new THREE.Raycaster(highAt.clone().addScaledVector(dir, 200), dir.clone().negate(), 0, 200).intersectObjects(head, true)[0];
+      return hit ? Math.min(usual, 200 - hit.distance) : usual;
+    };
+    for (const o of head) o.updateMatrixWorld(true);
+    const high = { at: highAt, face: [reach(new THREE.Vector3(1, 0, 0), pb.w / 2), reach(new THREE.Vector3(0, 1, 0), pb.d / 2)] as [number, number] };
     if (radTube) addTubes(radTube.at, radTube.dir, tubeAt, tubeFace, radTube.across, sleeve, high);
   }
   mark('tubes');
@@ -1967,7 +1930,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * pump has a clear way in, as a builder would lay them. Should no clear way exist, they take a simple bend.
    */
   function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, face: [number, number], across: THREE.Vector3, sleeve = '#121318', high?: { at: THREE.Vector3; face: [number, number] }) {
-    const tubeM = mat({ color: sleeve, roughness: 0.75 });
+    const tubeM = mat({ color: sleeve === '#121318' ? '#2c2e35' : sleeve, map: braid(), bumpMap: braid(), bumpScale: 1.5, roughness: 0.7 });
     const avoid = new Set(['gpu', 'ram', 'fans', 'radiator', 'psu', 'shroud', 'board', 'pump', 'drive', 'cooler']);
     const obstacles: THREE.Box3[] = [];
     for (const o of group.children) if (avoid.has(o.userData.part as string) && !o.userData.guide) obstacles.push(new THREE.Box3().setFromObject(o));
@@ -2005,6 +1968,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const nutM = mat(white ? { color: '#d4d7dc', metalness: 0.3, roughness: 0.3 } : { color: '#2a2d35', metalness: 0.85, roughness: 0.25 });
     for (const c of tubePair(curve, across, 9, level, bounds)) {
       const tg = new THREE.TubeGeometry(c, Math.max(48, Math.ceil(c.getLength() / 6)), 6, 12, false);
+      braidUv(tg, c.getLength());
       geos.add(tg);
       const tube = new THREE.Mesh(tg, tubeM);
       for (let i = 0; i <= 40; i++) tubeBoxes.push(new THREE.Box3().setFromCenterAndSize(c.getPoint(i / 40), new THREE.Vector3(14, 14, 14)));
@@ -2015,19 +1979,67 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const end = c.getPoint(1);
       const base = end.clone().addScaledVector(side, -FITTING_LEN);
       const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), side);
-      const piece = (r0: number, r1: number, from: number, to: number, m: THREE.Material) => {
+      const piece = (r0: number, r1: number, from: number, to: number, m: THREE.Material, out = side) => {
         const g = new THREE.CylinderGeometry(r1, r0, to - from, 24);
         geos.add(g);
         const o = new THREE.Mesh(g, m);
         o.quaternion.copy(q);
-        o.position.copy(base).addScaledVector(side, (from + to) / 2).sub(tube.position);
+        o.position.copy(base).addScaledVector(out, (from + to) / 2).sub(tube.position);
         o.castShadow = true;
         tube.add(o);
       };
       piece(8.5, 8.5, 0, 3.5, nutM);
       piece(7.6, 7.6, 3.5, FITTING_LEN - 2.5, fitM);
       piece(7.6, 6.6, FITTING_LEN - 2.5, FITTING_LEN + 1.5, fitM);
+      // The same at the radiator: a nut against the tank and the crimped collar the sleeve disappears into.
+      base.copy(c.getPoint(0));
+      q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+      piece(8.5, 8.5, 0, 3, nutM, d);
+      piece(7.4, 7.4, 3, 13, fitM, d);
+      piece(7.4, 6.6, 13, 15, fitM, d);
     }
+  }
+
+  // ----- airflow -----
+  let air: AirflowMesh | undefined;
+  if (opt.airflow) {
+    group.updateMatrixWorld(true);
+    const boxOf = (part: string) => {
+      const u = new THREE.Box3();
+      for (const o of group.children) if (o.userData.part === part) u.expandByObject(o, true);
+      return u.isEmpty() ? null : u;
+    };
+    const cooler = L?.type === 'Air' ? boxOf('cooler') : null;
+    const card = boxOf('gpu');
+    const solids = group.children.filter((o) => ['board', 'gpu', 'cooler', 'pump', 'ram', 'psu', 'shroud', 'drive'].includes(o.userData.part as string)).flatMap((o) => boardBoxes(o)).filter((q) => !q.isEmpty());
+    const cardFans = rotors.flatMap((r) => {
+      let o: THREE.Object3D | null = r;
+      while (o && o.userData.part !== 'gpu') o = o.parent;
+      if (!o || !card) return [];
+      const at = r.getWorldPosition(new THREE.Vector3());
+      const size = new THREE.Box3().setFromObject(r).getSize(new THREE.Vector3());
+      const axis = new THREE.Vector3(0, 0, 1).transformDirection(r.matrixWorld);
+      // Its fans draw from the side they are nearest to, into the card.
+      if (axis.dot(card.getCenter(new THREE.Vector3()).sub(at)) < 0) axis.negate();
+      return [{ at, dir: axis, size: Math.max(size.x, size.y, size.z) }];
+    });
+    const down = !!cooler && (L!.specs.air?.tw === 'down' || (L!.specs.h ?? 150) <= LOW_PROFILE_MM);
+    const mid = cooler?.getCenter(new THREE.Vector3());
+    air = drawAirflow(
+      planAirflow({
+        outer: new THREE.Box3(P(0, H, 0), P(D, 0, W)),
+        inner: new THREE.Box3(P(rx + t + 6, B - t - 6, trayZ + 6), P(D - t - 6, t + 6, W - t - 8)),
+        fans: flowFans,
+        cooler: cooler && mid ? (down ? { from: mid.clone().setZ(cooler.max.z + 14), to: mid.clone().setZ(cooler.min.z + 10), size: 90 } : { from: mid.clone().setX(cooler.max.x + 14), to: mid.clone().setX(cooler.min.x - 14), size: 110 }) : null,
+        gpu: card && cardFans.length ? { box: card, fans: cardFans, out: Math.abs(cardFans[0]!.dir.y) > 0.7 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0) } : null,
+        solids,
+        up: C.inv ? -1 : 1,
+        slots: P(rx + t, (b ? sy : H / 2) + 130, (trayZ + W) / 2),
+      }),
+    );
+    // A guide, not a part: left out of pictures sent for an AI photo and of the fit checks.
+    air.object.userData.guide = true;
+    group.add(air.object);
   }
 
   return {
@@ -2035,13 +2047,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     rotors,
     rainbow,
     hueMaps: [...hueMaps],
-    arrows,
-    arrowMat: arrowM,
+    air,
     fanLights: C.inv ? fanLights.map((l) => ({ ...l, at: overX(l.at), flow: overX(l.flow) })) : fanLights,
     over: !!C.inv,
     pale: white,
     size: [D, C.ft === undefined ? H + 10 : H, W],
     dispose: () => {
+      air?.dispose();
       geos.forEach((g) => g.dispose());
       mats.forEach((m) => m.dispose());
       textures.forEach((x) => x.dispose());

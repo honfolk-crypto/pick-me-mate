@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { colourBase, pumpBlock, radBase, type Part } from '@pcbuilder/shared';
+import { colourBase, pumpBlock, radBase, type CoolSpecs, type Part } from '@pcbuilder/shared';
 import { aioFanLookFor } from './fanLookList';
 import { hasPumpLook, MEASURED_PUMPS, measuredPumpFor, type MeasuredPumpId } from './pumpLookList';
 import type { PumpRegistry } from './pumpStyles';
@@ -90,4 +90,21 @@ describe('measured pump heads', () => {
       }
     });
   }
+});
+
+describe("an AIO's own fans", () => {
+  it('are white on a white cooler and black on a black one, whatever the case fans are', async () => {
+    const { aioFanColours } = await import('./pumpLookList');
+    const slot = (color: 'Black' | 'White') => ({ on: true, color, rgb: 'none' as const, glow: '#fff' });
+    const fans = { top: { size: 120, dir: 'out' as const, slots: [slot('Black'), slot('Black'), slot('Black'), slot('Black')] }, rear: { size: 120, dir: 'out' as const, slots: [slot('White')] } };
+    const cool = (slug: string) => parts.find((p) => p.slug === slug) as Part<CoolSpecs>;
+    const white = aioFanColours(fans, cool('cool-thermalright-aqua-elite-360-v3-white'), 'top');
+    expect(white.top!.slots.map((f) => f.color)).toEqual(['White', 'White', 'White', 'Black']);
+    expect(white.rear).toBe(fans.rear);
+    expect(aioFanColours(fans, cool('cool-thermalright-aqua-elite-360-v3'), 'rear').rear!.slots[0]!.color).toBe('Black');
+    // A fan model picked for the radiator keeps its own colour, and air coolers change nothing.
+    const picked = { ...fans, top: { ...fans.top, model: 'fan-noctua-nf-a12x25-pwm' } };
+    expect(aioFanColours(picked, cool('cool-thermalright-aqua-elite-360-v3-white'), 'top')).toBe(picked);
+    expect(aioFanColours(fans, cool('cool-noctua-nh-d15'), null)).toBe(fans);
+  });
 });

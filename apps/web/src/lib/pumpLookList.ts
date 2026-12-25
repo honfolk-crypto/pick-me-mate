@@ -4,7 +4,7 @@
  * pumpStyles.ts; this list is kept apart so the parts picker and the screen controls can use it without three.js.
  */
 
-import { colourBase, itemColour } from '@pcbuilder/shared';
+import { colourBase, itemColour, radFans, type CoolSpecs, type FanState, type Part } from '@pcbuilder/shared';
 
 export type PumpLookId =
   | 'holo'
@@ -209,3 +209,24 @@ export const pumpColours = (slug: string | null | undefined): PumpColour[] => {
   const c = pumpColour(slug);
   return c ? [c] : [];
 };
+
+/**
+ * Whether an AIO is a white version: drawn with a white radiator (and, without a pump look of its own, a white pump and
+ * sleeves). Screen AIOs drawn in their own look are white when their catalogue item is; others say so with fin.
+ */
+export function aioWhite(c: Part<CoolSpecs> | null | undefined): boolean {
+  if (!c || c.type !== 'AIO') return false;
+  return c.specs.fin === 'white' || (!!pumpLookFor(c.slug) && pumpFinish(c.slug) === 'white');
+}
+
+/**
+ * The fans of a build with the ones an AIO comes with in its own colour: a white cooler has white fans on its radiator,
+ * whatever the case fans are. A fan model picked for the position takes their place, and its own colour.
+ */
+export function aioFanColours(fans: FanState, c: Part<CoolSpecs> | null | undefined, radPos: string | null): FanState {
+  const zs = radPos ? fans[radPos] : undefined;
+  if (!c || c.type !== 'AIO' || !c.specs.r || !zs || zs.model) return fans;
+  const n = radFans(c.specs.r);
+  const color = aioWhite(c) ? 'White' : 'Black';
+  return { ...fans, [radPos!]: { ...zs, slots: zs.slots.map((f, i) => (i < n ? { ...f, color } : f)) } };
+}
