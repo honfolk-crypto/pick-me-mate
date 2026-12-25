@@ -440,7 +440,7 @@ function shape(c: TracedInput): Shapes {
       const paddle: Pt[] = { square: [[9, 5.6], [17, 5.6]], slim: [[5, 3.6], [16, 3.6]], wide: [[4.8, 2.8], [9.5, 7], [17, 7]] }[L.latch ?? 'wide'] as Pt[];
       const foot = paddle[0]![0];
       box(x1 + 0.3, x1 + foot, s.y - 2.8, s.y + 2.8, 0, 6, col);
-      const side = (k: number) => paddle.map(([u, v]): Pt => [x1 + u, s.y + v * k]);
+      const side = (k: number) => paddle.map(([u, v]): Pt => [x1 + u, Math.min(h, s.y + v * k)]);
       block([...side(-1), ...side(1).reverse(), [x1 + foot, s.y + 1], [x1 + 13.6, s.y + 1], [x1 + 13.6, s.y - 1], [x1 + foot, s.y - 1]], 0, 8, col);
     }
   }
@@ -509,7 +509,7 @@ function shape(c: TracedInput): Shapes {
     }
   }
   // A coin battery sits in a holder.
-  for (const [x, y, r] of L.rounds) if (r > 8) round(Math.max(r, x), y, r + 0.9, 3.4, black);
+  for (const [x, y, r] of L.rounds) if (r > 8) round(Math.min(w - r - 0.9, Math.max(r + 0.9, x)), Math.min(h - r - 0.9, y), r + 0.9, 3.4, black);
   for (const [x, y, r, z, col] of L.rounds) round(Math.min(w - r, Math.max(r, x)), Math.min(h - r, Math.max(r, y)), r, z, col);
 
   if (c.ssd && L.ssd) {
