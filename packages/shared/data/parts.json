@@ -116705,5 +116705,380 @@
     "fans": "White"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-v350-tg-argb",
+  "name": "V350 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1S3-00M1WN-06",
+  "makerUrl": "https://thermaltake.com.au/products/thermaltake-v350-argb-mid-tower-case",
+  "specs": {
+   "D": 445,
+   "W": 220,
+   "H": 475,
+   "rx": 1.4,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 390,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 122.5,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 3.1,
+    "y": 37
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 417,
+     "y": 20,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       57.5,
+       177.5,
+       297.5
+      ],
+      "140": [
+       75,
+       215
+      ]
+     },
+     "cz": 109
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 277,
+     "y": 84,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 55,
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 9.8,
+     "w": 140,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 111
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 31.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 149.4
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 28,
+   "ft": 20,
+   "sh": 357,
+   "sx": 392,
+   "rs": [
+    "front"
+   ],
+   "inc": "4 × 120 mm CT120 ARGB: 3 at the front, 1 at the rear",
+   "notes": [
+    "461 mm deep with the card slots' cover at the back.",
+    "Power supplies up to 220 mm fit without the drive cage.",
+    "Side fans take the place of the drive cover."
+   ],
+   "src": [
+    "Thermaltake V350 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/V350_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2d31"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-v350-tg-argb-snow",
+  "name": "V350 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1S3-00M6WN-08",
+  "makerUrl": "https://thermaltake.com.au/products/thermaltake-v350-argb-mid-tower-case-snow-edition",
+  "specs": {
+   "D": 445,
+   "W": 220,
+   "H": 475,
+   "rx": 1.4,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 390,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 122.5,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 3.1,
+    "y": 37
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 417,
+     "y": 20,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       57.5,
+       177.5,
+       297.5
+      ],
+      "140": [
+       75,
+       215
+      ]
+     },
+     "cz": 109
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 277,
+     "y": 84,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 55,
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 9.8,
+     "w": 140,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 111
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 31.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 149.4
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 28,
+   "ft": 20,
+   "sh": 357,
+   "sx": 392,
+   "rs": [
+    "front"
+   ],
+   "inc": "4 × 120 mm CT120 ARGB: 3 at the front, 1 at the rear",
+   "notes": [
+    "461 mm deep with the card slots' cover at the back.",
+    "Power supplies up to 220 mm fit without the drive cage.",
+    "Side fans take the place of the drive cover."
+   ],
+   "src": [
+    "Thermaltake V350 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/V350_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
  }
 ]
