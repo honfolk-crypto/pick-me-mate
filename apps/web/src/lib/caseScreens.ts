@@ -62,6 +62,39 @@ export function statsScreen(k: CaseKit, f: Face, r: Rect, depth: number) {
   });
 }
 
+/** A squarer readout: three round gauges in a row, the middle one the largest, with the fans' speed under them. */
+export function dialScreen(k: CaseKit, f: Face, r: Rect, depth: number) {
+  screen(k, f, r, depth, (g, w, h) => {
+    g.fillStyle = '#07080b';
+    g.fillRect(0, 0, w, h);
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineCap = 'round';
+    const dial = (x: number, q: number, name: string, value: string, part: number, colour: string) => {
+      const y = h * 0.44;
+      g.lineWidth = q * 0.13;
+      for (const [to, c] of [[1, '#23262e'], [part, colour]] as const) {
+        g.strokeStyle = c;
+        g.beginPath();
+        g.arc(x, y, q, Math.PI * 0.75, Math.PI * (0.75 + 1.5 * to));
+        g.stroke();
+      }
+      g.fillStyle = '#fff';
+      g.font = `700 ${q * 0.56}px ${FONT}`;
+      g.fillText(value, x, y);
+      g.fillStyle = '#9aa2b1';
+      g.font = `600 ${q * 0.26}px ${FONT}`;
+      g.fillText(name, x, y + q * 0.84);
+    };
+    dial(w * 0.17, h * 0.2, 'CPU', '42°', 0.42, '#3ec6ff');
+    dial(w * 0.5, h * 0.27, 'GPU', '51°', 0.51, '#7c6bff');
+    dial(w * 0.83, h * 0.2, 'MEMORY', '31%', 0.31, '#41d6a0');
+    g.fillStyle = '#9aa2b1';
+    g.font = `600 ${h * 0.055}px ${FONT}`;
+    g.fillText('FANS 900 RPM', w / 2, h * 0.88);
+  });
+}
+
 /** A tall touch screen: the time, two dials, the weather and a song, over soft waves of colour. */
 export function panelScreen(k: CaseKit, f: Face, r: Rect, depth: number) {
   screen(k, f, r, depth, (g, w, h) => {

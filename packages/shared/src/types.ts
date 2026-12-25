@@ -90,8 +90,8 @@ export interface Zone {
   rh?: Record<string, number>;
   /** Where each fan of a size starts (mm below the case top) where an upright row's sizes don't all start at y, or it has gaps between its fans (Lancool 217: 170 mm). On a level face-on row: mm from the back (Ridge). */
   at?: Record<string, number[]>;
-  /** Fans turned 45 degrees across the front corner, away from the glass (H6 Flow): their centre line, mm from the rear and from the far side panel. */
-  turn?: { x: number; z: number };
+  /** Fans turned across the front corner, away from the glass (H6 Flow, Light Base 500): their centre line, mm from the rear and from the far side panel, and how far they turn (`a` degrees, 45 if left out). */
+  turn?: { x: number; z: number; a?: number };
   /** Centre of an edge position across the case (mm from the far side panel), where measured. Left out: mid-chamber. With `back`, or face-on at the glass side: the middle of a 25 mm fan there, where its bracket stands in from the panel (Ridge, Mood), or on a wall set further back than the tray (PANO 100R). */
   cz?: number;
   /** The same for 140 mm fans, where their screws share one side's slots with 120 mm fans, so their row sits 10 mm over. */

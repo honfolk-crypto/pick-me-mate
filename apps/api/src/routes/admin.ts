@@ -61,7 +61,7 @@ const zoneSchema = z.object({
   over: z.literal(1).optional(),
   tubeEnd: z.enum(['top', 'rear']).optional(),
   radIn: z.literal(1).optional(),
-  turn: z.object({ x: num(0, 700), z: num(0, 400) }).optional(),
+  turn: z.object({ x: num(0, 700), z: num(0, 400), a: num(5, 85).optional() }).optional(),
   back: z.literal(1).optional(),
   row2: z.string().max(20).optional(),
   ch: num(20, 200).optional(),

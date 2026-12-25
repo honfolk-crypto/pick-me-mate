@@ -43,6 +43,14 @@ import { ANTEC_C7 } from './caseC7';
 import { ASUS_A21 } from './caseA21';
 import { TUF_GT302 } from './caseGt302';
 import { ROG_HYPERION } from './caseHyperion';
+import { LIGHT_BASE_500 } from './caseLightBase';
+import { LIGHT_BASE_900 } from './caseLightBase900';
+import { D31_MESH, D31_SCREEN, D31_SOLID, D41_MESH, D41_SCREEN, D41_SOLID } from './caseD31';
+import { TK_1, TK_2 } from './caseTk';
+import { TK_3 } from './caseTk3';
+import { TK_4, TK_4_WOOD } from './caseTk4';
+import { TK_5 } from './caseTk5';
+import { TK_0 } from './caseTk0';
 import { PANO_100R, PANO_110R, PANO_130R, PANO_M100R, PANO_M110R } from './casePano';
 import { P20C, P20CE } from './caseP20c';
 import { PRIME_AP202 } from './caseAp202';
@@ -2706,6 +2714,21 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   pano100: PANO_100R,
   panom110: PANO_M110R,
   panom100: PANO_M100R,
+  'light-base-500': LIGHT_BASE_500,
+  'light-base-900': LIGHT_BASE_900,
+  'd31-mesh': D31_MESH,
+  'd31-std': D31_SOLID,
+  'd31-sc': D31_SCREEN,
+  'd41-mesh': D41_MESH,
+  'd41-std': D41_SOLID,
+  'd41-sc': D41_SCREEN,
+  'tk-1': TK_1,
+  'tk-2': TK_2,
+  'tk-3': TK_3,
+  'tk-4': TK_4,
+  'tk-4-wood': TK_4_WOOD,
+  'tk-5': TK_5,
+  'tk-0': TK_0,
   p20c: P20C,
   p20ce: P20CE,
   ap202: PRIME_AP202,

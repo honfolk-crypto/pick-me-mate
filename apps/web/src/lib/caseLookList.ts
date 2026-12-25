@@ -7,7 +7,7 @@ export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow'
   | 'lancool-iii' | 'lancool-217' | 'lancool-217-inf' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'torrent' | 'torrent-rgb' | 'torrent-compact' | 'torrent-compact-rgb' | 'torrent-2' | 'torrent-2-ambience' | 'h3-flow' | 'h2-flow' | 'a4-h2o' | 'terra' | 'era-2' | 'ridge' | 'q58' | 'o11-vision-m' | 'o11-vision-m-digital' | 'retro-360' | 'retro-260' | 'flp02' | 'xt-view' | 'xt-view-matrix' | 'frame-4500x' | 'frame-5000d' | '2000d-airflow' | '7000d-airflow' | '9000d' | 'frame-5000d-wood' | 'frame-5000d-workstation' | 'air-5400' | 'x50' | 'x50-air' | 'north-xl' | 'nv5-mkii' | 'ap201'
   | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x'
   | 'o11-evo-xl' | 'o11-evo-rgb' | 'o11-air-mini'
-  | 'c5' | 'c3' | 'c7' | 'a21' | 'gt302' | 'hyperion' | 'p20c' | 'p20ce' | 'pano130' | 'pano110' | 'pano100' | 'panom110' | 'panom100' | 'ap202' | 'ap303' | 'pa401' | 'pa602' | 'pa602-wood' | 'flux' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'view-380' | 'view-390-air' | 'view-390-tg' | 'mood' | 'tower-300' | 'tower-600' | 'tower-250' | 'tower-200' | 'tower-100' | 'ncore-100-air' | 'ncore-100-max' | 'pb501' | 'pb501-dx' | 'gt502'
+  | 'c5' | 'c3' | 'c7' | 'a21' | 'gt302' | 'hyperion' | 'p20c' | 'p20ce' | 'pano130' | 'pano110' | 'pano100' | 'panom110' | 'panom100' | 'light-base-500' | 'light-base-900' | 'd31-mesh' | 'd31-std' | 'd31-sc' | 'd41-mesh' | 'd41-std' | 'd41-sc' | 'tk-1' | 'tk-2' | 'tk-3' | 'tk-4' | 'tk-4-wood' | 'tk-5' | 'tk-0' | 'ap202' | 'ap303' | 'pa401' | 'pa602' | 'pa602-wood' | 'flux' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'view-380' | 'view-390-air' | 'view-390-tg' | 'mood' | 'tower-300' | 'tower-600' | 'tower-250' | 'tower-200' | 'tower-100' | 'ncore-100-air' | 'ncore-100-max' | 'pb501' | 'pb501-dx' | 'gt502'
   | 'define-7' | 'define-7-compact' | 'define-7-xl' | 'meshify-2' | 'meshify-2-compact' | 'meshify-3' | 'meshify-3-xl'
   | 'pop-air' | 'pop-mini-air' | 'pop-xl-air' | 'pop-2-air' | 'pop-2-vision' | 'epoch'
   | 'g400a' | 'nv7' | 'evolv-x2' | 'light-base-600' | 'y40' | '6500x' | 'td500-mesh' | 'lancool-205' | 'air-903' | 'king-95' | 'king-65' | 'sky-two' | 'air-100' | 'c8'
@@ -70,6 +70,23 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-msi-mag-pano-100r-pz': 'pano100',
   'case-msi-mag-pano-m110r': 'panom110',
   'case-msi-mag-pano-m100r-pz': 'panom100',
+  'case-be-quiet-light-base-500': 'light-base-500',
+  'case-be-quiet-light-base-500-lx': 'light-base-500',
+  'case-be-quiet-light-base-900-dx': 'light-base-900',
+  'case-be-quiet-light-base-900-fx': 'light-base-900',
+  'case-jonsbo-d31-mesh': 'd31-mesh',
+  'case-jonsbo-d31-std': 'd31-std',
+  'case-jonsbo-d31-sc': 'd31-sc',
+  'case-jonsbo-d41-mesh': 'd41-mesh',
+  'case-jonsbo-d41-std': 'd41-std',
+  'case-jonsbo-d41-sc': 'd41-sc',
+  'case-jonsbo-tk-1': 'tk-1',
+  'case-jonsbo-tk-2': 'tk-2',
+  'case-jonsbo-tk-3': 'tk-3',
+  'case-jonsbo-tk-4': 'tk-4',
+  'case-jonsbo-tk-4-wood': 'tk-4-wood',
+  'case-jonsbo-tk-5': 'tk-5',
+  'case-jonsbo-tk-0': 'tk-0',
   'case-antec-p20c': 'p20c',
   'case-antec-p20c-argb': 'p20c',
   'case-antec-p20ce': 'p20ce',

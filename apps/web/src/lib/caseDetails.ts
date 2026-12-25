@@ -20,6 +20,14 @@ import { C7_TRAY } from './caseC7';
 import { A21_TRAY } from './caseA21';
 import { GT302_TRAY } from './caseGt302';
 import { HYPERION_TRAY } from './caseHyperion';
+import { LIGHT_BASE_500_TRAY } from './caseLightBase';
+import { LIGHT_BASE_900_TRAY } from './caseLightBase900';
+import { D31_TRAY, D41_TRAY } from './caseD31';
+import { TK1_TRAY, TK2_TRAY } from './caseTk';
+import { TK3_TRAY } from './caseTk3';
+import { TK4_TRAY } from './caseTk4';
+import { TK5_TRAY } from './caseTk5';
+import { TK0_TRAY } from './caseTk0';
 import { PANO100_TRAY, PANO110_TRAY, PANO130_TRAY, PANOM100_TRAY, PANOM110_TRAY } from './casePano';
 import { P20C_TRAY } from './caseP20c';
 import { AP202_TRAY } from './caseAp202';
@@ -227,6 +235,21 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   pano100: PANO100_TRAY,
   panom110: PANOM110_TRAY,
   panom100: PANOM100_TRAY,
+  'light-base-500': LIGHT_BASE_500_TRAY,
+  'light-base-900': LIGHT_BASE_900_TRAY,
+  'd31-mesh': D31_TRAY,
+  'd31-std': D31_TRAY,
+  'd31-sc': D31_TRAY,
+  'd41-mesh': D41_TRAY,
+  'd41-std': D41_TRAY,
+  'd41-sc': D41_TRAY,
+  'tk-1': TK1_TRAY,
+  'tk-2': TK2_TRAY,
+  'tk-3': TK3_TRAY,
+  'tk-4': TK4_TRAY,
+  'tk-4-wood': TK4_TRAY,
+  'tk-5': TK5_TRAY,
+  'tk-0': TK0_TRAY,
   p20c: P20C_TRAY,
   p20ce: P20C_TRAY,
   ap202: AP202_TRAY,

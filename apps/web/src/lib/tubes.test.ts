@@ -48,9 +48,23 @@ const FITTING = 45;
  * the front-top corner holds the power supply; in the CH780 the card only mounts upright at the rear, 8 mm over the
  * bottom radiator, so it covers the rear end tank; in the Retro 360 the side radiator's bottom tank is down inside the
  * power supply cover, under the front fan on that cover, so its tubes leave at the top unless the user says otherwise;
- * in the PANO 130R that tank stands right beside the front fan on the power supply cover.
+ * in the PANO 130R that tank stands right beside the front fan on the power supply cover; in the D41 a full-size board's
+ * card lies about 10 mm over the fans of a thick radiator on the floor, across its rear end tank.
  */
-const TIGHT = ['case-lian-li-a3-matx top front', 'case-deepcool-ch780 bottom rear', 'case-thermaltake-retro-360-tg side bottom', 'case-msi-mag-pano-130r-pz side bottom'];
+const TIGHT = ['case-lian-li-a3-matx top front', 'case-deepcool-ch780 bottom rear', 'case-thermaltake-retro-360-tg side bottom', 'case-msi-mag-pano-130r-pz side bottom', ...['mesh', 'std', 'sc'].map((v) => `case-jonsbo-d41-${v} bottom rear`)];
+
+/** The box round a part in its own axes, so a fan that stands at a slant isn't given a wider one. */
+function ownBox(o: THREE.Object3D): THREE.Box3 {
+  const into = o.matrixWorld.clone().invert();
+  const box = new THREE.Box3();
+  o.traverse((q) => {
+    const g = (q as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;
+    if (!g) return;
+    if (!g.boundingBox) g.computeBoundingBox();
+    box.union(g.boundingBox!.clone().applyMatrix4(q.matrixWorld.clone().premultiply(into)));
+  });
+  return box;
+}
 
 describe('3D view: AIO tubes', () => {
   it('route around the other parts from the radiator to the pump', () => {
@@ -72,20 +86,20 @@ describe('3D view: AIO tubes', () => {
               for (const q of Object.values(fans)) q.slots.forEach((f) => (f.on = true));
               const m = buildPcModel({ ...b, radTubes: end, fans, selected: null, spin: false } as unknown as SceneInput, { airflow: false });
               m.group.updateMatrixWorld(true);
-              const boxes: [string, THREE.Box3][] = [];
+              const boxes: [string, THREE.Box3, THREE.Matrix4][] = [];
               const rad: THREE.Box3[] = [];
               const tubes: THREE.Mesh[] = [];
               for (const o of m.group.children) {
                 const p = o.userData.part as string;
                 if (p === 'tubes') tubes.push(o as THREE.Mesh);
                 else if (p === 'radiator') rad.push(new THREE.Box3().setFromObject(o).expandByScalar(-1));
-                else if (AVOID.includes(p)) boxes.push([p, new THREE.Box3().setFromObject(o).expandByScalar(-1)]);
+                else if (AVOID.includes(p)) boxes.push([p, ownBox(o).expandByScalar(-1), o.matrixWorld.clone().invert()]);
               }
               expect(tubes.length).toBe(2);
               m.dispose();
               // A radiator drawn inside the PSU shroud (floor fans in a few dual-chamber cases whose rear chamber
               // depth isn't published) has nowhere clear to start from; that is a case-data gap, not routing.
-              if (rad.some((r) => boxes.some(([n, bx]) => (n === 'shroud' || n === 'psu') && bx.intersectsBox(r)))) continue;
+              if (rad.some((r) => boxes.some(([n, bx, into]) => (n === 'shroud' || n === 'psu') && bx.clone().applyMatrix4(into.clone().invert()).intersectsBox(r)))) continue;
               checked++;
               const hit = new Set<string>();
               for (const t of tubes) {
@@ -94,10 +108,10 @@ describe('3D view: AIO tubes', () => {
                 for (let i = 0; i <= 80; i++) {
                   const p = path.getPoint(i / 80);
                   if (p.distanceTo(start) < FITTING) continue;
-                  for (const [n, bx] of boxes) {
+                  for (const [n, bx, into] of boxes) {
                     // Tubes from a radiator behind the tray come through it low down, by the shroud's cable cut-outs.
                     if (n === 'shroud' && z.back) continue;
-                    if (bx.containsPoint(p)) hit.add(n);
+                    if (bx.containsPoint(p.clone().applyMatrix4(into))) hit.add(n);
                   }
                 }
               }

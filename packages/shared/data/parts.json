@@ -80621,5 +80621,4719 @@
     "The size is measured from photos and counts the feet, the roof's ridge and the point of the front. MSI lists 440 × 235 × 405 mm."
    ]
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-be-quiet-light-base-500",
+  "name": "Light Base 500 Black",
+  "brand": "be quiet!",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "BGW83",
+  "makerUrl": "https://www.bequiet.com/en-uk/products/light-base-500-black",
+  "specs": {
+   "D": 432,
+   "W": 305,
+   "H": 436,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 254,
+    "z": 51
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 7,
+    "y": 63
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 268,
+     "y": 18.7,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 328,
+      "z": 72.6,
+      "a": 18
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 9,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 205
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 54,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 225,
+     "at": {
+      "140": [
+       44
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 33.5,
+     "y": 384,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 221.5
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "rs": [
+    "side"
+   ],
+   "inc": "4 × 120 mm: three at the side, with reversed blades, and one at the rear",
+   "notes": [
+    "Takes boards with their connectors on the back or the front.",
+    "The power supply can also go at the top of the rear chamber."
+   ],
+   "src": [
+    "be quiet! specs at LDLC",
+    "https://www.ldlc.com/fiche/PB00726516.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#222326"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "rx": 3,
+   "tz": 102,
+   "ft": 25
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-be-quiet-light-base-500-lx",
+  "name": "Light Base 500 LX Black",
+  "brand": "be quiet!",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "BGW85",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-base-500-lx-black",
+  "specs": {
+   "D": 432,
+   "W": 305,
+   "H": 436,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 254,
+    "z": 51
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 7,
+    "y": 63
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 268,
+     "y": 18.7,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 328,
+      "z": 72.6,
+      "a": 18
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 9,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 205
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 54,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 225,
+     "at": {
+      "140": [
+       44
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 33.5,
+     "y": 384,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 221.5
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rs": [
+    "side"
+   ],
+   "inc": "4 × 120 mm Light Wings LX ARGB: three at the side, with reversed blades, and one at the rear",
+   "notes": [
+    "Takes boards with their connectors on the back or the front.",
+    "The power supply can also go at the top of the rear chamber."
+   ],
+   "src": [
+    "be quiet! specs at LDLC",
+    "https://www.ldlc.com/fiche/PB00726520.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#222326"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "rx": 3,
+   "tz": 102,
+   "ft": 25
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-be-quiet-light-base-500-lx-white",
+  "name": "Light Base 500 LX White",
+  "brand": "be quiet!",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "BGW86",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-base-500-lx-black",
+  "specs": {
+   "D": 432,
+   "W": 305,
+   "H": 436,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 254,
+    "z": 51
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 7,
+    "y": 63
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 268,
+     "y": 18.7,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 328,
+      "z": 72.6,
+      "a": 18
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 9,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 205
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 54,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 225,
+     "at": {
+      "140": [
+       44
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 33.5,
+     "y": 384,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 221.5
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rs": [
+    "side"
+   ],
+   "inc": "4 × 120 mm Light Wings LX ARGB: three at the side, with reversed blades, and one at the rear",
+   "notes": [
+    "Takes boards with their connectors on the back or the front.",
+    "The power supply can also go at the top of the rear chamber."
+   ],
+   "src": [
+    "be quiet! specs at LDLC",
+    "https://www.ldlc.com/fiche/PB00726520.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eceded"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "rx": 3,
+   "tz": 102,
+   "ft": 25
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-be-quiet-light-base-900-dx",
+  "name": "Light Base 900 DX Black",
+  "brand": "be quiet!",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "BGW69",
+  "makerUrl": "https://www.bequiet.com/en-uk/products/light-base-900-dx-black",
+  "specs": {
+   "D": 532,
+   "W": 327,
+   "H": 484,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 495,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 225,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 97,
+    "z": 54.6
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 9,
+    "y": 82
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 326.5,
+     "y": 20,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1,
+     "cz": 107.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 37,
+     "y": 16,
+     "w": 450,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 217
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 5.5,
+     "y": 87.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 246,
+     "at": {
+      "140": [
+       80
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 37,
+     "y": 427,
+     "w": 450,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 217
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The feet can be moved, so the case can also stand on its side or upside down."
+   ],
+   "src": [
+    "be quiet! specs at LDLC",
+    "https://www.ldlc.com/fiche/PB00749038.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#222326"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "rx": 5,
+   "tz": 107,
+   "ft": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-be-quiet-light-base-900-dx-white",
+  "name": "Light Base 900 DX White",
+  "brand": "be quiet!",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "BGW70",
+  "makerUrl": "https://www.bequiet.com/en-uk/products/light-base-900-dx-white",
+  "specs": {
+   "D": 532,
+   "W": 327,
+   "H": 484,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 495,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 225,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 97,
+    "z": 54.6
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 9,
+    "y": 82
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 326.5,
+     "y": 20,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1,
+     "cz": 107.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 37,
+     "y": 16,
+     "w": 450,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 217
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 5.5,
+     "y": 87.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 246,
+     "at": {
+      "140": [
+       80
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 37,
+     "y": 427,
+     "w": 450,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 217
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The feet can be moved, so the case can also stand on its side or upside down."
+   ],
+   "src": [
+    "be quiet! specs at LDLC",
+    "https://www.ldlc.com/fiche/PB00749038.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaec"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "rx": 5,
+   "tz": 107,
+   "ft": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-be-quiet-light-base-900-fx",
+  "name": "Light Base 900 FX Black",
+  "brand": "be quiet!",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "BGW71",
+  "makerUrl": "https://www.bequiet.com/en-uk/products/light-base-900-fx-black",
+  "specs": {
+   "D": 532,
+   "W": 327,
+   "H": 484,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 495,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 225,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 97,
+    "z": 54.6
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 9,
+    "y": 82
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 326.5,
+     "y": 20,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1,
+     "cz": 107.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 37,
+     "y": 16,
+     "w": 450,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 217
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 5.5,
+     "y": 87.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 246,
+     "at": {
+      "140": [
+       80
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 37,
+     "y": 427,
+     "w": 450,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 217
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "4 × 140 mm Light Wings LX ARGB: three at the side, with reversed blades, and one at the rear",
+   "notes": [
+    "The feet can be moved, so the case can also stand on its side or upside down."
+   ],
+   "src": [
+    "be quiet! specs at LDLC",
+    "https://www.ldlc.com/fiche/PB00749039.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#222326"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "rx": 5,
+   "tz": 107,
+   "ft": 16,
+   "rs": [
+    "side"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-be-quiet-light-base-900-fx-white",
+  "name": "Light Base 900 FX White",
+  "brand": "be quiet!",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "BGW72",
+  "makerUrl": "https://www.bequiet.com/en-uk/products/light-base-900-fx-white",
+  "specs": {
+   "D": 532,
+   "W": 327,
+   "H": 484,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 495,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 225,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 97,
+    "z": 54.6
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 9,
+    "y": 82
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 326.5,
+     "y": 20,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1,
+     "cz": 107.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 37,
+     "y": 16,
+     "w": 450,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 217
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 5.5,
+     "y": 87.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 246,
+     "at": {
+      "140": [
+       80
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 37,
+     "y": 427,
+     "w": 450,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 217
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "4 × 140 mm Light Wings LX ARGB: three at the side, with reversed blades, and one at the rear",
+   "notes": [
+    "The feet can be moved, so the case can also stand on its side or upside down."
+   ],
+   "src": [
+    "be quiet! specs at LDLC",
+    "https://www.ldlc.com/fiche/PB00749039.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaec"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "rx": 5,
+   "tz": 107,
+   "ft": 16,
+   "rs": [
+    "side"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-2",
+  "name": "TK-2 Black",
+  "brand": "Jonsbo",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "TK-2 2.0 Black",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK2Black.html",
+  "specs": {
+   "D": 435,
+   "W": 300,
+   "H": 408,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 405,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 101,
+    "z": 69
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 23,
+    "y": 70
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 293.3,
+     "y": 22,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "cz": 116.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36.5,
+     "y": 9.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 198
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 36.5,
+     "y": 370,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 198
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "This is the 2.0 version. The glass comes off whole, with four thumbscrews."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK2Black.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#3a3b3f"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's drawings and pictures"
+   },
+   "rx": 5,
+   "tz": 113,
+   "ft": 10
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-2-white",
+  "name": "TK-2 White",
+  "brand": "Jonsbo",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "TK-2 2.0 White",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK2White.html",
+  "specs": {
+   "D": 435,
+   "W": 300,
+   "H": 408,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 405,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 101,
+    "z": 69
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 23,
+    "y": 70
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 293.3,
+     "y": 22,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "cz": 116.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36.5,
+     "y": 9.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 198
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 36.5,
+     "y": 370,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 198
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "This is the 2.0 version. The glass comes off whole, with four thumbscrews."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK2White.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9ec"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's drawings and pictures"
+   },
+   "rx": 5,
+   "tz": 113,
+   "ft": 10
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-1",
+  "name": "TK-1 Black",
+  "brand": "Jonsbo",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "TK-1 2.0 Black",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK12.0Black.html",
+  "specs": {
+   "D": 310,
+   "W": 299,
+   "H": 345,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 280,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 138,
+    "z": 69
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 20.8,
+    "y": 68.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 34,
+     "y": 9.5,
+     "w": 242,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 198
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 34,
+     "y": 307,
+     "w": 242,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 198
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "This is the 2.0 version. The glass comes off whole, with four thumbscrews."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK12.0Black.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#3a3b3f"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's drawings and pictures"
+   },
+   "rx": 5,
+   "tz": 113,
+   "ft": 10
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-1-white",
+  "name": "TK-1 White",
+  "brand": "Jonsbo",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "TK-1 2.0 White",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK1White.html",
+  "specs": {
+   "D": 310,
+   "W": 299,
+   "H": 345,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 280,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 138,
+    "z": 69
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 20.8,
+    "y": 68.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 34,
+     "y": 9.5,
+     "w": 242,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 198
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 34,
+     "y": 307,
+     "w": 242,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 198
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "This is the 2.0 version. The glass comes off whole, with four thumbscrews."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK1White.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9ec"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's drawings and pictures"
+   },
+   "rx": 5,
+   "tz": 113,
+   "ft": 10
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-3",
+  "name": "TK-3 Black",
+  "brand": "Jonsbo",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "TK-3 Black",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK-3Black.html",
+  "specs": {
+   "D": 438,
+   "W": 288,
+   "H": 415,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 90,
+    "z": 52.8
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 3,
+    "y": 70
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 272.7,
+     "y": 25,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "cz": 104.2
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 13.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 173.5,
+     "czRad": 178
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1,
+     "y": 85.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 216
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 41,
+     "y": 366.5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 176.5,
+     "czRad": 182
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The glass comes off whole, with four thumbscrews."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK-3Black.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#3a3b3f"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures and manual"
+   },
+   "rx": 1,
+   "tz": 100.7,
+   "ft": 21
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-3-white",
+  "name": "TK-3 White",
+  "brand": "Jonsbo",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "TK-3 White",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK-3White.html",
+  "specs": {
+   "D": 438,
+   "W": 288,
+   "H": 415,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 90,
+    "z": 52.8
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 3,
+    "y": 70
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 272.7,
+     "y": 25,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "cz": 104.2
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 13.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 173.5,
+     "czRad": 178
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1,
+     "y": 85.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 216
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 41,
+     "y": 366.5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 176.5,
+     "czRad": 182
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The glass comes off whole, with four thumbscrews."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK-3White.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9ec"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures and manual"
+   },
+   "rx": 1,
+   "tz": 100.7,
+   "ft": 21
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-d31-mesh",
+  "name": "D31 MESH Black",
+  "brand": "Jonsbo",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "D31 MESH Black",
+  "makerUrl": "https://www.jonsbo.com/en/products/D31meshblack.html",
+  "specs": {
+   "D": 440,
+   "W": 205,
+   "H": 363,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 168,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 220,
+    "pos": "front, hanging behind the front panel at one of four heights",
+    "at": "front-up",
+    "dn": 1,
+    "y": 90,
+    "x1": 405
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.1,
+    "y": 75.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 14.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 90,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 134.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 309.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Jonsbo lists 330 to 400 mm for the graphics card, depending on the power supply's length and how high it hangs."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/D31meshblack.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#3a3b3f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on pictures"
+   },
+   "tz": 16,
+   "ft": 15.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-d31-mesh-white",
+  "name": "D31 MESH White",
+  "brand": "Jonsbo",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "D31 MESH White",
+  "makerUrl": "https://www.jonsbo.com/en/products/D31MESHWhite.html",
+  "specs": {
+   "D": 440,
+   "W": 205,
+   "H": 363,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 168,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 220,
+    "pos": "front, hanging behind the front panel at one of four heights",
+    "at": "front-up",
+    "dn": 1,
+    "y": 90,
+    "x1": 405
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.1,
+    "y": 75.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 14.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 90,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 134.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 309.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Jonsbo lists 330 to 400 mm for the graphics card, depending on the power supply's length and how high it hangs."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/D31MESHWhite.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9ec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on pictures"
+   },
+   "tz": 16,
+   "ft": 15.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-d31-std",
+  "name": "D31 STD Black",
+  "brand": "Jonsbo",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "D31 STD Black",
+  "makerUrl": "https://www.jonsbo.com/en/products/D31biaozhunbanbai.html",
+  "specs": {
+   "D": 440,
+   "W": 205,
+   "H": 363,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 168,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 220,
+    "pos": "front, hanging behind the front panel at one of four heights",
+    "at": "front-up",
+    "dn": 1,
+    "y": 90,
+    "x1": 405
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.1,
+    "y": 75.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 14.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 90,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 134.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 309.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Jonsbo lists 330 to 400 mm for the graphics card, depending on the power supply's length and how high it hangs."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/D31biaozhunbanbai.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#3a3b3f"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on pictures"
+   },
+   "tz": 16,
+   "ft": 15.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-d31-std-white",
+  "name": "D31 STD White",
+  "brand": "Jonsbo",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "D31 STD White",
+  "makerUrl": "https://www.jonsbo.com/en/products/D31biaozhunbanbai.html",
+  "specs": {
+   "D": 440,
+   "W": 205,
+   "H": 363,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 168,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 220,
+    "pos": "front, hanging behind the front panel at one of four heights",
+    "at": "front-up",
+    "dn": 1,
+    "y": 90,
+    "x1": 405
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.1,
+    "y": 75.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 14.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 90,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 134.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 309.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Jonsbo lists 330 to 400 mm for the graphics card, depending on the power supply's length and how high it hangs."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/D31biaozhunbanbai.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9ec"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on pictures"
+   },
+   "tz": 16,
+   "ft": 15.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-d31-sc",
+  "name": "D31 MESH SC Black",
+  "brand": "Jonsbo",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "D31 MESH SC Black",
+  "makerUrl": "https://www.jonsbo.com/en/products/D31MESHWhite.html",
+  "specs": {
+   "D": 440,
+   "W": 205,
+   "H": 363,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 168,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 220,
+    "pos": "front, hanging behind the front panel at one of four heights",
+    "at": "front-up",
+    "dn": 1,
+    "y": 90,
+    "x1": 405
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.1,
+    "y": 75.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 14.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 90,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 134.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 309.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Jonsbo lists 330 to 400 mm for the graphics card, depending on the power supply's length and how high it hangs.",
+    "This version has an 8 inch screen at the top of the front."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/D31MESHWhite.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#3a3b3f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on pictures"
+   },
+   "tz": 16,
+   "ft": 15.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-d31-sc-white",
+  "name": "D31 MESH SC White",
+  "brand": "Jonsbo",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "D31 MESH SC White",
+  "makerUrl": "https://www.jonsbo.com/en/products/D31MESHWhite.html",
+  "specs": {
+   "D": 440,
+   "W": 205,
+   "H": 363,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 168,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 220,
+    "pos": "front, hanging behind the front panel at one of four heights",
+    "at": "front-up",
+    "dn": 1,
+    "y": 90,
+    "x1": 405
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.1,
+    "y": 75.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 14.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 90,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 134.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 309.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Jonsbo lists 330 to 400 mm for the graphics card, depending on the power supply's length and how high it hangs.",
+    "This version has an 8 inch screen at the top of the front."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/D31MESHWhite.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9ec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on pictures"
+   },
+   "tz": 16,
+   "ft": 15.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-d41-mesh",
+  "name": "D41 MESH Black",
+  "brand": "Jonsbo",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "D41 MESH Black",
+  "makerUrl": "https://www.jonsbo.com/en/products/D41MESHBlack.html",
+  "specs": {
+   "D": 440,
+   "W": 205,
+   "H": 407,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 168,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 220,
+    "pos": "front, hanging behind the front panel at one of four heights",
+    "at": "front-up",
+    "dn": 1,
+    "y": 90,
+    "x1": 405
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.1,
+    "y": 75.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 14.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 90,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 134.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 354,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Jonsbo lists 330 to 400 mm for the graphics card, depending on the power supply's length and how high it hangs."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/D41MESHBlack.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#3a3b3f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on pictures"
+   },
+   "tz": 16,
+   "ft": 15
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-d41-mesh-white",
+  "name": "D41 MESH White",
+  "brand": "Jonsbo",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "D41 MESH White",
+  "makerUrl": "https://www.jonsbo.com/en/products/D41MESHWhite.html",
+  "specs": {
+   "D": 440,
+   "W": 205,
+   "H": 407,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 168,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 220,
+    "pos": "front, hanging behind the front panel at one of four heights",
+    "at": "front-up",
+    "dn": 1,
+    "y": 90,
+    "x1": 405
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.1,
+    "y": 75.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 14.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 90,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 134.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 354,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Jonsbo lists 330 to 400 mm for the graphics card, depending on the power supply's length and how high it hangs."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/D41MESHWhite.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9ec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on pictures"
+   },
+   "tz": 16,
+   "ft": 15
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-d41-std",
+  "name": "D41 STD Black",
+  "brand": "Jonsbo",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "D41 STD Black",
+  "makerUrl": "https://www.jonsbo.com/en/products/D41STDBlack.html",
+  "specs": {
+   "D": 440,
+   "W": 205,
+   "H": 407,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 168,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 220,
+    "pos": "front, hanging behind the front panel at one of four heights",
+    "at": "front-up",
+    "dn": 1,
+    "y": 90,
+    "x1": 405
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.1,
+    "y": 75.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 14.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 90,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 134.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 354,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Jonsbo lists 330 to 400 mm for the graphics card, depending on the power supply's length and how high it hangs."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/D41STDBlack.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#3a3b3f"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on pictures"
+   },
+   "tz": 16,
+   "ft": 15
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-d41-std-white",
+  "name": "D41 STD White",
+  "brand": "Jonsbo",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "D41 STD White",
+  "makerUrl": "https://www.jonsbo.com/en/products/D41STDWhite.html",
+  "specs": {
+   "D": 440,
+   "W": 205,
+   "H": 407,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 168,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 220,
+    "pos": "front, hanging behind the front panel at one of four heights",
+    "at": "front-up",
+    "dn": 1,
+    "y": 90,
+    "x1": 405
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.1,
+    "y": 75.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 14.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 90,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 134.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 354,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Jonsbo lists 330 to 400 mm for the graphics card, depending on the power supply's length and how high it hangs."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/D41STDWhite.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9ec"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on pictures"
+   },
+   "tz": 16,
+   "ft": 15
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-d41-sc",
+  "name": "D41 MESH SC White",
+  "brand": "Jonsbo",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "D41 MESH SC White",
+  "makerUrl": "https://www.jonsbo.com/en/products/D41MESHBlack.html",
+  "specs": {
+   "D": 440,
+   "W": 205,
+   "H": 407,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 168,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 220,
+    "pos": "front, hanging behind the front panel at one of four heights",
+    "at": "front-up",
+    "dn": 1,
+    "y": 90,
+    "x1": 405
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.1,
+    "y": 75.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 27,
+     "y": 14.5,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 90,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 134.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 27,
+     "y": 354,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Jonsbo lists 330 to 400 mm for the graphics card, depending on the power supply's length and how high it hangs.",
+    "This version has an 8 inch screen at the top of the front."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/D41MESHBlack.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9ec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on pictures"
+   },
+   "tz": 16,
+   "ft": 15
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-4",
+  "name": "TK-4 Black",
+  "brand": "Jonsbo",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "TK-4 Black",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK-4Black.html",
+  "specs": {
+   "D": 495,
+   "W": 298.6,
+   "H": 495,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 172,
+    "z": 61.7
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 22,
+    "y": 115.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 315,
+     "y": 39,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1,
+     "cz": 112
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 37,
+     "y": 32,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 194
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 7,
+     "y": 69.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "92": 2
+     },
+     "cz": 210.7
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 37,
+     "y": 419,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 191
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Two 92 mm fans fit at the rear; there is no 120 mm place there."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK-4Black.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2f3034"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   },
+   "rx": 6,
+   "tz": 108,
+   "ft": 24.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-4-white",
+  "name": "TK-4 White",
+  "brand": "Jonsbo",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "TK-4 White",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK-4White.html",
+  "specs": {
+   "D": 495,
+   "W": 298.6,
+   "H": 495,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 172,
+    "z": 61.7
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 22,
+    "y": 115.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 315,
+     "y": 39,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1,
+     "cz": 112
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 37,
+     "y": 32,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 194
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 7,
+     "y": 69.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "92": 2
+     },
+     "cz": 210.7
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 37,
+     "y": 419,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 191
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Two 92 mm fans fit at the rear; there is no 120 mm place there."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK-4White.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9ec"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   },
+   "rx": 6,
+   "tz": 108,
+   "ft": 24.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-4-wood",
+  "name": "TK-4 Black Wood",
+  "brand": "Jonsbo",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "TK-4 Black Wood",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK-4Wood.html",
+  "specs": {
+   "D": 495,
+   "W": 298.6,
+   "H": 495,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 172,
+    "z": 61.7
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 22,
+    "y": 115.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 315,
+     "y": 39,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1,
+     "cz": 112
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 37,
+     "y": 32,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 194
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 7,
+     "y": 69.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "92": 2
+     },
+     "cz": 210.7
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 37,
+     "y": 419,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 191
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     140
+    ],
+    [
+     "bottom",
+     3,
+     140
+    ],
+    [
+     "rear",
+     2,
+     92
+    ]
+   ],
+   "sv": 1,
+   "inc": "8 fans: 3 × 140 mm at the side, 3 × 140 mm at the bottom and 2 × 92 mm at the rear",
+   "notes": [
+    "Two 92 mm fans fit at the rear; there is no 120 mm place there."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK-4Wood.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black Wood",
+      "#2f3034",
+      "#8c4a30"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   },
+   "rx": 6,
+   "tz": 108,
+   "ft": 24.5,
+   "rs": [
+    "side"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-5",
+  "name": "TK-5 Black",
+  "brand": "Jonsbo",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "TK-5 Black",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK-5Black.html",
+  "specs": {
+   "D": 474,
+   "W": 245,
+   "H": 539,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud",
+    "z": 126
+   },
+   "lay": "std",
+   "bd": {
+    "x": 2.7,
+    "y": 78.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 268.8,
+     "y": 34.6,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "cz": 47.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 28,
+     "y": 20.5,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 89.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 167
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 28,
+     "y": 395,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 151
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Power supplies over 150 mm long take the place of one of the two drive cages."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK-5Black.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#3a3b3f"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures and manual"
+   },
+   "tz": 43.5,
+   "ft": 21,
+   "sh": 420.5,
+   "sx": 462
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-5-white",
+  "name": "TK-5 White",
+  "brand": "Jonsbo",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "TK-5 White",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK-5White.html",
+  "specs": {
+   "D": 474,
+   "W": 245,
+   "H": 539,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud",
+    "z": 126
+   },
+   "lay": "std",
+   "bd": {
+    "x": 2.7,
+    "y": 78.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 268.8,
+     "y": 34.6,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "cz": 47.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 28,
+     "y": 20.5,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 89.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 167
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 28,
+     "y": 395,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 151
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Power supplies over 150 mm long take the place of one of the two drive cages."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK-5White.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9ec"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures and manual"
+   },
+   "tz": 43.5,
+   "ft": 21,
+   "sh": 420.5,
+   "sx": 462
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-0",
+  "name": "TK-0 Black",
+  "brand": "Jonsbo",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "TK-0 Black",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK-0black.html",
+  "specs": {
+   "D": 250,
+   "W": 235,
+   "H": 280,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 230,
+   "cc": 135,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 160,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 134,
+    "z": 41
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 16.5,
+    "y": 38.4
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 6,
+     "y": 14,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "92": 2
+     },
+     "cz": 176
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 45,
+     "y": 7,
+     "w": 160,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 152
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 45,
+     "y": 241.5,
+     "w": 160,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 152
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The front column is real walnut, 16 mm thick."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK-0black.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#4a4a50",
+      "#7a4433"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's drawings and pictures"
+   },
+   "rx": 4,
+   "tz": 74,
+   "ft": 11.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-0-white",
+  "name": "TK-0 White",
+  "brand": "Jonsbo",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "TK-0 White",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK-0White.html",
+  "specs": {
+   "D": 250,
+   "W": 235,
+   "H": 280,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 230,
+   "cc": 135,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 160,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 134,
+    "z": 41
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 16.5,
+    "y": 38.4
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 6,
+     "y": 14,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "92": 2
+     },
+     "cz": 176
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 45,
+     "y": 7,
+     "w": 160,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 152
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 45,
+     "y": 241.5,
+     "w": 160,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 152
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The front column is real walnut, 16 mm thick."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK-0White.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eeeef0",
+      "#7a4433"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's drawings and pictures"
+   },
+   "rx": 4,
+   "tz": 74,
+   "ft": 11.5
+  }
  }
 ]
