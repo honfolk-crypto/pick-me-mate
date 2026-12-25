@@ -30,8 +30,8 @@ const HAWK: GpuFan = { ...GIGABYTE, n: 7, root: 0.62, tip: 0.76, sweep: 38, curl
 const ZOTAC: GpuFan = { n: 10, root: 0.78, tip: 0.69, sweep: 42, curl: 8, hub: 0.38, cap: 0.89 };
 const XFX: GpuFan = { n: 13, root: 0.6, tip: 0.62, sweep: 17, curl: 4, hub: 0.38, cap: 0.92 };
 /** RX 9000 Pulse, Pure and Nitro+: seven sickle shaped blades. */
-const SAPPHIRE: GpuFan = { n: 7, root: 0.74, tip: 0.78, sweep: 50, curl: 12, hub: 0.36, counter: 1 };
-const MSI: GpuFan = { n: 7, root: 0.72, tip: 0.78, sweep: 45, curl: 13, hub: 0.32, ribs: 2 };
+const SAPPHIRE: GpuFan = { n: 7, root: 0.74, tip: 0.78, sweep: 50, curl: 12, hub: 0.36, counter: 1, cap: 0.87 };
+const MSI: GpuFan = { n: 7, root: 0.72, tip: 0.78, sweep: 45, curl: 13, hub: 0.32, ribs: 2, cap: 0.88 };
 /** Nitro+ RX 7000: straight edged blades with a sharp bend half way out. */
 const NITRO: GpuFan = { n: 11, root: 0.8, tip: 0.84, sweep: 61, bend: [0.5, 30], hub: 0.37, counter: 1 };
 
@@ -50,7 +50,7 @@ export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   'sapphire-pulse': SAPPHIRE,
   'sapphire-pulse-7': { ...NARROW, n: 9, hub: 0.33, counter: 1 },
   'sapphire-pure': SAPPHIRE,
-  'sapphire-nitro-96': { ...BROAD, hub: 0.32, counter: 1 },
+  'sapphire-nitro-96': { ...SAPPHIRE, root: 0.7, sweep: 46, hub: 0.32, cap: 0.9 },
   'sapphire-nitro': { ...SAPPHIRE, hub: 0.34 },
   'sapphire-nitro-7': NITRO,
   'sapphire-nitro-79': NITRO,

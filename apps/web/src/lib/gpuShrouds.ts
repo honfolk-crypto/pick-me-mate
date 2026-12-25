@@ -270,6 +270,7 @@ function sapphire9(k: Kit, line: Paint, w: number, low: Paint, seam: Paint) {
 const NITRO_9: Shroud = {
   body: { col: '#8a867b', fin: 'mesh' },
   corners: [{ cut: 1.5 }, { cut: 1.5 }, { cut: 1.5 }, { cut: 1.5 }],
+  dish: 1,
   lip: { col: '#26272a', fin: 'gloss' },
   face(k) {
     // Perforated plate with a solid rail along the top, solid ends and a darker bar beside each gap.
@@ -817,6 +818,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   aorus: {
     body: { col: '#1b1c1f', fin: 'coated' },
     corners: [{ cut: 5 }, { cut: 5 }, { cut: 5 }, { cut: 5 }],
+    dish: 1,
     lip: { col: '#1d1e21', fin: 'gloss' },
     face(k) {
       const at = photo(k, [76, 55, 1737, 677], 632, 1161);
