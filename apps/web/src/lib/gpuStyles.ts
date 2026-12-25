@@ -365,7 +365,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const zLow = BACK + 0.6;
     const zHigh = sinkTop + 3;
     const low = (x: number, y: number) => {
-      const end = x < 1.5 || x > len - 1.5;
+      // Cut or rounded corners belong to the ends.
+      const end = x < 1.5 || x > len - 1.5 || (Math.abs(x - len / 2) > len / 2 - 32 && y > yb + 0.4 && y < yt - 0.4);
       if (end) return x > len / 2 && E?.cover ? th * (1 - E.cover) : zLow;
       if (T && y > fy) {
         // The line's own edge, opened up round the power plugs.
@@ -597,7 +598,11 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       for (const [a, b] of [[5, mid - half], [mid + half, len - 5]] as const) {
         if (b - a < 6) continue;
         const z0 = BACK + (L.backFan ? 20 : 7);
-        if (sinkTop - 4 - z0 > 1) pile.add(deep, cube(a, b, yb + 5, yt - 5, z0, sinkTop - 4));
+        if (sinkTop - 4 - z0 <= 1) continue;
+        // Follows cut corners, so it never pokes out through them.
+        const at = [a, ...outline.map(([x]) => x).filter((x) => x > a && x < b), b].sort((p, q) => p - q);
+        const [low, high] = [at.map((x): Pt => [x, span(x)[0] + 5]), at.map((x): Pt => [x, span(x)[1] - 5])];
+        pile.add(deep, solid({ outer: [...low, ...high.reverse()], holes: [] }, z0, sinkTop - 4));
       }
     }
     if (!c.fe) {
