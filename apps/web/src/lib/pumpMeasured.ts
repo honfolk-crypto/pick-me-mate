@@ -758,6 +758,158 @@ function proartHead(k: Head) {
   k.tube = { z: 24, face: [x, y] };
 }
 
+/** Noctua's owl, as it is cut into the faceplate: half filled in, half in line. 25 mm wide. */
+const noctuaOwl = (ink: string, hole: string): Draw => (g) => {
+  g.scale(25.2 / 985, 25.2 / 985);
+  g.translate(-562, -486);
+  g.fillStyle = ink;
+  g.beginPath();
+  g.moveTo(64, 158);
+  g.lineTo(470, 136);
+  g.quadraticCurveTo(545, 140, 553, 215);
+  g.lineTo(566, 850);
+  g.lineTo(180, 865);
+  g.quadraticCurveTo(105, 840, 101, 780);
+  g.lineTo(96, 460);
+  g.quadraticCurveTo(105, 330, 172, 262);
+  g.closePath();
+  g.fill();
+  g.fillStyle = hole;
+  // The shade under the brow, the pupil and the eye's rim.
+  g.beginPath();
+  g.moveTo(503, 535);
+  g.lineTo(560, 585);
+  g.lineTo(566, 746);
+  g.lineTo(438, 640);
+  g.quadraticCurveTo(490, 600, 503, 535);
+  g.fill();
+  g.beginPath();
+  g.moveTo(298, 362);
+  g.lineTo(364, 420);
+  g.arc(400, 455, 42, 3.9, 1.0, true);
+  g.lineTo(436, 484);
+  g.lineTo(468, 510);
+  g.quadraticCurveTo(440, 562, 385, 562);
+  g.bezierCurveTo(310, 550, 280, 450, 298, 362);
+  g.fill();
+  g.strokeStyle = hole;
+  g.lineWidth = 15;
+  g.beginPath();
+  g.moveTo(238, 314);
+  g.bezierCurveTo(130, 420, 170, 640, 345, 650);
+  g.quadraticCurveTo(400, 650, 440, 632);
+  g.stroke();
+  g.strokeStyle = g.fillStyle = ink;
+  g.lineWidth = 34;
+  for (const [y, x] of [[133, 1032], [189, 975]] as const) {
+    g.beginPath();
+    g.moveTo(582, y + 90);
+    g.quadraticCurveTo(586, y + 10, 645, y + 8);
+    g.lineTo(x, y - 2);
+    g.stroke();
+    g.beginPath();
+    g.arc(x, y - 2, 24, 0, 7);
+    g.fill();
+  }
+  g.beginPath();
+  g.moveTo(585, 200);
+  g.lineTo(606, 832);
+  g.lineTo(960, 822);
+  g.quadraticCurveTo(1030, 815, 1032, 750);
+  g.lineTo(1012, 430);
+  g.quadraticCurveTo(1000, 290, 918, 240);
+  g.lineTo(650, 248);
+  g.quadraticCurveTo(600, 255, 588, 310);
+  g.moveTo(596, 490);
+  g.quadraticCurveTo(610, 450, 715, 450);
+  g.stroke();
+  for (const [x, y] of [[715, 450], [618, 728]] as const) {
+    g.beginPath();
+    g.arc(x, y, 23, 0, 7);
+    g.fill();
+  }
+};
+/** Noctua NL-LC1: a round sound-damping shell with thin fins and a scoop for each screw, cut flat where the tubes leave. */
+function noctuaHead(k: Head) {
+  const { h } = k;
+  const R = k.d / 2 - 2.6;
+  // The tubes leave to the right; the magnetic faceplate is turned so that the owl stays upright.
+  const put = (m: Mat, ...g: THREE.BufferGeometry[]) => k.put(m, ...g.map((q) => q.rotateZ(Math.PI / 2)));
+  coldPlate(k, 55.5, 13);
+  // The bracket: a rounded wing on each side.
+  put('black', ...solid([rrectPts(k.d - 1, 52, 25), 13], [rrectPts(k.d - 1, 52, 25), 15.2]));
+  const N = 360;
+  const near = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180);
+  const ease = (t: number) => {
+    const u = Math.min(1, Math.max(0, t));
+    return u * u * (3 - 2 * u);
+  };
+  /** The shell at height z: `r` its round part, `flat` how far off the tube side is. */
+  const ring = (r: number, flat: number, fin: number, scoop: number): P[] =>
+    Array.from({ length: N }, (_, i) => {
+      const a = (i / N) * 360;
+      let q = r;
+      // Each fin rises slowly on one side and drops sharply on the other, towards the scoop or the top.
+      for (const [at, dir] of [[66, 1], [114, -1], [21, -1], [159, 1], [-21, 1], [201, -1]] as const) {
+        const d = ((a - at + 540) % 360) - 180;
+        const away = d * dir;
+        if (away >= 0 && away < 9) q = Math.max(q, r + fin * (1 - away / 9) ** 2);
+        else if (away < 0 && away > -2) q = Math.max(q, r + fin * (1 + away / 2));
+      }
+      const s = Math.min(near(a, 0), near(a, 180));
+      q -= scoop * (1 - ease((s - 7) / 5));
+      const [x, y] = [q * Math.cos(a * RAD), q * Math.sin(a * RAD)];
+      if (y > -flat) return [x, y];
+      return [x, -flat];
+    });
+  const levels: [P[], number][] = [];
+  for (const [z, inset, flat, fin, scoop] of [
+    [18, 0, 38, 0, 11], [30, 0.1, 37.4, 0.2, 10.4], [42, 0.3, 36.6, 1, 9.6], [50, 0.5, 36, 1.8, 8.6], [55, 0.8, 35.6, 2.4, 7], [59, 1.4, 35.2, 2.6, 4.6],
+    [62, 2.2, 34.6, 2.4, 2.2], [64.5, 3.2, 34, 2, 0.6], [66.5, 4.4, 33.2, 1.4, 0], [68.2, 6, 32.2, 0.8, 0], [69.3, 7.8, 31.2, 0.2, 0], [h - 0.1, 10, 30, 0, 0],
+  ] as const) levels.push([ring(R - inset, flat, fin, scoop), z]);
+  // One skin through all of them, shaded round.
+  const skin = new THREE.BufferGeometry();
+  skin.setAttribute('position', new THREE.Float32BufferAttribute(levels.flatMap(([p, z]) => p.flatMap(([x, y]) => [x, y, z])), 3));
+  const idx: number[] = [];
+  for (let l = 1; l < levels.length; l++)
+    for (let i = 0; i < N; i++) {
+      const [q, r] = [(l - 1) * N + i, (l - 1) * N + ((i + 1) % N)];
+      idx.push(q, r, r + N, q, r + N, q + N);
+    }
+  skin.setIndex(idx);
+  skin.computeVertexNormals();
+  put('body', skin.toNonIndexed());
+  const last = levels[levels.length - 1]!;
+  const lip = 25.4;
+  const top = shapeOf(last[0]);
+  top.holes.push(new THREE.Path(circle(lip, 96).map(([x, y]) => new THREE.Vector2(x, y))));
+  put('body', new THREE.ShapeGeometry(top).translate(0, 0, last[1]));
+  put('body', turned([[lip, h - 1.6], [lip, h - 0.1]], 96).scale(-1, 1, 1));
+  k.paint.body = { color: '#3a3c41', roughness: 0.62, metalness: 0.05 };
+  put('black', face(ring(R - 1, 37, 0, 11), 18));
+  // The tab at the edge that lets the faceplate out.
+  for (const s of [1, -1]) put('black', new THREE.BoxGeometry(0.35, 4.6, 0.3).translate(s * 9, -26, h - 0.12));
+  put('body', plate(rrectPts(8.6, 2, 0.6, 3).map(([x, y]) => [x, y - 27.1] as P), h - 0.2, h + 0.15, 0.1));
+  // The magnetic metal faceplate.
+  k.put('plate', turned([[24.8, h - 1.4], [24.8, h - 0.5], [24.4, h - 0.3], [0.01, h - 0.3]], 96));
+  k.paint.plate = { color: '#5a3a26', roughness: 0.38, metalness: 0.75 };
+  k.print('noctua face', 48, 48, (g) => {
+    g.strokeStyle = '#f3f2ef';
+    g.lineWidth = 1.7;
+    g.beginPath();
+    g.arc(0, 0, 22.4, 0, 7);
+    g.stroke();
+    noctuaOwl('#f3f2ef', '#5b5f6b')(g);
+  }, 0, 0, h - 0.24);
+  // The sprung screws down in the scoops.
+  for (const s of [1, -1]) {
+    put('foot', new THREE.CylinderGeometry(3.4, 3.4, 9, 20).rotateX(Math.PI / 2).translate(s * (R - 5.5), 0, 19.6));
+    put('silver', new THREE.CylinderGeometry(2, 2, 0.4, 16).rotateX(Math.PI / 2).translate(s * (R - 5.5), 0, 24.2));
+  }
+  k.paint.silver = { color: '#55585e', roughness: 0.35, metalness: 0.7 };
+  k.tube = { z: 29, face: [36.5, R - 11] };
+}
+
 /** A rounded square whose sides bulge a little, `w` wide. */
 const bulged = (w: number, n = 96): P[] =>
   Array.from({ length: n }, (_, i) => {
@@ -1047,6 +1199,7 @@ const DESIGNS: Record<MeasuredPumpId, (k: Head) => void> = {
   'asus-tuf': tufHead,
   'rog-strix': (k) => strixHead(k, false),
   'asus-proart': proartHead,
+  'noctua-lc1': noctuaHead,
   'core-nex': (k) => coreNex(k, false),
   'core-nex-digital': (k) => coreNex(k, true),
   nautilus: (k) => corsairHead(k, 'rs'),

@@ -28566,6 +28566,90 @@
  },
  {
   "category": "cool",
+  "slug": "cool-noctua-nl-lc1-24",
+  "name": "NL-LC1-24",
+  "brand": "Noctua",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "NL-LC1-24",
+  "makerUrl": "https://www.noctua.at/en/products/nl-lc1-24/specifications",
+  "specs": {
+   "r": 240,
+   "rl": 279.5,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "pump": {
+    "sh": "round",
+    "w": 82,
+    "d": 88,
+    "h": 70,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nl-lc1-36",
+  "name": "NL-LC1-36",
+  "brand": "Noctua",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "NL-LC1-36",
+  "makerUrl": "https://www.noctua.at/en/products/nl-lc1-36/specifications",
+  "specs": {
+   "r": 360,
+   "rl": 399.5,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "pump": {
+    "sh": "round",
+    "w": 82,
+    "d": 88,
+    "h": 70,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nl-lc1-42",
+  "name": "NL-LC1-42",
+  "brand": "Noctua",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "NL-LC1-42",
+  "makerUrl": "https://www.noctua.at/en/products/nl-lc1-42/specifications",
+  "specs": {
+   "r": 420,
+   "rl": 459.5,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "pump": {
+    "sh": "round",
+    "w": 82,
+    "d": 88,
+    "h": 70,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-deepcool-ak500",
   "name": "AK500",
   "brand": "DeepCool",

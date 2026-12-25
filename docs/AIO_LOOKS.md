@@ -123,6 +123,7 @@ Lights drift through the rainbow, as the makers show them.
 | `asus-prime` | ASUS Prime LC 240 / 360 ARGB | Round lit cap, name on the side | |
 | `asus-tuf` | ASUS TUF Gaming LC III 240 / 360 ARGB | Cut-corner block, lit TUF mark, prints on the sides | |
 | `asus-proart` | ASUS ProArt LC 360 / 420 | Plain metal block, ribbed on the right of a white light bar with six gold marks, on a bracket with an eye at each corner | The bracket's eyes sit a little closer in than on the real one, to clear the board. The gold mark and lines on the radiator's sides aren't drawn |
+| `noctua-lc1` | Noctua NL-LC1-24 / 36 / 42 | Round sound-damping shell with six thin fins and a scoop for each screw, cut flat where the tubes leave, brown metal faceplate with the owl | Noctua gives the height (70 mm) and cold plate (55.5 mm); the shell's 88 x 82 mm is measured against the cold plate in reviewers' photos. Drawn with the tubes to the right and the magnetic faceplate turned upright. The name pressed into the radiator's side isn't drawn |
 | `rog-strix` | ASUS ROG Strix LC III 240 / 360 ARGB | Black glass over a lit ROG eye | |
 | `deepcool-lp` | DeepCool LP240 / LP360, white | Grey metal block, a dot matrix behind black glass in a wide lit rim. What the dots show is an example | Head width, see below |
 | `deepcool-lq` | DeepCool LQ240 / LQ360, white | Black block, lit figures behind black glass with a two-step lit rim. The figures are an example | Head width, see below |

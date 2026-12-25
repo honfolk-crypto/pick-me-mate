@@ -14,6 +14,10 @@ import { CAD_MODELS } from './cadList';
 
 export { CAD_MODELS } from './cadList';
 
+/** Noctua's beige and brown, matched to its pictures: the files hold them darker and redder than the real fans. */
+const BEIGE = '#c4a891';
+const BROWN = '#5a332b';
+
 const loaded = new Map<string, THREE.Group>();
 const pending = new Map<string, Promise<THREE.Group | null>>();
 
@@ -54,6 +58,9 @@ export function loadCadModel(slug: string | undefined | null): Promise<THREE.Gro
             m.castShadow = true;
             const mt = m.material as THREE.MeshStandardMaterial;
             mt.side = THREE.DoubleSide;
+            const { r, b } = mt.color;
+            if (mt.name !== 'label' && r > 0.6 && b < 0.2) mt.color.set(BEIGE);
+            else if (r > 0.012 && r < 0.02 && b < 0.004) mt.color.set(BROWN);
           }
         });
         loaded.set(e.file, g);
@@ -116,8 +123,8 @@ export function noctuaFan(slug: string, size: number, depth: number, o: { black:
   const std = (color: string) => mat(new THREE.MeshStandardMaterial({ color, roughness: 0.62, side: THREE.DoubleSide }));
   const redux = slug.includes('redux');
   const black = o.black ? std('#26272b') : null;
-  const cream = o.black ? black! : std(redux ? '#8f918f' : '#c4a47f');
-  const brown = o.black ? black! : std(redux ? '#474e51' : '#4e2a24');
+  const cream = o.black ? black! : std(redux ? '#8f918f' : BEIGE);
+  const brown = o.black ? black! : std(redux ? '#474e51' : BROWN);
   const r = e.size / 2;
   g.traverse((n) => {
     const m = n as THREE.Mesh;
@@ -125,7 +132,7 @@ export function noctuaFan(slug: string, size: number, depth: number, o: { black:
     const was = m.material as THREE.MeshStandardMaterial;
     if (o.round && !insideRotor(m)) m.geometry = within(m, was.name === 'blades' ? r - 2 : r + 0.6, `${slug} ${m.name} ${was.name} ${m.geometry.id}`);
     if (was.name === 'label') return;
-    // The files' colours are darker than the real beige and brown, and the redux fans' greys lighter.
+    // The files' greys on the redux fans are lighter than the real ones.
     const light = was.color.r > 0.3;
     if (!paint.has(was)) paint.set(was, light ? cream : brown);
     m.material = paint.get(was)!;

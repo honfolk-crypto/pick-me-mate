@@ -169,6 +169,7 @@ export type MeasuredPumpId =
   | 'asus-prime'
   | 'asus-tuf'
   | 'asus-proart'
+  | 'noctua-lc1'
   | 'rog-strix'
   | 'core-nex'
   | 'core-nex-digital'
@@ -230,6 +231,9 @@ export const MEASURED_PUMPS: Record<string, MeasuredPumpId> = {
   'cool-asus-tuf-gaming-lc-iii-240-argb': 'asus-tuf',
   'cool-asus-tuf-gaming-lc-iii-360-argb': 'asus-tuf',
   'cool-asus-proart-lc-360': 'asus-proart',
+  'cool-noctua-nl-lc1-24': 'noctua-lc1',
+  'cool-noctua-nl-lc1-36': 'noctua-lc1',
+  'cool-noctua-nl-lc1-42': 'noctua-lc1',
   'cool-asus-proart-lc-420': 'asus-proart',
   'cool-asus-rog-strix-lc-iii-240-argb': 'rog-strix',
   'cool-asus-rog-strix-lc-iii-360-argb': 'rog-strix',
