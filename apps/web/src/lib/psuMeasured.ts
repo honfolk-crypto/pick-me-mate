@@ -1233,8 +1233,8 @@ const bqGrille = (ring: string) => (k: PsuKit, f: Frame) => {
     const [u, v] = [80 + x * 53, 75 + y * 53];
     k.ring(f, u + x * 0.8, v + y * 0.8, 7.4, 0.3, 0, k.p.black);
     k.disc(f, u, v, 5, 0, 0.6, m);
-    k.wire(f, [u - x * 1.5, v + y * 3], [u - x * 12.5, v - y * 3.5], 2.4, 0.4, m);
-    k.wire(f, [u + x * 3, v - y * 1.5], [u - x * 2.5, v - y * 13], 2.4, 0.4, m);
+    k.wire(f, [u - x * 1.5, v + y * 3], [u - x * 12.5, v - y * 3.5], 2.2, 0.2, m);
+    k.wire(f, [u + x * 3, v - y * 1.5], [u - x * 2.5, v - y * 13], 2.2, 0.2, m);
     k.screwHead(f.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.6)), u, v, 3);
     k.screwHead(f, x < 0 ? 5 : 154, y < 0 ? 18 : 132, 2);
   }
