@@ -135247,5 +135247,328 @@
     "ref": "maker's line drawings and straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-core-w100",
+  "name": "Core W100 Black",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1F2-00F1WN-00",
+  "makerUrl": "https://thermaltake.com/core-w100.html",
+  "specs": {
+   "D": 678,
+   "W": 310,
+   "H": 677,
+   "rx": 1,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 470,
+   "cc": 200,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 168,
+    "len": 180,
+    "pos": "bottom rear, in the open (no shroud)"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 6,
+    "y": 149.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 630,
+     "y": 140,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       182,
+       306,
+       430
+      ],
+      "140": [
+       140,
+       282,
+       424
+      ]
+     },
+     "cz": 182
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 59,
+     "y": 18,
+     "w": 560,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420,
+      480,
+      560,
+      600
+     ],
+     "opts": {
+      "120": 4,
+      "140": 4,
+      "200": 3
+     },
+     "at": {
+      "120": [
+       99,
+       219,
+       339,
+       459
+      ],
+      "140": [
+       59,
+       199,
+       339,
+       479
+      ],
+      "200": [
+       39,
+       239,
+       439
+      ]
+     },
+     "cz": 147
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 150.7,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       160.7
+      ],
+      "140": [
+       150.7
+      ]
+     },
+     "cz": 221.8
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 189,
+     "y": 585,
+     "w": 427,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       199,
+       342,
+       486
+      ],
+      "140": [
+       189,
+       332,
+       476
+      ]
+     },
+     "cz": 174
+    },
+    {
+     "id": "sidepanel",
+     "label": "Far side, upper row",
+     "ax": "fh",
+     "x": 59,
+     "y": 111,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4,
+      "200": 3
+     },
+     "at": {
+      "120": [
+       96,
+       216,
+       336,
+       456
+      ],
+      "140": [
+       56,
+       196,
+       336,
+       476
+      ],
+      "200": [
+       36,
+       236,
+       436
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 121
+      },
+      "200": {
+       "y": 81
+      }
+     },
+     "cz": 26,
+     "back": 1
+    },
+    {
+     "id": "sidepanel2",
+     "label": "Far side, lower row",
+     "ax": "fh",
+     "x": 59,
+     "y": 382,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4,
+      "200": 3
+     },
+     "at": {
+      "120": [
+       96,
+       216,
+       336,
+       456
+      ],
+      "140": [
+       56,
+       196,
+       336,
+       476
+      ],
+      "200": [
+       36,
+       236,
+       436
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 392
+      },
+      "200": {
+       "y": 352
+      }
+     },
+     "cz": 26,
+     "back": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 85,
+   "ft": 60,
+   "inc": "No fans included",
+   "notes": [
+    "Comes as a flat pack to put together yourself. A second case, the Core WP100, can stand under it.",
+    "Also takes XL-ATX boards. Graphics cards fit up to 635 mm with the drive rack taken out; the builder lifts out its middle frame for a card longer than 295 mm.",
+    "Power supplies fit up to 220 mm with two fans on the floor instead of three.",
+    "The whole space behind the motherboard wall takes radiators on the far side too; they are not shown there."
+   ],
+   "src": [
+    "Thermaltake Core W100 manual",
+    "https://file.thermaltake.com/pub/media/productattach/db/support/usermanual/_25df9ee6dbe54818a07492d544a018ab.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2c2f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings and straight-on pictures"
+   }
+  }
  }
 ]
