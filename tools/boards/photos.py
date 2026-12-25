@@ -249,6 +249,7 @@ def main(src, only):
             print(slug, *said)
             if kind:
                 layouts[slug]['rear'] = kind
+                layouts[slug].pop('rearSet', None)
     write(OUT, layouts)
 
 

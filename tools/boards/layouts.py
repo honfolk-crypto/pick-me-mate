@@ -162,11 +162,11 @@ def reader(img, d, w, h):
     sx, sy = d.get('photoShiftPerMm') or (0, 0)
     m = margin(d)
 
-    def colour(x0, y0, x1, y1, z, dark=0.8):
+    def colour(x0, y0, x1, y1, z, dark=0.8, share=50):
         at = lambda x, y: (int(((x - cx) / (1 - k * z) + cx + sx * z + m) * 4), int(((y - cy) / (1 - k * z) + cy + sy * z + m) * 4))
         (u0, v0), (u1, v1) = at(x0, y0), at(x1, y1)
         q = a[max(0, v0):max(0, v1) + 1, max(0, u0):max(0, u1) + 1].reshape(-1, 3)
-        return '#' + ''.join(f'{int(v * dark):02x}' for v in np.median(q, axis=0)) if len(q) else '#17181b'
+        return '#' + ''.join(f'{int(v * dark):02x}' for v in np.percentile(q, share, axis=0)) if len(q) else '#17181b'
 
     return colour
 
@@ -196,13 +196,28 @@ def upright_sata(b, w, h):
             q[5] = '#1b1b1e'
 
 
+def power_plugs(b, colour):
+    """All power plugs of a board are alike. The 24-pin tells: heatsinks often hang over the others in the photo."""
+    lum = lambda q: int(q[5][1:3], 16)
+    plugs = [q for q in b['boxes'] if q[4] == 12.6]
+    main = next((q for q in plugs if max(q[2:4]) > 50), None)
+    if not main:
+        return
+    if lum(main) > 0x50:
+        # White ones: more than half of what shows is their dark pin holes.
+        main[5] = colour(main[0] + 0.8, main[1] + 0.8, main[0] + main[2] - 0.8, main[1] + main[3] - 0.8, main[4], share=82)
+    for q in plugs:
+        if lum(main) > 0x50 or lum(q) > 0x40:
+            q[5] = main[5]
+
+
 def compact(d, w, h, img):
     colour = reader(img, d, w, h)
     edge = right_edge(img, d, w, h)
     edge_at = lambda y: float(np.interp(y, [p[1] for p in edge], [p[0] for p in edge])) if edge else w
     covers = []
     for c in d['covers']:
-        q = {'k': KIND.get(c['kind'], 'other'), 'p': pts(c['poly']), 'h': r1(min(c['h'], TOP)), 'c': cover_colour(c, colour)}
+        q = {'k': KIND.get(c['kind'], 'other'), 'p': pts(c['poly']), 'h': r1(min(c['h'], TOP)), 'c': c.get('side') or cover_colour(c, colour)}
         steps = [{'p': pts(s['poly']), 'h': r1(min(s['h'], TOP))} for s in c.get('steps') or []]
         if steps:
             q['steps'] = steps
@@ -265,6 +280,7 @@ def compact(d, w, h, img):
     if bare and bare is d['m2'][0]:
         out['ssd'] = [r1(bare['x']), r1(bare['y'])]
     upright_sata(out, w, h)
+    power_plugs(out, colour)
     return out
 
 
@@ -323,10 +339,9 @@ def main(src):
             w, h = d['size']
         photo = (d.get('photo') or f'photos/{slug}/top.jpg').split('/')[1]
         img = Image.open(os.path.join(src, 'photos', photo, 'top-wide.jpg' if d.get('photoWide') else 'top.jpg')).convert('RGB')
-        rear = old.get(slug, {}).get('rear')
+        kept = {k: v for k, v in old.get(slug, {}).items() if k in ('rear', 'rearSet')}
         old[slug] = compact(d, w, h, img)
-        if rear:
-            old[slug]['rear'] = rear  # From photos.py.
+        old[slug] |= kept  # From photos.py and ports.py.
         set_specs(slug, old[slug], part['specs'], [round(w), round(h)] if small else None)
         if photo != slug:
             old[slug]['photo'] = photo

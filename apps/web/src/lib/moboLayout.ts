@@ -70,6 +70,8 @@ export interface MoboLayout {
   shield?: string;
   /** Has a picture of its rear ports (boards/rear/, REAR_VIEW): of the plate they come through, or of the bare ports. */
   rear?: 'plate' | 'bare';
+  /** That picture is put together from the same kinds of port on other boards (tools/boards/ports.py). */
+  rearSet?: 1;
   /** The first M.2 slot, when it has no cover: where a drive starts and its middle line. */
   ssd?: Pt;
 }

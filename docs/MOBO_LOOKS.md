@@ -18,8 +18,9 @@ headers, chokes and capacitors sit where they are on the real board, in their re
   The photo is its own bump map: grooves, fins, screws and printing catch the light, and the darker lies deeper.
 - **Rear ports:** `ports` in the layout, drawn on the board itself by `rearPorts`, and in the case's I/O opening by
   `ioShield` in `caseParts.ts`. 111 boards also have the maker's picture of them, seen straight from behind, in
-  `public/boards/rear/` (`rear` in the layout: `plate` with its cover plate, `bare` without). Where there is one, only the
-  metal that sticks out is drawn over it.
+  `public/boards/rear/` (`rear` in the layout: `plate` with its cover plate, `bare` without). The other 34 (`rearSet`)
+  have one put together from the same kinds of port on other boards, on a plain plate. Only the metal that sticks out is
+  drawn over it.
 - **Lights:** the areas marked `light` in the layout (`moboLight.ts`). Makers photograph boards lit in colours of their
   own: that colour is taken out of the photo, and what shone becomes a mask for the site's moving rainbow. An area that
   reaches past its cover shines from under it, onto the board.
@@ -40,7 +41,8 @@ no layout yet, so a new catalogue board still gets drawn.
 3. Run `python3 tools/boards/layouts.py <folder>`. It writes the layout, the webp, and the board's `pcie`, `sd` and `dim` in
    `parts.json`. A webp that exists already is kept; delete it to make it again.
 4. Run `python3 tools/boards/photos.py <folder> <board>` for the sharper photo and the rear picture. It finds the maker's
-   full-size pictures on Open Icecat and lays them over yours. Look at the board afterwards, from the front and behind.
+   full-size pictures on Open Icecat and lays them over yours. Look at the board afterwards, from the front and behind. A board it finds
+   no rear picture for gets one from `python3 tools/boards/ports.py`.
 
 ## Where the numbers come from
 
@@ -64,6 +66,8 @@ no layout yet, so a new catalogue board still gets drawn.
 - **B850M DS3H ICE, Z890 Eagle WiFi7 Plus and PRO B760M-A DDR4 II** borrow their socket, slots and headers from a sister board.
 - **Heatsink sides:** every VRM heatsink has the same evenly spaced fins. Most makers cut theirs that way, but how many
   there are, and their spacing, is not measured. The sides of the other covers are plain.
+- **Rear plates of 34 boards** (`rearSet`, all ASRock ones among them): the ports are the right kinds in the right places, but
+  what is printed on the real plate is left out.
 - **Underside:** solder joints under the plugs, slots and headers drawn on top, tinned rings round the screw holes, and
   a plain cooler backplate of the usual size. Few makers show this side, so the real one's print and small parts are left out.
 - **Pins in small headers** are the standard 2.54 mm apart; how many there are comes from the header's measured size.
