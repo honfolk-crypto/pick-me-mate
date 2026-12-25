@@ -135570,5 +135570,103 @@
     "ref": "maker's line drawings and straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-core-p3-tg-red",
+  "name": "Core P3 TG Red Edition",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1G4-00M3WN-03",
+  "makerUrl": "https://thermaltake.com/core-p3-tempered-glass-red-edition.html",
+  "specs": {
+   "D": 470,
+   "W": 333,
+   "H": 512,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 280,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "in the open, under the motherboard",
+    "at": "floor",
+    "x1": 226,
+    "y": 370,
+    "z": 200
+   },
+   "lay": "std",
+   "bd": {
+    "x": 21.9,
+    "y": 23.6
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 303,
+     "y": 19,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1,
+     "cz": 137.4,
+     "czRad": 164.6
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "rx": 1.4,
+   "tz": 124,
+   "ft": 42,
+   "inc": "No fans included",
+   "notes": [
+    "An open frame: glass on one side only, open at the top, the back, the front and the bottom.",
+    "The 280 mm for graphics cards is with fans or a radiator beside the motherboard. With nothing there, Thermaltake allows 450 mm.",
+    "The slot bracket turns, so a card can stand upright (riser cable sold separately).",
+    "It can also lie flat on four rubber feet or hang on a wall."
+   ],
+   "src": [
+    "Thermaltake Core P3 manual",
+    "https://file.thermaltake.com/pub/media/productattach/c/a/ca-1g4-00m1wn-00_core_p3_manual_160919.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Red",
+      "#b3262f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings and straight-on pictures"
+   }
+  }
  }
 ]

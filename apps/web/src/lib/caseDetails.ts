@@ -77,6 +77,7 @@ import { S300_TRAY } from './caseS300';
 import { H200_TRAY } from './caseH200';
 import { TT_V100_TRAY } from './caseTtV100';
 import { CORE_W100_TRAY } from './caseCoreW100';
+import { CORE_P3_TG_TRAY } from './caseCoreP3Tg';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -389,6 +390,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'h200': H200_TRAY,
   'tt-v100': TT_V100_TRAY,
   'core-w100': CORE_W100_TRAY,
+  'core-p3-tg': CORE_P3_TG_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,
