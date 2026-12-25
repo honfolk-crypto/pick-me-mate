@@ -8,7 +8,7 @@ import type { Part, PsuSpecs } from '@pcbuilder/shared';
 /** Units drawn side by side from measured pictures (psuMeasured.ts). */
 export type MeasuredPsuId =
   | 'corsair-rme' | 'corsair-rmx' | 'corsair-sf' | 'corsair-cx' | 'corsair-shift' | 'corsair-shift-crystal'
-  | 'msi-agl' | 'msi-a1000gl' | 'msi-gls' | 'msi-bn' | 'msi-mpg' | 'msi-meg'
+  | 'msi-agl' | 'msi-a1000gl' | 'msi-a1000gl-2' | 'msi-gls' | 'msi-bn' | 'msi-mpg' | 'msi-meg'
   | 'tt-gfa3' | 'tt-bx1' | 'asus-tuf' | 'rog-aura' | 'giga-ud' | 'deepcool-pn'
   | 'seasonic-focus' | 'seasonic-core' | 'seasonic-vertex'
   | 'cm-mwe-gold-v3' | 'cm-mwe-1050' | 'cm-v-sfx' | 'cm-bronze-v3'
@@ -39,6 +39,7 @@ const RULES: [RegExp, PsuLookId][] = [
   [/Corsair SF\d+/, 'corsair-sf'],
   [/Corsair CX650$/, 'corsair-cx'],
   [/MSI MAG A(750|850)GL PCIE5/, 'msi-agl'],
+  [/MSI MAG A1000GL PCIE5 II/, 'msi-a1000gl-2'],
   [/MSI MAG A1000GL PCIE5/, 'msi-a1000gl'],
   [/MSI MAG A1000GLS/, 'msi-gls'],
   [/MSI MAG A\d+BN PCIE5 III/, 'msi-bn'],

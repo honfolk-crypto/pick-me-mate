@@ -170,12 +170,12 @@ export const squares = (p: number, s: number, rad = 0.4, x0 = 0, y0 = 0): Holes 
 /** Round-ended slots `l` x `t` in rows `q` apart, every other row shifted by half. */
 export const slots = (l: number, t: number, p: number, q: number): Holes => (size, inside) => (g) =>
   staggered(size, p, q, inside, (x, y) => block(g, '#000', [x - l / 2, y - t / 2, x + l / 2, y + t / 2], t / 2));
-/** Corsair's three-armed holes, standing like a Y in columns `p` apart, each foot nested between the arms of the one `q` below. */
-export const ys = (p: number, q: number, t: number): Holes => ([w, h], inside) => (g) => {
+/** Corsair's three-armed holes, standing like a Y (`way` -1: on its head) in columns `p` apart, each foot nested between the arms of the one `q` below. */
+export const ys = (p: number, q: number, t: number, way: 1 | -1 = 1, reach = 0.36): Holes => ([w, h], inside) => (g) => {
   g.strokeStyle = '#000';
   g.lineWidth = t;
   g.lineCap = 'round';
-  const arm = q * 0.36;
+  const arm = q * reach;
   for (let i = 0, x = p / 2; x < w; i++, x += p)
     for (let y = i % 2 ? q : q / 2; y < h; y += q) {
       if (!inside(x, y)) continue;
@@ -183,7 +183,7 @@ export const ys = (p: number, q: number, t: number): Holes => ([w, h], inside) =
         const a = (k * Math.PI * 2) / 3;
         g.beginPath();
         g.moveTo(x, y);
-        g.lineTo(x + arm * Math.sin(a), y + arm * Math.cos(a));
+        g.lineTo(x + arm * Math.sin(a), y + way * arm * Math.cos(a));
         g.stroke();
       }
     }
@@ -200,11 +200,19 @@ export const triangles = (p: number, bar: number): Holes => ([w, h], inside) => 
     }
 };
 
+/** Lying diamonds split by an upright bar, `p` apart in rows `q` apart, every other row shifted by half: MSI's MEG. */
+export const splitDiamonds = (p: number, q: number, w: number, bar: number): Holes => (size, inside) => (g) =>
+  staggered(size, p, q, () => true, (x, y) => {
+    for (const s of [-1, 1]) if (inside(x + s * w * 0.3, y)) area(g, '#000', [[x + (s * bar) / 2, y - q * 0.52], [x + (s * w) / 2, y], [x + (s * bar) / 2, y + q * 0.52]]);
+  });
+
 // ----- the unit -----
 
 export interface PsuMats {
   steel: THREE.Material;
   dark: THREE.Material;
+  /** The walls down inside a socket: no light reaches them. */
+  well: THREE.Material;
   black: THREE.Material;
   /** The fan's frame, in the shade behind the grille. */
   duct: THREE.Material;
@@ -213,6 +221,8 @@ export interface PsuMats {
   socket: THREE.Material;
   screw: THREE.Material;
   pin: THREE.Material;
+  /** Black plastic with a fine grain, a shade lighter than the parts set in it. */
+  moulded: THREE.Material;
 }
 export interface PsuKitRegistry {
   geo<T extends THREE.BufferGeometry>(g: T): T;
@@ -253,7 +263,8 @@ function grain(): THREE.CanvasTexture | null {
 export class PsuKit extends CaseKit {
   readonly F: ReturnType<typeof psuFrames>;
   readonly p: PsuMats;
-  constructor(readonly len: number, readonly h: number, readonly w: number, private key: string, steel: THREE.Material, private r: PsuKitRegistry) {
+  /** `cut`: how much is taken off the four long edges at 45 degrees, mm across each side; 0 where they are only folded. */
+  constructor(readonly len: number, readonly h: number, readonly w: number, readonly key: string, steel: THREE.Material, private r: PsuKitRegistry, readonly cut = 0) {
     super({ D: len, H: h, W: w, trayZ: 0, floor: 0, rx: 0 }, { shell: steel, glass: r.own(new THREE.MeshStandardMaterial({ color: '#dfe6ee', transparent: true, opacity: 0.16, roughness: 0.06, metalness: 0, depthWrite: false })) } as Partial<CaseMats> as CaseMats, { geo: (g) => r.geo(g), mat: (m) => r.own(m), tex: (t) => r.tex(t) });
     this.F = psuFrames(len, h, w);
     const bumps = grain();
@@ -265,12 +276,14 @@ export class PsuKit extends CaseKit {
     this.p = {
       steel,
       dark: this.paint('#050506', { roughness: 1, metalness: 0 }),
+      well: r.own(new THREE.MeshBasicMaterial({ color: '#0b0b0c' })),
       duct: this.paint('#0a0a0b', { roughness: 1, metalness: 0 }),
       black: this.paint('#0f1011', { roughness: 0.45 }),
       plastic: this.paint('#1f2022', { roughness: 0.5 }),
-      socket: this.paint('#121315', { roughness: 0.9, metalness: 0, envMapIntensity: 0.6 }),
-      screw: this.paint('#3a3c40', { roughness: 0.35, metalness: 0.7 }),
-      pin: this.paint('#b9a77a', { roughness: 0.35, metalness: 0.8 }),
+      socket: this.paint('#0c0c0e', { roughness: 0.6, metalness: 0, envMapIntensity: 0.7 }),
+      screw: this.paint('#54575c', { roughness: 0.4, metalness: 0.55 }),
+      moulded: this.paint('#2b2c2f', { roughness: 0.62 }),
+      pin: this.paint('#a9a89f', { roughness: 0.4, metalness: 0.6 }),
     };
   }
 
@@ -285,8 +298,52 @@ export class PsuKit extends CaseKit {
     super.put(f, g, m);
   }
 
+  /** The four long edges cut off at 45 degrees, and the folds round both ends. */
+  private bevels(m: THREE.Material, len: number) {
+    const [h, w, c, R, N] = [this.h - 0.2, this.w, this.cut, FOLD, 4];
+    /** The outline of the unit seen from its end, (y, z), set in by q, with the outward direction of the edge after each point. */
+    const ring = (q: number): Pt[] => {
+      const k = c + q * (Math.SQRT2 - 1);
+      return [[q, k], [q, w - k], [k, w - q], [h - k, w - q], [h - q, w - k], [h - q, k], [h - k, q], [k, q]];
+    };
+    const out: Pt[] = [[-1, 0], [-Math.SQRT1_2, Math.SQRT1_2], [0, 1], [Math.SQRT1_2, Math.SQRT1_2], [1, 0], [Math.SQRT1_2, -Math.SQRT1_2], [0, -1], [-Math.SQRT1_2, -Math.SQRT1_2]];
+    const pos: number[] = [];
+    const nor: number[] = [];
+    /** The strip of each edge between two rings at x0 and x1, set in by q0 and q1, turned towards the end by n0 and n1. */
+    const strips = (x0: number, q0: number, n0: Pt, x1: number, q1: number, n1: Pt, only?: (i: number) => boolean) => {
+      const [A, B] = [ring(q0), ring(q1)];
+      for (let i = 0; i < 8; i++) {
+        if (only && !only(i)) continue;
+        const j = (i + 1) % 8;
+        const [oy, oz] = out[i]!;
+        const P = (x: number, [y, z]: Pt, n: Pt) => ({ p: [x, y, z], n: [n[0], oy * n[1], oz * n[1]] });
+        const [a, b, d, e] = [P(x0, A[i]!, n0), P(x0, A[j]!, n0), P(x1, B[j]!, n1), P(x1, B[i]!, n1)];
+        for (const [p, q, r] of [[a, b, d], [a, d, e]] as const) {
+          const [s, t] = [q.p.map((v, k) => v - p.p[k]!), r.p.map((v, k) => v - p.p[k]!)] as [number[], number[]];
+          const face = [s[1]! * t[2]! - s[2]! * t[1]!, s[2]! * t[0]! - s[0]! * t[2]!, s[0]! * t[1]! - s[1]! * t[0]!];
+          const same = face.reduce((k, v, l) => k + v * (p.n[l]! + r.n[l]!), 0) > 0;
+          for (const o of same ? [p, q, r] : [p, r, q]) (pos.push(...o.p), nor.push(...o.n));
+        }
+      }
+    };
+    for (let i = 0; i < N; i++) {
+      const [s, t] = [(i * Math.PI) / 2 / N, ((i + 1) * Math.PI) / 2 / N];
+      const at = (a: number) => [R - R * Math.cos(a), R - R * Math.sin(a)] as Pt;
+      const [[x0, q0], [x1, q1]] = [at(s), at(t)];
+      strips(x0, q0, [-Math.cos(s), Math.sin(s)], x1, q1, [-Math.cos(t), Math.sin(t)]);
+      strips(len - x0, q0, [Math.cos(s), Math.sin(s)], len - x1, q1, [Math.cos(t), Math.sin(t)]);
+    }
+    strips(R, 0, [0, 1], len - R, 0, [0, 1], (i) => i % 2 === 1);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2));
+    this.put(new THREE.Matrix4(), g, m);
+  }
+
   /** The folded edges and corners of the casing, for sides that stop FOLD mm short of them. */
   folds(m: THREE.Material = this.p.steel, len = this.len) {
+    if (this.cut) return this.bevels(m, len);
     const size = [len, this.h - 0.2, this.w];
     const pos: number[] = [];
     const nor: number[] = [];
@@ -351,7 +408,8 @@ export class PsuKit extends CaseKit {
     const t = this.r.tex(new THREE.CanvasTexture(c));
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
-    const m = this.r.own(new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.55, metalness: 0.05, depthWrite: false }));
+    // Half the usual shine, or black print turns grey under the lights and vanishes against the steel.
+    const m = this.r.own(new THREE.MeshPhysicalMaterial({ map: t, transparent: true, roughness: 0.62, metalness: 0, specularIntensity: 0.35, depthWrite: false }));
     this.sheet(f, size, d, m);
   }
   /** Something lit, in its own colours. Set behind a perforated side, it shines through the holes. */
@@ -361,7 +419,7 @@ export class PsuKit extends CaseKit {
     const t = this.r.tex(new THREE.CanvasTexture(c));
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
-    this.sheet(f, size, d, this.r.own(new THREE.MeshStandardMaterial({ color: '#000000', map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 1.25, transparent: true, depthWrite: false })));
+    this.sheet(f, size, d, this.r.own(new THREE.MeshStandardMaterial({ color: '#000000', map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 1.25 })));
   }
   /** A side of sheet metal with holes painted black on white. */
   holed(name: string, f: THREE.Matrix4, size: Pt, draw: Draw, d = 0, base = this.p.steel) {
@@ -392,28 +450,45 @@ export class PsuKit extends CaseKit {
   }
   /** A flat picture over a side, stopping where the casing's edges fold over. */
   private sheet(f: THREE.Matrix4, [w, h]: Pt, d: number, m: THREE.Material) {
-    const [iw, ih] = [w - 2 * FOLD, h - 2 * FOLD];
-    const g = new THREE.PlaneGeometry(iw, ih);
+    const g = new THREE.ShapeGeometry(new THREE.Shape(this.outline(f, [w, h]).map(([x, y]) => new THREE.Vector2(x, -y))));
+    const p = g.attributes.position!;
     const uv = g.attributes.uv!;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * iw + FOLD) / w, (uv.getY(i) * ih + FOLD) / h);
-    g.translate(w / 2, -h / 2, d);
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / w, 1 + p.getY(i) / h);
+    g.translate(0, 0, d);
     this.put(f, g, m);
   }
+  /** The flat part of a side `w` x `h`, inside its folds and cut edges; `q` more in from them. */
+  outline(f: THREE.Matrix4, [w, h]: Pt, q = 0): Pt[] {
+    const e = f.elements;
+    const i = FOLD + q;
+    const c = this.cut;
+    if (c && Math.abs(e[8]!) > 0.5) {
+      const k = c + i * (Math.SQRT2 - 1);
+      return [[k, i], [w - k, i], [w - i, k], [w - i, h - k], [w - k, h - i], [k, h - i], [i, h - k], [i, k]];
+    }
+    const [x, y] = !c ? [i, i] : Math.abs(e[0]!) > 0.5 ? [i, c + q] : [c + q, i];
+    return [[x, y], [w - x, y], [w - x, h - y], [x, h - y]];
+  }
 
-  /** The fan behind the grille: its square frame, hub and blades. */
-  fan(f: THREE.Matrix4, u: number, v: number, r: number, n: number, color?: string, hub = r * 0.32) {
-    const m = color ? this.paint(color, { roughness: 0.6 }) : this.paint('#0d0e0f', { roughness: 0.55, metalness: 0 });
+  /** The fan behind the grille: its square frame, hub and blades, which be quiet! grooves along their length. */
+  fan(f: THREE.Matrix4, u: number, v: number, r: number, n: number, color?: string, hub = r * 0.32, grooved = false) {
+    const m = color ? this.paint(color, { roughness: 0.75, envMapIntensity: 0.7 }) : this.paint('#15161a', { roughness: 0.58, metalness: 0, envMapIntensity: 0.75 });
     const s = Math.min(r + 2, u - 2, v - 2);
     this.plate(f, [u - s, v - s, u + s, v + s], -5, -4, this.p.duct, [{ c: [u, v], rad: Math.min(r, s - 0.6) }], 4);
     this.disc(f, u, v, hub, -24, -6, m);
     const one = bladeGeometry(hub - 1, Math.min(r, s) - 1.5, 17, n);
     const blade = one.index ? one.toNonIndexed() : one;
-    blade.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((blade.attributes.position!.count) * 2), 2));
+    const at = blade.attributes.position!;
+    const uv = new Float32Array(at.count * 2);
+    // Across the grooves, one every 3 mm out from the hub.
+    if (grooved) for (let i = 0; i < at.count; i++) uv[i * 2] = Math.hypot(at.getX(i), at.getY(i)) / 3;
+    blade.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    const skin = grooved ? this.grooves() : m;
     for (let i = 0; i < n; i++) {
       const b = blade.clone();
       b.rotateZ((i / n) * Math.PI * 2);
       b.translate(u, -v, -14);
-      this.put(f, b, m);
+      this.put(f, b, skin);
     }
     blade.dispose();
     // The arms that hold the motor, on the far side.
@@ -424,10 +499,27 @@ export class PsuKit extends CaseKit {
     }
   }
 
+  /** Black plastic in fine ridges: light on one flank and dark on the other. */
+  private grooves(): THREE.Material {
+    const c = painted('grooves', [4, 1], (g) => ['#2e3035', '#202226', '#0c0d0f', '#1a1b1f'].forEach((ink, i) => block(g, ink, [i, 0, i + 1, 1])));
+    const m = new THREE.MeshStandardMaterial({ color: c ? '#ffffff' : '#15161a', roughness: 0.58, metalness: 0, envMapIntensity: 0.75 });
+    if (c) {
+      const t = this.r.tex(new THREE.CanvasTexture(c));
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = THREE.RepeatWrapping;
+      t.anisotropy = 8;
+      m.map = t;
+    }
+    return this.r.own(m);
+  }
+
+  /** A countersunk cross-head screw in its dimple. */
   screwHead(f: THREE.Matrix4, u: number, v: number, r = 3.2, m = this.p.screw) {
-    this.disc(f, u, v, r, 0, 0.7, m, r * 0.85);
-    this.box(f, [u - r * 0.55, v - 0.4, u + r * 0.55, v + 0.4], 0.7, 0.75, this.p.black);
-    this.box(f, [u - 0.4, v - r * 0.55, u + 0.4, v + r * 0.55], 0.7, 0.75, this.p.black);
+    this.disc(f, u, v, r + 0.45, 0, 0.12, this.p.well);
+    this.disc(f, u, v, r, 0, 0.7, m, r * 0.8);
+    const [l, t] = [r * 0.58, r * 0.14];
+    this.flat(f, [u - l, v - t, u + l, v + t], 0.72, this.p.well);
+    this.flat(f, [u - t, v - l, u + t, v + l], 0.73, this.p.well);
   }
   /** A straight wire. */
   wire(f: THREE.Matrix4, [a, b]: Pt, [c, e]: Pt, t: number, d: number, m: THREE.Material) {
@@ -442,50 +534,149 @@ export class PsuKit extends CaseKit {
     pts.forEach((p, i) => this.wire(f, p, pts[(i + 1) % pts.length]!, t, d, m));
   }
 
+  /** A moulded frame standing out of the panel: its sides lean in to a flat rim round the opening. */
+  private bezel(f: THREE.Matrix4, outer: Pt[], rim: number, d: number, m: THREE.Material, hole: Pt[]) {
+    // Up to the slope, then the slope itself, cut into steps too fine to see as such.
+    const [us, vs] = [outer.map((p) => p[0]), outer.map((p) => p[1])];
+    const [cu, cv] = [(Math.min(...us) + Math.max(...us)) / 2, (Math.min(...vs) + Math.max(...vs)) / 2];
+    const [hu, hv] = [Math.max(...us) - cu, Math.max(...vs) - cv];
+    const at = (i: number) => outer.map(([u, v]): Pt => [cu + ((u - cu) * (hu - i)) / hu, cv + ((v - cv) * (hv - i)) / hv]);
+    const base = outer;
+    const top = at(rim);
+    const pos: number[] = [];
+    const n = outer.length;
+    const turn = Math.sign(outer.reduce((q, [u, v], i) => q + u * outer[(i + 1) % n]![1] - outer[(i + 1) % n]![0] * v, 0));
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      const [p, q, r, t] = [[...base[i]!, 0], [...base[j]!, 0], [...top[j]!, d], [...top[i]!, d]] as [number, number, number][];
+      for (const [x, y, z] of turn > 0 ? [p!, r!, q!, p!, t!, r!] : [p!, q!, r!, p!, r!, t!]) pos.push(x, -y, z);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2));
+    g.computeVertexNormals();
+    this.put(f, g, m);
+    this.plate(f, top, 0, d, m, [{ pts: hole }]);
+  }
+
   /**
-   * The AC socket: its black surround `r` (with screw ears along or across), a sunk opening and three blades. The
-   * opening is where the end's sheet must be left open: `acOpening`.
+   * The AC socket: its moulded surround `r` (on a flange with a screw at either end, along or across, when it is screwed
+   * in), a sunk opening and three blades; `flip` where the earth blade and the two cut corners are at the bottom, or at the
+   * right of an upright one. The opening is where the end's sheet must be left open: `acOpening`.
    */
-  acSocket(f: THREE.Matrix4, r: Rect, ears?: 'h' | 'v') {
+  acSocket(f: THREE.Matrix4, r: Rect, ears?: 'h' | 'v', flip = false) {
     const [a, b, c, e] = r;
-    const o = acOpening(r);
+    const o = acOpening(r, flip);
+    const way = flip ? -1 : 1;
     const upright = e - b > c - a;
-    const x = 9;
-    const shape: Pt[] =
-      ears === 'h' ? [[a, b], [c, b], [c + x, (b + e) / 2 - 4], [c + x, (b + e) / 2 + 4], [c, e], [a, e], [a - x, (b + e) / 2 + 4], [a - x, (b + e) / 2 - 4]]
-      : ears === 'v' ? [[a, b], [(a + c) / 2 - 4, b - x], [(a + c) / 2 + 4, b - x], [c, b], [c, e], [(a + c) / 2 + 4, e + x], [(a + c) / 2 - 4, e + x], [a, e]]
-      : cutRect(r, 0.8);
-    this.plate(f, shape, 0, 1.3, this.p.plastic, [{ pts: o }]);
-    if (ears) for (const s of [-1, 1]) this.screwHead(f, ears === 'h' ? (a + c) / 2 + s * ((c - a) / 2 + 4.5) : (a + c) / 2, ears === 'v' ? (b + e) / 2 + s * ((e - b) / 2 + 4.5) : (b + e) / 2, 2);
     const [u, v] = [(a + c) / 2, (b + e) / 2];
-    this.box(f, [a + 2, b + 2, c - 2, e - 2], -11, -10, this.p.black);
+    if (ears) {
+      // Straight sides running into a rounded end about each screw.
+      const [hu, hv] = ears === 'h' ? [(c - a) / 2, (e - b) / 2] : [(e - b) / 2, (c - a) / 2];
+      const [x, q] = [hu + 4.5, 4.4];
+      const end = (s: number) => Array.from({ length: 9 }, (_, i): Pt => {
+        const t = -1.05 + (i / 8) * 2.1;
+        return [s * (x + q * Math.cos(t)), s * q * Math.sin(t)];
+      });
+      const shape: Pt[] = [[-hu + 2, -hv], [hu - 2, -hv], ...end(1), [hu - 2, hv], [-hu + 2, hv], ...end(-1)];
+      this.plate(f, shape.map(([s, t]): Pt => (ears === 'h' ? [u + s, v + t] : [u - t, v + s])), 0, 0.7, this.p.moulded, [{ pts: o }]);
+      for (const s of [-1, 1]) this.screwHead(f, ears === 'h' ? u + s * x : u, ears === 'v' ? v + s * x : v, 2.1);
+    }
+    const i = ears ? 1.2 : 0;
+    this.bezel(f, cutRect([a + i, b + i, c - i, e - i], 0.9), 0.8, 1.4, this.p.moulded, o);
+    this.box(f, [a + 2, b + 2, c - 2, e - 2], -11, -10, this.p.well);
     // Its own walls, so the coils beside it don't show through the opening.
-    this.plate(f, [a + 2, b + 2, c - 2, e - 2], -10, 0, this.p.black, [{ pts: o }]);
+    this.sunk(f, [a + 2, b + 2, c - 2, e - 2], -10, 0, this.p.black, [{ pts: o }], 1.5);
     for (const [du, dv] of [[-7, 2], [7, 2], [0, -3]] as Pt[]) {
-      const [x0, y0] = upright ? [u + dv, v + du] : [u + du, v + dv];
-      this.box(f, upright ? [x0 - 2, y0 - 1, x0 + 2, y0 + 1] : [x0 - 1, y0 - 2, x0 + 1, y0 + 2], -10, -2, this.p.pin);
+      const [x0, y0] = upright ? [u + way * dv, v + du] : [u + du, v + way * dv];
+      const [hx, hy] = upright ? [2, 0.8] : [0.8, 2];
+      this.box(f, [x0 - hx, y0 - hy, x0 + hx, y0 + hy], -10, -2.4, this.p.pin);
     }
   }
-  /** A rocker switch in its frame, pressed at one end, marked I and O. */
-  rocker(f: THREE.Matrix4, [a, b, c, e]: Rect, m: THREE.Material = this.p.black) {
-    this.plate(f, [a, b, c, e], 0, 0.8, this.p.plastic, [], 1);
+  /** A square push button sunk in a sloping frame; `dished` where its middle is pressed in. */
+  button(f: THREE.Matrix4, r: Rect, dished = false) {
+    const [a, b, c, e] = r;
+    const i = Math.min(c - a, e - b) * 0.17;
+    const [x0, y0, x1, y1] = [a + i, b + i, c - i, e - i];
+    this.bezel(f, cutRect(r, 0.4), i * 0.75, 1.2, this.p.moulded, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
+    this.flat(f, [x0, y0, x1, y1], 0.06, this.p.well);
+    const face: Rect = [x0 + 0.35, y0 + 0.35, x1 - 0.35, y1 - 0.35];
+    this.box(f, face, 0.1, 0.8, this.p.moulded);
+    if (dished) this.disc(f, (a + c) / 2, (b + e) / 2, (face[2] - face[0]) * 0.36, 0.8, 0.95, this.p.moulded, (face[2] - face[0]) * 0.3);
+  }
+  /** A rocker switch in its frame, the I end pressed in; `first` where the O is at its top or left end. */
+  rocker(f: THREE.Matrix4, r: Rect, m: THREE.Material = this.p.black, first = false) {
+    const [a, b, c, e] = r;
     const upright = e - b > c - a;
-    const i = 1.8;
-    if (upright) {
-      this.taper(f, [a + i, b + i, c - i, (b + e) / 2], [a + i, b + i, c - i, (b + e) / 2], 0.5, 1.4, m);
-      this.box(f, [a + i, (b + e) / 2, c - i, e - i], 0.5, 1, m);
-    } else {
-      this.box(f, [a + i, b + i, (a + c) / 2, e - i], 0.5, 1.4, m);
-      this.box(f, [(a + c) / 2, b + i, c - i, e - i], 0.5, 1, m);
+    const i = 1.7;
+    const well: Rect = [a + i, b + i, c - i, e - i];
+    this.bezel(f, cutRect(r, 0.9), 0.6, 0.8, this.p.moulded, [[well[0], well[1]], [well[2], well[1]], [well[2], well[3]], [well[0], well[3]]]);
+    this.flat(f, well, 0.06, this.p.well);
+    // Seen from the side it is two flats that meet in the middle: the pressed one lies nearly in the frame.
+    const [l0, l1] = upright ? [well[1], well[3]] : [well[0], well[2]];
+    const [w0, w1] = upright ? [well[0] + 0.25, well[2] - 0.25] : [well[1] + 0.25, well[3] - 0.25];
+    const len = l1 - l0;
+    const [proud, waist, sunk] = [1.45, 0.75, 0.25];
+    const side: Pt[] = [[l0 + 0.3, proud], [l0 + len / 2, waist], [l1 - 0.9, sunk]];
+    const p = (l: number, w: number, d: number): [number, number, number] => {
+      const q = first ? l : l0 + l1 - l;
+      return upright ? [w, -q, d] : [q, -w, d];
+    };
+    const pos: number[] = [];
+    const quad = (q: [number, number, number][]) => {
+      // Wound so it faces outwards, whichever way the switch lies.
+      const n = new THREE.Vector3().crossVectors(new THREE.Vector3(...q[1]!).sub(new THREE.Vector3(...q[0]!)), new THREE.Vector3(...q[2]!).sub(new THREE.Vector3(...q[0]!)));
+      const mid = new THREE.Vector3(...p((l0 + l1) / 2, (w0 + w1) / 2, 0.1));
+      if (n.dot(new THREE.Vector3(...q[0]!).sub(mid)) < 0) q.reverse();
+      for (const j of [0, 1, 2, 0, 2, 3]) pos.push(...q[j]!);
+    };
+    for (let k = 0; k < 2; k++) {
+      const [[x0, d0], [x1, d1]] = [side[k]!, side[k + 1]!];
+      quad([p(x0, w0, d0), p(x1, w0, d1), p(x1, w1, d1), p(x0, w1, d0)]);
+      for (const w of [w0, w1]) quad([p(x0, w, 0), p(x1, w, 0), p(x1, w, d1), p(x0, w, d0)]);
     }
-    const [u, v] = [(a + c) / 2, (b + e) / 2];
+    quad([p(side[0]![0], w0, 0), p(side[0]![0], w1, 0), p(side[0]![0], w1, proud), p(side[0]![0], w0, proud)]);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2));
+    g.computeVertexNormals();
+    this.put(f, g, m);
     const mark = this.paint('#d8dadd');
-    const q = (upright ? e - b : c - a) * 0.22;
-    if (upright) this.flat(f, [u - 0.25, v - q - 1.6, u + 0.25, v - q + 1.6], 1.45, mark);
-    else this.flat(f, [u - q - 1.6, v - 0.25, u - q + 1.6, v + 0.25], 1.45, mark);
-    const o = new THREE.RingGeometry(1.1, 1.6, 16);
-    o.translate(upright ? u : u + q, upright ? -(v + q) : -v, 1.05);
-    this.put(f, o, mark);
+    const at = (share: number, d: number, lean: number, geo: THREE.BufferGeometry) => {
+      const [x, y] = p(l0 + len * share, (w0 + w1) / 2, d);
+      if (upright) geo.rotateX((first ? 1 : -1) * lean);
+      else geo.rotateY((first ? 1 : -1) * lean);
+      geo.translate(x, y, d);
+      this.put(f, geo, mark);
+    };
+    const [leanO, leanI] = [Math.atan2(proud - waist, len / 2 - 0.3), Math.atan2(waist - sunk, len / 2 - 0.9)];
+    at(0.26, waist + (proud - waist) * 0.48 + 0.05, leanO, new THREE.RingGeometry(1.05, 1.5, 18));
+    at(0.72, waist - (waist - sunk) * 0.44 + 0.08, leanI, upright ? new THREE.PlaneGeometry(0.5, 3) : new THREE.PlaneGeometry(3, 0.5));
+  }
+
+  /** A block with openings down into it, their walls dark: `edge` is how far inside the block's outline they start. */
+  private sunk(f: THREE.Matrix4, [a, b, c, e]: Rect, d0: number, d1: number, m: THREE.Material, holes: Hole[], edge: number) {
+    const g = this.slab([a, b, c, e], d0, d1, holes);
+    const [p, n] = [g.attributes.position!, g.attributes.normal!];
+    const parts = [m, this.p.well].map((q) => ({ q, pos: [] as number[], nor: [] as number[] }));
+    for (let i = 0; i < p.count; i += 3) {
+      const mid = (get: (j: number) => number) => (get(i) + get(i + 1) + get(i + 2)) / 3;
+      const [x, y] = [mid((j) => p.getX(j)), -mid((j) => p.getY(j))];
+      const facing = n.getZ(i);
+      // The back is never seen.
+      if (facing < -0.5) continue;
+      const to = parts[facing < 0.5 && Math.min(x - a, c - x, y - b, e - y) > edge * 0.5 ? 1 : 0]!;
+      for (let j = i; j < i + 3; j++) (to.pos.push(p.getX(j), p.getY(j), p.getZ(j)), to.nor.push(n.getX(j), n.getY(j), n.getZ(j)));
+    }
+    g.dispose();
+    for (const { q, pos, nor } of parts) {
+      if (!pos.length) continue;
+      const h = new THREE.BufferGeometry();
+      h.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      h.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+      h.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2));
+      this.put(f, h, q);
+    }
   }
 
   /**
@@ -495,27 +686,40 @@ export class PsuKit extends CaseKit {
    */
   socket(f: THREE.Matrix4, [a, b, c, e]: Rect, cols: number, rows: number, tab: 't' | 'b' | 'l' | 'r' | null, sense = false, m: THREE.Material = this.p.socket, deep = 6.5) {
     const [u, v] = [(a + c) / 2, (b + e) / 2];
-    const [pw, ph] = [(c - a - 1.2) / cols, (e - b - 1.2) / rows];
+    const long = c - a > e - b;
+    // A 12V-2x6 keeps a strip on the side away from its latch for the slot with its four small sense contacts.
+    const strip = sense ? 3.2 : 0;
+    const [ga, gb, gc, ge]: Rect = [a + 0.6 + (tab === 'r' ? strip : 0), b + 0.6 + (tab === 'b' ? strip : 0), c - 0.6 - (tab === 'l' ? strip : 0), e - 0.6 - (tab === 't' ? strip : 0)];
+    const [pw, ph] = [(gc - ga) / cols, (ge - gb) / rows];
     const wells: Hole[] = [];
+    const pin = (x: number, y: number, t: number) => this.box(f, [x - t, y - t, x + t, y + t], -deep, -Math.min(1.6, deep * 0.3), this.p.pin);
     for (let i = 0; i < cols; i++)
       for (let j = 0; j < rows; j++) {
-        const [x, y] = [a + 0.6 + (i + 0.5) * pw, b + 0.6 + (j + 0.5) * ph];
+        const [x, y] = [ga + (i + 0.5) * pw, gb + (j + 0.5) * ph];
         const [hw, hh] = [pw / 2 - 0.35, ph / 2 - 0.35];
         const [x0, y0, x1, y1] = [x - hw, y - hh, x + hw, y + hh];
         const q = Math.min(hw, hh) * 0.55;
         wells.push({ pts: sense || (i + j) % 2 ? [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] : j < rows / 2 ? [[x0 + q, y0], [x1 - q, y0], [x1, y0 + q], [x1, y1], [x0, y1], [x0, y0 + q]] : [[x0, y0], [x1, y0], [x1, y1 - q], [x1 - q, y1], [x0 + q, y1], [x0, y1 - q]] });
-        const t = Math.min(0.55, hw * 0.4);
-        this.box(f, [x - t, y - t, x + t, y + t], -deep, -Math.min(0.8, deep * 0.3), this.p.pin);
+        pin(x, y, Math.min(0.42, hw * 0.3));
       }
-    this.plate(f, [a, b, c, e], -deep, 1, m, wells);
+    if (sense && tab) {
+      const mid = tab === 't' ? e - 2.2 : tab === 'b' ? b + 2.2 : tab === 'l' ? c - 2.2 : a + 2.2;
+      const at = long ? u : v;
+      wells.push({ r: long ? [at - 5, mid - 0.9, at + 5, mid + 0.9] : [mid - 0.9, at - 5, mid + 0.9, at + 5] });
+      for (const o of [-3.3, -1.1, 1.1, 3.3]) pin(long ? at + o : mid, long ? mid : at + o, 0.25);
+    }
+    // The gap round it in the panel.
+    this.plate(f, [a - 0.35, b - 0.35, c + 0.35, e + 0.35], 0, 0.04, this.p.well, [{ r: [a + 0.1, b + 0.1, c - 0.1, e - 0.1] }]);
+    this.sunk(f, [a, b, c, e], -deep, 1, m, wells, 0.8);
     this.flat(f, [a, b, c, e], -deep, this.p.dark);
-    const t = sense ? 2.2 : 3;
-    const l = 2.6;
-    // The ledge the plug's latch snaps over: it slopes up from the panel to a lip.
-    if (tab === 't') this.taper(f, [u - l, b - t, u + l, b], [u - l, b - t * 0.45, u + l, b], 0, 1.4, m);
-    if (tab === 'b') this.taper(f, [u - l, e, u + l, e + t], [u - l, e, u + l, e + t * 0.45], 0, 1.4, m);
-    if (tab === 'l') this.taper(f, [a - t, v - l, a, v + l], [a - t * 0.45, v - l, a, v + l], 0, 1.4, m);
-    if (tab === 'r') this.taper(f, [c, v - l, c + t, v + l], [c, v - l, c + t * 0.45, v + l], 0, 1.4, m);
+    if (!tab) return;
+    // The notch in the panel that the plug's latch drops into, with the ledge it catches on.
+    const t = sense ? 3.6 : 4.4;
+    const l = 2.3;
+    const notch = (d0: number, d1: number, l: number): Rect =>
+      tab === 't' ? [u - l, b - d1, u + l, b - d0] : tab === 'b' ? [u - l, e + d0, u + l, e + d1] : tab === 'l' ? [a - d1, v - l, a - d0, v + l] : [c + d0, v - l, c + d1, v + l];
+    this.flat(f, notch(0, t, l), 0.05, this.p.well);
+    this.box(f, notch(0, t * 0.4, l * 0.6), 0, 0.9, m);
   }
   flat(f: THREE.Matrix4, [a, b, c, e]: Rect, d: number, m: THREE.Material) {
     const g = new THREE.PlaneGeometry(c - a, e - b);
@@ -524,11 +728,12 @@ export class PsuKit extends CaseKit {
   }
 }
 
-/** The opening of an AC socket with surround `r`: a rectangle with two corners cut, as on every C14 inlet. */
-export function acOpening([a, b, c, e]: Rect): Pt[] {
+/** The opening of an AC socket with surround `r`: a rectangle with two corners cut, as on every C14 inlet; `flip` turns it half round. */
+export function acOpening([a, b, c, e]: Rect, flip = false): Pt[] {
   const i = 3;
   const [x0, y0, x1, y1] = [a + i, b + i, c - i, e - i];
-  return e - b > c - a ? [[x0 + 4, y0], [x1, y0], [x1, y1], [x0 + 4, y1], [x0, y1 - 5], [x0, y0 + 5]] : [[x0 + 5, y0], [x1 - 5, y0], [x1, y0 + 4], [x1, y1], [x0, y1], [x0, y0 + 4]];
+  const pts: Pt[] = e - b > c - a ? [[x0 + 4, y0], [x1, y0], [x1, y1], [x0 + 4, y1], [x0, y1 - 5], [x0, y0 + 5]] : [[x0 + 5, y0], [x1 - 5, y0], [x1, y0 + 4], [x1, y1], [x0, y1], [x0, y0 + 4]];
+  return flip ? pts.map(([x, y]): Pt => [a + c - x, b + e - y]) : pts;
 }
 
 /** What a panel must leave open for a socket: a hair inside its outline, so the socket's rim covers the cut. */

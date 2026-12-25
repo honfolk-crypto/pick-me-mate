@@ -42,6 +42,8 @@ const G: Record<string, [number, Stroke[]]> = {
   // Trident's N is an arch, Corsair's A is pointed.
   n: [1, [[[0, 1], [0, 0], [1, 0], [1, 1]]]],
   a: [1.1, [[[0, 1], [0.5, 0], [1, 1]], [[0.2, 0.66], [0.8, 0.66]]]],
+  // Lexar's A for ARES: no bar, its foot cut free.
+  Λ: [1.1, [[[0, 1], [0.62, 0], [0.82, 0]], [[1, 0.1], [1, 1]]]],
   // Three bars with no upright, the middle one in the accent colour.
   e: [0.9, [[[0, 0], [1, 0]], [[0, 1], [1, 1]]]],
 };
@@ -57,6 +59,10 @@ export interface Tech {
   gap?: number;
   turn?: number;
   accent?: string;
+  /** Letters drawn as an outline, filled with this colour. */
+  hollow?: string;
+  /** How round its corners are, as a share of the height; sharp when left out. */
+  round?: number;
 }
 
 /** Draws `text` with its middle at 0, 0, `w` wide. */
@@ -76,19 +82,28 @@ export function techWord(g: CanvasRenderingContext2D, text: string, w: number, c
   g.lineWidth = weight;
   g.lineJoin = 'miter';
   g.lineCap = 'butt';
+  if (o.hollow) g.miterLimit = 2;
   const tall = 1 - weight;
   let at = -w / h / 2;
   const run = (s: Stroke, wide: number, c: string) => {
     g.strokeStyle = c;
     g.beginPath();
-    s.forEach(([x, y], i) => {
-      const p: [number, number] = [at + weight / 2 + x * wide, -0.5 + weight / 2 + y * tall];
-      if (i) g.lineTo(...p);
-      else g.moveTo(...p);
-    });
+    const p = s.map(([x, y]): [number, number] => [at + weight / 2 + x * wide, -0.5 + weight / 2 + y * tall]);
+    g.moveTo(...p[0]!);
+    for (let i = 1; i < p.length; i++) {
+      if (o.round && i < p.length - 1) {
+        // A sharp turn takes a smaller curve, so that no curve is longer than the strokes it joins.
+        const [a, b, d] = [p[i - 1]!, p[i]!, p[i + 1]!];
+        const [u, v] = [a, d].map((q) => [q[0] - b[0], q[1] - b[1]] as const) as [readonly [number, number], readonly [number, number]];
+        const [m, n] = [Math.hypot(...u), Math.hypot(...v)];
+        const half = Math.acos(Math.max(-1, Math.min(1, (u[0] * v[0] + u[1] * v[1]) / (m * n)))) / 2;
+        g.arcTo(...b, ...d, Math.min(o.round, Math.tan(half) * Math.min(m, n) * 0.45));
+      }
+      else g.lineTo(...p[i]!);
+    }
     g.stroke();
   };
-  glyphs.forEach(([q, strokes], i) => {
+  const letters = () => glyphs.forEach(([q, strokes], i) => {
     // Strokes running up and down end level with the top and bottom.
     for (const s of strokes) {
       const e = weight / 2;
@@ -98,11 +113,19 @@ export function techWord(g: CanvasRenderingContext2D, text: string, w: number, c
         if (p[1] === r[1]) ends[a]![0] += (Math.sign(p[0] - r[0]) * e) / Math.max(0.2, q * sx);
         else if (p[1] === 0 || p[1] === 1) ends[a]![1] += (Math.sign(p[1] - r[1]) * e) / tall;
       }
-      run(ends, q * sx, col);
+      run(ends, q * sx, ink);
     }
     if (text[i] === 'e') run([[0, 0.5], [1, 0.5]], q * sx, o.accent ?? col);
     at += q * sx + weight + gap;
   });
+  let ink = col;
+  letters();
+  if (o.hollow) {
+    ink = o.hollow;
+    at = -w / h / 2;
+    g.lineWidth = weight * 0.42;
+    letters();
+  }
   g.restore();
 }
 
@@ -115,16 +138,72 @@ const shapes = (g: CanvasRenderingContext2D, ...s: Stroke[]) => {
   g.fill('evenodd');
 };
 
-/** The FURY wordmark, `w` wide, middle at 0, 0. */
-export const furyMark = (w: number, col: string) => (g: CanvasRenderingContext2D) => {
+/**
+ * The FURY wordmark, `w` wide, middle at 0, 0: silver cut through by fine slanting lines. Measured from the picture in
+ * Kingston's datasheet.
+ */
+export const furyMark = (w: number, col: string, lines = 'rgba(18,18,20,0.6)') => (g: CanvasRenderingContext2D) => {
   g.save();
-  g.scale(w / 124, w / 124);
-  g.translate(-62, -24);
+  g.scale(w / 262, w / 262);
+  g.translate(-135, -39);
+  const letters: Stroke[] = [
+    [[19, 23], [26, 32], [24, 41], [11, 70], [8, 72], [5, 66], [4, 60], [6, 50]],
+    [[13, 6], [55, 5], [60, 3], [80, 3], [75, 17], [42, 18], [47, 26], [70, 26], [71, 29], [67, 39], [45, 39], [36, 64], [16, 70], [30, 32], [22, 20], [23, 16], [19, 15]],
+    [[84, 3], [94, 3], [98, 8], [88, 33], [111, 33], [124, 5], [126, 3], [138, 3], [120, 50], [111, 48], [72, 48], [69, 45], [70, 38]],
+    [[147, 3], [167, 3], [171, 6], [196, 6], [199, 10], [189, 37], [186, 39], [177, 39], [187, 47], [191, 57], [190, 66], [156, 39], [155, 34], [159, 26], [178, 26], [181, 18], [156, 18], [142, 48], [139, 51], [127, 50], [144, 6]],
+    [[208, 6], [217, 6], [220, 10], [215, 23], [216, 26], [242, 26], [252, 4], [266, 3], [254, 36], [251, 39], [232, 39], [218, 72], [206, 63], [215, 39], [199, 39], [196, 35], [206, 8]],
+    [[235, 43], [242, 43], [243, 46], [235, 67], [228, 75], [223, 75], [233, 45]],
+  ];
+  g.beginPath();
+  for (const l of letters) {
+    l.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.closePath();
+  }
   g.fillStyle = col;
-  shapes(g, [[0, 2], [13, 2], [7, 23], [2, 28]], [[17, 0], [46, 0], [42, 9], [26, 9], [24, 16], [38, 16], [35, 24], [21, 24], [15, 41], [6, 48], [9, 28]]);
-  shapes(g, [[44, 10], [53, 10], [48, 28], [55, 28], [60, 10], [69, 10], [62, 37], [42, 37], [38, 32]]);
-  shapes(g, [[71, 10], [95, 10], [91, 25], [86, 28], [90, 46], [80, 41], [78, 28], [75, 28], [72, 37], [64, 37]], [[78, 16], [77, 21], [84, 21], [85, 16]]);
-  shapes(g, [[97, 10], [106, 10], [103, 21], [110, 21], [113, 10], [122, 10], [116, 30], [111, 48], [102, 44], [106, 30], [95, 30], [93, 26]]);
+  g.fill();
+  g.clip();
+  g.strokeStyle = lines;
+  g.lineWidth = 1.5;
+  for (let x = -70; x < 270; x += 4.2) {
+    g.beginPath();
+    g.moveTo(x, 78);
+    g.lineTo(x + 78, 0);
+    g.stroke();
+  }
+  g.restore();
+};
+
+/** BEAST as Kingston writes it: wide, leaning letters with round corners, E, A and S joined along the foot. */
+export const beastMark = (w: number, col: string) => (g: CanvasRenderingContext2D) => {
+  g.save();
+  g.scale(w / 202, w / 202);
+  g.translate(-101, -16);
+  g.lineWidth = 6;
+  g.lineJoin = 'round';
+  g.strokeStyle = g.fillStyle = col;
+  const lean = 0.3;
+  const run = (r: number, s: Stroke) => {
+    g.beginPath();
+    const q = s.map(([x, y]): [number, number] => [x + (32 - y) * lean, y]);
+    g.moveTo(...q[0]!);
+    for (let i = 1; i < q.length - 1; i++) g.arcTo(...q[i]!, ...q[i + 1]!, r);
+    g.lineTo(...q[q.length - 1]!);
+    g.stroke();
+  };
+  run(6, [[3.5, 32], [3.5, 3], [36, 3], [36, 15.5], [4, 15.5]]);
+  run(6, [[4, 15.5], [36, 15.5], [36, 29], [3.5, 29]]);
+  run(8, [[77, 3], [43, 3], [43, 29], [82, 29]]);
+  run(1, [[43, 15.5], [74, 15.5]]);
+  // The A stands on the foot shared by its neighbours.
+  for (const s of [[[84, 32], [103, 0], [112, 0], [118, 32], [110.5, 32], [105.5, 6], [91.5, 32]], [[92, 21], [113, 21], [113, 26], [90, 26]]] as Stroke[]) {
+    g.beginPath();
+    s.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.closePath();
+    g.fill();
+  }
+  run(6, [[157, 3], [122, 3], [122, 15.5], [152, 15.5], [152, 29], [115, 29]]);
+  run(1, [[158, 3], [193, 3]]);
+  run(1, [[175, 32], [175, 3]]);
   g.restore();
 };
 
