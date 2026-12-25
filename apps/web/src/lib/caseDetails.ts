@@ -74,6 +74,7 @@ import { KING_45_TRAY } from './caseKing45';
 import { HS02_TRAY } from './caseHs02';
 import { AX1000_TRAY } from './caseAx1000';
 import { S300_TRAY } from './caseS300';
+import { H200_TRAY } from './caseH200';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -383,6 +384,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'hs02': HS02_TRAY,
   'ax1000': AX1000_TRAY,
   's300': S300_TRAY,
+  'h200': H200_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,

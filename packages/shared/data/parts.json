@@ -134735,5 +134735,355 @@
     "fans": "White"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-h200-tg-rgb",
+  "name": "H200 TG RGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1M3-00M1WN-00",
+  "makerUrl": "https://thermaltake.com/h200-tg-rgb-1.html",
+  "specs": {
+   "D": 416,
+   "W": 210,
+   "H": 454,
+   "rx": 9,
+   "slotsIn": 15,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 320,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 106,
+    "len": 160,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 29.6,
+    "y": 25.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 356.6,
+     "y": 55,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       55,
+       175,
+       295
+      ],
+      "140": [
+       54.6,
+       194.6
+      ]
+     },
+     "cz": 104.8
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 41,
+     "y": 3,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       61,
+       181
+      ],
+      "140": [
+       41,
+       181
+      ]
+     },
+     "cz": 128.8
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 11,
+     "y": 33.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       50
+      ],
+      "140": [
+       33.6
+      ]
+     },
+     "cz": 135.8
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 11.6,
+   "ft": 17,
+   "sh": 334.6,
+   "sx": 309,
+   "inc": "1 × 120 mm fan at the rear",
+   "notes": [
+    "Power supplies up to 220 mm long fit with the drive cage on the floor taken out.",
+    "Fans in the top hang a few mm below the top edge of the motherboard. On a Mini-ITX board they hit wide coolers that reach past that edge, such as the Noctua NH-D15 G2 and NH-C14S."
+   ],
+   "src": [
+    "Thermaltake H200 TG manual",
+    "https://file.thermaltake.com/file/qig/H200TG_Manual_GLOBAL.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-h200-tg-rgb-snow",
+  "name": "H200 TG RGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1M3-00M6WN-00",
+  "makerUrl": "https://thermaltake.com/h200-tg-snow-rgb-1.html",
+  "specs": {
+   "D": 416,
+   "W": 210,
+   "H": 454,
+   "rx": 9,
+   "slotsIn": 15,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 320,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 106,
+    "len": 160,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 29.6,
+    "y": 25.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 356.6,
+     "y": 55,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       55,
+       175,
+       295
+      ],
+      "140": [
+       54.6,
+       194.6
+      ]
+     },
+     "cz": 104.8
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 41,
+     "y": 3,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       61,
+       181
+      ],
+      "140": [
+       41,
+       181
+      ]
+     },
+     "cz": 128.8
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 11,
+     "y": 33.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       50
+      ],
+      "140": [
+       33.6
+      ]
+     },
+     "cz": 135.8
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 11.6,
+   "ft": 17,
+   "sh": 334.6,
+   "sx": 309,
+   "inc": "1 × 120 mm fan at the rear",
+   "notes": [
+    "Power supplies up to 220 mm long fit with the drive cage on the floor taken out.",
+    "Fans in the top hang a few mm below the top edge of the motherboard. On a Mini-ITX board they hit wide coolers that reach past that edge, such as the Noctua NH-D15 G2 and NH-C14S."
+   ],
+   "src": [
+    "Thermaltake H200 TG manual",
+    "https://file.thermaltake.com/file/qig/H200TG_Manual_GLOBAL.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#f0f0f1"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings"
+   }
+  }
  }
 ]
