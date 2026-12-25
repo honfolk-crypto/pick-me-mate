@@ -34,7 +34,7 @@ const fluxPro = (skin: Skin = {}): CaseStyle => ({
       slots: 8,
       slotW: 102,
       vent: { k: 'half', p: 8.5, open: 0.55 },
-      ventPts: [[94, 34], [232, 34], [232, 405], [158, 405], [158, 246], [94, 246]],
+      ventPts: [[94, 34], [232, 34], [232, 405], [158, 405], [158, 239], [94, 239]],
       covers: { k: 'half', p: 8, open: 0.5 },
       screws: [16, 480],
       screwLen: 9,

@@ -213,7 +213,7 @@ export const ANTEC_C7: CaseStyle = {
     if (!o.open) glassPanel(k, 'side', [BACK + 0.4, 2, D - 0.2, GLASS], -4, 0, [28, 24, 0.5, 27], 0.8);
     // The skirt under it: the strip from the front with the maker's name, the holes, and the pressed corner at the back.
     const grey = k.paint(o.white ? '#a9abaf' : '#6d6a70', { metalness: 0.55, roughness: 0.42 });
-    k.plate('side', [[BACK, GLASS + 0.4], [394, GLASS + 0.4], [410.5, 425], [D - 1.6, 425], [D - 1.6, SKIRT], [473, SKIRT], [473, BASE], [BACK, BASE]], -1.6, -0.4, m.shell, [{ r: [51.4, 421, 476, 460.6] }]);
+    k.plate('side', [[BACK, GLASS + 0.4], [394, GLASS + 0.4], [410.5, 425], [D - 1.6, 425], [D - 1.6, SKIRT], [473, SKIRT], [473, BASE], [BACK, BASE]], -1.6, -0.4, m.shell, [{ pts: [[51.4, 421], [394, 421], [407, 427], [471.4, 427], [471.4, 460.6], [51.4, 460.6]] }]);
     const net: Pt[] = [[51.4, 421], [397, 421], [404, 429], [476, 429], [476, 461], [58, 461], [51.4, 453]];
     k.plate('side', [[33, 407], [392.5, 407], [410, 425.4], [D, 425.4], [D, SKIRT], [44, SKIRT], [35, 456.5], [35, 428.5], [33, 424]], -0.4, 0, m.shell, [{ pts: net }]);
     k.mesh('side', net, -0.7, { ...SMALL, lean: 1, at: [51.4, 421] });

@@ -101,7 +101,7 @@ export const FORGE_320: CaseStyle = {
     }
     // The plastic frame behind the mesh, and the steel the fans are screwed to.
     k.plate('front', [2.4, 4, 188, 450], deep - 4, deep - 2.6, o.white ? m.inner : m.dark, [{ r: [24, 34, 184, 432], rad: 6 }]);
-    k.plate('front', [2, LID + 1, W - 2, FLOOR - 2], FRONT - D - 1.2, FRONT - D, m.inner, [{ r: [47, 30, 162, 418], rad: 6 }, ...[36, 46.5].flatMap((u) => [u, 209 - u].flatMap((c) => [[34, 72], [142, 192], [262, 312], [384, 424]].map(([a, b]): Hole => ({ r: [c - 2.2, a!, c + 2.2, b!], rad: 2.1 }))))]);
+    k.plate('front', [2, LID + 1, W - 2, FLOOR - 2], FRONT - D - 1.2, FRONT - D, m.inner, [{ r: [50.5, 30, 158.5, 418], rad: 6 }, ...[36, 46.5].flatMap((u) => [u, 209 - u].flatMap((c) => [[34, 72], [142, 192], [262, 312], [384, 424]].map(([a, b]): Hole => ({ r: [c - 2.2, a!, c + 2.2, b!], rad: 2.1 }))))]);
     for (const q of k.rails) if (q.zone === 'front') q.cut = 1;
   },
   top(k, _L, o) {

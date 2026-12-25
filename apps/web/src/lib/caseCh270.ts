@@ -117,7 +117,7 @@ export const DEEPCOOL_CH270_DIGITAL: CaseStyle = {
     const slots: Hole[] = [98.5, 202.6].flatMap((z) => ([[68, 83.8], [172, 187.8]] as Pt[]).map(([a, b]): Hole => ({ r: [a, z - 2.5, b, z + 2.5], rad: 2.5 })));
     const ties: Hole[] = [22, 87].flatMap((z) => [59, 159, ...(z < 50 ? [239] : [])].flatMap((x) => [z, z + 3.4].map((v): Hole => ({ r: [x - 6, v, x + 6, v + 1.8], rad: 0.9 }))));
     k.plate('bottom', [4, 3, 292, W - 3], d - 1.4, d, m.inner, [{ pts: field }, { r: [37.5, 35.5, 196, 81] }, { r: [198.9, 35.5, 281, 142.5] }, { r: [19, 43.5, 37, 72.8], rad: 8 }, ...ties]);
-    k.mesh('bottom', field, d - 0.7, SQUARE, slots, 0, m.inner);
+    k.mesh('bottom', field, d - 0.7, SQUARE, slots.filter((h) => 'r' in h && h.r[1] > 98), 0, m.inner);
     for (const h of slots) if ('r' in h) k.plate('bottom', [h.r[0] - 1.6, h.r[1] - 1.6, h.r[2] + 1.6, h.r[3] + 1.6], d - 1.5, d + 0.1, m.inner, [h], 4);
     // The sides of the raised part.
     for (const r of [[36, 34, 282.4, 35.2], [36, 81.3, 197.4, 82.5], [197.4, 142.8, 282.4, 144], [36, 34, 37.2, 82.5], [197.4, 82.5, 198.6, 144], [281.2, 34, 282.4, 144]] as Rect[]) k.box('bottom', r, PORTS - H + 1, d - 1.4, m.inner);

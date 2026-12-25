@@ -143,7 +143,7 @@ export const FLUX_REAR: CaseStyle = {
     k.mesh('bottom', f, 0.4, { k: 'round', p: 2.6, open: 0.4 }, [], 4);
     line(k, 'bottom', box([f[0] - 2, f[1] - 2, f[2] + 2, f[3] + 2]), 0, 1);
     // The steel floor under the filter, a bar across it below the chamber's back wall.
-    k.mesh('bottom', [40, 48, 402, 190], -2.6, { k: 'round', p: 7, open: 0.5 }, [{ r: [275, 46, 291, 192] }], 0, m.inner);
+    k.mesh('bottom', [40, 48, 402, 190], -2.6, { k: 'round', p: 7, open: 0.5 }, [{ r: [275, 48.6, 291, 189.4] }], 0, m.inner);
     for (const [a, b, z0, z1] of [[BACK + 1, 94, 23, 85.5], [360, FRONT - 0.5, 368, 431.5]] as [number, number, number, number][]) for (const v of [1, W - 29]) {
       k.taper('bottom', [a, v, b, v + 28], [z0, v + 5, z1, v + 23], 0, 9.4, m.shell);
       k.box('bottom', [z0 + 1, v + 6, z1 - 1, v + 22], 9.4, 11, m.rubber);

@@ -72,7 +72,8 @@ function face(g: number): Pt[] {
   return [[EDGE + g, FLOOR - 0.6], ...arc(EDGE + r, EDGE + r - 1, r - g, Math.PI, 1.5 * Math.PI, 8), [W - TURN, EDGE - 1 + g], [W - TURN, FLOOR - 0.6]];
 }
 
-function view390(air: boolean): CaseStyle {
+/** `tint`: the edge of the glass is printed in the case's colour, not black. */
+function view390(air: boolean, tint = false): CaseStyle {
   return {
     front1: 470,
     trayEnd: 309,
@@ -97,7 +98,7 @@ function view390(air: boolean): CaseStyle {
         k.mesh('front', [26, 32, 240, 441], -5, { k: 'square', p: 1.6, open: 0.5 }, [], 2, m.dark);
       } else {
         k.plate('front', face(0), -4, 0, m.glass);
-        k.plate('front', face(0.4), -4.6, -4.1, m.frit, [{ r: v, rad: 2 }]);
+        k.plate('front', face(0.4), -4.6, -4.1, tint ? m.shell : m.frit, [{ r: v, rad: 2 }]);
       }
       const y = 450.5;
       doubleT(k, 'front', 122.5, y, 12, 0.05);
@@ -116,9 +117,9 @@ function view390(air: boolean): CaseStyle {
       // Glass over the roof and round the bend, in one with the side; printed black at both ends.
       const [a, b] = [BACK + 33, D - 46];
       k.plate('top', [BACK, STRIP + 0.6, D, W - BEND], -4, 0, m.glass);
-      k.plate('top', [BACK, STRIP + 0.6, D, W - BEND], -4.6, -4.1, m.frit, [{ r: [a, STRIP + 9, b, W - BEND - 0.01] }]);
+      k.plate('top', [BACK, STRIP + 0.6, D, W - BEND], -4.6, -4.1, tint ? m.shell : m.frit, [{ r: [a, STRIP + 9, b, W - BEND - 0.01] }]);
       wrap(k, BACK, D, 0, m.glass);
-      for (const [p, q] of [[BACK, a], [b, D]] as const) wrap(k, p, q, 4.2, m.frit);
+      for (const [p, q] of [[BACK, a], [b, D]] as const) wrap(k, p, q, 4.2, tint ? m.shell : m.frit);
       // The raised steel strip with the ports, its front corner round.
       const plan: Pt[] = [[BACK, 0], ...arc(D - TURN, TURN, TURN, -Math.PI / 2, 0, 8), [D, STRIP], [BACK, STRIP]];
       k.plate('top', plan, -6.4, 0, m.shell);
@@ -158,7 +159,7 @@ function view390(air: boolean): CaseStyle {
       const { m } = k;
       const v: Rect = [BACK + 33, BEND, D - 46, 422];
       k.plate('side', [BACK, BEND, D, FLOOR - 0.6], -4, 0, m.glass);
-      k.plate('side', [BACK, BEND, D, FLOOR - 0.6], -4.6, -4.1, m.frit, [{ r: [v[0], BEND + 0.01, v[2], v[3]] }]);
+      k.plate('side', [BACK, BEND, D, FLOOR - 0.6], -4.6, -4.1, tint ? m.shell : m.frit, [{ r: [v[0], BEND + 0.01, v[2], v[3]] }]);
       // The far side: a steel panel with a field of holes over the fans and one at the back.
       const fields: Rect[] = [[50, 34, 181, 441], [323.4, 35.7, 452, 439]];
       k.plate('far', [35.6, EDGE - 1, D - BACK, FLOOR - 0.6], -1.6, 0, m.shell, fields.map((r) => ({ r, rad: 1 })));
@@ -193,5 +194,9 @@ function view390(air: boolean): CaseStyle {
   };
 }
 
-export const VIEW_390_AIR = view390(true);
+const TINTED = view390(true, true);
+export const VIEW_390_AIR: CaseStyle = {
+  ...view390(true),
+  versions: { 'Transformative Teal': { ...TINTED, inner: '#b5e6df' }, 'Butter Caramel': { ...TINTED, inner: '#a8502f' } },
+};
 export const VIEW_390_TG = view390(false);

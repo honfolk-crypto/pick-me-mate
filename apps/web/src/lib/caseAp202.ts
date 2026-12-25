@@ -71,6 +71,7 @@ export const PRIME_AP202: CaseStyle = {
   paleFilter: 1,
   front1: 432,
   trayEnd: 428,
+  trayPast: 1,
   back: {
     slots: 4,
     vent: HOLES([121, 72.5]),

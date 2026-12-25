@@ -153,7 +153,10 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   if (s.slots) near.push({ r: block });
   if (s.vertical) cutIn({ r: vertBlock(k, L, s, z1) });
   if (L.psu) {
-    holes.push({ pts: withTabs(L.psu, L.psuScrews.at) });
+    // Where the last slot comes down to the power supply, its opening starts just under it.
+    const [a, b, c, d] = L.psu;
+    const meet = s.slots && !s.sunk && a < block[2] && c > block[0] && b < block[3] + 1.5 && d > block[3];
+    holes.push({ pts: withTabs([a, meet ? block[3] + 1.5 : b, c, d], L.psuScrews.at) });
     for (const [z, y] of L.psuScrews.at) {
       if (L.psuScrews.fitted) (k.disc('back', z, y, 3.6, 0, 1.8, m.metal, 3), k.disc('back', z, y, 1.5, 1.8, 1.9, m.dark));
       else holes.push({ c: [z, y], rad: 1.9 });

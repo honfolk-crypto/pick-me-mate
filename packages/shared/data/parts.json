@@ -59662,6 +59662,530 @@
  },
  {
   "category": "case",
+  "slug": "case-thermaltake-view-380-tg-argb-bubble-pink",
+  "name": "View 380 TG ARGB Bubble Pink",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z2-00MAWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/view-380-tg-argb-bubble-pink-mid-tower-chassis",
+  "specs": {
+   "D": 447,
+   "W": 285,
+   "H": 411,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 90
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.1,
+    "y": 69.6
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 294.7,
+     "y": 20,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 20,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 200
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 213
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 48,
+     "y": 368,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 195
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × ARGB Lite 120 mm (side, reverse blades) and 1 × ARGB Lite 120 mm (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake manual and Funky Kit review",
+    "https://file.thermaltake.com/file/qig/View_380_WS_ARGB_Manual.PDF"
+   ],
+   "look": {
+    "col": [
+     [
+      "Bubble Pink",
+      "#ea86b8"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker manual and review photos",
+    "fans": "White"
+   },
+   "ft": 16,
+   "tz": 104,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-tg-argb-matcha-green",
+  "name": "View 380 TG ARGB Matcha Green",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z2-00MEWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/view-380-tg-argb-matcha-green-mid-tower-chassis-ca-1z2-00mewn-00",
+  "specs": {
+   "D": 447,
+   "W": 285,
+   "H": 411,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 90
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.1,
+    "y": 69.6
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 294.7,
+     "y": 20,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 20,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 200
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 213
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 48,
+     "y": 368,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 195
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × ARGB Lite 120 mm (side, reverse blades) and 1 × ARGB Lite 120 mm (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake manual and Funky Kit review",
+    "https://file.thermaltake.com/file/qig/View_380_WS_ARGB_Manual.PDF"
+   ],
+   "look": {
+    "col": [
+     [
+      "Matcha Green",
+      "#c3cbb2"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker manual and review photos"
+   },
+   "ft": 16,
+   "tz": 104,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-tg-argb-hydrangea-blue",
+  "name": "View 380 TG ARGB Hydrangea Blue",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z2-00MFWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/view-380-tg-argb-hydrangea-blue-mid-tower-chassis-ca-1z2-00mfwn-00",
+  "specs": {
+   "D": 447,
+   "W": 285,
+   "H": 411,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 90
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.1,
+    "y": 69.6
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 294.7,
+     "y": 20,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 20,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 200
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 213
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 48,
+     "y": 368,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 195
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × ARGB Lite 120 mm (side, reverse blades) and 1 × ARGB Lite 120 mm (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake manual and Funky Kit review",
+    "https://file.thermaltake.com/file/qig/View_380_WS_ARGB_Manual.PDF"
+   ],
+   "look": {
+    "col": [
+     [
+      "Hydrangea Blue",
+      "#a6c0ea"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker manual and review photos",
+    "fans": "White"
+   },
+   "ft": 16,
+   "tz": 104,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
   "slug": "case-thermaltake-view-390-air",
   "name": "View 390 Air Black",
   "brand": "Thermaltake",
@@ -60231,6 +60755,394 @@
     ],
     "tp": "glass",
     "ref": "maker manual and review photos"
+   },
+   "ft": 38,
+   "tz": 111,
+   "rx": 16,
+   "gpRad": {
+    "front": 390
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-390-air-transformative-teal",
+  "name": "View 390 Air Transformative Teal",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11F-00MTWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/view-390-air-transformative-teal-mid-tower-chassis",
+  "specs": {
+   "D": 485,
+   "W": 287,
+   "H": 503,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 140
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19,
+    "y": 119.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 56,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       56,
+       176,
+       296
+      ],
+      "140": [
+       96,
+       236
+      ],
+      "200": [
+       36,
+       236
+      ]
+     },
+     "cz": 154,
+     "czRad": 170,
+     "outer": 1
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 313.4,
+     "y": 56,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 15,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       15,
+       138
+      ]
+     },
+     "cz": 222
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 62,
+     "y": 438,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 198
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120 120 mm (rear)",
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "riser cable (sold separately)"
+    }
+   ],
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX).",
+    "The slot frame turns for an upright graphics card. The riser cable is sold separately.",
+    "A power supply over 200 mm long leaves no room for the 2.5\" drive behind the tray."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_390_Air_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Transformative Teal",
+      "#26606c"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker manual and review photos",
+    "fans": "White"
+   },
+   "ft": 38,
+   "tz": 111,
+   "rx": 16,
+   "gpRad": {
+    "front": 390
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-390-air-butter-caramel",
+  "name": "View 390 Air Butter Caramel",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11F-00MMWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/view-390-air-butter-caramel-mid-tower-chassis-ca-11f-00mmwn-00",
+  "specs": {
+   "D": 485,
+   "W": 287,
+   "H": 503,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 140
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19,
+    "y": 119.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 441,
+     "y": 56,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       56,
+       176,
+       296
+      ],
+      "140": [
+       96,
+       236
+      ],
+      "200": [
+       36,
+       236
+      ]
+     },
+     "cz": 154,
+     "czRad": 170,
+     "outer": 1
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 313.4,
+     "y": 56,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 15,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       15,
+       138
+      ]
+     },
+     "cz": 222
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 62,
+     "y": 438,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 198
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT120 120 mm (rear)",
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "riser cable (sold separately)"
+    }
+   ],
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX).",
+    "The slot frame turns for an upright graphics card. The riser cable is sold separately.",
+    "A power supply over 200 mm long leaves no room for the 2.5\" drive behind the tray."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_390_Air_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Butter Caramel",
+      "#efc53a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "ref": "maker manual and review photos",
+    "fans": "White"
    },
    "ft": 38,
    "tz": 111,
@@ -62632,6 +63544,600 @@
  },
  {
   "category": "case",
+  "slug": "case-thermaltake-the-tower-300-limestone",
+  "name": "The Tower 300 Limestone",
+  "brand": "Thermaltake",
+  "type": "Micro ATX",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y4-00SIWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/the-tower-300-limestone-micro-tower-chassis-ca-1y4-00siwn-00",
+  "specs": {
+   "D": 551,
+   "W": 281,
+   "H": 342,
+   "ff": [
+    "ITX",
+    "mATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 507,
+    "y": 80,
+    "z": 12
+   },
+   "lay": "std",
+   "bd": {
+    "x": 118,
+    "y": 80
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 31,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       51,
+       171
+      ],
+      "140": [
+       31,
+       171
+      ]
+     },
+     "cz": 140
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 83,
+     "y": 9,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 132,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 122,
+     "y": 101,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       142,
+       262
+      ],
+      "140": [
+       122,
+       262
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 111
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 371,
+     "y": 85,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       95
+      ],
+      "140": [
+       85
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the flat piece beside the power supply cover's grille taken out.",
+    "Cards up to about 92 mm thick fit between the board's first slot and the left side.",
+    "Room for a radiator up to 456 mm long overall, on the right side.",
+    "Drives go on brackets behind the motherboard tray and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower300_Manual.pdf"
+   ],
+   "tz": 53,
+   "ft": 28,
+   "rx": 114,
+   "look": {
+    "col": [
+     [
+      "Limestone",
+      "#acaab6"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and review photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-300-gravel-sand",
+  "name": "The Tower 300 Gravel Sand",
+  "brand": "Thermaltake",
+  "type": "Micro ATX",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y4-00SGWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/the-tower-300-gravel-sand-micro-tower-chassis-ca-1y4-00sgwn-00",
+  "specs": {
+   "D": 551,
+   "W": 281,
+   "H": 342,
+   "ff": [
+    "ITX",
+    "mATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 507,
+    "y": 80,
+    "z": 12
+   },
+   "lay": "std",
+   "bd": {
+    "x": 118,
+    "y": 80
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 31,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       51,
+       171
+      ],
+      "140": [
+       31,
+       171
+      ]
+     },
+     "cz": 140
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 83,
+     "y": 9,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 132,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 122,
+     "y": 101,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       142,
+       262
+      ],
+      "140": [
+       122,
+       262
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 111
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 371,
+     "y": 85,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       95
+      ],
+      "140": [
+       85
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the flat piece beside the power supply cover's grille taken out.",
+    "Cards up to about 92 mm thick fit between the board's first slot and the left side.",
+    "Room for a radiator up to 456 mm long overall, on the right side.",
+    "Drives go on brackets behind the motherboard tray and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower300_Manual.pdf"
+   ],
+   "tz": 53,
+   "ft": 28,
+   "rx": 114,
+   "look": {
+    "col": [
+     [
+      "Gravel Sand",
+      "#b7957e"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and review photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-300-peach-fuzz",
+  "name": "The Tower 300 Peach Fuzz",
+  "brand": "Thermaltake",
+  "type": "Micro ATX",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y4-00SKWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/the-tower-300-peach-fuzz-micro-tower-chassis-ca-1y4-00skwn-00",
+  "specs": {
+   "D": 551,
+   "W": 281,
+   "H": 342,
+   "ff": [
+    "ITX",
+    "mATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 507,
+    "y": 80,
+    "z": 12
+   },
+   "lay": "std",
+   "bd": {
+    "x": 118,
+    "y": 80
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 31,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       51,
+       171
+      ],
+      "140": [
+       31,
+       171
+      ]
+     },
+     "cz": 140
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 83,
+     "y": 9,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 132,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 122,
+     "y": 101,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       142,
+       262
+      ],
+      "140": [
+       122,
+       262
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 111
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 371,
+     "y": 85,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       95
+      ],
+      "140": [
+       85
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the flat piece beside the power supply cover's grille taken out.",
+    "Cards up to about 92 mm thick fit between the board's first slot and the left side.",
+    "Room for a radiator up to 456 mm long overall, on the right side.",
+    "Drives go on brackets behind the motherboard tray and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower300_Manual.pdf"
+   ],
+   "tz": 53,
+   "ft": 28,
+   "rx": 114,
+   "look": {
+    "col": [
+     [
+      "Peach Fuzz",
+      "#edb698"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and review photos"
+   }
+  }
+ },
+ {
+  "category": "case",
   "slug": "case-thermaltake-the-tower-600",
   "name": "The Tower 600 Black",
   "brand": "Thermaltake",
@@ -64860,6 +66366,1251 @@
      [
       "Future Dusk",
       "#4b4688"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-transformative-teal",
+  "name": "The Tower 600 Transformative Teal",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00MTWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/the-tower-600-transformative-teal-mid-tower-chassis",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Transformative Teal",
+      "#26606c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-mocha-mousse",
+  "name": "The Tower 600 Mocha Mousse",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00MUWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/the-tower-600-mocha-mousse-mid-tower-chassis-ca-1z1-00muwn-00",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Mocha Mousse",
+      "#a5644f"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-bubble-pink",
+  "name": "The Tower 600 Bubble Pink",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00MAWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/the-tower-600-bubble-pink-mid-tower-chassis-ca-1z1-00mawn-00",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Bubble Pink",
+      "#ee86b7"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-bumblebee",
+  "name": "The Tower 600 Bumblebee",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00M4WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/the-tower-600-bumblebee-mid-tower-chassis-ca-1z1-00m4wn-00",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Bumblebee",
+      "#f0b81c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's manual drawings and shop photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-the-tower-600-gravel-sand",
+  "name": "The Tower 600 Gravel Sand",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z1-00MGWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/the-tower-600-gravel-sand-mid-tower-chassis-ca-1z1-00mgwn-00",
+  "specs": {
+   "D": 550,
+   "W": 286,
+   "H": 420,
+   "ff": [
+    "ITX",
+    "mATX",
+    "ATX"
+   ],
+   "gp": 400,
+   "stand": {
+    "io": "top",
+    "up": "right"
+   },
+   "cc": 210,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "floor, under a cover",
+    "at": "end",
+    "x1": 511,
+    "y": 74,
+    "z": 18
+   },
+   "lay": "std",
+   "bd": {
+    "x": 120,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 22,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       30,
+       150,
+       270
+      ],
+      "140": [
+       70,
+       210
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Right side",
+     "ax": "h",
+     "x": 82,
+     "y": 10,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 136,
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "left",
+     "label": "Left side",
+     "ax": "h",
+     "x": 139,
+     "y": 385,
+     "w": 360,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 136
+    },
+    {
+     "id": "back",
+     "label": "Rear",
+     "ax": "fh",
+     "x": 103,
+     "y": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "back": 1,
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       123,
+       243
+      ],
+      "140": [
+       103,
+       243
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 150
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "label": "Power supply cover",
+     "ax": "v",
+     "x": 374,
+     "y": 80,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Floor",
+     "ax": "v",
+     "x": 498,
+     "y": 226,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       226
+      ],
+      "140": [
+       228
+      ]
+     },
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × CT140, 140 mm (top)",
+   "notes": [
+    "ATX, Micro ATX and Mini-ITX boards. The motherboard stands on its end facing the front glass, with its ports under the roof.",
+    "The graphics card hangs down beside the board. A card over 280 mm needs the left half of the power supply cover taken out.",
+    "Radiators stand upright: up to 456 mm long overall on the right side, up to 396 mm on the left.",
+    "Drives go on the plate behind the motherboard and beside the power supply."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/TheTower600_Manual.pdf"
+   ],
+   "tz": 57,
+   "ft": 25,
+   "rx": 118,
+   "look": {
+    "col": [
+     [
+      "Gravel Sand",
+      "#c39e8b"
      ]
     ],
     "fr": "glass",
@@ -89115,6 +91866,359 @@
  },
  {
   "category": "case",
+  "slug": "case-thermaltake-view-380-xl-tg-argb-bumblebee",
+  "name": "View 380 XL TG ARGB Bumblebee",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11E-00M4WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/view-380-xl-tg-argb-bumblebee-mid-tower-chassis-ca-11e-00m4wn-00",
+  "specs": {
+   "D": 456.5,
+   "W": 288,
+   "H": 471,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 107.3
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.5,
+    "y": 84.6
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 322.8,
+     "y": 44,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 382.8,
+      "z": 54,
+      "a": 25
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 23,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 195
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 77.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 215.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 56,
+     "y": 418.2,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 188
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm ARGB (side, reverse blades) and 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake View 380 XL manual",
+    "https://file.thermaltake.com/file/qig/View_380_XL_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Bumblebee",
+      "#f0b81c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   },
+   "ft": 26,
+   "tz": 101.7,
+   "rx": 2
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-xl-tg-argb-flaming-orange",
+  "name": "View 380 XL TG ARGB Flaming Orange",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11E-00MRWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/thermaltake-view-380-xl-tempered-glass-argb-mid-tower-case-flaming-orange-edition",
+  "specs": {
+   "D": 456.5,
+   "W": 288,
+   "H": 471,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 107.3
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.5,
+    "y": 84.6
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 322.8,
+     "y": 44,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 382.8,
+      "z": 54,
+      "a": 25
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 23,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 195
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 77.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 215.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 56,
+     "y": 418.2,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 188
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm ARGB (side, reverse blades) and 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake View 380 XL manual",
+    "https://file.thermaltake.com/file/qig/View_380_XL_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Flaming Orange",
+      "#e6402c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   },
+   "ft": 26,
+   "tz": 101.7,
+   "rx": 2
+  }
+ },
+ {
+  "category": "case",
   "slug": "case-thermaltake-view-380-xl-ws",
   "name": "View 380 XL WS ARGB Black",
   "brand": "Thermaltake",
@@ -89462,6 +92566,183 @@
     "tp": "mesh",
     "ref": "maker's scaled drawings",
     "fans": "White"
+   },
+   "ft": 26,
+   "tz": 101.7,
+   "rx": 2
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-xl-ws-matcha-green",
+  "name": "View 380 XL WS ARGB Matcha Green",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11E-00MEWN-WS",
+  "makerUrl": "https://thermaltake.com.au/products/view-380-xl-ws-argb-matcha-green-mid-tower-chassis-ca-11e-00mewn-ws",
+  "specs": {
+   "D": 456.5,
+   "W": 288,
+   "H": 471,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 107.3
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.5,
+    "y": 84.6
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 322.8,
+     "y": 44,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 382.8,
+      "z": 54,
+      "a": 25
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 23,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 195
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 77.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 215.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 56,
+     "y": 418.2,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 188
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm ARGB (side, reverse blades) and 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake View 380 XL manual",
+    "https://file.thermaltake.com/file/qig/View_380_XL_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Matcha Green",
+      "#c3cbb2",
+      "#8a5a3c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
    },
    "ft": 26,
    "tz": 101.7,
@@ -90362,6 +93643,187 @@
      [
       "Mint Strawberry",
       "#4fd0cb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-600-tg-transformative-teal",
+  "name": "View 600 TG Transformative Teal",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11H-00FTWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/view-600-tg-transformative-teal-full-tower-chassis",
+  "specs": {
+   "D": 571,
+   "W": 249,
+   "H": 560,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 480,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the cover",
+    "z": 125
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17.6,
+    "y": 88.1
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 374.5,
+     "y": 60,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 54,
+     "y": 25,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 100.7,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 172,
+     "at": {
+      "140": [
+       90.7
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "On the power supply cover",
+     "ax": "h",
+     "x": 30,
+     "y": 388,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 170
+    }
+   ],
+   "stock": [],
+   "rx": 1.5,
+   "tz": 42,
+   "ft": 27,
+   "sh": 413.6,
+   "sx": 528,
+   "rs": [
+    "side"
+   ],
+   "inc": "No fans",
+   "notes": [
+    "584 mm deep with the thumbscrews at the back.",
+    "Takes boards with the connectors on the back (ATX and Micro-ATX).",
+    "Comes with a holder for the graphics card, which the preview leaves out."
+   ],
+   "src": [
+    "Thermaltake View 600 TG manual",
+    "https://file.thermaltake.com/file/qig/View_600_TG_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Transformative Teal",
+      "#26606c"
      ]
     ],
     "fr": "glass",
@@ -92047,7 +95509,7 @@
    "lay": "std",
    "bd": {
     "x": 18.4,
-    "y": 64.9
+    "y": 68.9
    },
    "zones": [
     {
@@ -92213,7 +95675,7 @@
    "lay": "std",
    "bd": {
     "x": 18.4,
-    "y": 64.9
+    "y": 68.9
    },
    "zones": [
     {
@@ -93247,7 +96709,7 @@
    "lay": "std",
    "bd": {
     "x": 28.7,
-    "y": 62
+    "y": 66
    },
    "zones": [
     {
@@ -93460,7 +96922,7 @@
    "lay": "std",
    "bd": {
     "x": 28.7,
-    "y": 62
+    "y": 66
    },
    "zones": [
     {
@@ -97100,7 +100562,7 @@
    "lay": "std",
    "bd": {
     "x": 5,
-    "y": 41.5
+    "y": 47.5
    },
    "zones": [
     {
@@ -97246,7 +100708,7 @@
    "lay": "std",
    "bd": {
     "x": 8,
-    "y": 96.5
+    "y": 103.0
    },
    "zones": [
     {
@@ -97365,7 +100827,7 @@
    "lay": "std",
    "bd": {
     "x": 7,
-    "y": 63
+    "y": 68.3
    },
    "zones": [
     {
@@ -97503,7 +100965,7 @@
    "lay": "std",
    "bd": {
     "x": 7,
-    "y": 63
+    "y": 68.3
    },
    "zones": [
     {
@@ -97637,7 +101099,7 @@
    "lay": "std",
    "bd": {
     "x": 17,
-    "y": 56.7
+    "y": 62.7
    },
    "zones": [
     {
@@ -97736,7 +101198,7 @@
      "label": "Side (beside the motherboard)",
      "ax": "fv",
      "x": 286,
-     "y": 9,
+     "y": 15,
      "from": "t",
      "inw": [
       0,
@@ -97823,7 +101285,7 @@
    "lay": "std",
    "bd": {
     "x": 17,
-    "y": 56.7
+    "y": 62.7
    },
    "zones": [
     {
@@ -97922,7 +101384,7 @@
      "label": "Side (beside the motherboard)",
      "ax": "fv",
      "x": 286,
-     "y": 9,
+     "y": 15,
      "from": "t",
      "inw": [
       0,
@@ -97976,6 +101438,3244 @@
     ],
     "tp": "mesh",
     "ref": "maker's manual drawings and straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-frame-4000d-wood-rs",
+  "name": "FRAME 4000D WOOD RS Black/Walnut",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011340-ww/frame-4000d-wood-rs-modular-mid-tower-pc-case-black-walnut-cc-9011340-ww",
+  "specs": {
+   "D": 487,
+   "W": 239,
+   "H": 486,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 405,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 10,
+    "y": 42
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 402,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 6,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "160": 2
+     },
+     "cz": 147
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 55,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 161
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 25,
+     "y": 332,
+     "w": 245,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    },
+    {
+     "id": "sidepanel",
+     "label": "Side (behind the motherboard tray)",
+     "ax": "fv",
+     "x": 277,
+     "y": 57,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "back": 1
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "4 × RS120 PWM (3 front, 1 rear)",
+   "notes": [
+    "GPU up to 430 mm without front fans, 405 mm with them (the limit used here).",
+    "Supports rear-connector boards; E-ATX not with the mini anti-sag bracket."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011340-ww/frame-4000d-wood-rs-modular-mid-tower-pc-case-black-walnut-cc-9011340-ww"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 80,
+     "kit": "PCIe 4.0 x16 riser cable (sold separately); the slot bracket rotates, up to 4-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black/Walnut",
+      "#1a1d24",
+      "#a06c46"
+     ]
+    ],
+    "fr": "wood",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "tz": 36,
+   "ft": 26,
+   "sh": 358,
+   "sx": 270
+  },
+  "mpn": "CC-9011340-WW"
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-frame-4000d-wood-rs-white-oak",
+  "name": "FRAME 4000D WOOD RS White/Oak",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011341-ww/frame-4000d-wood-rs-modular-mid-tower-pc-case-white-oak-cc-9011341-ww",
+  "specs": {
+   "D": 487,
+   "W": 239,
+   "H": 486,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 405,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 10,
+    "y": 42
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 402,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 6,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "160": 2
+     },
+     "cz": 147
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 55,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 161
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 25,
+     "y": 332,
+     "w": 245,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    },
+    {
+     "id": "sidepanel",
+     "label": "Side (behind the motherboard tray)",
+     "ax": "fv",
+     "x": 277,
+     "y": 57,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "back": 1
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "4 × RS120 PWM (3 front, 1 rear)",
+   "notes": [
+    "GPU up to 430 mm without front fans, 405 mm with them (the limit used here).",
+    "Supports rear-connector boards; E-ATX not with the mini anti-sag bracket."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011341-ww/frame-4000d-wood-rs-modular-mid-tower-pc-case-white-oak-cc-9011341-ww"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 80,
+     "kit": "PCIe 4.0 x16 riser cable (sold separately); the slot bracket rotates, up to 4-slot cards"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "White/Oak",
+      "#e7e9ee",
+      "#dba46c"
+     ]
+    ],
+    "fr": "wood",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "tz": 36,
+   "ft": 26,
+   "sh": 358,
+   "sx": 270
+  },
+  "mpn": "CC-9011341-WW"
+ },
+ {
+  "category": "case",
+  "slug": "case-inwin-w50",
+  "name": "W50",
+  "brand": "InWin",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "IW-CS-W50BLK-4VX120",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/w50",
+  "specs": {
+   "D": 522,
+   "W": 278,
+   "H": 502,
+   "rx": 42,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 435,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 238,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 62,
+    "y": 60.3
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 80,
+     "y": 12,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 154
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 45,
+     "y": 72,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 178.8
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (on the PSU shroud)",
+     "ax": "h",
+     "x": 80,
+     "y": 355,
+     "w": 244,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 355,
+     "y": 51.2,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 45,
+     "tray": 1
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 64,
+   "ft": 22,
+   "sh": 381,
+   "sx": 340,
+   "inc": "4 × 120 mm ARGB (3 side, 1 rear)",
+   "notes": [
+    "Takes E-ATX boards up to 277 mm wide.",
+    "Screws for bottom fans need to be at least 25 mm long."
+   ],
+   "src": [
+    "InWin",
+    "https://www.in-win.com/en/gaming-chassis/w50"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1b1c1e"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of the front, back and both sides"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-a31",
+  "name": "A31 Black",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/asus/asus-a31-case/",
+  "specs": {
+   "D": 435,
+   "W": 238,
+   "H": 511,
+   "rx": 2,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 110.5,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17,
+    "y": 59.8
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 10,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 150
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 287.7,
+     "y": 5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 10,
+     "y": 69,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       69
+      ],
+      "140": [
+       59
+      ]
+     },
+     "cz": 158.4
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 34.6,
+   "ft": 26.4,
+   "sh": 365,
+   "sx": 424,
+   "inc": "None",
+   "notes": [
+    "PSU up to 200 mm long.",
+    "Takes back-connect (BTF) motherboards."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/asus/asus-a31-case/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1b1c1f"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-a31-white",
+  "name": "A31 White",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/asus/asus-a31-case/",
+  "specs": {
+   "D": 435,
+   "W": 238,
+   "H": 511,
+   "rx": 2,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 110.5,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17,
+    "y": 59.8
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 10,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 150
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 287.7,
+     "y": 5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 10,
+     "y": 69,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       69
+      ],
+      "140": [
+       59
+      ]
+     },
+     "cz": 158.4
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 34.6,
+   "ft": 26.4,
+   "sh": 365,
+   "sx": 424,
+   "inc": "None",
+   "notes": [
+    "PSU up to 200 mm long.",
+    "Takes back-connect (BTF) motherboards."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/asus/asus-a31-case/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e8eaeb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-a31-plus",
+  "name": "A31 PLUS Black",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/asus/asus-a31-plus-case/",
+  "specs": {
+   "D": 435,
+   "W": 238,
+   "H": 511,
+   "rx": 2,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 110.5,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17,
+    "y": 59.8
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 10,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 150
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 287.7,
+     "y": 5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 10,
+     "y": 69,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       69
+      ],
+      "140": [
+       59
+      ]
+     },
+     "cz": 158.4
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 34.6,
+   "ft": 26.4,
+   "sh": 365,
+   "sx": 424,
+   "inc": "3 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "PSU up to 200 mm long.",
+    "Takes back-connect (BTF) motherboards."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/asus/asus-a31-plus-case/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1b1c1f"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-a31-plus-white",
+  "name": "A31 PLUS White",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/asus/asus-a31-plus-case/",
+  "specs": {
+   "D": 435,
+   "W": 238,
+   "H": 511,
+   "rx": 2,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 110.5,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17,
+    "y": 59.8
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 10,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 150
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 287.7,
+     "y": 5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 10,
+     "y": 69,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       69
+      ],
+      "140": [
+       59
+      ]
+     },
+     "cz": 158.4
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 34.6,
+   "ft": 26.4,
+   "sh": 365,
+   "sx": 424,
+   "inc": "3 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "PSU up to 200 mm long.",
+    "Takes back-connect (BTF) motherboards."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/asus/asus-a31-plus-case/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e8eaeb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-a32",
+  "name": "A32 Black",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/asus/asus-a32-case/",
+  "specs": {
+   "D": 435,
+   "W": 285,
+   "H": 410,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "y": 213,
+    "z": 51,
+    "len": 220,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 4,
+    "y": 58.2
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 34,
+     "y": 11,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 192
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 291,
+     "y": 30.2,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 63.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 217.6
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 98.6,
+   "ft": 19,
+   "inc": "None",
+   "notes": [
+    "PSU up to 220 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/asus/asus-a32-case/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1b1c1f"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-a32-white",
+  "name": "A32 White",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/asus/asus-a32-case/",
+  "specs": {
+   "D": 435,
+   "W": 285,
+   "H": 410,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "y": 213,
+    "z": 51,
+    "len": 220,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 4,
+    "y": 58.2
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 34,
+     "y": 11,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 192
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 291,
+     "y": 30.2,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 63.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 217.6
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 98.6,
+   "ft": 19,
+   "inc": "None",
+   "notes": [
+    "PSU up to 220 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/asus/asus-a32-case/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e8eaeb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-a32-plus",
+  "name": "A32 PLUS Black",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/asus/asus-a32-plus-case/",
+  "specs": {
+   "D": 435,
+   "W": 285,
+   "H": 410,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "y": 213,
+    "z": 51,
+    "len": 220,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 4,
+    "y": 58.2
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 34,
+     "y": 11,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 192
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 291,
+     "y": 30.2,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 63.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 217.6
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 98.6,
+   "ft": 19,
+   "inc": "3 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "PSU up to 220 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/asus/asus-a32-plus-case/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1b1c1f"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   },
+   "rs": [
+    "side"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-a32-plus-white",
+  "name": "A32 PLUS White",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cases/asus/asus-a32-plus-case/",
+  "specs": {
+   "D": 435,
+   "W": 285,
+   "H": 410,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "y": 213,
+    "z": 51,
+    "len": 220,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 4,
+    "y": 58.2
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 34,
+     "y": 11,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 192
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 291,
+     "y": 30.2,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 63.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 217.6
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 98.6,
+   "ft": 19,
+   "inc": "3 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "PSU up to 220 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/motherboards-components/cases/asus/asus-a32-plus-case/techspec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e8eaeb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "rs": [
+    "side"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-cooler-master-elite-502",
+  "name": "Elite 502 Black",
+  "brand": "Cooler Master",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "E502-KGNN-S00",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/elite-502.html",
+  "specs": {
+   "D": 474,
+   "W": 230,
+   "H": 481,
+   "rx": 8,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 113,
+    "len": 170,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 30,
+    "y": 57.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 440,
+     "y": 28,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       58,
+       178,
+       298
+      ],
+      "140": [
+       28,
+       168,
+       308
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 17,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 146
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 10,
+     "y": 62,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 153.8
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 36,
+   "ft": 18.7,
+   "sh": 363,
+   "sx": 396,
+   "inc": "3 × 120 mm ARGB (front)",
+   "notes": [
+    "GPU up to 360 mm with a radiator at the front.",
+    "PSU up to 170 mm, or 210 mm with the drive cage taken out.",
+    "E-ATX boards up to 305 × 277 mm fit, but may cover cable holes. Takes back-connect motherboards."
+   ],
+   "src": [
+    "Cooler Master",
+    "https://www.coolermaster.com/en-global/products/elite-502.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1f2023"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-cooler-master-elite-502-white",
+  "name": "Elite 502 White",
+  "brand": "Cooler Master",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "E502-WGNN-S00",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/elite-502.html",
+  "specs": {
+   "D": 474,
+   "W": 230,
+   "H": 481,
+   "rx": 8,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 113,
+    "len": 170,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 30,
+    "y": 57.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 440,
+     "y": 28,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       58,
+       178,
+       298
+      ],
+      "140": [
+       28,
+       168,
+       308
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 17,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 146
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 10,
+     "y": 62,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 153.8
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 36,
+   "ft": 18.7,
+   "sh": 363,
+   "sx": 396,
+   "inc": "3 × 120 mm ARGB (front)",
+   "notes": [
+    "GPU up to 360 mm with a radiator at the front.",
+    "PSU up to 170 mm, or 210 mm with the drive cage taken out.",
+    "E-ATX boards up to 305 × 277 mm fit, but may cover cable holes. Takes back-connect motherboards."
+   ],
+   "src": [
+    "Cooler Master",
+    "https://www.coolermaster.com/en-global/products/elite-502.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#dfe5e9"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-170-tg-argb",
+  "name": "View 170 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "mATX tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z4-00M1WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf",
+  "specs": {
+   "D": 377.5,
+   "W": 212,
+   "H": 438,
+   "rx": 14.2,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 105.5,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.6,
+    "y": 74
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 48,
+     "y": 8,
+     "w": 284,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       60,
+       180
+      ],
+      "140": [
+       40,
+       180
+      ]
+     },
+     "cz": 113
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 251,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "cz": 14,
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 69.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.9
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.3,
+   "ft": 17.4,
+   "sh": 318.5,
+   "sx": 370,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "mATX and Mini-ITX boards up to 244 mm wide.",
+    "PSU up to 180 mm long.",
+    "The PSU cover also has room for 2 × 120 mm fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1d1e21"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-170-tg-argb-snow",
+  "name": "View 170 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "mATX tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z4-00M6WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf",
+  "specs": {
+   "D": 377.5,
+   "W": 212,
+   "H": 438,
+   "rx": 14.2,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 105.5,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.6,
+    "y": 74
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 48,
+     "y": 8,
+     "w": 284,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       60,
+       180
+      ],
+      "140": [
+       40,
+       180
+      ]
+     },
+     "cz": 113
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 251,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "cz": 14,
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 69.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.9
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.3,
+   "ft": 17.4,
+   "sh": 318.5,
+   "sx": 370,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "mATX and Mini-ITX boards up to 244 mm wide.",
+    "PSU up to 180 mm long.",
+    "The PSU cover also has room for 2 × 120 mm fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e6e6ea"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-170-tg-argb-bubble-pink",
+  "name": "View 170 TG ARGB Bubble Pink",
+  "brand": "Thermaltake",
+  "type": "mATX tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z4-00MAWN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf",
+  "specs": {
+   "D": 377.5,
+   "W": 212,
+   "H": 438,
+   "rx": 14.2,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 105.5,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.6,
+    "y": 74
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 48,
+     "y": 8,
+     "w": 284,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       60,
+       180
+      ],
+      "140": [
+       40,
+       180
+      ]
+     },
+     "cz": 113
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 251,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "cz": 14,
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 69.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.9
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.3,
+   "ft": 17.4,
+   "sh": 318.5,
+   "sx": 370,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "mATX and Mini-ITX boards up to 244 mm wide.",
+    "PSU up to 180 mm long.",
+    "The PSU cover also has room for 2 × 120 mm fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Bubble Pink",
+      "#eeb9c8"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-200-plus-tg-argb",
+  "name": "View 200 Plus TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X3-00M1WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/view-200-plus-tg-argb-mid-tower-chassis",
+  "specs": {
+   "D": 395.3,
+   "W": 210,
+   "H": 460,
+   "rx": 10,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 330,
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 101.5,
+    "len": 190,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 13,
+    "y": 44
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 329,
+     "y": 47.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       47.5,
+       170,
+       292.5
+      ],
+      "140": [
+       66,
+       206
+      ]
+     },
+     "cz": 104.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 50,
+     "y": 7,
+     "w": 284,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       56,
+       178
+      ],
+      "140": [
+       50,
+       192
+      ]
+     },
+     "cz": 105
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 13,
+     "y": 45.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 137.6
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 23.3,
+   "ft": 13.1,
+   "sh": 349.3,
+   "sx": 314,
+   "inc": "3 × 120 mm ARGB (front) and 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "GPU up to 300 mm with a radiator at the front.",
+    "PSU up to 190 mm long."
+   ],
+   "src": [
+    "Thermaltake",
+    "https://thermaltake.com.au/products/view-200-plus-tg-argb-mid-tower-chassis"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-200-plus-tg-argb-snow",
+  "name": "View 200 Plus TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X3-00M6WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/view-200-plus-tg-argb-mid-tower-chassis",
+  "specs": {
+   "D": 395.3,
+   "W": 210,
+   "H": 460,
+   "rx": 10,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 330,
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 101.5,
+    "len": 190,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 13,
+    "y": 44
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 329,
+     "y": 47.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       47.5,
+       170,
+       292.5
+      ],
+      "140": [
+       66,
+       206
+      ]
+     },
+     "cz": 104.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 50,
+     "y": 7,
+     "w": 284,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       56,
+       178
+      ],
+      "140": [
+       50,
+       192
+      ]
+     },
+     "cz": 105
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 13,
+     "y": 45.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 137.6
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 23.3,
+   "ft": 13.1,
+   "sh": 349.3,
+   "sx": 314,
+   "inc": "3 × 120 mm ARGB (front) and 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "GPU up to 300 mm with a radiator at the front.",
+    "PSU up to 190 mm long."
+   ],
+   "src": [
+    "Thermaltake",
+    "https://thermaltake.com.au/products/view-200-plus-tg-argb-mid-tower-chassis"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e8e8eb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-gigabyte-c102-glass",
+  "name": "C102 GLASS Black",
+  "brand": "Gigabyte",
+  "type": "mATX tower",
+  "samplePriceCents": null,
+  "mpn": "GB-C102G",
+  "makerUrl": "https://www.gigabyte.com/PC-Case/GB-C102G-GLOBAL",
+  "specs": {
+   "D": 450,
+   "W": 210,
+   "H": 450,
+   "rx": 2,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 113.7,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 4.4,
+    "y": 64.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 390,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       27,
+       147,
+       267
+      ],
+      "140": [
+       67,
+       207
+      ]
+     },
+     "cz": 110
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 11,
+     "y": 8,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 110
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 281.4,
+     "y": 59.6,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       59.6,
+       187.6
+      ]
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 68,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 139
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     120,
+     ""
+    ],
+    [
+     "rear",
+     1,
+     120,
+     ""
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.5,
+   "ft": 16,
+   "sh": 333,
+   "sx": 375,
+   "inc": "1 × 120 mm (front) and 1 × 120 mm (rear)",
+   "notes": [
+    "mATX and Mini-ITX boards only.",
+    "PSU up to 200 mm long."
+   ],
+   "src": [
+    "Gigabyte",
+    "https://www.gigabyte.com/PC-Case/GB-C102G-GLOBAL/sp"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1e1f22"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-gigabyte-c102-glass-white",
+  "name": "C102 GLASS ICE White",
+  "brand": "Gigabyte",
+  "type": "mATX tower",
+  "samplePriceCents": null,
+  "mpn": "GB-C102GI",
+  "makerUrl": "https://www.gigabyte.com/PC-Case/GB-C102GI-GLOBAL",
+  "specs": {
+   "D": 450,
+   "W": 210,
+   "H": 450,
+   "rx": 2,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 113.7,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 4.4,
+    "y": 64.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 390,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       27,
+       147,
+       267
+      ],
+      "140": [
+       67,
+       207
+      ]
+     },
+     "cz": 110
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 11,
+     "y": 8,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 110
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 281.4,
+     "y": 59.6,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       59.6,
+       187.6
+      ]
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 68,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 139
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     120,
+     ""
+    ],
+    [
+     "rear",
+     1,
+     120,
+     ""
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.5,
+   "ft": 16,
+   "sh": 333,
+   "sx": 375,
+   "inc": "1 × 120 mm (front) and 1 × 120 mm (rear)",
+   "notes": [
+    "mATX and Mini-ITX boards only.",
+    "PSU up to 200 mm long."
+   ],
+   "src": [
+    "Gigabyte",
+    "https://www.gigabyte.com/PC-Case/GB-C102GI-GLOBAL/sp"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9ebeb"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
    }
   }
  }

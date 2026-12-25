@@ -41,8 +41,8 @@ interface Tower {
   roof: { at: number[]; z: number; size: number };
   /** The motherboard tray's face, from the front. */
   tray: number;
-  /** The bracket of the card's slots: its left and right edge, its height, and how far from the front it starts. */
-  bracket: { x: Pt; y: number; from: number; first?: number; hood?: number };
+  /** The bracket of the card's slots: its left and right edge, its height, and how far from the front it starts; and how much further down its plate goes. */
+  bracket: { x: Pt; y: number; from: number; first?: number; hood?: number; end?: number };
   /** The cover over the power supply: its height, the ridge's ends, the grille's edges, and the longest card it leaves room for. */
   cover: { y: number; ridge: Pt; grille: Pt; card: number; left?: Pt };
   /** The plate for drives behind the motherboard. */
@@ -414,7 +414,7 @@ const insides = (t: Tower, sk: TowerSkin): Draw => (k, _L, o) => {
   // Beside it, a flat piece that lifts out for a card longer than the space above it.
   if (c.left) k.plate('top', box(ra, c.left[0] - 1, t.posts[0][0], t.tray - 1), -c.y - 1.4, -c.y, m.inner);
   else if (!o.card || o.card <= c.card) {
-    k.plate('top', box(ra, ga - 1, t.posts[0][0], t.tray - 1), -c.y - 1.4, -c.y, m.inner, [{ r: box(ra + 24, ra + 32, t.posts[0][0] - 1, t.posts[0][0] + 8), rad: 1 }], 2);
+    k.plate('top', box(ra, ga - 1, t.posts[0][0], t.tray - 1), -c.y - 1.4, -c.y, m.inner, [{ r: box(ra + 24, ra + 32, t.posts[0][0] + 0.8, t.posts[0][0] + 8), rad: 1 }], 2);
     k.box('front', [ra + 24, c.y - 5, ra + 32, c.y], -t.posts[0][0] - 1.2, -t.posts[0][0], m.inner);
   }
   // The tray's flange over the grille.
@@ -465,7 +465,7 @@ const tower = (t: Tower, slots: number, outline: Pt[], sk: TowerSkin): CaseStyle
     covers: { k: 'slot', p: 9, q: 22, open: 0.4 },
     coverMat: 'inner',
     mat: 'inner',
-    outline: [[t.D - t.tray, t.W - t.bracket.x[1]], [t.D - t.bracket.from, t.W - t.bracket.x[1]], [t.D - t.bracket.from, t.W - t.bracket.x[0]], [t.D - t.tray, t.W - t.bracket.x[0]]],
+    outline: [[t.D - t.tray, t.W - t.bracket.x[1]], [t.D - t.bracket.from + 3, t.W - t.bracket.x[1]], [t.D - t.bracket.from + 3, t.W - t.bracket.x[0] + (t.bracket.end ?? 0)], [t.D - t.tray, t.W - t.bracket.x[0] + (t.bracket.end ?? 0)]],
   },
   front: lowFront(t, sk),
   top: roof(t, sk),
@@ -482,6 +482,7 @@ const LIGHT = '#e9eaed';
 export const snow: TowerSkin = { inner: LIGHT, trim: LIGHT, frame: 1, band: 'shell', logo: '#17181b', rubber: 'white' };
 const mint: TowerSkin = { inner: '#c23440', trim: LIGHT, frame: 1, band: 'shell', logo: '#e6e7ea', rubber: 'white' };
 const caramel: TowerSkin = { inner: '#a2553c', frame: 1, band: 'shell', logo: '#17181b' };
+const sand: TowerSkin = { inner: '#b5553d', frame: 1, band: PRINT, logo: '#17181b' };
 /** The black case, with the colours that differ inside as its versions. */
 const family = (t: Tower, slots: number, outline: Pt[], versions: Record<string, TowerSkin>): CaseStyle => ({
   ...tower(t, slots, outline, dark),
@@ -493,6 +494,9 @@ export const TOWER_300 = family(T300, 4, [[18, 50], [326, 50], [326, 397], [18, 
   'Hydrangea Blue': { ...snow, rubber: 'black' },
   'Bubble Pink': { inner: '#9cc4ea', frame: 1, hood: 1, band: PRINT, logo: '#e6e7ea', button: '#17181b' },
   'Matcha Plum': { inner: '#e77fb1', frame: 1, band: 'shell', logo: '#17181b' },
+  'Gravel Sand': sand,
+  Limestone: { inner: LIGHT, frame: 1, band: LIGHT, logo: '#17181b' },
+  'Peach Fuzz': { inner: '#9fb8ee', trim: '#d6d3d2', frame: 1, band: LIGHT, logo: '#e6e7ea' },
 });
 
 export const TOWER_300_TRAY: TrayDetails = {
@@ -550,6 +554,11 @@ export const TOWER_600 = family(T600, 7, [[18, 50], [402, 50], [402, 400], [18, 
   'Mint Strawberry': mint,
   'Butter Caramel': caramel,
   'Light-Year Green': { ...snow, band: '#e9eaed' },
+  'Transformative Teal': { inner: '#b5e6df', frame: 1, band: 'shell', logo: '#17181b' },
+  'Mocha Mousse': { ...snow, band: LIGHT },
+  'Bubble Pink': { inner: '#84c0d8', frame: 1, band: PRINT, logo: '#e6e7ea' },
+  'Gravel Sand': sand,
+  Bumblebee: { ...dark, frame: 1 },
 });
 
 export const TOWER_600_TRAY: TrayDetails = {
@@ -586,7 +595,7 @@ const T250: Tower = {
   psu: [67, 384, 216, 470],
   roof: { at: [90, 210], z: 140.5, size: 120 },
   tray: 235,
-  bracket: { x: [25, 80], y: 111, from: 118, first: 8 },
+  bracket: { x: [25, 80], y: 111, from: 118, first: 8, end: 11 },
   cover: { y: 359.5, ridge: [55, 246], grille: [85, 234], card: 245 },
   drives: [73, 122, 218, 268],
   posts: [[57, 68], [228, 236]],
@@ -608,7 +617,7 @@ export const TOWER_250_TRAY: TrayDetails = {
     { r: turn(300, [243, 151, 263.5, 199.5]), rad: 3 },
     { r: turn(300, [243, 239, 263.5, 284.5]), rad: 3 },
     { r: turn(300, [73, 298.5, 225, 344]), rad: 10, rim: 7, slit: 'grid', white: 1 },
-    { r: turn(300, [19, 124, 33, 390]), rad: 2 },
+    { r: turn(300, [19, 124, 33, 358.5]), rad: 2 },
   ],
   cuts: [{ r: turn(300, [79, 72, 113, 88]), rad: 4 }],
   tiesU: ([[72, 209], [72, 260], [229, 209], [229, 260]] as Pt[]).map((p) => [...pt(300, p), 16] as [number, number, number]),

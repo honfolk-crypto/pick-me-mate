@@ -210,6 +210,6 @@ const style = (wood: boolean, inner: string, ink?: string): CaseStyle => ({
 const DARK = '#2c2d31';
 export const VIEW_380_XL: CaseStyle = {
   ...style(false, 'shell'),
-  versions: { Snow: style(false, 'shell', '#17181b'), 'Gravel Sand': style(false, '#b8522f', '#17181b'), 'Future Dusk': style(false, DARK) },
+  versions: { Snow: style(false, 'shell', '#17181b'), 'Gravel Sand': style(false, '#b8522f', '#17181b'), 'Future Dusk': style(false, DARK), Bumblebee: style(false, DARK, '#17181b'), 'Flaming Orange': style(false, '#e9eaed') },
 };
-export const VIEW_380_XL_WS: CaseStyle = { ...style(true, 'shell'), versions: { Snow: style(true, 'shell', '#17181b') } };
+export const VIEW_380_XL_WS: CaseStyle = { ...style(true, 'shell'), versions: { Snow: style(true, 'shell', '#17181b'), 'Matcha Green': style(true, DARK, '#17181b') } };

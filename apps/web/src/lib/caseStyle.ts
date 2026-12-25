@@ -43,6 +43,8 @@ export interface CaseStyle {
   cut?: [number, number];
   /** Where the tray ends, when it stops short of the front. */
   trayEnd?: number;
+  /** 1 where the tray goes on to there behind the side fans too, with openings of its own for them. */
+  trayPast?: 1;
   tray: TraySpec;
   shroud?: ShroudSpec;
   /**

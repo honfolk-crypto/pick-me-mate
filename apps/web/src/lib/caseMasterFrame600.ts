@@ -213,13 +213,13 @@ function look(mesh: boolean): CaseStyle {
       line(k, 'top', [[x, 192], [x, 232]], -SUNK, 0.5, false);
       line(k, 'top', [[x, 30], [x, 70]], -SUNK, 0.5, false);
       // The rails under the roof and the arms that hold the fans.
+      for (const q of k.rails) if (q.zone === 'top') q.cut = 1;
       for (const s of [0, 1]) {
         const z = (n: number) => (s ? W - n : n);
         const flat = ([a, b, c, d]: Rect): Rect => (s ? [a, W - d, c, W - b] : [a, b, c, d]);
         k.plate('top', flat([36, 24, 494, 38]), -36.8, -35.6, m.inner, every(50, 480, (n) => [n, z(31)]));
         for (const c of [92, 198, 318, 424]) k.plate('top', flat([c - 17, 38, c + 17, 90]), -36.8, -35.6, m.inner, [-9, 9].flatMap((e) => [[46, 62], [67, 85]].map(([a, b]): Hole => slit(flat([c + e - 2.2, a!, c + e + 2.2, b!])))), 3);
       }
-      for (const q of k.rails) if (q.zone === 'top') q.cut = 1;
     },
     bottom(k) {
       const { W, D, m } = k;

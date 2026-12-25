@@ -103,6 +103,23 @@ function trimmed([a, b, c, d]: Rect, past: (p: [number, number]) => number): Rec
   });
 }
 
+/** Slots along one rail, those that touch made into one: two sizes of fan can share a rail. */
+export function joined<T extends { r: Rect; rad: number }>(slots: T[]): T[] {
+  const out: T[] = [];
+  for (const s of slots) {
+    let one = s;
+    for (let i = out.length - 1; i >= 0; i--) {
+      const [a, b] = [one.r, out[i]!.r];
+      if (a[0] > b[2] + 1 || b[0] > a[2] + 1 || a[1] > b[3] + 1 || b[1] > a[3] + 1) continue;
+      one = { ...one, r: [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] };
+      out.splice(i, 1);
+      i = out.length;
+    }
+    out.push(one);
+  }
+  return out;
+}
+
 /** Steel rails for the slots no plate of the case has, one along each side of the row. */
 export function drawRails(k: CaseKit, slots: RailSlot[], lim: { x: [number, number]; y: [number, number]; z: [number, number] }, cut?: [number, number]) {
   const { D, H, W } = k.built;
@@ -146,6 +163,18 @@ export function drawRails(k: CaseKit, slots: RailSlot[], lim: { x: [number, numb
       const [e, n] = [D - cut[0], cut[1]];
       return ((d - cut[0]) * n - w * e) / Math.hypot(e, n) + 14;
     }) : r;
-    k.plate(mx, shape, 0.07, 0.93, k.m.inner, holes, 2);
+    // Past the cut corner the rail ends sooner, and its slots with it.
+    const poly = typeof shape[0] === 'number' ? null : (shape as [number, number][]);
+    const on = (u: number, v: number) => !poly || poly.every(([x, y], i) => {
+      const [p, q] = poly[(i + 1) % poly.length]!;
+      return ((p - x) * (v - y) - (q - y) * (u - x)) / Math.hypot(p - x, q - y) > 1.5;
+    });
+    const ends = joined(holes).flatMap((h) => {
+      let [a, b, c, d] = h.r;
+      while (c - a > SLOT_W && !(on(a, b) && on(a, d))) a += 1;
+      while (c - a > SLOT_W && !(on(c, b) && on(c, d))) c -= 1;
+      return c - a > SLOT_W ? [{ ...h, r: [a, b, c, d] as Rect }] : [];
+    });
+    k.plate(mx, shape, 0.07, 0.93, k.m.inner, ends, 2);
   }
 }

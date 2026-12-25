@@ -68,6 +68,14 @@ import { FARA_513 } from './caseFara513';
 import { FARA_311 } from './caseFara311';
 import { A5 } from './caseInwinA5';
 import { DLITE } from './caseInwinDlite';
+import { W50 } from './caseInwinW50';
+import { FRAME_4000D, FRAME_4000D_WOOD } from './caseFrame4000d';
+import { A31 } from './caseA31';
+import { A32 } from './caseA32';
+import { ELITE_502 } from './caseElite502';
+import { C102 } from './caseC102';
+import { VIEW_170 } from './caseView170';
+import { VIEW_200 } from './caseView200';
 import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
 import { FLUX_REAR } from './caseFluxRear';
 import { SUGO_16 } from './caseSugo16';
@@ -398,11 +406,11 @@ const lancool207 = (digital: boolean): CaseStyle => ({
   top(k) {
     const { W, m } = k;
     const r: Rect = [14, 9, 408, W - 9];
-    k.plate('top', [0, 0, 419.4, W], -2, 0, m.shell, [{ r, rad: 2 }, { r: [413, W - 147, 420, W - 73], rad: 1 }], 1);
+    k.plate('top', [0, 0, 419.4, W], -2, 0, m.shell, [{ r, rad: 2 }, { r: [413, W - 147, 418.4, W - 73], rad: 1 }], 1);
     k.mesh('top', r, -1, { k: 'hex', p: 3, open: 0.5 });
     // The steel under it: its opening is wider between the shorter slots of the middle row.
     const z = (w: number) => W - w;
-    const wide = [[60, 154], [163, 233], [279, 335]].map(([a, b]): [number, number][] => [[b!, z(124)], [b!, z(144)], [a!, z(144)], [a!, z(124)]]);
+    const wide = [[63, 111], [165, 233], [281, 335]].map(([a, b]): [number, number][] => [[b!, z(124)], [b!, z(144)], [a!, z(144)], [a!, z(124)]]);
     k.plate('top', [2, 6, 428, W - 6], -5, -3.8, m.inner, [
       { pts: [[388, z(36)], [388, z(124)], ...wide.reverse().flat(), [15, z(124)], [15, z(36)]] },
       ...slotRows(W, [28.2, 153.2], [[17, 101], [111, 195], [204, 288], [298, 382]]),
@@ -1989,7 +1997,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       vent: { k: 'square', p: 6.4, open: 0.46 },
       ventPts: [[79, 21], [182, 21], [182, 302], [147, 302], [147, 212], [79, 212]],
       covers: { k: 'square', p: 6.4, open: 0.42 },
-      areas: [{ r: [47, 21, 75, 48], p: { k: 'square', p: 6.4, open: 0.46 }, rad: 0 }, { r: [24, 304, 184, 314], p: { k: 'square', p: 6.4, open: 0.46 }, rad: 0 }],
+      areas: [{ r: [47, 21, 75, 48], p: { k: 'square', p: 6.4, open: 0.46 }, rad: 0 }, { r: [24, 310.5, 184, 316], p: { k: 'square', p: 6.4, open: 0.46 }, rad: 0 }],
       slotW: 106,
       screws: [],
     },
@@ -2200,86 +2208,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       void trayZ;
     },
   },
-  'frame-4000d': {
-    front1: 448,
-    back: {
-      slots: 7,
-      vent: { k: 'y', p: 13, open: 0.3 },
-      ventPts: [[96, 40], [229, 40], [229, 190], [96, 190]],
-      covers: { k: 'y', p: 8, open: 0.3 },
-      screws: [12, 372],
-      screwLen: 9,
-    },
-    feet: { len: 28, wid: 28, h: 26, rear: 0, front: 0, side: 0, frontPair: null, cap: 'shell', rad: 2 },
-    tray: {},
-    shroud: { open: 1, top: [{ r: [36, 78, 256, 205], p: { k: 'y', p: 11, open: 0.3 } }, { r: [30, 42, 119, 68] }, { r: [141, 42, 239, 68] }], side: [], mat: 'inner' },
-    front(k) {
-      const { W, D, H, m } = k;
-      // The frame: four square edges, sloping in to a panel set back 14 mm.
-      for (const g of [0, 1]) {
-        const z = (w: number) => (g ? w : W - w);
-        k.plate('top', [[448, z(0)], [D, z(0)], [D, z(9)], [D - 14, z(27)], [448, z(27)]], -H + 4, 0, m.shell);
-        k.box('front', g ? [W - 26, H - 4, W - 1, H] : [1, H - 4, 26, H], -36, -1, m.rubber);
-      }
-      k.plate('side', [[448, 0], [D, 0], [D, 7], [D - 14, 25], [448, 25]], 27 - W, -27, m.shell);
-      k.box('top', [448, 0, D, W], -4, 0, m.shell);
-      // Large three-armed holes pressed in and out: a second layer behind gives them their depth.
-      const r: Rect = [44, 42, 197, 432];
-      const big = { k: 'y', p: 15.3, open: 0.31, at: [44, 42] } as Pattern;
-      k.plate('front', [27, 25, 212, 446], -16, -14, m.shell, [{ r, rad: 2 }]);
-      k.mesh('front', r, -14.2, big, [], 2);
-      k.mesh('front', r, -18, big, [], 2, m.trim);
-      k.mesh('front', [36, 34, 204, 440], -26, { k: 'square', p: 1.5, open: 0.55 }, [], 0, m.dark);
-      k.text('front', 'CORSAIR', 120, 439, 4.2, -13.8, { spacing: 0.22, weight: 600 });
-      // The ports strip along the bottom.
-      k.box('front', [27, 447, 212, 467], -34, -12, m.trim);
-      k.disc('front', 76, 457, 8.6, -12, -11.4, m.dark);
-      k.disc('front', 76, 457, 7.8, -11.4, -10.6, m.trim);
-      k.ring('front', 76, 457, 6, 0.6, -10.6, m.logo);
-      for (const a of [Math.PI / 2, (Math.PI * 7) / 6, (Math.PI * 11) / 6]) k.disc('front', 76 + Math.cos(a) * 4, 457 - Math.sin(a) * 4, 1, -10.6, -10.3, m.logo);
-      ports(k, 'front', 'u', 457, [['jack', 100], ['usb', 121], ['usb', 146], ['c', 167]], -12);
-      k.plate('front', [6, 6, W - 6, 456], 446.5 - D, 448 - D, m.inner, [{ r: [40, 30, W - 40, 440], rad: 6 }]);
-    },
-    top(k) {
-      const { W, m } = k;
-      const r: Rect = [14, 14, 436, W - 14];
-      k.plate('top', [0, 0, 448, W], -2, 0, m.shell, [{ r, rad: 4 }], 2);
-      k.mesh('top', r, -0.8, { k: 'hex', p: 2.8, open: 0.5 }, [], 4);
-      k.plate('top', [4, 6, 446, W - 6], -5, -3.8, m.inner, [{ r: [30, 90, 420, 204], rad: 6 }]);
-    },
-    bottom(k) {
-      const { W, D, m } = k;
-      const r: Rect = [24, 48, 190, W - 42];
-      k.plate('bottom', [0, 0, D - 36, W], -2, 0, m.shell, [{ r, rad: 3 }]);
-      k.mesh('bottom', r, -1, { k: 'y', p: 11, open: 0.3 });
-      k.plate('bottom', [0, 44, 196, W - 38], 0, 3, m.dark, [{ r: [16, 50, 100, 116], rad: 2 }, { r: [106, 50, 190, 116], rad: 2 }, { r: [16, 122, 100, W - 44], rad: 2 }, { r: [106, 122, 190, W - 44], rad: 2 }], 2);
-      k.mesh('bottom', [16, 50, 190, W - 44], 1.5, { k: 'square', p: 1.6, open: 0.5 }, [], 2, m.dark);
-      frame(k, 'bottom', [220, 50, 300, W - 40], 1.5, 0, 1, m.shell);
-      k.box('back', [96, k.floor, 126, k.floor + 4], 0, 6, m.dark);
-    },
-    sides(k) {
-      const { W, D, m } = k;
-      sideFrame(k, 448, [16, 22, 440, 352]);
-      glassPanel(k, 'side', [0, 1, 447, 359], -4, 0, [12, 24, 6, 6]);
-      k.text('side', 'CORSAIR', 228, 13, 4.2, -0.05, { spacing: 0.22, weight: 600 });
-      // The perforated skirt over the power supply.
-      const v: Rect = [20, 366, 435, 452];
-      k.plate('side', [0, 361, 447, 459], -2, 0, m.shell, [{ r: v, rad: 1 }], 1);
-      k.mesh('side', v, -1, { k: 'y', p: 7, open: 0.3 }, [], 1);
-      const f: Rect = [D - 432, 44, D - 290, 430];
-      k.plate('far', [D - 447, 1, D, 459], -2, 0, m.shell, [{ r: f, rad: 1 }], 1);
-      k.mesh('far', f, -1, { k: 'y', p: 7, open: 0.3 }, [], 1);
-    },
-    inside(k, _L, o) {
-      const { m } = k;
-      // A plain plate beside the board; fans can take its place.
-      if (o.fans('sidepanel')) return;
-      k.plate('tray', [277, 55, 392, 352], 0, 1.6, m.shell, [{ r: [308, 228, 314, 312], rad: 3 }], 2);
-      // The graphics card's support arm in its slot.
-      k.disc('tray', 311, 300, 5, 1.6, 9, m.dark);
-      k.disc('tray', 311, 300, 3, 9, 11, m.metal);
-    },
-  },
+  'frame-4000d': FRAME_4000D,
+  'frame-4000d-wood': FRAME_4000D_WOOD,
 
   '3500x': {
     front1: 452,
@@ -2772,6 +2702,13 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'fara-311': FARA_311,
   'inwin-a5': A5,
   'dlite': DLITE,
+  'w50': W50,
+  'a31': A31,
+  'a32': A32,
+  'elite-502': ELITE_502,
+  'c102': C102,
+  'view-170': VIEW_170,
+  'view-200': VIEW_200,
   'shadow-800': SHADOW_800,
   'shadow-800-dx': SHADOW_800_DX,
   'shadow-800-fx': SHADOW_800_FX,
@@ -3155,7 +3092,7 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   const s = STYLES[look].versions?.[o.colour ?? ''] ?? STYLES[look];
   const k = new CaseKit(size, mats, reg);
   k.rails = rails;
-  const L: CaseLayout = { ...at, trayEnd: Math.min(at.trayEnd, s.trayEnd ?? s.front1 - 2), shroud: at.shroud && { ...at.shroud, x1: Math.min(at.shroud.x1, s.front1 - 2) } };
+  const L: CaseLayout = { ...at, trayEnd: s.trayPast && s.trayEnd ? s.trayEnd : Math.min(at.trayEnd, s.trayEnd ?? s.front1 - 2), shroud: at.shroud && { ...at.shroud, x1: Math.min(at.shroud.x1, s.front1 - 2) } };
   if (s.accent) (mats.accent as THREE.MeshStandardMaterial).color.set(s.accent);
   const shellHsl = (mats.shell as THREE.MeshStandardMaterial).color.getHSL({ h: 0, s: 0, l: 0 });
   if (s.twoTone && shellHsl.s > 0.4) (mats.trim as THREE.MeshStandardMaterial).color.set('#1a1b1f');

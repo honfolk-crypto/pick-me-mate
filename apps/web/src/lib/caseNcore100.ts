@@ -76,7 +76,7 @@ function panel(k: CaseKit, wide: 'side' | 'far', T: number, filter: THREE.Materi
   const u = (j: number) => (rear ? 37 : 104) + (j - 1) * PU;
   const keep = (j: number, r: number): boolean => {
     const [x, y] = [u(j), top + r * PV];
-    if (x > at(8)) return false;
+    if (x > at(R + 8)) return false;
     // The first column starts later and ends sooner.
     if (j < 4 && (r < 3 || r > 108)) return false;
     if (!rear) return true;
@@ -229,7 +229,7 @@ const insides = (T: number): Draw => (k, L) => {
   // The post at the motherboard's side in front.
   k.box('side', [D - 206, 38, D - 192, y(FLOOR)], -7, -5.6, m.inner);
   // The power supply's bracket hangs from the shelf by three screws.
-  k.plate('side', [46, y(42), 171, y(58)], -5.4, -4.2, m.inner, [{ r: [58, y(53), 159, y(59)] }], 1);
+  k.plate('side', [46, y(42), 171, y(58)], -5.4, -4.2, m.inner, [{ r: [58, y(53), 159, y(56.8)] }], 1);
   for (const x of [63, 108, 153]) (k.disc('side', x, y(47), 3, -4.2, -3, m.dark, 2.6), k.disc('side', x, y(47), 1.2, -3, -2.9, m.metal));
   // The power socket under the back, and its lead's plug.
   k.plate('back', [55, y(413), 114, y(433)], -5, 3, m.rubber, [{ r: [70, y(415), 99, y(431)], rad: 3 }], 8);

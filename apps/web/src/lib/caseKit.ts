@@ -23,7 +23,7 @@ export type FaceId = 'front' | 'back' | 'side' | 'far' | 'top' | 'bottom' | 'tra
 export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: number } | { pts: [number, number][] };
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
-  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'level' | 'pill' | 'brick' | 'y' | 'y-up' | 'half' | 'truss';
+  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'level' | 'pill' | 'brick' | 'y' | 'y-up' | 'half' | 'truss' | 'herring';
   /** Spacing across, and down where it differs. */
   p: number;
   q?: number;
@@ -58,7 +58,7 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
   const hit = patternCache.get(key);
   if (hit) return hit;
   const c = document.createElement('canvas');
-  const fine = k === 'truss' || k === 'weave' || k === 'cut' || k === 'y-up';
+  const fine = k === 'truss' || k === 'weave' || k === 'herring' || k === 'cut' || k === 'y-up';
   const w = fine ? 256 : 64;
   const h = Math.max(16, Math.min(fine ? 512 : 256, 2 ** Math.round(Math.log2(w * ratio))));
   c.width = w;
@@ -224,6 +224,17 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
       line(x, 0, x + w, h);
       line(x + w, -h, x - w, h);
       line(x + w, 0, x, h);
+    }
+  } else if (k === 'herring') {
+    // The Elite 502's front: two columns a repeat, each of slanting slots in pairs that lean one way and then the other, with
+    // a dot between pairs. The second column runs a fifth of a repeat lower.
+    g.lineCap = 'round';
+    g.strokeStyle = '#000';
+    g.lineWidth = 0.212 * w;
+    const line = (x: number, y: number, dx: number, dy: number) => (g.beginPath(), g.moveTo((x - dx) * w, (y - dy) * h), g.lineTo((x + dx) * w, (y + dy) * h), g.stroke());
+    for (const [x, down] of [[0.25, 0], [0.75, 0.2]] as const) for (const y of [down - 1, down]) {
+      for (const [t, lean] of [[0, -1], [0.3, 1], [0.5, 1], [0.8, -1], [1, -1], [1.3, 1]] as const) line(x, y + t, 0.123, 0.0488 * lean);
+      for (const [t, side] of [[0.15, 1], [0.65, -1], [1.15, 1]] as const) line(x + side * 0.123, y + t, 0, 0.0001);
     }
   } else if (k === 'weave') {
     // Fractal's slanted slots: a lattice of diamonds, some joined to the next one along either slant. Four across and
@@ -527,8 +538,27 @@ export class CaseKit {
         continue;
       }
       // As long as there is room for; near an edge or another opening shorter, down to a hole for each screw.
-      const fits = [[piece(-s.half, s.half)], [piece(lo - 5, hi + 5)], s.screws.map((q) => piece(q - SLOT_W / 2, q + SLOT_W / 2))].find((c) => c.every((r) => within(o, r, 1.5) && !holes.some((h) => meets(h, r, 1))));
-      if (!fits) continue;
+      const clear = (r: Rect) => within(o, r, 1.5) && !holes.some((h) => meets(h, r, 1));
+      const tries = [[piece(-s.half, s.half)], [piece(lo - 5, hi + 5)], s.screws.map((q) => piece(q - SLOT_W / 2, q + SLOT_W / 2))];
+      const fits = tries.find((c) => c.every((r) => clear(r) && !out.some((h) => meets(h, r, 1))));
+      if (!fits) {
+        // Two sizes of fan can put their screws within a millimetre or two of each other: one slot, long enough for both.
+        const near = tries.find((c) => c.every(clear));
+        if (!near) continue;
+        const all = near.reduce<{ r: Rect; rad: number; line: string }[] | null>((had, r) => {
+          const by = had?.filter((h) => meets(h, r, 1));
+          if (!had || !by) return null;
+          // Not where they only cross: the screw then goes where the slots meet, if it can.
+          if (by.some((h) => Math.abs(flat ? h.r[1] - r[1] : h.r[0] - r[0]) > 2.5 || Math.abs((flat ? h.r[3] - h.r[1] : h.r[2] - h.r[0]) - SLOT_W) > 2.5)) return null;
+          const one = by.reduce<Rect>((q, h) => [Math.min(q[0], h.r[0]), Math.min(q[1], h.r[1]), Math.max(q[2], h.r[2]), Math.max(q[3], h.r[3])], r);
+          const rest = had.filter((h) => !by.includes(h));
+          return clear(one) && !rest.some((h) => meets(h, one, 1)) ? [...rest, { r: one, rad: SLOT_W / 2, line: by[0]?.line ?? s.line }] : null;
+        }, out);
+        if (!all) continue;
+        s.cut = 1;
+        out.splice(0, out.length, ...all);
+        continue;
+      }
       s.cut = 1;
       for (const r of fits) out.push({ r, rad: SLOT_W / 2, line: s.line });
     }
@@ -768,7 +798,13 @@ const within = (o: Rect | [number, number][], r: Rect, g: number) =>
 const meets = (h: Hole, r: Rect, g: number) => {
   if ('r' in h) return h.r[0] < r[2] + g && h.r[2] > r[0] - g && h.r[1] < r[3] + g && h.r[3] > r[1] - g;
   if ('c' in h) return Math.hypot(h.c[0] - Math.min(Math.max(h.c[0], r[0]), r[2]), h.c[1] - Math.min(Math.max(h.c[1], r[1]), r[3])) < h.rad + g;
-  return h.pts.some(([x, y]) => x > r[0] - g && x < r[2] + g && y > r[1] - g && y < r[3] + g) || round(r, g).some(([x, y]) => inPoly(h.pts, x, y));
+  if (h.pts.some(([x, y]) => x > r[0] - g && x < r[2] + g && y > r[1] - g && y < r[3] + g) || round(r, g).some(([x, y]) => inPoly(h.pts, x, y))) return true;
+  // Two slots can cross with every corner of each outside the other.
+  return h.pts.some(([x0, y0], i) => {
+    const [x1, y1] = h.pts[(i + 1) % h.pts.length]!;
+    const at = (v: number, v0: number, v1: number, w0: number, w1: number, lo: number, hi: number) => (v0 - v) * (v1 - v) < 0 && ((w) => w > lo - g && w < hi + g)(w0 + ((v - v0) / (v1 - v0)) * (w1 - w0));
+    return at(r[0], x0, x1, y0, y1, r[1], r[3]) || at(r[2], x0, x1, y0, y1, r[1], r[3]) || at(r[1], y0, y1, x0, x1, r[0], r[2]) || at(r[3], y0, y1, x0, x1, r[0], r[2]);
+  });
 };
 
 /** Swap two corners of every triangle of an unindexed geometry, so it faces the other way. */

@@ -42,6 +42,7 @@ function xtView(matrix: boolean): CaseStyle {
   return {
     front1: 436,
     trayEnd: 433,
+    trayPast: 1,
     back: {
       slots: 7,
       slotW: 104,

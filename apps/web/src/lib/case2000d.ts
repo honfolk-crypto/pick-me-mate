@@ -78,7 +78,7 @@ export const CORSAIR_2000D: CaseStyle = {
     mat: 'inner',
     coverMat: 'inner',
     // The part of the floor round the board's ports and the slots, as the motherboard reads [from the left side, from the front].
-    outline: [[TRAY, 24], [80, 24], [80, 195.6], [154, 195.6], [154, 260.6], [TRAY, 260.6]],
+    outline: [[TRAY, 24], [80, 24], [80, 190.4], [154, 190.4], [154, 260.6], [TRAY, 260.6]],
   },
   tray: {
     // From the plate over the slots up to the cage, notched over the ports' space for cables.

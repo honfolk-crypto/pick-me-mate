@@ -255,5 +255,6 @@ export const VIEW_600: CaseStyle = {
     'Future Dusk': view600('#d9dbde', '#2c2d31'),
     'Butter Caramel': view600('#8f2f22', '#8f2f22'),
     'Mint Strawberry': view600('#c23440', '#c23440'),
+    'Transformative Teal': view600('#d9dbde', '#b5e6df'),
   },
 };

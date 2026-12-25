@@ -61,10 +61,12 @@ function badge(k: CaseKit, f: Face, u: number, v: number, d: number) {
   k.text(f, 'thermaltake', u, v + 11.5, 3.6, d + 0.1, { weight: 600, spacing: 0 });
 }
 
-export const VIEW_380: CaseStyle = {
+const BASE_380: CaseStyle = {
   front1: 442,
   trayEnd: 275,
   back: {
+    mat: 'inner',
+    coverMat: 'inner',
     slots: 7,
     slotW: 92,
     vent: BIG,
@@ -170,9 +172,18 @@ export const VIEW_380: CaseStyle = {
   },
 };
 
+export const VIEW_380: CaseStyle = {
+  ...BASE_380,
+  versions: {
+    'Bubble Pink': { ...BASE_380, inner: '#8fcad9' },
+    'Matcha Green': { ...BASE_380, inner: '#2c2d31' },
+    'Hydrangea Blue': { ...BASE_380, inner: '#e9eaed' },
+  },
+};
+
 /** The wooden version: four walnut slats up the strip beside the glass, and the maker's name on the glass itself. */
 export const VIEW_380_WS: CaseStyle = {
-  ...VIEW_380,
+  ...BASE_380,
   front(k) {
     const { m } = k;
     glassPanel(k, 'front', [0, 0, STRIP - 0.6, FLOOR], -4, 0, [0.4, 26, 18, 26]);

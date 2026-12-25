@@ -152,7 +152,7 @@ export const PANO_130R: CaseStyle = {
     }
     // The steel under it: slots along the fans' screws.
     const slots: Hole[] = [];
-    for (const v of [82.5, 92.5, 197.5, 207.5]) for (let x = 24; x < 410; x += 46) slots.push({ r: [x, v - 2, x + 38, v + 2], rad: 2 });
+    for (const v of [82.5, 92.5, 197.5, 207.5]) for (let x = 24; x < 410; x += 46) slots.push({ r: [x, v - 2, Math.min(x + 38, 420), v + 2], rad: 2 });
     k.plate('top', [BACK + 2, 40, D - 34, W - 6], -13, -11.8, m.inner, [{ r: [24, 100, 420, 190], rad: 3 }, ...slots]);
     for (const q of k.rails) if (q.zone === 'top') q.cut = 1;
   },
@@ -891,7 +891,7 @@ export const PANO_M100R: CaseStyle = {
     for (const z of [34, 207]) thumb(k, 'back', z, 32, 9);
     // The steel under it: three large openings and the slots the fans or a radiator screw to.
     const cuts: Hole[] = [0, 1, 2].map((i): Hole => ({ r: [44 + i * 124, 112, 160 + i * 124, 196], rad: 4 }));
-    for (const v of [92, 101, 205, 214]) for (let u = 30; u < 420; u += 48) cuts.push({ r: [u, v - 1.8, u + 38, v + 1.8], rad: 1.7 });
+    for (const v of [92, 101, 205, 214]) for (let u = 30; u < 420; u += 48) cuts.push({ r: [u, v - 1.8, Math.min(u + 38, 432), v + 1.8], rad: 1.7 });
     k.plate('top', [B4 + 1, 84, EDGE4 - 14, W - 5], -34.6, -33.4, m.inner, cuts, 1);
     for (const q of k.rails) if (q.zone === 'top') q.cut = 1;
   },

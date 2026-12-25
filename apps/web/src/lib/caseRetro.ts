@@ -112,7 +112,7 @@ function retro(s: Retro): CaseStyle {
       k.plate('front', s.odd, -6, -4.9, line, [], 6);
       const f: Rect = [s.odd[0] + 0.7, s.odd[1] + 0.7, s.odd[2] - 0.7, s.odd[3] - 0.7];
       k.plate('front', [f[0], f[1], f[2], s.dots[1] - 1.6], -4.9, -3.2, m.shell, [{ r: [s.key[0] - 0.6, s.key[1] - 0.6, s.key[2] + 0.6, s.key[3] + 0.6], rad: 2 }], 5);
-      k.plate('front', [f[0], s.dots[1] - 1, f[2], f[3]], -4.9, -3.2, m.shell, [{ r: s.dots }], 5);
+      k.plate('front', [f[0], s.dots[1] - 1, f[2], f[3]], -4.9, -3.2, m.shell, [{ r: s.dots, rad: 5 }], 5);
       k.mesh('front', s.dots, -3.4, DOTS);
       k.plate('front', s.tray, -3.2, -3.1, line, [{ r: [s.tray[0] + 0.6, s.tray[1] + 0.6, s.tray[2] - 0.6, s.tray[3] - 0.6] }]);
       k.plate('front', s.key, -4.9, -2.2, m.shell, [], 2);

@@ -85,7 +85,7 @@ export const TUF_GT302: CaseStyle = {
     ],
     covers: { k: 'square', p: 4.9, open: 0.5 },
     slotW: 104,
-    areas: [{ r: [11, 27, 31.5, 385], p: { ...BACK, at: [11, 27] } }],
+    areas: [{ r: [11, 27, 30, 385], p: { ...BACK, at: [11, 27] } }],
     cuts: [94.3, 104.2, 209.5, 219.4].flatMap((z) => [64.5, 169.5].map((y): Hole => ({ r: [z - 2.7, y, z + 2.7, y + 42], rad: 1 }))),
     screws: [],
   },
