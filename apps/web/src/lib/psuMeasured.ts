@@ -2340,7 +2340,7 @@ const rogAura = (w: number): PsuSpec => {
       },
       more: (k, f) => k.lit(`${fan}-eye`, f, [180, 86], (g) => {
         // Behind the holes is a plain dark wall, lit a little round the eye.
-        block(g, '#141619', [0, 0, 180, 86]);
+        block(g, '#070809', [0, 0, 180, 86]);
         const c = g.createLinearGradient(-0.1, 0, 24, 0);
         for (const [o, q] of [[0, '#8a2be8'], [0.3, '#b04cff'], [0.55, '#ff5fd0'], [1, '#ff9adf']] as [number, string][]) c.addColorStop(o, q);
         g.shadowColor = '#c04cff';
