@@ -7,7 +7,7 @@ import io, os, sys, json
 from PIL import Image, ImageOps
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-DIRS = [os.path.join(ROOT, 'apps/web/public/parts', d) for d in ('icecat', 'maker', 'commons')]
+DIRS = [os.path.join(ROOT, 'apps/web/public/parts', d) for d in ('icecat', 'maker')]
 PREVIEW = os.path.join(ROOT, 'tools/pictures/cutout-preview')
 
 def on_white(img):
