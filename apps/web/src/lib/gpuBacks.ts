@@ -9,7 +9,7 @@
 import type { GpuLookId } from './gpuLookList';
 import type { Pt } from './gpuShapes';
 import type { Finish } from './gpuShrouds';
-import { amdArrow, both, dragonMark, hornMark, falcon, ASUS, fox, icon, pnyMark, pulseWord, ROG, steelLegend, tuf, type Draw } from './gpuBadges';
+import { amdArrow, both, diamondS, dragonMark, hornMark, falcon, ASUS, fox, icon, pnyMark, pulseWord, ROG, steelLegend, taichi, tuf, type Draw } from './gpuBadges';
 
 export interface TextOpts {
   /** Turned this many degrees clockwise. */
@@ -131,7 +131,8 @@ const gear = (teeth: number): Draw => (g, ink) => {
 };
 
 const amd = (b: BackPen, x: number, y: number, w: number, col: string) => {
-  // 'AMD' with its arrow over 'RADEON', w wide.
+  // 'AMD' with its arrow over 'RADEON', w wide; Intel cards carry their own name.
+  if (b.family !== 'RADEON') return b.text(b.family, x, y, w, col, { style: '800', stretch: 1.25 });
   b.text('AMD', x - w * 0.17, y - w * 0.13, w * 0.62, col, { style: '900', stretch: 1.15 });
   b.mark(amdArrow, x + w * 0.36, y - w * 0.13, w * 0.23, col);
   b.text('RADEON', x, y + w * 0.14, w, col, { style: '800', stretch: 1.25 });
@@ -532,7 +533,7 @@ export const BACKS: Record<GpuLookId, Back> = {
       amd(b, 1445, 1204, 64, K);
       b.text('PURE', 1445, 1278, 62, K, { style: '900', stretch: 1.1 });
       b.text('SAPPHIRE', 1430, 1266, 30, K, { style: '700' });
-      b.spring(1481, 1154, 1579, 1250, '#54565b');
+      b.spring(1481, 1154, 1579, 1250, '#6e7075');
       // Circuit traces running up to the right, each ending in a dot.
       for (const [x, y, l] of [[1580, 1254, 78], [1592, 1262, 60], [1566, 1282, 96], [1612, 1262, 86], [1600, 1294, 70], [1640, 1252, 44], [1606, 1212, 46]] as const) {
         b.line(G, 0.9, [x, y], [x + l, y - l]);
@@ -723,17 +724,18 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'zotac-solid': {
-    col: '#69676a',
+    col: '#62615c',
     cut: 8,
     box: [41, 50, 626, 250],
     draw(b) {
-      const G = '#b08e68';
+      const G = '#b8a57c';
       b.mark(hornLines, 126, 143, 92, G);
       b.text(b.family, 332, 143, 148, '#a5a3a6', { rot: -45, style: '700' });
       b.poly(G, [402, 62], [467, 62], [424, 108], [412, 108], [431, 82], [388, 82]);
       b.poly(G, [340, 173], [351, 173], [331, 199], [374, 199], [351, 221], [292, 221]);
       b.text('ZOTAC GAMING', 618, 148, 58, G, { rot: -90, style: '900', stretch: 0.8 });
-      b.screws(four(184, 77, 265, 203));
+      b.screws(four(184, 77, 265, 203), '#1d1d1c');
+      for (const [x, y, d] of [[171, 58, 1], [171, 222, -1]] as const) b.line(G, 3, [x - 4, y - d * 5], [x + 4, y + d * 5]);
       for (const q of hatch([[398, 110], [414, 106], [505, 196], [505, 232], [395, 232], [344, 172]], 45, 5, 6.5)) for (const r of hatch(q, -45, 32, 5)) b.slot(...r);
       b.window([453, 66], [582, 66], [591, 76], [519, 140]);
       b.window([436, 82], [507, 149], [476, 177], [436, 138]);
@@ -779,28 +781,62 @@ export const BACKS: Record<GpuLookId, Back> = {
   'xfx-mercury': { col: '#303135', box: [36, 37, 625, 247], draw: (b) => xfxLong(b, true) },
 
   'asrock-steel-legend': {
-    col: '#dfe2e8',
-    box: [677, 25, 1255, 257],
+    col: '#e3e5ea',
+    box: [0, 0, 1208, 524],
     pale: 1,
     draw(b) {
-      const G = '#bcc2cc';
-      const D = '#757b85';
-      b.poly(G, [684, 80], [780, 80], [812, 112], [812, 150], [790, 176], [700, 176], [684, 160]);
-      b.poly(G, [925, 90], [960, 50], [1030, 50], [1072, 92], [1072, 150], [1030, 192], [960, 192], [925, 150]);
-      b.poly(D, [680, 40], [740, 40], [752, 52], [680, 52]);
-      b.poly(D, [920, 32], [1050, 32], [1062, 44], [932, 44]);
-      b.poly(G, [780, 206], [940, 206], [960, 186], [1000, 214], [780, 214]);
-      amd(b, 752, 122, 78, '#7f858f');
-      b.spring(800, 33, 921, 155, '#4b4a4d');
-      b.mark(steelLegend, 995, 121, 76, D);
-      for (const s of [-1, 1]) for (const d of [44, 58]) b.line(D, 5, [995 + s * d, 106], [995 + s * (d + 12), 121], [995 + s * d, 136]);
-      for (const q of hatch([[822, 178], [890, 178], [874, 202], [806, 202]], 123, 9, 5)) b.poly(D, ...q);
-      b.window([1079, 62], [1090, 52], [1225, 52], [1225, 68], [1160, 68], [1118, 120], [1079, 120]);
-      b.window([1079, 134], [1160, 134], [1112, 188], [1090, 188], [1079, 176]);
-      b.window([1186, 96], [1204, 80], [1243, 80], [1243, 186], [1128, 186], [1176, 134], [1186, 134]);
-      for (const q of hatch([[1108, 235], [1150, 235], [1142, 249], [1100, 249]], 120, 8, 5)) b.poly('#33363b', ...q);
-      b.text('ASRock', 1180, 243, 56, D, { style: 'italic 900', stretch: 1.2 });
-      b.slot([704, 226], [944, 226], [936, 238], [714, 238]);
+      const G = '#c6cad1';
+      const D = '#7b7f8a';
+      const bars = (p: Pt[], deg: number, w: number, gap: number, col = G) => {
+        for (const q of hatch(p, deg, w, gap)) b.poly(col, ...q);
+      };
+      // The panel with AMD's name, its stripes above and below.
+      bars([[16, 68], [205, 68], [245, 108], [262, 142], [16, 142]], 124, 56, 40);
+      bars([[22, 304], [262, 304], [232, 340], [200, 377], [48, 377], [22, 350]], 56, 56, 40);
+      b.line(D, 3, [16, 78], [26, 66], [205, 66], [262, 118]);
+      b.line(D, 3, [16, 78], [24, 350], [52, 379], [205, 379], [285, 306], [470, 306]);
+      amd(b, 144, 222, 164, D);
+      // The octagon round the badge.
+      const oct: Pt[] = [[570, 84], [728, 84], [828, 176], [828, 268], [728, 350], [566, 350], [462, 262], [462, 176]];
+      bars(oct.map(([x, y]): Pt => [Math.min(x, 648), y]), 133, 46, 26);
+      bars(oct.map(([x, y]): Pt => [Math.max(x, 652), y]), 47, 46, 26);
+      b.poly('#d3d6dc', [650, 100], [768, 218], [650, 336], [532, 218]);
+      b.mark(diamondS, 652, 218, 146, D);
+      for (const s of [-1, 1]) for (const [d, k] of [[78, 30], [116, 20]] as const) b.poly(D, [652 + s * d, 218 - k], [652 + s * (d + 14), 218 - k], [652 + s * (d + 14 + k), 218], [652 + s * (d + 14), 218 + k], [652 + s * d, 218 + k], [652 + s * (d + k), 218]);
+      // Bands and lines along the top.
+      b.poly(G, [100, 8], [238, 8], [250, 34], [128, 34]);
+      b.poly(G, [560, 36], [780, 36], [800, 14], [980, 14], [962, 34], [812, 34], [795, 48], [545, 48]);
+      b.line(D, 3, [540, 62], [630, 62]);
+      b.line(D, 6, [640, 74], [795, 74]);
+      b.line(D, 3, [446, 130], [520, 58], [545, 44], [770, 44], [800, 30], [985, 30], [1000, 38], [1190, 38], [1196, 130]);
+      bars([[808, 52], [858, 52], [838, 80], [808, 80]], 125, 6, 5, D);
+      // And along the bottom.
+      b.poly(D, [288, 306], [460, 306], [474, 321], [272, 321]);
+      b.poly(G, [285, 336], [480, 336], [498, 352], [498, 386], [480, 400], [262, 400], [262, 360]);
+      bars([[300, 357], [352, 357], [318, 407], [266, 407]], 124, 11, 7, D);
+      bars([[362, 357], [420, 357], [386, 407], [328, 407]], 124, 11, 7, '#eceef1');
+      b.line(D, 3, [112, 380], [140, 410], [250, 410], [262, 398]);
+      b.line(D, 3, [448, 306], [486, 330], [545, 390], [905, 390], [962, 384], [1090, 262], [1090, 178], [1112, 138]);
+      b.line(D, 6, [600, 371], [715, 371]);
+      b.line(D, 6, [728, 358], [808, 358], [826, 376], [890, 376]);
+      bars([[810, 352], [832, 352], [862, 382], [834, 382]], 55, 6, 5, D);
+      b.line(D, 3, [985, 388], [1170, 388], [1200, 350], [1200, 160]);
+      b.line(D, 4, [836, 464], [960, 464]);
+      b.poly('#8b8f99', ...rr(594, 418, 666, 442, 4));
+      b.text('ARGB HEADER', 630, 430, 62, '#eceef1', { style: '800' });
+      b.text('LED OFF ON', 630, 405, 58, D, { style: '700' });
+      b.spring(240, 20, 496, 300, '#3a3034');
+      b.window([856, 60], [1130, 60], [1130, 98], [1020, 98], [925, 198], [856, 198], [831, 172], [831, 86]);
+      b.window([1035, 121], [1074, 121], [1035, 168], [1035, 262], [925, 370], [856, 370], [831, 345], [831, 235], [925, 235]);
+      b.window([1125, 121], [1174, 121], [1174, 335], [1140, 370], [1000, 370], [1077, 275], [1077, 172]);
+      for (const x of [878, 912, 946]) b.slot([x, 479], [x + 16, 479], [x + 36, 507], [x + 20, 507]);
+      b.text('ASRock', 1043, 492, 112, D, { style: 'italic 900', stretch: 1.2 });
+      // The strip that folds over the edge: a dark gap above it and long openings along it.
+      b.slot([120, 452], [548, 452], [530, 464], [204, 464], [192, 458], [130, 458]);
+      b.slot([70, 482], [172, 482], [184, 496], [84, 496]);
+      b.slot([196, 482], [378, 482], [368, 496], [208, 496]);
+      b.slot([392, 482], [538, 482], [526, 496], [382, 496]);
+      b.screws([[99, 25], [800, 65], [1180, 92], [115, 427], [802, 316], [1180, 440], [178, 468], [568, 470]]);
     },
   },
 
@@ -826,18 +862,18 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'asrock-taichi': {
-    col: '#2d2d30',
+    col: '#1b1c1f',
     box: [37, 326, 621, 548],
     draw(b) {
       const G = '#c79a55';
-      const S = '#57585d';
+      const S = '#2c2d31';
       b.poly(S, [37, 372], [80, 372], [150, 440], [250, 440], [262, 452], [140, 452], [70, 384], [37, 384]);
       b.poly(S, [621, 340], [621, 400], [470, 548], [432, 548]);
       for (const [x, y, r, n] of [[79, 384, 40, 12], [268, 365, 42, 12], [321, 416, 96, 26], [200, 487, 66, 18], [396, 412, 30, 10]] as const) b.mark(gear(n), x, y, r, G);
       amd(b, 90, 438, 92, G);
       b.text('TAICHI', 362, 341, 64, G, { style: '700', stretch: 1.3 });
       b.line(G, 1.8, [486, 330], [402, 410], [390, 428], [346, 428], [226, 545], [88, 545]);
-      b.spring(143, 332, 252, 440, '#a9a39c');
+      b.spring(143, 332, 252, 440, '#37322e');
       b.window([420, 347], [470, 347], [415, 402]);
       b.window([490, 347], [512, 347], [415, 452], [415, 420]);
       b.window([532, 347], [578, 347], [588, 358], [588, 368], [444, 526], [420, 512], [420, 470]);
@@ -896,7 +932,6 @@ export interface EdgePrint {
   /** A see-through plate standing over the fins, this many times the name's width, narrower along its top. */
   plate?: number;
   /** Dark letters on a lit panel (Steel Legend). */
-  glow?: 1;
 }
 
 const B7 = '700';
@@ -969,12 +1004,12 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'sapphire-nitro-79': NITRO_BAR,
   'gb-windforce': [{ s: 'GIGABYTE', x: 0.17, w: 0.26, style: '800' }, fam(0.8, 0.32)],
   'gb-eagle': [{ s: 'GIGABYTE', x: 0.17, w: 0.25, style: '800' }, fam(0.8, 0.31)],
-  'gb-gaming': [fam(0.19, 0.3), { s: 'GIGABYTE', x: 0.81, w: 0.27, style: '800', lit: 1 }],
+  'gb-gaming': [fam(0.29, 0.16, { v: 0.2, ink: '#c9cbcd', stretch: 1.3 }), { s: 'GIGABYTE', x: 0.74, w: 0.11, v: 0.15, tall: 0.2, style: '800', ink: '#eceef0' }],
   aorus: [fam(0.22, 0.25, { v: 0.29 }), { s: 'AORUS', x: 0.68, w: 0.16, v: 0.28, style: IT, stretch: 1.3, ink: '#84878d' }],
   'aorus-elite': [{ s: 'RADEON', x: 0.15, w: 0.19, v: 0.24, tall: 0.24, style: '700', stretch: 1.25 }, { s: 'AORUS', x: 0.87, w: 0.16, v: 0.25, tall: 0.28, style: IT, stretch: 1.25, ink: '#77797e' }],
-  'zotac-solid': [fam(0.23, 0.3, { ink: '#26241f', strip: '#b59c7d' }), { d: dashes(3, 0.8), x: 0.45, w: 0.05, ink: '#26272a' }, { s: 'ZOTAC GAMING', x: 0.62, w: 0.2, style: '900', stretch: 0.85, lit: 1 }, { d: hornMark, x: 0.86, w: 0.06, v: 0.4 }],
+  'zotac-solid': [fam(0.24, 0.31, { ink: '#f4f2ec', strip: '#a8966f' }), { d: dashes(5, 0.9), x: 0.5, w: 0.07, ink: '#2b2b29' }, { s: 'ZOTAC GAMING', x: 0.7, w: 0.15, style: '900', stretch: 0.85, lit: 1 }, { d: hornMark, x: 0.88, w: 0.06, v: 0.38, lit: 1 }],
   'zotac-twin': [fam(0.24, 0.36), { d: dashes(3, 0.8), x: 0.46, w: 0.055, ink: '#1b1c1e' }, { s: 'ZOTAC GAMING', x: 0.62, w: 0.22, style: '900', stretch: 0.85, ink: '#8d9096' }, { d: hornMark, x: 0.87, w: 0.075, v: 0.4, ink: '#8d9096' }],
-  'zotac-amp': [fam(0.24, 0.34, { ink: '#26241f', strip: '#b99470' }), { d: dashes(3, 0.8), x: 0.46, w: 0.055, ink: '#1b1c1e' }, { s: 'ZOTAC GAMING', x: 0.63, w: 0.22, style: '900', stretch: 0.85, lit: 1 }, { d: hornMark, x: 0.87, w: 0.075, v: 0.4, ink: '#8d9096' }],
+  'zotac-amp': [fam(0.24, 0.34, { ink: '#f4f2ec', strip: '#b99470' }), { d: dashes(3, 0.8), x: 0.46, w: 0.055, ink: '#1b1c1e' }, { s: 'ZOTAC GAMING', x: 0.63, w: 0.22, style: '900', stretch: 0.85, lit: 1 }, { d: hornMark, x: 0.87, w: 0.075, v: 0.4, ink: '#8d9096' }],
   pny: [{ d: pnyMark, x: 0.38, w: 0.17 }, { s: '{family} {chip}', x: 0.73, w: 0.45, style: B7 }],
   'pny-slim': [{ s: '{family} {chip}', x: 0.26, w: 0.44, style: B7 }, { d: pnyMark, x: 0.88, w: 0.14 }],
   'pny-argb': [{ d: pnyMark, x: 0.42, w: 0.14 }, { s: '{family} {chip}', x: 0.75, w: 0.42, style: B7 }],
@@ -982,8 +1017,8 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'xfx-quicksilver': [fam(0.12, 0.17, { style: '800', stretch: 1.25 }), { s: 'XFX', x: 0.89, w: 0.12, style: IT, stretch: 1.7 }],
   // The Mercury wears its names on the front.
   'xfx-mercury': [],
-  'asrock-steel-legend': [{ s: 'STEEL LEGEND', x: 0.265, w: 0.24, v: 0.55, style: '900', stretch: 1.15, ink: '#33363c', glow: 1 }, { d: steelLegend, x: 0.125, w: 0.045, v: 0.55, ink: '#33363c' }, fam(0.86, 0.2, { ink: '#5b6069', style: '800', stretch: 1.2 })],
+  'asrock-steel-legend': [{ s: 'STEEL LEGEND', x: 0.322, w: 0.215, v: 0.285, style: '900', stretch: 1.15, ink: '#2b2d33' }, { d: steelLegend, x: 0.184, w: 0.04, v: 0.285, ink: '#2b2d33' }, fam(0.897, 0.13, { v: 0.15, ink: '#7a7e8c', style: '800', stretch: 1.2 })],
   'asrock-challenger': [{ s: 'CHALLENGER', x: 0.2, w: 0.3, style: '900', stretch: 0.9 }, fam(0.86, 0.2, { style: '800', stretch: 1.2 })],
-  'asrock-taichi': [{ s: 'TAICHI', x: 0.2, w: 0.18, v: 0.2, style: B7, stretch: 1.3, lit: 1 }, fam(0.86, 0.2, { v: 0.2, ink: '#c79a55', style: '800', stretch: 1.2 })],
+  'asrock-taichi': [{ d: taichi, x: 0.115, w: 0.05, v: 0.245, tall: 0.26, lit: 1 }, { s: 'TAICHI', x: 0.24, w: 0.17, v: 0.245, tall: 0.26, style: B7, stretch: 1.3, lit: 1 }, fam(0.86, 0.16, { v: 0.26, tall: 0.26, ink: '#d9a552', style: '800', stretch: 1.2 })],
   'intel-le': [{ s: 'intel ARC', x: 0.31, w: 0.125, v: 0.8, tall: 0.2, style: '500' }],
 };

@@ -65,7 +65,8 @@ export interface GpuLook {
   /** The top edge shows the fins between a few shroud wraps (most cards), or is closed. */
   open: boolean;
   /** Power plugs: where along the top edge, and whether hidden under a cover (Nitro+). Count comes from powerPlugs. */
-  plug: { at: number; hidden?: 1; plugs?: PowerPlugs };
+  /** `dark`: black sockets on the white card too. */
+  plug: { at: number; hidden?: 1; dark?: 1; plugs?: PowerPlugs };
   /** A fourth fan on the backplate side, over the blow-through (ROG Astral). */
   backFan?: 1;
 }
@@ -264,7 +265,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // gold accents, RGB only in the ZOTAC GAMING logo on the top edge; 12VHPWR in the middle of the card.
   'zotac-solid': {
     ring: true,
-    hub: '#b59c7d',
+    hub: '#b3a17e',
     lights: [],
     open: true,
     plug: { at: 0.53 },
@@ -340,7 +341,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#e8eaee',
     lights: [{ k: 'hubs' }],
     open: true,
-    plug: { at: 0.61 },
+    plug: { at: 0.61, dark: 1 },
   },
   // Challenger: plain black with grey trim, no lights.
   'asrock-challenger': {
@@ -354,7 +355,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   'asrock-taichi': {
     ring: true,
     hub: '#2a2d33',
-    lights: [{ k: 'hubs', only: 1 }, { k: 'edge', x0: 0.03, x1: 0.32, v: 0.36, tall: 0.03 }],
+    lights: [{ k: 'hubs', only: 1 }],
     open: false,
     plug: { at: 0.58 },
   },

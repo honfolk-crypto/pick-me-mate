@@ -4,6 +4,7 @@
  * (docs/GPU_LOOKS.md). The names printed there are in gpuBacks.ts.
  */
 import type { GpuLookId } from './gpuLookList';
+import type { Paint } from './gpuShrouds';
 
 export interface GpuTop {
   /**
@@ -23,6 +24,14 @@ export interface GpuTop {
   under?: [x: number, cover: number][];
   /** One long light with round ends in a black surround, under clear plastic: [from, to, nearest and furthest edge as shares of the thickness from the fan side]. */
   bar?: [from: number, to: number, v0: number, v1: number];
+  /** A black glass sign ending in an arrow, its outline lit (Taichi): written like `bar`. */
+  sign?: [from: number, to: number, v0: number, v1: number];
+  /** A name plate with cut corners and two screws, its name behind a lit mesh window (Steel Legend): written like `bar`. */
+  frame?: [from: number, to: number, v0: number, v1: number];
+  /** A raised block cut into ribs: [from, to, v0, v1, ribs]. */
+  ribs?: [from: number, to: number, v0: number, v1: number, n: number];
+  /** Raised pieces of another colour: corners as [along the card, share of the thickness from the fan side], and how many mm they stand up. */
+  pieces?: (Paint & { p: [x: number, v: number][]; up?: number })[];
   /** The front rolls over into the top edge with this radius (mm). */
   roll?: number;
 }
@@ -60,7 +69,17 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   'sapphire-pure': STEPS,
   'gb-windforce': { ...plain(0.48), struts: [[0.34, 0.34, 14], [0.68, 0.68, 14]] },
   'gb-eagle': { ...plain(0.48), struts: [[0.34, 0.34, 14], [0.68, 0.68, 14]] },
-  'gb-gaming': { low: [[0, 1], [0.012, 1], [0.03, 0.48], [0.62, 0.48], [0.66, 0.85], [0.95, 0.85], [1, 1]], struts: [[0.32, 0.36, 10]] },
+  'gb-gaming': {
+    low: [[0, 1], [0.03, 1], [0.05, 0.62], [0.17, 0.46], [0.94, 0.46], [0.97, 1], [1, 1]],
+    rail: [[0.02, 0.44, 0.12], [0.82, 0.99, 0.12]],
+    railDark: 1,
+    // The corners, and the lit plate that slides along the edge.
+    pieces: [
+      { col: '#465260', p: [[0.004, 0.06], [0.1, 0.03], [0.175, 0.06], [0.175, 0.12], [0.045, 0.56], [0.004, 0.62]] },
+      { col: '#465260', p: [[0.996, 0.06], [0.92, 0.03], [0.86, 0.06], [0.86, 0.12], [0.96, 0.5], [0.996, 0.54]] },
+      { col: '#77787b', fin: 'metal', up: 1.2, p: [[0.4, 0], [0.88, 0], [0.85, 0.3], [0.44, 0.3], [0.4, 0.16]] },
+    ],
+  },
   aorus: { low: [[0, 1], [0.025, 1], [0.055, 0.5], [0.945, 0.5], [0.975, 1], [1, 1]] },
   'aorus-elite': { low: [[0, 1], [0.02, 1], [0.045, 0.44], [0.95, 0.44], [0.975, 1], [1, 1]], rail: [[0.02, 0.37, 0.12], [0.66, 0.975, 0.12]] },
   // A long slim window between two closed halves.
@@ -74,8 +93,13 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   'xfx-swift': plain(0.5),
   'xfx-quicksilver': plain(0.5),
   'xfx-mercury': plain(0.42),
-  'asrock-steel-legend': { low: [[0, 1], [0.012, 1], [0.03, 0.42], [0.06, 0.42], [0.09, 0.78], [0.4, 0.78], [0.43, 0.42], [0.62, 0.42], [0.66, 0.6], [0.97, 0.6], [1, 1]] },
-  'asrock-taichi': plain(0.48),
+  'asrock-steel-legend': {
+    low: [[0, 0.56], [0.05, 0.54], [0.056, 0.36], [0.905, 0.36], [0.925, 0.7], [1, 0.71]],
+    under: [[0, 0.44], [0.045, 0.42], [0.09, 0.17], [0.478, 0.17], [0.49, 0.1], [0.5, 0], [0.665, 0], [0.73, 0.2], [0.97, 0.2], [0.98, 0.17], [1, 0.17]],
+    frame: [0.11, 0.505, 0.08, 0.53],
+    ribs: [0.615, 0.825, 0.08, 0.23, 8],
+  },
+  'asrock-taichi': { low: [[0, 1], [0.012, 1], [0.03, 0.45], [0.4, 0.45], [0.43, 0.36], [0.72, 0.36], [0.76, 0.52], [0.91, 0.52], [0.95, 0.8], [0.955, 1], [1, 1]], sign: [0.03, 0.41, 0.09, 0.4], rail: [[0.012, 0.52, 0.2], [0.68, 0.96, 0.08]] },
   'asrock-challenger': { low: [[0, 1], [0.03, 1], [0.05, 0.62], [0.42, 0.62], [0.46, 0.46], [0.95, 0.46], [0.98, 1], [1, 1]] },
 };
 

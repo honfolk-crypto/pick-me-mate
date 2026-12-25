@@ -24,6 +24,8 @@ export interface PanelOpts {
 }
 
 export interface Kit {
+  /** The white version of the card. */
+  white: boolean;
   len: number;
   /** Bottom and top of the shroud, and the fans' height, centres and opening radius. */
   yb: number;
@@ -69,6 +71,7 @@ export interface Shroud {
   face(k: Kit): void;
 }
 
+const TURN = Math.PI / 180;
 const mirror = (k: Kit, p: Pt[]): Pt[] => p.map(([x, y]) => [x, k.yb + k.yt - y]);
 
 /** The curved triangle above (or below) the gap between two fans, reaching `reach` of a fan radius either side. */
@@ -149,42 +152,63 @@ function photo(k: Kit, [x0, y0, x1, y1]: [number, number, number, number], g0: n
 
 const flat = (p: Pt[]) => p[0]!;
 
-/** ZOTAC's ribbed front (SOLID, AMP, Twin Edge): slits fanning out from the gaps, bright rails, one accent colour. */
+/**
+ * ZOTAC's front (Solid, AMP, Twin Edge): fields of fine slits inside a smooth frame, each field at its own slant, split
+ * by an accent line that runs from the top edge to the bottom behind a fan. The name sits on a smooth band.
+ */
 function zotac(k: Kit, accent: Paint, rail: Paint) {
+  if (k.white) [accent, rail] = [{ col: '#d3b95c', fin: 'metal' }, { col: '#e8e8ea' }];
   const D: Paint = { col: '#1c1d20' };
-  const [b, t] = [k.yb + 6, k.yt - 6];
-  const w = k.r * 0.75;
-  const slit = (x0: number, y0: number, x1: number, y1: number) => {
-    // Trim to the flat part of the plate.
-    const f = (y: number) => (y1 === y0 ? 0 : (y - y0) / (y1 - y0));
-    const [lo, hi] = y1 > y0 ? [Math.max(0, f(b)), Math.min(1, f(t))] : [Math.max(0, f(t)), Math.min(1, f(b))];
-    if (hi - lo > 0.05) k.line([[x0 + (x1 - x0) * lo, y0 + (y1 - y0) * lo], [x0 + (x1 - x0) * hi, y0 + (y1 - y0) * hi]], 1.5, D);
+  const two = k.xs.length < 3;
+  const cut = two ? 20 : 15;
+  const [x0, x1, y0, y1] = [2.5, k.len - 3, k.yb + 3.5, k.yt - 5];
+  const inFrame = (x: number, y: number) => {
+    const c = Math.max(0, cut - (y - y0), cut - (y1 - y));
+    return y > y0 && y < y1 && x > x0 + c && x < x1 - c && k.xs.every((f) => Math.hypot(x - f, y - k.fy) > k.r + 2.6);
   };
-  k.gaps.forEach((m, i) => {
-    const l = i % 2 ? -1 : 1;
-    for (let j = 0; j < 9; j++) {
-      // Shallow slits above (first gap) or below, steep ones on the other side.
-      const y = k.fy + l * (6 + j * 4.6);
-      if (!(i === 0 && j > 1)) slit(m - w, y + l * w * 0.45, m + w, y - l * w * 0.45);
+  /** Slits rising at `deg` wherever `where` holds. */
+  const field = (deg: number, where: (x: number, y: number) => boolean, pitch = 4.6) => {
+    const [c, s] = [Math.cos(deg * TURN), Math.sin(deg * TURN)];
+    for (let off = -k.len; off < k.len; off += pitch) {
+      let from: Pt | null = null;
+      let last: Pt = [0, 0];
+      for (let t = -k.len; t < k.len * 1.5; t += 0.7) {
+        const p: Pt = [t * c - off * s, k.fy + t * s + off * c];
+        const on = inFrame(...p) && where(...p);
+        if (on) [from, last] = [from ?? p, p];
+        else if (from) {
+          if (Math.hypot(last[0] - from[0], last[1] - from[1]) > 2.5) k.line([from, last], 1.1, D);
+          from = null;
+        }
+      }
     }
-    for (let j = -8; j < 9; j++) {
-      const x = m + j * 4.4;
-      slit(x - 14, k.fy - l * 48, x + 4, k.fy - l * 6);
-    }
-  });
-  for (let j = 0; j < 7; j++) {
-    slit(3, k.yt - 26 - j * 4.4, 32, k.yt + 3 - j * 4.4);
-    slit(3, k.yb + 26 + j * 4.4, 32, k.yb - 3 + j * 4.4);
-    slit(k.len - 3, k.yt - 30 - j * 4.4, k.len - 32, k.yt - 1 - j * 4.4);
-    slit(k.len - 3, k.yb + 30 + j * 4.4, k.len - 32, k.yb + 1 + j * 4.4);
-  }
-  k.panel(strip(k, 13, k.len - 21, 5, true, 1), rail, { slope: (_, y) => -(y - k.yt + 5) * 0.2 });
-  k.panel(strip(k, 13, k.len - 21, 4, false, 1), { col: '#4c4e53', fin: 'metal' });
-  // The name on a smooth patch in the first gap, and a thin accent line crossing the next one.
+  };
+  const [first, end] = [k.xs[0]!, k.xs.at(-1)!];
+  const s = k.len / (two ? 225 : 310);
+  // The accent line: its foot and head on the long edges.
+  const [foot, head] = two ? [50 * s, 160 * s] : [125 * s, 172 * s];
+  const slope = (k.yt - k.yb) / (head - foot);
+  const lean = Math.atan(slope) / TURN;
+  /** How far right of the accent line. */
+  const past = (x: number, y: number) => x - foot - (y - k.yb) / slope;
+  k.line([[foot + 3.5 / slope, k.yb + 3.5], [head - 5 / slope, k.yt - 5]], 1.6, accent);
   const g = k.gaps[0] ?? k.len / 2;
-  k.text('ZOTAC GAMING', g - k.r * 0.12, k.fy + k.r * 0.78, k.r * 0.6, accent.col, { rot: 38, style: '900', stretch: 0.85, deep: 1 });
-  const m = k.gaps.at(-1) ?? g;
-  k.line([[m - k.r * 0.55, k.yb + 5], [m + k.r * 0.02, k.fy - k.r * 0.12]], 1, accent);
+  const fall = two ? -45 : -32;
+  /** Height above the middle of the name's band, measured across it. */
+  const [nx, ny] = two ? [101 * s, k.yt - 21] : [g - 6, k.yt - 15];
+  const band = (x: number, y: number) => Math.abs((y - ny) * Math.cos(fall * TURN) - (x - nx) * Math.sin(fall * TURN));
+  const falls = (x: number, y: number) => past(x, y) < -2.5 && x > first - k.r * 0.55 && y > k.fy - 6 && band(x, y) > 7;
+  if (two) {
+    field(fall, (x, y) => falls(x, y) || (past(x, y) > 2.5 && x < end + k.r * 0.72));
+    field(45, (x, y) => (x < first && past(x, y) < -2.5 && !(y > k.fy && x > first - k.r * 0.62)) || x > end + k.r * 0.8);
+  } else {
+    const second = k.gaps[1]!;
+    field(fall, (x, y) => falls(x, y) || (y < k.fy - 5 && x > second - k.r && x < end + k.r * 0.6 && past(x, y) > 2.5));
+    field(lean, (x, y) => (y < k.fy - 9 && x > first && past(x, y) < -2.5) || (y > k.fy - 2 && x < end + k.r * 0.6 && past(x, y) > 2.5));
+    field(52, (x, y) => (x < first && !(y > k.fy && x > first - k.r * 0.6)) || x > end + k.r * 0.68);
+  }
+  k.panel(strip(k, cut, k.len - cut, 4, true, 1), rail, { slope: (_, y) => -(y - k.yt + 4) * 0.2 });
+  k.text('ZOTAC GAMING', nx, ny, k.r * (two ? 0.6 : 0.62), accent.col, { rot: -fall, style: '900', stretch: 0.85, deep: 1 });
 }
 
 /** Sapphire's RX 9000 front (Pulse and Pure share it): seams and marks running round the fans, louvres at the top. */
@@ -639,22 +663,51 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'gb-gaming': {
-    body: { col: '#4b4d52', fin: 'coated' },
-    corners: chamfer(16),
-    lip: { col: '#1b1c1e', fin: 'gloss' },
+    body: { col: '#3a3b3e' },
+    corners: [{ cut: 12 }, { cut: 12 }, { cut: 5 }, { cut: 5 }],
+    lip: { col: '#2e2f32' },
     face(k) {
-      // A dark grained plate over grey slanted corners, with a few bright dashes.
-      const P: Paint = { col: '#2c2d30' };
-      const h = k.yt - k.yb;
-      k.panel([[16, k.yb + 1.5], [k.len - 24, k.yb + 1.5], [k.len - 9, k.yb + 17], [k.len - 2.2, k.yb + 24], [k.len - 2.2, k.yt - 24], [k.len - 9, k.yt - 17], [k.len - 24, k.yt - 1.5], [16, k.yt - 1.5], [9, k.yt - 14], [2.2, k.yt - 22], [2.2, k.yb + 22], [9, k.yb + 14]], P, { down: 0.2 });
-      dash(k, 14, k.yb + 8, 5, 4, '#b4b7bb');
-      dash(k, k.len - 14, k.yt - 8, -5, -4, '#b4b7bb');
-      dash(k, k.len - 14, k.yb + 8, -5, 4, '#6a6d72');
-      for (const [i, m] of k.gaps.entries()) {
-        const top = i % 2 === 0;
-        for (let j = 0; j < 4; j++) k.line([[m - 9 + j * 5, top ? k.yb + 4 : k.yt - 4], [m - 6 + j * 5, top ? k.yb + h * 0.1 : k.yt - h * 0.1]], 1.6, { col: '#18191b', fin: 'gloss' });
-        for (let j = 0; j < 14; j++) k.pen([[m - 12 + ((j * 7) % 25), (top ? k.yt - 5 : k.yb + 5) + (top ? -1 : 1) * ((j * 5) % 13)], [m - 11 + ((j * 7) % 25), (top ? k.yt - 5 : k.yb + 5) + (top ? -1 : 1) * ((j * 5) % 13)]], 0.8, '#47494d');
-      }
+      const P: Paint = { col: '#2f3033' };
+      const D: Paint = { col: '#131416' };
+      const B: Paint = { col: '#515e6b' };
+      const { len: L, yb, yt, fy } = k;
+      const [first, last] = [k.xs[0]!, k.xs.at(-1)!];
+      const c = Math.min(27, yt - yb - 20);
+      // The dark plate between two blue grey corners, a bright edge along each cut.
+      k.panel([[12, yb + 1.5], [L - 12, yb + 1.5], [L - 2, yb + 12], [L - 2, yt - c], [L - c, yt - 2], [c, yt - 2], [2, yt - c], [2, yb + 12]], P, { down: 0.2 });
+      k.panel([[0.8, yt - c - 6], [0.8, yt - 6], [6, yt - 0.8], [c + 6, yt - 0.8]], B, { bevel: 1 });
+      k.panel([[L - 0.8, yt - c - 6], [L - 0.8, yt - 6], [L - 6, yt - 0.8], [L - c - 6, yt - 0.8]], B, { bevel: 1 });
+      const edge = (s: 1 | -1, a: number, b: number) => {
+        const x = (q: number) => (s > 0 ? q : L - q);
+        k.line([[x(2.5 + a), yt - c - 7 + a], [x(2.5 + b), yt - c - 7 + b]], 2.2, { col: '#a3a5a7', fin: 'metal' });
+      };
+      edge(1, 0, 15);
+      edge(1, 17, 27);
+      edge(-1, 0, 14);
+      k.pen([[4.5, yt - 13], [10, yt - 13], [9, yt - 7], [4.5, yt - 13]], 0.7, '#8391a0');
+      k.text('G', L - 8.5, yt - 11, 7, '#ffffff', { style: 'italic 900', stretch: 1.2, high: 1 });
+      // Ribs along the top from the first fan on, a dark slot through them, then a finely woven panel down to a step.
+      const mid = k.gaps.at(-1)!;
+      k.panel([[first + k.r * 0.9, yt - 13], [mid + 8, yt - 13], [mid - 8, fy + 27], [k.gaps[0]! - 3, fy + 27]], { col: '#26272a', fin: 'mesh' }, { down: 0.5 });
+      for (let x = first + 6; x < first + 72; x += 5) k.line([[x, yt - 13], [x + 5, yt - 4]], 2.2, { col: '#25262a' });
+      k.line([[first + 32, yt - 8], [mid + 6, yt - 8]], 2, D);
+      k.text('GAMING', mid - 6, yt - 15.5, 22, '#17181a', { style: 'italic 900', stretch: 1.5, high: 1 });
+      for (const m of k.gaps) k.line([[m - 7, fy + 25.5], [m + 7, fy + 25.5]], 0.8, D);
+      // The see-through end of the plate that slides along the edge.
+      k.panel([[L * 0.415, yt - 0.6], [L * 0.85, yt - 0.6], [L * 0.74, yt - 1.4], [L * 0.7, yt - 9], [L * 0.44, yt - 9], [L * 0.42, yt - 6]], { col: '#3f4043', fin: 'gloss' }, { down: -1.6 });
+      k.lamp([[L * 0.445, yt - 9], [L * 0.69, yt - 9], [L * 0.692, yt - 7.8], [L * 0.44, yt - 7.8]]);
+      k.text('CODE / CYBORG', L * 0.645, yt - 4.6, 15, '#d8dadc', { style: '700', high: 1 });
+      // Dimples above the last fan and below the middle one, grooves at the lower corners.
+      for (let i = 0; i < 5; i++)
+        for (let j = 0; j < 26; j++) {
+          const a = (0.62 + j * 0.026) * Math.PI;
+          const R = k.r + 4.5 + i * 1.7;
+          const [x, y] = [last + Math.cos(a) * R, fy + Math.sin(a) * R];
+          if (y < yt - 3 && y > fy + 12 && a < Math.PI * 1.02) k.pen([[x - 0.4, y - 0.4], [x + 0.4, y + 0.4]], 0.8, '#18191b');
+        }
+      for (let j = 0; j < 30; j++) k.pen([[k.gaps[0]! + 6 + j * 1.5, yb + 3 + ((j * 7) % 4)], [k.gaps[0]! + 6.6 + j * 1.5, yb + 3.6 + ((j * 7) % 4)]], 0.7, '#1a1b1d');
+      k.line([[7, yb + 14], [13, yb + 20]], 1.2, D);
+      k.line([[L - 7, yb + 14], [L - 13, yb + 20]], 1.2, D);
     },
   },
 
@@ -716,14 +769,16 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'zotac-solid': {
-    body: { col: '#5f6063', fin: 'coated' },
+    body: { col: '#575652' },
+    flat: 1,
     corners: [{ cut: 12 }, { cut: 20 }, { cut: 20 }, { cut: 12 }],
     lip: { col: '#1b1c1f', fin: 'gloss' },
     face: (k) => zotac(k, { col: '#b9a07f', fin: 'metal' }, { col: '#7b7d83', fin: 'metal' }),
   },
 
   'zotac-amp': {
-    body: { col: '#585859', fin: 'coated' },
+    body: { col: '#585859' },
+    flat: 1,
     corners: [{ cut: 18 }, { cut: 18 }, { cut: 18 }, { cut: 18 }],
     lip: { col: '#1b1c1f', fin: 'gloss' },
     face: (k) => zotac(k, { col: '#c09a72', fin: 'metal' }, { col: '#77767a', fin: 'metal' }),
@@ -731,7 +786,8 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
 
 
   'zotac-twin': {
-    body: { col: '#505256', fin: 'coated' },
+    body: { col: '#505256' },
+    flat: 1,
     corners: [{ cut: 18 }, { cut: 18 }, { cut: 18 }, { cut: 18 }],
     lip: { col: '#1d1e22', fin: 'gloss' },
     face: (k) => zotac(k, { col: '#b3b6bc', fin: 'metal' }, { col: '#63666d', fin: 'metal' }),
@@ -841,11 +897,11 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
 
   'asrock-steel-legend': {
     corners: [{ cut: 3 }, { cut: 6 }, { cut: 6 }, { cut: 3 }],
-    lip: { col: '#5a5d63' },
+    lip: { col: '#030303' },
     face(k) {
       const at = photo(k, [0, 0, 1475, 629], 507, k.gaps.length > 1 ? 989 : 507);
       // The kit turns greys round on white cards, so these are given as their opposites.
-      const G: Paint = { col: '#b0b2b6' };
+      const G: Paint = { col: '#141415' };
       const W: Paint = { col: '#f4f5f7' };
       const T: Paint = { col: '#6c7078' };
       const S: Paint = { col: '#53575e' };

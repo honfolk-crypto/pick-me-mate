@@ -17,6 +17,8 @@ export interface Badge {
   ink: string;
   /** Colour of the disc behind it where it differs from the look's hub. */
   disc?: string;
+  /** The same on the white version of the card. */
+  white?: string;
   /** Only the hub's metal finish: the real one has no name or logo. */
   plain?: 1;
 }
@@ -137,9 +139,17 @@ const orbit: Draw = (g, ink) => {
   g.ellipse(0, 0, 0.78, 0.26, -0.6, -0.5, Math.PI + 0.5);
   g.stroke();
 };
-const taichi: Draw = (g, ink) => {
+export const taichi: Draw = (g, ink) => {
   const half: P[] = [[0.12, -0.4], [-0.26, -0.4], [-0.5, 0], [-0.26, 0.4], [-0.16, 0.4], [0.06, -0.18]];
   stroke(g, ink, 0.09, half, turn(half));
+};
+/** Steel Legend's mark as printed on the backplate: an outlined diamond with the S cut out of it. */
+export const diamondS: Draw = (g, ink) => {
+  const d = (r: number): P[] => [[0, -r], [r * 0.9, 0], [0, r], [-r * 0.9, 0]];
+  fill(g, ink, d(1));
+  fill(g, '#d3d6dc', d(0.88));
+  fill(g, ink, d(0.78));
+  stroke(g, '#d3d6dc', 0.13, [[0.4, -0.2], [-0.16, -0.2], [-0.34, -0.02], [0.34, 0.02], [0.16, 0.2], [-0.4, 0.2]]);
 };
 export const steelLegend: Draw = (g, ink) => {
   g.save();
@@ -166,7 +176,9 @@ const cross: Draw = (g) => {
   }
   fill(g, '#d5d7da', [[-0.86, -0.1], [-0.74, 0], [-0.86, 0.1]], [[0.86, -0.1], [0.74, 0], [0.86, 0.1]]);
 };
-const gigabyteG: Draw = (g, ink) => stroke(g, ink, 0.21, [[0.52, -0.36], [-0.12, -0.36], [-0.44, 0.34], [0.2, 0.34], [0.36, -0.02], [0.02, -0.02]]);
+/** The blue grey of Gigabyte's Gaming cards. */
+export const SLATE = '#66788a';
+export const gigabyteG: Draw = (g, ink) => stroke(g, ink, 0.21, [[0.52, -0.36], [-0.12, -0.36], [-0.44, 0.34], [0.2, 0.34], [0.36, -0.02], [0.02, -0.02]]);
 const msiTicks: Draw = (g) => {
   for (const a of [0.9, 2.2, 4.4]) circle(g, '#e0662f', 0.06, 0.86, a, a + 0.12);
 };
@@ -280,7 +292,7 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'sapphire-nitro-79': [plainHub, { draw: all(silver, fox), ink: '#565b66' }, plainHub],
   'gb-windforce': [gigabyte],
   'gb-eagle': [{ draw: all(dashRing(4, 0.3), word('EAGLE', 1.3, 0, '900')), ink: INK, disc: '#a4a8af' }, { draw: word('GIGABYTE', 1.55, 0, '900'), ink: INK, disc: '#a4a8af' }],
-  'gb-gaming': [gigabyte, { draw: all(spun('#17181a', '#45474b'), gigabyteG), ink: '#f2f4f6' }],
+  'gb-gaming': [{ draw: word('GIGABYTE', 1.6, 0, '900'), ink: '#ffffff', disc: SLATE }, { draw: gigabyteG, ink: '#ffffff', disc: SLATE }],
   aorus: [
     { draw: all(dashRing(2, 0.2, 0.04), globe, word('AORUS', 1.25, 0, 'italic 900')), ink: PALE },
     { draw: all(dashRing(2, 0.2, 0.04), eagle), ink: PALE },
@@ -288,7 +300,7 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   ],
   'zotac-solid': [{ draw: hornMark, ink: '#ffffff' }],
   'zotac-amp': [{ draw: hornMark, ink: '#ffffff' }],
-  'zotac-twin': [{ draw: hornMark, ink: '#ffffff', disc: '#9a9da3' }],
+  'zotac-twin': [{ draw: hornMark, ink: '#ffffff', disc: '#9a9da3', white: '#d3b95c' }],
   'aorus-elite': [{ draw: word('AORUS', 1.45, 0, 'italic 900'), ink: PALE }, { draw: falcon, ink: PALE }, { draw: word('AORUS', 1.45, 0, 'italic 900'), ink: PALE }],
   'intel-le': [{ draw: spun('#1f2023', '#4a4c50'), ink: PALE, plain: 1 }],
   pny: [{ draw: pnyMark, ink: PALE }],

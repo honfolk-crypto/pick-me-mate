@@ -397,6 +397,28 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       pile.add(gloss, upright(quad(3, x1 + 12, z0 - 6, th - 3), h - 0.8, h + 0.1), upright(pill(3.2), h, h + 1.1, [pill(0)], 0.3));
       pile.add(lens, upright(pill(0), h, h + 0.6, undefined, 0.1));
     }
+    if (T?.sign) {
+      const [x0, x1, z0, z1] = [T.sign[0] * len, T.sign[1] * len, th * (1 - T.sign[3]), th * (1 - T.sign[2])];
+      const tip = x1 - (z1 - z0) * 0.4;
+      pile.add(paint({ col: '#08090b', fin: 'gloss' }), upright([[x0, z0], [tip, z0], [x1, (z0 + z1) / 2], [tip, z1], [x0, z1]], h - 0.6, h + 0.5));
+      pile.add(lens, upright(ribbon([[x0, z0 + 0.8], [tip, z0 + 0.8], [x1 - 1, (z0 + z1) / 2], [tip, z1 - 0.8]], 1.4), h, h + 0.7, undefined, 0.1));
+    }
+    if (T?.frame) {
+      const [x0, x1, z0, z1] = [T.frame[0] * len, T.frame[1] * len, th * (1 - T.frame[3]), th * (1 - T.frame[2])];
+      const cut = (z1 - z0) * 0.62;
+      const [a, b, za, zb] = [x0 + (z1 - z0) * 0.44, x1 - (z1 - z0) * 0.62, z0 + (z1 - z0) * 0.24, z1 - (z1 - z0) * 0.17];
+      const window = (d: number): Pt[] => [[a - d, za + 3], [a + 3, za - d], [b - 3, za - d], [b + d, za + 3], [b + d, zb - 3], [b - 3, zb + d], [a + 3, zb + d], [a - d, zb - 3]];
+      const outer: Pt[] = [[x0 + cut, z0], [x1 - cut, z0], [x1 - 1, z0 + cut], [x1 - 1, z1], [x0, z1], [x0, z0 + cut]];
+      pile.add(body, upright(outer, h - 0.6, h + 0.95, [window(0.6)], 0.5));
+      pile.add(light ?? paint({ col: '#a9adb4', fin: 'mesh' }), upright(window(0.5), h, h + 0.6, undefined, 0.1));
+      for (const x of [(x0 + a) / 2 - 0.5, (x1 + b) / 2]) pile.add(steel, ...screw(1.9).map((g) => g.translate(x, h + 0.95, z1 - (z1 - z0) * 0.36)));
+    }
+    for (const { p, up = 0.7, ...q } of T?.pieces ?? []) pile.add(paint(q), upright(p.map(([x, v]): Pt => [x * len, th * (1 - v)]), h - 0.8, h + up, undefined, 0.3));
+    if (T?.ribs) {
+      const [x0, x1, z0, z1, n] = [T.ribs[0] * len, T.ribs[1] * len, th * (1 - T.ribs[3]), th * (1 - T.ribs[2]), T.ribs[4]];
+      const w = (x1 - x0) / n;
+      for (let i = 0; i < n; i++) pile.add(body, upright([[x0 + i * w, z0], [x0 + (i + 1) * w - 1, z0], [x0 + (i + 1) * w - 1, z1 - 2], [x0 + (i + 1) * w + 1, z1], [x0 + i * w + 2, z1], [x0 + i * w, z1 - 2]], h - 0.4, h + 0.9, undefined, 0.4));
+    }
     if (T?.lattice) {
       const [x0, x1, z0, z1] = [2.5, len - 2.5, BACK + 1, zBody - 1.5];
       pile.add(dark, upright(quad(x0, x1, zHigh - 1, z1), h - 0.4, h + 0.05));
@@ -415,6 +437,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     /** Pieces too narrow for a full bevel. */
     const small = (p: Pt[]) => [0, 1].some((a) => Math.max(...p.map((q) => q[a]!)) - Math.min(...p.map((q) => q[a]!)) < 3.2);
     const kit: Kit = {
+      white: c.white,
       len,
       yb,
       yt,
@@ -549,7 +572,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const slots = c.fe ? xs.map((_, i) => feOpening(i === 1, FE_RIM)) : [...back.windows, ...back.slots, ...springs.map((q) => q.hole)];
     pile.add(paint({ col: c.white && !B.pale ? '#cfd1d6' : B.col, fin: B.fin ?? 'plastic' }), solid({ outer, holes: back.fan ? [back.fan] : [] }, 0, BACK, { bevel: 0.5, slots }));
     for (const q of springs) {
-      const m = paint({ col: tone(q.colour), fin: 'metal' });
+      const m = paint({ col: B.pale ? q.colour : tone(q.colour), fin: 'metal' });
       const [w, h2] = [q.hx * 0.42, q.hy * 0.4];
       const eye = plate(q.x - w, q.x + w, q.y - h2, q.y + h2, [{ round: 3 }, { round: 3 }, { round: 3 }, { round: 3 }]);
       pile.add(m, solid({ outer: spring(q, 0), holes: [] }, -0.25, 1.1, { bevel: 0.35, slots: [eye] }));
@@ -612,7 +635,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const n = c.plugs === '16pin' ? 1 : Number(c.plugs[0]);
     const z0 = BACK + 3.4;
     const pins = reg.mat({ color: '#c9a357', metalness: 0.9, roughness: 0.35 });
-    const plastic = reg.mat({ color: c.white ? '#e4e6ea' : '#191a1e', roughness: 0.5 });
+    const plastic = reg.mat({ color: c.white && !L.plug.dark ? '#e4e6ea' : '#191a1e', roughness: 0.5 });
     // Where the power cables plug in, in the card's own frame (cables.ts).
     group.userData.plug = { at: new THREE.Vector3(plugX, h - 0.4, z0 + 5), kind: c.plugs };
     for (let i = 0; i < n; i++) {
@@ -671,7 +694,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const f = -FAN_D / 2 + 0.6;
     p.add(wallM, turned([[hr, 4], [hr, f + 2.2]], 48));
     p.add(bladeM, turned([[hr, f + 2.2], [hr - 0.5, f + 0.9], [hr - 1.6, f + 0.25], [hr * 0.86, f + 0.2], [hr * 0.83, f + 0.9], [0, f + 0.9]], 48));
-    p.add(badge?.disc ? reg.mat({ color: badge.disc, metalness: 0.6, roughness: 0.35 }) : lit && light ? light : disc, turned([[0.01, f], [hr * 0.74, f], [hr * 0.79, f + 0.3], [hr * 0.8, f + 0.9]], 48));
+    const cap = (c.white && badge?.white) || badge?.disc;
+    p.add(cap ? reg.mat({ color: cap, metalness: 0.6, roughness: 0.35 }) : lit && light ? light : disc, turned([[0.01, f], [hr * 0.74, f], [hr * 0.79, f + 0.3], [hr * 0.8, f + 0.9]], 48));
     p.add(hubRing ?? (F.rim ? steel : dark), turned([[hr * 0.8, f + 0.3], [hr * 0.81, f - 0.05], [hr * 0.84, f - 0.05], [hr * 0.85, f + 0.3]], 48));
     p.into(rotor, reg);
     const cv = badge && badgeCanvas(badge, c.white && !badge.disc && !L.hubRing ? '#24262b' : badge.ink);
@@ -783,13 +807,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       const [z0, z1] = e.v && (T || c.fe) ? [th * (1 - e.v) - half, th * (1 - e.v) + half] : T ? [Math.min(th * (1 - cover) + 1, th - 13), th - 4] : band;
       const tall = z1 - z0;
       let up = 0.08;
-      if (T?.bar) up = 0.66;
-      if (e.glow) {
-        // A lit panel with dark lettering.
-        const m = light ?? paint({ col: '#e8eaed' });
-        pile.add(m, upright([[(e.x - 0.18) * len, z0 + 0.5], [(e.x + 0.135) * len, z0 + 0.5], [(e.x + 0.12) * len, z1], [(e.x - 0.165) * len, z1]], h - 0.6, h + 0.25));
-        up = 0.32;
-      } else if (e.d && !e.lit && e.v && EDGES[c.look!].some((q) => q.glow)) up = 0.34;
+      if (T?.bar || T?.sign || T?.frame) up = 0.66;
+      for (const q of T?.pieces ?? []) if (e.x > Math.min(...q.p.map(([x]) => x)) && e.x < Math.max(...q.p.map(([x]) => x))) up = (q.up ?? 0.7) + 0.08;
       if (e.plate) {
         const [wide, zm] = [(w * e.plate) / 2, (z0 + z1) / 2];
         const solidOne = !!T?.lattice;
@@ -1027,7 +1046,7 @@ function screw(r: number): THREE.BufferGeometry[] {
 
 /** The air holes in the bracket: rounded bars, PNY's field of triangles, or ASRock's slanted slots. */
 export type BracketVents = 'none' | 'weave' | 'bars' | 'triangles' | 'slanted';
-export const ventsFor = (look: GpuLookId | null): BracketVents => (look === 'fe' ? 'none' : look?.startsWith('sapphire-nitro-7') ? 'weave' : look?.startsWith('pny') ? 'triangles' : look?.startsWith('asrock') ? 'slanted' : 'bars');
+export const ventsFor = (look: GpuLookId | null): BracketVents => (look === 'fe' ? 'none' : look?.startsWith('sapphire-nitro-7') || look?.startsWith('zotac') ? 'weave' : look?.startsWith('pny') ? 'triangles' : look?.startsWith('asrock') ? 'slanted' : 'bars');
 
 /** Lines with a black slot bracket; the others have bare steel. */
 export const blackBracket = (look: GpuLookId | null): boolean => look === 'fe' || !!look?.startsWith('pny') || !!look?.startsWith('sapphire-nitro-7');
