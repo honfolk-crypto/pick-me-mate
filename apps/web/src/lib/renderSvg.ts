@@ -260,9 +260,10 @@ export function renderScene(s: SceneInput): string {
     h += `<rect x="${x1 - 86}" y="${y}" width="86" height="150" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) h += `<rect x="${x1 - pH}" y="${y}" width="${pH}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x1 - pH + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
   } else if (C.psu.at === 'foot') {
-    // On the real case's floor, from its socket at the back towards the front (CTE T500).
-    const [x1, y] = [C.psu.x1 ?? D - 9, C.psu.y ?? B - 9];
-    h += `<rect x="${x1 - 86}" y="${y - bl}" width="86" height="${bl}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    // On the real case's floor, from its socket at the back towards the front, flat (CTE T500) or on its side (C750).
+    const pH = C.psu.x === undefined ? 86 : 150;
+    const [x1, y] = [C.psu.x === undefined ? (C.psu.x1 ?? D - 9) : C.psu.x + pH, C.psu.y ?? B - 9];
+    h += `<rect x="${x1 - pH}" y="${y - bl}" width="${pH}" height="${bl}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) h += `<rect x="${x1 - pH}" y="${y - W.specs.len}" width="${pH}" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x1 - pH + 6}" y="${y - W.specs.len + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
   } else if (C.psu.at === 'cross') {
     // Seen from the end it plugs its cables in, on the floor at the front (Flux Rear).

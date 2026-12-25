@@ -105,7 +105,7 @@ const t500 = (tg: boolean): CaseStyle => ({
       for (const v of [p[1], p[3] - 1.6]) k.box('front', [p[0], v, p[2], v + 1.6], -13, -5, m.shell);
       k.mesh('front', r, -4, { ...SLOTS, at: [r[0] + 0.6, r[1]] }, [], 0);
       doubleT(k, 'front', 122, 562, 9, -2.9, k.paint(ink, { roughness: 0.4 }));
-      k.text('front', 'thermaltake', 152, 562.6, 5.6, -2.9, { weight: 500, spacing: 0, color: ink });
+      k.text('front', 'thermaltake', 152, 562.6, 5.2, -2.9, { weight: 500, spacing: 0, color: ink });
       return;
     }
     // The TG: long slots on a panel set back, and a sheet of glass standing in front of it.
@@ -117,7 +117,7 @@ const t500 = (tg: boolean): CaseStyle => ({
     glassPanel(k, 'front', g, -4, 0, [1.4, 20, 1.4, 25], 1, o.white ? m.shell : m.frit);
     for (const v of [44, 566]) for (const u of [74, 202]) k.disc('front', u, v, 5, -13.4, -4.6, m.shell);
     doubleT(k, 'front', 116, 569, 9, 0.05, k.paint(ink, { roughness: 0.4 }));
-    k.text('front', 'thermaltake', 146, 569.6, 5.6, 0.05, { weight: 500, spacing: 0, color: ink });
+    k.text('front', 'thermaltake', 146, 569.6, 5.2, 0.05, { weight: 500, spacing: 0, color: ink });
   },
   top(k, _L, o) {
     const { m } = k;

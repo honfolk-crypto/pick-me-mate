@@ -58,6 +58,7 @@ import { VISION_330_TRAY } from './caseVision330';
 import { S370_WS_TRAY } from './caseS370';
 import { S380_TRAY } from './caseS380';
 import { T500_TRAY } from './caseT500';
+import { C750_TRAY } from './caseC750';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -346,6 +347,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   's380': S380_TRAY,
   't500-air': T500_TRAY,
   't500-tg': T500_TRAY,
+  'c750-air': C750_TRAY,
+  'c750-tg': C750_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,

@@ -297,7 +297,7 @@ export interface CaseSpecs {
      * motherboard, its fan facing down (HYTE X50); 'edge' stands on its edge at the bottom rear, in front of the tray,
      * its fan facing the glass side (H2 Flow), or with `x1` at the front, its socket there (Sugo 16); 'end', where the board stands on its end, lies on the real case's floor, its
      * length running from the back (`z`) towards the board's face, its fan down (`x1`) and its side at `y` (Tower 300); 'foot',
-     * where it stands the same way, runs from its socket at the back (`y`) to the front, its fan down (`x1`) and its far side at `z` (CTE T500); 'floor'
+     * where it stands the same way, runs from its socket at the back (`y`) to the front, its fan down (`x1`) and its far side at `z` (CTE T500), or on its side with `x` as its upper side, its fan to the far panel (CTE C750); 'floor'
      * stands in the open under the motherboard, its fan down, its top at `y` and its cable end always at `x1` (Core P3); 'cross' lies on the floor
      * across the case, its socket at the far side panel (`z`) and its front side at `x1` (Flux Rear).
      */
