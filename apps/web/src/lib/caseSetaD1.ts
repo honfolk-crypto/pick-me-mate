@@ -115,7 +115,7 @@ export const SETA_D1: CaseStyle = {
       const u = (a: number) => (far ? W - a : a);
       k.plate(far ? 'far' : 'side', ([[STEEL + 0.2, 0.4], [x0, 1.6], [x0, FLOOR - 3], [x0 - 5, FLOOR], [STEEL + 0.2, FLOOR]] as Pt[]).map(([p, q]): Pt => [x(p), q]), -1.6, 0, m.shell);
       // The cut corner: a dark groove along the side, then one plain face.
-      const f = far ? k.corner([D, cz], [x0, 0]) : k.corner([x0, W], [D, W - cz]);
+      const f = far ? k.corner([D, W - cz], [x0, W]) : k.corner([x0, 0], [D, cz]);
       const c = (p: number) => (far ? len - p : p);
       k.plate(f, ([[0, 2], [len, 1], [len, FLOOR - 1], [0, FLOOR - 4]] as Pt[]).map(([p, q]): Pt => [c(p), q]), -1.6, 0, m.shell);
       k.box(f, [Math.min(c(0.6), c(2.2)), 14, Math.max(c(0.6), c(2.2)), FLOOR - 12], 0, 0.1, m.dark);

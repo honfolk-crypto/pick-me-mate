@@ -138288,5 +138288,513 @@
     "ref": "maker's straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-seta-a2",
+  "name": "SETA A2 Black",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-SEA2Y-BG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_a2/",
+  "specs": {
+   "D": 538.5,
+   "W": 244.7,
+   "H": 521.4,
+   "rx": 10,
+   "slotsIn": 14,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 438,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 126,
+    "len": 240,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.9,
+    "y": 71.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 474.4,
+     "y": 46,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       76,
+       196,
+       316
+      ],
+      "140": [
+       46,
+       186,
+       326
+      ]
+     },
+     "cz": 122.4,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 14.4,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       70,
+       190,
+       310
+      ],
+      "140": [
+       46,
+       186,
+       326
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 315.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       60,
+       180,
+       300
+      ],
+      "140": [
+       42,
+       182,
+       322
+      ]
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 316,
+     "y": 474,
+     "w": 140,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       326
+      ],
+      "140": [
+       316
+      ]
+     },
+     "cz": 122.4
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 163.9
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "tz": 38,
+   "ft": 20.6,
+   "sh": 398,
+   "sx": 298,
+   "inc": "4 × 140 mm fans (3 front, 1 rear)",
+   "notes": [
+    "Eight drives fit in four cages behind the front. Fans on the side bracket or a front radiator need the cages out, and a card longer than 330 mm needs one of them out.",
+    "SilverStone lists a 420 mm radiator for the top too, but one reviewer found it too long for the case, so it isn't offered there.",
+    "Two more 120 mm fans fit on the power supply cover. They are not shown."
+   ],
+   "src": [
+    "SilverStone SETA A2 (APH Networks)",
+    "https://aphnetworks.com/index.php/reviews/silverstone-seta-a2"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2a2b2e"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-seta-a2-rose-gold",
+  "name": "SETA A2 White and Rose Gold",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-SEA2Y-GWG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_a2/",
+  "specs": {
+   "D": 538.5,
+   "W": 244.7,
+   "H": 521.4,
+   "rx": 10,
+   "slotsIn": 14,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 438,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 126,
+    "len": 240,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.9,
+    "y": 71.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 474.4,
+     "y": 46,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       76,
+       196,
+       316
+      ],
+      "140": [
+       46,
+       186,
+       326
+      ]
+     },
+     "cz": 122.4,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 14.4,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       70,
+       190,
+       310
+      ],
+      "140": [
+       46,
+       186,
+       326
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 315.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       60,
+       180,
+       300
+      ],
+      "140": [
+       42,
+       182,
+       322
+      ]
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 316,
+     "y": 474,
+     "w": 140,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       326
+      ],
+      "140": [
+       316
+      ]
+     },
+     "cz": 122.4
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 163.9
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "tz": 38,
+   "ft": 20.6,
+   "sh": 398,
+   "sx": 298,
+   "inc": "4 × 140 mm fans (3 front, 1 rear)",
+   "notes": [
+    "Eight drives fit in four cages behind the front. Fans on the side bracket or a front radiator need the cages out, and a card longer than 330 mm needs one of them out.",
+    "SilverStone lists a 420 mm radiator for the top too, but one reviewer found it too long for the case, so it isn't offered there.",
+    "Two more 120 mm fans fit on the power supply cover. They are not shown."
+   ],
+   "src": [
+    "SilverStone SETA A2 (APH Networks)",
+    "https://aphnetworks.com/index.php/reviews/silverstone-seta-a2"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eef0f2"
+     ],
+     [
+      "Rose gold",
+      "#cb9d80"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
  }
 ]
