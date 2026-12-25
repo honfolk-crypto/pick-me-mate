@@ -13,6 +13,7 @@ the fan behind it, the AC end, the cable sockets where they sit, and the print o
 - `psuKit.ts` has the shared parts: hole patterns, fan, wire grille, AC socket, switch, cable sockets, screws, print.
 - `psuStyles.test.ts` checks that each stays inside its own size and that every unit has a look.
 
+- `psuLabels.ts` has the specification labels, by maker.
 - `psuInside.ts` has what shows through the grilles: the filter's coils and capacitors, heatsinks and transformer.
 
 The holes are painted at 7 pixels a mm and cut out of the sheet by the picture, so the fan shows through them. The same holes
@@ -96,8 +97,13 @@ Two shapes to know about:
 - One wattage was measured per design. The others in the line have the same sockets here, which isn't confirmed. The SF750
   has one 8-pin socket fewer than the SF850, as in its pictures.
 - Where only one long side was seen, the other has a specification label, or the same print on both sides where the
-  label is known to be elsewhere. Specification labels have the usual headings
-  and the unit's wattage; the current figures and small print are grey bars, except on the Leadex, whose label could be read.
+  label is known to be elsewhere.
+- Specification labels (`psuLabels.ts`) follow Hardware Busters' straight photos of the Corsair RMe, RMx and SF, MSI A850GL,
+  A1000GLS and MPG A1000G, Seasonic Focus and Vertex, NZXT C1000, UD850GM, PN850M, Toughpower GF A3 and Lian Li SP850: layout,
+  colours, and the amps and watts of each wattage reviewed there. A wattage nobody read keeps the layout with grey bars for its
+  figures. The A1000GL, MEG, Core and C750 use their sister's layout, and its place on the A1000GL, MEG, Core, C750 and
+  Toughpower is a guess. The others have a plain label with the usual headings. Warnings, addresses, part and serial numbers
+  are marks that only look like print.
 - The Pure Power 13 M's label side is taken from the Pure Power 12's, read on a photo of the 1000W. The amps on both are the
   ones be quiet!'s site gives for each wattage.
 - Units with fixed cables end in a collar with cut cables; the cable bundle isn't drawn. Its place is a guess on the MAG

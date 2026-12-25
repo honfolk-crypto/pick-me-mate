@@ -12,6 +12,9 @@ import {
   type AcEdge, type FanEdge, type Pt, type PsuKitRegistry,
 } from './psuKit';
 import { psuInside } from './psuInside';
+import {
+  acUp, badge80, corsairSmall, corsairSquare, corsairWide, deepcoolLabel, gigabyteLabel, lianLiLabel, marks, msiLabel, nzxtLabel, rated, seasonicLabel, small, thermaltakeLabel, type Ratings,
+} from './psuLabels';
 import type { MeasuredPsuId } from './psuLookList';
 
 type Ctx = CanvasRenderingContext2D;
@@ -193,6 +196,7 @@ const STROKES: Record<string, Pt[][]> = {
   I: [[[0.5, 0], [0.5, 1]]],
   '0': [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0], [1, 0]]],
   '1': [[[0.2, 0], [0.6, 0], [0.6, 1]]],
+  '3': [[[0, 0], [1, 0], [1, 1], [0, 1]], [[0.15, 0.5], [1, 0.5]]],
   '5': [[[1, 0], [0, 0], [0, 0.5], [1, 0.5], [1, 1], [0, 1]]],
   '6': [[[1, 0], [0, 0], [0, 1], [1, 1], [1, 0.5], [0, 0.5]]],
   '7': [[[0, 0], [1, 0], [1, 1]]],
@@ -276,10 +280,16 @@ const coolerMaster = (x: number, y: number, w: number, h: number, ink: string, g
       });
     });
   }, turn);
+/** Thermaltake's folded T's, traced from its label. */
 const ttMark = (x: number, y: number, w: number, ink: string): Draw => (g) =>
   at(g, x, y, () => {
-    const k = w / 20;
-    area(g, ink, [[-10 * k, -7 * k], [-1 * k, -7 * k], [-1 * k, -2 * k], [-3 * k, -2 * k], [-3 * k, 7 * k], [-8 * k, 7 * k], [-8 * k, -2 * k], [-10 * k, -2 * k]], [[1 * k, -7 * k], [10 * k, -7 * k], [10 * k, -2 * k], [8 * k, -2 * k], [8 * k, 7 * k], [3 * k, 7 * k], [3 * k, -2 * k], [1 * k, -2 * k]]);
+    g.scale(w / 464, w / 464);
+    g.translate(-268, -236);
+    for (const u of [0, 186]) {
+      area(g, ink, [[36 + u, 118], [128 + u, 118], [222 + u, 186], [224 + u, 354], [131 + u, 354], [128 + u, 188], [36 + u, 188]]);
+      area(g, 'rgba(0,0,0,0.35)', [[126 + u, 130], [126 + u, 188], [82 + u, 188]]);
+    }
+    area(g, ink, [[408, 118], [500, 118], [500, 186], [408, 186]]);
   });
 const ttGear = (x: number, y: number, r: number, ink: string): Draw => (g) =>
   at(g, x, y, () => {
@@ -291,11 +301,7 @@ const ttGear = (x: number, y: number, r: number, ink: string): Draw => (g) =>
     for (let i = 0; i < 10; i++) at(g, 0, 0, () => area(g, ink, [[r * 0.7, -r * 0.16], [r, r * 0.16], [r * 0.7, r * 0.16]]), (i / 10) * Math.PI * 2);
     words(g, 'Tt', [-r * 0.38, -r * 0.34, r * 0.38, r * 0.34], ink, '800');
   });
-const eighty = ([a, b, c, d]: Rect, metal = '#d9a441'): Draw => (g) => {
-  block(g, metal, [a, b, c, d], 0.8);
-  words(g, '80', [a + 1, b + 1, c - 1, (b + d) / 2], '#17181a', '900');
-  words(g, 'PLUS', [a + 1, (b + d) / 2 + 1, c - 1, d - 1.2], '#17181a', '800');
-};
+const eighty = (r: Rect, metal = '#d9a441'): Draw => (g) => badge80(g, r, metal, metal === '#b8763a' || metal === '#c98a3f' ? 'BRONZE' : metal === '#c9cdd3' ? 'PLATINUM' : 'GOLD');
 const corsairName = ([a, b, c, d]: Rect, ink = WHITE): Draw => (g) => {
   const w = c - a;
   const y = (b + d) / 2;
@@ -336,8 +342,6 @@ const group = (s: string, x0: number, x1: number, y: number, leg: number, ink = 
   if (x1 - x0 > gap * 2) line(g, ink, 0.3, [[x0, y + leg], [x0, y], [m - gap, y]], [[m + gap, y], [x1, y], [x1, y + leg]]);
   label(g, s, m, y, h, ink);
 };
-/** What the ratings table says, where a photo of the unit's own label could be read: mains input, amps a rail, watts a group. */
-interface Ratings { ac: string; amps: string[]; watts: string[] }
 const RAILS = ['+3.3V', '+5V', '+12V', '-12V', '+5VSB'];
 /**
  * The specification label. The headings, rails and total are what every unit's label says; figures are printed only where
@@ -373,16 +377,17 @@ const spec = ([a, b, c, d]: Rect, name: string, w: number, paper: string, ink: s
   cell(`${w}W`, (x0 + head + x1) / 2, y + 14, 1.8);
   // Small print, a row of approval marks and the serial number's bar code.
   const right = x1 + 3;
-  for (let i = 0; i < 7; i++) line(g, ink, 0.4, [[right, y + 1 + i * 2.2], [c - 5 - ((i * 7) % 13), y + 1 + i * 2.2]]);
+  small(g, ink, right, y + 0.4, c - 5 - right, 7, 2.3, 1.1);
   const foot = y + 19;
   if (d - foot > 7) {
-    for (let i = 0; i < 6; i++) outline(g, ink, 0.35, [x0 + i * 6, foot, x0 + 4.4 + i * 6, foot + 4.4], i % 2 ? 2.2 : 0.4);
+    marks(g, ink, foot + 2.3, 4.4, ['CE', x0 + 1.8], ['FC', x0 + 9], ['UKCA', x0 + 15.2], ['EAC', x0 + 21], ['RCM', x0 + 27], ['BIN', x0 + 33.4]);
     const bar: Rect = [x0 + 40, foot, Math.min(x0 + 72, c - (metal ? 20 : 5)), foot + 5];
     if (bar[2] - bar[0] > 12) {
       block(g, '#eceded', bar, 0.3);
       for (let x = bar[0] + 1.2, i = 0; x < bar[2] - 1.4; x += 0.75 + ((i * 7) % 3) * 0.2, i++) block(g, '#17181a', [x, foot + 0.7, x + 0.2 + ((i * 5) % 3) * 0.12, foot + 4.3]);
     }
   }
+  if (d - foot > 24) small(g, ink, x0, foot + 9, (c - a) * 0.55, Math.floor((d - foot - 12) / 3), 3, 1.4);
   if (metal) eighty([c - 16, d - 15, c - 5, d - 3], metal)(g);
 };
 
@@ -467,6 +472,10 @@ const V12 = 12.6;
 const Y_RME = ys(7.6, 11.2, 3);
 const Y_SMALL = ys(6, 9, 2.3);
 const TYPE4 = 'DESIGNED FOR USE WITH GENUINE CORSAIR TYPE 4 CABLE SETS ONLY';
+type ByWatts = Record<number, Ratings>;
+const RME_RATED: ByWatts = { 650: rated('100 - 240V a.c. • 10 - 5A • 47 - 63Hz', '20 20 54.2 - 3', '110 650 - 15'), 750: rated('100 - 240V a.c. • 10 - 5A • 47 - 63Hz', '20 20 62.5 - 3', '110 750 - 15'), 1000: rated('100 - 240V a.c. • 12 - 6A • 47 - 63Hz', '20 20 83.3 - 3', '150 1000 - 15') };
+const RMX_RATED: ByWatts = { 750: rated('100 - 240V a.c. • 10 - 5A • 47 - 63Hz', '20 20 62.5 - 3', '150 750 - 15'), 850: rated('100 - 240V a.c. • 10 - 5A • 47 - 63Hz', '20 20 70.8 - 3', '150 849.6 - 15'), 1000: rated('100 - 240V a.c. • 12 - 6A • 47 - 63Hz', '20 20 83.3 - 3', '150 1000 - 15') };
+const SF_RATED: ByWatts = { 750: rated('100V a.c. - 240V a.c. • 10A - 5A', '20 20 62.5 - 3', '130 750 - 15'), 850: rated('100V a.c. - 240V a.c. • 10A - 5A • 47Hz - 63Hz', '20 20 70.8 - 3', '130 850 - 15'), 1000: rated('100V a.c. - 240V a.c. • 12A - 6A • 47Hz - 63Hz', '20 20 83.3 - 3', '130 1000 - 15') };
 const rme = (w: number): PsuSpec => ({
   cut: 5,
   fan: {
@@ -503,7 +512,7 @@ const rme = (w: number): PsuSpec => ({
       words(g, `RM${w}e`, [83, 36, 134, 51], WHITE, '600', COND);
     },
   },
-  far: { fan: 'fan-down', ink: (g) => { spec([0, 22, 140, 64], '', w, '#dfe1e3', '#2a2b2e')(g); block(g, '#0a0a0b', [0, 22, 140, 30]); corsairName([5, 24, 24, 28])(g); words(g, `RM${w}e`, [116, 24, 135, 28], WHITE); } },
+  far: { fan: 'fan-down', ink: corsairWide([0, 22, 140, 64], `RM${w}e`, w, corsairName, RME_RATED[w]) },
 });
 
 const rmx = (w: number): PsuSpec => ({
@@ -546,7 +555,8 @@ const rmx = (w: number): PsuSpec => ({
       words(g, `RM${w}x`, [88, 33, 150, 49], WHITE, '600', COND);
     },
   },
-  top: spec([14, 30, 146, 120], `RM${w}x`, w, '#dfe1e3', '#2a2b2e', '#d9a441'),
+  // Glued on upside down as seen with the mains end at the top.
+  top: acUp(150, (g) => at(g, 126.7, 96, corsairSquare([0, 0, 102.3, 81], `RM${w}x`, w, corsairName, RMX_RATED[w]), Math.PI)),
 });
 
 const sf = (w: number): PsuSpec => {
@@ -601,8 +611,19 @@ const sf = (w: number): PsuSpec => {
       more: lip(6, 119, 8, false, 64, [36, 107]),
     },
     near: { fan: 'fan-down', ink: (g) => { corsairName([7, 32, 42, 40])(g); words(g, `SF${w}`, [58, 30, 94, 43], WHITE, '600', COND); } },
-    far: { fan: 'fan-down', ink: (g) => { spec([4, 8, 96, 56], '', w, '#dfe1e3', '#2a2b2e')(g); block(g, '#0d0d0e', [4, 8, 96, 17]); corsairName([7, 10.5, 28, 14.5])(g); words(g, `SF${w}`, [76, 10.5, 93, 14.5], WHITE); } },
-    top: bits,
+    far: { fan: 'fan-down', ink: corsairSmall([3, 8, 97, 54.3], `SF${w}`, w, corsairName, SF_RATED[w]) },
+    top: (g) => {
+      // Rows of small triangles pressed into the whole side, with Corsair's sails in the middle.
+      const tris: Pt[][] = [];
+      for (let i = 0; i < 12; i++) for (let j = 0; j < 14; j++) {
+        const [x, y] = [8 + i * 7.8, 9 + j * 8.2 + (i % 2) * 4.1];
+        if (y > 118 || (Math.abs(x - 50) < 9 && Math.abs(y - 62) < 9) || (i * 5 + j * 3) % 11 === 0) continue;
+        tris.push([[x - 1.7, y - 2.4], [x + 2.6, y], [x - 1.7, y + 2.4]]);
+      }
+      pressed(tris, false, 0.45)(g);
+      at(g, 50, 62.4, corsair(13, 'rgba(255,255,255,0.16)'), Math.PI / 2);
+      at(g, 50, 62, corsair(13, '#0f1012'), Math.PI / 2);
+    },
   };
 };
 
@@ -672,6 +693,13 @@ const glSticker = (w: number): Side => ({
     for (const x of [4.6, 134.4]) block(g, '#050506', [x, 47.5, x + 1.6, 54], 0.7);
   },
 });
+const msiMark = (r: Rect): Draw => (g) => words(g, 'msi', r, WHITE, 'italic 900');
+/** The line's name as on MSI's labels: MAG, MPG or MEG, then the model. */
+const msiModel = (line: string, model: string) => (r: Rect): Draw => (g) => {
+  const at1 = r[0] + (r[2] - r[0]) * 0.23;
+  msiName(line, [r[0], r[1], at1, r[3]], WHITE)(g);
+  msiName(model, [at1 + (r[2] - r[0]) * 0.035, r[1], r[2], r[3]], WHITE, 0)(g);
+};
 const agl = (w: number): PsuSpec => ({
   fan: {
     ac: 'left', at: [70.5, 75, 58, 7],
@@ -697,7 +725,7 @@ const agl = (w: number): PsuSpec => ({
   },
   near: glSticker(w),
   far: glSticker(w),
-  top: spec([12, 25, 128, 125], `MAG A${w}GL PCIE5`, w, '#141517', '#c6c8cb', '#d9a441'),
+  top: msiLabel([15, 76, 125.5, 140], w, msiMark, msiModel('MAG', `A${w}GL PCIE5`), w === 850 ? rated('100-240V~, 12A, 47-63Hz', '20.0 20.0 70.5 0.3 2.5', '110 846 3.6 12.5') : undefined),
 });
 
 const GOLD = '#b7a173';
@@ -735,7 +763,7 @@ const meg: PsuSpec = {
   },
   far: { fan: 'fan-up', ...msiPlate('#b7a173', 'MEG', [11, 6, 38, 73], 43, 107, 150, 1) },
   near: { fan: 'fan-down', ...msiPlate('#b7a173', 'MEG', [11, 13, 38, 80], 43, 107, 150, -1) },
-  top: spec([30, 25, 146, 125], 'MEG Ai1300P PCIE5', 1300, '#101112', '#c6c8cb', '#c9cdd3'),
+  top: acUp(150, msiLabel([19.5, 85, 130.5, 149], 1300, msiMark, msiModel('^=G', 'AI1300P PCIE5'), undefined, '#c9cdd3', 'PLATINUM')),
 };
 /** MSI's MPG and MEG long side: a metal plate at the AC end with its name, a dark facet, then slanted ribs. */
 function msiPlate(colour: string, name: string, [a, b, c, d]: Rect, x0: number, x1: number, end: number, slope: 1 | -1): Pick<Side, 'ink' | 'more'> {
@@ -807,10 +835,25 @@ const mpg = (w: number): PsuSpec => ({
   },
   near: { fan: 'fan-down', ...msiPlate('#b9bcc0', 'msi', [11, 18, 35, 85], 41, 108, 148, -1) },
   far: { fan: 'fan-up', ...msiPlate('#b9bcc0', 'MPG', [11, 1, 35, 68], 41, 108, 148, 1) },
-  top: spec([20, 25, 134, 125], `MPG A${w}G PCIE5`, w, '#141517', '#c6c8cb', '#d9a441'),
+  top: acUp(150, msiLabel([15.7, 73, 125.7, 136], w, msiMark, msiModel('MPG', `A${w}G PCIE5`), w === 1000 ? rated('100-240V~, 13A, 50-60Hz', '22.0 22.0 83.5 0.3 3.0', '120 1000 3.6 15') : undefined)),
 });
 
 const TT_SLOTS = slots(12.4, 2.8, 15.4, 4.9);
+const gfa3Side = (w: number): Side => ({
+  fan: 'fan-up',
+  holes: (s) => TT_SLOTS(s, inRects([12, 9, 128, 23.5])),
+  ink: (g) => {
+    block(g, '#0f1012', [0.6, 24, 139, 73.6], 1.6);
+    ttMark(12.4, 34.5, 15.3, WHITE)(g);
+    words(g, 'thermaltake', [23.4, 31.7, 54.3, 38], GREY, '300');
+    words(g, 'TOUGHPOWER SERIES', [77.5, 30.4, 134, 34.8], WHITE, '300');
+    words(g, 'ATX 3.0 POWER SUPPLY', [102, 36.4, 134, 38.6], GREY, '400');
+    eighty([8, 59.6, 15, 69.6])(g);
+    words(g, 'TOUGHPOWER GF A3', [17.2, 61.2, 103, 68], WHITE, '300');
+    words(g, `${w}W`, [105, 61.2, 131, 68], WHITE, '900');
+    shellSeam(76.5, 140, [63, 75.5])(g);
+  },
+});
 const gfa3 = (w: number): PsuSpec => ({
   fan: {
     ac: 'left', at: [72, 76, 58, 7],
@@ -824,10 +867,15 @@ const gfa3 = (w: number): PsuSpec => ({
     },
   },
   ac: {
-    fan: 'fan-up', socket: [107, 30, 136, 54], sw: [110, 57, 130, 71],
-    holes: (s) => TT_SLOTS(s, but(inRects([9, 7, 143, 84]), [74, 27, 104, 57], [100, 25, 146, 75])),
-    ink: (g) => label(g, 'Smart Zero Fan', 88, 52, 1.8, WHITE),
-    more: (k, f) => { k.box(f, [82, 32, 93, 48], 0, 0.7, k.p.plastic); k.box(f, [84, 34, 91, 40], 0.7, 1.3, k.p.black); },
+    // Measured with the fan up and drawn fan down, as its socket stands.
+    fan: 'fan-down', socket: [18.4, 34.1, 49.1, 56.3], sw: [23.8, 16.4, 44.3, 31], oFirst: true,
+    holes: (s) => TT_SLOTS(s, (x, y) => but(inRects([9, 6, 144, 82]), [73, 25, 134, 53], [101, 52, 131, 71])(150 - x, 86 - y)),
+    ink: (g) => at(g, 150, 86, () => { label(g, 'Smart Zero Fan', 85, 49.2, 2, WHITE); label(g, 'ON', 84.2, 34.3, 1.3, WHITE); label(g, 'OFF', 84.2, 38.7, 1.3, WHITE); }, Math.PI),
+    more: (k, f) => {
+      k.box(f, [60, 41, 71, 56], 0, 0.5, k.p.plastic);
+      k.screwHead(f, 54, 45.6, 2.4);
+      k.screwHead(f, 13.5, 45.3, 2.4);
+    },
   },
   cables: {
     fan: 'fan-up',
@@ -846,21 +894,9 @@ const gfa3 = (w: number): PsuSpec => ({
       outline(g, GREY, 0.25, [100, 52, 148, 80]);
     },
   },
-  far: {
-    fan: 'fan-up',
-    holes: (s) => TT_SLOTS(s, inRects([14, 11, 134, 26])),
-    ink: (g) => {
-      block(g, '#17181b', [0, 27, 140, 80]);
-      ttMark(14, 38, 14, SILVER)(g);
-      words(g, 'thermaltake', [25, 34, 58, 40.5], GREY, '400');
-      words(g, 'TOUGHPOWER SERIES', [83, 34, 136, 38.5], SILVER, '400');
-      words(g, 'ATX 3.0 POWER SUPPLY', [106, 41, 136, 43.5], GREY, '400');
-      eighty([10, 64, 18, 75])(g);
-      words(g, 'TOUGHPOWER GF A3', [21, 66.5, 109, 73.5], SILVER, '300');
-      words(g, `${w}W`, [112, 66.5, 137, 73.5], WHITE, '900');
-    },
-  },
-  near: { fan: 'fan-up', holes: (s) => TT_SLOTS(s, inRects([14, 11, 134, 26])), ink: spec([2, 27, 138, 80], 'TOUGHPOWER GF A3', w, '#0f1011', '#b9bbbf', '#d9a441') },
+  far: gfa3Side(w),
+  near: gfa3Side(w),
+  top: thermaltakeLabel([2, 22, 138, 128], 'TOUGHPOWER GF A3', w, (r) => ttMark((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, r[2] - r[0], WHITE), w === 850 ? rated('Input Voltage: 100 - 240Vac | Input Current: 10A Max. | Frequency: 50Hz - 60Hz', '20 20 70.8 0.3 3', '100 849.6 3.6 15') : undefined),
 });
 
 const tufGold: PsuSpec = {
@@ -962,7 +998,7 @@ const ud850: PsuSpec = {
   },
   far: gigaSide,
   near: gigaSide,
-  top: spec([10, 25, 130, 125], 'UD850GM PG5 V2', 850, '#17181a', '#b9bbbf', '#d9a441'),
+  top: acUp(150, (g) => at(g, 133.9, 4.3, gigabyteLabel([0, 0, 129.4, 115.1], 'UD850GM', 'PG5 V2', 850, rated('Input Voltage: 100-240V~  12-6.5A  60-50 Hz', '20 20 70.8 0.3 3', '105 850 3.6 15')), Math.PI / 2)),
 };
 
 const TEAL = '#35c3cc';
@@ -984,7 +1020,7 @@ const pn: PsuSpec = {
   },
   near: { fan: 'fan-down', ink: (g) => { line(g, '#383a3e', 0.5, [[0, 12], [140, 12]]); at(g, 120, 67.5, deepcool(13, TEAL)); } },
   far: { fan: 'fan-down', ink: (g) => line(g, '#383a3e', 0.5, [[0, 12], [140, 12]]) },
-  top: spec([12, 25, 128, 125], 'PN850M', 850, '#141416', '#b9bbbf', '#d9a441'),
+  top: acUp(150, deepcoolLabel([20.4, 19.2, 130.5, 119], 'PN850M', 850, deepcool(52, '#36a9c9'), rated('100-240Vac 10-5A 50-60Hz', '20 20 70.5 0.3 3', '110 846 3.6 15'))),
 };
 
 /** A line of print too small to read: words of uneven length. */
@@ -1130,7 +1166,7 @@ const a1000gl: PsuSpec = {
   top: a1000Label,
 };
 /** The second version has its own sticker; its AC end and label have not been seen. */
-const a1000gl2: PsuSpec = { ...a1000gl, ...a1000Sides(a1000Sticker2), top: spec([15, 25, 135, 125], 'MAG A1000GL PCIE5 II', 1000, '#141517', '#c6c8cb', '#d9a441') };
+const a1000gl2: PsuSpec = { ...a1000gl, ...a1000Sides(a1000Sticker2), top: msiLabel([20, 76, 130.5, 140], 1000, msiMark, msiModel('MAG', 'A1000GL PCIE5 II')) };
 
 const bn = (w: number): PsuSpec => ({
   steel: '#212226',
@@ -1235,7 +1271,7 @@ const focus = (w: number): PsuSpec => ({
   },
   near: focusSide('fan-up'),
   far: focusSide('fan-down'),
-  top: (g) => { spec([12, 25, 128, 125], `FOCUS GX-${w}`, w, '#0f1011', '#b9bbbf', '#d9a441')(g); block(g, '#a98a45', [70, 40, 124, 58]); words(g, `GX-${w}`, [75, 45, 105, 53], '#17181a', '800'); },
+  top: acUp(150, seasonicLabel([8.9, 55, 143.5, 126], `GX-${w}`, w, (r) => seasonic(r, WHITE), (r) => focusName(r, WHITE), `FOCUS GX-${w}`, { 850: rated('100-240 Vac  11-5.5 A  50-60 Hz', '20 20 70 0.3 3', '100 840 3.6 15'), 1000: rated('100-240 Vac  13-6.5 A  50-60 Hz', '25 25 83 0.3 3', '125 996 3.6 15') }[w])),
 });
 
 const coreSide = (fan: FanEdge): Side => ({
@@ -1287,7 +1323,7 @@ const core = (w: number): PsuSpec => ({
   },
   near: coreSide('fan-down'),
   far: coreSide('fan-up'),
-  top: spec([10, 25, 130, 125], `CORE GX-${w}`, w, '#141517', '#b9bbbf', '#d9a441'),
+  top: acUp(150, seasonicLabel([8.9, 55, 143.5, 126], `GX-${w}`, w, (r) => seasonic(r, WHITE), (r) => coreName(r[0] + 70, (r[1] + r[3]) / 2, 66, WHITE), `CORE GX-${w}`)),
 });
 
 const vertexSide = (fan: FanEdge): Side => ({
@@ -1350,7 +1386,7 @@ const vertex = (w: number): PsuSpec => ({
   },
   near: vertexSide('fan-up'),
   far: vertexSide('fan-down'),
-  top: (g) => { spec([14, 25, 146, 125], `VERTEX GX-${w}`, w, '#0f1011', '#b9bbbf', '#d9a441')(g); block(g, '#a98a45', [84, 40, 142, 58]); words(g, `GX-${w}`, [89, 45, 120, 53], '#17181a', '800'); },
+  top: acUp(150, seasonicLabel([6.5, 75, 142, 143], `GX-${w}`, w, (r) => seasonic(r, WHITE), (r) => vertexName(r, WHITE), `VERTEX GX-${w}`, w === 1200 ? rated('100-240Vac  15-7.5 A  50-60 Hz', '25 25 100 0.3 3', '125 1200 3.6 15') : undefined)),
 });
 
 const honeycomb = ([a, b, c, d]: Rect): Draw => (g) => {
@@ -1758,7 +1794,7 @@ const nzxtC = (w: number): PsuSpec => ({
   },
   near: nzxtSide('near', w),
   far: nzxtSide('far', w),
-  top: spec([12, 25, 140, 125], `C${w} GOLD`, w, '#1a1b1e', '#8d9096', '#d9a441'),
+  top: acUp(150, nzxtLabel([11, 70.5, 137, 132], w, { 1000: rated('100V-240V~ 13A 50Hz-60Hz', '22 22 83.3 - 3', '120 1000 - 15'), 1200: rated('100V-240V~ 14A 50Hz-60Hz', '22 22 100 - 3', '120 1200 - 15') }[w])),
 });
 const coreSideNzxt: Side = {
   fan: 'fan-down',
@@ -1794,7 +1830,7 @@ const c750: PsuSpec = {
   },
   near: coreSideNzxt,
   far: coreSideNzxt,
-  top: spec([15, 25, 135, 125], 'C750 CORE', 750, '#1a1b1e', '#8d9096', '#d9a441'),
+  top: acUp(150, nzxtLabel([12, 66, 138, 127.5], 750)),
 };
 
 const bx1Holes = (s: Pt): Draw => TT_SLOTS(s, inRects([10, 62, 134, 77]));
@@ -1890,7 +1926,7 @@ const gls: PsuSpec = {
   },
   near: glsSide,
   far: { ...glsSide, fan: 'fan-down' },
-  top: spec([15, 25, 135, 125], 'MAG A1000GLS PCIE5', 1000, '#141415', '#c6c8cb', '#d9a441'),
+  top: acUp(150, msiLabel([19.4, 76, 130.3, 143], 1000, msiMark, msiModel('MAG', 'A1000GLS PCIE5'), rated('100-240V~, 12A, 47-63Hz', '20.0 20.0 83.3 0.3 3.0', '100 999.6 3.6 15'))),
 };
 
 const bronze: PsuSpec = {
@@ -1981,7 +2017,7 @@ const sp = (w: number): PsuSpec => ({
       words(g, `SP${w}`, [56, 25, 91, 36.5], '#1d1e20', '600', COND);
     },
   },
-  near: { fan: 'fan-up', ink: spec([2, 10, 98, 53], 'LIAN LI', w, '#18191b', '#b9bbbf', '#d9c9a0') },
+  near: { fan: 'fan-up', ink: (g) => { line(g, '#0c0d0e', 0.8, [[0, 8], [100, 8]], [[0, 55], [100, 55]]); lianLiLabel([1, 9.2, 99, 55], w, lianLi(27, WHITE), w === 850 ? rated('100-240V~ 60-50Hz 10A Max.', '20 20 70 0.3 2.5', '100 850 3.6 15') : undefined)(g); } },
 });
 
 /** Republic of Gamers' eye, `w` mm wide with its middle at (x, y). */
