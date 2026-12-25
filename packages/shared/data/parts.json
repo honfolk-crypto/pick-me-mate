@@ -43566,6 +43566,200 @@
  },
  {
   "category": "fan",
+  "slug": "fan-arctic-p12-pro-pst",
+  "name": "P12 Pro PST Black",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00306A",
+  "makerUrl": "https://www.arctic.de/us/P12-Pro-PST/ACFAN00306A",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 3000,
+   "cfm": 77,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p12-pro-pst-white",
+  "name": "P12 Pro PST White",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00308A",
+  "makerUrl": "https://www.arctic.de/us/P12-Pro-PST-White/ACFAN00308A",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 3000,
+   "cfm": 77,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p12-pro-a-rgb",
+  "name": "P12 Pro A-RGB Black",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00309A",
+  "makerUrl": "https://www.arctic.de/us/P12-Pro-A-RGB/ACFAN00309A",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 3000,
+   "cfm": 77,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p12-pro-a-rgb-white",
+  "name": "P12 Pro A-RGB White",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00311A",
+  "makerUrl": "https://www.arctic.de/us/P12-Pro-A-RGB-White/ACFAN00311A",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 3000,
+   "cfm": 77,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p14-pro-pst",
+  "name": "P14 Pro PST Black",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00314A",
+  "makerUrl": "https://www.arctic.de/us/P14-Pro-PST/ACFAN00314A",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 27,
+   "rpm": 2500,
+   "cfm": 110,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p14-pro-pst-white",
+  "name": "P14 Pro PST White",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00317A",
+  "makerUrl": "https://www.arctic.de/us/P14-Pro-PST-White/ACFAN00317A",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 27,
+   "rpm": 2500,
+   "cfm": 110,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p14-pro-a-rgb",
+  "name": "P14 Pro A-RGB Black",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00315A",
+  "makerUrl": "https://www.arctic.de/us/P14-Pro-A-RGB/ACFAN00315A",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 27,
+   "rpm": 2500,
+   "cfm": 110,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p14-pro-a-rgb-white",
+  "name": "P14 Pro A-RGB White",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00318A",
+  "makerUrl": "https://www.arctic.de/us/P14-Pro-A-RGB-White/ACFAN00318A",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 27,
+   "rpm": 2500,
+   "cfm": 110,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p14-pro-reverse",
+  "name": "P14 Pro Reverse",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00329A",
+  "makerUrl": "https://www.arctic.de/us/P14-Pro-Reverse/ACFAN00329A",
+  "specs": {
+   "rev": 1,
+   "size": 140,
+   "n": 1,
+   "t": 30,
+   "rpm": 2650,
+   "cfm": 98,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-be-quiet-pure-wings-3-140mm-pwm",
   "name": "Pure Wings 3 140mm PWM Black",
   "brand": "be quiet!",

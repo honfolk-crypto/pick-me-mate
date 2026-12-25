@@ -1159,8 +1159,8 @@ const LOOKS: Record<MeasuredLookId, Look> = {
   },
   'p12-pro': {
     blades: P12_PRO, hub: 26, cap: 21, open: 55.5, back: 25, struts: { n: 4, w: 4.5, a: 41, off: 20 },
-    frame: DARK, blade: ['#2f3135', '#2f3135'], capCol: ['#26272a', '#26272a'],
-    print: () => arctic(18, '#6b6e74', '#08090a'),
+    frame: DARK, blade: ['#2f3135', '#eceef0'], capCol: ['#26272a', '#e4e6e9'],
+    print: (w) => (w ? arctic(18, '#a4a8ae', '#c3c6cb') : arctic(18, '#6b6e74', '#08090a')),
     backLabel: () => arctic(17, '#3b3d42'),
     body: p12ProBody,
   },
@@ -1958,7 +1958,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
   const make: Record<Mat, () => THREE.Material> = {
     frame: () => frameM,
     pad: () => std({ color: pick(PADS[look] ?? l.frame), roughness: 0.92 }),
-    dark: () => std({ color: white && look !== 'tl-wireless' && look !== 'tl-lcd-wireless' && look !== 'm25-rgb' ? '#6d7177' : '#08090a', roughness: 0.6 }),
+    dark: () => std({ color: white && look !== 'tl-wireless' && look !== 'tl-lcd-wireless' && look !== 'm25-rgb' ? (look.startsWith('p12-pro') ? '#b9bdc3' : '#6d7177') : '#08090a', roughness: 0.6 }),
     metal: () => std({ color: '#d5d8dd', metalness: 0.7, roughness: 0.3 }),
     brass: () => std({ color: '#c9a24a', metalness: 0.85, roughness: 0.32 }),
     blade: () => bladeM,
