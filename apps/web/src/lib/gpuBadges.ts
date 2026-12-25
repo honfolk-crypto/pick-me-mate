@@ -149,27 +149,37 @@ export const challenger: Draw = (g, ink) => {
   });
   g.restore();
 };
-const eagle: Draw = (g, ink) => {
-  stroke(g, ink, 0.075, [[0.56, -0.62], [0.02, -0.22], [0, -0.42], [-0.44, 0.36], [-0.3, 0.66], [0.42, 0.24], [0.22, 0.12], [-0.12, 0.34], [-0.14, 0.2], [0.24, -0.16], [0.56, -0.62], [0.5, -0.56]]);
-};
-const globe: Draw = (g, ink) => {
-  const lw = 0.045;
-  circle(g, ink, lw, 0.52);
-  g.strokeStyle = ink;
-  g.lineWidth = lw;
-  for (const rx of [0.18, 0.38]) {
-    g.beginPath();
-    g.ellipse(0, 0, rx, 0.52, 0.3, 0, Math.PI * 2);
-    g.stroke();
+/** The AORUS Master's hub: a bright rim round a fine ring, TUFO between them, and a faint globe or rays in the middle. */
+const master = (mark: Draw, rays: boolean): Draw => (g, ink) => {
+  circle(g, '#b9b6ae', 0.045, 0.965);
+  circle(g, '#8d8b86', 0.018, 0.8);
+  for (let i = 0; i < 9; i++) {
+    g.save();
+    g.rotate((i / 9) * Math.PI * 2);
+    word('TUFO', 0.2, -0.875, '700')(g, '#8d8b86');
+    g.restore();
   }
-  stroke(g, ink, lw, [[-0.5, -0.1], [0.5, -0.1]], [[-0.44, -0.29], [0.44, -0.29]], [[-0.47, 0.2], [0.47, 0.2]]);
+  if (rays)
+    for (let i = 0; i < 90; i++) {
+      const [c, s] = [Math.cos((i / 90) * Math.PI * 2), Math.sin((i / 90) * Math.PI * 2)];
+      stroke(g, '#46525f', 0.018, [[c * 0.6, s * 0.6], [c * 0.77, s * 0.77]]);
+    }
+  else {
+    circle(g, '#34363b', 0.02, 0.5);
+    g.lineWidth = 0.02;
+    for (const [rx, a] of [[0.18, 0.3], [0.36, 0.3], [0.18, 1.9], [0.36, 1.9]] as const) {
+      g.beginPath();
+      g.ellipse(0, 0, rx, 0.5, a, 0, Math.PI * 2);
+      g.stroke();
+    }
+  }
+  mark(g, ink);
 };
-const orbit: Draw = (g, ink) => {
-  g.strokeStyle = ink;
-  g.lineWidth = 0.09;
-  g.beginPath();
-  g.ellipse(0, 0, 0.78, 0.26, -0.6, -0.5, Math.PI + 0.5);
-  g.stroke();
+const eagle: Draw = (g, ink) => {
+  g.save();
+  g.scale(0.85, 0.85);
+  stroke(g, ink, 0.1, [[0.56, -0.62], [0.02, -0.22], [0, -0.42], [-0.44, 0.36], [-0.3, 0.66], [0.42, 0.24], [0.22, 0.12], [-0.12, 0.34], [-0.14, 0.2], [0.24, -0.16], [0.56, -0.62], [0.5, -0.56]]);
+  g.restore();
 };
 export const taichi: Draw = (g, ink) => {
   const half: P[] = [[0.12, -0.4], [-0.26, -0.4], [-0.5, 0], [-0.26, 0.4], [-0.16, 0.4], [0.06, -0.18]];
@@ -384,9 +394,9 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'gb-eagle': [{ draw: all(silver, word('EAGLE', 1.45, 0, '700')), ink: '#1f93c4', keep: 1 }, { draw: all(silver, word('GIGABYTE', 1.55, 0, '900')), ink: INK }],
   'gb-gaming': [{ draw: word('GIGABYTE', 1.6, 0, '900'), ink: '#ffffff', disc: '#46525f' }, { draw: gigabyteG, ink: '#ffffff', disc: '#46525f' }],
   aorus: [
-    { draw: all(dashRing(2, 0.2, 0.04), globe, word('AORUS', 1.25, 0, 'italic 900')), ink: PALE },
-    { draw: all(dashRing(2, 0.2, 0.04), eagle), ink: PALE },
-    { draw: all(dashRing(2, 0.2, 0.04), globe, orbit), ink: PALE },
+    { draw: master(word('AORUS', 1.45, 0, 'italic 900'), false), ink: '#c9c4ba', disc: '#101114' },
+    { draw: master(eagle, true), ink: '#a9a598', disc: '#101114' },
+    { draw: master(word('AORUS', 1.45, 0, 'italic 900'), false), ink: '#c9c4ba', disc: '#101114' },
   ],
   'zotac-solid': [{ draw: hornMark, ink: '#ffffff' }],
   'zotac-amp': [{ draw: hornMark, ink: '#ffffff' }],

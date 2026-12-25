@@ -811,28 +811,39 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     corners: [{ cut: 5 }, { cut: 5 }, { cut: 5 }, { cut: 5 }],
     lip: { col: '#1d1e21', fin: 'gloss' },
     face(k) {
-      const P: Paint = { col: '#303236', fin: 'coated' };
-      const M: Paint = { col: '#151619', fin: 'gloss' };
+      const at = photo(k, [76, 55, 1737, 677], 632, 1161);
       const last = k.xs.at(-1)!;
-      const h = k.yt - k.yb;
-      // One raised ribbon weaves above the first fans and below the last, over finely patterned corners.
-      k.panel([[2, k.yb + 5], [5, k.yb + 2], [k.len * 0.62, k.yb + 2], [k.len * 0.5, k.yb + h * 0.16], [k.len * 0.36, k.yb + h * 0.2], [2, k.yb + h * 0.3]], P, { bevel: 1.2 });
-      k.panel([[k.len * 0.2, k.yt - 2], [k.len - 5, k.yt - 2], [k.len - 2, k.yt - 5], [k.len - 2, k.yb + h * 0.5], [last, k.yt - h * 0.18], [k.len * 0.5, k.yt - h * 0.14], [k.len * 0.3, k.yt - h * 0.1]], P, { bevel: 1.2 });
-      k.panel([[2, k.yt - 5], [5, k.yt - 2], [k.len * 0.19, k.yt - 2], [k.len * 0.27, k.yt - h * 0.2], [k.len * 0.2, k.yt - h * 0.4], [2, k.yb + h * 0.4]], M, { down: 0.8 });
-      k.panel([[k.len * 0.64, k.yb + 2], [k.len - 5, k.yb + 2], [k.len - 2, k.yb + 5], [k.len - 2, k.yb + h * 0.46], [last, k.yb + h * 0.3], [k.len * 0.55, k.yb + h * 0.17]], M, { down: 0.8 });
-      // Fine rings spread through the glossy corners from the fan beside them.
-      for (let i = 0; i < 8; i++) {
-        k.pen(arcOf(k, k.xs[0]!, k.r + 10 + i * 2.4, Math.PI * 0.56, Math.PI * (0.86 - i * 0.008)), 0.5, '#4a4c51');
-        k.pen(arcOf(k, last, k.r + 10 + i * 2.4, -Math.PI * 0.42, -Math.PI * 0.14), 0.5, '#4a4c51');
-      }
-      // Light crescents under the last fan and over the first.
-      const crescent = (x: number, a0: number, a1: number) => {
-        const q = arcOf(k, x, k.r + 5.5, a0, a1);
-        if (q.length > 3) k.lamp(ribbon(q, 1.6));
+      // Glossy corners with a rainbow film, over the first fan and under the last.
+      const M: Paint = { col: '#0f1013', fin: 'gloss' };
+      k.panel(at([90, 66], [410, 66], [740, 100], [900, 112], [900, 200], [545, 240], [84, 240]), M, { down: 1 });
+      k.panel(at([1724, 480], [1718, 666], [1400, 668], [1040, 622], [900, 610], [900, 540], [1240, 500]), M, { down: 1 });
+      // One raised ribbon weaves between them, from low by the bracket to high at the far end.
+      k.panel(
+        at(
+          [80, 213], [150, 206], [545, 170], [650, 159], [1020, 128], [1390, 90], [1500, 82], [1570, 88], [1645, 118], [1700, 185], [1724, 300], [1724, 506],
+          [1650, 512], [1240, 577], [1070, 586], [800, 621], [420, 658], [330, 660], [215, 640], [120, 565], [86, 450],
+        ),
+        { col: '#373a3d', fin: 'coated' },
+        { bevel: 1.2 },
+      );
+      const arc = (x: number, r: number, a: number, b: number, w: number, col: string) => k.pen(arcOf(k, x, r, (a * Math.PI) / 180, (b * Math.PI) / 180).filter(([px, py]) => px > 5 && px < k.len - 5 && py > k.yb + 3 && py < k.yt - 3), w, col);
+      const film = (x: number, a: number, b: number, band: string[], rays: string[]) => {
+        for (let j = 0; j < 6; j++) {
+          const [from, to] = [a + ((b - a) * j) / 6, a + ((b - a) * (j + 1)) / 6];
+          arc(x, k.r + 3.4, from, to, 2.8, band[j]!);
+          // The lines above it are broken here and there, and shorter the further out they are.
+          for (let i = 0; i < 7; i++) if (j > (i - 4) / 2 && j < 5 - (i - 4) / 2) arc(x, k.r + 6.2 + i * 1.35, from + ((i * 5 + j) % 7 === 0 ? 2.4 : 0), to - ((i * 3 + j * 2) % 5 === 0 ? 1.8 : 0), 0.75, rays[j]!);
+        }
       };
-      crescent(last, -Math.PI * 0.72, -Math.PI * 0.24);
-      crescent(k.xs[0]!, Math.PI * 0.62, Math.PI * 0.85);
-      k.pen([[k.len - 24, k.yb + 5], [k.len - 6, k.yb + 5], [k.len - 6, k.yb + 23], [k.len - 24, k.yb + 5]], 0.8, '#8b8e93');
+      film(k.xs[0]!, 50, 141, ['#a9a6e8', '#a3b8ea', '#93cbe6', '#92d8e0', '#9cdcd2', '#b4e2c6'], ['#6b4596', '#7450a4', '#5a68ad', '#3f87ac', '#3f9fae', '#3a8f9a']);
+      film(last, -129, -40, ['#d99bcb', '#e8a9c0', '#eeb4ae', '#f0b598', '#f1b27e', '#efac69'], ['#8f4588', '#9c4c8c', '#a0587f', '#7f6090', '#5a6c9a', '#40789a']);
+      // Fine broken rings pressed into the ribbon round the outside of the first and last fans.
+      for (let i = 0; i < 8; i++)
+        for (let j = 0; j < 7; j++) {
+          const [from, to] = [j * 19 + ((i * 7) % 5), j * 19 + 17.5 - ((i * 3) % 4)];
+          arc(k.xs[0]!, k.r + 4 + i * 1.5, 176 + from, 176 + to, 0.55, '#191a1d');
+          arc(last, k.r + 4 + i * 1.5, -4 + from, -4 + to, 0.55, '#191a1d');
+        }
     },
   },
 

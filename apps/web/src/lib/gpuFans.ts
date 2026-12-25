@@ -56,7 +56,7 @@ export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   'gb-low': { ...BROAD, n: 7, root: 0.5, tip: 0.66, sweep: 24, hub: 0.44 },
   'gb-eagle': HAWK,
   'gb-gaming': { ...GIGABYTE, n: 7, root: 0.6, tip: 0.74, sweep: 33, curl: 13, hub: 0.4 },
-  aorus: { ...HAWK, root: 0.72, tip: 0.86, hub: 0.32 },
+  aorus: { ...HAWK, root: 0.6, tip: 0.8, hub: 0.3, ribs: 0, hoops: 4 },
   'aorus-elite': { n: 7, root: 0.86, tip: 0.5, sweep: 46, curl: 6, hub: 0.36, round: 1, counter: 1 },
   'zotac-solid': ZOTAC,
   'zotac-amp': ZOTAC,

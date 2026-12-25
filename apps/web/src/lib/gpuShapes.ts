@@ -225,6 +225,8 @@ export interface BladeShape {
   round?: 1;
   /** Raised ridges running along each blade. */
   ribs?: number;
+  /** Raised ridges running across each blade, on its inner half. */
+  hoops?: number;
   /** Straight edges with a sharp bend: how far out it sits (0 hub, 1 tip) and how far it leans there, in degrees. */
   bend?: [at: number, lean: number];
 }
@@ -234,7 +236,7 @@ export interface BladeShape {
  * inlet is at -z; `hand` 1 turns anticlockwise about z, -1 is the same fan mirrored.
  */
 export function gpuBlades(rh: number, rt: number, depth: number, b: BladeShape, hand: 1 | -1 = 1): THREE.BufferGeometry[] {
-  const U = b.bend ? 12 : 13;
+  const U = b.bend ? 12 : b.hoops ? 20 : 13;
   const V = b.ribs ? 10 : 7;
   const spacing = TAU / b.n;
   const rad = Math.PI / 180;
@@ -267,7 +269,7 @@ export function gpuBlades(rh: number, rt: number, depth: number, b: BladeShape, 
         const thin = 0.22 + 0.6 * (1 - 4 * v * v);
         const a = (lean + v * chord) * hand;
         // Cupped: the front face bulges towards the inlet just behind the leading edge.
-        const bulge = (1 - 4 * v * v) * (1 + v * 0.7) * depth * 0.16 + (b.ribs && u > 0.2 && j % 3 === 2 && j / 3 < b.ribs ? 0.7 : 0);
+        const bulge = (1 - 4 * v * v) * (1 + v * 0.7) * depth * 0.16 + (b.ribs && u > 0.2 && j % 3 === 2 && j / 3 < b.ribs ? 0.7 : 0) + (b.hoops && i > 3 && i % 2 === 0 && i / 2 < b.hoops + 2 && j > 0 && j < V ? 1.1 : 0);
         pos.push(Math.cos(a) * r, Math.sin(a) * r, -v * pitch - bulge + skin * thin);
       }
     }

@@ -661,7 +661,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
         pile.add(pipeM, rod(3, len - 9 - cutX).rotateZ(Math.PI / 2).translate((cutX + len - 9) / 2, y, BACK + 6.5 + (i % 2) * 4));
       }
       // A nickel base plate under the stacks, over the chip.
-      pile.add(reg.mat({ color: '#4d4a46', metalness: 0.7, roughness: 0.5 }), cube(Math.max(20, mid - 60), Math.min(cutX - 4, mid + 40), yb + 14, yt - 14, BACK + 4.4, BACK + 6.4));
+      pile.add(reg.mat({ color: '#4d4a46', metalness: 0.7, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: 2 }), cube(Math.max(20, mid - 60), Math.min(cutX - 4, mid + 40), yb + 14, yt - 14, BACK + 4.4, BACK + 6.4));
     }
   }
 
@@ -669,8 +669,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   function boardParts(end: number, gapX: number, lift: number) {
     const z = BACK + 3.2;
     const tall = Math.min(5, lift - z - 1);
-    const choke = reg.mat({ color: '#3f4247', metalness: 0.3, roughness: 0.6 });
-    const can = reg.mat({ color: '#9da0a6', metalness: 0.85, roughness: 0.4 });
+    const choke = reg.mat({ color: '#3f4247', metalness: 0.3, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: 2 });
+    const can = reg.mat({ color: '#9da0a6', metalness: 0.85, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: 2 });
     const clear = (x: number) => L.plug.hidden || Math.abs(x - plugX) > plugW / 2 + 5;
     const boxes: Box[] = [];
     const chips: Box[] = [];
