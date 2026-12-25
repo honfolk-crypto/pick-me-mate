@@ -1592,7 +1592,7 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
     { s: 'msi', x: 0.15, w: 0.16, v: 0.82, tall: 0.36, style: IT, stretch: 1.3, fans: 2 },
   ],
   'msi-shadow': [{ s: 'msi', x: 0.14, w: 0.13, style: IT, stretch: 1.2 }, fam(0.72, 0.3)],
-  'msi-suprim': [{ s: 'SUPRIM', x: 0.265, w: 0.25, v: 0.455, tall: 0.18, style: B7, stretch: 1.5, lit: 1, plate: 1.24 }, fam(0.677, 0.255, { v: 0.915, tall: 0.17 }), { d: suprimGem, x: 0.963, w: 0.055, v: 0.56, tall: 0.4, lit: 1 }],
+  'msi-suprim': [{ s: 'S U P R I M', x: 0.265, w: 0.24, v: 0.455, tall: 0.21, style: '500', stretch: 1.3, lit: 1, plate: 1.24 }, fam(0.677, 0.255, { v: 0.9, tall: 0.22 }), { d: suprimGem, x: 0.963, w: 0.055, v: 0.56, tall: 0.4, lit: 1 }],
   'msi-vanguard': [fam(0.185, 0.27, { v: 0.9, tall: 0.24, ink: '#1d1e21' }), { d: dragonMark, x: 0.735, w: 0.05, v: 0.45, tall: 0.26, lit: 1 }, { s: 'msi', x: 0.825, w: 0.085, v: 0.45, tall: 0.26, style: IT, stretch: 1.2, lit: 1 }],
   'sapphire-pulse': [
     { s: 'SAPPHIRE', x: 0.46, w: 0.155, v: 0.26, tall: 0.2, style: B7, stretch: 1.4, ink: '#a3262c', chip: '!9070' },
