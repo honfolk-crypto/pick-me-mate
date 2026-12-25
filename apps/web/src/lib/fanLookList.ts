@@ -14,12 +14,16 @@ export type MeasuredLookId =
   | 'f240-rgb-core'
   | 'f360-rgb-core'
   | 'f360-rgb'
+  | 'f360p'
   // Fans that only come with an AIO.
   | 'tl-p12'
   | 'tl-p12-s'
   | 'tl-h12'
   | 'tr-arc'
   | 'galahad-rgb'
+  | 'rota-sl'
+  | 'rota-pro'
+  | 'fobr'
   | 'swafan-ex'
   | 'toughfan-ex'
   | 'tt-uni'
@@ -162,13 +166,9 @@ export type MeasuredLookId =
 
 export type FanLookId =
   | MeasuredLookId
-  | 'rota-sl'
-  | 'rota-pro'
   | 'air-fusion'
-  | 'fobr'
   | 'air-fusion-3'
-  // Fans that come with an AIO (see AIO_FAN_LOOKS):
-  | 'f360p';
+  // Fans that come with an AIO (see AIO_FAN_LOOKS):;
 
 interface LookInfo {
   /** Mount sizes the maker sells this line in, so a 120 mm pick also shows in the line's look at 140 mm. */

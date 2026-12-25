@@ -277,6 +277,28 @@ export const rainbowRing = (r: number, w: number): Draw => (g) => {
 };
 export const both = (...d: Draw[]): Draw => (g) => d.forEach((f) => f(g));
 
+/** Words set round a circle of radius `r`, reading clockwise from `from` degrees (0 = right, + counter-clockwise). */
+export const roundWords = (text: string, r: number, high: number, from: number, span: number, ink: string): Draw => (g) => {
+  g.save();
+  g.fillStyle = ink;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.font = '500 100px "DIN Alternate", Arial, sans-serif';
+  [...text].forEach((c, i) => {
+    g.save();
+    g.rotate(((90 - from + (span * (i + 0.5)) / text.length) * Math.PI) / 180);
+    g.translate(0, -r);
+    g.scale(high / 72, high / 72);
+    g.fillText(c, 0, 0);
+    g.restore();
+  });
+  g.restore();
+};
+/** TRYX's hub plate: its motto twice round the edge. */
+export const tryxMotto = (r: number, ink: string): Draw => (g) => {
+  for (const at of [0, 180]) both(roundWords('POSSIBILITIES', r, 1.6, at + 157, 60, ink), roundWords('EMPOWERING', r, 1.6, at + 45, 60, ink))(g);
+};
+
 /** Thermaltake's two joined Ts, `w` mm wide, with the name under them. */
 export const thermaltake = (w: number, ink: string): Draw => (g) => {
   g.save();

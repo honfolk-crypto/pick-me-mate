@@ -216,19 +216,6 @@ export function edgePath(h: number, c: number, inset: number): [number, number][
   ];
 }
 
-/** An octagon's outline as points (a square of half-width h, corners cut c mm along each edge). */
-export function octPath(h: number, c: number): [number, number][] {
-  return [
-    [-h + c, -h],
-    [h - c, -h],
-    [h, -h + c],
-    [h, h - c],
-    [h - c, h],
-    [-h + c, h],
-    [-h, h - c],
-    [-h, -h + c],
-  ];
-}
 
 /** Rounded-square outline as points, for the Air Fusion front light. */
 export function squirclePath(h: number, r: number): [number, number][] {

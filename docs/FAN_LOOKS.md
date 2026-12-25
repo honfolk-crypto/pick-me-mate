@@ -11,8 +11,8 @@ are close estimates, not measurements.
 
 | Look | Fans | What it shows | Best guesses |
 | --- | --- | --- | --- |
-| `rota-sl` | TRYX ROTA SL ARGB 120, Reverse | Square frame with big grey triangular corner pads, 9 milky blades lit from the hub, spun aluminium cap in a frosted LED ring | |
-| `rota-pro` | TRYX ROTA Pro 120 | Same frame and pads, 9 grey (white fan) or black blades, reflective hub sticker, no lights | |
+| `rota-sl` | TRYX ROTA SL ARGB 120, Reverse | Measured from TRYX's straight-on picture: 9 milky blades lit from the hub, a grey three-sided panel in every corner, a spun disc in a plate with the motto round it | The Reverse has the same outline with its blades pitched the other way, as in TRYX's picture |
+| `rota-pro` | TRYX ROTA Pro 120 | Measured the same way: grey blades, a bright hub sticker, closed sides pinched in twice, no lights | |
 | `air-fusion` | Formula V Line Air Fusion 1, Reverse | Soft rounded block with no visible screws, thin lit outline on the front, three stacked light lines in a slot on each side face, dark spun-metal hub with a lit ring, 9 blades | Blade count (about 9) read off renders |
 | `fobr` | TRYX FOBR ARGB 360 | One plain frame holding three fans, one thin light loop round all three on the front (straight along the top and bottom, turning round the end fans, as on TRYX's photos), a long light bar on each long side, scimitar blades in the frame colour, small hub cap with a lit ring | The TRYX "X" logo in the middle of the side bars is left as a gap |
 | `air-fusion-3` | Formula V Line Air Fusion 3, Reverse | The Air Fusion block for three fans: rounded-square openings, one lit outline round all three, stacked side lines on the long sides and both ends, spun-metal hubs with lit rings | Blade count (about 9) read off renders |

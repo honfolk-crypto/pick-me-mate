@@ -12,7 +12,7 @@ import type { FanSlot } from '@pcbuilder/shared';
 
 import { RAD, arcPts, band, block, dome, edgePath, hueStrip, hueWheel, octagon, plate, ribbon, shapeOf, sideLine, smooth, spun, turnPts, turned, whiteDisc, withHole, type P } from './fanKit';
 import { LOOK_INFO, type FanLookId, type MeasuredLookId } from './fanLookList';
-import { crossedScythes, arctic, beQuiet, beQuietOrange, both, coolerMaster, corsair, corsairDisc, deepcool, dot, iconMark, label, lianLi, lianLiDisc, notchedRing, printTexture, rainbowRing, thermalright, thermalrightBlocks, thermaltake, thinRing, tufMark, word, type Draw } from './fanMarks';
+import { crossedScythes, arctic, beQuiet, beQuietOrange, both, coolerMaster, corsair, corsairDisc, deepcool, dot, iconMark, label, lianLi, lianLiDisc, notchedRing, printTexture, rainbowRing, thermalright, thermalrightBlocks, thermaltake, tryxMotto, thinRing, tufMark, word, type Draw } from './fanMarks';
 import { ASUS, DRAGON, ROG } from './gpuBadges';
 import { merge, roundedSquare } from './fanModel';
 import type { Registry, StyledFan } from './fanStyles';
@@ -342,6 +342,9 @@ const CORE: Blades = { n: 9, r: [17, 20, 25, 30, 40, 50, 55], sweep: [0, 5, 14, 
 /** Thermaltake TOUGHFAN EX and SWAFAN EX, straight-on; the blades of the one-piece fans are drawn as the SWAFAN's. */
 const TOUGH: Blades = { n: 9, r: [25.5, 30, 35, 40, 45, 50, 53], sweep: [0, 6.5, 14.5, 23, 30.5, 37.5, 42], gap: [6, 7, 7, 8, 7, 9, 10], point: 0.1 };
 const SWAFAN: Blades = { n: 9, r: [19.6, 25, 30, 35, 40, 45, 51], sweep: [0, 1, 3, 5.5, 9, 14.5, 20], gap: [8, 9, 10, 11, 12, 14, 17], point: 0.05 };
+/** TRYX ROTA SL and ROTA PRO, straight-on; the FOBR's are drawn as the PRO's, narrower. */
+const ROTA: Blades = { n: 9, r: [20.6, 25, 30, 35, 40, 45, 50, 56], sweep: [0, 7, 14.5, 21.5, 26.5, 31.5, 37, 41.5], gap: [8, 6.5, 6.5, 6, 5.5, 5.5, 6, 9], point: 0.05 };
+const ROTA_PRO: Blades = { n: 9, r: [20.6, 25, 30, 35, 40, 45, 50, 56], sweep: [0, 7, 14.5, 22.5, 28.5, 34, 39.5, 43], gap: [9, 8, 7.5, 7, 6.5, 7, 7, 10], point: 0.05 };
 /** Cooler Master SickleFlow Edge: crescents that narrow to a point. */
 const SICKLE: Blades = { n: 7, r: [20, 28, 36, 44, 50, 55], sweep: [0, 13, 25, 35, 42, 47], gap: [10, 11, 14, 19, 26, 36], point: 0.5 };
 /** Cooler Master Mobius 120P, its tips joined by a ring. */
@@ -1016,12 +1019,75 @@ function ttUniBody(k: Kit) {
   }
 }
 
+/** TRYX's ROTA fans: closed sides, a raised three-sided panel in every corner; the PRO's sides are pinched in twice. */
+function rotaBody(k: Kit, pinched: boolean) {
+  const { h, f, b, open } = k;
+  const s = k.size / 120;
+  k.duct(1.4, 1.4);
+  k.put('frame', block(withHole(roundedSquare(h - 0.9, 2.5), open + 1.2), b, f, 48, 0.4));
+  const tri = k.corner([[2.6, 2], [21.5 * s, 2], [2, 21.5 * s], [2, 2.6]]);
+  k.piece('pad', tri, f - 1, f + 0.3, 0.2);
+  k.piece('pad', tri, b - 0.3, b + 1, 0.2);
+  k.blind(7, 2, 0.35, 1);
+  if (!pinched) for (const [x, y] of k.holes(7)) k.put('dark', new THREE.PlaneGeometry(3.4, 3.6).translate(x, y, f + 0.34));
+  k.screws(7, 2.6, 3.7, 'frame', 0.4);
+  if (!pinched) return;
+  for (let i = 0; i < 4; i++)
+    for (const x of [-18 * s, 18 * s])
+      for (const e of [1, -1]) {
+        const g = plate([[x - 14 * s, e * (k.d / 2 - 1.2)], [x + 14 * s, e * (k.d / 2 - 1.2)], [x, e * 0.6]].map(([a, z]) => [a!, z! + (f + b) / 2] as P), 0, 0.35, 0);
+        k.put('pad', g.rotateX(-Math.PI / 2).translate(0, h - 0.5, 0).rotateZ((i * Math.PI) / 2));
+      }
+}
+/** TRYX FOBR: one line of light round all three openings, another round the plate on each long side, a lit ring on every hub. */
+function fobrBody(k: Kit) {
+  const { h, f, b, open } = k;
+  const [first, last] = [k.seg.i === 0, k.seg.i === k.seg.n - 1];
+  const t = h - 0.7;
+  k.duct(1.4, 1);
+  const [l, r] = [first ? -t : -h, last ? t : h];
+  k.put('frame', block(withHole(shapeOf([[r, -t], [r, t], [l, t], [l, -t]]), open + 1.2), b, f, 48, first || last ? 0.05 : 0));
+  const kk = 1 / (k.size * k.seg.n);
+  const u0 = k.seg.i / k.seg.n;
+  const R = h - 2.4;
+  /** The colours run once along the whole frame, whichever way a line is drawn. */
+  const byX = (g: THREE.BufferGeometry) => {
+    const [pos, uv] = [g.getAttribute('position'), g.getAttribute('uv') as THREE.BufferAttribute];
+    for (let i = 0; i < pos.count; i++) uv.setX(i, u0 + (pos.getX(i) + h) * kk);
+    return g;
+  };
+  for (const e of [1, -1]) {
+    const pts: P[] = [
+      ...(first ? arcPts(R, 174, 90, 24).map(([x, y]) => [x, e * y] as P) : [[-h, e * R] as P]),
+      ...(last ? arcPts(R, 90, 6, 24).map(([x, y]) => [x, e * y] as P) : [[h, e * R] as P]),
+    ];
+    k.light(byX(ribbon(pts, 1.1, f + 0.15)));
+    // The plate on the long side and the line round it.
+    const mid = (f + b) / 2;
+    const q = 6;
+    const [a, c] = [first ? -h + 13 : -h, last ? h - 13 : h];
+    const side = (g: THREE.BufferGeometry) => g.rotateX((-e * Math.PI) / 2).translate(0, e * (h - 0.3), 0);
+    const round = (x: number, d: number) => arcPts(q, 90, 270, 14).map(([px, py]) => [x + d * px, mid + py] as P);
+    const path: P[] = [...(last ? [...round(c, -1)] : [[c, mid + q], [c, mid - q]] as P[])];
+    k.put('pad', side(plate([...(first ? round(a, 1).reverse() : [[a, mid - q], [a, mid + q]] as P[]), ...path], -0.1, 0, 0)));
+    if (first) k.light(side(byX(ribbon([[h, mid + q], ...round(a, 1), [h, mid - q]], 1, 0.12))));
+    else if (last) k.light(side(byX(ribbon([[-h, mid + q], ...round(c, -1), [-h, mid - q]], 1, 0.12))));
+    else for (const z of [q, -q]) k.light(side(byX(ribbon([[-h, mid + z], [h, mid + z]], 1, 0.12))));
+    // Three grooves between the fans.
+    if (!last) for (const x of [-2.1, 0, 2.1]) k.put('dark', new THREE.PlaneGeometry(0.8, 17).translate(h + x, e * (h - 12), f + 0.1));
+  }
+  k.light(ribbon(arcPts(18.4, 0, 360, 56), 1, f - 1.1, u0, 1 / (2 * Math.PI * 18.4), true));
+  for (const [x, y] of k.holes(6.5)) if (x < 0 ? first : last) k.put('dark', new THREE.CircleGeometry(2.3, 20).translate(x, y, f + 0.1));
+}
+
 /**
  * NZXT's RGB Core fans, two or three in one frame: a triangle panel and a screw only in the frame's outer corners, plain
  * faces between the openings, and a lit slot down the middle of every side. The F360 RGB (`window`) has wide clear
- * windows along its long sides instead, with the name on a plate at one end. From angled pictures of both.
+ * windows along its long sides instead, with the name on a plate at one end; the unlit F360P a sunken strip. From
+ * angled pictures of all three.
  */
-function nzxtCoreBody(k: Kit, window = false) {
+function nzxtCoreBody(k: Kit, style: 'slot' | 'window' | 'plain' = 'slot') {
+  const window = style === 'window';
   const { h, f, b, open } = k;
   const s = k.size / 120;
   const [first, last] = [k.seg.i === 0, k.seg.i === k.seg.n - 1];
@@ -1043,6 +1109,11 @@ function nzxtCoreBody(k: Kit, window = false) {
       k.put('frame', k.turned([[2.4, z - q * 3], [2.4, z + q * 0.4], [3.4, z + q * 0.4], [4.2, z - q * 0.4]], 20).translate(x, y, 0));
       k.put('dark', (q > 0 ? new THREE.CircleGeometry(2.4, 20) : new THREE.CircleGeometry(2.4, 20).rotateY(Math.PI)).translate(x, y, z + q * 0.3));
     }
+  }
+  if (style === 'plain') {
+    const [a, c] = [first ? -h + 12 : -h, last ? h - 12 : h];
+    for (const side of [1, -1] as const) k.put('pad', new THREE.PlaneGeometry(c - a, 11).rotateX((-side * Math.PI) / 2).translate((a + c) / 2, side * (e + 0.05), 0));
+    return;
   }
   // The slots: one along each long side, a shorter one on each end.
   const kk = 1 / (k.size * k.seg.n);
@@ -1614,8 +1685,14 @@ const LOOKS: Record<MeasuredLookId, Look> = {
   'f360-core': NZXT_CORE,
   'f240-rgb-core': NZXT_CORE,
   'f360-rgb-core': NZXT_CORE,
+  // F360P and F420P (Kraken Core without lights): the same frame, plain black.
+  f360p: {
+    ...NZXT_CORE, blades: F120P, hub: 17, cap: 15.6, hubCol: undefined, milky: undefined, glowCap: undefined,
+    frame: ['#232427', '#e4e6e9'], blade: ['#1f2022', '#eef0f2'], capCol: ['#242528', '#e4e6e9'],
+    body: (k) => nzxtCoreBody(k, 'plain'),
+  },
   // The older F360 RGB: no bright rim round the hub.
-  'f360-rgb': { ...NZXT_CORE, hubCol: undefined, capCol: ['#a9acb1', '#b9bcc0'], body: (k) => nzxtCoreBody(k, true) },
+  'f360-rgb': { ...NZXT_CORE, hubCol: undefined, capCol: ['#a9acb1', '#b9bcc0'], body: (k) => nzxtCoreBody(k, 'window') },
   // Phanteks D30, its hub a turned metal disc in a clear rim.
   d30: {
     blades: D30, hub: 20.7, cap: 19, open: 51.8, back: 20, struts: { n: 4, w: 5, a: 58, bend: 0 },
@@ -2566,7 +2643,7 @@ const LOOKS: Record<MeasuredLookId, Look> = {
   },
   // Thermaltake: straight-on pictures of the TOUGHFAN EX and SWAFAN EX, angled ones of the one-piece fans.
   'toughfan-ex': {
-    blades: TOUGH, hub: 25.5, cap: 22.4, open: 54.8, back: 22, struts: { n: 7, w: 3.6, a: 20, bend: -30 },
+    blades: TOUGH, hub: 25.5, cap: 22.4, open: 54.8, back: 22, struts: { n: 6, w: 3.6, a: 50, bend: -17 },
     frame: ['#1c1d1f', '#e6e8eb'], blade: ['#2c2d2f', '#eceef0'], capCol: ['#2a2b2d', '#eef0f2'],
     print: (w) => thermaltake(23.7, w ? '#2a2b2e' : '#f2f3f5'),
     body: toughBody,
@@ -2582,6 +2659,25 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     frame: ['#2b2c2f', '#e6e8eb'], blade: ['#e9ebee', '#eef0f2'], hubCol: ['#f1f3f5', '#f1f3f5'], milky: 1, capCol: ['#eceef0', '#f4f5f7'],
     print: () => thermaltake(20, '#1d1e20'),
     body: ttUniBody,
+  },
+  // TRYX: straight-on pictures of the ROTA fans, angled ones of the FOBR.
+  'rota-sl': {
+    blades: ROTA, hub: 20.4, cap: 17.8, open: 57.2, back: 20, struts: { n: 4, w: 4, a: 60, bend: -78 },
+    frame: ['#2a2b2d', '#e4e6e9'], blade: ['#dfe2e5', '#eceef0'], hubCol: ['#c9ccd0', '#dfe1e4'], milky: 1, capCol: ['#e3e5e8', '#e9ebee'],
+    print: () => tryxMotto(15.3, '#8b8f95'),
+    body: (k) => rotaBody(k, false),
+  },
+  'rota-pro': {
+    blades: ROTA_PRO, hub: 20.6, cap: 18.4, open: 57.2, back: 20, struts: { n: 4, w: 4, a: 60, bend: -78 },
+    frame: ['#1d1e20', '#e4e6e9'], blade: ['#4c4f54', '#9b9fa5'], hubCol: ['#2b2c2f', '#dfe1e4'], capCol: ['#2b2c2f', '#dfe1e4'],
+    print: () => both(dot(16.7, '#f4f3f1'), tryxMotto(15.2, '#8f9296')),
+    body: (k) => rotaBody(k, true),
+  },
+  fobr: {
+    blades: { ...ROTA_PRO, r: [20.4, 25, 30, 35, 40, 45, 50, 54], gap: [12, 13, 14, 14, 14, 14, 15, 18] }, hub: 20.4, cap: 19.4, open: 55, back: 20, struts: { n: 4, w: 4, a: 60, bend: -78 },
+    frame: ['#2b2c2e', '#e6e8eb'], blade: ['#2a2b2d', '#e9ebee'], hubCol: ['#1b1c1e', '#e3e5e8'], capCol: ['#3a3c40', '#dcdee2'],
+    print: (w) => both(dot(11, w ? '#cfd2d6' : '#55585d'), tryxMotto(13.8, w ? '#8b8f95' : '#c9ccd1')),
+    body: fobrBody,
   },
   // ID-COOLING AF-125-K (FROZN coolers), measured from their straight-on picture.
   'id-af125': {
@@ -2936,6 +3032,8 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     const g = new THREE.CircleGeometry(l.cap - 0.2, 56).translate(0, 0, zf + 0.03);
     mesh(g, std({ map: spun(look !== 'sl-wireless' && !look.startsWith('asus-prime') && !white ? 'dark' : 'light'), metalness: 0.6, roughness: 0.32 }), rotor);
   }
+  // The spun metal disc in the middle of the ROTA SL's plate.
+  if (look === 'rota-sl') mesh(new THREE.CircleGeometry(12.8 * (size / 120), 48).translate(0, 0, zf + 0.09), std({ map: spun('light'), metalness: 0.6, roughness: 0.32 }), rotor);
   if (look === 'tl-lcd' || look === 'tl-lcd-wireless' || look === 'sl-wireless-lcd') {
     // The round 1.6" screen stands still while the blades turn.
     const map = reg.screen?.() ?? null;
@@ -2996,7 +3094,11 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     'f240-rgb-core': ['#1c1d1f', '#dcdee2'],
     'f360-rgb-core': ['#1c1d1f', '#dcdee2'],
     'f360-rgb': ['#1c1d1f', '#dcdee2'],
+    f360p: ['#17181a', '#d6d9dd'],
     'tt-uni': ['#141517', '#cfd2d6'],
+    'rota-sl': ['#5c6168', '#d3d5d8'],
+    'rota-pro': ['#46494e', '#d3d5d8'],
+    fobr: ['#3a3b3e', '#d9dbdf'],
     'swafan-ex': ['#4a4b4f', '#eef0f2'],
   };
   const make: Record<Mat, () => THREE.Material> = {
