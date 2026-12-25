@@ -137628,5 +137628,253 @@
     "ref": "maker's straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-313",
+  "name": "FARA 313",
+  "brand": "SilverStone",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FA313-B",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_313/",
+  "specs": {
+   "D": 410,
+   "W": 181,
+   "H": 360,
+   "rx": 5,
+   "slotsIn": 14,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 354,
+   "cc": 156,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 140,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 8,
+    "z": 90.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 21,
+    "y": 104
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 351.2,
+     "y": 224,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       224
+      ]
+     },
+     "cz": 90.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 7,
+     "y": 115.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       115.2
+      ]
+     },
+     "cz": 117.9
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 4.5,
+   "ft": 9.5,
+   "inc": "1 × 120 mm (rear)",
+   "notes": [
+    "The power supply sits at the top, above the motherboard.",
+    "Two 5.25-inch drive bays at the top of the front, and a cage for drives under them.",
+    "The ports and card slots lie 14 mm deep in the back."
+   ],
+   "src": [
+    "SilverStone FARA 313 (Post)",
+    "https://shop.post.ch/en/electronics/pc-components/housings/silverstone-pc-case-fara-313/p/877676"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232427"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "solid",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-314",
+  "name": "FARA 314",
+  "brand": "SilverStone",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FA314-B",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_314/",
+  "specs": {
+   "D": 410,
+   "W": 181,
+   "H": 360,
+   "rx": 10,
+   "slotsIn": 14,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 354,
+   "cc": 156,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 140,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 8,
+    "z": 90.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 26,
+    "y": 104
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 356.2,
+     "y": 224,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       224
+      ]
+     },
+     "cz": 90.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 115.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       115.2
+      ]
+     },
+     "cz": 117.9
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 4.5,
+   "ft": 9.5,
+   "inc": "1 × 120 mm (rear)",
+   "notes": [
+    "The power supply sits at the top, above the motherboard.",
+    "Two 5.25-inch drive bays at the top of the front, and a cage for drives under them.",
+    "The ports and card slots lie 14 mm deep in the back."
+   ],
+   "src": [
+    "SilverStone FARA 314 (Central Computers)",
+    "https://www.centralcomputer.com/silverstone-sst-fa314-b-fara-314-compact-micro-atx-tower-chassis-with-tremendous-storage-drive-compatibility-black.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232427"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "solid",
+    "ref": "maker's straight-on pictures"
+   }
+  }
  }
 ]

@@ -83,6 +83,7 @@ import { SETA_H2M_TRAY } from './caseSetaH2m';
 import { FARA_H1M_TRAY } from './caseFaraH1m';
 import { FARA_R1_V2_TRAY } from './caseFaraR1';
 import { FARA_515XR_TRAY } from './caseFara515xr';
+import { FARA_313_TRAY, FARA_314_TRAY } from './caseFara313';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -402,6 +403,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'fara-h1m': FARA_H1M_TRAY,
   'fara-r1-v2': FARA_R1_V2_TRAY,
   'fara-515xr': FARA_515XR_TRAY,
+  'fara-313': FARA_313_TRAY,
+  'fara-314': FARA_314_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,
