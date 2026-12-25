@@ -1,6 +1,6 @@
 /**
  * The power cables every finished build shows: the 24-pin into the board, the processor's 8-pin at the top, and the
- * graphics card's own. Each is a ribbon of separate sleeved wires that leaves its plug square, bends over and goes
+ * graphics card's own, which comes up from below the card. Each is a ribbon of separate sleeved wires that leaves its plug square, bends over and goes
  * through a rubber-edged hole in the tray, where the rest of the run is hidden.
  *
  * The plugs sit where the board and the card really have their sockets; the way each cable bends is typical, not any
@@ -28,8 +28,22 @@ export interface CablePlug {
   r: number;
 }
 
-/** Where a cable may go through the tray, best first. */
-export type Exits = THREE.Vector3[];
+/** Where a cable may go through the tray or the power supply's cover. */
+export interface Exit {
+  at: THREE.Vector3;
+  /** The way it faces: out of the tray unless given. */
+  out?: THREE.Vector3;
+  /** The long way of the opening, which the ribbon turns to lie along; as it comes when left out. */
+  along?: THREE.Vector3;
+  /** One of the case's own openings; elsewhere a hole is drawn. */
+  real?: boolean;
+  /** It comes up from below the part: how low (y) the cable has to go to pass under it. */
+  under?: number;
+  /** Parts it leads into, which don't stand in the way. */
+  into?: Set<THREE.Box3>;
+}
+/** Best first. */
+export type Exits = Exit[];
 
 export interface CableSpace {
   /** The open space of the main chamber. */
@@ -43,14 +57,14 @@ export interface Cable {
   /** All the wires in one piece. */
   wires: THREE.BufferGeometry;
   plugs: THREE.BufferGeometry;
-  /** The hole's rubber edge, and the dark opening in it. */
-  grommet: THREE.BufferGeometry;
-  hole: THREE.BufferGeometry;
+  /** The hole's rubber edge, and the dark opening in it; none where it goes through one of the case's own. */
+  grommet: THREE.BufferGeometry | null;
+  hole: THREE.BufferGeometry | null;
   /** Middle line, for the tests. */
-  curve: THREE.CubicBezierCurve3;
+  curve: THREE.Curve<THREE.Vector3>;
 }
 
-const STEPS = 26;
+const STEPS = 36;
 /** Where a ribbon is checked: across its width, and on both faces. */
 const ACROSS = [-1, -0.6, -0.2, 0.2, 0.6, 1];
 const FACES = [-1, 1];
@@ -66,8 +80,9 @@ interface Frame {
   u: THREE.Vector3;
   v: THREE.Vector3;
 }
-/** Directions across the ribbon at each step, one after the other: along its row, turned with the curve without twisting. */
-function* steps(curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3): Generator<Frame> {
+/** Directions across the ribbon at each step, one after the other: along its row, turned with the curve without
+ * twisting, but for `roll` over its last two thirds. */
+function* steps(curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3, roll = 0): Generator<Frame> {
   let t0 = curve.getTangent(0);
   let u = row.clone();
   const q = new THREE.Quaternion();
@@ -76,14 +91,39 @@ function* steps(curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3): Generato
     const t = curve.getTangent(i / STEPS);
     u = u.clone().applyQuaternion(q.setFromUnitVectors(t0, t));
     u.addScaledVector(t, -u.dot(t)).normalize();
-    yield { p, u, v: new THREE.Vector3().crossVectors(t, u) };
+    const lie = roll ? u.clone().applyAxisAngle(t, roll * THREE.MathUtils.smoothstep(i / STEPS, 0.3, 0.95)) : u;
+    yield { p, u: lie, v: new THREE.Vector3().crossVectors(t, lie) };
     t0 = t;
   }
 }
-const frames = (curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3) => [...steps(curve, row)];
+const frames = (curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3, roll = 0) => [...steps(curve, row, roll)];
+/** How far a ribbon has to roll to lie along an opening. */
+function rollFor(curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3, along?: THREE.Vector3): number {
+  if (!along) return 0;
+  const { u, v } = frames(curve, row)[STEPS]!;
+  const a = Math.atan2(along.dot(v), along.dot(u));
+  return a > Math.PI / 2 ? a - Math.PI : a < -Math.PI / 2 ? a + Math.PI : a;
+}
+
+/** Straight runs with rounded corners, begun `tight` before the first corner and up to `radius` before the others. The first and last runs may be all corner. */
+function bent(pts: THREE.Vector3[], tight: number, radius: number): THREE.CurvePath<THREE.Vector3> {
+  const path = new THREE.CurvePath<THREE.Vector3>();
+  const n = pts.length;
+  let last = pts[0]!;
+  for (let i = 1; i < n - 1; i++) {
+    const [a, b, c] = [pts[i - 1]!, pts[i]!, pts[i + 1]!];
+    const cut = (o: THREE.Vector3, end: boolean) => b.clone().lerp(o, Math.min(end ? 0.95 : 0.5, (i === 1 ? tight : radius) / b.distanceTo(o)));
+    const [from, to] = [cut(a, i === 1), cut(c, i === n - 2)];
+    path.add(new THREE.LineCurve3(last, from));
+    path.add(new THREE.QuadraticBezierCurve3(from, b, to));
+    last = to;
+  }
+  path.add(new THREE.LineCurve3(last, pts[n - 1]!));
+  return path;
+}
 
 /** The clear way for a cable from its plug to one of the exits, or null when every way is blocked. */
-function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): THREE.CubicBezierCurve3 | null {
+function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): { curve: THREE.Curve<THREE.Vector3>; exit: Exit; roll: number } | null {
   const from = plug.at.clone().addScaledVector(plug.out, plug.tall);
   const half = (plug.cols.length * PACK * plug.r) / 2;
   /** Half the row of plugs, which the wires leave at that width. */
@@ -96,14 +136,14 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): THREE.CubicBezier
   const q = new THREE.Vector3();
   const reach = new THREE.Box3();
   // Hundreds of ways are tried, most of them blocked early on, so each is followed only as far as the first thing it hits.
-  const fits = (curve: THREE.CubicBezierCurve3) => {
-    // The curve stays within its four points, so parts away from those can't be touched.
-    reach.setFromPoints([curve.v0, curve.v1, curve.v2, curve.v3]).expandByScalar(wide + thick);
-    const by = near.filter((b) => b.intersectsBox(reach));
+  const fits = (curve: THREE.Curve<THREE.Vector3>, within: THREE.Vector3[], exit: Exit, roll: number) => {
+    // The curve stays within the points it is drawn from, so parts away from those can't be touched.
+    reach.setFromPoints(within).expandByScalar(wide + thick);
+    const by = near.filter((b, k) => b.intersectsBox(reach) && !exit.into?.has(s.obstacles[k]!));
     const left = by.map((b) => !b.containsPoint(from));
     const touched = by.map(() => false);
     let i = -1;
-    for (const { p, u, v } of steps(curve, plug.row)) {
+    for (const { p, u, v } of steps(curve, plug.row, roll)) {
       if (++i === 0) continue;
       const out = wide + (half - wide) * THREE.MathUtils.smoothstep(i / STEPS, 0, 0.35);
       touched.fill(false);
@@ -111,7 +151,7 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): THREE.CubicBezier
         for (const b of FACES) {
           q.copy(p).addScaledVector(u, a * out).addScaledVector(v, b * thick);
           // The last of it is in the hole, at the tray.
-          if (i < STEPS - 2 && !s.bounds.containsPoint(q)) return false;
+          if (i < STEPS - 2 && (!s.bounds.containsPoint(q) || (exit.into && q.dot(exit.out!) < exit.at.dot(exit.out!)))) return false;
           for (let k = 0; k < by.length; k++) {
             if (!by[k]!.containsPoint(q)) continue;
             if (left[k]) return false;
@@ -122,14 +162,29 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): THREE.CubicBezier
     }
     return true;
   };
-  for (const to of exits)
+  for (const exit of exits) {
+    const to = exit.at;
+    // Up from below: out over the card's edge, straight down past it, and in under it to the hole.
+    if (exit.under !== undefined)
+      for (const x of [from.x, to.x])
+        for (const arm of [18, 26, 12, 34, 8, 5])
+          for (const radius of [60, 36, 20]) {
+            const a = from.clone().addScaledVector(plug.out, arm);
+            const b = a.clone().setX(x).setY(exit.out ? Math.max(exit.under, to.y + 24) : to.y);
+            const pts = [from, a, b, ...(exit.out ? [to.clone().setY(b.y)] : []), to];
+            const c = bent(pts, arm * 1.4, radius);
+            const roll = rollFor(c, plug.row, exit.along);
+            if (fits(c, pts, exit, roll)) return { curve: c, exit, roll };
+          }
     for (const arm of [34, 26, 46, 20, 60, 12]) {
       const gap = from.distanceTo(to);
-      for (const back of [0.45, 0.3, 0.65, 0.9, 1.2]) {
-        const c = new THREE.CubicBezierCurve3(from, from.clone().addScaledVector(plug.out, Math.min(arm, gap * 0.6)), to.clone().addScaledVector(Z, Math.max(22, gap * back)), to);
-        if (fits(c)) return c;
+      for (const back of [0.45, 0.3, 0.65, 0.9, 1.2, 1.5]) {
+        const c = new THREE.CubicBezierCurve3(from, from.clone().addScaledVector(plug.out, Math.min(arm, gap * 0.6)), to.clone().addScaledVector(exit.out ?? Z, Math.max(22, gap * back)), to);
+        const roll = rollFor(c, plug.row, exit.along);
+        if (fits(c, [c.v0, c.v1, c.v2, c.v3], exit, roll)) return { curve: c, exit, roll };
       }
     }
+  }
   return null;
 }
 
@@ -157,10 +212,11 @@ function slot(w: number, h: number, up: number, ring = 0): THREE.BufferGeometry 
 
 export function buildCable(plug: CablePlug, exits: Exits, space: CableSpace): Cable | null {
   // Close to the glass the plug is pushed right home and the wires turn at once.
-  let curve = wayFor(plug, exits, space);
-  if (!curve) curve = wayFor((plug = { ...plug, tall: plug.tall - 6 }), exits, space);
-  if (!curve) return null;
-  const fr = frames(curve, plug.row);
+  let way = wayFor(plug, exits, space);
+  if (!way) way = wayFor((plug = { ...plug, tall: plug.tall - 6 }), exits, space);
+  if (!way) return null;
+  const { curve, exit, roll } = way;
+  const fr = frames(curve, plug.row, roll);
   const pitch = PACK * plug.r;
   const packed = evenly(plug.cols.length, pitch);
   const deep = evenly(plug.rows, pitch);
@@ -184,12 +240,15 @@ export function buildCable(plug: CablePlug, exits: Exits, space: CableSpace): Ca
     boxIn(plug.at, plug.row, side, plug.out, s.w - 1.4, s.d - 1.4, plug.tall - 3, plug.tall, s.at),
     boxIn(plug.at.clone().addScaledVector(side, s.d / 2 + 0.8), plug.row, side, plug.out, 5, 1.6, 0, plug.tall - 1, s.at),
   ]);
+  if (exit.real) return { wires: mergeAll(wires), plugs: mergeAll(plugs), grommet: null, hole: null, curve };
   // The hole lies along the ribbon's row where it reaches the tray.
   const end = fr[STEPS]!;
-  const turn = Math.atan2(end.u.y, end.u.x);
+  const n = exit.out ?? new THREE.Vector3(0, 0, 1);
+  const u = end.u.clone().addScaledVector(n, -end.u.dot(n)).normalize();
   const w = plug.cols.length * pitch + 9;
   const h = Math.max(15, plug.rows * pitch + 8);
-  const at = (g: THREE.BufferGeometry, up: number) => g.rotateZ(turn).translate(end.p.x, end.p.y, end.p.z + up);
+  const lie = new THREE.Matrix4().makeBasis(u, new THREE.Vector3().crossVectors(n, u), n);
+  const at = (g: THREE.BufferGeometry, up: number) => g.applyMatrix4(lie.clone().setPosition(end.p.clone().addScaledVector(n, up)));
   return { wires: mergeAll(wires), plugs: mergeAll(plugs), grommet: at(slot(w + 5, h + 5, 1.6, 2.6), 0), hole: at(slot(w, h, 0.3), 0.1), curve };
 }
 

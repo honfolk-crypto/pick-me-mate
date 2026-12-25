@@ -68,14 +68,14 @@ import { measuredPump } from './pumpMeasured';
 import { psuLookFor } from './psuLookList';
 import { styledPsu, type PsuRegistry } from './psuStyles';
 import { ramLookFor } from './ramLookList';
-import { atxPlug, buildCable, gpuPlug, type Cable, type CablePlug } from './cables';
+import { atxPlug, buildCable, gpuPlug, type Cable, type CablePlug, type Exit } from './cables';
 import { SEAT, STICK_T, styledRam } from './ramStyles';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
 import { gpuBracket, styledGpu, blackBracket, ventsFor, type GpuRegistry } from './gpuStyles';
 import { caseLookFor } from './caseLookList';
 import type { CaseLayout } from './caseParts';
 import { styledCase } from './caseStyles';
-import { CaseKit, type CaseMats, type CaseRegistry, type Rect as FlatRect } from './caseKit';
+import { CaseKit, type CableHole, type CaseMats, type CaseRegistry, type Rect as FlatRect } from './caseKit';
 import { backWall, onTray, railSlots, rowAcross } from './caseRails';
 import { fanMount, insides, plainShroud, sheet, type FanRow, type PsuBay } from './caseInside';
 import { STOCK_WORDS } from './screenArt';
@@ -638,6 +638,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   /** For a case without a look of its own: its inside is drawn with the same tools (caseInside.ts). */
   const plainKit = ownLook ? null : new CaseKit(shellSize, caseMats(), reg);
   let plainAt = null as CaseLayout | null;
+  let cableHoles: CableHole[] = [];
   if (ownLook) ownCase(ownLook);
   else plainCase();
   mark('case');
@@ -651,6 +652,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     plainShroud(plainKit, plainAt, floorRows(), cover);
     group.add(cover);
   }
+  if (plainKit) cableHoles = plainKit.cableHoles;
   mark('shroud');
   if (W_) {
     const atx = W_.specs.ff === 'ATX';
@@ -841,6 +843,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // Where the fans there now have a place of their own, the bracket for the other sizes is out.
       railSlots(C, trayZ, (z) => (z.need === 'mesh' && sidePanel !== 'mesh') || !!z.own?.[s.fans[z.id]?.size ?? 0]?.x, t),
     );
+    cableHoles = st.cableHoles;
     group.add(st.body, st.lid);
     dustFilter(st.lid);
     mark('case');
@@ -1893,6 +1896,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const obstacles: THREE.Box3[] = [...tubeBoxes];
     const boardBoxes = new Set<THREE.Box3>();
     const cardBoxes = new Set<THREE.Box3>();
+    const shroudBoxes = new Set<THREE.Box3>();
     for (const o of group.children) {
       const part = o.userData.part as string;
       if (o.userData.guide || ['case', 'tubes', 'riser', undefined].includes(part)) continue;
@@ -1902,6 +1906,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         const b = new THREE.Box3().setFromObject(q);
         obstacles.push(b);
         if (part === 'board') boardBoxes.add(b);
+        if (part === 'shroud') shroudBoxes.add(b);
         if (part === 'gpu') cardBoxes.add(b);
       });
     }
@@ -1924,7 +1929,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const beside = (behind ? [19, 22, 26] : [20, 28, 38, 14, 50]).map((q) => edge + q).filter((x) => x < end - 11);
     const found: Cable[] = [];
     const names: string[] = [];
-    const lay = (name: 'board' | 'cpu' | 'gpu', p: CablePlug, exits: THREE.Vector3[]) => {
+    const holes = (at: THREE.Vector3[]): Exit[] => at.map((q) => ({ at: q }));
+    const lay = (name: 'board' | 'cpu' | 'gpu', p: CablePlug, exits: Exit[]) => {
       // Heatsinks are boxed whole here, so one that wraps round a socket would seem to cover it: those don't count.
       const by = new THREE.Box3().setFromPoints([-1, 1].flatMap((a) => [-1, 1].map((b) => p.at.clone().addScaledVector(p.row, a * 11).addScaledVector(new THREE.Vector3().crossVectors(p.out, p.row), b * 4))));
       by.min.z = -Infinity;
@@ -1938,11 +1944,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     };
     if (main) {
       const y = C.bd.y + main[1] + main[3] / 2;
-      if (main[3] > main[2]) lay('board', atxPlug(plug(main), Z, Y, 24), [...beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))), ...(behind ? NOTCH.map(([x, y1]) => at(x, y1)) : [])]);
+      if (main[3] > main[2]) lay('board', atxPlug(plug(main), Z, Y, 24), holes([...beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))), ...(behind ? NOTCH.map(([x, y1]) => at(x, y1)) : [])]));
     }
     for (const q of cpu) {
       const x = C.bd.x + q[0] + q[2] / 2;
-      lay('cpu', atxPlug(plug(q), Z, X, 8), [14, 10, 20, 8].filter((up) => C.bd.y - up - 9 > R + t).map((up) => at(x, C.bd.y - up)));
+      lay('cpu', atxPlug(plug(q), Z, X, 8), holes([14, 10, 20, 8].filter((up) => C.bd.y - up - 9 > R + t).map((up) => at(x, C.bd.y - up))));
     }
     const card = group.children.find((o) => o.userData.plug);
     // Behind the tray it is fed from there, out of sight of the glass side.
@@ -1950,9 +1956,41 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const { at: from, kind } = card.userData.plug as { at: THREE.Vector3; kind: string };
       const turn = (v: THREE.Vector3) => v.transformDirection(card.matrixWorld);
       const top = H / 2 - card.localToWorld(from.clone()).y;
-      // Just above the card if it can, as builders do; else further up or down the tray.
+      const socket = card.localToWorld(from.clone());
+      const p = gpuPlug(socket, turn(new THREE.Vector3(0, 1, 0)), turn(new THREE.Vector3(1, 0, 0)), kind);
+      // Failing a way from below, just above the card; else further up or down the tray.
       const ys = [-30, -45, -62, 40, 70, 100, 130, -90].map((d) => top + d).filter((y) => y > C.bd.y + 10 && y < Math.min(B, shrouded ? shroudTop(C) : B) - 20);
-      lay('gpu', gpuPlug(card.localToWorld(from.clone()), turn(new THREE.Vector3(0, 1, 0)), turn(new THREE.Vector3(1, 0, 0)), kind), ys.flatMap((y) => beside.map((x) => at(x, y))));
+      lay('gpu', p, [...fromBelow(socket, p), ...holes(ys.flatMap((y) => beside.map((x) => at(x, y))))]);
+    }
+    /**
+     * The ways up to the card from below it, as builders route it: the case's own openings in the tray or the power supply's
+     * cover, nearest first; where none is clear, a hole beside or under the board.
+     */
+    function fromBelow(socket: THREE.Vector3, p: CablePlug): Exit[] {
+      const low = H / 2 - Math.min(...[...cardBoxes].map((q) => q.min.y));
+      const [sx0, bh] = [socket.x + D / 2, boardSize(M)[1]];
+      const wide = p.cols.length * 2.15 * p.r;
+      const cover = new Set(obstacles.filter((q) => shroudBoxes.has(q)));
+      const real = (C.inv || behind ? [] : cableHoles).flatMap(({ r: [x0, v0, x1, v1], y }): (Exit & { far: number })[] => {
+        const [w, h] = [x1 - x0, v1 - v0];
+        // Too small for the ribbon, or behind the board.
+        if (Math.min(w, h) < 12 || Math.max(w, h) < wide * 0.8) return [];
+        const flat = w >= h;
+        const [spare, mid] = [Math.max(0, (Math.max(w, h) - wide) / 2 - 2), [(x0 + x1) / 2, (v0 + v1) / 2] as const];
+        return [0, -1, 1].flatMap((k) => {
+          if (k && spare < 8) return [];
+          const [u, v] = flat ? [mid[0] + k * spare, mid[1]] : [mid[0], mid[1] + k * spare];
+          const far = Math.abs(u - sx0) + (y === undefined ? Math.abs(v - low) * 0.5 : 0);
+          if (y !== undefined) return y > low + 12 ? [{ at: P(u, y - 0.5, v), out: Y, along: flat ? X : Z, real: true, into: cover, far }] : [];
+          if (v < low + 12 || v > B - 14 || (u < edge + 6 && v < C.bd.y + bh + 4)) return [];
+          return [{ at: P(u, v, trayZ + 0.5), along: flat ? X : Y, real: true, far }];
+        });
+      });
+      const drawn = [30, 50, 75, 105, 20].map((d) => low + d).filter((y) => y < (shrouded ? shroudTop(C) : B) - 16).flatMap((y) => [...beside, ...(y > C.bd.y + bh + 14 ? [sx0, sx0 + 30, sx0 - 30] : [])].map((x) => at(x, y)));
+      // Down through the power supply's cover, in front of the board or under it, close to the tray.
+      const top = shrouded ? shroudTop(C) : 0;
+      const down = shrouded && top > low + 12 ? [edge + 30, edge + 14, edge + 50, sx0, sx0 + 40, sx0 - 40, sx0 - 80].flatMap((x) => [trayZ + 20, trayZ + 40].map((z): Exit => ({ at: P(x, top - 0.5, z), out: Y, along: X, into: cover }))) : [];
+      return [...real.sort((a, b) => a.far - b.far).slice(0, 18), ...holes(drawn), ...down].map((q) => ({ ...q, under: H / 2 - low - 16 }));
     }
     if (!found.length) return;
     const sleeve = mat({ color: pale ? '#dfe1e5' : '#15161a', roughness: 0.82 });
@@ -1960,19 +1998,22 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const rubber = mat({ color: white ? '#3a3c41' : '#08090a', roughness: 0.95 });
     const dark = mat({ color: '#040405', roughness: 1 });
     const one = (k: 'wires' | 'plugs' | 'grommet' | 'hole', m: THREE.Material) => {
-      const g = mergeGeometries(found.map((c) => c[k]))!;
-      for (const c of found) c[k].dispose();
+      const all = found.flatMap((c) => c[k] ?? []);
+      if (!all.length) return;
+      const g = mergeGeometries(all)!;
+      for (const q of all) q.dispose();
       geos.add(g);
       const mesh = new THREE.Mesh(g, m);
       mesh.castShadow = mesh.receiveShadow = true;
       mesh.userData.cables = names;
+      mesh.userData.ways = found.map((c) => c.curve);
       group.add(mesh);
     };
     one('wires', sleeve);
     one('plugs', shellM);
     // With the tray open round the board, cables go past its edges and need no holes.
     if (!behind) (one('grommet', rubber), one('hole', dark));
-    else for (const c of found) (c.grommet.dispose(), c.hole.dispose());
+    else for (const c of found) (c.grommet?.dispose(), c.hole?.dispose());
   }
 
   /**

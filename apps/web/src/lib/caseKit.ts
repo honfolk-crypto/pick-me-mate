@@ -20,6 +20,11 @@ export type Rect = [number, number, number, number];
 export type FaceId = 'front' | 'back' | 'side' | 'far' | 'top' | 'bottom' | 'tray';
 /** A cut-out: a rectangle with corner radius r, a circle, or any outline. */
 export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: number } | { pts: [number, number][] };
+/** An opening for cables: its rectangle, and for one in the power supply's cover how far down that is. */
+export interface CableHole {
+  r: Rect;
+  y?: number;
+}
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
   k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'level' | 'pill' | 'brick' | 'y' | 'half';
@@ -300,6 +305,8 @@ export class CaseKit {
   readonly rx: number;
   /** Screw slots for fans and radiators, cut through whichever plates lie against them (caseRails.ts). */
   rails: RailSlot[] = [];
+  /** The openings a cable can come through, as drawn: in the tray [x, y], and in the power supply's cover [x, z] at height `y`. */
+  cableHoles: CableHole[] = [];
   /**
    * Set where the build is worked out with the case turned over on its long axis (CaseSpecs.inv). The outside is drawn
    * in its true position and turned over here to meet the parts; the tray, always, and the back's openings, while

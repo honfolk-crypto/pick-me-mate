@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { CASE_DETAILS } from './caseDetails';
 import type { CaseLookId } from './caseLookList';
 import { drawRails, ON_TRAY_DEEP, type RailSlot } from './caseRails';
-import { CaseKit, type CaseMats, type CaseRegistry, type Face, type Hole, type Pattern, type Rect } from './caseKit';
+import { CaseKit, type CableHole, type CaseMats, type CaseRegistry, type Face, type Hole, type Pattern, type Rect } from './caseKit';
 import { back, feet, frame, glassPanel, ports, shroud, thumb, tray, type CaseLayout, type Port } from './caseParts';
 import { across, bar, flap, openBracket, sails, sideFans, sideFrame, slotRows, type CaseOptions, type CaseStyle, type Draw } from './caseStyle';
 import { FRACTAL } from './caseFractal';
@@ -3079,6 +3079,8 @@ export interface StyledCase {
   body: THREE.Group;
   shroud: THREE.Group | null;
   lid: THREE.Group;
+  /** Where cables can come through (CaseKit). */
+  cableHoles: CableHole[];
 }
 
 export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof CaseKit>[0], at: CaseLayout, o: CaseOptions, mats: CaseMats, reg: CaseRegistry, rails: RailSlot[] = []): StyledCase {
@@ -3111,5 +3113,5 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   k.asBuilt = true;
   drawRails(k, k.rails, { x: [size.rx + 3, size.D - 3], y: [3, size.floor - 1], z: [3, size.W - 3] }, s.cut);
   k.flush();
-  return { body: k.group, shroud: cover, lid };
+  return { body: k.group, shroud: cover, lid, cableHoles: k.cableHoles };
 }
