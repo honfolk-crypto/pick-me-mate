@@ -136568,5 +136568,695 @@
     "ref": "maker's scale line drawings and pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-r1-v2",
+  "name": "FARA R1 V2 Black",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FAR1B-G-V2",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/FAR1-V2/",
+  "specs": {
+   "D": 420,
+   "W": 210,
+   "H": 455,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 161,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 171,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.1,
+    "y": 32.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 354.6,
+     "y": 45,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       45,
+       165,
+       285
+      ],
+      "140": [
+       65,
+       205
+      ]
+     },
+     "cz": 105,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 32,
+     "y": 4.6,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       52,
+       172
+      ],
+      "140": [
+       32,
+       172
+      ]
+     },
+     "cz": 105
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 39.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       39.6
+      ]
+     },
+     "cz": 139.2
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 24.5,
+   "ft": 12.5,
+   "sh": 342,
+   "sx": 300,
+   "inc": "1 × 120 mm (rear)",
+   "notes": [
+    "PSU up to 200 mm with the drive cage in its front position, 171 mm in the rear one.",
+    "Two more card slots stand upright beside the seven."
+   ],
+   "src": [
+    "SilverStone FARA R1 Pro V2 (Umart)",
+    "https://www.umart.com.au/product/silverstone-fara-r1-pro-v2-tempered-glass-atx-case-white-sst-far1w-pro-v2-64045"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1f2023"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-r1-v2-white",
+  "name": "FARA R1 V2 White",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FAR1W-G-V2",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/FAR1-V2/",
+  "specs": {
+   "D": 420,
+   "W": 210,
+   "H": 455,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 161,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 171,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.1,
+    "y": 32.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 354.6,
+     "y": 45,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       45,
+       165,
+       285
+      ],
+      "140": [
+       65,
+       205
+      ]
+     },
+     "cz": 105,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 32,
+     "y": 4.6,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       52,
+       172
+      ],
+      "140": [
+       32,
+       172
+      ]
+     },
+     "cz": 105
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 39.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       39.6
+      ]
+     },
+     "cz": 139.2
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 24.5,
+   "ft": 12.5,
+   "sh": 342,
+   "sx": 300,
+   "inc": "1 × 120 mm (rear)",
+   "notes": [
+    "PSU up to 200 mm with the drive cage in its front position, 171 mm in the rear one.",
+    "Two more card slots stand upright beside the seven."
+   ],
+   "src": [
+    "SilverStone FARA R1 Pro V2 (Umart)",
+    "https://www.umart.com.au/product/silverstone-fara-r1-pro-v2-tempered-glass-atx-case-white-sst-far1w-pro-v2-64045"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-r1-pro-v2",
+  "name": "FARA R1 Pro V2 Black",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FAR1B-PRO-V2",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/FAR1-PRO-V2/",
+  "specs": {
+   "D": 420,
+   "W": 210,
+   "H": 455,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 161,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 171,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.1,
+    "y": 32.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 354.6,
+     "y": 45,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       45,
+       165,
+       285
+      ],
+      "140": [
+       65,
+       205
+      ]
+     },
+     "cz": 105,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 32,
+     "y": 4.6,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       52,
+       172
+      ],
+      "140": [
+       32,
+       172
+      ]
+     },
+     "cz": 105
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 39.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       39.6
+      ]
+     },
+     "cz": 139.2
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 24.5,
+   "ft": 12.5,
+   "sh": 342,
+   "sx": 300,
+   "inc": "4 × 120 mm ARGB (3 front, 1 rear)",
+   "notes": [
+    "PSU up to 200 mm with the drive cage in its front position, 171 mm in the rear one.",
+    "Two more card slots stand upright beside the seven."
+   ],
+   "src": [
+    "SilverStone FARA R1 Pro V2 (Umart)",
+    "https://www.umart.com.au/product/silverstone-fara-r1-pro-v2-tempered-glass-atx-case-white-sst-far1w-pro-v2-64045"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1f2023"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-r1-pro-v2-white",
+  "name": "FARA R1 Pro V2 White",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FAR1W-PRO-V2",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/FAR1-PRO-V2/",
+  "specs": {
+   "D": 420,
+   "W": 210,
+   "H": 455,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 161,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 171,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.1,
+    "y": 32.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 354.6,
+     "y": 45,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       45,
+       165,
+       285
+      ],
+      "140": [
+       65,
+       205
+      ]
+     },
+     "cz": 105,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 32,
+     "y": 4.6,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       52,
+       172
+      ],
+      "140": [
+       32,
+       172
+      ]
+     },
+     "cz": 105
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 39.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       39.6
+      ]
+     },
+     "cz": 139.2
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 24.5,
+   "ft": 12.5,
+   "sh": 342,
+   "sx": 300,
+   "inc": "4 × 120 mm ARGB (3 front, 1 rear)",
+   "notes": [
+    "PSU up to 200 mm with the drive cage in its front position, 171 mm in the rear one.",
+    "Two more card slots stand upright beside the seven."
+   ],
+   "src": [
+    "SilverStone FARA R1 Pro V2 (Umart)",
+    "https://www.umart.com.au/product/silverstone-fara-r1-pro-v2-tempered-glass-atx-case-white-sst-far1w-pro-v2-64045"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
  }
 ]

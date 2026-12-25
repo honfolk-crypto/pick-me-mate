@@ -365,6 +365,8 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-thermaltake-ax1000-tg': { c: ['Black', 'Snow'] },
   'case-thermaltake-s300-tg': { c: ['Black', 'Snow'] },
   'case-thermaltake-h200-tg-rgb': { c: ['Black', 'Snow'] },
+  'case-silverstone-fara-r1-v2': { c: ['Black', 'White'] },
+  'case-silverstone-fara-r1-pro-v2': { c: ['Black', 'White'] },
   'case-be-quiet-shadow-base-800-dx': { c: ['Black', 'White'] },
   'case-be-quiet-shadow-base-800-fx': { c: ['Black', 'White'] },
   'case-be-quiet-light-base-900-dx': { c: ['Black', 'White'] },

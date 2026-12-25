@@ -311,7 +311,9 @@ function cardBracket(k: CaseKit, f: Face, [a, b, c, d]: Rect, first: boolean) {
 
 function slotCover(k: CaseKit, f: Face, r: Rect, p: Pattern | null, m: THREE.Material, tall: boolean) {
   const v = tall ? ([r[0] + 4, r[1] + 10, r[2] - 4, r[3] - 10] as Rect) : ([r[0] + 10, r[1] + 4, r[2] - 10, r[3] - 4] as Rect);
-  k.plate(f, r, -1.2, -0.2, m, p ? [{ r: v, rad: 2 }] : []);
+  // Bars with a height of their own: one row of upright holes along the middle.
+  if (p?.k === 'bars' && p.q && !tall) [v[1], v[3]] = [(r[1] + r[3] - p.q) / 2, (r[1] + r[3] + p.q) / 2];
+  k.plate(f, r, -1.2, -0.2, m, p ? [{ r: v, rad: p.k === 'bars' && p.q ? 0 : 2 }] : []);
   // Rows of bricks start afresh on each cover, two to a cover.
   const at: [number, number] | undefined = p?.k === 'brick' && !tall && !p.at ? [v[0], (v[1] + v[3] - (p.q ?? p.p)) / 2] : p?.at;
   if (p) k.mesh(f, v, -0.7, { ...p, at }, [], 2, m);
