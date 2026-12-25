@@ -9,7 +9,7 @@
 import type { GpuLookId } from './gpuLookList';
 import type { Pt } from './gpuShapes';
 import type { Finish } from './gpuShrouds';
-import { amdArrow, both, diamondS, dragonFoil, dragonMark, dragonShield, hornMark, falcon, ASUS, fox, icon, pnyMark, pulseWord, ROG, steelLegend, taichi, tuf, xfxWord, type Draw } from './gpuBadges';
+import { amdArrow, both, diamondS, dragonFoil, dragonMark, dragonShield, hornMark, falcon, ASUS, fox, icon, pnyMark, pulseWord, ROG, steelLegend, taichi, tuf, xfxWord, challenger, type Draw } from './gpuBadges';
 
 export interface TextOpts {
   /** Turned this many degrees clockwise. */
@@ -956,7 +956,7 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'zotac-solid': {
-    col: '#62615c',
+    col: '#4d4d4e',
     cut: 8,
     box: [41, 50, 626, 250],
     draw(b) {
@@ -1093,8 +1093,8 @@ export const BACKS: Record<GpuLookId, Back> = {
       b.text('ASRock', 1258 - 610, 1385 - 1034, 128, '#57585b', { style: 'italic 900', stretch: 1.2 });
       if (b.family === 'RADEON') {
         amd(b, 1258 - 1000, 1385 - 1164, 180, W);
-        b.text('CHALLENGER', 1258 - 700, 1385 - 975, 260, W, { style: '900', stretch: 0.72 });
-      } else b.text('CHALLENGER', 1258 - 998, 1385 - 1165, 330, W, { style: '900', stretch: 0.72 });
+        b.mark(challenger, 1258 - 700, 1385 - 975, 255, W);
+      } else b.mark(challenger, 1258 - 998, 1385 - 1165, 330, W);
       for (const [x, y] of [[405, 955], [1060, 985], [618, 1140]] as const) for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) b.poly('#d5d6d8', ...disc(1258 - (x + i * 14 - j * 4), 1385 - (y + j * 14), 4, 8));
       b.poly('#dcddde', ...q([1072, 1306], [1250, 1306], [1250, 1348], [1072, 1348]));
       for (let i = 0; i < 38; i++) b.line('#1b1c1e', 0.9 + (i % 3), ...q([1084 + i * 4, 1322], [1084 + i * 4, 1336]));

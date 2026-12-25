@@ -6,7 +6,7 @@
  * sit so one drawing suits the two and three fan cards of a line. Panels are cut round the fan openings by the kit.
  */
 import type { TextOpts } from './gpuBacks';
-import { icon, pnyMark, ROG, type Draw } from './gpuBadges';
+import { challenger, icon, pnyMark, ROG, type Draw } from './gpuBadges';
 import type { GpuLookId } from './gpuLookList';
 import { plate, ribbon, type Pt } from './gpuShapes';
 
@@ -279,7 +279,7 @@ const NITRO_9: Shroud = {
 
 export const SHROUDS: Record<GpuLookId, Shroud> = {
   // Founders Edition is built apart (no plate over the fins): see gpuStyles.
-  fe: { body: { col: '#5a534c', fin: 'metal' }, corners: rounded(13), face: () => {} },
+  fe: { body: { col: '#54514e', fin: 'metal' }, corners: rounded(13), face: () => {} },
 
   'asus-tuf': {
     body: { col: '#373635' },
@@ -292,8 +292,8 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     face(k) {
       const at = photo(k, [33, 2, 1598, 598], 563, 1070);
       const mm = k.len / 1565;
-      const M: Paint = { col: '#494846', fin: 'coated' };
-      const A: Paint = { col: '#c4c0b7', fin: 'coated' };
+      const M: Paint = { col: '#474746', fin: 'coated' };
+      const A: Paint = { col: '#c5c4c1', fin: 'coated' };
       // Two long brushed plates with aluminium ends, a dark band behind the fans between them.
       for (const f of [1, -1]) {
         const m = (...p: Pt[]) => at(...(f > 0 ? p : p.map(([x, y]): Pt => [x, 600 - y])));
@@ -404,7 +404,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
       const at = photo(k, [38, 2, 1577, 600], 545, 1040);
       const mm = k.len / 1539;
       const F: Paint = { col: '#333332' };
-      const S: Paint = { col: '#8d8780', fin: 'metal' };
+      const S: Paint = { col: '#878583', fin: 'metal' };
       // A dark cast frame all the way round, split at a slant before the last fan.
       k.panel(at([40, 40], [75, 4], [912, 4], [962, 34], [960, 62], [928, 30], [90, 30], [72, 48], [72, 552], [92, 574], [1420, 574], [1446, 598], [70, 598], [40, 562]), F);
       k.panel(at([924, 4], [1545, 4], [1575, 34], [1575, 566], [1545, 598], [1482, 598], [1420, 520], [1444, 510], [1500, 566], [1535, 548], [1535, 36], [1016, 36], [1078, 150], [1052, 166], [950, 40]), F);
@@ -508,12 +508,12 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'msi-shadow': {
-    body: { col: '#25272b' },
+    body: { col: '#1b1c1f' },
     corners: [{ cut: 5 }, { cut: 12 }, { cut: 14 }, { cut: 5 }],
     lip: { col: '#15161a', fin: 'gloss' },
     face(k) {
       // One smooth plate with a dark seam between the fans.
-      k.panel(plate(2.5, k.len - 2.5, k.yb + 2.5, k.yt - 2.5, [{ cut: 5 }, { cut: 11 }, { cut: 13 }, { cut: 5 }]), { col: '#33353b' }, { down: 0.4 });
+      k.panel(plate(2.5, k.len - 2.5, k.yb + 2.5, k.yt - 2.5, [{ cut: 5 }, { cut: 11 }, { cut: 13 }, { cut: 5 }]), { col: '#25262a' }, { down: 0.4 });
       for (const m of k.gaps) k.line([[m, k.yb + 2], [m, k.yt - 2]], 1.6, BLACK);
       for (const m of k.gaps) for (const y of [k.yt - 8, k.yb + 8]) k.screw(m - 5, y);
       k.panel(strip(k, k.len * 0.3, k.len * 0.62, 5.5, false), GLOSS);
@@ -525,7 +525,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     corners: [{ cut: 6 }, { cut: 6 }, { cut: 6 }, { cut: 6 }],
     lip: { col: '#15161a', fin: 'gloss' },
     face(k) {
-      const S: Paint = { col: '#a3a19c', fin: 'coated' };
+      const S: Paint = { col: '#a5a5a3', fin: 'coated' };
       const B: Paint = { col: '#454d56', fin: 'coated' };
       const at = photo(k, [36, 20, 612, 238], 226, 420);
       // Eight-sided black surrounds, blue-grey ends and one long silver blade across the middle.
@@ -553,7 +553,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     corners: [{ cut: 4 }, { cut: 7 }, { cut: 7 }, { cut: 4 }],
     lip: { col: '#101115', fin: 'gloss' },
     face(k) {
-      const D: Paint = { col: '#605c58', fin: 'coated' };
+      const D: Paint = { col: '#4c4a48', fin: 'coated' };
       const C: Paint = { col: '#212226', fin: 'carbon' };
       const at = photo(k, [668, 22, 1262, 252], 866, 1071);
       // Warm grey metal, with carbon bands crossing between the fans.
@@ -844,7 +844,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'zotac-solid': {
-    body: { col: '#575652' },
+    body: { col: '#4f4e4c' },
     flat: 1,
     corners: [{ cut: 12 }, { cut: 20 }, { cut: 20 }, { cut: 12 }],
     lip: { col: '#1b1c1f', fin: 'gloss' },
@@ -1021,12 +1021,12 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
       // Two outlined and four solid slashes at the top.
       for (let i = 0; i < 6; i++) k.panel(at([70 + i * 32, 114], [90 + i * 32, 114], [(i > 1 ? 122 : 112) + i * 32, 70], [(i > 1 ? 102 : 92) + i * 32, 70]), { col: i > 1 ? '#dfe1e4' : '#08090a' });
       // The name on a dark clear strip under the first fan.
-      k.panel(at([8, 655], [660, 655], [815, 775], [8, 775]), GLOSS, { down: 0.1 });
-      k.text('CHALLENGER', ...flat(at([335, 716])), 590 * mm, W, { style: '900', stretch: 1.05 });
-      k.pen(at([26, 668], [12, 668], [12, 690]), 0.9, W);
+      k.panel(at([8, 612], [672, 612], [830, 775], [8, 775]), GLOSS, { down: 0.1 });
+      k.mark(challenger, ...flat(at([336, 694])), 585 * mm, W);
+      k.pen(at([26, 624], [12, 624], [12, 646]), 0.9, W);
       k.pen(at([26, 768], [12, 768], [12, 745]), 0.9, W);
-      k.pen(at([645, 668], [660, 668], [660, 690]), 0.9, W);
-      k.pen(at([645, 768], [660, 768], [660, 745]), 0.9, W);
+      k.pen(at([648, 624], [662, 624], [662, 646]), 0.9, W);
+      k.pen(at([648, 768], [662, 768], [662, 745]), 0.9, W);
       for (let i = 0; i < 4; i++) k.panel(at([680 + i * 32, 768], [706 + i * 32, 768], [680 + i * 32, 748], [662 + i * 32, 748]), { col: '#dfe1e4' });
       k.panel(at([728, 640], [760, 628], [868, 710], [868, 760], [840, 760], [720, 672]), GLOSS, { down: -0.3 });
       // The glossy corner with bright arcs following the last fan.
