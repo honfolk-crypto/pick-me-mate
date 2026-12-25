@@ -428,14 +428,15 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'msi-gaming': {
-    body: { col: '#33353b' },
+    body: { col: '#363837' },
     corners: [{ cut: 5 }, { cut: 14 }, { cut: 8 }, { cut: 5 }],
-    lip: { col: '#1a1b1f', fin: 'gloss' },
+    dish: 1,
+    lip: { col: '#1f2021', fin: 'coated' },
     face(k) {
       if (k.gaps.length > 1) {
         // Matt grey ends, and a dark see-through X over lit slashes in the middle.
         const at = photo(k, [56, 262, 1412, 762], 506, 939);
-        const E: Paint = { col: '#4b4d50', fin: 'coated' };
+        const E: Paint = { col: '#4d4f4c', fin: 'coated' };
         const G: Paint = { col: '#2b2826', fin: 'gloss' };
         const B: Paint = { col: '#242527', fin: 'gloss' };
         // Matt grey ends, notched by a dark strip low beside the bracket and high at the far end.
@@ -460,7 +461,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
       }
       // Two fans: the same plates, meeting over one black ribbed middle.
       const at = photo(k, [60, 275, 1160, 815], 640);
-      const E: Paint = { col: '#4b4d50', fin: 'coated' };
+      const E: Paint = { col: '#4d4f4c', fin: 'coated' };
       const G: Paint = { col: '#2b2826', fin: 'gloss' };
       const lean = (x: number) => -Math.max(0, 24 - x, x - k.len + 24) * 0.05;
       k.panel(at([64, 279], [136, 279], [262, 322], [262, 440], [150, 452], [80, 460], [64, 446]), E, { slope: lean });
@@ -554,7 +555,8 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   'msi-vanguard': {
     body: { col: '#1f2023' },
     corners: [{ cut: 4 }, { cut: 7 }, { cut: 7 }, { cut: 4 }],
-    lip: { col: '#101115', fin: 'gloss' },
+    dish: 1,
+    lip: { col: '#1b1b1d', fin: 'coated' },
     face(k) {
       const D: Paint = { col: '#4c4a48', fin: 'coated' };
       const C: Paint = { col: '#212226', fin: 'carbon' };

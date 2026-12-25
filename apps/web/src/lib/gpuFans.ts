@@ -29,7 +29,7 @@ const ZOTAC: GpuFan = { n: 10, root: 0.78, tip: 0.69, sweep: 42, curl: 8, hub: 0
 const XFX: GpuFan = { n: 13, root: 0.8, tip: 0.72, sweep: 11, curl: 6, hub: 0.38 };
 /** RX 9000 Pulse, Pure and Nitro+: seven sickle shaped blades. */
 const SAPPHIRE: GpuFan = { n: 7, root: 0.74, tip: 0.78, sweep: 50, curl: 12, hub: 0.36, counter: 1 };
-const MSI: GpuFan = { ...BROAD, hub: 0.31, ribs: 2 };
+const MSI: GpuFan = { n: 7, root: 0.72, tip: 0.78, sweep: 45, curl: 13, hub: 0.32, ribs: 2 };
 /** Nitro+ RX 7000: straight edged blades with a sharp bend half way out. */
 const NITRO: GpuFan = { n: 11, root: 0.8, tip: 0.84, sweep: 61, bend: [0.5, 30], hub: 0.37, counter: 1 };
 

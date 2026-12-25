@@ -1398,7 +1398,7 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
     fam(0.765, 0.29, { v: 0.84, fans: 3 }),
     { d: dragonMark, x: 0.16, w: 0.072, v: 0.19, lit: 1, fans: 2 },
     { s: 'msi', x: 0.31, w: 0.17, v: 0.19, style: IT, stretch: 1.2, lit: 1, fans: 2 },
-    { d: dashes(3, 0.8), x: 0.48, w: 0.12, v: 0.19, lit: 1, fans: 2 },
+    { d: dashes(3, 0.8), x: 0.48, w: 0.12, v: 0.19, ink: '#6f5f50', fans: 2 },
     fam(0.745, 0.37, { v: 0.87, tall: 0.2, fans: 2 }),
   ],
   'msi-ventus': [
