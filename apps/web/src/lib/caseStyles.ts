@@ -60,6 +60,15 @@ import { S200 } from './caseS200';
 import { ELITE_301 } from './caseElite301';
 import { FLUX_PRO, FLUX_PRO_DIGITAL, FLUX_PRO_NOCTUA } from './caseFluxPro';
 import { FLUX_M } from './caseFluxM';
+import { SILENT_802 } from './caseSilent802';
+import { FARA_514X } from './caseFara514x';
+import { FARA_511Z, FARA_512Z } from './caseFara51xz';
+import { FARA_312Z } from './caseFara312z';
+import { FARA_513 } from './caseFara513';
+import { FARA_311 } from './caseFara311';
+import { A5 } from './caseInwinA5';
+import { DLITE } from './caseInwinDlite';
+import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
 import { FLUX_REAR } from './caseFluxRear';
 import { SUGO_16 } from './caseSugo16';
 import { HAF_500 } from './caseHaf500';
@@ -2754,6 +2763,18 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   s200: S200,
   'elite-301': ELITE_301,
   'flux-m': FLUX_M,
+  'silent-802': SILENT_802,
+  'fara-514x': FARA_514X,
+  'fara-511z': FARA_511Z,
+  'fara-512z': FARA_512Z,
+  'fara-312z': FARA_312Z,
+  'fara-513': FARA_513,
+  'fara-311': FARA_311,
+  'inwin-a5': A5,
+  'dlite': DLITE,
+  'shadow-800': SHADOW_800,
+  'shadow-800-dx': SHADOW_800_DX,
+  'shadow-800-fx': SHADOW_800_FX,
   'flux-rear': FLUX_REAR,
   'sugo-16': SUGO_16,
   'haf-500': HAF_500,

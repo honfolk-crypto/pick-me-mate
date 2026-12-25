@@ -36,6 +36,15 @@ import { TR300_TRAY } from './caseTr300';
 import { S200_TRAY } from './caseS200';
 import { ELITE_301_TRAY } from './caseElite301';
 import { FLUX_M_TRAY } from './caseFluxM';
+import { SILENT_802_TRAY } from './caseSilent802';
+import { FARA_514X_TRAY } from './caseFara514x';
+import { FARA_51XZ_TRAY } from './caseFara51xz';
+import { FARA_312Z_TRAY } from './caseFara312z';
+import { FARA_513_TRAY } from './caseFara513';
+import { FARA_311_TRAY } from './caseFara311';
+import { A5_TRAY } from './caseInwinA5';
+import { DLITE_TRAY } from './caseInwinDlite';
+import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
 import { HAF_500_TRAY } from './caseHaf500';
@@ -274,6 +283,18 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   s200: S200_TRAY,
   'elite-301': ELITE_301_TRAY,
   'flux-m': FLUX_M_TRAY,
+  'silent-802': SILENT_802_TRAY,
+  'fara-514x': FARA_514X_TRAY,
+  'fara-511z': FARA_51XZ_TRAY,
+  'fara-512z': FARA_51XZ_TRAY,
+  'fara-312z': FARA_312Z_TRAY,
+  'fara-513': FARA_513_TRAY,
+  'fara-311': FARA_311_TRAY,
+  'inwin-a5': A5_TRAY,
+  'dlite': DLITE_TRAY,
+  'shadow-800': SHADOW_800_TRAY,
+  'shadow-800-dx': SHADOW_800_TRAY,
+  'shadow-800-fx': SHADOW_800_TRAY,
   'flux-rear': FLUX_REAR_TRAY,
   'sugo-16': SUGO_16_TRAY,
   'haf-500': HAF_500_TRAY,

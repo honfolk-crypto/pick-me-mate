@@ -151,7 +151,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   const z1 = Math.min(W - 14, L.boardZ + (s.slotW ?? 108) + 2);
   const block: Rect = [z0, slotV(0) - 10.5, z1, slotV(s.slots - 1) + 10.5];
   if (s.slots) near.push({ r: block });
-  if (s.vertical) holes.push({ r: vertBlock(k, L, s, z1) });
+  if (s.vertical) cutIn({ r: vertBlock(k, L, s, z1) });
   if (L.psu) {
     holes.push({ pts: withTabs(L.psu, L.psuScrews.at) });
     for (const [z, y] of L.psuScrews.at) {
@@ -177,10 +177,11 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
       holes.push({ c: [z, y], rad: r });
       k.mesh('back', sq, -0.8, s.vent, [], r);
     }
-    if (s.ventScrews) for (const [a, b] of s.ventScrews) (k.disc('back', a, b, 4.4, -0.2, 0.4, m[s.mat ?? 'shell']), k.disc('back', a, b, 2.8, 0.4, 1.8, m.metal));
+    const on = deep({ c: [z, y], rad: 1 }) ? f : 'back';
+    if (s.ventScrews) for (const [a, b] of s.ventScrews) (k.disc(on, a, b, 4.4, -0.2, 0.4, m[s.mat ?? 'shell']), k.disc(on, a, b, 2.8, 0.4, 1.8, m.metal));
     else for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
       const o = (size === 140 ? 124.5 : size === 92 ? 82.5 : 105) / 2;
-      if (z + a * o > io[2] + 5 && z + a * o < W - 5) k.disc('back', z + a * o, y + b * o, 3.4, 0, 1.6, m.dark, 2.6);
+      if (z + a * o > io[2] + 5 && z + a * o < W - 5) k.disc(on, z + a * o, y + b * o, 3.4, 0, 1.6, m.dark, 2.6);
     }
   }
   for (const a of s.areas ?? []) {
@@ -214,7 +215,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
     const b = vertBlock(k, L, s, z1);
     for (let i = 0; i < s.vertical; i++) {
       if (L.vertical && i >= s.vertical - (L.taken ? L.taken[1] - L.taken[0] + 1 : 0)) continue;
-      slotCover(k, 'back', [b[0] + 1.2 + i * SLOT_PITCH_MM, b[1] + 2, b[0] + 1.2 + i * SLOT_PITCH_MM + 18.2, b[3] - 2], s.covers, cover, true);
+      slotCover(k, deep({ r: b }) ? f : 'back', [b[0] + 1.2 + i * SLOT_PITCH_MM, b[1] + 2, b[0] + 1.2 + i * SLOT_PITCH_MM + 18.2, b[3] - 2], s.covers, cover, true);
     }
   }
   if (s.rotates) for (const [u, v] of [[block[0] - 4, block[1] - 6], [block[2] + 5, block[1] - 6], [block[0] - 4, block[3] + 6], [block[2] + 5, block[3] + 6]] as const) k.disc('back', u, v, 3, 0, 1.8, m.metal);
