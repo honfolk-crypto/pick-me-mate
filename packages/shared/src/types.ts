@@ -108,7 +108,7 @@ export interface Zone {
   own?: Record<string, { x?: number; y?: number; t?: number; cz?: number }>;
   /** 1 where the front fans stand ahead of the steel frame they are screwed to, under the front panel (Retro 360); or the top fans stand on a shelf that runs over the motherboard tray (H2 Flow). */
   outer?: 1;
-  /** 1 for a top position over the chamber behind the tray, which stops short below it (O11 Vision-M). */
+  /** 1 for a top position over the chamber behind the tray, which stops short below it (O11 Vision-M), or a rear one in that chamber (AX1000). */
   over?: 1;
   /** 'top' where the bottom end of a side radiator is hemmed in by the shroud's fans (Retro 360); 'rear' where that is the only end of a top radiator with a way out for them (O11 Vision-M). */
   tubeEnd?: 'top' | 'rear';

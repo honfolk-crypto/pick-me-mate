@@ -133638,5 +133638,720 @@
     "ref": "reviewer's photographs of every side"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ax1000-tg",
+  "name": "AX1000 TG Black",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11W-00F1WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/ax1000-tg-ai-workstation-chassis",
+  "specs": {
+   "D": 670,
+   "W": 475,
+   "H": 685,
+   "rx": 1.4,
+   "slotsIn": 13,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 335,
+    "len": 220,
+    "pos": "bottom rear, in the open (no shroud)"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19.6,
+    "y": 143.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 628,
+     "y": 33,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       78.6,
+       198.6,
+       318.6,
+       438.6
+      ],
+      "140": [
+       33,
+       173,
+       313,
+       453
+      ]
+     },
+     "cz": 127
+    },
+    {
+     "id": "front2",
+     "label": "Front, behind the drive bays",
+     "ax": "v",
+     "x": 628,
+     "y": 147,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       177,
+       297,
+       417
+      ],
+      "140": [
+       147,
+       287,
+       427
+      ]
+     },
+     "cz": 347.5
+    },
+    {
+     "id": "top",
+     "label": "Top, over the motherboard",
+     "ax": "h",
+     "x": 55,
+     "y": 18.5,
+     "w": 560,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       88,
+       208,
+       328,
+       448
+      ],
+      "140": [
+       55,
+       195,
+       335,
+       475
+      ]
+     },
+     "cz": 324.2
+    },
+    {
+     "id": "top2",
+     "label": "Top, far side",
+     "ax": "h",
+     "x": 55,
+     "y": 18.5,
+     "w": 560,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       88,
+       208,
+       328,
+       448
+      ],
+      "140": [
+       55,
+       195,
+       335,
+       475
+      ]
+     },
+     "cz": 150.7,
+     "over": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 147.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       157.6
+      ],
+      "140": [
+       147.6
+      ]
+     },
+     "cz": 388.6
+    },
+    {
+     "id": "rear2",
+     "label": "Rear, far side",
+     "ax": "v",
+     "x": 2,
+     "y": 357.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       367.5
+      ],
+      "140": [
+       357.5
+      ]
+     },
+     "cz": 89.5,
+     "over": 1
+    },
+    {
+     "id": "sidepanel",
+     "label": "Far side, upper row",
+     "ax": "fh",
+     "x": 49,
+     "y": 108,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       89,
+       209,
+       329,
+       449
+      ],
+      "140": [
+       49,
+       189,
+       329,
+       469
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 118
+      }
+     },
+     "cz": 24,
+     "back": 1
+    },
+    {
+     "id": "sidepanel2",
+     "label": "Far side, lower row",
+     "ax": "fh",
+     "x": 49,
+     "y": 375.5,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       89,
+       209,
+       329,
+       449
+      ],
+      "140": [
+       49,
+       189,
+       329,
+       469
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 385.5
+      }
+     },
+     "cz": 24,
+     "back": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 252,
+   "ft": 73,
+   "inc": "No fans included",
+   "notes": [
+    "Holds two whole computers, one each side of a wall down the middle; the builder shows the one behind the glass. Each has its own ports at the front.",
+    "Also takes XL-ATX, SSI-CEB and SSI-EEB boards. Graphics cards fit up to 630 mm with the drive rack taken out.",
+    "24 drives fit in the two racks. Four 120 or 140 mm fans fit on the floor instead of drives; they are not shown.",
+    "684 mm deep with the door's hinges and 490 mm wide with its lock and handle."
+   ],
+   "src": [
+    "Thermaltake AX1000 manual",
+    "https://file.thermaltake.com/file/qig/AX1000_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#37383c"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ax1000-tg-snow",
+  "name": "AX1000 TG Snow",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11W-00F6WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/ax1000-tg-snow-ai-workstation-chassis",
+  "specs": {
+   "D": 670,
+   "W": 475,
+   "H": 685,
+   "rx": 1.4,
+   "slotsIn": 13,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 335,
+    "len": 220,
+    "pos": "bottom rear, in the open (no shroud)"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19.6,
+    "y": 143.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 628,
+     "y": 33,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       78.6,
+       198.6,
+       318.6,
+       438.6
+      ],
+      "140": [
+       33,
+       173,
+       313,
+       453
+      ]
+     },
+     "cz": 127
+    },
+    {
+     "id": "front2",
+     "label": "Front, behind the drive bays",
+     "ax": "v",
+     "x": 628,
+     "y": 147,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       177,
+       297,
+       417
+      ],
+      "140": [
+       147,
+       287,
+       427
+      ]
+     },
+     "cz": 347.5
+    },
+    {
+     "id": "top",
+     "label": "Top, over the motherboard",
+     "ax": "h",
+     "x": 55,
+     "y": 18.5,
+     "w": 560,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       88,
+       208,
+       328,
+       448
+      ],
+      "140": [
+       55,
+       195,
+       335,
+       475
+      ]
+     },
+     "cz": 324.2
+    },
+    {
+     "id": "top2",
+     "label": "Top, far side",
+     "ax": "h",
+     "x": 55,
+     "y": 18.5,
+     "w": 560,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       88,
+       208,
+       328,
+       448
+      ],
+      "140": [
+       55,
+       195,
+       335,
+       475
+      ]
+     },
+     "cz": 150.7,
+     "over": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 147.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       157.6
+      ],
+      "140": [
+       147.6
+      ]
+     },
+     "cz": 388.6
+    },
+    {
+     "id": "rear2",
+     "label": "Rear, far side",
+     "ax": "v",
+     "x": 2,
+     "y": 357.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       367.5
+      ],
+      "140": [
+       357.5
+      ]
+     },
+     "cz": 89.5,
+     "over": 1
+    },
+    {
+     "id": "sidepanel",
+     "label": "Far side, upper row",
+     "ax": "fh",
+     "x": 49,
+     "y": 108,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       89,
+       209,
+       329,
+       449
+      ],
+      "140": [
+       49,
+       189,
+       329,
+       469
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 118
+      }
+     },
+     "cz": 24,
+     "back": 1
+    },
+    {
+     "id": "sidepanel2",
+     "label": "Far side, lower row",
+     "ax": "fh",
+     "x": 49,
+     "y": 375.5,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       89,
+       209,
+       329,
+       449
+      ],
+      "140": [
+       49,
+       189,
+       329,
+       469
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 385.5
+      }
+     },
+     "cz": 24,
+     "back": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 252,
+   "ft": 73,
+   "inc": "No fans included",
+   "notes": [
+    "Holds two whole computers, one each side of a wall down the middle; the builder shows the one behind the glass. Each has its own ports at the front.",
+    "Also takes XL-ATX, SSI-CEB and SSI-EEB boards. Graphics cards fit up to 630 mm with the drive rack taken out.",
+    "24 drives fit in the two racks. Four 120 or 140 mm fans fit on the floor instead of drives; they are not shown.",
+    "684 mm deep with the door's hinges and 490 mm wide with its lock and handle."
+   ],
+   "src": [
+    "Thermaltake AX1000 manual",
+    "https://file.thermaltake.com/file/qig/AX1000_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
  }
 ]

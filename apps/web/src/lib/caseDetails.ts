@@ -72,6 +72,7 @@ import { G300A_TRAY } from './caseG300a';
 import { X5M_TRAY, X5_TRAY } from './caseX5';
 import { KING_45_TRAY } from './caseKing45';
 import { HS02_TRAY } from './caseHs02';
+import { AX1000_TRAY } from './caseAx1000';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -379,6 +380,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'x5m': X5M_TRAY,
   'king-45': KING_45_TRAY,
   'hs02': HS02_TRAY,
+  'ax1000': AX1000_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,
