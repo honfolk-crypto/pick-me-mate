@@ -154,11 +154,13 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
   const M = L.m ?? MARGIN;
   const at = seenAt(L, c.w, c.h);
   const lights = L.lit || L.covers.some((v) => v.light);
+  // Pale metal shows its fine grain too; at full depth that looks like sandpaper from the side.
+  const depth = L.covers.filter((v) => new THREE.Color(v.c).getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace).l > 0.5).length * 2 > L.covers.length ? 0.4 : 1.1;
   const plain = () => (lights ? kept(c.photo!, 'quiet', () => quiet(c.photo!, L, c.w, M, at)) : c.photo!);
   const material = (m: Skin): THREE.Material => {
     const img = c.photo;
     // Part metal: black parts then keep their black in the studio's light, and bare metal shines in its own colour.
-    if (m === 'photo') return reg.mat({ ...relief(picture(plain()), 1.1), metalness: 0.45, roughness: 0.46 });
+    if (m === 'photo') return reg.mat({ ...relief(picture(plain()), depth), metalness: 0.45, roughness: 0.46 });
     if (m === 'face') return reg.mat({ ...relief(picture(kept(img!, 'face', () => boardFace(plain(), L, c.w, c.h))), 0.5), metalness: 0.3, roughness: 0.55 });
     if (m === 'under') return reg.mat({ map: picture(kept(img!, 'under', () => underside(L, c.w, c.h, c.holes ?? []))), metalness: 0.1, roughness: 0.55 });
     if (m === 'rear') return reg.mat({ map: picture(c.rear!), alphaTest: 0.5, metalness: 0.25, roughness: 0.5 });
