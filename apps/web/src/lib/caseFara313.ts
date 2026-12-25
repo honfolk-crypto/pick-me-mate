@@ -46,7 +46,6 @@ const tray = (s: number): TrayDetails => ({
   tiesV: ([[201.3, 157], [201.3, 237.4], [246.3, 142], [246.3, 171.8], [246.3, 222], [344, 261], [344, 314.4]] as Pt[]).map(([x, y]): [number, number, number] => [x + s, y, 12]),
   wells: at([286.4, 349], [252.2, 329]).map(([x, y]): Pt => [x + s, y]),
   taps: [[241.7 + s, 110.2]],
-  screws: [24, 152.6, 248, 285, 350].map((x): Pt => [x + s, 344.6]),
   press: ([
     [[20, 36], [137.6, 36], [137.6, 71], [13.6, 71], [13.6, 42]],
     [[41.4, 121.8], [241.7, 121.8], [241.7, 322.6], [197, 322.6], [197, 263.4], [41.4, 263.4]],
@@ -136,6 +135,7 @@ const body = (s: number): Omit<CaseStyle, 'front'> => ({
     for (const q of k.rails) if (q.zone === 'front' || q.zone === 'rear') q.cut = 1;
     // The step across the tray under the power supply, and the ledge that holds it up.
     k.box('tray', [X(4), 92, X(262), 93.2], 0, 3, m.shell);
+    for (const x of [24, 152.6, 248, 285, 350]) screw(k, 'tray', X(x), 344.6, 0, 2.4);
     for (const y of [339, 342]) k.box('tray', [X(298), y - 0.7, X(313), y + 0.7], 0, 0.06, m.dark);
     k.plate('top', [X(3), 22, X(58), 162], -97, -95.8, m.shell, [{ r: [X(11), 32, X(50), 152], rad: 2 }]);
     // The bays' and drives' plate on the glass side, joined by a round bar and shelves to the tray behind.
