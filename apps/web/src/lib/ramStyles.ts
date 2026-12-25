@@ -76,7 +76,7 @@ function brushed(): THREE.DataTexture {
 }
 
 const FINISH: Record<Finish, THREE.MeshStandardMaterialParameters> = {
-  paint: { metalness: 0.25, roughness: 0.5 },
+  paint: { metalness: 0.12, roughness: 0.62 },
   satin: { metalness: 0.5, roughness: 0.42 },
   brushed: { metalness: 0.55, roughness: 0.36 },
   gloss: { metalness: 0.1, roughness: 0.16 },

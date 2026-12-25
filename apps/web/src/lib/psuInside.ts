@@ -14,12 +14,12 @@ export function psuInside(k: PsuKit, avoid: Rect[]) {
   // Out of the light: everything in here is painted darker than it is, and mirrors little of the room.
   const dim = (c: string, metalness = 0) => k.paint(c, { roughness: 0.85, metalness, envMapIntensity: 0.3 });
   const board = dim('#0e1812');
-  const copper = dim('#6e3819', 0.25);
-  const yellow = dim('#78601d');
-  const blue = dim('#183d66');
+  const copper = dim('#4e2712', 0.25);
+  const yellow = dim('#4d3e14');
+  const blue = dim('#10273f');
   const black = dim('#101113');
   const silver = dim('#2c2e32', 0.2);
-  const tape = dim('#5f532b');
+  const tape = dim('#3f371d');
 
   // The board lies `floor` mm from the fan side; parts stand on it towards the fan, which takes up the first 29 mm.
   const floor = h - 6;

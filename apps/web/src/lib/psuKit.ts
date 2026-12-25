@@ -215,6 +215,8 @@ export interface PsuMats {
   socket: THREE.Material;
   screw: THREE.Material;
   pin: THREE.Material;
+  /** Black plastic with a fine grain, a shade lighter than the parts set in it. */
+  moulded: THREE.Material;
 }
 export interface PsuKitRegistry {
   geo<T extends THREE.BufferGeometry>(g: T): T;
@@ -274,6 +276,7 @@ export class PsuKit extends CaseKit {
       plastic: this.paint('#1f2022', { roughness: 0.5 }),
       socket: this.paint('#0c0c0e', { roughness: 0.6, metalness: 0, envMapIntensity: 0.7 }),
       screw: this.paint('#54575c', { roughness: 0.4, metalness: 0.55 }),
+      moulded: this.paint('#2b2c2f', { roughness: 0.62 }),
       pin: this.paint('#a9a89f', { roughness: 0.4, metalness: 0.6 }),
     };
   }
@@ -505,50 +508,111 @@ export class PsuKit extends CaseKit {
     pts.forEach((p, i) => this.wire(f, p, pts[(i + 1) % pts.length]!, t, d, m));
   }
 
+  /** A moulded frame standing out of the panel: its sides lean in to a flat rim round the opening. */
+  private bezel(f: THREE.Matrix4, outer: Pt[], rim: number, d: number, m: THREE.Material, hole: Pt[]) {
+    // Up to the slope, then the slope itself, cut into steps too fine to see as such.
+    const [us, vs] = [outer.map((p) => p[0]), outer.map((p) => p[1])];
+    const [cu, cv] = [(Math.min(...us) + Math.max(...us)) / 2, (Math.min(...vs) + Math.max(...vs)) / 2];
+    const [hu, hv] = [Math.max(...us) - cu, Math.max(...vs) - cv];
+    const at = (i: number) => outer.map(([u, v]): Pt => [cu + ((u - cu) * (hu - i)) / hu, cv + ((v - cv) * (hv - i)) / hv]);
+    const base = outer;
+    const top = at(rim);
+    const pos: number[] = [];
+    const n = outer.length;
+    const turn = Math.sign(outer.reduce((q, [u, v], i) => q + u * outer[(i + 1) % n]![1] - outer[(i + 1) % n]![0] * v, 0));
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      const [p, q, r, t] = [[...base[i]!, 0], [...base[j]!, 0], [...top[j]!, d], [...top[i]!, d]] as [number, number, number][];
+      for (const [x, y, z] of turn > 0 ? [p!, r!, q!, p!, t!, r!] : [p!, q!, r!, p!, r!, t!]) pos.push(x, -y, z);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2));
+    g.computeVertexNormals();
+    this.put(f, g, m);
+    this.plate(f, top, 0, d, m, [{ pts: hole }]);
+  }
+
   /**
-   * The AC socket: its black surround `r` (with screw ears along or across), a sunk opening and three blades. The
-   * opening is where the end's sheet must be left open: `acOpening`.
+   * The AC socket: its moulded surround `r` (on a flange with a screw at either end, along or across, when it is screwed
+   * in), a sunk opening and three blades. The opening is where the end's sheet must be left open: `acOpening`.
    */
   acSocket(f: THREE.Matrix4, r: Rect, ears?: 'h' | 'v') {
     const [a, b, c, e] = r;
     const o = acOpening(r);
     const upright = e - b > c - a;
-    const x = 9;
-    const shape: Pt[] =
-      ears === 'h' ? [[a, b], [c, b], [c + x, (b + e) / 2 - 4], [c + x, (b + e) / 2 + 4], [c, e], [a, e], [a - x, (b + e) / 2 + 4], [a - x, (b + e) / 2 - 4]]
-      : ears === 'v' ? [[a, b], [(a + c) / 2 - 4, b - x], [(a + c) / 2 + 4, b - x], [c, b], [c, e], [(a + c) / 2 + 4, e + x], [(a + c) / 2 - 4, e + x], [a, e]]
-      : cutRect(r, 0.8);
-    this.plate(f, shape, 0, 1.3, this.p.plastic, [{ pts: o }]);
-    if (ears) for (const s of [-1, 1]) this.screwHead(f, ears === 'h' ? (a + c) / 2 + s * ((c - a) / 2 + 4.5) : (a + c) / 2, ears === 'v' ? (b + e) / 2 + s * ((e - b) / 2 + 4.5) : (b + e) / 2, 2);
     const [u, v] = [(a + c) / 2, (b + e) / 2];
+    if (ears) {
+      // Straight sides running into a rounded end about each screw.
+      const [hu, hv] = ears === 'h' ? [(c - a) / 2, (e - b) / 2] : [(e - b) / 2, (c - a) / 2];
+      const [x, q] = [hu + 4.5, 4.4];
+      const end = (s: number) => Array.from({ length: 9 }, (_, i): Pt => {
+        const t = -1.05 + (i / 8) * 2.1;
+        return [s * (x + q * Math.cos(t)), s * q * Math.sin(t)];
+      });
+      const shape: Pt[] = [[-hu + 2, -hv], [hu - 2, -hv], ...end(1), [hu - 2, hv], [-hu + 2, hv], ...end(-1)];
+      this.plate(f, shape.map(([s, t]): Pt => (ears === 'h' ? [u + s, v + t] : [u - t, v + s])), 0, 0.7, this.p.moulded, [{ pts: o }]);
+      for (const s of [-1, 1]) this.screwHead(f, ears === 'h' ? u + s * x : u, ears === 'v' ? v + s * x : v, 2.1);
+    }
+    const i = ears ? 1.2 : 0;
+    this.bezel(f, cutRect([a + i, b + i, c - i, e - i], 0.9), 0.8, 1.4, this.p.moulded, o);
     this.box(f, [a + 2, b + 2, c - 2, e - 2], -11, -10, this.p.well);
     // Its own walls, so the coils beside it don't show through the opening.
     this.sunk(f, [a + 2, b + 2, c - 2, e - 2], -10, 0, this.p.black, [{ pts: o }], 1.5);
     for (const [du, dv] of [[-7, 2], [7, 2], [0, -3]] as Pt[]) {
       const [x0, y0] = upright ? [u + dv, v + du] : [u + du, v + dv];
-      this.box(f, upright ? [x0 - 2, y0 - 1, x0 + 2, y0 + 1] : [x0 - 1, y0 - 2, x0 + 1, y0 + 2], -10, -2, this.p.pin);
+      const [hx, hy] = upright ? [2, 0.8] : [0.8, 2];
+      this.box(f, [x0 - hx, y0 - hy, x0 + hx, y0 + hy], -10, -2.4, this.p.pin);
     }
   }
-  /** A rocker switch in its frame, pressed at one end, marked I and O. */
-  rocker(f: THREE.Matrix4, [a, b, c, e]: Rect, m: THREE.Material = this.p.black) {
-    this.plate(f, [a, b, c, e], 0, 0.8, this.p.plastic, [], 1);
+  /** A rocker switch in its frame, the I end pressed in; `first` where the O is at its top or left end. */
+  rocker(f: THREE.Matrix4, r: Rect, m: THREE.Material = this.p.black, first = false) {
+    const [a, b, c, e] = r;
     const upright = e - b > c - a;
-    const i = 1.8;
-    if (upright) {
-      this.taper(f, [a + i, b + i, c - i, (b + e) / 2], [a + i, b + i, c - i, (b + e) / 2], 0.5, 1.4, m);
-      this.box(f, [a + i, (b + e) / 2, c - i, e - i], 0.5, 1, m);
-    } else {
-      this.box(f, [a + i, b + i, (a + c) / 2, e - i], 0.5, 1.4, m);
-      this.box(f, [(a + c) / 2, b + i, c - i, e - i], 0.5, 1, m);
+    const i = 1.7;
+    const well: Rect = [a + i, b + i, c - i, e - i];
+    this.bezel(f, cutRect(r, 0.9), 0.6, 0.8, this.p.moulded, [[well[0], well[1]], [well[2], well[1]], [well[2], well[3]], [well[0], well[3]]]);
+    this.flat(f, well, 0.06, this.p.well);
+    // Seen from the side it is two flats that meet in the middle: the pressed one lies nearly in the frame.
+    const [l0, l1] = upright ? [well[1], well[3]] : [well[0], well[2]];
+    const [w0, w1] = upright ? [well[0] + 0.25, well[2] - 0.25] : [well[1] + 0.25, well[3] - 0.25];
+    const len = l1 - l0;
+    const [proud, waist, sunk] = [1.45, 0.75, 0.25];
+    const side: Pt[] = [[l0 + 0.3, proud], [l0 + len / 2, waist], [l1 - 0.9, sunk]];
+    const p = (l: number, w: number, d: number): [number, number, number] => {
+      const q = first ? l : l0 + l1 - l;
+      return upright ? [w, -q, d] : [q, -w, d];
+    };
+    const pos: number[] = [];
+    const quad = (q: [number, number, number][]) => {
+      // Wound so it faces outwards, whichever way the switch lies.
+      const n = new THREE.Vector3().crossVectors(new THREE.Vector3(...q[1]!).sub(new THREE.Vector3(...q[0]!)), new THREE.Vector3(...q[2]!).sub(new THREE.Vector3(...q[0]!)));
+      const mid = new THREE.Vector3(...p((l0 + l1) / 2, (w0 + w1) / 2, 0.1));
+      if (n.dot(new THREE.Vector3(...q[0]!).sub(mid)) < 0) q.reverse();
+      for (const j of [0, 1, 2, 0, 2, 3]) pos.push(...q[j]!);
+    };
+    for (let k = 0; k < 2; k++) {
+      const [[x0, d0], [x1, d1]] = [side[k]!, side[k + 1]!];
+      quad([p(x0, w0, d0), p(x1, w0, d1), p(x1, w1, d1), p(x0, w1, d0)]);
+      for (const w of [w0, w1]) quad([p(x0, w, 0), p(x1, w, 0), p(x1, w, d1), p(x0, w, d0)]);
     }
-    const [u, v] = [(a + c) / 2, (b + e) / 2];
+    quad([p(side[0]![0], w0, 0), p(side[0]![0], w1, 0), p(side[0]![0], w1, proud), p(side[0]![0], w0, proud)]);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2));
+    g.computeVertexNormals();
+    this.put(f, g, m);
     const mark = this.paint('#d8dadd');
-    const q = (upright ? e - b : c - a) * 0.22;
-    if (upright) this.flat(f, [u - 0.25, v - q - 1.6, u + 0.25, v - q + 1.6], 1.45, mark);
-    else this.flat(f, [u - q - 1.6, v - 0.25, u - q + 1.6, v + 0.25], 1.45, mark);
-    const o = new THREE.RingGeometry(1.1, 1.6, 16);
-    o.translate(upright ? u : u + q, upright ? -(v + q) : -v, 1.05);
-    this.put(f, o, mark);
+    const at = (share: number, d: number, lean: number, geo: THREE.BufferGeometry) => {
+      const [x, y] = p(l0 + len * share, (w0 + w1) / 2, d);
+      if (upright) geo.rotateX((first ? 1 : -1) * lean);
+      else geo.rotateY((first ? 1 : -1) * lean);
+      geo.translate(x, y, d);
+      this.put(f, geo, mark);
+    };
+    const [leanO, leanI] = [Math.atan2(proud - waist, len / 2 - 0.3), Math.atan2(waist - sunk, len / 2 - 0.9)];
+    at(0.26, waist + (proud - waist) * 0.48 + 0.05, leanO, new THREE.RingGeometry(1.05, 1.5, 18));
+    at(0.72, waist - (waist - sunk) * 0.44 + 0.08, leanI, upright ? new THREE.PlaneGeometry(0.5, 3) : new THREE.PlaneGeometry(3, 0.5));
   }
 
   /** A block with openings down into it, their walls dark: `edge` is how far inside the block's outline they start. */
