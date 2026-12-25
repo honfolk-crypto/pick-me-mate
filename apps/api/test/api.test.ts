@@ -15,7 +15,7 @@ afterAll(async () => {
 });
 
 const json = (res: { body: string }) => JSON.parse(res.body);
-const catalogue: { category: string }[] = JSON.parse(readFileSync(new URL('../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
+const catalogue: { category: string; slug: string }[] = JSON.parse(readFileSync(new URL('../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
 const admin = { 'x-admin-key': ADMIN_KEY };
 
 describe('parts and prices', () => {
@@ -31,6 +31,10 @@ describe('parts and prices', () => {
     expect(res.statusCode).toBe(200);
     expect(body.total).toBe(catalogue.filter((p) => p.category === 'case').length);
     expect(body.items.map((p: any) => p.brand)).toContain('Fractal Design');
+    // Page by page, every case comes once.
+    const slugs: string[] = [];
+    for (let offset = 0; offset < body.total; offset += 500) slugs.push(...json(await app.inject(`/api/parts?category=case&limit=500&offset=${offset}`)).items.map((p: any) => p.slug));
+    expect(slugs.sort()).toEqual(catalogue.filter((p) => p.category === 'case').map((p) => p.slug).sort());
   });
 
   it('shows the lowest in-stock offer as the best price', async () => {
