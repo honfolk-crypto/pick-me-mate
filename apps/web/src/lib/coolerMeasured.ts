@@ -560,14 +560,15 @@ const screenCover = (o: { flush?: 1; slope?: 1; display: P; draw: (white: boolea
   const z0 = Math.min(...c.towers.map((t) => t.z[0]));
   const z1 = Math.max(...c.towers.map((t) => t.z[1]));
   const x = c.w / 2;
+  const m = (z0 + z1) / 2;
   const [sw, sd] = o.display;
   const lift = o.flush ? 0.3 : 1.6;
   const y = c.h - lift;
-  if (o.slope) c.k.put('cover0', 'cover', level(rect(x, z0, z1, 3), c.top + 0.5, y - 5, 0.4), level(rect(x - 6, z0 + 6, z1 - 6, 3), y - 5, y - 2, 1), level(rect(sw / 2 + 5, -sd / 2 - 5, sd / 2 + 5, 3), y - 2.4, y, 0.8));
+  if (o.slope) c.k.put('cover0', 'cover', level(rect(x, z0, z1, 3), c.top + 0.5, y - 5, 0.4), level(rect(x - 6, z0 + 6, z1 - 6, 3), y - 5, y - 2, 1), level(rect(sw / 2 + 5, m - sd / 2 - 5, m + sd / 2 + 5, 3), y - 2.4, y, 0.8));
   else c.k.put('cover0', 'cover', level(rect(x, z0, z1, 11), c.top + 0.5, y, 1));
-  c.k.put('cover0', 'glass', level(rect(sw / 2, -sd / 2, sd / 2, 0.8), y - 0.5, c.h, 0.2));
+  c.k.put('cover0', 'glass', level(rect(sw / 2, m - sd / 2, m + sd / 2, 0.8), y - 0.5, c.h, 0.2));
   const ink = c.white ? '#17181b' : '#f2f3f5';
-  c.art(`big cover ${!!o.slope} ${!!o.flush} ${c.white}`, x * 2 - 4, z1 - z0 - 4, y + 0.07, 0, (g) => {
+  c.art(`big cover ${!!o.slope} ${!!o.flush} ${c.white}`, x * 2 - 4, z1 - z0 - 4, y + 0.07, m, (g) => {
     if (!o.slope) {
       // A band across the cover holds the logo and the name; fine slanted ribs fill the four corners.
       for (const s of [1, -1])
@@ -576,10 +577,10 @@ const screenCover = (o: { flush?: 1; slope?: 1; display: P; draw: (white: boolea
       for (const s of [1, -1]) groove([[s * 28, -53], [s * 28, -43]], c.white)(g);
       for (const s of [1, -1]) groove([[s * 30, 43], [s * 30, 53]], c.white)(g);
     }
-    moved(0, -sd / 2 - 6, thermalrightBlocks(8.5, ink))(g);
-    TR(42, sd / 2 + 6.5, ink)(g);
+    const side = sw / 2;
+    moved(0, 0, both(moved(0, -side - 6, thermalrightBlocks(8.5, ink)), TR(42, side + 6.5, ink)), 90)(g);
   });
-  c.art(`readout ${sw} ${sd} ${c.white} ${!!o.slope}`, sw - 1, sd - 1, c.h + 0.06, 0, o.draw(c.white), true);
+  c.art(`readout ${sw} ${sd} ${c.white} ${!!o.slope}`, sw - 1, sd - 1, c.h + 0.06, m, moved(0, 0, o.draw(c.white), 90), true);
 };
 const PA_READOUT = (w: boolean) => readout(w, [
   ['CPU', '33', '°C', '3', '%', -22, w ? '#d0288f' : '#5b48e8', w ? '#d0288f' : '#8a3fd0'],
@@ -593,6 +594,72 @@ const RP_READOUT = (w: boolean) => readout(w, [
   ['CPU', '34', '°C', '15', 'W', -20, '#e8a020', '#d83a2a'],
   ['', '2310', 'M', '21', '%', 10, '#c8b020', '#d83a2a'],
 ]);
+const RK_READOUT = (w: boolean) => readout(w, [
+  ['CPU', '26', '°C', '23', '%', -22, '#d8c020', '#4a3ff0'],
+  ['GPU', '37', '°C', '22', '%', 12, '#c8c820', '#5a30f0'],
+]);
+/**
+ * Phantom Spirit 140 Digital: one plate over both towers. Wood grain (plain on the white one) with the reading in it, a ribbed corner with the
+ * logo behind a dashed light line, and a lit bracket along one side. Its words are read from that side.
+ */
+const woodCover = (c: Ctx) => {
+  const [z0, z1] = [c.towers[1]!.z[0], c.towers[0]!.z[1]];
+  const x = c.w / 2;
+  const m = (z0 + z1) / 2;
+  const d = z1 - z0;
+  c.k.put('cover0', 'cover', level(rect(x, z0, z1, 1.5), c.h - 7, c.h, 0.5));
+  c.towers.forEach((t, i) => c.k.put(`cover${i}`, 'cover', level(rect(x, t.z[0], t.z[1], 1.5), c.top + 0.5, c.h - 6.8, 0.2)));
+  // The dashed line runs from (28, back) to (front, 91) across the plate, both measured from its far back corner.
+  const [p, q] = [[x - 1, -d * 0.22], [-22, d / 2 - 1]] as P[];
+  const on = (t: number, side = 0): P => [p![0] + (q![0] - p![0]) * t - side, p![1] + (q![1] - p![1]) * t - side];
+  c.art(`wood cover ${c.white}`, x * 2 - 2, d - 2, c.h + 0.06, m, (g) => {
+    const wood: P[] = [[-x + 34, -d / 2 + 3], [x - 3, -d / 2 + 3], on(0, 4), on(1, 4), [-x + 3, d / 2 - 3], [-x + 3, -d / 2 + 34]];
+    fill(g, wood, c.white ? '#f1f2f4' : '#4a3b33');
+    if (!c.white) {
+      g.save();
+      g.beginPath();
+      for (const [a, b] of wood) g.lineTo(a, b);
+      g.clip();
+      for (let i = 0; i < 90; i++) {
+        const at = -x + i * 1.6 + ((i * 37) % 11) * 0.09;
+        line(g, [[at, -d / 2], [at + ((i * 13) % 7) * 0.3 - 1, 0], [at + ((i * 29) % 5) * 0.3 - 0.6, d / 2]], 0.3 + ((i * 7) % 5) * 0.12, 'rgba(18,12,9,.55)');
+      }
+      g.restore();
+    }
+    for (let at = -20; at < x - 1; at += 2.2) {
+      const t = Math.max(0, Math.min(1, (at - p![0]) / (q![0] - p![0])));
+      line(g, [[at, on(t)[1] + 5], [at, d / 2 - 1.5]], 0.8, c.white ? '#b4b8be' : '#0b0c0e');
+    }
+    moved(0, 0, TR(46, 56, c.white ? '#2a2c30' : '#0d0a09'), 90)(g);
+  });
+  c.art(`wood lights ${c.white}`, x * 2 - 2, d - 2, c.h + 0.1, m, (g) => {
+    const hue = (h: number) => `hsl(${h} 95% 55%)`;
+    for (let i = 0; i < 6; i++) line(g, [on(i / 6 + 0.02), on((i + 0.8) / 6)], 2.4, hue(290 - i * 50));
+    for (let i = 0; i < 2; i++) line(g, [[-x + 3 + i * 14, -d / 2 + 30 - i * 14], [-x + 14 + i * 14, -d / 2 + 19 - i * 14]], 2.4, hue(355));
+    moved(0, 0, (r) => {
+      moved(-34, -28, word('CPU', 14, 0, hue(185), '700'))(r);
+      digits('47', -44, -16, 11, hue(70))(r);
+      moved(-23, -13, word('°C', 5, 0, hue(70), '600'))(r);
+      digits('11', -6, -12, 11, hue(55))(r);
+      moved(12, -3, word('W', 3, 0, hue(35), '600'))(r);
+      line(r, [[-46, 4], [16, 4]], 0.7, hue(50));
+      digits('1596', -50, 10, 12, hue(300))(r);
+      moved(-14, 20, word('MH', 5, 0, hue(280), '600'))(r);
+      digits('2', 2, 10, 11, hue(215))(r);
+      moved(13, 19, word('%', 3, 0, hue(215), '600'))(r);
+      moved(40, -56, thermalrightBlocks(17, hue(210)))(r);
+    }, 90)(g);
+  }, true);
+  const bar3 = (len: number, tall: number, z: number, y: number) => {
+    const g = new THREE.PlaneGeometry(len, tall);
+    const uv = g.getAttribute('uv') as THREE.BufferAttribute;
+    const at = g.getAttribute('position') as THREE.BufferAttribute;
+    for (let i = 0; i < uv.count; i++) uv.setX(i, (at.getX(i) + z - z0) / d);
+    c.k.lights.push(g.rotateY(-Math.PI / 2).translate(-x - 0.12, y, z));
+  };
+  bar3(d - 6, 1.8, m, c.h - 2.6);
+  for (const s of [1, -1]) bar3(1.8, 5, m + s * (d / 2 - 3.9), c.h - 5);
+};
 /** The Vision's picture screen: grey facets with violet lines and two readings, as the maker shows it. */
 const visionArt = (): Draw => (g) => {
   g.fillStyle = '#08080c';
@@ -826,6 +893,16 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     h: 158, w: 140, towers: tw(49.5, 32, [47, 16]), fins: [35, 154.5, 52], edge: 'zig', folds: TR_FOLD, pipes: { n: 6, sp: 20 }, base: { w: 46, d: 40, h: 15 },
     cover: slab('pa140', { screw: 'spring', draw: paGrooves('#f2f3f5') }),
     fans: [{ at: 'mid', size: 140, d: 27, bot: 18, look: 'tl-c12c' }, { at: 'front', size: 120, bot: 33, look: 'tl-c12c' }],
+  }),
+  // Its cover is flush with the front fan and hides the middle one.
+  'ps140-digital': T({
+    h: 166, w: 140, towers: tw(47.5, 32, [59, 16.7]), fins: [46, 151.5, 50], edge: 'zig', folds: TR_FOLD, pipes: { n: 7, sp: 18 }, base: { w: 46, d: 40, h: 15 }, cover: woodCover,
+    fans: [{ at: 'mid', size: 140, d: 27, bot: 17, look: 'tl-n12-r9' }, { at: 'front', size: 120, bot: 45.5, look: 'tl-n12-r9' }],
+  }),
+  'royal-knight-120-digital': T({
+    h: 162, w: 122, towers: [{ z: [0, 32] }, { z: [-75, -31.8] }], fins: [48.8, 148.8, 55], edge: 'zig', folds: TR_FOLD, pipes: { n: 6, sp: 18 }, base: { w: 46, d: 40, h: 15 },
+    cover: screenCover({ slope: 1, display: [78, 76], draw: RK_READOUT }),
+    fans: [{ at: 'mid', size: 120, d: 28, bot: 28, look: 'tl-h12-x28' }, { at: 'front', size: 120, d: 15, bot: 34, look: 'tl-h12-15' }],
   }),
   // The Peerless Assassin 140's heatsink in bare metal under a black cover.
   'pa140-se': T({

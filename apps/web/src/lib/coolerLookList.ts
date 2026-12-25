@@ -19,6 +19,8 @@ export type CoolerLookId =
   | 'as120-evo'
   | 'pa140-se'
   | 'ps140'
+  | 'ps140-digital'
+  | 'royal-knight-120-digital'
   | 'frost-tower-140'
   | 'royal-knight-120'
   | 'true-spirit'
@@ -82,6 +84,10 @@ export const COOLER_LOOKS: Record<string, Entry> = {
   'cool-thermalright-peerless-assassin-120-digital-white': ['pa120-digital', 'white'],
   'cool-thermalright-peerless-assassin-140': ['pa140', 'black'],
   'cool-thermalright-peerless-assassin-140-se': ['pa140-se', 'silver'],
+  'cool-thermalright-phantom-spirit-140-digital-black': ['ps140-digital', 'black'],
+  'cool-thermalright-phantom-spirit-140-digital-white': ['ps140-digital', 'white'],
+  'cool-thermalright-royal-knight-120-digital-black': ['royal-knight-120-digital', 'black'],
+  'cool-thermalright-royal-knight-120-digital-white': ['royal-knight-120-digital', 'white'],
   'cool-thermalright-phantom-spirit-140-black': ['ps140', 'black'],
   'cool-thermalright-phantom-spirit-140-white': ['ps140', 'white'],
   'cool-thermalright-frost-tower-140-black': ['frost-tower-140', 'black'],

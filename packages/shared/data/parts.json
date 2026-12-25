@@ -28962,6 +28962,60 @@
  },
  {
   "category": "cool",
+  "slug": "cool-thermalright-phantom-spirit-140-digital-black",
+  "name": "Phantom Spirit 140 Digital Black",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/phantom-spirit-140-digital-black/",
+  "specs": {
+   "h": 166,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-phantom-spirit-140-digital-white",
+  "name": "Phantom Spirit 140 Digital White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/phantom-spirit-140-digital-white/",
+  "specs": {
+   "h": 166,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-thermalright-frost-tower-140-black",
   "name": "Frost Tower 140 Black",
   "brand": "Thermalright",
@@ -29051,6 +29105,60 @@
   "makerUrl": "https://www.thermalright.com/product/royal-knight-120-white/",
   "specs": {
    "h": 156,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-royal-knight-120-digital-black",
+  "name": "Royal Knight 120 Digital Black",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/royal-knight-120-digital-black/",
+  "specs": {
+   "h": 162,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-royal-knight-120-digital-white",
+  "name": "Royal Knight 120 Digital White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/royal-knight-120-digital-white/",
+  "specs": {
+   "h": 162,
    "sk": [
     "AM4",
     "AM5",

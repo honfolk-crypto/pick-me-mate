@@ -1,6 +1,6 @@
 # Air cooler looks
 
-The 3D view draws every air cooler in the catalogue (92 entries, 65 designs) from its own measurements: the fin stacks
+The 3D view draws every air cooler in the catalogue (96 entries, 67 designs) from its own measurements: the fin stacks
 with their real count and cut-outs, heat pipes, base, top cover and print, wire clips, and the fans it is sold with.
 
 - `apps/web/src/lib/coolerLookList.ts`: which catalogue cooler uses which design, and in which finish. No three.js in
@@ -48,6 +48,7 @@ NH-D15 G2 and NH-D12L fans are drawn here round the square fan's blades.
 | --- | --- | --- |
 | be quiet! Dark Rock 6, Dark Rock Pro 6 | [be quiet!](https://www.bequiet.com/en-us/products/dark-rock-pro-6)'s scaled side, front and top pictures | Fin count, depth of the channel in the cover, the base under the fins. The P/Q speed switch is left out |
 | Thermalright Phantom Spirit 140, Frost Tower 140, Royal Knight 120 (black and white) | Drawings and pictures: [PS140](https://www.thermalright.com/product/phantom-spirit-140-black/), [FT140](https://www.thermalright.com/product/frost-tower-140-black/), [RK120](https://www.thermalright.com/product/royal-knight-120-black/) | Fin count. The 140 mm middle fan has the front fan's blades |
+| Thermalright Phantom Spirit 140 Digital, Royal Knight 120 Digital (black and white) | Drawings and pictures: [PS140 Digital](https://www.thermalright.com/product/phantom-spirit-140-digital-black/), [RK120 Digital](https://www.thermalright.com/product/royal-knight-120-digital-black/). Same heatsinks and fans as the plain versions | |
 | Thermalright Peerless Assassin 140 SE | [Drawing and pictures](https://www.thermalright.com/product/peerless-assassin-140-se/) | The Peerless Assassin 140's cover, painted the same |
 | ID-COOLING FROZN A410, A610, A620 BLACK | Drawings with sizes, and pictures: [A410](https://www.idcooling.com/product/detail?id=411), [A610](https://www.idcooling.com/product/detail?id=412), [A620](https://www.idcooling.com/product/detail?id=410) | Fin count and where the pipes meet the fins. The ARGB versions (2 mm deeper) are in the notes |
 | Scythe Mugen 6 Black Edition | [Scythe](https://www.scythe.co.jp/category/product/cpu-cooler/air-cooling/high-end/scmg-6000dbe/)'s front, side and top pictures | Fin count. scythe-eu.com no longer belongs to Scythe, so link to scythe.co.jp |
@@ -69,7 +70,7 @@ the fan when tall memory pushes it up. The real one can't move: be quiet! gives 
 | NH-D9L, NH-C14S | Tower depth, and thickness of the fin block |
 | NH-U14S, Dark Rock 5 | How far the tower sits from the middle of the base (drawn centred) |
 | Phantom Spirit 120 Vision EVO | One picture and a drawing. The picture on its screen is an example |
-| Digital displays | Readings are examples, as in the makers' pictures |
+| Digital displays | Readings are examples, as in the makers' pictures. Thermalright's screens read from the side, so they stand upright in a case |
 | Fuma 3, SE-214-XT | Fin count and heights by eye |
 
 On a Mini-ITX board in the Lian Li A3-mATX, the deepest single towers (AK500, Fuma 3, NH-D15S) are drawn up to 5 mm into

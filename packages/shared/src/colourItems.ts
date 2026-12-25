@@ -242,6 +242,8 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'cool-noctua-nh-l9i-17xx': { c: ['Standard', 'chromax.black'], plain: 1 },
   'cool-noctua-nh-d15': { c: ['Standard', 'chromax.black'], plain: 1 },
   'cool-thermalright-peerless-assassin-120-digital-black': { c: ['Black', 'White'] },
+  'cool-thermalright-phantom-spirit-140-digital-black': { c: ['Black', 'White'] },
+  'cool-thermalright-royal-knight-120-digital-black': { c: ['Black', 'White'] },
   'cool-thermalright-phantom-spirit-140-black': { c: ['Black', 'White'] },
   'cool-thermalright-frost-tower-140-black': { c: ['Black', 'White'] },
   'cool-thermalright-royal-knight-120-black': { c: ['Black', 'White'] },
