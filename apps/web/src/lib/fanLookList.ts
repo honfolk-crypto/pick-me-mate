@@ -100,6 +100,11 @@ export type MeasuredLookId =
   | 'hyper-212'
   | 'mf120-halo2'
   | 'id-a620'
+  | 'id-tf12'
+  | 'id-tf12-argb'
+  | 'id-af127'
+  | 'id-is67'
+  | 'id-a720'
   | 'id-af125'
   | 'tl-uc36'
   | 'tl-ub36'
@@ -278,6 +283,11 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'mobius-120': { sizes: [120], unlit: 1 },
   'mf120-halo2': { sizes: [120] },
   'id-a620': { sizes: [120], unlit: 1 },
+  'id-tf12': { sizes: [120], unlit: 1 },
+  'id-tf12-argb': { sizes: [120] },
+  'id-af127': { sizes: [120], depth: { 120: 27 } },
+  'id-is67': { sizes: [120], depth: { 120: 15 }, unlit: 1 },
+  'id-a720': { sizes: [140], unlit: 1 },
   'tl-uc36': { sizes: [120], uni: 3 },
   'tl-ub36': { sizes: [120], uni: 3 },
   'id-af125': { sizes: [120], unlit: 1 },
@@ -580,6 +590,18 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-thermalright-frozen-horizon-360-argb-white-v2': 'tl-c12c-x28-s',
   'cool-thermalright-frozen-magic-360-argb': 'tl-c12b-s',
   'cool-thermalright-frozen-magic-360-white-argb': 'tl-c12b-s',
+  'cool-id-cooling-fx240': 'id-tf12',
+  'cool-id-cooling-fx240-white': 'id-tf12',
+  'cool-id-cooling-fx240-argb': 'id-tf12-argb',
+  'cool-id-cooling-fx240-argb-white': 'id-tf12-argb',
+  'cool-id-cooling-fx360': 'id-tf12',
+  'cool-id-cooling-fx360-white': 'id-tf12',
+  'cool-id-cooling-fx360-argb': 'id-tf12-argb',
+  'cool-id-cooling-fx360-argb-white': 'id-tf12-argb',
+  'cool-id-cooling-sl240': 'id-af127',
+  'cool-id-cooling-sl240-white': 'id-af127',
+  'cool-id-cooling-sl360': 'id-af127',
+  'cool-id-cooling-sl360-white': 'id-af127',
   'cool-thermalright-frozen-notte-240-black-argb': 'tl-e12b-s',
   'cool-thermalright-frozen-notte-360-black': 'tl-e12b-s',
 };

@@ -830,6 +830,28 @@ function ryujinEye(g: G, w: number, h: number) {
   if (typeof Path2D !== 'undefined') iconMark(ROG, u, c)(g);
 }
 
+/** ID-COOLING SPACE: the CPU's clock inside a rainbow ring, the series' name on top. */
+function spaceClock(g: G, w: number, h: number) {
+  fill(g, w, h, [[0, '#07080a'], [1, '#0c0e11']]);
+  for (let i = 0; i < 180; i++) {
+    g.strokeStyle = `hsl(${(i * 2 + 300) % 360},95%,56%)`;
+    g.lineWidth = w * 0.085;
+    g.beginPath();
+    g.arc(w / 2, h / 2, w * 0.455, (i / 180) * Math.PI * 2, ((i + 1.4) / 180) * Math.PI * 2);
+    g.stroke();
+  }
+  text(g, 'SPACE', w * 0.5, h * 0.24, w * 0.075, '#ffffff', 'center', 800);
+  text(g, 'CPU', w * 0.31, h * 0.37, w * 0.07, '#ffffff');
+  text(g, 'MHz', w * 0.68, h * 0.37, w * 0.07, '#ffffff');
+  text(g, '5087', w * 0.5, h * 0.54, w * 0.25, '#ffffff', 'center', 600);
+  for (let i = 0; i < 9; i++) {
+    g.fillStyle = `hsl(${i * 34},90%,58%)`;
+    g.beginPath();
+    g.arc(w * (0.34 + i * 0.04), h * 0.74, w * 0.011, 0, Math.PI * 2);
+    g.fill();
+  }
+}
+
 /** MSI: the MPG emblem in poured metal, pink at the top to violet at the bottom, on a dark disc. */
 function msiEmblem(g: G, w: number, h: number) {
   const c = g.createRadialGradient(w / 2, h / 2, w * 0.28, w / 2, h / 2, w * 0.5);
@@ -940,6 +962,7 @@ const ART: Record<PumpLookId, (g: G, w: number, h: number) => void> = {
   'ryujin-iii-x': ryujinEye,
   'msi-p22': msiEmblem,
   'msi-p13': msiEmblem,
+  'id-space': spaceClock,
   mystique: mystiqueTemp,
   'deepcool-lm': lmPower,
 };
@@ -982,6 +1005,7 @@ export const STOCK_WORDS: Record<PumpLookId, string> = {
   'ryujin-iii-x': 'the ROG eye in chrome over violet, pink and blue clouds',
   'msi-p22': 'the angular MPG emblem in a broken ring, in polished pink to violet metal on black',
   'msi-p13': 'the angular MPG emblem in a broken ring, in polished pink to violet metal on black',
+  'id-space': 'the CPU clock "5087" MHz inside a rainbow ring, SPACE written above it',
   mystique: 'the CPU temperature "68 °C" over a round patch of teal squares, with three smaller readings below',
   'deepcool-lm': 'the CPU power "123 W", clock "5.4 GHz" and temperature "55 °C"',
   'hs2-oled': 'flowing purple and cyan artwork with three small temperature tiles along the bottom',

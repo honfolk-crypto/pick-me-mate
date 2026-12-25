@@ -37,6 +37,7 @@ export type PumpLookId =
   | 'ryujin-iii-x'
   | 'msi-p22'
   | 'msi-p13'
+  | 'id-space'
   | 'mystique'
   | 'deepcool-lm';
 
@@ -99,6 +100,7 @@ export const PUMP_LOOK_INFO: Record<PumpLookId, LookInfo> = {
   'ryujin-iii-x': { cols: BW, sleeve: 1 },
   'msi-p22': { cols: BW, sleeve: 1 },
   'msi-p13': { cols: BW, sleeve: 1 },
+  'id-space': { cols: BW, sleeve: 1 },
   mystique: { cols: BW, sleeve: 1 },
   'deepcool-lm': { cols: BW, sleeve: 1 },
 };
@@ -162,6 +164,8 @@ export const PUMP_LOOKS: Record<string, PumpLookId> = {
   'cool-msi-mpg-coreliquid-p22-240': 'msi-p22',
   'cool-msi-mpg-coreliquid-p22-360': 'msi-p22',
   'cool-msi-mpg-coreliquid-p13-360': 'msi-p13',
+  'cool-id-cooling-sl240': 'id-space',
+  'cool-id-cooling-sl360': 'id-space',
   'cool-deepcool-mystique-240': 'mystique',
   'cool-deepcool-lm240': 'deepcool-lm',
   'cool-deepcool-mystique-360': 'mystique',
@@ -193,6 +197,8 @@ export type MeasuredPumpId =
   | 'silent-loop-3'
   | 'aqua-elite-v3'
   | 'frozen-notte'
+  | 'id-fx'
+  | 'id-fx-argb'
   | 'frozen-prism'
   | 'frozen-horizon'
   | 'frozen-magic'
@@ -275,6 +281,14 @@ export const MEASURED_PUMPS: Record<string, MeasuredPumpId> = {
   'cool-thermalright-frozen-horizon-360-argb-white-v2': 'frozen-horizon',
   'cool-thermalright-frozen-magic-360-argb': 'frozen-magic',
   'cool-thermalright-frozen-magic-360-white-argb': 'frozen-magic',
+  'cool-id-cooling-fx240': 'id-fx',
+  'cool-id-cooling-fx240-white': 'id-fx',
+  'cool-id-cooling-fx240-argb': 'id-fx-argb',
+  'cool-id-cooling-fx240-argb-white': 'id-fx-argb',
+  'cool-id-cooling-fx360': 'id-fx',
+  'cool-id-cooling-fx360-white': 'id-fx',
+  'cool-id-cooling-fx360-argb': 'id-fx-argb',
+  'cool-id-cooling-fx360-argb-white': 'id-fx-argb',
   'cool-nzxt-kraken-core-240-rgb': 'kraken-core',
   'cool-nzxt-kraken-core-360-rgb': 'kraken-core',
   'cool-nzxt-kraken-core-360': 'kraken-core-plain',

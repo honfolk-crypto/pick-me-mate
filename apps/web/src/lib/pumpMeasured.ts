@@ -176,6 +176,50 @@ const tabs = (k: Head, m: Mat, screw: Mat, w: number, from: number, to: number, 
 
 // ---------- the designs ----------
 
+/** The black bayonet ring under ID-COOLING's pumps, its lugs breaking into the bottom of the drum. */
+function fxFoot(k: Head) {
+  k.put('copper', ...solid([chamfered(56, 56, 14), 0], [chamfered(56, 56, 14), 1.6]));
+  k.put('foot', turned([[31, 1.6], [31, 5]]), turned([[36.4, 5], [36.4, 9.5], [35.8, 11]]), turned([[31, 5], [36.4, 5]]));
+  for (let i = 0; i < 8; i++) k.put('foot', new THREE.BoxGeometry(12, 1.4, 3.6).translate(0, 35.6, 12).rotateZ((i / 8) * Math.PI * 2));
+}
+/** ID-COOLING's filled shield with "ID" cut out of it. */
+const idShield = (w: number, ink: string): Draw => (g) => {
+  const k = w / 2;
+  const path = (pts: P[]) => {
+    g.beginPath();
+    for (const [x, y] of pts) g.lineTo(x * k, y * k);
+    g.closePath();
+    g.fill();
+  };
+  g.fillStyle = ink;
+  path([[-0.75, -0.85], [-0.24, -0.85], [-0.24, 0.62], [-1, -0.06]]);
+  path([[-0.12, -0.85], [0.75, -0.85], [1, -0.06], [0, 0.88], [-0.12, 0.76]]);
+  g.globalCompositeOperation = 'destination-out';
+  path([[0.16, -0.5], [0.5, -0.5], [0.66, -0.05], [0.16, 0.42]]);
+  g.globalCompositeOperation = 'source-over';
+};
+/** ID-COOLING SPACE LCD: a drum with a notched crown round the screen and a lit line round its side. */
+function spaceDrum(k: Head) {
+  const { h } = k;
+  coldPlate(k, 54, 5);
+  const R = k.w / 2;
+  k.put('foot', turned([[R - 5, 4], [R - 1, 4], [R - 1, 11]]));
+  k.put('body', turned([[R - 1, 11], [R - 0.4, 12], [R - 0.4, h - 18.6]], 96), turned([[R - 0.4, h - 17.4], [R, h - 16.8], [R, h - 6], [R - 3.4, h], [28.6, h], [28.2, h - 0.8]], 96));
+  k.light(turned([[R - 0.3, h - 18.6], [R - 0.3, h - 17.4]], 96));
+  // Eight notches cut into the crown, each with a small arrow in the one beside it.
+  const dark = k.white ? '#c3c6cb' : '#060607';
+  k.paint.black = { color: dark, roughness: 0.6 };
+  for (let i = 0; i < 8; i++) {
+    const a = ((i + 0.5) / 8) * Math.PI * 2;
+    const lean = Math.atan2(3.4, 6);
+    k.put('black', new THREE.BoxGeometry(12, 0.5, 6.4).rotateX(lean).translate(0, R - 1.75, h - 3).rotateZ(a));
+    k.put('body', new THREE.BoxGeometry(11, 3.4, 1).translate(0, R - 4.6, h - 0.35).rotateZ(a));
+  }
+  // Slanted hatching low on the sides.
+  for (const side of [0, 1, 2, 3]) if (side) for (let i = -4; i <= 4; i++) k.put('black', new THREE.BoxGeometry(0.4, 1, 9).rotateX(0.5).translate(R - 0.65, 0, 25).rotateZ((side * Math.PI) / 2 + i * 0.055));
+  k.put('gloss', turned([[28.4, h - 0.6], [0.01, h - 0.6]], 96));
+  k.tube = { z: 20, face: [R - 0.6, R - 0.6] };
+}
 /** Thermalright's logos lit in changing colours: a drawing recoloured from left to right. */
 const hued = (w: number, d: Draw): Draw => (g) => {
   d(g);
@@ -1402,6 +1446,36 @@ const DESIGNS: Record<MeasuredPumpId, (k: Head) => void> = {
     k.print('frozen magic', 22, 22, hued(22, thermalrightBlocks(20.6, '#fff')), 0, 0, h + 0.05, true);
     k.tube = { z: 16, face: [36, 36] };
   },
+  'id-fx': (k) => {
+    const { h } = k;
+    fxFoot(k);
+    k.put('body', turned([[36, 11], [36, h - 0.5], [35.4, h]], 96));
+    // A turned metal top: bright wedges fan out from the middle.
+    k.paint.plate = k.white ? { color: '#d9dbdf', roughness: 0.32, metalness: 0.35 } : { color: '#3a3b3e', roughness: 0.34, metalness: 0.6 };
+    k.put('plate', turned([[35.4, h], [34.8, h - 0.3], [0.01, h - 0.3]], 96));
+    k.print(`id fx spun ${k.white}`, 70, 70, (g) => {
+      for (let i = 0; i < 180; i++) {
+        const a = (i / 180) * Math.PI * 2;
+        const v = Math.sin(a * 4 + 0.6) * 0.5 + Math.sin(a * 6 + 2) * 0.3 + Math.sin(a * 10) * 0.2;
+        g.fillStyle = v > 0 ? `rgba(255,255,255,${(v * (k.white ? 0.8 : 0.24)).toFixed(3)})` : `rgba(0,0,0,${(-v * (k.white ? 0.16 : 0.4)).toFixed(3)})`;
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.arc(0, 0, 34.7, a, a + Math.PI / 88);
+        g.closePath();
+        g.fill();
+      }
+    }, 0, 0, h - 0.24);
+    k.tube = { z: 20, face: [36, 36] };
+  },
+  'id-fx-argb': (k) => {
+    const { h } = k;
+    fxFoot(k);
+    k.put('body', turned([[36, 11], [36, h - 3.4], [33.6, h], [28.8, h]], 96));
+    k.light(turned([[28.8, h], [27.9, h]], 96));
+    k.put('body', face(circle(27.9), h));
+    k.print('id fx logo', 18, 18, hued(18, idShield(16, '#fff')), 0, 0, h + 0.05, true);
+    k.tube = { z: 18, face: [36, 36] };
+  },
   'frozen-notte': (k) => {
     const { h } = k;
     k.put('body', turned([[34, 2], [36, 3], [36, h - 1.2]]), turned([[35, h], [33.4, h], [33, h - 0.6]]));
@@ -1600,6 +1674,7 @@ export const titanPanelHead = (pump: { w: number; d: number; h: number }, white:
 /** The ROG Ryujin III's heads: `x` is the Extreme. The picture is added by pumpStyles.ts, RYUJIN_SCREEN above the middle. */
 export const ryujinHead = (x: boolean, pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw((k) => ryujin(k, x), pump, white, reg);
 /** MSI's CoreLiquid P22 and P13 without the picture on the screen. */
+export const spaceScreenHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw(spaceDrum, pump, white, reg);
 export const msiScreenHead = (p13: boolean, pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw((k) => msiDrum(k, p13), pump, white, reg);
 export const strixScreenHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw((k) => strixHead(k, true), pump, white, reg);
 /** The Atmos II LCD's head without the picture on its screen (pumpStyles.ts adds that). */

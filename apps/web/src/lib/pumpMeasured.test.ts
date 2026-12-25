@@ -30,7 +30,7 @@ const reg: PumpRegistry = { geo: (g) => g, mat: (x) => x, tex: (t) => t };
 const aios = parts.filter((p) => p.category === 'cool' && p.specs.r);
 const screenless = aios.filter((p) => !p.specs.lcd);
 /** Heads with no lights on the real ones. */
-const UNLIT: MeasuredPumpId[] = ['nautilus', 'pure-loop-3', 'liquid-freezer-iii', 'liquid-freezer-iii-pro', 'kraken-core-plain', 'asus-proart', 'noctua-lc1'];
+const UNLIT: MeasuredPumpId[] = ['nautilus', 'pure-loop-3', 'liquid-freezer-iii', 'liquid-freezer-iii-pro', 'kraken-core-plain', 'asus-proart', 'noctua-lc1', 'id-fx'];
 /** Screw tabs and clamp plates that stick out past the head's catalogue size, along y (mm in all). */
 const TABS: Partial<Record<MeasuredPumpId, number>> = { 'silent-loop-3': 11, 'aqua-elite-v3': 33, 'asus-proart': 20, 'frozen-prism': 29 };
 /** The Aqua Elite's and Frozen Prism's metal foot plates and the ProArt LC's bracket are wider than the body (mm in all). */

@@ -34020,6 +34020,524 @@
  },
  {
   "category": "cool",
+  "slug": "cool-id-cooling-frozn-a410-argb-white",
+  "name": "FROZN A410 ARGB WHITE",
+  "brand": "ID-COOLING",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=438",
+  "specs": {
+   "h": 152,
+   "tdp": 220,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-frozn-a610-argb-white",
+  "name": "FROZN A610 ARGB WHITE",
+  "brand": "ID-COOLING",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=436",
+  "specs": {
+   "h": 155,
+   "tdp": 250,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-frozn-a620-argb-white",
+  "name": "FROZN A620 ARGB WHITE",
+  "brand": "ID-COOLING",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=437",
+  "specs": {
+   "h": 154,
+   "tdp": 270,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-frozn-a720-black",
+  "name": "FROZN A720 BLACK",
+  "brand": "ID-COOLING",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=441",
+  "specs": {
+   "h": 163,
+   "tdp": 300,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     140
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-is-67-xt-black",
+  "name": "IS-67-XT BLACK",
+  "brand": "ID-COOLING",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=395",
+  "specs": {
+   "h": 67,
+   "tdp": 150,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-is-67-xt-white",
+  "name": "IS-67-XT WHITE",
+  "brand": "ID-COOLING",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=396",
+  "specs": {
+   "h": 67,
+   "tdp": 150,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-fx240",
+  "name": "FX240",
+  "brand": "ID-COOLING",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=433",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "tdp": 250,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 50
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-fx240-white",
+  "name": "FX240 White",
+  "brand": "ID-COOLING",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=465",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "tdp": 250,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 50
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-fx240-argb",
+  "name": "FX240 ARGB",
+  "brand": "ID-COOLING",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=384",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "tdp": 250,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 47
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-fx240-argb-white",
+  "name": "FX240 ARGB White",
+  "brand": "ID-COOLING",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=383",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "tdp": 250,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 47
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-fx360",
+  "name": "FX360",
+  "brand": "ID-COOLING",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=434",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "tdp": 350,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 50
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-fx360-white",
+  "name": "FX360 White",
+  "brand": "ID-COOLING",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=464",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "tdp": 350,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 50
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-fx360-argb",
+  "name": "FX360 ARGB",
+  "brand": "ID-COOLING",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=382",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "tdp": 350,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 47
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-fx360-argb-white",
+  "name": "FX360 ARGB White",
+  "brand": "ID-COOLING",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=381",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "tdp": 350,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 47
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-sl240",
+  "name": "SL240",
+  "brand": "ID-COOLING",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=404",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "tdp": 300,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 76,
+    "h": 58
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-sl240-white",
+  "name": "SL240 White",
+  "brand": "ID-COOLING",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=403",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "tdp": 300,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "ft": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 76,
+    "h": 58
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-sl360",
+  "name": "SL360",
+  "brand": "ID-COOLING",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=402",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "tdp": 350,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 76,
+    "h": 58
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-sl360-white",
+  "name": "SL360 White",
+  "brand": "ID-COOLING",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=401",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "tdp": 350,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "ft": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 76,
+    "h": 58
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-scythe-fuma-3",
   "name": "Fuma 3",
   "brand": "Scythe",

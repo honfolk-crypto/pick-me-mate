@@ -354,6 +354,11 @@ const WT12: Blades = { n: 9, r: [25, 30, 35, 40, 45, 50, 55.5], sweep: [0, -6, -
 const UC12: Blades = { n: 9, r: [19.5, 25, 30, 35, 40, 45, 50, 53], sweep: [0, 13, 22, 30.5, 38.5, 45, 50.5, 52], gap: [4, 6, 7, 8, 8, 8, 8, 8] };
 const UB12: Blades = { ...K12, r: [25.6, 32, 40, 48, 56.5] };
 const ID12: Blades = { n: 7, r: [20.5, 30, 40, 50, 56], sweep: [0, 15, 30, 42, 49], gap: [12, 15.5, 14, 13, 12], point: 0.2 };
+const TF12: Blades = { n: 9, r: [20, 30, 40, 50, 56], sweep: [0, 8.5, 16.5, 23.5, 25], gap: [13, 13, 11, 13, 15], point: 0.2 };
+const IS67: Blades = { n: 11, r: [19.5, 28, 38, 48, 56], sweep: [0, 10, 20, 30, 34], gap: [13, 14, 14, 14, 16], point: 0.2 };
+const AF127: Blades = { n: 7, r: [20.5, 30, 40, 50, 55], sweep: [0, 11, 24, 39, 42.5], gap: [13, 14, 15, 14, 15], point: 0.2 };
+/** The FROZN A720's 140 mm fan, in its own size. */
+const A720: Blades = { n: 9, r: [19.5, 35, 46.7, 58.3, 65.8], sweep: [0, 13, 20.5, 28, 31.5], gap: [17, 11, 11, 14, 14.5], point: 0.2 };
 const M12Q: Blades = { n: 7, r: [20.5, 30, 40, 50, 53.2], sweep: [0, 9, 20, 32, 39], gap: [13, 15, 18, 22, 26] };
 const E12: Blades = { n: 7, r: [21, 28, 36, 45, 55], sweep: [0, 4, 9, 15, 21], gap: [22, 20, 18, 18, 24], point: 0.3 };
 const HYPER: Blades = { n: 7, r: [21, 30, 38, 46, 55], sweep: [0, 12, 23, 32, 40], gap: [14, 13, 13, 14, 16], point: 0.3 };
@@ -923,6 +928,12 @@ function closedBody(k: Kit, ribs: boolean) {
 }
 /** Four lit arcs beside the round opening, one towards each corner. */
 /** ID-COOLING's closed 25 mm frame: a long rubber pad in every corner, cut round along the opening. */
+function tfBody(k: Kit) {
+  plainBody(k, 5, 4.6);
+  // A raised rib along each edge and round each corner's screw.
+  k.piece('pad', k.corner([[4, 0.5], [40, 0.5], [40, 1.6], [15, 2.4], [13.6, 12], [12, 13.6], [2.4, 15], [1.6, 40], [0.5, 40], [0.5, 4], [1.6, 1.6]]), k.f - 0.2, k.f + 0.25);
+  k.blind(7.5, 2.6, 0.5);
+}
 function idBody(k: Kit) {
   const { h, f, b } = k;
   k.duct(1.4, 1.6);
@@ -2025,6 +2036,61 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     frame: ['#26272a', '#26272a'], blade: ['#2d2e32', '#2d2e32'], capCol: ['#2f3034', '#2f3034'],
     print: () => idCooling(17, '#b9bcc2'),
     body: idBody,
+  },
+  // The FX liquid coolers' fan, and its lit twin with a plain dark hub.
+  'id-tf12': {
+    blades: TF12, hub: 20, cap: 17.8, open: 57, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#26272a', '#e4e6e9'], blade: ['#2b2c30', '#eceef0'], capCol: ['#222326', '#e9ebee'],
+    print: (w) => both(thinRing(17.4, 0.7, w ? '#c9ccd1' : '#5b5e64'), idCooling(18, w ? '#a9adb4' : '#b9bcc2')),
+    body: tfBody,
+  },
+  'id-tf12-argb': {
+    blades: TF12, hub: 18.4, cap: 17.8, open: 57, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#26272a', '#e4e6e9'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#08090a', '#eef0f2'],
+    print: (w) => both(thinRing(8.6, 1.6, w ? '#cdd0d5' : '#4a4c50'), dot(5.6, w ? '#d9dbdf' : '#5a5c61'), dot(3, w ? '#eef0f2' : '#17181a')),
+    body: tfBody,
+  },
+  // A lit ring round the opening, and two lit lines along each side.
+  'id-af127': {
+    blades: AF127, hub: 20.8, cap: 17.6, open: 55.6, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#26272a', '#e4e6e9'], blade: ['#3a3c41', '#e9ebee'], capCol: ['#3a3c41', '#e9ebee'],
+    print: (w) => idCooling(17, w ? '#c3c6cb' : '#8b8e95'),
+    body: (k) => {
+      const { h, f, b } = k;
+      k.duct(1.4, 1.6);
+      k.put('frame', block(withHole(roundedSquare(h - 0.5, 2), 58), b + 0.3, f - 0.1, 48, 0.4));
+      k.light(ribbon(arcPts(56.9, 0, 360, 96), 1.9, f - 0.3, k.phase, 1 / 358));
+      const pad = k.corner([[3, 1], [37, 1], ...arcPts(60, 22, 68, 12).map(([x, y]): P => [60 - x, 60 - y]).reverse(), [1, 37], [1, 3]]);
+      k.piece('pad', pad, f - 3, f + 0.15, 0.1);
+      k.blind(7.5, 2.4, 0.26);
+      k.screws(7.5, 2.4, 4, 'pad', 0.25);
+      for (const z of [f - 5.5, b + 5.5])
+        for (const s of [1, -1] as const) {
+          k.light(sideLine(s, h + 0.06, -h + 5, h - 5, z, 0.9, k.phase, 1 / 260));
+          k.light(sideLine(s, h + 0.06, -h + 5, h - 5, z, 0.9, k.phase + 0.4, 1 / 260).rotateZ(Math.PI / 2));
+        }
+    },
+  },
+  'id-is67': {
+    blades: IS67, hub: 19.4, cap: 18.8, open: 57, back: 19.4, struts: { n: 4, w: 4.2, a: 45, bend: 40 },
+    frame: ['#26272a', '#e6e8eb'], blade: ['#2b2c2f', '#eceef0'], capCol: ['#303135', '#eceef0'],
+    print: (w) => idCooling(17, w ? '#cfd2d7' : '#85888f'),
+    body: c12015Body,
+  },
+  'id-a720': {
+    blades: A720, hub: 19.4, cap: 17.8, open: 66.4, back: 19, struts: { n: 4, w: 4.6, a: 60, bend: 40 },
+    frame: ['#26272a', '#26272a'], blade: ['#2b2c30', '#2b2c30'], capCol: ['#303135', '#303135'],
+    print: () => both(thinRing(17.6, 0.6, '#5b5e64'), idCooling(18, '#a4a7ae')),
+    body: (k) => {
+      const { h, f, b } = k;
+      k.duct(1.6, 2);
+      for (const [z0, z1] of [[f - 5, f - 0.3], [b + 0.3, b + 5]] as const) k.flange(octagon(h - 0.8, 22), z0, z1, [17.5, 2.6]);
+      k.posts(17.5, 4.6);
+      const pad = k.corner([[22, 0.1], [47, 0.1], [45, 2.6], [27.5, 7], [15.5, 15.5], [7, 27.5], [2.6, 45], [0.1, 47], [0.1, 22]]);
+      k.piece('pad', pad, f - 6, f, 0.3);
+      k.piece('pad', pad, b, b + 6, 0.3);
+      k.screws(17.5, 2.6, 4, 'pad', 0.3);
+    },
   },
   'id-a620': {
     blades: A620, hub: 21, cap: 19, open: 56.5, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },

@@ -325,6 +325,8 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'cool-msi-mpg-coreliquid-p22-360': { c: ['Black', 'White'], plain: 1 },
   'cool-msi-mpg-coreliquid-p13-360': { c: ['Black', 'White'], plain: 1 },
   'cool-msi-mag-coreliquid-a13-360': { c: ['Black', 'White'], plain: 1 },
+  'cool-id-cooling-sl240': { c: ['Black', 'White'], plain: 1 },
+  'cool-id-cooling-sl360': { c: ['Black', 'White'], plain: 1 },
   'cool-deepcool-ak400-digital': { c: ['Black', 'White'], plain: 1 },
   'cool-deepcool-ak500-digital': { c: ['Black', 'White'], plain: 1 },
   'cool-deepcool-ak620-digital': { c: ['Black', 'White'], plain: 1 },

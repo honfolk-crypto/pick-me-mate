@@ -59,6 +59,11 @@ export type CoolerLookId =
   | 'frozn-a410'
   | 'frozn-a610'
   | 'frozn-a620-black'
+  | 'frozn-a410-argb'
+  | 'frozn-a610-argb'
+  | 'frozn-a620-argb'
+  | 'frozn-a720'
+  | 'is-67'
   | 'se-214'
   | 'fuma-3'
   | 'mugen-6'
@@ -168,6 +173,13 @@ export const COOLER_LOOKS: Record<string, Entry> = {
   'cool-id-cooling-frozn-a410-black': ['frozn-a410', 'black'],
   'cool-id-cooling-frozn-a610-black': ['frozn-a610', 'black'],
   'cool-id-cooling-frozn-a620-black': ['frozn-a620-black', 'black'],
+  // ID-COOLING sells the white ones with lights only.
+  'cool-id-cooling-frozn-a410-argb-white': ['frozn-a410-argb', 'white'],
+  'cool-id-cooling-frozn-a610-argb-white': ['frozn-a610-argb', 'white'],
+  'cool-id-cooling-frozn-a620-argb-white': ['frozn-a620-argb', 'white'],
+  'cool-id-cooling-frozn-a720-black': ['frozn-a720', 'black'],
+  'cool-id-cooling-is-67-xt-black': ['is-67', 'black'],
+  'cool-id-cooling-is-67-xt-white': ['is-67', 'white'],
   'cool-id-cooling-frozn-a620-pro-se': ['frozn-a620', 'silver'],
   'cool-id-cooling-se-214-xt': ['se-214', 'silver'],
   'cool-scythe-mugen-6-black-edition': ['mugen-6', 'black'],
