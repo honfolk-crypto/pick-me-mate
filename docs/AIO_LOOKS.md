@@ -49,9 +49,9 @@ first (125 x 94 x 92): the 125 is how far the head stands off the CPU, not its w
 
 Every look starts on its own default screen ("Maker's screen" in the pump screen controls), drawn in code in the
 style the maker's renders show (`apps/web/src/lib/screenArt.ts`): TRYX HOLO's floating grey rock with lime
-highlights and HUD labels, Panorama's 3D "X" on pale teal across the curved corner, Stage's yellow-green starburst
+highlights and HUD labels, Panorama's "X" standing in a dim teal room across the curved corner, Stage's yellow-green starburst
 tunnel across both panels, Thermaltake's temperatures over space or landscape pictures, Thermalright's clocks (hex
-pattern, hexagon frame, Earth on the Trofeo, gold cube on the Wonder Vision, FROZEN WARFRAME), and Lian Li's sensor
+pattern, hexagon frame, Earth on the Trofeo, amber glass blocks on the Wonder Vision, FROZEN WARFRAME), and Lian Li's sensor
 pages. They are our own drawings, not the makers' pictures. The temperature gauge, text, your own picture and off are
 still there to pick. The flat plan shows the same picture.
 
@@ -111,8 +111,8 @@ one fixed side (`sides` in `pumpStyles.ts`), read off the makers' own photos on 
 | Top | MAGCurve; HydroShift LCD, HydroShift II LCD-C, LCD-S and OLED Curved | Thermaltake's cold plate and build photos; Lian Li's build and product photos |
 | Bottom | Panorama, Panorama SE, Stage, HOLO; Trofeo Vision, Hyper Vision, Wonder Vision | TRYX's product and build photos; Thermalright's photos and line drawings |
 
-Best guesses: the Wonder Vision's side (its drawing shows two fittings on a long side, not which one) and how high off
-the board most of these fittings sit. Other heads can be turned on their mount, so any side that has room is used.
+The Wonder Vision's side follows from its scale drawing: seen from the side with the fittings, the curve is at the right,
+so with the curve towards the memory they are underneath. Best guess: how high off the board most of these fittings sit. Other heads can be turned on their mount, so any side that has room is used.
 
 ## AIOs without a screen
 
