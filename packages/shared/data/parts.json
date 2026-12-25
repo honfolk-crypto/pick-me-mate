@@ -117788,5 +117788,3163 @@
     "fans": "White"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-eclipse-g370a",
+  "name": "Eclipse G370A Black",
+  "brand": "Phanteks",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "PH-EC370A_DBK01",
+  "makerUrl": "https://phanteks.com/product/eclipse-g370a-black/",
+  "specs": {
+   "D": 450,
+   "W": 220,
+   "H": 476,
+   "rx": 1.4,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 375,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 124,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 4.1,
+    "y": 51.9
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 382,
+     "y": 72.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 110
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 24,
+     "y": 9.8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 67.3,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 151.7
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 0,
+   "tz": 31,
+   "ft": 20,
+   "sh": 364,
+   "sx": 380,
+   "inc": "3 × 120 mm M25 D-RGB at the front",
+   "notes": [
+    "465 mm deep with the cover over the card slots' screws.",
+    "A front radiator doesn't go together with a 360 mm one in the top."
+   ],
+   "src": [
+    "Phanteks Eclipse G370A manual",
+    "https://phanteks.com/manuals/Eclipse_G370A_Manual_v1.1.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-eclipse-g370a-white",
+  "name": "Eclipse G370A White",
+  "brand": "Phanteks",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "PH-EC370A_DMW01",
+  "makerUrl": "https://phanteks.com/product/eclipse-g370a-black/",
+  "specs": {
+   "D": 450,
+   "W": 220,
+   "H": 476,
+   "rx": 1.4,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 375,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 124,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 4.1,
+    "y": 51.9
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 382,
+     "y": 72.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 110
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 24,
+     "y": 9.8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 67.3,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 151.7
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 0,
+   "tz": 31,
+   "ft": 20,
+   "sh": 364,
+   "sx": 380,
+   "inc": "3 × 120 mm M25 D-RGB at the front",
+   "notes": [
+    "465 mm deep with the cover over the card slots' screws.",
+    "A front radiator doesn't go together with a 360 mm one in the top."
+   ],
+   "src": [
+    "Phanteks Eclipse G370A manual",
+    "https://phanteks.com/manuals/Eclipse_G370A_Manual_v1.1.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-nv9-mkii",
+  "name": "NV9 MkII Black",
+  "brand": "Phanteks",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "PH-NV923TG_DBK02",
+  "makerUrl": "https://phanteks.com/product/nv9-mkii-black/",
+  "specs": {
+   "D": 575,
+   "W": 280,
+   "H": 615,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 490,
+   "cc": 205,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "top rear, behind the cover above the motherboard",
+    "at": "side",
+    "y": 20
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 77.4,
+    "y": 191.8
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 403,
+     "y": 44,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 4,
+      "140": 3
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420,
+      480
+     ],
+     "at": {
+      "140": [
+       74,
+       214,
+       354
+      ]
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 76,
+     "y": 8,
+     "w": 444,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 177.6
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 19.5,
+     "y": 50.7,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       50.7,
+       183.3
+      ],
+      "140": [
+       50,
+       192
+      ]
+     },
+     "cz": 180
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 80,
+     "y": 532,
+     "w": 440,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 176
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "None",
+   "notes": [
+    "Vertical GPU: riser cable and bracket sold separately.",
+    "Takes E-ATX boards up to 280 mm wide."
+   ],
+   "src": [
+    "Phanteks spec page",
+    "https://phanteks.com/product/nv9-mkii-black/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 61,
+     "kit": "Phanteks vertical GPU bracket and riser cable"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2a2b2f"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures"
+   },
+   "ft": 17,
+   "tz": 56,
+   "rx": 18,
+   "slotsIn": 54
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-nv9-mkii-white",
+  "name": "NV9 MkII White",
+  "brand": "Phanteks",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "PH-NV923TG_DMW02",
+  "makerUrl": "https://phanteks.com/product/nv9-mkii-white/",
+  "specs": {
+   "D": 575,
+   "W": 280,
+   "H": 615,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 490,
+   "cc": 205,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "top rear, behind the cover above the motherboard",
+    "at": "side",
+    "y": 20
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 77.4,
+    "y": 191.8
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 403,
+     "y": 44,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 4,
+      "140": 3
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420,
+      480
+     ],
+     "at": {
+      "140": [
+       74,
+       214,
+       354
+      ]
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 76,
+     "y": 8,
+     "w": 444,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 177.6
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 19.5,
+     "y": 50.7,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       50.7,
+       183.3
+      ],
+      "140": [
+       50,
+       192
+      ]
+     },
+     "cz": 180
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 80,
+     "y": 532,
+     "w": 440,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 176
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "None",
+   "notes": [
+    "Vertical GPU: riser cable and bracket sold separately.",
+    "Takes E-ATX boards up to 280 mm wide."
+   ],
+   "src": [
+    "Phanteks spec page",
+    "https://phanteks.com/product/nv9-mkii-black/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 61,
+     "kit": "Phanteks vertical GPU bracket and riser cable"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaed"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "ft": 17,
+   "tz": 56,
+   "rx": 18,
+   "slotsIn": 54
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-x5",
+  "name": "X5 Black",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "X5 (B)",
+  "makerUrl": "https://www.montechpc.com/X5",
+  "specs": {
+   "D": 482,
+   "W": 216,
+   "H": 496,
+   "rx": 6,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "z": 111,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 10,
+    "y": 63
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 438,
+     "y": 28.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       52,
+       174,
+       296
+      ],
+      "140": [
+       28.6,
+       168.6,
+       308.6
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 372,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 140
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 8,
+     "y": 88,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 146.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU cover)",
+     "ax": "h",
+     "x": 40,
+     "y": 349,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 128
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 0,
+   "tz": 31,
+   "ft": 18,
+   "sh": 375,
+   "sx": 374,
+   "inc": "3 × 140 mm ARGB at the front, 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Two 120 mm fans fit on the power supply's cover.",
+    "Has a rest for the graphics card."
+   ],
+   "src": [
+    "PC Unboxing review",
+    "https://pcunboxing.com/en/montech-x5-x5m/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#27282c"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewer's photographs of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-x5-white",
+  "name": "X5 White",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "X5 (W)",
+  "makerUrl": "https://www.montechpc.com/X5",
+  "specs": {
+   "D": 482,
+   "W": 216,
+   "H": 496,
+   "rx": 6,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "z": 111,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 10,
+    "y": 63
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 438,
+     "y": 28.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       52,
+       174,
+       296
+      ],
+      "140": [
+       28.6,
+       168.6,
+       308.6
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 372,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 140
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 8,
+     "y": 88,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 146.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU cover)",
+     "ax": "h",
+     "x": 40,
+     "y": 349,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 128
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 0,
+   "tz": 31,
+   "ft": 18,
+   "sh": 375,
+   "sx": 374,
+   "inc": "3 × 140 mm ARGB at the front, 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Two 120 mm fans fit on the power supply's cover.",
+    "Has a rest for the graphics card."
+   ],
+   "src": [
+    "PC Unboxing review",
+    "https://pcunboxing.com/en/montech-x5-x5m/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#f0f1f4"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewer's photographs of every side",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-x5m",
+  "name": "X5M Black",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "X5M (B)",
+  "makerUrl": "https://www.montechpc.com/x5m",
+  "specs": {
+   "D": 468,
+   "W": 215,
+   "H": 450,
+   "rx": 6,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 405,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "z": 111,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 10,
+    "y": 60
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 426,
+     "y": 36,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       36,
+       156,
+       276
+      ],
+      "140": [
+       54,
+       196
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 365,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 140
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 8,
+     "y": 71,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 146.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU cover)",
+     "ax": "h",
+     "x": 40,
+     "y": 303,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 128
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 0,
+   "tz": 31,
+   "ft": 16,
+   "sh": 329,
+   "sx": 345,
+   "inc": "3 × 120 mm ARGB at the front, 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Two 120 mm fans fit on the power supply's cover."
+   ],
+   "src": [
+    "PC Unboxing review",
+    "https://pcunboxing.com/en/montech-x5-x5m/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#27282c"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewer's photographs of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-x5m-white",
+  "name": "X5M White",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "X5M (W)",
+  "makerUrl": "https://www.montechpc.com/x5m",
+  "specs": {
+   "D": 468,
+   "W": 215,
+   "H": 450,
+   "rx": 6,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 405,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "z": 111,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 10,
+    "y": 60
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 426,
+     "y": 36,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       36,
+       156,
+       276
+      ],
+      "140": [
+       54,
+       196
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 365,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 140
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 8,
+     "y": 71,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 146.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU cover)",
+     "ax": "h",
+     "x": 40,
+     "y": 303,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 128
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 0,
+   "tz": 31,
+   "ft": 16,
+   "sh": 329,
+   "sx": 345,
+   "inc": "3 × 120 mm ARGB at the front, 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Two 120 mm fans fit on the power supply's cover."
+   ],
+   "src": [
+    "PC Unboxing review",
+    "https://pcunboxing.com/en/montech-x5-x5m/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#f0f1f4"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewer's photographs of every side",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-king-45-pro-white",
+  "name": "KING 45 PRO White",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "KING 45 PRO (W)",
+  "makerUrl": "https://www.montechpc.com/king-45-pro",
+  "specs": {
+   "D": 450,
+   "W": 245,
+   "H": 462,
+   "rx": 5,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 435,
+   "cc": 187,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "front, hanging under the roof behind a wall beside the motherboard",
+    "at": "front-up",
+    "x": 277,
+    "y": 43,
+    "z": 7,
+    "away": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 95
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 16,
+     "y": 14,
+     "w": 412,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 167
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 7,
+     "y": 115.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 159
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 14,
+     "y": 405,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 124
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 0,
+   "tz": 32,
+   "ft": 28,
+   "inc": "3 × 120 mm ARGB at the bottom, 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "The power supply stands beside the board, behind a wall, with its fan at the far side.",
+    "Has a rest for the graphics card."
+   ],
+   "src": [
+    [
+     "Tom's Hardware review",
+     "https://www.tomshardware.com/pc-components/pc-cases/montech-king-45-pro-case-review"
+    ],
+    [
+     "KitGuru review",
+     "https://www.kitguru.net/components/cases/leo-waldock/montech-king-45-pro-review/"
+    ]
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#f0f1f4"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewers' photographs of every side",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-king-45-pro",
+  "name": "KING 45 PRO Black",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "KING 45 PRO (B)",
+  "makerUrl": "https://www.montechpc.com/king-45-pro",
+  "specs": {
+   "D": 450,
+   "W": 245,
+   "H": 462,
+   "rx": 5,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 435,
+   "cc": 187,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "front, hanging under the roof behind a wall beside the motherboard",
+    "at": "front-up",
+    "x": 277,
+    "y": 43,
+    "z": 7,
+    "away": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 95
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 16,
+     "y": 14,
+     "w": 412,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 167
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 7,
+     "y": 115.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 159
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 14,
+     "y": 405,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 124
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 0,
+   "tz": 32,
+   "ft": 28,
+   "inc": "3 × 120 mm ARGB at the bottom, 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "The power supply stands beside the board, behind a wall, with its fan at the far side.",
+    "Has a rest for the graphics card."
+   ],
+   "src": [
+    [
+     "Tom's Hardware review",
+     "https://www.tomshardware.com/pc-components/pc-cases/montech-king-45-pro-case-review"
+    ],
+    [
+     "KitGuru review",
+     "https://www.kitguru.net/components/cases/leo-waldock/montech-king-45-pro-review/"
+    ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#27282c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewers' photographs of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-king-45-white",
+  "name": "KING 45 White",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "KING 45 (W)",
+  "makerUrl": "https://www.montechpc.com/king-45-pro",
+  "specs": {
+   "D": 450,
+   "W": 245,
+   "H": 462,
+   "rx": 5,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 435,
+   "cc": 187,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "front, hanging under the roof behind a wall beside the motherboard",
+    "at": "front-up",
+    "x": 277,
+    "y": 43,
+    "z": 7,
+    "away": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 95
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 16,
+     "y": 14,
+     "w": 412,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 167
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 7,
+     "y": 115.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 159
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 14,
+     "y": 405,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 124
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "tz": 32,
+   "ft": 28,
+   "inc": "None",
+   "notes": [
+    "The power supply stands beside the board, behind a wall, with its fan at the far side.",
+    "Has a rest for the graphics card."
+   ],
+   "src": [
+    [
+     "Tom's Hardware review",
+     "https://www.tomshardware.com/pc-components/pc-cases/montech-king-45-pro-case-review"
+    ],
+    [
+     "KitGuru review",
+     "https://www.kitguru.net/components/cases/leo-waldock/montech-king-45-pro-review/"
+    ]
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#f0f1f4"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewers' photographs of every side",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-king-45",
+  "name": "KING 45 Black",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "KING 45 (B)",
+  "makerUrl": "https://www.montechpc.com/king-45-pro",
+  "specs": {
+   "D": 450,
+   "W": 245,
+   "H": 462,
+   "rx": 5,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 435,
+   "cc": 187,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "front, hanging under the roof behind a wall beside the motherboard",
+    "at": "front-up",
+    "x": 277,
+    "y": 43,
+    "z": 7,
+    "away": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 95
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 16,
+     "y": 14,
+     "w": 412,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 167
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 7,
+     "y": 115.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 159
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 14,
+     "y": 405,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 124
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "tz": 32,
+   "ft": 28,
+   "inc": "None",
+   "notes": [
+    "The power supply stands beside the board, behind a wall, with its fan at the far side.",
+    "Has a rest for the graphics card."
+   ],
+   "src": [
+    [
+     "Tom's Hardware review",
+     "https://www.tomshardware.com/pc-components/pc-cases/montech-king-45-pro-case-review"
+    ],
+    [
+     "KitGuru review",
+     "https://www.kitguru.net/components/cases/leo-waldock/montech-king-45-pro-review/"
+    ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#27282c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewers' photographs of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-hs02-pro-white",
+  "name": "HS02 PRO White",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "HS02 PRO (W)",
+  "makerUrl": "https://www.montechpc.com/hs02-pro",
+  "specs": {
+   "D": 480,
+   "W": 235,
+   "H": 480,
+   "rx": 3,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX"
+    ],
+    "len": 200,
+    "pos": "front, hanging under the roof behind a wall beside the motherboard",
+    "at": "front-up",
+    "x": 294,
+    "y": 28,
+    "z": 8,
+    "away": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.5,
+    "y": 94
+   },
+   "slotsIn": 20,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 6,
+     "w": 410,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 166
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 155
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 57,
+     "y": 409.5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     2,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 0,
+   "tz": 40.4,
+   "ft": 18,
+   "inc": "3 × 120 mm ARGB at the bottom, 2 × 120 mm ARGB at the rear",
+   "notes": [
+    "The power supply stands beside the board, behind a wall, with its fan at the far side.",
+    "A radiator in the roof can be at most 123 mm wide.",
+    "The card slots turn a quarter, so a card can stand upright with a riser cable, sold separately."
+   ],
+   "src": [
+    [
+     "Gamers Nexus review (maker's specifications)",
+     "https://gamersnexus.net/cases/montech-hs01-pro-hs02-pro-case-review-thermal-benchmarks-build-quality-noise"
+    ],
+    [
+     "Tom's Hardware review",
+     "https://www.tomshardware.com/pc-components/pc-cases/montech-hs02-pro-case-review"
+    ],
+    [
+     "KitGuru review",
+     "https://www.kitguru.net/components/cases/leo-waldock/montech-hs02-pro-case-review/"
+    ]
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#f0f1f4"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewers' photographs of every side",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-hs02-pro",
+  "name": "HS02 PRO Black",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "HS02 PRO (B)",
+  "makerUrl": "https://www.montechpc.com/hs02-pro",
+  "specs": {
+   "D": 480,
+   "W": 235,
+   "H": 480,
+   "rx": 3,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX"
+    ],
+    "len": 200,
+    "pos": "front, hanging under the roof behind a wall beside the motherboard",
+    "at": "front-up",
+    "x": 294,
+    "y": 28,
+    "z": 8,
+    "away": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.5,
+    "y": 94
+   },
+   "slotsIn": 20,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 6,
+     "w": 410,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 166
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 155
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 57,
+     "y": 409.5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     2,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 0,
+   "tz": 40.4,
+   "ft": 18,
+   "inc": "3 × 120 mm ARGB at the bottom, 2 × 120 mm ARGB at the rear",
+   "notes": [
+    "The power supply stands beside the board, behind a wall, with its fan at the far side.",
+    "A radiator in the roof can be at most 123 mm wide.",
+    "The card slots turn a quarter, so a card can stand upright with a riser cable, sold separately."
+   ],
+   "src": [
+    [
+     "Gamers Nexus review (maker's specifications)",
+     "https://gamersnexus.net/cases/montech-hs01-pro-hs02-pro-case-review-thermal-benchmarks-build-quality-noise"
+    ],
+    [
+     "Tom's Hardware review",
+     "https://www.tomshardware.com/pc-components/pc-cases/montech-hs02-pro-case-review"
+    ],
+    [
+     "KitGuru review",
+     "https://www.kitguru.net/components/cases/leo-waldock/montech-hs02-pro-case-review/"
+    ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#27282c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewers' photographs of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-hs02-white",
+  "name": "HS02 White",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "HS02 (W)",
+  "makerUrl": "https://www.montechpc.com/hs02-pro",
+  "specs": {
+   "D": 480,
+   "W": 235,
+   "H": 480,
+   "rx": 3,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX"
+    ],
+    "len": 200,
+    "pos": "front, hanging under the roof behind a wall beside the motherboard",
+    "at": "front-up",
+    "x": 294,
+    "y": 28,
+    "z": 8,
+    "away": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.5,
+    "y": 94
+   },
+   "slotsIn": 20,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 6,
+     "w": 410,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 166
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 155
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 57,
+     "y": 409.5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "tz": 40.4,
+   "ft": 18,
+   "inc": "None",
+   "notes": [
+    "The power supply stands beside the board, behind a wall, with its fan at the far side.",
+    "A radiator in the roof can be at most 123 mm wide.",
+    "The card slots turn a quarter, so a card can stand upright with a riser cable, sold separately."
+   ],
+   "src": [
+    [
+     "Gamers Nexus review (maker's specifications)",
+     "https://gamersnexus.net/cases/montech-hs01-pro-hs02-pro-case-review-thermal-benchmarks-build-quality-noise"
+    ],
+    [
+     "Tom's Hardware review",
+     "https://www.tomshardware.com/pc-components/pc-cases/montech-hs02-pro-case-review"
+    ],
+    [
+     "KitGuru review",
+     "https://www.kitguru.net/components/cases/leo-waldock/montech-hs02-pro-case-review/"
+    ]
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#f0f1f4"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewers' photographs of every side",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-hs02",
+  "name": "HS02 Black",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "HS02 (B)",
+  "makerUrl": "https://www.montechpc.com/hs02-pro",
+  "specs": {
+   "D": 480,
+   "W": 235,
+   "H": 480,
+   "rx": 3,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX"
+    ],
+    "len": 200,
+    "pos": "front, hanging under the roof behind a wall beside the motherboard",
+    "at": "front-up",
+    "x": 294,
+    "y": 28,
+    "z": 8,
+    "away": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.5,
+    "y": 94
+   },
+   "slotsIn": 20,
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 6,
+     "w": 410,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 166
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 155
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 57,
+     "y": 409.5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 150
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "tz": 40.4,
+   "ft": 18,
+   "inc": "None",
+   "notes": [
+    "The power supply stands beside the board, behind a wall, with its fan at the far side.",
+    "A radiator in the roof can be at most 123 mm wide.",
+    "The card slots turn a quarter, so a card can stand upright with a riser cable, sold separately."
+   ],
+   "src": [
+    [
+     "Gamers Nexus review (maker's specifications)",
+     "https://gamersnexus.net/cases/montech-hs01-pro-hs02-pro-case-review-thermal-benchmarks-build-quality-noise"
+    ],
+    [
+     "Tom's Hardware review",
+     "https://www.tomshardware.com/pc-components/pc-cases/montech-hs02-pro-case-review"
+    ],
+    [
+     "KitGuru review",
+     "https://www.kitguru.net/components/cases/leo-waldock/montech-hs02-pro-case-review/"
+    ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#27282c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewers' photographs of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-air-903-base",
+  "name": "Air 903 Base Black",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://montechpc.com/en/products_detail.php?nid=357",
+  "specs": {
+   "D": 478,
+   "W": 230,
+   "H": 493,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 240,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 14,
+    "y": 57
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 420,
+     "y": 25,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "140": [
+       25,
+       167,
+       309
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 25,
+     "y": 3,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 145
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 65,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 152
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 20,
+     "y": 339,
+     "w": 320,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × 140 mm PWM (2 front, 1 rear)",
+   "notes": [],
+   "src": [
+    "KitGuru review of the Base and Max",
+    "https://www.kitguru.net/components/cases/james-dawson/montech-air-903-base-and-max-review/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewer's photographs of every side"
+   },
+   "ft": 23,
+   "tz": 25,
+   "sh": 365,
+   "sx": 345
+  },
+  "mpn": "AIR 903 BASE (B)"
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-air-903-base-white",
+  "name": "Air 903 Base White",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://montechpc.com/en/products_detail.php?nid=357",
+  "specs": {
+   "D": 478,
+   "W": 230,
+   "H": 493,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 240,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 14,
+    "y": 57
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 420,
+     "y": 25,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "140": [
+       25,
+       167,
+       309
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 25,
+     "y": 3,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 145
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 65,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 152
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 20,
+     "y": 339,
+     "w": 320,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × 140 mm PWM (2 front, 1 rear)",
+   "notes": [],
+   "src": [
+    "KitGuru review of the Base and Max",
+    "https://www.kitguru.net/components/cases/james-dawson/montech-air-903-base-and-max-review/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewer's photographs of every side",
+    "fans": "White"
+   },
+   "ft": 23,
+   "tz": 25,
+   "sh": 365,
+   "sx": 345
+  },
+  "mpn": "AIR 903 BASE (W)"
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-eclipse-g300a",
+  "name": "Eclipse G300A Black",
+  "brand": "Phanteks",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "PH-EC300GA_DBK02",
+  "makerUrl": "https://phanteks.com/Eclipse-G300A.html",
+  "specs": {
+   "D": 400,
+   "W": 200,
+   "H": 465,
+   "rx": 1.4,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 365,
+   "cc": 162,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "z": 103,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 4,
+    "y": 35
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 367,
+     "y": 58,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "at": {
+      "120": [
+       58,
+       180,
+       302
+      ]
+     },
+     "cz": 100,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 5,
+     "w": 250,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 130
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 0,
+   "tz": 18,
+   "ft": 24,
+   "sh": 343,
+   "sx": 292,
+   "inc": "3 × 120 mm D-RGB at the front",
+   "notes": [
+    "Cards up to 390 mm long without the front fans.",
+    "A radiator in the top leaves 42 mm for memory."
+   ],
+   "src": [
+    "Phanteks product page",
+    "https://phanteks.com/Eclipse-G300A.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewer's photographs of every side"
+   }
+  }
  }
 ]
