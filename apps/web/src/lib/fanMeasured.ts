@@ -1786,6 +1786,25 @@ const LOOKS: Record<MeasuredLookId, Look> = {
       groove(k.corner([[2.6, 28 * s], [2.6, 14.6], [7.5, 14.6]]), 0.7);
     },
   },
+  // The fans of the Dark Rock Slim, Shadow Rock Slim 2 and Pure Rock Slim 3, from the coolers' pictures.
+  'silent-wings-3': {
+    blades: LW7, hub: 21, cap: 17, open: 56, back: 21, struts: { n: 4, w: 5, a: 45, bend: -40 },
+    frame: ['#26282b', '#cfd2d5'], blade: ['#303236', '#d6d8dc'], capCol: ['#34363a', '#eceef0'],
+    print: () => beQuietOrange(27),
+    body: (k) => plainBody(k, 6, 3.6),
+  },
+  'shadow-wings-2': {
+    blades: { ...LW, r: [23.5, 28, 34, 39.5, 45, 51, 57, 62.5] }, hub: 23.5, cap: 19.5, open: 64.4, back: 23, struts: { n: 4, w: 5, a: 19, bend: -45 },
+    frame: ['#26282b', '#cfd2d5'], blade: ['#303236', '#d6d8dc'], capCol: ['#34363a', '#eceef0'],
+    print: () => beQuietOrange(31),
+    body: (k) => LOOKS['silent-wings-4'].body(k),
+  },
+  'pure-rock-slim-3': {
+    blades: { ...LW, r: [18.5, 22, 26, 30, 34, 38, 42, 46] }, hub: 18.5, cap: 15.5, open: 47.6, back: 18, struts: { n: 4, w: 4, a: 45, bend: -35 },
+    frame: ['#26282b', '#cfd2d5'], blade: ['#303236', '#d6d8dc'], capCol: ['#17181a', '#eceef0'],
+    print: (w) => beQuiet(23, w ? '#8d9197' : '#ffffff'),
+    body: (k) => plainBody(k, 5, 3.6),
+  },
   // Pure Wings 3 Reverse 120.
   'pure-wings-3-r': {
     blades: PW3R, hub: 20, cap: 16.5, open: 57, back: 18.5, struts: { n: 4, w: 4, a: 45, bend: 35 },

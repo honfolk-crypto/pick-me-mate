@@ -245,7 +245,7 @@ describe('parts.json', () => {
           !Array.isArray(a.fans) ||
           a.fans.length < 1 ||
           a.fans.length > (a.tw === 'down' ? 1 : 2) ||
-          !a.fans.every((f: unknown) => [92, 120, 130, 135, 140].includes(f as number)) ||
+          !a.fans.every((f: unknown) => [92, 100, 120, 130, 135, 140].includes(f as number)) ||
           !['alu', 'alu-black', 'black', 'white'].includes(a.col) ||
           !['noctua', 'black', 'white', 'grey', 'argb'].includes(a.fc) ||
           !optFlag(a.scr)

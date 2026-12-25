@@ -936,6 +936,12 @@ const U12S: Omit<TowerSpec, 'kind'> = {
   fans: [{ at: 'front', size: 120, bot: 34, look: 'noctua' }],
 };
 
+/** A top fin whose middle, `w` mm across, stands a step higher and carries the name (Dark Rock Slim, Shadow Rock Slim 2). */
+const raisedName = (w: number, ink: string, m: 'cover' | 'fin') => (c: Ctx) => {
+  const [z0, z1] = c.towers[0]!.z;
+  c.k.put('raised', m, level([[-w / 2, z0], [w / 2, z0], [w / 2, z1], [-w / 2, z1]], c.top + 0.4, c.top + 2.6, 0.5));
+  c.art(`raised ${ink}`, 40, 10, c.top + 2.66, (z0 + z1) / 2, beQuiet(26, ink));
+};
 const PURE3: Omit<TowerSpec, 'kind'> = {
   h: 154, w: 124, towers: one(-23, 23), fins: [33, 149.5, 58], edge: 'wave', folds: [[0.34, 0.7]], pipes: { n: 4, pins: [[46, -13], [28, -6], [28, 6], [46, 13]] }, base: { w: 42, d: 36, h: 15 }, cover: pureRock,
   fans: [{ at: 'front', size: 120, bot: 30, look: 'pure-wings-3' }],
@@ -1267,6 +1273,32 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     h: 155, w: 121, towers: one(-31, 31), fins: [37, 150, 56], edge: 'wave', folds: [[0.2, 0.8]], pipes: { n: 4, pins: [[39, -20], [39, -7], [39, 7], [39, 20]], tip: 5, cap: 1, copper: 1 }, base: { w: 40, d: 40, h: 23 },
     cover: (c) => c.art('pure rock 2', 60, 14, c.top + 0.62, 0, beQuiet(28, '#17181b')),
     fans: [{ at: 'front', size: 120, bot: 34, look: 'pure-wings-2' }],
+  }),
+  // The slim ones from be quiet!'s scaled side, front and top pictures.
+  'pure-rock-slim-2': T({
+    h: 135, w: 97, towers: one(-34, 23), fins: [39.5, 129, 44], edge: 'wave', folds: [[0.39, 0.57]], pipes: { n: 3, pins: [[33, -23], [33, -7], [33, 9.5]], tip: 5, cap: 1, copper: 1 }, base: { w: 36, d: 46, h: 13, finned: 1 },
+    cover: (c) => c.art('pure rock slim 2', 40, 10, c.top + 0.62, -5, beQuiet(27, '#17181b')),
+    fans: [{ at: 'front', size: 92, bot: 38, look: 'pure-wings-2' }],
+  }),
+  'pure-rock-slim-3': T({
+    h: 127, w: 100, metal: 'silver', towers: one(-38, 10.5), fins: [33, 120.5, 46], edge: 'wave', folds: [[0, 0.22], [0.33, 0.66], [0.77, 0.97]], pipes: { n: 3, pins: [[37.5, -27], [27, -15], [37.5, -2.5]], tip: 6 }, base: { w: 36, d: 38, h: 13 },
+    // The top fin alone is black.
+    cover: (c) => {
+      const x = c.w / 2 - 0.6;
+      c.k.put('top plate', 'cover', level([[-x, -38.2], [x, -38.2], [x, 11], [-x, 11]], c.top + 0.4, c.top + 1.4, 0.3));
+      c.art('pure rock slim 3', 40, 10, c.top + 1.46, -14, beQuiet(25, '#8d9197'));
+    },
+    fans: [{ at: 'front', size: 100, bot: 19, look: 'pure-rock-slim-3' }],
+  }),
+  'dark-rock-slim': T({
+    h: 159, w: 127, towers: one(-26.5, 23.5), fins: [37, 154.5, 48], edge: 'wave', folds: [[0.28, 0.5]], pipes: { n: 4, pins: [[49, -13], [49, 3], [32, -7], [32, 9]], tip: 4, cap: 1, dark: 1 }, base: { w: 40, d: 40, h: 19, finned: 1 },
+    cover: raisedName(40, '#e9ebee', 'cover'),
+    fans: [{ at: 'front', size: 120, d: 22, bot: 36, look: 'silent-wings-3', noClip: 1 }],
+  }),
+  'shadow-rock-slim-2': T({
+    h: 161, w: 130, towers: one(-27, 25), fins: [38, 156, 50], edge: 'wave', pipes: { n: 4, pins: [[50, -13], [27, -13], [27, 13], [50, 13]], tip: 5, cap: 1, copper: 1 }, base: { w: 40, d: 40, h: 19, finned: 1 },
+    cover: raisedName(44, '#17181b', 'fin'),
+    fans: [{ at: 'front', size: 135, d: 22, bot: 24.5, look: 'shadow-wings-2' }],
   }),
   'pure-rock-3': T(PURE3),
   'pure-rock-3-lx': T({ ...PURE3, fans: [{ at: 'front', size: 120, bot: 30, look: 'light-wings-lx' }] }),

@@ -492,7 +492,8 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
     case 'light-loop-lcd': {
       // Light Loop IO LCD: a dark ribbed cover over a lit body. The ribs run in from the sides to a bright ring round
       // the screen, so the light shows in the slots between them, on the face and down the sides.
-      const [hw, hd] = [W / 2, D / 2];
+      const [w, d] = [W, 62];
+      const [hw, hd] = [w / 2, d / 2];
       const rim = 9;
       /** The cover's edge, `inset` mm in, seen from the middle at this angle. */
       const edge = (a: number, inset: number): [number, number] => {
@@ -506,9 +507,9 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
         const far = b + Math.sqrt(Math.max(0, b * b - (qx * qx + qy * qy - r * r)));
         return [c * far, sn * far];
       };
-      rbox(W - 8, D - 8, 0, 10, 8, body, 0, 0, 0.8);
-      rbox(W - 0.4, D - 0.4, 9, 17, rim, body, 0, 0, 0.8);
-      rbox(W - 3.6, D - 3.6, 17, H - 2.2, rim - 1.8, dark, 0, 0, 0.6);
+      rbox(w - 8, d - 8, 0, 10, 8, body, 0, 0, 0.8);
+      rbox(w - 0.4, d - 0.4, 9, 17, rim, body, 0, 0, 0.8);
+      rbox(w - 3.6, d - 3.6, 17, H - 2.2, rim - 1.8, dark, 0, 0, 0.6);
       const glow = lit();
       const seg = 96;
       const strip = (at: (a: number) => [number[], number[]]) => {

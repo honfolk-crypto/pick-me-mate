@@ -20,6 +20,9 @@ export type MeasuredLookId =
   | 'bionix-p'
   | 'momentum'
   | 'momentum-rgb'
+  | 'silent-wings-3'
+  | 'shadow-wings-2'
+  | 'pure-rock-slim-3'
   | 'silent-wings-4'
   | 'silent-wings-pro-4'
   | 'pure-wings-3'
@@ -266,6 +269,9 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   momentum: { sizes: [120, 140], unlit: 1 },
   'momentum-rgb': { sizes: [120, 140] },
   'p12-pro-rev': { sizes: [120, 140], depth: { 120: 27, 140: 30 }, unlit: 1 },
+  'silent-wings-3': { sizes: [120], unlit: 1, depth: { 120: 22 } },
+  'shadow-wings-2': { sizes: [135], unlit: 1, depth: { 135: 22 } },
+  'pure-rock-slim-3': { sizes: [100], unlit: 1 },
   'silent-wings-4': { sizes: [120, 140], unlit: 1 },
   'silent-wings-pro-4': { sizes: [120, 140], unlit: 1 },
   'pure-wings-3': { sizes: [120, 140], unlit: 1 },

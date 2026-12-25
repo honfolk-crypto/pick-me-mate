@@ -51,6 +51,10 @@ export type CoolerLookId =
   | 'ak620-g2'
   | 'ag620'
   | 'pure-rock-2'
+  | 'pure-rock-slim-2'
+  | 'pure-rock-slim-3'
+  | 'dark-rock-slim'
+  | 'shadow-rock-slim-2'
   | 'pure-rock-3'
   | 'pure-rock-3-lx'
   | 'pure-rock-pro-3'
@@ -186,6 +190,10 @@ export const COOLER_LOOKS: Record<string, Entry> = {
   'cool-deepcool-ak500-g2': ['ak500-g2', 'black'],
   'cool-deepcool-ak620-g2': ['ak620-g2', 'black'],
   'cool-be-quiet-pure-rock-2': ['pure-rock-2', 'silver'],
+  'cool-be-quiet-pure-rock-slim-2': ['pure-rock-slim-2', 'silver'],
+  'cool-be-quiet-pure-rock-slim-3': ['pure-rock-slim-3', 'black'],
+  'cool-be-quiet-dark-rock-slim': ['dark-rock-slim', 'black'],
+  'cool-be-quiet-shadow-rock-slim-2': ['shadow-rock-slim-2', 'silver'],
   'cool-be-quiet-pure-rock-3': ['pure-rock-3', 'black'],
   'cool-be-quiet-pure-rock-3-lx': ['pure-rock-3-lx', 'black'],
   'cool-be-quiet-pure-rock-pro-3': ['pure-rock-pro-3', 'black'],

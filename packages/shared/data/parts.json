@@ -27688,6 +27688,117 @@
  },
  {
   "category": "cool",
+  "slug": "cool-be-quiet-pure-rock-slim-2",
+  "name": "Pure Rock Slim 2",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK030",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-rock-slim-2",
+  "specs": {
+   "h": 135,
+   "tdp": 130,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     92
+    ],
+    "col": "alu",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-pure-rock-slim-3",
+  "name": "Pure Rock Slim 3",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK047",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-rock-slim-3",
+  "specs": {
+   "h": 127,
+   "tdp": 130,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     100
+    ],
+    "col": "alu",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-shadow-rock-slim-2",
+  "name": "Shadow Rock Slim 2",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK032",
+  "makerUrl": "https://www.bequiet.com/en-us/products/shadow-rock-slim-2",
+  "specs": {
+   "h": 161,
+   "tdp": 160,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     135
+    ],
+    "col": "alu",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-dark-rock-slim",
+  "name": "Dark Rock Slim",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK024",
+  "makerUrl": "https://www.bequiet.com/en-us/products/dark-rock-slim",
+  "specs": {
+   "h": 159.4,
+   "tdp": 180,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-be-quiet-pure-rock-3",
   "name": "Pure Rock 3",
   "brand": "be quiet!",
@@ -29621,7 +29732,7 @@
    "pump": {
     "sh": "square",
     "w": 64,
-    "d": 62,
+    "d": 76,
     "h": 54
    }
   }
@@ -29657,7 +29768,7 @@
    "pump": {
     "sh": "square",
     "w": 64,
-    "d": 62,
+    "d": 76,
     "h": 54
    }
   }
@@ -29692,7 +29803,7 @@
    "pump": {
     "sh": "square",
     "w": 64,
-    "d": 62,
+    "d": 76,
     "h": 54
    }
   }
@@ -29728,7 +29839,7 @@
    "pump": {
     "sh": "square",
     "w": 64,
-    "d": 62,
+    "d": 76,
     "h": 54
    }
   }
