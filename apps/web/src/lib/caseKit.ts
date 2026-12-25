@@ -590,9 +590,57 @@ export class CaseKit {
     return out.filter((h) => !lines.has(h.line)).map(({ r, rad }) => ({ r, rad }));
   }
 
+  /**
+   * The openings in a plate, narrowed where fans are screwed to it: a fan's screws need steel, so the opening ends beside
+   * their slots, as on a real bracket. Openings the fans don't sit over are left alone.
+   */
+  private besideSlots(f: Face, o: Rect | [number, number][], d0: number, d1: number, holes: Hole[]): Hole[] {
+    if (typeof f === 'string' && f !== 'bottom' && f !== 'tray' && d1 > -1.5) return holes;
+    const inv = this.place(f).clone().invert();
+    const lying = this.rails.flatMap((s) => {
+      const into = s.into.clone().transformDirection(inv);
+      if (Math.abs(into.z) < 0.99) return [];
+      const c = s.at.clone().applyMatrix4(inv);
+      const gap = into.z < 0 ? d0 - c.z : c.z - d1;
+      if (gap < -4 || gap > 3.5) return [];
+      const along = s.along.clone().transformDirection(inv);
+      const flat = Math.abs(along.x) > 0.7;
+      const run = flat ? along.x : -along.y;
+      const [at, across] = flat ? [c.x, -c.y] : [-c.y, c.x];
+      const ends = s.screws.map((q) => at + run * q);
+      return [{ line: s.line, row: s.line.slice(0, s.line.lastIndexOf(':')), flat, across, a: Math.min(...ends), b: Math.max(...ends) }];
+    });
+    if (!lying.length) return holes;
+    const slot = (q: (typeof lying)[number], g: number): Rect => (q.flat ? [q.a - g, q.across - SLOT_W / 2, q.b + g, q.across + SLOT_W / 2] : [q.across - SLOT_W / 2, q.a - g, q.across + SLOT_W / 2, q.b + g]);
+    // Rows the maker's own slots serve need nothing.
+    const served = new Set(lying.filter((q) => holes.some((h) => 'r' in h && Math.min(h.r[2] - h.r[0], h.r[3] - h.r[1]) < 14 && [q.a, q.b].every((e) => (q.flat ? e > h.r[0] && e < h.r[2] && q.across > h.r[1] && q.across < h.r[3] : e > h.r[1] && e < h.r[3] && q.across > h.r[0] && q.across < h.r[2])))).map((q) => q.line));
+    return holes.map((h) => {
+      let [x0, y0, x1, y1] = holeBox(h);
+      const was: Rect = [x0, y0, x1, y1];
+      for (const q of lying) {
+        const r = slot(q, 5);
+        if (served.has(q.line) || !within(o, r, 1.5) || !meets(h, r, 1)) continue;
+        const pair = lying.filter((p) => p.row === q.row);
+        const mid = (Math.min(...pair.map((p) => p.across)) + Math.max(...pair.map((p) => p.across))) / 2;
+        const [lo, hi] = q.flat ? [was[1], was[3]] : [was[0], was[2]];
+        // Only an opening the fans blow through: their middle line runs down it.
+        if (Math.abs(mid - q.across) < 20 || hi - lo > 230 || Math.abs(mid - (lo + hi) / 2) > 17) continue;
+        const edge = q.across + Math.sign(mid - q.across) * (SLOT_W / 2 + 3.2);
+        if (q.flat) edge < mid ? (y0 = Math.max(y0, edge)) : (y1 = Math.min(y1, edge));
+        else edge < mid ? (x0 = Math.max(x0, edge)) : (x1 = Math.min(x1, edge));
+      }
+      if (x0 === was[0] && y0 === was[1] && x1 === was[2] && y1 === was[3]) return h;
+      if ('r' in h) return { ...h, r: [x0, y0, x1, y1] as Rect };
+      return { pts: clipped(holeOutline(h), [x0, y0, x1, y1]) };
+    });
+  }
+
   /** A flat plate with cut-outs, from depth d0 to d1: an outline (rectangle with corner radius, or points). */
   plate(f: Face, o: Rect | [number, number][], d0: number, d1: number, m: THREE.Material, holes: Hole[] = [], rad = 0) {
-    if (this.rails.length && m !== this.m.glass && m !== this.m.frit) holes = [...holes, ...this.railCuts(f, o, d0, d1, holes)];
+    if (this.rails.length && m !== this.m.glass && m !== this.m.frit) {
+      holes = this.besideSlots(f, o, d0, d1, holes);
+      holes = [...holes, ...this.railCuts(f, o, d0, d1, holes)];
+    }
     this.put(f, this.slab(o, d0, d1, holes, rad), m);
   }
   /** The solid behind `plate`, its triangles unshared. */
@@ -821,6 +869,22 @@ const within = (o: Rect | [number, number][], r: Rect, g: number) =>
   typeof o[0] === 'number'
     ? r[0] - g > (o as Rect)[0] && r[1] - g > (o as Rect)[1] && r[2] + g < (o as Rect)[2] && r[3] + g < (o as Rect)[3]
     : round(r, g).every(([x, y]) => inPoly(o as [number, number][], x, y)) && !(o as [number, number][]).some(([x, y]) => x > r[0] - g && x < r[2] + g && y > r[1] - g && y < r[3] + g);
+/** The rectangle a cut-out fills. */
+const holeBox = (h: Hole): Rect => {
+  if ('r' in h) return [...h.r];
+  if ('c' in h) return [h.c[0] - h.rad, h.c[1] - h.rad, h.c[0] + h.rad, h.c[1] + h.rad];
+  const [xs, ys] = [h.pts.map((p) => p[0]), h.pts.map((p) => p[1])];
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+};
+const holeOutline = (h: Exclude<Hole, { r: Rect }>): [number, number][] => ('c' in h ? Array.from({ length: 64 }, (_, i): [number, number] => [h.c[0] + h.rad * Math.cos((i * Math.PI) / 32), h.c[1] + h.rad * Math.sin((i * Math.PI) / 32)]) : h.pts);
+/** An outline cut off at a rectangle's edges. */
+const clipped = (pts: [number, number][], r: Rect) =>
+  ([[0, r[0], 1], [0, r[2], -1], [1, r[1], 1], [1, r[3], -1]] as const).reduce<[number, number][]>((all, [n, at, s]) => all.flatMap((p, i) => {
+    const q = all[(i + 1) % all.length]!;
+    const [a, b] = [(p[n] - at) * s, (q[n] - at) * s];
+    const on: [number, number] = [p[0] + ((q[0] - p[0]) * a) / (a - b), p[1] + ((q[1] - p[1]) * a) / (a - b)];
+    return [...(a >= 0 ? [p] : []), ...(a >= 0 !== b >= 0 ? [on] : [])];
+  }), pts);
 /** Whether a cut-out comes within g mm of a rectangle. */
 const meets = (h: Hole, r: Rect, g: number) => {
   if ('r' in h) return h.r[0] < r[2] + g && h.r[2] > r[0] - g && h.r[1] < r[3] + g && h.r[3] > r[1] - g;

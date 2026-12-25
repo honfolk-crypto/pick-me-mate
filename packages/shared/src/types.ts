@@ -103,7 +103,7 @@ export interface Zone {
   czRad?: number;
   /**
    * Fans of a size that sit in a place of their own (Torrent: its 180 mm ones, 38 mm thick, stand ahead of the bracket for
-   * smaller ones): mm from the back for an edge-on position, thickness, and middle across the case where not `cz`. `y` is for a level face-on row whose sizes share their middle (Ridge).
+   * smaller ones): mm from the back for an edge-on position, thickness, and middle across the case where not `cz`. `y` is for a level face-on row whose sizes share their middle (Ridge), as `x` is for an upright one (King 95).
    */
   own?: Record<string, { x?: number; y?: number; t?: number; cz?: number }>;
   /** 1 where the front fans stand ahead of the steel frame they are screwed to, under the front panel (Retro 360); or the top fans stand on a shelf that runs over the motherboard tray (H2 Flow). */

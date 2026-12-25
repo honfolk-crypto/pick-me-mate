@@ -57,6 +57,10 @@ interface Retro {
   feet: [Pt, Pt, number, number, number];
   /** Opening in the front's steel frame, from the glass side. */
   mouth: Rect;
+  /** The fans' slots beside it, two columns a side: middles of the columns, top of the first slot, spacing, length, number and end of the last. */
+  fanSlots: { u: [number, number, number, number]; v: number; pitch: number; len: number; n: number; end: number };
+  /** The frame's other holes: the window for the front's plug, and the round ones its clips go in. */
+  frameHoles: Hole[];
 }
 
 /** Louvres 7 mm apart over an opening, standing on thin upright ribs. */
@@ -146,7 +150,9 @@ function retro(s: Retro): CaseStyle {
       (T(W / 2 - 20, 5), T(W / 2 - 14.4, 5));
       k.text('front', 'thermaltake', W / 2 + 9, y, 4.6, 0.2, { weight: 500, spacing: 0, color: ink });
       // The steel frame the front clips to; the fans are screwed to its face.
-      k.plate('front', [3, 4, W - 3, s.body - 4], s.steel - D, s.steel + 1.5 - D, m.inner, [{ r: s.mouth, rad: 6 }]);
+      const { u: cols, v: top, pitch, len, n, end } = s.fanSlots;
+      const slots = cols.flatMap((u) => Array.from({ length: n }, (_, i): Hole => ({ r: [u - 2.4, top + i * pitch, u + 2.4, i === n - 1 ? end : top + i * pitch + len], rad: 2.4 })));
+      k.plate('front', [3, 4, W - 3, s.body - 4], s.steel - D, s.steel + 1.5 - D, m.inner, [{ r: s.mouth, rad: 5 }, ...slots, ...cols.map((u): Hole => ({ c: [u, end + 5.5], rad: 1.6 })), ...s.frameHoles]);
       for (const e of [[2, 3, 4, s.body - 3], [W - 4, 3, W - 2, s.body - 3], [4, 3, W - 4, 5], [4, s.body - 5, W - 4, s.body - 3]] as Rect[]) k.box('front', e, s.steel + 1.5 - D, s.lip + 2 - D, m.inner);
     },
     top(k) {
@@ -190,6 +196,9 @@ function retro(s: Retro): CaseStyle {
 
 const plus = (a: number, b: number, c: number, d: number, n: number, y0: number, y1: number): Pt[] => [[a + n, b], [c - n, b], [c - n, y0], [c, y0], [c, y1], [c - n, y1], [c - n, d], [a + n, d], [a + n, y1], [a, y1], [a, y0], [a + n, y0]];
 
+/** Clip holes down one side of the front's frame. */
+const round = (u: number, vs: number[]): Hole[] => vs.map((v) => ({ c: [u, v], rad: 4 }));
+
 const big = retro({
   W: 235, D: 467, rx: 8, body: 479, steel: 427, lip: 448,
   face: [5.9, 5.4, 229.1, 473.1], upper: [19.3, 19.1, 215.4, 153], lower: [19.3, 164.4, 215.4, 459.4],
@@ -204,7 +213,9 @@ const big = retro({
   glass: 409.6, window: [25.5, 21.3, 415.3, 408], low: [11.1, 412.3, 249.7, 474], roof: [31.6, 41, 416, 218],
   shroud: [{ r: [28, 64, 418, 206], p: ROUND }, { r: [38, 44, 100, 60] }, { r: [165, 44, 231, 60] }],
   gap: 1.5,
-  feet: [[8, 96], [360, 448], 30, 1, 8.5], mouth: [52, 24, 183, 376],
+  feet: [[8, 96], [360, 448], 30, 1, 8.5], mouth: [74.6, 16.5, 163.4, 441],
+  fanSlots: { u: [56.7, 66.5, 171.4, 181.2], v: 21, pitch: 60.6, len: 54, n: 7, end: 432 },
+  frameHoles: [{ r: [195.2, 16, 208.5, 50], rad: 2 }, ...round(15.8, [30, 103, 122.5, 272, 419]), ...round(218.3, [37.5, 78, 102, 122, 223.5, 271, 402])],
 });
 
 /** The bracket beside the board, set back behind the tray, that takes three fans or a 360 mm radiator. */
@@ -249,7 +260,9 @@ const small = retro({
   rearSlots: [[81.4, 33, 87.8, 71], [81.4, 138, 87.8, 176], [186.6, 33, 193, 71], [186.6, 138, 193, 176]],
   glass: 338.3, window: [28.8, 26, 381.2, 337], roof: [22, 41, 382, 206],
   shroud: [{ r: [20, 58, 300, 138], p: ROUND }, { r: [306, 32, 376, 167], p: ROUND }, { r: [20, 141, 190, 170], p: ROUND }, { r: [264, 28, 300, 55], p: ROUND }, { r: [170, 29, 257, 41] }, { r: [194, 143, 258, 168], rad: 4 }],
-  feet: [[12.5, 92.4], [331.4, 411.3], 20, 8.4, 1.5], mouth: [45, 24, 171, 300],
+  feet: [[12.5, 92.4], [331.4, 411.3], 20, 8.4, 1.5], mouth: [66.2, 21, 145.3, 367],
+  fanSlots: { u: [44.4, 54.6, 159, 169.2], v: 19, pitch: 60, len: 49.5, n: 6, end: 362 },
+  frameHoles: [{ r: [190.5, 118, 201.5, 154], rad: 3 }, { r: [190.5, 246, 201.5, 282], rad: 3 }, ...round(15.6, [30, 50, 196, 216, 334]), ...round(200.5, [32, 52, 198, 218, 356])],
 });
 
 export const RETRO_260: CaseStyle = {

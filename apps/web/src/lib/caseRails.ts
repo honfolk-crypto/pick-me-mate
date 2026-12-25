@@ -32,6 +32,8 @@ export interface RailSlot {
   screws: number[];
   /** Set once a plate of the case has it. */
   cut?: 1;
+  /** Set where fans of another size, or none, are fitted there now: no ear of its own is drawn for it. */
+  idle?: 1;
 }
 
 /** Middle (mm from the far side) of a fan in a front, top or bottom row: where it was measured, kept inside the chamber. */
@@ -129,7 +131,9 @@ export function drawRails(k: CaseKit, slots: RailSlot[], lim: { x: [number, numb
   const sides = new Map<string, RailSlot[]>();
   for (const [i, s] of slots.entries()) {
     if (s.cut) continue;
-    const key = some.has(side(s)) ? `${i}` : side(s);
+    const ear = some.has(side(s));
+    if (ear && s.idle) continue;
+    const key = ear ? `${i}` : side(s);
     sides.set(key, [...(sides.get(key) ?? []), s]);
   }
   for (const list of sides.values()) {

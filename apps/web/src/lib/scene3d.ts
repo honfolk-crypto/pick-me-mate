@@ -86,7 +86,7 @@ import { caseLookFor } from './caseLookList';
 import type { CaseLayout } from './caseParts';
 import { styledCase } from './caseStyles';
 import { CaseKit, caseTurn, type CableHole, type CaseMats, type CaseRegistry, type Rect as FlatRect } from './caseKit';
-import { backWall, panelWall, onTray, railSlots, rowAcross } from './caseRails';
+import { backWall, panelWall, onTray, railSlots, rowAcross, type RailSlot } from './caseRails';
 import { fanMount, insides, plainShroud, sheet, type FanRow, type PsuBay } from './caseInside';
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
@@ -865,8 +865,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       { white, colour: colour[0], side: sidePanel, open: !!opt.panelOff, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, card: s.gpu?.specs.l, cooler: s.cool?.type === 'Air' ? s.cool.specs.h : undefined, light: () => glow('#ff2d95', 'rainbow') },
       caseMats(),
       reg,
-      // Where the fans there now have a place of their own, the bracket for the other sizes is out.
-      railSlots(C, trayZ, (z) => (z.need === 'mesh' && sidePanel !== 'mesh') || !!z.own?.[s.fans[z.id]?.size ?? 0]?.x, t),
+      // Where the fans there now have a place of their own, or the ones it comes with do, the bracket for the other sizes is out.
+      railSlots(C, trayZ, (z) => (z.need === 'mesh' && sidePanel !== 'mesh') || (z.ax === 'v' && (!!z.own?.[s.fans[z.id]?.size ?? 0]?.x || (!s.fans[z.id]?.slots.some((q) => q.on) && C.stock.some(([id, , q]) => id === z.id && !!z.own?.[q]?.x)))), t).map((q): RailSlot => {
+        const zs = s.fans[q.zone];
+        return zs?.slots.some((f) => f.on) && Number(q.line.split(':')[1]) === zs.size ? q : { ...q, idle: 1 };
+      }),
     );
     cableHoles = st.cableHoles;
     group.add(st.body, st.lid);

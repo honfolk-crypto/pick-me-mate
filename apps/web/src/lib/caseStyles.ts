@@ -530,7 +530,7 @@ const lancool217 = (inf: boolean): CaseStyle => ({
     k.plate('front', [[80, 8], [160, 8], [148, 33], [92, 33]], -4, -0.8, m.trim);
     k.plate('front', [[83, 482], [92, 467], [147, 467], [156, 482]], -4, -0.8, m.trim);
     k.text('front', 'LIAN LI', W / 2, 474.5, 8, -0.5, { color: o.white ? '#5b5e64' : '#dfe2e6', weight: 800, spacing: 0.12 });
-    k.plate('front', [6, 14, W - 6, 488], 450 - D, 452 - D, m.inner, [{ r: [40, 56, W - 40, 470], rad: 60 }]);
+    k.plate('front', [6, 14, W - 6, 488], 457 - D, 458.5 - D, m.inner, [{ r: [40, 56, W - 40, 470], rad: 60 }]);
   },
   top(k) {
     const { W, m } = k;
