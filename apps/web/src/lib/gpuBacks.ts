@@ -51,7 +51,7 @@ export interface BackPen {
   over(): void;
 }
 
-type Gap = [x0: number, x1: number, deep: number];
+type Gap = [x0: number, x1: number, deep: number, lean?: number];
 
 export interface Back {
   col: string;
@@ -66,7 +66,7 @@ export interface Back {
   pale?: 1;
   /** No gap in the edge for the power plug. */
   closed?: 1;
-  /** Or a wider, deeper gap there: [start, end, depth] as shares of the length and height. */
+  /** Or a wider, deeper gap there: [start, end, depth] as shares of the length and height, and how many mm its ends slant. */
   gap?: Gap | ((chip: string) => Gap | undefined);
   draw(b: BackPen): void;
 }
@@ -81,6 +81,7 @@ const rr = (x0: number, y0: number, x1: number, y1: number, r: number): Pt[] =>
     [0, 30, 60, 90].map((d): Pt => [x + Math.cos((a + d) * TURN) * r, y + Math.sin((a + d) * TURN) * r]),
   );
 const cutBox = (x0: number, y0: number, x1: number, y1: number, c: number): Pt[] => [[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1, y1 - c], [x1 - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]];
+const arcAt = (x: number, y: number, r: number, a0: number, a1: number): Pt[] => Array.from({ length: 11 }, (_, i): Pt => [x + Math.cos((a0 + ((a1 - a0) * i) / 10) * TURN) * r, y + Math.sin((a0 + ((a1 - a0) * i) / 10) * TURN) * r]);
 const disc = (x: number, y: number, r: number, n = 48): Pt[] => Array.from({ length: n }, (_, i): Pt => [x + Math.cos((i / n) * Math.PI * 2) * r, y + Math.sin((i / n) * Math.PI * 2) * r]);
 
 /** A convex outline filled with slanted bars: what is left of it inside each strip. `deg` is the bars' direction. */
@@ -874,20 +875,38 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'sapphire-nitro-7': {
-    col: '#565557',
-    box: [678, 38, 1258, 258],
+    col: '#76777a',
+    gap: [0.632, 0.836, 0.27, 1.5],
+    box: [0, 0, 1300, 546],
     draw(b) {
-      const K = '#232427';
-      for (const x0 of [731, 1049])
-        for (let i = 0; i < (x0 < 800 ? 6 : 9); i++) for (let j = 0; j < 11; j++) if (j < 4 || j > 6) b.poly(K, ...disc(x0 + i * 12.4, 69 + j * 12.8, 2.4, 10));
-      b.line('#8d9092', 1, [840, 119], [718, 119], [714, 123], [714, 140], [718, 144], [840, 144]);
-      b.text('RADEON', 765, 131, 84, '#b9bcbe', { style: '700', stretch: 1.25, hollow: 1 });
-      b.poly('#56585c', ...rr(1061, 121, 1153, 143, 4));
-      b.text('SAPPHIRE', 1107, 132, 78, '#7d8084', { style: '900', stretch: 1.2, hollow: 0.9 });
-      b.spring(820, 69, 938, 190, '#232326');
-      for (const [a, c] of [[745, 785], [797, 829], [839, 928], [937, 975], [984, 1022]] as const) b.slot(...rr(a, 217, c, 234, 3));
-      b.window(...rr(1190, 65, 1230, 234, 8));
-      b.raise('#1e1f22', 'plastic', [1177, 146], [1218, 146], [1218, 178], [1190, 178], [1177, 170]);
+      const K = '#1b1c1e';
+      const E = '#969595';
+      for (const [x0, n] of [[108, 7], [838, 10]] as const)
+        for (let i = 0; i < n; i++)
+          for (let j = 0; j < 5; j++) {
+            b.poly(K, ...disc(x0 + i * 25, 72 + j * 27.5, 4.6, 10));
+            if (n > 7 || i > 1 || j === 0 || j > 2) b.poly(K, ...disc(x0 - 3 + i * 25, 272 + j * 28, 4.6, 10));
+          }
+      b.line(E, 1.5, [360, 195], [90, 195], [80, 205], [80, 251], [90, 261], [360, 261]);
+      b.text('RADEON', 196, 228, 190, '#5c6066', { style: '700', stretch: 1.25, hollow: 1 });
+      // A clear name plate that lights up on the real card.
+      b.poly('#5f6165', ...rr(863, 193, 1074, 253, 8));
+      b.poly('#a0a5ac', ...rr(867, 197, 1070, 249, 6));
+      b.text('SAPPHIRE', 968, 223, 180, '#7f858d', { style: '900', stretch: 1.2, hollow: 0.9 });
+      b.spring(322, 78, 588, 374, '#4a443f');
+      b.line(E, 3, ...arcAt(566, 100, 30, -90, 70));
+      b.line(E, 3, ...arcAt(342, 352, 30, 30, 220));
+      // The raised comb over the board's edge, then the power plugs' bay, then the shroud's own open end.
+      b.line('#595a5d', 3, ...rr(133, 432, 790, 503, 14), [133, 446]);
+      for (const [a, c] of [[144, 237], [252, 345], [359, 562], [576, 670], [684, 778]] as const) b.slot(...rr(a, 444, c, 492, 8));
+      b.line('#595a5d', 3, ...cutBox(1149, 43, 1264, 499, 30), [1179, 43]);
+      b.window([1186, 56], [1251, 56], [1251, 488], [1186, 488], [1158, 462], [1158, 350], [1127, 350], [1127, 258], [1158, 258], [1158, 84]);
+      b.screws([[118, 26], [259, 26], [601, 54], [803, 20], [1109, 16], [622, 487], [1108, 407], [28, 423]]);
+      b.screws([[120, 307], [118, 409], [794, 169], [785, 390]], '#1b1c1e');
+      b.text('BIOS SWITCH', 70, 419, 52, '#5c6066', { style: '700' });
+      // Fin tips behind the comb.
+      b.over();
+      for (const [a, c] of [[144, 237], [252, 345], [359, 562], [576, 670], [684, 778]] as const) for (let x = a + 6; x < c - 4; x += 7.4) b.line('#8a857d', 1.8, [x, 452], [x - 2, 474]);
     },
   },
   'sapphire-nitro-79': {

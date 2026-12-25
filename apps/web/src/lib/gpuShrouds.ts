@@ -630,7 +630,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   'sapphire-nitro-96': NITRO_9,
 
   'sapphire-nitro-7': {
-    body: { col: '#474548' },
+    body: { col: '#68686b' },
     flat: 1,
     corners: rounded(5),
     // One smooth plate.

@@ -220,7 +220,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#b9bdc3',
     lights: [],
     open: false,
-    plug: { at: 0.68 },
+    plug: { at: 0.7 },
   },
   // Nitro+ RX 7900: the same card in light grey.
   'sapphire-nitro-79': {

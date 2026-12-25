@@ -747,6 +747,25 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       if (q.washer) pile.add(paint({ col: q.washer, fin: 'metal' }), turned([[2, 0.3], [2, -0.1], [3.9, -0.1], [4.1, 0.3]], 28).translate(q.x, q.y, q.z));
       pile.add(blackened, ...screw(2.1).map((g) => g.rotateX(-Math.PI / 2).translate(q.x, q.y, q.z + 0.1)));
     }
+    // Through a deep gap the back of the board shows: the power plugs' soldered pins, small parts, a bare copper edge.
+    if (back.notch && back.notch[2] > 16 && !L.plug.hidden) {
+      const [xa, xb, d] = back.notch;
+      const z = BACK + 1.6;
+      const lean = back.notch[3] ?? leanOf(d);
+      const n = c.plugs === '16pin' ? 1 : Number(c.plugs[0]);
+      const [cols, pitch] = c.plugs === '16pin' ? [6, 3] : [4, 4.2];
+      const pins: Box[] = [];
+      const bits: Box[] = [];
+      for (let i = 0; i < n; i++)
+        for (let a = 0; a < cols; a++)
+          for (const y of [yt - 6, yt - 11]) {
+            const x = plugX + (i - (n - 1) / 2) * 24 + (a - (cols - 1) / 2) * pitch;
+            if (x > xa + lean + 1 && x < xb - lean - 1) pins.push([x - 0.8, x + 0.8, y - 0.8, y + 0.8, z - 0.5, z]);
+          }
+      for (let x = xa + lean + 3, i = 0; x < xb - lean - 3; x += 3.6 + (i++ % 3) * 1.7) bits.push([x - 0.7, x + 0.7, yt - d + 2.2, yt - d + 3.4, z - 0.6, z]);
+      pile.add(paint({ col: '#b9bbbd', fin: 'metal' }), cubes(pins));
+      pile.add(paint({ col: '#a98a62', fin: 'metal' }), cubes(bits), cube(xa + 1, xb - 1, yt - 2.4, yt - 1.7, z - 0.12, z));
+    }
     // Printing: one picture under the raised pieces, cut away over the openings, and one over everything.
     const wide = yt - yb;
     const holes = [...slots, ...(back.notch ? [gapOf(yt, ...back.notch)] : [])];
@@ -1102,7 +1121,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     B.draw(pen);
     // A gap in the edge where the power plug sits, unless the plate covers it.
     const gap = typeof B.gap === 'function' ? B.gap(c.chip ?? '') : B.gap;
-    const notch: [number, number, number] | null = B.closed || c.fe || L.plug.hidden || h < 90 ? null : gap ? [gap[0] * len, gap[1] * len, gap[2] * (yt - yb)] : [plugX - plugW / 2 - 4, plugX + plugW / 2 + 4, 13];
+    const notch: [number, number, number, number?] | null = B.closed || c.fe || L.plug.hidden || h < 90 ? null : gap ? [gap[0] * len, gap[1] * len, gap[2] * (yt - yb), gap[3]] : [plugX - plugW / 2 - 4, plugX + plugW / 2 + 4, 13];
     const clear = (p: Pt[]) => !notch || p.every(([x, y]) => x < notch[0] - 1 || x > notch[1] + 1 || y < yt - notch[2] - 1.5);
     return { windows, slots: slots.filter(clear), screws: screws.filter((q) => clear([[q.x - 3, q.y + 3], [q.x + 3, q.y + 3]])), springs, raised, prints, over, notch, words: printed, fan: fan as { x: number; y: number; r: number } | null };
   }
@@ -1186,12 +1205,12 @@ function spring({ x, y, hx, hy }: Spring, d: number): Pt[] {
   const at = (sx: number, sy: number) => arm.map(([a, b]): Pt => [x + a * sx, y + b * sy]);
   return [...at(1, 1), ...at(-1, 1).reverse(), ...at(-1, -1), ...at(1, -1).reverse()];
 }
-/** How far the sides of the gap lean in: a wide, deep one has slanted ends. */
+/** How far the sides of the gap lean in: a wide, deep one has slanted ends, unless the line gives its own. */
 const leanOf = (d: number) => (d > 16 ? d * 0.55 : 3);
 /** The gap itself, up past the top edge. */
-const gapOf = (top: number, xa: number, xb: number, d: number): Pt[] => [[xa + leanOf(d), top - d], [xb - leanOf(d), top - d], [xb, top + 1], [xa, top + 1]];
+const gapOf = (top: number, xa: number, xb: number, d: number, lean = leanOf(d)): Pt[] => [[xa + lean, top - d], [xb - lean, top - d], [xb, top + 1], [xa, top + 1]];
 /** An outline (anticlockwise) with a gap cut into its top edge from xa to xb, d deep. */
-function notched(p: Pt[], xa: number, xb: number, d: number): Pt[] {
+function notched(p: Pt[], xa: number, xb: number, d: number, lean = leanOf(d)): Pt[] {
   const top = Math.max(...p.map(([, y]) => y));
   const mid = (top + Math.min(...p.map(([, y]) => y))) / 2;
   const out = p.filter(([x, y]) => y < mid || x < xa || x > xb);
@@ -1200,7 +1219,6 @@ function notched(p: Pt[], xa: number, xb: number, d: number): Pt[] {
     if (y >= mid && x >= xb && (i < 0 || x < out[i]![0])) i = k;
   });
   if (i < 0) return p;
-  const lean = leanOf(d);
   const next = out[(i + 1) % out.length]!;
   out.splice(i + 1, 0, [xb, out[i]![1]], [xb - lean, top - d], [xa + lean, top - d], [xa, next[1]]);
   return out;
