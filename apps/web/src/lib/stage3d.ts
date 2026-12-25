@@ -88,6 +88,9 @@ export function createStage(el: HTMLElement, { fanGlow = false } = {}): Stage3d 
   renderer.toneMappingExposure = EXPOSURE;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  // Nothing that throws a shadow moves (turning fans' blades aside, too quick to follow), so shadows are worked out once
+  // per model, in ground(), rather than on every frame, which would draw the whole build twice.
+  renderer.shadowMap.autoUpdate = false;
   el.appendChild(renderer.domElement);
 
   const root = new THREE.Scene();
@@ -153,6 +156,7 @@ export function createStage(el: HTMLElement, { fanGlow = false } = {}): Stage3d 
     glow,
     ground: ([x, y, z], strength = 1) => {
       floor.position.y = -y / 2 - 0.5;
+      renderer.shadowMap.needsUpdate = true;
       patch.o.scale.set(x * 1.7, z * 1.9, 1);
       patch.m.opacity = strength;
       pool.m.opacity = strength;
@@ -174,6 +178,58 @@ export function createStage(el: HTMLElement, { fanGlow = false } = {}): Stage3d 
       // browser drop the oldest one, which is the build's own 3D view.
       renderer.forceContextLoss();
       renderer.domElement.remove();
+    },
+  };
+}
+
+export interface Pace {
+  /** Whether the picture is softer than the screen allows just now. */
+  readonly eased: boolean;
+  /** Call on every frame; true when the sharpness changed, so the picture has to be drawn again. */
+  step: (now: number, turning: boolean) => boolean;
+}
+
+/** Shares of the full sharpness to fall back to, and the frame time (ms) that calls for it: under about 36 a second. */
+const EASE = [1, 0.75, 0.55];
+const SLOW = 28;
+
+/**
+ * Keeps turning smooth on devices that can't draw the full picture quickly enough: while the camera moves, fewer
+ * pixels; as soon as it rests, all of them again. A device that keeps up never notices.
+ */
+export function createPace(renderer: THREE.WebGLRenderer): Pace {
+  const full = renderer.getPixelRatio();
+  let level = 0;
+  let on = 0;
+  let last = -Infinity;
+  let times: number[] = [];
+  const use = (l: number) => {
+    if (l === on) return false;
+    on = l;
+    renderer.setPixelRatio(full * EASE[l]!);
+    return true;
+  };
+  return {
+    get eased() {
+      return on > 0;
+    },
+    step: (now, turning) => {
+      const dt = now - last;
+      last = turning ? now : -Infinity;
+      if (!turning) {
+        times = [];
+        return use(0);
+      }
+      // Not the first of a turn (endless), nor a pause while the browser did something else.
+      if (dt < 1000) times.push(dt);
+      const total = times.reduce((a, b) => a + b, 0);
+      // The middle one of a few, so a single hiccup doesn't count.
+      if (times.length >= 5 && total > 300) {
+        const mid = [...times].sort((a, b) => a - b)[times.length >> 1]!;
+        times = [];
+        if (mid > SLOW && level < EASE.length - 1) level++;
+      }
+      return use(level);
     },
   };
 }
