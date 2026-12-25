@@ -35,6 +35,7 @@ import { VIEW_600_TRAY } from './caseView600';
 import { TR300_TRAY } from './caseTr300';
 import { S200_TRAY } from './caseS200';
 import { ELITE_301_TRAY } from './caseElite301';
+import { HAF_500_TRAY } from './caseHaf500';
 import { NR200P_V2_TRAY } from './caseNr200pV2';
 import { TD300_TRAY } from './caseTd300';
 import { MASTERFRAME_600_TRAY } from './caseMasterFrame600';
@@ -269,6 +270,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   tr100: TR100_TRAY,
   s200: S200_TRAY,
   'elite-301': ELITE_301_TRAY,
+  'haf-500': HAF_500_TRAY,
   'nr200p-v2': NR200P_V2_TRAY,
   'nr200p-v3': NR200P_V2_TRAY,
   td300: TD300_TRAY,

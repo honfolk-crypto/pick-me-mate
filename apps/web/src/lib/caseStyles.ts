@@ -58,6 +58,7 @@ import { VIEW_600 } from './caseView600';
 import { TR300, TR300_WS } from './caseTr300';
 import { S200 } from './caseS200';
 import { ELITE_301 } from './caseElite301';
+import { HAF_500 } from './caseHaf500';
 import { NR200P_V2, NR200P_V3 } from './caseNr200pV2';
 import { TD300 } from './caseTd300';
 import { MASTERFRAME_600, MASTERFRAME_600_MESH } from './caseMasterFrame600';
@@ -2748,6 +2749,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   tr100: TR100,
   s200: S200,
   'elite-301': ELITE_301,
+  'haf-500': HAF_500,
   'nr200p-v2': NR200P_V2,
   'nr200p-v3': NR200P_V3,
   td300: TD300,

@@ -128,6 +128,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-cooler-master-masterframe-600-mesh-argb': { c: ['Black', 'Silver'] },
   'case-cooler-master-td300-mesh': { c: ['Black', 'White'] },
   'case-cooler-master-nr200p-v2': { c: ['Black', 'White'] },
+  'case-cooler-master-haf-500': { c: ['Black', 'White'] },
   'case-cooler-master-elite-301': { c: ['Black', 'White'] },
   'case-thermaltake-tr100': { c: ['Black', 'Snow', 'Matcha Green', 'Hydrangea Blue', 'Bubble Pink', 'Mint Strawberry', 'Gravel Sand', 'Future Dusk'] },
   'case-hyte-y70-touch-infinite': { c: ['Pitch Black', 'Snow White', 'Panda', 'Black Cherry'] },

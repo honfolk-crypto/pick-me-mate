@@ -93214,5 +93214,432 @@
     "ref": "maker's pictures, and the manual of the V2 it shares its frame with"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-cooler-master-haf-500",
+  "name": "HAF 500 Black",
+  "brand": "Cooler Master",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "H500-KGNN-S00",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/haf-500.html",
+  "specs": {
+   "D": 515,
+   "W": 224,
+   "H": 510,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 167,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 116
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.7,
+    "y": 62
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 434,
+     "y": 53,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       77,
+       197,
+       317
+      ],
+      "140": [
+       117,
+       257
+      ],
+      "200": [
+       53,
+       265
+      ]
+     },
+     "cz": 111
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 52,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       52,
+       172,
+       292
+      ],
+      "140": [
+       92,
+       232
+      ],
+      "200": [
+       32,
+       232
+      ]
+     },
+     "cz": 125
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12.5,
+     "y": 64.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 151
+    },
+    {
+     "id": "cage",
+     "label": "Above the drive cage",
+     "ax": "h",
+     "x": 283,
+     "y": 350,
+     "w": 120,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ],
+    [
+     "cage",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "rx": 11,
+   "tz": 30,
+   "ft": 35,
+   "sh": 379,
+   "sx": 253,
+   "inc": "4 fans: 2 × 200 mm ARGB (front), 120 mm ARGB SickleFlow (rear), 120 mm SickleFlow (above the drive cage)",
+   "notes": [
+    "E-ATX boards up to 305 × 358 mm, which cover the cable holes.",
+    "The fan above the drive cage stands on a hinge and can be tilted at the graphics card. It is drawn lying flat.",
+    "The drive cage comes out for a front radiator."
+   ],
+   "src": [
+    "Cooler Master",
+    "https://www.coolermaster.com/en-global/products/haf-500.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232528"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "the manual's scaled drawings and maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-cooler-master-haf-500-white",
+  "name": "HAF 500 White",
+  "brand": "Cooler Master",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "H500-WGNN-S00",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/haf-500.html",
+  "specs": {
+   "D": 515,
+   "W": 224,
+   "H": 510,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 167,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 116
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.7,
+    "y": 62
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 434,
+     "y": 53,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       77,
+       197,
+       317
+      ],
+      "140": [
+       117,
+       257
+      ],
+      "200": [
+       53,
+       265
+      ]
+     },
+     "cz": 111
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 52,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       52,
+       172,
+       292
+      ],
+      "140": [
+       92,
+       232
+      ],
+      "200": [
+       32,
+       232
+      ]
+     },
+     "cz": 125
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12.5,
+     "y": 64.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 151
+    },
+    {
+     "id": "cage",
+     "label": "Above the drive cage",
+     "ax": "h",
+     "x": 283,
+     "y": 350,
+     "w": 120,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 122
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ],
+    [
+     "cage",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "rx": 11,
+   "tz": 30,
+   "ft": 35,
+   "sh": 379,
+   "sx": 253,
+   "inc": "4 fans: 2 × 200 mm ARGB (front), 120 mm ARGB SickleFlow (rear), 120 mm SickleFlow (above the drive cage)",
+   "notes": [
+    "E-ATX boards up to 305 × 358 mm, which cover the cable holes.",
+    "The fan above the drive cage stands on a hinge and can be tilted at the graphics card. It is drawn lying flat.",
+    "The drive cage comes out for a front radiator."
+   ],
+   "src": [
+    "Cooler Master",
+    "https://www.coolermaster.com/en-global/products/haf-500.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eff0f1"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "the manual's scaled drawings and maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
  }
 ]
