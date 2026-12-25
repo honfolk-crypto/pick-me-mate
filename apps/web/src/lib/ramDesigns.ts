@@ -4,7 +4,7 @@
  * own edges are in that picture, so ramStyles.ts can put them on a real stick's length and the kit's catalogue height.
  */
 import { corsair } from './fanMarks';
-import { furyMark, viperMark, type Tech } from './ramLetters';
+import { beastMark, furyMark, viperMark, type Tech } from './ramLetters';
 import type { RamLookId } from './ramLookList';
 
 export type Pt = [number, number];
@@ -12,6 +12,8 @@ export type Pt = [number, number];
 /** Draws the print on one face. On the back of the stick places are mirrored, like the outline, but words still read. */
 export interface Pen {
   poly: (col: string, ...shapes: Pt[][]) => void;
+  /** Shapes filled from one colour at one point to another at the next. */
+  fade: (from: [number, number, string], to: [number, number, string], ...shapes: Pt[][]) => void;
   line: (col: string, w: number, ...runs: Pt[][]) => void;
   dots: (col: string, r: number, at: Pt[]) => void;
   /** Words `w` wide with their middle at x, y; `turn` in degrees, clockwise. */
@@ -46,7 +48,14 @@ export interface RamDesign {
   light?: Pt[][];
   /** Black parts through the whole thickness, such as fins above the light. */
   fins?: Pt[][];
+  /** Openings cut through the spreader from face to face, inside the body's outline. */
+  windows?: Pt[][];
+  /** Shallow parts pressed out of the plate, and into it: only their edges are painted. */
+  emboss?: Pt[][];
+  dents?: Pt[][];
   art: (p: Pen, ink: string) => void;
+  /** What the far side shows, where it was seen: usually the same plate with the maker's sticker on it. */
+  back?: (p: Pen, ink: string) => void;
   /** Grooves and patterns pressed into the plate: greys darker than #808080 are cut in, lighter ones stand out. */
   relief?: (p: Pen) => void;
   /** Print on the top edge: x in picture pixels, y in mm from the back (0) to the front (7). */
@@ -74,10 +83,11 @@ const wings = (p: Pen, x: number, y: number, k: number, col: string) => {
   const l: Pt[] = [[-31, -15], [-8, -12], [-1, -4], [-1, 3], [-10, -4], [-22, -6]];
   p.poly(col, s(l), s(l.map(([a, b]) => [-a, b])), s([[-6, 2], [0, 7], [6, 2], [2, 15], [-2, 15]]));
 };
-/** Kingston FURY, `w` wide. */
-const fury = (p: Pen, x: number, y: number, w: number) => {
-  p.tech('KINGSTON', x - w * 0.1, y - w * 0.29, w * 0.66, '#b9bcc2', { h: w * 0.07, weight: 0.17, gap: 0.5 });
-  p.mark(x, y + w * 0.02, furyMark(w, '#b9bcc2'));
+const FURY = '#c3c5c9';
+/** KINGSTON above FURY, which is `w` wide with its middle at x, y. */
+const fury = (p: Pen, x: number, y: number, w: number, col = FURY) => {
+  p.word('KINGSTON', x - w * 0.225, y - w * 0.185, w * 0.5, col, { weight: 600, gap: 0.62, tall: 1.25 });
+  p.mark(x, y, furyMark(w, col));
 };
 /** Small print running up the end of a stick. */
 const upright = (p: Pen, text: string, x: number, y: number, w: number, col: string) => p.tech(text, x, y, w, col, { h: w * 0.1, weight: 0.16, gap: 0.5, turn: 90 });
@@ -171,13 +181,68 @@ const lancer = (rgb: boolean): DesignFor => () => ({
   },
 });
 
-/** Points along the top of a FURY Beast: blocks with gaps between them. */
-const beastTop = (gaps: [number, number][], y: number, deep: number): Pt[] => [
-  [4, y + 5], [8, y],
-  ...gaps.flatMap(([a, b]): Pt[] => [[a, y], [a + 4, y + deep], [b - 4, y + deep], [b, y]]),
-  [392, y], [396, y + 5],
-];
-
+const shift = (pts: Pt[], dx: number, dy: number): Pt[] => pts.map(([x, y]) => [x + dx, y + dy]);
+/** The ten-toothed heads of the FURY Beast RGB's screws. */
+const gear = (p: Pen, x: number, y: number, r: number) => {
+  p.poly('#34363a', range(40).map((i): Pt => {
+    const a = (i / 40) * Math.PI * 2;
+    const q = i % 4 < 2 ? r : r * 0.78;
+    return [x + q * Math.cos(a), y + q * Math.sin(a)];
+  }));
+  p.dots('#08080a', r * 0.36, [[x, y]]);
+};
+/** What both DDR5 FURY Beasts have pressed into their face, the RGB one `dy` lower: tenths of a mm. */
+const beastFace = (dy: number) => {
+  const s = (...q: Pt[][]) => q.map((pts) => shift(pts, 0, dy));
+  return {
+    dents: s(...range(6).map((i): Pt[] => [[740 + i * 52.4, 69 + i * 2.2], [759 + i * 52.4, 70 + i * 2.2], [738 + i * 52.4, 144], [718 + i * 52.4, 144]]), [[1050, 84], [1130, 122], [1146, 184], [1034, 144]], [[1150, 134], [1220, 168], [1232, 216], [1166, 192]]),
+    emboss: s(
+      [[822, 224], [1158, 224], [1162, 242], [806, 242]],
+      [[742, 224], [794, 224], [768, 259], [1222, 259], [1226, 279], [698, 279]],
+      [[692, 224], [716, 224], [670, 279], [590, 279], [604, 259], [662, 259]],
+      ...range(8).map((i): Pt[] => [[838 + i * 52.4, 295], [868 + i * 52.4, 295], [871 + i * 52.4, 303], [832 + i * 52.4, 303]]),
+      [[103, 279], [112, 279], [122, 291], [113, 291]], [[143, 279], [152, 279], [162, 291], [153, 291]],
+      [[183, 279], [194, 279], [212, 302], [199, 302]], [[222, 279], [233, 279], [252, 302], [239, 302]],
+    ),
+    /** The deep groove falling to the left, and the shaded lower half of each dent. */
+    shade: (p: Pen) => {
+      p.fade([540, 190 + dy, 'rgba(255,255,255,0.07)'], [566, 224 + dy, 'rgba(255,255,255,0.01)'], ...s([[395, 303], [707, 62], [704, 84], [425, 303]]));
+      p.poly('rgba(0,0,0,0.42)', ...s([[425, 303], [704, 84], [686, 144], [465, 303]]));
+      p.line('rgba(255,255,255,0.13)', 2, ...s([[395, 303], [707, 62]]));
+      p.line('rgba(0,0,0,0.9)', 2.5, ...s([[707, 62], [686, 144], [465, 303]], [[478, 280], [552, 280], [576, 296], [736, 296], [746, 303]], [[1232, 224], [1253, 302]]));
+      p.poly('rgba(0,0,0,0.3)', ...s(...range(6).map((i): Pt[] => [[749 + i * 52.4 - 19, 104], [749 + i * 52.4, 104], [738 + i * 52.4, 144], [718 + i * 52.4, 144]]), [[1042, 116], [1138, 150], [1146, 184], [1034, 144]], [[1157, 160], [1226, 186], [1232, 216], [1166, 192]]));
+    },
+  };
+};
+/** A row of points as they come, then the same mirrored back again, on a picture `w` wide. */
+const mirrored = (pts: Pt[], w: number): Pt[] => [...pts, ...pts.map(([x, y]): Pt => [w - x, y]).reverse()];
+/** Rough bars and dots standing for a sticker's bar code and small print. */
+const code = (p: Pen, x0: number, y0: number, x1: number, y1: number, col: string) => {
+  for (let x = x0, i = 0; x < x1; i++) {
+    const w = ((x1 - x0) / 60) * (1 + ((i * 7) % 3) * 0.6);
+    if (i % 2 === 0) p.poly(col, rect(x, y0, Math.min(x1, x + w), y1));
+    x += w;
+  }
+};
+const matrix = (p: Pen, x: number, y: number, size: number, col: string) => {
+  const n = 12;
+  for (const i of range(n * n)) if ((i * 7 + ((i * i) % 11)) % 3 === 0 || i % n === 0 || i >= n * (n - 1)) p.poly(col, rect(x + ((i % n) * size) / n, y + (Math.floor(i / n) * size) / n, x + (((i % n) + 1) * size) / n, y + ((Math.floor(i / n) + 1) * size) / n));
+};
+/** Kingston's sticker: white, its left end red. Middle at x, y, `w` wide. */
+const kingstonSticker = (p: Pen, x: number, y: number, w: number) => {
+  const k = w / 330;
+  const at = (a: number, b: number): Pt => [x + a * k, y + b * k];
+  const box = (a: number, b: number, c: number, d: number) => rect(...at(a, b), ...at(c, d));
+  p.poly('#eceded', box(-165, -38, 165, 38));
+  p.poly('#c8202b', box(-165, -38, -136, 38));
+  p.word('Kingston', ...at(-124, 0), 62 * k, '#1a1b1e', { weight: 700, turn: 90 });
+  matrix(p, ...at(-108, -2), 32 * k, '#1a1b1e');
+  code(p, ...at(-68, 12), ...at(30, 28), '#1a1b1e');
+  for (const i of range(4)) p.poly('#5b5d62', box(-68, -30 + i * 10, -68 + [96, 84, 70, 90][i]!, -26 + i * 10));
+  p.word('UK', ...at(62, -12), 30 * k, '#1a1b1e', { weight: 800 });
+  p.word('CA', ...at(62, 14), 30 * k, '#1a1b1e', { weight: 800 });
+  p.word('CE', ...at(120, 0), 58 * k, '#1a1b1e', { weight: 500 });
+};
 export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
   z5: tridentZ5(false),
   'z5-neo': tridentZ5(true),
@@ -364,83 +429,134 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
       },
     };
   },
-  'fury-beast': () => ({
-    frame: [0, 400, 102, 3],
-    ddr4: true,
-    body: [...beastTop([[110, 166], [316, 328]], 3, 7), [396, 32], [388, 38], [388, 90], [12, 90], [12, 38], [4, 32]],
-    raised: [
-      { pts: [[166, 4], [316, 4], [316, 12], [262, 12], [240, 30], [218, 12], [166, 12]], up: 0.6 },
-      { pts: [[8, 4], [108, 4], [104, 10], [8, 10]], up: 0.6 },
-      { pts: [[172, 18], [212, 18], [246, 48], [252, 68], [268, 88], [234, 88], [198, 56], [198, 42]], up: 0.6, slope: 0.7 },
-    ],
-    relief: (p) => {
-      for (const x of range(6)) p.line(DARK, 2.6, [[284 + x * 14, 74], [294 + x * 14, 74], [302 + x * 14, 82]]);
-      p.line(DARK, 2, [[232, 86], [388, 86]]);
-    },
-    top: (p) => p.mark(240, 3, furyMark(34, '#b9bcc2')),
-    art: (p) => {
-      for (const x of [22, 40, 58, 76]) p.poly('#050506', [[x, 5], [x + 6, 5], [x + 12, 16], [x + 6, 16]]);
-      fury(p, 78, 47, 86);
-      p.tech('BEAST', 302, 58, 64, '#b9bcc2', { h: 13, slant: 0.2, weight: 0.24 });
-      p.tech('DDR4', 362, 21, 32, '#b9bcc2', { h: 8.6, weight: 0.2 });
-    },
-  }),
-  'fury-beast-ddr5': () => ({
-    frame: [0, 400, 105, 3],
-    body: [...beastTop([[122, 137], [150, 170], [318, 332]], 3, 9), [396, 32], [388, 38], [388, 93], [12, 93], [12, 38], [4, 32]],
-    raised: [{ pts: [[170, 4], [318, 4], [312, 12], [180, 12]], up: 0.6 }, { pts: [[8, 4], [120, 4], [116, 10], [8, 10]], up: 0.6 }],
-    relief: (p) => {
-      p.line(DARK, 2, [[150, 20], [150, 60], [190, 88], [380, 88]], [[330, 44], [372, 80]], [[340, 44], [380, 78]]);
-      for (const x of range(5)) p.line(DARK, 2, [[196 + x * 20, 34], [200 + x * 20, 48]]);
-      for (const x of range(4)) p.line(DARK, 2.4, [[30 + x * 14, 80], [40 + x * 14, 88]]);
-      for (const x of range(7)) p.poly('#000', [[190 + x * 16, 18], [198 + x * 16, 18], [200 + x * 16, 26], [192 + x * 16, 26]]);
-    },
-    top: (p) => p.mark(236, 3, furyMark(32, '#b9bcc2')),
-    art: (p) => {
-      for (const x of range(7)) p.poly('#030304', [[190 + x * 16, 18], [198 + x * 16, 18], [200 + x * 16, 26], [192 + x * 16, 26]]);
-      fury(p, 78, 47, 92);
-      p.tech('BEAST', 252, 68, 68, '#b9bcc2', { h: 13.5, slant: 0.2, weight: 0.24 });
-      p.tech('DDR5', 362, 24, 34, '#b9bcc2', { h: 9, weight: 0.2 });
-    },
-  }),
-  'fury-beast-rgb': () => ({
-    frame: [0, 400, 127, 4],
-    body: [[6, 18], [28, 18], [28, 7], [40, 7], [40, 18], [204, 20], [214, 28], [292, 28], [300, 18], [360, 18], [360, 7], [372, 7], [372, 18], [394, 18], [394, 50], [388, 56], [388, 114], [12, 114], [12, 56], [6, 50]],
-    light: [
-      rect(6, 4, 28, 18), rect(372, 4, 394, 18),
-      [[40, 4], [360, 4], [360, 18], [300, 18], [292, 28], [214, 28], [204, 20], [40, 18]],
-      [[222, 33], [286, 33], [298, 44], [291, 44], [282, 37], [226, 37]],
-    ],
-    screws: [[34, 30, 1.9], [366, 34, 1.9]],
-    relief: (p) => {
-      for (const x of range(6)) p.poly('#000', [[196 + x * 18, 46], [203 + x * 18, 46], [209 + x * 18, 66], [202 + x * 18, 66]]);
-      p.line(DARK, 2.2, [[160, 44], [160, 76], [196, 108], [380, 108]], [[326, 62], [376, 100]]);
-    },
-    top: (p) => p.mark(252, 3, furyMark(38, '#14161a')),
-    art: (p) => {
-      for (const x of range(6)) p.poly('#030304', [[196 + x * 18, 46], [203 + x * 18, 46], [209 + x * 18, 66], [202 + x * 18, 66]]);
-      fury(p, 80, 60, 92);
-      p.tech('BEAST', 262, 88, 68, '#b9bcc2', { h: 13.5, slant: 0.2, weight: 0.24 });
-      p.tech('DDR5', 338, 42, 34, '#b9bcc2', { h: 9, weight: 0.2 });
-    },
-  }),
-  'fury-renegade': () => {
-    const wing: Pt[] = [[8, 30], [62, 30], [114, 74], [110, 88], [126, 106], [8, 106]];
+  // Read off Kingston's own datasheets, square-on: picture pixels for DDR4, tenths of a mm for DDR5.
+  'fury-beast': () => {
+    const gap = (x: number): Pt[] => [[x, 14], [x + 21, 14], [x + 47, 58], [x + 27, 58]];
+    const dents: Pt[][] = [
+      ...range(6).map((i) => [[882, 181], [886, 177], [892, 177], [913, 194], [914, 201], [908, 205], [902, 203]].map(([x, y]): Pt => [x! + i * 43, y!])),
+      ...[900, 1001, 1102].map((x): Pt[] => [[x, 237], [x + 57, 237], [x + 94, 268], [x + 37, 268]]),
+    ];
+    const plate = (p: Pen) => {
+      p.poly('rgba(255,255,255,0.045)', [[567, 22], [1030, 8], [1062, 52], [581, 52]]);
+      p.poly('rgba(0,0,0,0.5)', [[620, 119], [675, 119], [740, 173], [656, 173]]);
+      // The bright fold running down between the two halves, and the steps beside it.
+      p.poly('#48494c', [[690, 81], [731, 81], [799, 139], [798, 160], [871, 222], [858, 222]]);
+      p.line('rgba(0,0,0,0.9)', 2, [[566, 34], [603, 96], [684, 96], [890, 268]], [[600, 81], [690, 81]], [[609, 106], [680, 106], [876, 268]], [[620, 119], [675, 119], [854, 268]], [[871, 222], [1200, 222]], [[1036, 34], [1072, 70], [1180, 70], [1202, 86], [1202, 110]], [[76, 256], [790, 256], [812, 268]], [[66, 60], [38, 110]]);
+      for (const y of [136, 176]) p.line('rgba(0,0,0,0.9)', 2, [[39, y + 10], [50, y - 10], [68, y + 6], [40, y + 46]]);
+      p.poly('#050506', ...range(4).map((i) => gap(100 + i * 56.5)), [[345, 34], [354, 34], [376, 58], [366, 58]]);
+      p.line('rgba(255,255,255,0.16)', 1.6, [[50, 13], [340, 13]], [[361, 31], [556, 31]], [[568, 29], [1030, 14]], [[1040, 13], [1176, 13]]);
+    };
     return {
-      frame: [0, 400, 118, 3],
-      base: '#121317',
-      body: [[4, 3], [54, 3], [64, 12], [72, 12], [80, 5], [112, 8], [122, 17], [132, 17], [140, 10], [156, 15], [244, 15], [260, 10], [268, 17], [278, 17], [288, 8], [320, 5], [328, 12], [336, 12], [346, 3], [396, 3], [396, 40], [390, 46], [390, 106], [10, 106], [10, 46], [4, 40]],
-      raised: [
-        ...both(wing).map((pts) => ({ pts, up: 0.6, col: '#c9ccd2', finish: 'satin' as const, slope: 0.4 })),
-        { pts: [[132, 92], [268, 92], [282, 106], [118, 106]], up: 0.6, col: '#c9ccd2', finish: 'satin' as const, slope: 0.4 },
-      ],
-      top: (p) => p.mark(200, 3, furyMark(36, '#c3c6cc')),
+      frame: [7, 1230, 320, 6],
+      ddr4: true,
+      body: [[8, 33], [15, 25], [45, 25], [50, 6], [340, 6], [352, 33], [360, 25], [558, 25], [560, 34], [567, 34], [566, 22], [1030, 8], [1040, 22], [1036, 6], [1177, 6], [1186, 26], [1224, 26], [1230, 33], [1230, 110], [1202, 118], [1202, 268], [38, 268], [38, 118], [8, 110]],
+      windows: range(4).map((i): Pt[] => [[103 + i * 56.5, 15], [119 + i * 56.5, 15], [131 + i * 56.5, 33], [115 + i * 56.5, 33]]),
+      dents,
+      top: (p) => p.mark(700, 3.5, furyMark(74, '#9a9ca1')),
+      back: (p) => {
+        plate(p);
+        kingstonSticker(p, 330, 160, 330);
+      },
       art: (p) => {
-        for (const s of [...both([[24, 40], [42, 40], [72, 68], [72, 84]]), ...both([[34, 52], [84, 96], [66, 96], [34, 70]])]) p.poly('#0c0d0f', s);
-        fury(p, 200, 60, 92);
-        p.tech('RENEGADE', 200, 99, 68, '#14161a', { h: 7.4, slant: 0.2, weight: 0.24 });
-        p.poly('#0c0d0f', [[392, 78], [392, 106], [362, 106]]);
-        p.tech('DDR5', 384, 95, 18, '#c3c6cc', { h: 5.4, weight: 0.2, turn: 90 });
+        plate(p);
+        fury(p, 328, 164, 342);
+        p.mark(982, 134, beastMark(202, '#b4b6ba'));
+        p.word('DDR4', 1127, 42, 86, '#b4b6ba', { weight: 700 });
+      },
+    };
+  },
+  'fury-beast-ddr5': () => {
+    const { shade, ...face } = beastFace(0);
+    const plate = (p: Pen) => {
+      // The band along the top leans back and catches the light.
+      p.fade([0, 0, 'rgba(255,255,255,0.10)'], [0, 60, 'rgba(255,255,255,0.03)'], [[68, 26], [76, 0], [1260, 0], [1274, 40], [1330, 40], [1328, 66], [1130, 72]]);
+      p.line('rgba(0,0,0,0.7)', 2, [[68, 26], [1130, 72], [1328, 66]]);
+      p.line('rgba(255,255,255,0.2)', 2, [[74, 8], [410, 8]], [[427, 8], [502, 8]], [[566, 8], [1097, 8]], [[1118, 8], [1262, 8]]);
+      p.poly('#050506', [[1106, 34], [1116, 34], [1132, 71], [1116, 70]], [[404, 34], [418, 34], [416, 42], [402, 41]]);
+      shade(p);
+    };
+    return {
+      frame: [0, 1334, 349, 0],
+      key: 0.489,
+      ...face,
+      body: [[8, 30], [60, 30], [66, 37], [76, 0], [412, 0], [403, 37], [418, 37], [428, 0], [506, 0], [496, 40], [506, 30], [550, 30], [556, 40], [568, 0], [1096, 0], [1108, 37], [1121, 37], [1108, 0], [1260, 0], [1272, 37], [1280, 29], [1330, 29], [1330, 68], [1312, 88], [1301, 196], [1304, 303], [34, 303], [34, 124], [8, 92]],
+      windows: range(7).map((i): Pt[] => [[717 + i * 52.4, 27], [749 + i * 52.4, 27], [742 + i * 52.4, 54 + i * 1.6], [709 + i * 52.4, 52 + i * 1.6]]),
+      top: (p) => p.mark(800, 3.5, furyMark(84, '#9a9ca1')),
+      back: (p) => {
+        plate(p);
+        kingstonSticker(p, 320, 165, 380);
+      },
+      art: (p) => {
+        plate(p);
+        fury(p, 291, 151, 378);
+        p.mark(871, 184, beastMark(218, '#b4b6ba'));
+        p.word('DDR5', 1199, 39, 94, '#b4b6ba', { weight: 700 });
+      },
+    };
+  },
+  'fury-beast-rgb': () => {
+    const { shade, ...face } = beastFace(75);
+    const plate = (p: Pen) => {
+      gear(p, 82, 82, 22);
+      gear(p, 1200, 82, 22);
+      shade(p);
+    };
+    return {
+      frame: [0, 1334, 422, 0],
+      key: 0.489,
+      ...face,
+      body: [[8, 47], [54, 47], [64, 38], [64, 28], [104, 28], [104, 40], [116, 50], [705, 74], [728, 56], [738, 26], [988, 9], [1030, 50], [1176, 50], [1179, 38], [1219, 38], [1222, 50], [1302, 50], [1317, 106], [1328, 112], [1326, 140], [1312, 165], [1300, 260], [1304, 377], [34, 377], [34, 200], [8, 168]],
+      light: [
+        [[8, 34], [15, 26], [64, 26], [64, 38], [54, 47], [8, 47]],
+        [[104, 26], [734, 26], [728, 56], [705, 74], [116, 50], [104, 40]],
+        [[738, 16], [976, 0], [988, 9], [738, 26]],
+        [[988, 11], [1172, 25], [1176, 50], [1030, 50]],
+        [[1222, 32], [1230, 29], [1296, 34], [1302, 50], [1222, 50]],
+        [[762, 52], [934, 60], [960, 42], [980, 82], [987, 104], [970, 104], [960, 86], [942, 86], [947, 102], [930, 102], [920, 84], [776, 76]],
+      ],
+      top: (p) => p.mark(850, 3.5, furyMark(110, '#24262a', 'rgba(0,0,0,0)')),
+      back: (p) => {
+        plate(p);
+        kingstonSticker(p, 320, 240, 380);
+      },
+      art: (p) => {
+        plate(p);
+        fury(p, 289, 225, 378);
+        p.mark(870, 260, beastMark(218, '#d4d6d9'));
+        p.word('DDR5', 1108, 102, 94, '#d4d6d9', { weight: 700 });
+      },
+    };
+  },
+  'fury-renegade': () => {
+    const half: Pt[] = [[4, 82], [200, 100], [334, 256], [359, 210], [236, 58], [385, 82], [460, 170], [432, 230], [500, 314], [532, 314]];
+    const wings: Pt[] = [...mirrored(half, 1445).slice(0, 10), [556, 284], [889, 284], ...mirrored(half, 1445).slice(10), [1441, 170], [1295, 326], [1326, 380], [119, 380], [150, 326], [4, 170]];
+    const blades = both([[113, 126], [186, 133], [310, 281], [262, 276], [234, 266], [214, 250]], 1445);
+    const plate = (p: Pen) => {
+      p.line('rgba(0,0,0,0.85)', 2, ...both([[420, 84], [488, 166], [458, 230], [512, 294], [548, 252]], 1445));
+      for (const x of [71, 1374]) {
+        p.dots('#17181a', 18, [[x, 51]]);
+        p.dots('#2c2d30', 12, [[x, 51]]);
+        p.dots('#050506', 5, [[x, 51]]);
+      }
+    };
+    return {
+      frame: [3, 1442, 423, 2],
+      key: 0.489,
+      base: '#26272a',
+      body: [...mirrored([[4, 28], [12, 28], [12, 2], [167, 2], [170, 22], [214, 76], [236, 76], [198, 10], [330, 31], [334, 42], [358, 57], [362, 47], [560, 47], [588, 90], [602, 80]], 1445), [1441, 380], [4, 380]],
+      raised: [{ pts: wings, up: 0.4, col: '#c2c4c7', finish: 'brushed', slope: 0.12 }, ...blades.map((pts): Raised => ({ pts, up: 0.46, col: '#1d1e20', finish: 'brushed', slope: 0.05 }))],
+      top: (p) => p.mark(722, 3.5, furyMark(100, '#c3c6cc')),
+      back: (p) => {
+        plate(p);
+        kingstonSticker(p, 722, 200, 400);
+      },
+      art: (p) => {
+        plate(p);
+        // Cut edges of the aluminium.
+        p.line('rgba(255,255,255,0.85)', 2.4, [...wings, wings[0]!], ...blades.map((b) => [...b, b[0]!]));
+        fury(p, 719, 205, 354, '#e2e3e5');
+        p.tech('RENEGADE', 725, 322, 216, '#1b1c1f', { h: 23, slant: 0.3, weight: 0.2, gap: 0.12, round: 0.3 });
+        p.word('DDR5', 1384, 322, 92, '#e2e3e5', { weight: 700, turn: 90 });
       },
     };
   },
