@@ -1245,10 +1245,11 @@ function closedBody(k: Kit, ribs: boolean) {
   k.duct(1.6, 2);
   k.put('frame', block(withHole(roundedSquare(h - 0.9, 3), k.open + 1.4), b + 0.3, f - 0.3, 48, 0.4));
   const pad = k.corner([[4, 0.4], [21, 0.4], [16, 6], [11.5, 11.5], [6, 16], [0.4, 21], [0.4, 4], [1.6, 1.6]]);
-  k.piece('pad', pad, f - 4, f + 0.2);
-  k.piece('pad', pad, b - 0.2, b + 4);
-  k.blind(7.5, 2.4, 0.26);
-  k.screws(7.5, 2.4, 4, 'pad', 0.3);
+  // The pads and screw rims stand only a hair proud, so the fan stays as thick as the maker says.
+  k.piece('pad', pad, f - 4, f + 0.1);
+  k.piece('pad', pad, b + 0.1, b + 4);
+  k.blind(7.5, 2.4, 0.17);
+  k.screws(7.5, 2.4, 4, 'pad', 0.2);
   // Slanted facets on the sides, or a run of chevrons.
   const at = (g: THREE.BufferGeometry, i: number) => g.rotateX(-Math.PI / 2).translate(0, h - 0.9, 0).rotateZ((i * Math.PI) / 2);
   for (let i = 0; i < 4; i++) {
