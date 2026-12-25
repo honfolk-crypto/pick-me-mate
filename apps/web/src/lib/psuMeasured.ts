@@ -1827,6 +1827,68 @@ const shiftName = (name: string, [a, b, c, d]: Rect, ink = WHITE): Draw => (g) =
   line(g, ink, h * 0.04, [[c - h * 0.38, b], [c - h * 0.38, d]]);
   uprightWord('SHIFT', c - h * 0.14, b, d, h * 0.24, ink, 1, '500')(g);
 };
+/** Wide slots pressed a hair deep: only their rounded edges catch the light. */
+const pressedSlots = (width: number, ink: string, ...paths: ((g: Ctx) => void)[]): Draw => (g) => {
+  g.save();
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+  for (const [w, mode] of [[width, 'source-over'], [width - 0.9, 'destination-out']] as [number, GlobalCompositeOperation][]) {
+    g.globalCompositeOperation = mode;
+    g.strokeStyle = ink;
+    g.lineWidth = w;
+    for (const path of paths) {
+      g.beginPath();
+      path(g);
+      g.stroke();
+    }
+  }
+  g.restore();
+};
+/** The SHIFT's end label: read from the 1000W, whose currents are printed only on that one. */
+const shiftLabel = (w: number): Draw => (g) => {
+  const ink = '#23252a';
+  const rule = '#b9bdc8';
+  block(g, '#e4e5ee', [2, 18, 148, 70]);
+  block(g, '#d0d2dc', [77, 19, 147, 53]);
+  words(g, 'POWER SUPPLY', [21, 19.8, 46, 21.6], ink, '700');
+  words(g, 'PART NUMBER', [21, 23.6, 46, 25.4], ink, '700');
+  line(g, rule, 0.25, [[3, 27], [76, 27]], [[3, 32.4], [76, 32.4]], [[3, 38], [76, 38]], [[3, 43.4], [76, 43.4]], [[24, 48.6], [76, 48.6]], [[3, 53], [76, 53]], [[11, 27], [11, 53]], [[24, 27], [24, 53]]);
+  for (const u of [37, 50, 63]) line(g, rule, 0.25, [[u, 32.4], [u, u === 37 ? 43.4 : 48.6]]);
+  for (const [t, v] of [['AC INPUT', 29.6], ['DC OUTPUT', 35.2], ['MAX LOAD', 40.8], ['MAX POWER', 48]] as [string, number][]) label(g, t, 17.5, v, 1.3, ink, '700');
+  words(g, '100-240V a.c.', [40, 28.8, 58, 30.5], ink, '600');
+  ['+3.3V', '+5V', '+12V', '+5Vsb'].forEach((t, i) => label(g, t, 30.5 + i * 13, 35.2, 1.6, ink, '700'));
+  if (w === 1000) ['20A', '20A', '83.3A', '3.0A'].forEach((t, i) => label(g, t, 30.5 + i * 13, 40.8, 1.6, ink, '700'));
+  else for (let i = 0; i < 4; i++) block(g, '#9a9da8', [27.5 + i * 13, 40.2, 33.5 + i * 13, 41.4], 0.3);
+  label(g, `${w}W`, 56.5, 46, 1.6, ink, '700');
+  label(g, `TOTAL POWER: ${w}W`, 50, 50.8, 1.6, ink, '700');
+  // Warnings in several languages, then the maker's addresses.
+  for (const [x, n, long] of [[78, 5, 28], [112, 5, 32]] as [number, number, number][])
+    for (let i = 0; i < n * 3; i++) line(g, ink, i % 3 ? 0.3 : 0.6, [[x, 20.6 + i * 2.1 + (x > 100 ? 3.6 : 0)], [x + (i % 3 ? long - ((i * 11) % 12) : long * 0.62), 20.6 + i * 2.1 + (x > 100 ? 3.6 : 0)]]);
+  for (const u of [113, 119.5]) { area(g, ink, [[u, 23], [u + 2.6, 18.9], [u + 5.2, 23]]); words(g, '!', [u + 2.3, 20.2, u + 2.9, 22.5], '#e4e5ee', '800'); }
+  // Approval marks: the ones on the real label, as plain letters and outlines.
+  words(g, 'FC', [3.5, 54.6, 11.5, 59.6], ink, '500');
+  words(g, 'CE', [17, 54.6, 26.5, 59.6], ink, '500');
+  words(g, 'UK', [32.5, 54.4, 39, 56.8], ink, '800');
+  words(g, 'CA', [32.5, 57.4, 39, 59.8], ink, '800');
+  outline(g, ink, 0.4, [47, 54.8, 50, 58.6], 0.3);
+  line(g, ink, 0.3, [[45.6, 54.6], [51.4, 59.2]], [[51.4, 54.6], [45.6, 59.2]]);
+  block(g, ink, [46.4, 59.6, 50.6, 60.4]);
+  line(g, ink, 0.6, [[55.5, 59.8], [60, 54.6], [64.5, 59.8], [55.5, 59.8]]);
+  outline(g, ink, 0.4, [3.5, 62, 16.5, 69], 0.4);
+  line(g, ink, 0.4, [[5, 66.5], [7, 63.4], [9, 66.5], [5, 66.5]]);
+  for (let i = 0; i < 4; i++) line(g, ink, 0.3, [[10.5, 63.2 + i * 1.5], [15.5 - (i % 2), 63.2 + i * 1.5]]);
+  for (const u of [25, 44, 54]) { outline(g, ink, 0.4, [u - 3.4, 62, u + 3.4, 68.8], 3.4); line(g, ink, 0.4, [[u - 1.7, 66.6], [u, 63.6], [u + 1.7, 66.6], [u - 1.7, 66.6]]); }
+  outline(g, ink, 0.4, [31, 62, 38, 69], 0.3);
+  words(g, 'KC', [61, 62, 66, 66.6], ink, '700');
+  outline(g, ink, 0.3, [77, 54, 147, 62]);
+  block(g, '#f6f6f8', [77.6, 54.4, 118, 61.6], 0.6);
+  for (let i = 0, x = 82; x < 114; x += 0.8 + ((i * 7) % 3) * 0.22, i++) block(g, '#17181a', [x, 55.2, x + 0.25 + ((i * 5) % 3) * 0.14, 59.2]);
+  outline(g, ink, 0.3, [78, 63, 83.6, 68.6], 2.8);
+  block(g, ink, [88, 63.6, 108, 68]);
+  words(g, 'Hi-POT OK', [90, 64.6, 106, 67], '#e4e5ee', '500', 'Georgia, serif');
+  words(g, 'CORSAIR MEMORY, INC.', [126, 63.6, 147, 65.2], ink, '700');
+  words(g, 'MADE IN CHINA', [132, 66.2, 147, 67.8], ink, '700');
+};
 /** Its sockets are on the long side; the end away from the wall only has the specification label. */
 const shift = (w: number): PsuSpec => ({
   fan: {
@@ -1851,9 +1913,9 @@ const shift = (w: number): PsuSpec => ({
   cables: {
     fan: 'fan-down',
     ink: (g) => {
-      spec([2, 17, 148, 72], '', w, '#dfe1e3', '#2a2b2e')(g);
-      block(g, '#0a0a0b', [2, 2, 148, 18]);
-      corsairName([5, 6, 28, 11])(g);
+      block(g, '#0a0a0b', [2, 2, 148, 72]);
+      shiftLabel(w)(g);
+      corsairName([5, 6.5, 28, 11.5])(g);
       shiftName(`RM${w}x`, [96, 4.5, 146, 12.5])(g);
     },
   },
@@ -1861,7 +1923,13 @@ const shift = (w: number): PsuSpec => ({
     fan: 'fan-up',
     ink: (g) => {
       line(g, '#0c0d0e', 0.5, [[0, 7.5], [62, 7.5], [63, 8.3], [97, 8.3], [98, 7.5], [160, 7.5]]);
-      line(g, '#33353a', 0.7, [[25, 14], [135, 14], [128, 24], [118, 31], [42, 31], [32, 24], [25, 14]], [[8, 20], [8, 70], [12, 74], [16, 74], [28, 65]], [[152, 20], [152, 70], [148, 74], [144, 74], [132, 65]], [[25, 80], [30, 74], [130, 74], [135, 80]]);
+      // Four panels and the name's own, each pressed in a hair.
+      const panel = (...p: Pt[]) => { for (const [ink, by] of [['#08090a', -0.35], ['#43464c', 0.35]] as [string, number][]) line(g, ink, 0.45, [...p, p[0]!].map(([x, y]): Pt => [x, y + by])); };
+      panel([27, 14], [133, 14], [135, 17.5], [122, 28.5], [118, 30], [42, 30], [38, 28.5], [25, 17.5]);
+      panel([27, 78], [133, 78], [135, 74.5], [122, 63.5], [118, 62], [42, 62], [38, 63.5], [25, 74.5]);
+      panel([8, 23], [12, 19], [16, 19], [28, 30], [30, 34], [30, 58], [28, 62], [16, 73], [12, 73], [8, 69]);
+      panel([152, 23], [148, 19], [144, 19], [132, 30], [130, 34], [130, 58], [132, 62], [144, 73], [148, 73], [152, 69]);
+      panel([42, 35], [118, 35], [125, 41], [125, 51], [118, 57], [42, 57], [35, 51], [35, 41]);
       shiftName(`RM${w}x`, [45, 40, 116, 53])(g);
     },
   },
@@ -1888,19 +1956,32 @@ const shift = (w: number): PsuSpec => ({
     more: cornerScrews([25.5, 49.5], [120, 49.5]),
   },
   top: (g) => {
-    // Shallow pressed grooves: straight from the wall end, fanning out towards the other.
-    g.strokeStyle = '#1a1b1e';
-    g.lineWidth = 1;
+    // Pressed slots: straight from the far end, then fanning out to the long sides, with nested bends towards the wall end.
+    const slots: ((g: Ctx) => void)[] = [];
     for (let i = -7; i <= 7; i++) {
       const v = 75 + i * 9;
-      const s = Math.sign(i);
-      g.beginPath();
-      g.moveTo(6, v);
-      g.lineTo(70 - Math.abs(i) * 5, v);
-      g.bezierCurveTo(95 - Math.abs(i) * 5, v, 100 - Math.abs(i) * 5, v + s * 8, 112 - Math.abs(i) * 5, v + s * 18);
-      g.stroke();
+      const [n, q] = [Math.abs(i), Math.sign(i)];
+      const x = 84 + n * 1.5;
+      slots.push((g) => {
+        g.moveTo(154, v);
+        if (!i) { g.lineTo(98, v); return; }
+        const run = Math.max(0, 68 - n * 9 - 9);
+        g.lineTo(x + 14, v);
+        g.quadraticCurveTo(x + 4, v, x - 3, v + q * Math.min(7, 68 - n * 9));
+        if (run) g.lineTo(x - 3 - run, v + q * (7 + run));
+      });
     }
-    for (let i = 0; i < 6; i++) line(g, '#1a1b1e', 1, [[120 + i * 6, 6], [92 + i * 9, 66], [92 + i * 9, 84], [120 + i * 6, 144]]);
+    for (let i = 0; i < 6; i++) {
+      const x = 14 + i * 12.5;
+      const reach = Math.min(68, x + 5);
+      slots.push((g) => {
+        g.moveTo(x + 8 - reach, 75 - reach);
+        g.lineTo(x, 67);
+        g.quadraticCurveTo(x + 5, 75, x, 83);
+        g.lineTo(x + 8 - reach, 75 + reach);
+      });
+    }
+    pressedSlots(5.4, '#6b6f78', ...slots)(g);
   },
 });
 
@@ -1916,8 +1997,15 @@ const shiftCrystal = (w: number): PsuSpec => {
   };
   const parts = (g: Ctx, n: number, [a, b, c, d]: Rect, keep: (x: number, y: number) => boolean) => {
     for (let i = 0; i < n; i++) {
-      const [x, y] = [a + ((i * 61.8) % (c - a)), b + ((i * 37.7 + (i % 7) * 3) % (d - b))];
-      if (keep(x, y)) block(g, ['#8a7a62', '#30333a', '#b9bfca', '#5b6170'][i % 4]!, i % 2 ? [x, y, x + 1.7, y + 0.9] : [x, y, x + 0.9, y + 1.7]);
+      // Each a small block with solder at both ends, laid in short rows on the board's grid, and its number printed beside it.
+      const row = Math.floor(i / 4);
+      const x = a + ((row * 61.8 + (row % 5) * 7) % (c - a)) + (row % 2 ? (i % 4) * 2.1 : 0);
+      const y = b + ((row * 37.7 + (row % 7) * 3) % (d - b)) + (row % 2 ? 0 : (i % 4) * 1.9);
+      if (!keep(x, y) || x > c || y > d) continue;
+      const r: Rect = row % 2 ? [x, y, x + 1.1, y + 2] : [x, y, x + 2, y + 1.1];
+      block(g, '#a9aeb8', r);
+      block(g, ['#7d654a', '#25272c', '#9a7f5e', '#25272c', '#6b5640'][row % 5]!, row % 2 ? [x, y + 0.45, x + 1.1, y + 1.55] : [x + 0.45, y, x + 1.55, y + 1.1]);
+      if (row % 2 === 0) line(g, '#8b909b', 0.35, [[x + 2.6, y + 0.55], [x + 4.6, y + 0.55]]);
     }
   };
   const chips: Rect[] = [[33, 33, 40, 40], [66, 29, 72.5, 35.5], [94, 22, 101, 29], [88, 33, 96, 40], [72, 49, 83, 60], [101, 53, 107, 59]];
@@ -1932,7 +2020,14 @@ const shiftCrystal = (w: number): PsuSpec => {
     fan: {
       ac: 'top', at: [75, 100, 64, 7, '#e4e6ea', 21],
       holes: (s) => Y_RME(s, but(inCut([11, 31, 139, 171], 12), [8, 32, 17, 42], [133, 32, 142, 42], [8, 158, 17, 168], [133, 158, 142, 168])),
-      ink: (g) => corsairWord([61, 189.2, 92, 192.8])(g),
+      ink: (g) => {
+        corsairWord([61, 189.2, 92, 192.8])(g);
+        // The pattern runs on past the holes, only pressed in.
+        g.save();
+        g.globalAlpha = 0.45;
+        Y_RME([150, 200], inRects([18, 14, 132, 28], [18, 174, 132, 186]))(g);
+        g.restore();
+      },
       more: cornerScrews([12, 37], [138, 37], [12, 163], [138, 163]),
     },
     ac: {
@@ -1955,7 +2050,7 @@ const shiftCrystal = (w: number): PsuSpec => {
       more: (k, f) => {
         k.box(f, [9, 7, 141, 74], -13, -11.5, k.paint(BOARD));
         k.print('end-board', f, [150, 86], (g) => {
-          parts(g, 260, [14, 10, 136, 70], (x, y) => !chips.some(([a, b, c, d]) => x > a - 3 && x < c + 1 && y > b - 3 && y < d + 1) && !(x > 107 && y > 20));
+          parts(g, 620, [14, 10, 136, 70], (x, y) => !chips.some(([a, b, c, d]) => x > a - 3 && x < c + 1 && y > b - 3 && y < d + 1) && x < 106);
           for (const [a, b, c, d] of chips) { block(g, '#8b9099', [a - 0.7, b - 0.7, c + 0.7, d + 0.7]); block(g, '#1c1e22', [a, b, c, d]); }
           for (let i = 0; i < 46; i++) block(g, '#1c1e22', [14 + i * 2.6, 8.2, 15.4 + i * 2.6, 9.6]);
           outline(g, '#23262b', 0.4, [109, 17, 139, 70]);
@@ -1991,6 +2086,17 @@ const shiftCrystal = (w: number): PsuSpec => {
           band.translate(u, -31.5, -20);
           k.put(f, band, k.p.black);
         }
+        // What is printed on their sleeves: the maker's sails, and its three-armed mark down the dark band.
+        k.print('sleeves', f, [200, 86], (g) => {
+          for (const u of [101, 131]) {
+            block(g, '#141518', [u - 1, 9.2, u + 6.5, 53.8]);
+            for (const v of [17, 31.5, 46]) {
+              at(g, u - 6, v, corsair(4.6, '#17181a'));
+              words(g, '105°C', [u - 8.6, v + 3.4, u - 3, v + 5], '#17181a', '600');
+              for (let i = 0; i < 3; i++) line(g, WHITE, 0.6, [[u + 2.8, v], [u + 2.8 + 2 * Math.sin((i * Math.PI * 2) / 3), v + 2 * Math.cos((i * Math.PI * 2) / 3)]]);
+            }
+          }
+        }, -5.9);
         k.box(f, [150, 20, 166, 53], -26, -10, k.p.black);
         k.box(f, [14, 8, 16, 55], -34, -6, k.paint(BOARD));
         posts(k, f, 6);
@@ -2005,7 +2111,7 @@ const shiftCrystal = (w: number): PsuSpec => {
         k.print('name-far', f, [200, 86], shiftName(name, [80, 63.5, 119, 72.5], '#3b3e45'), -4.4);
         k.box(f, [12, 8, 176, 57], -11, -9.5, k.paint(BOARD));
         k.print('side-board', f, [200, 86], (g) => {
-          parts(g, 220, [14, 10, 172, 54], () => true);
+          parts(g, 420, [14, 10, 172, 54], () => true);
           line(g, '#23262b', 0.4, [[24, 12], [24, 56], [153, 56], [153, 12], [24, 12]], [[44, 12], [44, 56]], [[62, 36], [62, 56]], [[98, 12], [98, 56]], [[98, 34], [153, 34]]);
           label(g, 'MOTHERBOARD', 80, 12, 2, '#23262b');
           label(g, 'CPU / PCIe', 130, 12, 2, '#23262b');
@@ -2063,8 +2169,8 @@ const edge = (w: number, platinum: boolean): PsuSpec => {
       ac: 'right', at: [67, 75, 62, 7, '#1b1c1f', 19],
       holes: (s) => hexes(2.3, 0.5)(s, inRects([6, 6, 128, 144])),
       ink: (g) => {
-        // The mesh is folded into facets that catch the light differently.
-        for (const [a, ...pts] of [
+        // The Platinum's mesh is folded into facets that catch the light differently; the Gold's is flat.
+        if (platinum) for (const [a, ...pts] of [
           [0.2, [52, 7], [28, 44], [7.5, 50], [18, 19]], [0.2, [33, 106], [7.5, 125], [57, 125]], [0.1, [52, 7], [28, 44], [66, 60], [96, 6]], [0.07, [128, 30], [96, 6], [128, 6]],
           [0.09, [127, 100], [92, 130], [127, 143]], [0.06, [7.5, 50], [33, 106], [7.5, 124]], [0.12, [92, 130], [66, 144], [118, 143]], [0.05, [128, 30], [100, 70], [128, 98]],
         ] as [number, ...Pt[]][]) area(g, `rgba(196,200,214,${a})`, pts);
@@ -2075,7 +2181,9 @@ const edge = (w: number, platinum: boolean): PsuSpec => {
         k.plate(f, [11, 126, 57, 140], 0, 1, k.paint('#c9ccd1', { metalness: 0.8, roughness: 0.25 }), [], 1.5);
         k.plate(f, [11.8, 126.8, 56.2, 139.2], 1, 1.1, k.paint('#45484d', { metalness: 0.5, roughness: 0.4 }), [], 1);
         k.print('plate', f, [134, 150], (g) => words(g, 'LIAN LI', [14.5, 130, 53.5, 136.3], '#f2f3f5', 'italic 800'), 1.2);
+        // The dust filter's pull tab.
         k.box(f, [128, 113, 134, 129], 0, 0.5, k.p.black);
+        k.print('tab', f, [134, 150], uprightWord('LIAN LI', 131, 115, 127, 2.2, '#9a9da3', 1, 'italic 800'), 0.55);
       },
     },
     ac: {
@@ -2089,7 +2197,11 @@ const edge = (w: number, platinum: boolean): PsuSpec => {
     },
     cables: {
       fan: 'fan-up',
-      ink: platinum ? undefined : (g) => outline(g, '#141518', 0.7, [5, 5, 145, 40], 2),
+      ink: platinum ? undefined : (g) => {
+        outline(g, '#0c0d0e', 0.8, [5, 5, 145, 40], 2);
+        outline(g, '#4a4d53', 0.35, [5.6, 5.6, 145.6, 40.6], 2);
+        for (const v of [16, 28.5]) outline(g, '#0f1011', 0.4, [22, v - 3, 28, v + 3], 3);
+      },
       more: platinum ? (k, f) => {
         // The fan and light hub clipped to the step's wall.
         const body = k.paint(black, { roughness: 0.6 });
@@ -2111,7 +2223,12 @@ const edge = (w: number, platinum: boolean): PsuSpec => {
           for (let j = 0; j < 10; j++) k.box(f, [a + 3 + (j % 5) * 2.5, 26 + Math.floor(j / 5) * 2.6, a + 3.6 + (j % 5) * 2.5, 26.6 + Math.floor(j / 5) * 2.6], 5.3, 7, pin);
         }
         k.print('hub', f, [150, 86], uprightWord('LIAN LI', 12, 11, 36, 3.6, '#060607', -1, 'italic 800'), 5.1);
-      } : undefined,
+      } : (k, f) => {
+        // The cover over the hub's place: its ribbed slider, two round marks and a knob.
+        k.box(f, [7, 11, 14, 35], 0, 0.8, k.p.plastic);
+        for (let i = 0; i < 9; i++) k.box(f, [7.4, 13 + i * 2.3, 13.6, 14.2 + i * 2.3], 0.8, 2, k.p.black);
+        k.disc(f, 124.5, 32, 2.5, 0, 1.2, k.p.plastic);
+      },
     },
     far: {
       fan: 'fan-down',
