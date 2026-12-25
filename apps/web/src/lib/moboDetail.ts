@@ -22,7 +22,11 @@ const PLASTIC = ':0:0.85';
 export const slab = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Geo =>
   new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, -(y0 + y1) / 2, (z0 + z1) / 2);
 
-const ring = (p: Pt[]) => p.map(([x, y]) => new THREE.Vector2(x, y));
+/** Always anticlockwise: three.js turns the walls of a hole inside out when the outline round it runs clockwise. */
+const ring = (p: Pt[]) => {
+  const q = p.map(([x, y]) => new THREE.Vector2(x, y));
+  return area(p) < 0 ? q.reverse() : q;
+};
 const area = (p: Pt[]) => p.reduce((s, [x, y], i) => s + x * p[(i + 1) % p.length]![1] - p[(i + 1) % p.length]![0] * y, 0) / 2;
 
 /** An outline pulled in by d on every side, or null where it is too narrow for that. */
