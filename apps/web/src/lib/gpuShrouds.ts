@@ -386,13 +386,13 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
         // Matt grey ends, and a dark see-through X over lit slashes in the middle.
         const at = photo(k, [686, 310, 1257, 522], 878, 1062);
         const E: Paint = { col: '#5a5c61', fin: 'coated' };
-        const G: Paint = { col: '#3b3836', fin: 'gloss' };
+        const G: Paint = { col: '#26272b', fin: 'gloss' };
         k.panel(at([688, 312], [818, 312], [878, 372], [866, 416], [878, 462], [786, 520], [688, 520]), E, { slope: (x) => -Math.max(0, 26 - x) * 0.05 });
         k.panel(at([1148, 312], [1187, 312], [1222, 350], [1255, 365], [1252, 518], [1122, 518], [1062, 470], [1074, 416], [1062, 366]), E, { slope: (x) => -Math.max(0, x - k.len + 26) * 0.05 });
         k.panel(at([826, 312], [1142, 312], [1060, 362], [1062, 416], [878, 416], [882, 368]), G, { down: 1 });
         k.panel(at([878, 420], [1062, 420], [1062, 474], [1114, 520], [794, 520], [882, 466]), G, { down: 1 });
-        for (const [x, y, d] of [[896, 318, 1], [1028, 318, -1], [896, 500, -1], [1028, 500, 1]] as const)
-          for (let i = 0; i < 2; i++) k.lamp(at([x + i * 13, y], [x + 6 + i * 13, y], [x + 6 + i * 13 + d * 12, y + 16], [x + i * 13 + d * 12, y + 16]));
+        // Three slashes shine through it over the last gap, and three more under the first.
+        for (const [x, y] of [[1030, 316], [880, 492]] as const) for (let i = 0; i < 3; i++) k.lamp(at([x + i * 15, y + 24], [x + 8 + i * 15, y + 24], [x + 22 + i * 15, y], [x + 14 + i * 15, y]));
         return;
       }
       k.gaps.forEach((m) => {
@@ -456,16 +456,23 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     corners: [{ cut: 6 }, { cut: 6 }, { cut: 6 }, { cut: 6 }],
     lip: { col: '#15161a', fin: 'gloss' },
     face(k) {
-      const S: Paint = { col: '#a9a9ab', fin: 'coated' };
-      const B: Paint = { col: '#42464e', fin: 'coated' };
+      const S: Paint = { col: '#8f9093', fin: 'coated' };
+      const B: Paint = { col: '#3d3f44', fin: 'coated' };
       const at = photo(k, [36, 20, 612, 238], 226, 420);
       // Eight-sided black surrounds, blue-grey ends and one long silver blade across the middle.
-      k.panel(at([184, 22], [500, 22], [446, 62], [422, 108], [432, 158], [396, 236], [105, 236], [176, 202], [224, 150], [224, 100], [206, 58]), S, { slope: (x) => -Math.abs(x - k.len * 0.45) * 0.006 });
-      k.panel(at([40, 22], [180, 22], [198, 50], [130, 30], [66, 58], [38, 96]), B);
-      k.panel(at([38, 148], [62, 194], [110, 222], [100, 236], [40, 236]), B);
-      k.panel(at([505, 22], [606, 22], [611, 74], [588, 62], [550, 36], [486, 38]), B);
-      k.panel(at([611, 150], [608, 236], [476, 236], [520, 224], [586, 190]), B);
-      k.panel(at([426, 160], [462, 206], [472, 236], [380, 236]), { col: '#24262b', fin: 'metal' });
+      k.panel(at([184, 22], [500, 22], [446, 62], [422, 108], [432, 158], [396, 236], [105, 236], [176, 202], [224, 150], [224, 100], [206, 58]), S, { down: 0.8 });
+      k.panel(at([40, 22], [180, 22], [198, 50], [130, 30], [66, 58], [38, 96]), B, { down: 0.8 });
+      k.panel(at([38, 148], [62, 194], [110, 222], [100, 236], [40, 236]), B, { down: 0.8 });
+      k.panel(at([505, 22], [606, 22], [611, 74], [588, 62], [550, 36], [486, 38]), B, { down: 0.8 });
+      k.panel(at([611, 150], [608, 236], [476, 236], [520, 224], [586, 190]), B, { down: 0.8 });
+      k.panel(at([426, 160], [462, 206], [472, 236], [380, 236]), { col: '#24262b', fin: 'metal' }, { down: 0.3 });
+      for (const x of k.xs) {
+        const R = (k.r + 5.6) / Math.cos(Math.PI / 8);
+        const eight = Array.from({ length: 8 }, (_, i): Pt => [x + Math.cos((i * Math.PI) / 4) * R, k.fy + Math.sin((i * Math.PI) / 4) * R]);
+        // Where two meet, each stops halfway.
+        const [lo, hi] = [Math.max(1.5, ...k.gaps.filter((m) => m < x)), Math.min(k.len - 1.5, ...k.gaps.filter((m) => m > x))];
+        k.panel(eight.map(([a, b]): Pt => [Math.min(hi, Math.max(lo, a)), Math.min(k.yt - 1, Math.max(k.yb + 1, b))]), { col: '#17181b', fin: 'gloss' });
+      }
       k.lamp(at([222, 74], [225, 74], [231, 126], [225, 178], [222, 178], [227, 126]));
       k.lamp(at([424, 74], [421, 74], [416, 126], [421, 178], [424, 178], [419, 126]));
       k.text('SUPRIM', ...flat(at([421, 224])), k.r * 0.55, '#d9dce0', { style: '400', stretch: 1.3 });
@@ -487,8 +494,17 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
       k.panel(at([726, 250], [870, 162], [1068, 168], [1070, 122], [1084, 172], [1066, 182], [828, 250]), C, { down: 0.8 });
       k.panel(at([1232, 26], [1260, 26], [1260, 92], [1224, 60]), GLOSS);
       for (let i = 0; i < 4; i++) k.panel(at([1194 + i * 5, 238 - i * 17], [1260, 176 + i * 19], [1260, 186 + i * 19], [1200 + i * 5, 246 - i * 17]), GLOSS, { down: 0.4 });
-      k.lamp(at([852, 26], [856, 26], [838, 48], [834, 48]));
-      k.lamp(at([724, 247], [866, 164], [866, 168], [732, 247]));
+      // One light runs up the carbon band under the first fan, the other out to the corner past the last.
+      const R = k.r + 5;
+      const x0 = k.xs[0]!;
+      const along = (t: number): Pt => [x0 + R * 0.5 + t * 0.866, k.fy - R * 0.866 + t * 0.5];
+      const from = (k.yb + 3.5 - (k.fy - R * 0.866)) * 2;
+      let to = from;
+      while (to < 60 && Math.hypot(along(to)[0] - k.xs[1]!, along(to)[1] - k.fy) > R) to++;
+      if (to - from > 8) k.lamp(ribbon([along(from), along(to)], 2.4));
+      const last = k.xs.at(-1)!;
+      const [c, d] = [Math.cos(0.72), Math.sin(0.72)];
+      k.lamp(ribbon([[last + c * R, k.fy + d * R], [k.len - 5, k.fy + ((k.len - 5 - last) * d) / c]], 2.6));
     },
   },
 
@@ -654,7 +670,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     lip: { col: '#1d1e21', fin: 'gloss' },
     face(k) {
       const P: Paint = { col: '#303236', fin: 'coated' };
-      const M: Paint = { col: '#26272a', fin: 'carbon' };
+      const M: Paint = { col: '#151619', fin: 'gloss' };
       const last = k.xs.at(-1)!;
       const h = k.yt - k.yb;
       // One raised ribbon weaves above the first fans and below the last, over finely patterned corners.
@@ -662,6 +678,11 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
       k.panel([[k.len * 0.2, k.yt - 2], [k.len - 5, k.yt - 2], [k.len - 2, k.yt - 5], [k.len - 2, k.yb + h * 0.5], [last, k.yt - h * 0.18], [k.len * 0.5, k.yt - h * 0.14], [k.len * 0.3, k.yt - h * 0.1]], P, { bevel: 1.2 });
       k.panel([[2, k.yt - 5], [5, k.yt - 2], [k.len * 0.19, k.yt - 2], [k.len * 0.27, k.yt - h * 0.2], [k.len * 0.2, k.yt - h * 0.4], [2, k.yb + h * 0.4]], M, { down: 0.8 });
       k.panel([[k.len * 0.64, k.yb + 2], [k.len - 5, k.yb + 2], [k.len - 2, k.yb + 5], [k.len - 2, k.yb + h * 0.46], [last, k.yb + h * 0.3], [k.len * 0.55, k.yb + h * 0.17]], M, { down: 0.8 });
+      // Fine rings spread through the glossy corners from the fan beside them.
+      for (let i = 0; i < 8; i++) {
+        k.pen(arcOf(k, k.xs[0]!, k.r + 10 + i * 2.4, Math.PI * 0.56, Math.PI * (0.86 - i * 0.008)), 0.5, '#4a4c51');
+        k.pen(arcOf(k, last, k.r + 10 + i * 2.4, -Math.PI * 0.42, -Math.PI * 0.14), 0.5, '#4a4c51');
+      }
       // Light crescents under the last fan and over the first.
       const crescent = (x: number, a0: number, a1: number) => {
         const q = arcOf(k, x, k.r + 5.5, a0, a1);

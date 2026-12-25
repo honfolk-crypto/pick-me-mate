@@ -92,8 +92,13 @@ The plates of the ASUS Dual RTX 5050, ASUS Prime RTX 5070 and PNY's two fan card
 ZOTAC's pictures confirm that the Twin Edge has the AMP's plate in dark grey. One is still a guess: PNY's single fan card
 uses the two fan card's plate, because no photo of its back was found.
 
-The top edges were drawn from photos taken at an angle, so the names and the open part over the fins are placed to within
-a few millimetres. A look missing from `gpuTops.ts` has a plain closed edge with a gap for the plugs. The bracket's air
+The Nitro+ RX 9070 is drawn with the clip-on cover it ships with, which hides the power plug.
+
+The top edges were drawn from photos taken at an angle (OC3D: Astral, Suprim, Nitro+ RX 9070 XT, AORUS Master RTX 5080,
+and MSI's stand at CES 2025; ThinkComputers: Gaming Trio RTX 5070 Ti), so the names and the open part over the fins are placed to within
+a few millimetres. A look missing from `gpuTops.ts` (Founders Edition, Intel, the older
+Nitro+, AORUS Elite) has a plain closed edge with a gap for the plugs. Where the AORUS Master's edge display sits along
+the band is a guess. The bracket's air
 holes come in three kinds (`ventsFor`): rounded bars, PNY's triangles and ASRock's slanted slots.
 
 ## Known limits
