@@ -258,7 +258,7 @@ export class PsuKit extends CaseKit {
   readonly F: ReturnType<typeof psuFrames>;
   readonly p: PsuMats;
   /** `cut`: how much is taken off the four long edges at 45 degrees, mm across each side; 0 where they are only folded. */
-  constructor(readonly len: number, readonly h: number, readonly w: number, private key: string, steel: THREE.Material, private r: PsuKitRegistry, readonly cut = 0) {
+  constructor(readonly len: number, readonly h: number, readonly w: number, readonly key: string, steel: THREE.Material, private r: PsuKitRegistry, readonly cut = 0) {
     super({ D: len, H: h, W: w, trayZ: 0, floor: 0, rx: 0 }, { shell: steel, glass: r.own(new THREE.MeshStandardMaterial({ color: '#dfe6ee', transparent: true, opacity: 0.16, roughness: 0.06, metalness: 0, depthWrite: false })) } as Partial<CaseMats> as CaseMats, { geo: (g) => r.geo(g), mat: (m) => r.own(m), tex: (t) => r.tex(t) });
     this.F = psuFrames(len, h, w);
     const bumps = grain();

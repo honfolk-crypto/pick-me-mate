@@ -62,11 +62,20 @@ const dragon = (x: number, y: number, w: number, ink: string): Draw => (g) =>
     g.fillStyle = ink;
     g.fill(new Path2D(DRAGON));
   });
+/** The MAG shield, traced from a photo of an A1000GL: an M folded into a six-sided frame. */
+const SHIELD: Pt[][] = [
+  [[215, 137], [718, 137], [833, 345], [568, 803], [463, 803], [722, 342], [660, 232], [270, 232], [70, 575], [-43, 575]],
+  [[360, 340], [465, 340], [205, 795], [268, 910], [757, 910], [703, 1003], [215, 1003], [97, 797]],
+  [[545, 340], [650, 340], [385, 803], [280, 803]],
+  [[875, 425], [960, 572], [827, 803], [656, 803]],
+];
 /** MSI's six-sided shield of three folded strokes. */
-const shield = (x: number, y: number, w: number, ink: string): Draw => (g) =>
+const shield = (x: number, y: number, w: number, ink: string, only?: number): Draw => (g) =>
   at(g, x, y, () => {
-    g.scale(w / 16, w / 16);
-    line(g, ink, 1.9, [[2, -6.4], [-4, -6.4], [-7.4, 0], [-5, 4.6]], [[-2, 6.4], [4, 6.4], [7.4, 0], [5, -4.6]], [[-4.2, 5.4], [0.6, -3.2]], [[-0.6, 3.2], [4.2, -5.4]]);
+    g.scale(w / 1003, w / 1003);
+    g.translate(-458, -570);
+    if (only) for (const l of SHIELD) line(g, ink, (only * 1003) / w, [...l, l[0]!]);
+    else area(g, ink, ...SHIELD);
   });
 /** Shapes traced from a photo, `from` being their box there, drawn in the rectangle `to`. */
 const traced = (from: Rect, to: Rect, ink: string, shapes: Pt[][]): Draw => (g) => {
@@ -456,7 +465,7 @@ const rme = (w: number): PsuSpec => ({
   ac: {
     fan: 'fan-up', socket: [112, 31, 144, 55], sw: [95, 32, 110, 53], oFirst: true,
     holes: (s) => Y_SMALL(s, inRects([6, 9, 146, 27], [6, 27, 84, 82])),
-    ink: all(uprightWord(`// RM${w}e`, 102, 60, 79, 2.8, WHITE, 1, '500'), (g) => at(g, 127, 68, corsair(18, WHITE))),
+    ink: all(uprightWord(`// RM${w}e`, 102, 60, 79, 2.8, WHITE, 1, '500'), (g) => at(g, 127.2, 68, corsair(17, WHITE), Math.PI)),
   },
   cables: { more: lip(19, 131, 4, false), screws: [[14.5, 52], [135.5, 52]],
     fan: 'fan-down',
@@ -552,7 +561,7 @@ const sf = (w: number): PsuSpec => {
     ac: {
       fan: 'fan-up', socket: [11, 18, 42, 42], sw: [12, 43, 33, 57],
       holes: (s) => hexes(4.6, 1.3)(s, inRects([48, 12, 119, 61], [6, 12, 119, 16])),
-      ink: all(uprightWord(`// SF${w}`, 37.5, 44, 59, 2.4, WHITE, 1, '500'), (g) => at(g, 46, 52, corsair(9, WHITE))),
+      ink: all(uprightWord(`// SF${w}`, 37.5, 44, 59, 2.4, WHITE, 1, '500'), (g) => at(g, 46, 52, corsair(9, WHITE), Math.PI)),
       more: lip(14, 111, 9, true, 64, [24, 100]),
     },
     cables: { screws: [[5, 5], [120, 5], [12.5, 41], [119, 41]],
@@ -803,7 +812,7 @@ const gfa3 = (w: number): PsuSpec => ({
     fan: 'fan-up',
     holes: (s) => TT_SLOTS(s, inRects([14, 11, 134, 26])),
     ink: (g) => {
-      block(g, '#0f1011', [0, 27, 140, 80]);
+      block(g, '#17181b', [0, 27, 140, 80]);
       ttMark(14, 38, 14, SILVER)(g);
       words(g, 'thermaltake', [25, 34, 58, 40.5], GREY, '400');
       words(g, 'TOUGHPOWER SERIES', [83, 34, 136, 38.5], SILVER, '400');
@@ -1102,8 +1111,13 @@ const bn = (w: number): PsuSpec => ({
       // Nothing shows through the wide band under the first line.
       area(g, '#0c0d0e', [[0, 59], [86, 59], [97, 76], [0, 76]]);
       line(g, WHITE, 0.75, [[58, 2], [101, 67.5], [140, 67.5]], [[62, 2], [88, 41], [140, 41]], [[0, 59], [86, 59], [97, 76]], [[0, 64], [23, 64]], [[54, 64], [84, 64], [92, 76]]);
-      // MSI's shield, its outline only.
-      line(g, '#74777c', 0.5, [[90, 35], [94.5, 35], [104.5, 19], [122, 19], [127, 27.5], [119, 41]], [[90, 35], [102, 15], [124, 15], [131, 26], [122, 41]], [[101, 41], [110.5, 24.5], [114, 24.5], [104.5, 41]], [[110, 41], [118.5, 26], [122, 28], [115, 41]]);
+      // MSI's shield, its outline only, cut off by the line below it.
+      g.save();
+      g.beginPath();
+      g.rect(80, 0, 60, 41);
+      g.clip();
+      shield(112.5, 34, 46, '#8a8d92', 0.4)(g);
+      g.restore();
       // The line cuts the dragon's tail off.
       g.save();
       g.beginPath();
