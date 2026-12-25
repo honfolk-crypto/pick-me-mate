@@ -941,11 +941,7 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
       p.line('rgba(255,255,255,0.16)', 3, ...both([[80, 288], [150, 322]], W), ...both([[160, 456], [280, 458], [292, 498], [978, 498]], W));
       for (const q of [[[92, 135], [142, 115], [158, 148], [248, 200], [250, 225], [100, 178]], [[106, 202], [252, 248], [254, 275], [118, 236]], [[122, 245], [254, 278], [266, 380], [205, 340], [192, 298], [130, 270]], [[204, 345], [268, 384], [270, 428], [230, 428]]] as Pt[][]) p.poly('#c3ccd2', ...both(q, W));
       p.group(978, () => {
-        p.word('Le', 918, 311, 76, '#dfe3e6', { weight: 700 });
-        p.word('ar', 1061, 311, 74, '#dfe3e6', { weight: 700 });
-        p.line('#dfe3e6', 12, [[969, 336], [1003, 297]], [[969, 298], [1003, 335]]);
-        p.dots('#dfe3e6', 8.5, [[1005, 294], [967, 338]]);
-        p.dots('#111215', 3, [[977, 308], [995, 326]]);
+        lexar(p, 861, 279, 234, '#dfe3e6', '#111215');
       });
       p.group(406, () => {
         p.poly('#b9c1c7', [[314, 436], [509, 436], [499, 486], [304, 486]]);
@@ -1108,6 +1104,21 @@ function vengeance(p: Pen, x: number, y: number, w: number, ink: string) {
   p.group(x, () => {
     p.tech('VeNGEaNCe', x, y, w, ink, { h: w * 0.115, weight: 0.13, gap: 0.24, accent: '#d9d02c' });
   });
+}
+/** Lexar, its x a stroke crossed by dots that grow upwards; `x`, `y` its top left corner. Traced from a photo of the stick. */
+function lexar(p: Pen, x: number, y: number, w: number, ink: string, under: string) {
+  const k = w / 882;
+  const at = (a: number, b: number): Pt => [x + (a - 108) * k, y + (b - 147) * k];
+  const arc = (cx: number, cy: number, rx: number, ry: number, from: number, to: number): Pt[] =>
+    Array.from({ length: 25 }, (_, i) => { const q = ((from + ((to - from) * i) / 24) * Math.PI) / 180; return at(cx + rx * Math.cos(q), cy + ry * Math.sin(q)); });
+  p.poly(ink, [at(112, 147), at(160, 147), at(160, 340), at(234, 340), at(234, 390), at(110, 390)]);
+  p.line(ink, 46 * k, [at(425, 297), at(272, 297)], arc(336, 300, 72, 68, 0, -322));
+  p.poly(ink, [at(427, 211), at(496, 211), at(654, 388), at(582, 388)]);
+  p.line(ink, 48 * k, arc(742, 299, 73, 67, 0, 360));
+  p.poly(ink, [at(790, 211), at(836, 211), at(840, 388), at(793, 388)], [at(868, 211), at(914, 211), at(920, 388), at(873, 388)]);
+  p.line(ink, 46 * k, arc(957, 296, 60, 66, 200, 285));
+  for (const [cx, cy, r] of [[623, 208, 30], [579, 253, 27], [501, 340, 19], [473, 371, 16]] as [number, number, number][]) p.dots(ink, r * k, [at(cx, cy)]);
+  p.dots(under, 14 * k, [at(538, 297)]);
 }
 /** crucial, its long bar standing in for the dot of the i, over its small "by Micron". */
 function crucial(p: Pen, x: number, y: number, w: number, ink: string) {
