@@ -587,7 +587,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     for (const q of back.raised) pile.add(paint({ ...q.paint, col: tone(q.paint.col) }), solid({ outer: q.p, holes: [] }, -0.4, 0.6, { bevel: 0.2 }));
     // Screws at the corners too, where the plate has room for them.
     const solidAt = (x: number, y: number) => [...slots, ...back.raised.map((q) => q.p)].every((p) => [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3]].every(([a, b]) => !inside(p, x + a!, y + b!)) ) && (!back.fan || Math.hypot(x - back.fan.x, y - back.fan.y) > back.fan.r + 4) && [[4, 4], [-4, 4], [4, -4], [-4, -4]].every(([a, b]) => inside(outer, x + a!, y + b!));
-    if (!c.fe) for (const x of [7, len * 0.32, len - 7]) for (const y of [yb + 7, yt - 7]) if (solidAt(x, y) && !back.screws.some((q) => Math.hypot(q.x - x, q.y - y) < 14)) back.screws.push({ x, y, z: 0 });
+    if (!c.fe) for (const x of [7, len * 0.32, len - 7]) for (const y of [yb + 7, yt - 7]) if (solidAt(x, y) && !back.words.some(([wx, wy, hx, hy]) => Math.abs(x - wx) < hx && Math.abs(y - yb - wy) < hy) && !back.screws.some((q) => Math.hypot(q.x - x, q.y - y) < 14)) back.screws.push({ x, y, z: 0 });
     const blackened = reg.mat({ color: '#66696f', metalness: 0.85, roughness: 0.35 });
     for (const q of back.screws) {
       if (q.washer) pile.add(paint({ col: q.washer, fin: 'metal' }), turned([[2, 0.3], [2, -0.1], [3.9, -0.1], [4.1, 0.3]], 28).translate(q.x, q.y, q.z));
@@ -875,6 +875,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const windows: Pt[][] = [];
     const slots: Pt[][] = [];
     const screws: { x: number; y: number; z: number; washer?: string }[] = [];
+    /** Where words are printed: middle and half size. */
+    const printed: [number, number, number, number][] = [];
     const springs: Spring[] = [];
     const raised: { p: Pt[]; paint: Paint }[] = [];
     const prints: ((g: CanvasRenderingContext2D) => void)[] = [];
@@ -926,6 +928,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
         const [px, py] = on([x, y]);
         // Upright words keep to the height scale, so they still fill a short card's edge.
         const size = w * (Math.abs(o?.rot ?? 0) === 90 ? ky : k);
+        const [long, deep] = [size / 2 + 3, size / Math.max(3, t.length) + 3];
+        printed.push(Math.abs(o?.rot ?? 0) === 90 ? [px, py, deep, long] : [px, py, long, deep]);
         to.push((g) => words(g, t, px, py, size, shade(col), o));
       },
       mark: (d: Draw, x, y, size, col) => {
@@ -945,7 +949,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     // A gap in the edge where the power plug sits, unless the plate covers it.
     const notch: [number, number, number] | null = B.closed || c.fe || L.plug.hidden || h < 90 ? null : [plugX - plugW / 2 - 4, plugX + plugW / 2 + 4, 13];
     const clear = (p: Pt[]) => !notch || p.every(([x, y]) => x < notch[0] - 1 || x > notch[1] + 1 || y < yt - notch[2] - 1.5);
-    return { windows, slots: slots.filter(clear), screws: screws.filter((q) => clear([[q.x - 3, q.y + 3], [q.x + 3, q.y + 3]])), springs, raised, prints, over, notch, fan: fan as { x: number; y: number; r: number } | null };
+    return { windows, slots: slots.filter(clear), screws: screws.filter((q) => clear([[q.x - 3, q.y + 3], [q.x + 3, q.y + 3]])), springs, raised, prints, over, notch, words: printed, fan: fan as { x: number; y: number; r: number } | null };
   }
 
   /** One of the two big openings of a Founders Edition, its inner corners cut away towards the middle. */

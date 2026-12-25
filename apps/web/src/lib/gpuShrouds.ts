@@ -263,18 +263,18 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   fe: { body: { col: '#5a534c', fin: 'metal' }, corners: rounded(13), face: () => {} },
 
   'asus-tuf': {
-    body: { col: '#2b2c2f' },
+    body: { col: '#373635' },
     outline: (l, b, t) => {
       // Small steps where the corner pieces meet the long sides.
       const n = l * 0.24;
       return [[7, b], [n, b], [n + 3, b + 2], [l - n - 3, b + 2], [l - n, b], [l - 7, b], [l, b + 7], [l, t - 7], [l - 7, t], [l - n, t], [l - n - 3, t - 2], [n + 3, t - 2], [n, t], [7, t], [0, t - 7], [0, b + 7]];
     },
-    lip: { col: '#424346' },
+    lip: { col: '#33322f' },
     face(k) {
       const at = photo(k, [33, 2, 1598, 598], 563, 1070);
       const mm = k.len / 1565;
-      const M: Paint = { col: '#5b5d63', fin: 'brushed' };
-      const A: Paint = { col: '#9aa4ae', fin: 'brushed' };
+      const M: Paint = { col: '#494846', fin: 'coated' };
+      const A: Paint = { col: '#c4c0b7', fin: 'coated' };
       // Two long brushed plates with aluminium ends, a dark band behind the fans between them.
       for (const f of [1, -1]) {
         const m = (...p: Pt[]) => at(...(f > 0 ? p : p.map(([x, y]): Pt => [x, 600 - y])));
@@ -283,9 +283,9 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
         k.panel(m([1400, 8], [1556, 8], [1594, 48], [1594, 168], [1588, 180], [1400, 180]), A, { bevel: 1.4 });
         for (const x of [108, 1524]) k.screw(...flat(m([x, 80])));
       }
-      k.text('TUF GAMING', ...flat(at([1068, 72])), 184 * mm, '#a7abb0', { style: '900', stretch: 0.85 });
-      if (k.gaps.length > 1) k.text('GET TUF \u00b7 GAME TOUGH', ...flat(at([560, 505])), 130 * mm, '#a7abb0', { style: '900', stretch: 0.8 });
-      for (let i = 0; i < 7; i++) k.panel(at([500 + i * 18, 531], [510 + i * 18, 531], [521 + i * 18, 514], [511 + i * 18, 514]), { col: '#a7abb0' });
+      k.text('TUF GAMING', ...flat(at([1068, 72])), 184 * mm, '#dcdcd8', { style: '900', stretch: 0.85 });
+      if (k.gaps.length > 1) k.text('GET TUF \u00b7 GAME TOUGH', ...flat(at([560, 505])), 130 * mm, '#dcdcd8', { style: '900', stretch: 0.8 });
+      for (let i = 0; i < 7; i++) k.panel(at([500 + i * 18, 531], [510 + i * 18, 531], [521 + i * 18, 514], [511 + i * 18, 514]), { col: '#dcdcd8' });
       for (let i = 0; i < 5; i++) k.panel(at([1436 + i * 17, 28], [1445 + i * 17, 28], [1445 + i * 17, 17], [1436 + i * 17, 17]), { col: '#d8cf3a' });
     },
   },
@@ -411,7 +411,6 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     corners: [{ cut: 5 }, { cut: 14 }, { cut: 8 }, { cut: 5 }],
     lip: { col: '#1a1b1f', fin: 'gloss' },
     face(k) {
-      const a: Paint = { col: '#5a5e66', fin: 'metal' };
       if (k.gaps.length > 1) {
         // Matt grey ends, and a dark see-through X over lit slashes in the middle.
         const at = photo(k, [56, 262, 1412, 762], 506, 939);
@@ -438,15 +437,24 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
         }
         return;
       }
-      k.gaps.forEach((m) => {
-        gapFold(k, m, true, a, SLATE, 0.95);
-        gapFold(k, m, false, SLATE, a, 0.95);
-      });
-      corner(k, false, true, 30, 24, 5, a, { slope: (x) => -(30 - x) * 0.06 });
-      corner(k, false, false, 30, 24, 5, SLATE, { slope: (x) => -(30 - x) * 0.06 });
-      corner(k, true, true, 34, 30, 9, a, { slope: (x) => -(x - k.len + 34) * 0.06 });
-      corner(k, true, false, 40, 30, 15, SLATE, { slope: (x) => -(x - k.len + 34) * 0.06 });
-      msiSlashes(k, true);
+      // Two fans: the same plates, meeting over one black ribbed middle.
+      const at = photo(k, [60, 275, 1160, 815], 640);
+      const E: Paint = { col: '#4b4d50', fin: 'coated' };
+      const G: Paint = { col: '#2b2826', fin: 'gloss' };
+      const lean = (x: number) => -Math.max(0, 24 - x, x - k.len + 24) * 0.05;
+      k.panel(at([64, 279], [136, 279], [262, 322], [262, 440], [150, 452], [80, 460], [64, 446]), E, { slope: lean });
+      k.panel(at([64, 628], [80, 612], [165, 615], [262, 640], [262, 732], [470, 772], [392, 800], [64, 786]), E, { slope: lean });
+      k.panel(at([882, 279], [1156, 279], [1156, 450], [1122, 430], [980, 430], [980, 330], [796, 320]), E, { slope: lean });
+      k.panel(at([1132, 650], [1156, 656], [1156, 811], [1124, 811], [880, 768], [880, 700], [1060, 660]), E, { slope: lean });
+      k.panel(at([152, 279], [866, 279], [780, 316], [690, 352], [560, 352], [480, 318], [330, 306], [268, 318]), G, { down: -0.6 });
+      k.panel(at([410, 808], [486, 774], [560, 742], [700, 700], [790, 742], [880, 776], [1106, 808]), G, { down: -0.6 });
+      k.panel(at([480, 330], [560, 358], [690, 358], [796, 326], [796, 736], [700, 694], [560, 736], [480, 766]), { col: '#1c1d1f', fin: 'coated' }, { down: 0.6 });
+      const m = k.gaps[0]!;
+      for (let i = -5; i < 6; i++) k.line([[m - 7, k.fy + i * 3.4 - 3], [m + 7, k.fy + i * 3.4 + 3]], 0.5, { col: '#35363a' });
+      for (const [x, y, t] of [[502, 336, 284], [582, 800, 712]] as const) for (let i = 0; i < 3; i++) {
+        const q = x + i * 62;
+        k.lamp(at([q, y], [q + 24, y], [q + 74, t], [q + 50, t]));
+      }
     },
   },
 

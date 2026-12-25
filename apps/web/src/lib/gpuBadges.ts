@@ -351,6 +351,8 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
 export const badgeFor = (look: GpuLookId | null, i: number, fans = 0): Badge | null => {
   // PNY's three fan cards have grey centres where the two fan ones are black.
   if (look === 'pny' && fans > 2) return { draw: pnyMark, ink: '#ffffff', disc: '#5a5d62' };
+  // The white middle dragon is on MSI's three fan cards only.
+  if (look === 'msi-gaming' && fans < 3) i = 0;
   const list = look && BADGES[look];
   return list ? list[i % list.length]! : null;
 };

@@ -140,26 +140,34 @@ const amd = (b: BackPen, x: number, y: number, w: number, col: string) => {
 /** The four screws of a plain cooler mount. */
 const four = (x0: number, y0: number, x1: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x0, y1], [x1, y1]];
 
+/** Fine slanted brushing over a black plate that ends at (x1, y1); each stroke runs `dx` along and `dy` down. */
+function brushing(b: BackPen, x1: number, y1: number, dx: number, dy: number, x0 = 0, y0 = 0) {
+  for (let i = 0; i < 46; i++) {
+    const [x, y] = [x0 + 15 + ((i * 397) % (x1 - x0 - dx)), y0 + 10 + ((i * 211) % (y1 - y0 - 20))];
+    b.line(i % 3 ? '#292a2e' : '#25262a', 2, [x, y], [x + dx, y - dy]);
+  }
+}
+
 /** MSI Gaming: the dragon over a cut-out crossed by two slanted bars. */
 function msiGaming(b: BackPen) {
   if (b.fans < 3) {
-    b.from(43, 577, 622, 869);
-    b.poly('#3b3c42', [43, 600], [560, 869], [43, 869]);
-    b.screws(four(168, 626, 281, 739));
-    b.text(b.family, 175, 823, 217, W, { style: '700' });
-    b.window([406, 628], [425, 610], [560, 610], [592, 618], [440, 700], [406, 700]);
-    b.window([406, 716], [440, 716], [590, 640], [590, 740], [478, 806], [406, 768]);
-    b.window([505, 820], [590, 762], [590, 820]);
+    b.from(0, 0, 1138, 540);
+    brushing(b, 1138, 540, 280, 160);
+    const q = (...p: Pt[]) => p.map(([x, y]): Pt => [1138 - x, 1525 - y]);
+    b.text(b.family, 356, 39, 425, W, { style: '700' });
+    b.poly('#c9cbce', ...q([502, 1382], [725, 1382], [725, 1418], [502, 1418]));
+    for (let i = 0; i < 40; i++) b.line('#16171a', 1 + (i % 3), ...q([516 + i * 5, 1394], [516 + i * 5, 1407]));
+    b.screws(q([484, 1198]), '#c9cbce');
+    b.window(...q([106, 1050], [280, 1050], [340, 1076], [70, 1172], [70, 1090]));
+    b.window(...q([70, 1198], [200, 1152], [420, 1068], [455, 1090], [455, 1172], [200, 1300], [70, 1276]));
+    b.window(...q([70, 1308], [176, 1326], [96, 1440], [70, 1440]));
+    b.window(...q([455, 1218], [455, 1420], [392, 1470], [140, 1470]));
     b.over();
-    b.mark(dragonMark, 482, 760, 172, W);
+    b.mark(dragonFoil, 1138 - 290, 1525 - 1195, 340, W);
     return;
   }
   b.from(45, 915, 1378, 1410);
-  // Fine slanted brushing over the whole plate.
-  for (let i = 0; i < 46; i++) {
-    const [x, y] = [60 + ((i * 397) % 1000), 925 + ((i * 211) % 470)];
-    b.line(i % 3 ? '#292a2e' : '#25262a', 2, [x, y], [x + 330, y - 190]);
-  }
+  brushing(b, 1378, 1410, 330, 190, 45, 915);
   const q = (...p: Pt[]) => p.map(([x, y]): Pt => [1423 - x, 2325 - y]);
   b.text(b.family, 320, 1338, 358, W, { style: '700' });
   b.text('GAMING', 646, 1323, 38, W, { rot: 90, style: '700' });
@@ -305,6 +313,76 @@ function xfxLong(b: BackPen, ends: boolean) {
 const asusMark = icon(ASUS, 2);
 
 
+const TUF_INK = '#1f1e1e';
+/** The TUF mark cut through the plate, `w` wide. */
+function tufSlots(b: BackPen, x: number, y: number, w: number) {
+  const m = (...q: Pt[]) => b.slot(...q.map(([u, v]): Pt => [x + ((u - 443) * w) / 107, y + ((v - 344) * w) / 107]));
+  m([390, 302], [411, 309], [411, 361], [390, 354]);
+  m([416, 311], [441, 321], [441, 391], [416, 379]);
+  m([447, 321], [470, 311], [470, 379], [447, 391]);
+  m([475, 307], [497, 299], [497, 319], [475, 328]);
+  m([475, 334], [496, 326], [496, 347], [475, 357]);
+}
+/** TUF RX 9070: long grooves round AMD RADEON, the chip's bracket and TUF GAMING, the cooler behind four openings. */
+function tufRadeon(b: BackPen) {
+  b.from(42, 400, 1075, 795);
+  for (const [x0, x1, y] of [[108, 735, 420], [108, 735, 467], [240, 735, 514], [240, 735, 561], [108, 735, 608], [108, 735, 655], [108, 735, 703], [108, 465, 752]] as const) {
+    b.poly('#403e3c', [x0, y], [x1, y], [x1 - 8, y + 13], [x0 + 8, y + 13]);
+    b.poly('#77757a', [x0 + 8, y + 13], [x1 - 8, y + 13], [x1, y + 22], [x0, y + 22]);
+  }
+  for (const q of hatch([[60, 420], [92, 420], [92, 602], [60, 602]], 135, 17, 18)) b.poly('#3c3a38', ...q);
+  amd(b, 172, 550, 122, W);
+  b.text('TUF', 548, 512, 160, TUF_INK, { style: '900', stretch: 0.95 });
+  b.text('GAMING', 550, 586, 152, TUF_INK, { style: '900', stretch: 0.8 });
+  for (const q of hatch([[484, 615], [565, 615], [558, 630], [477, 630]], 122, 9, 5)) b.poly(TUF_INK, ...q);
+  b.spring(250, 437, 450, 638, '#1c1c1d');
+  b.window([790, 463], [990, 463], [990, 482], [930, 532], [850, 532], [790, 482]);
+  b.window([760, 500], [775, 500], [838, 560], [838, 625], [775, 690], [760, 690]);
+  b.window([1018, 500], [1003, 500], [940, 560], [940, 625], [1003, 690], [1018, 690]);
+  b.window([790, 720], [990, 720], [990, 702], [930, 655], [850, 655], [790, 702]);
+  tufSlots(b, 889, 590, 92);
+  b.line('#77757a', 3, [1033, 460], [1042, 451], [1051, 460], [1051, 712], [1042, 720], [1033, 712], [1033, 460]);
+  b.screws([[685, 460], [685, 641]], '#1c1c1d');
+  b.screws([[164, 420], [522, 418], [732, 616], [598, 616], [500, 715], [485, 779]]);
+}
+/** TUF RX 9060 XT: a flat plate, TUF GAMING large beside three slanted openings. */
+function tufFlat(b: BackPen) {
+  b.from(0, 0, 1024, 380);
+  const q = (...p: Pt[]) => p.map(([x, y]): Pt => [1028 - x, 1702 - y]);
+  for (const y of [1418, 1432, 1446]) b.line('#383634', 2.2, ...q([262, y], [1012, y]));
+  b.poly('#555351', ...q([372, 1405], [568, 1405], [568, 1456], [372, 1456]));
+  b.text('GAMING', 1028 - 470, 1702 - 1432, 190, TUF_INK, { style: '900', stretch: 0.8 });
+  b.text('TUF', 1028 - 478, 1702 - 1562, 206, TUF_INK, { style: '900', stretch: 0.95 });
+  for (const h of hatch(q([452, 1467], [564, 1467], [556, 1486], [444, 1486]), 122, 11, 6)) b.poly(TUF_INK, ...h);
+  b.mark(tuf, 1028 - 397, 1702 - 1477, 36, TUF_INK);
+  amd(b, 1028 - 892, 1702 - 1558, 130, W);
+  for (const h of hatch(q([978, 1467], [1012, 1467], [1012, 1660], [978, 1660]), 135, 17, 18)) b.poly('#33312f', ...h);
+  b.poly('#0d0d0e', ...q([648, 1402], [775, 1402], [775, 1433], [648, 1433]));
+  for (let i = 0; i < 26; i++) b.line('#c9cacc', 0.8 + (i % 3) * 0.6, ...q([682 + i * 3.3, 1420], [682 + i * 3.3, 1429]));
+  b.text('HDMI', 1028 - 667, 1702 - 1411, 34, '#d9dadc', { style: '800' });
+  b.poly('#d8d9db', ...q([713, 1365], [768, 1365], [768, 1395], [713, 1395]));
+  b.window(...q([190, 1363], [257, 1363], [257, 1435]));
+  b.window(...q([72, 1363], [140, 1363], [257, 1490], [257, 1582], [52, 1395], [52, 1380]));
+  b.window(...q([52, 1450], [90, 1470], [257, 1628], [257, 1665], [190, 1665], [52, 1530]));
+  b.window(...q([52, 1580], [140, 1665], [52, 1665]));
+  b.window(...q([882, 1350], [915, 1350], [922, 1357], [922, 1386], [915, 1393], [882, 1393], [875, 1386], [875, 1357]));
+  b.screws(q([635, 1498], [787, 1498], [787, 1650]), '#8f6040');
+  b.screws(q([635, 1650]), '#e4e5e7');
+  b.screws(q([350, 1424], [350, 1615], [535, 1338], [513, 1680]), '#1c1c1d');
+}
+/** The top edge's slashes beside the bracket, a dotted line running on from them over a thin one. */
+const tufTicks: Draw = (g, ink) => {
+  g.fillStyle = ink;
+  for (let i = 0; i < 4; i++) {
+    const x = -1 + i * 0.2;
+    g.beginPath();
+    for (const [a, c] of [[0, 0.09], [0.11, 0.09], [0.24, -0.11], [0.13, -0.11]] as const) g.lineTo(x + a, c);
+    g.fill();
+  }
+  for (let i = 0; i < 16; i++) g.fillRect(-0.12 + i * 0.07, 0.03, 0.03, 0.03);
+  g.fillRect(-1, 0.13, 2, 0.018);
+};
+
 /** No backplate at all: the black board with its printing, small parts, ringed holes and labels. */
 function bareBoard(b: BackPen) {
   const X = (x: number) => 960 - x;
@@ -412,16 +490,17 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'asus-tuf': {
-    col: '#67686b',
+    col: '#555351',
     fin: 'coated',
     box: [57, 157, 866, 466],
     draw(b) {
+      if (b.family === 'RADEON') return b.chip.startsWith('9060') ? tufFlat(b) : tufRadeon(b);
       // Eight long grooves pressed into the plate: dark above, catching the light below.
       for (let i = 0; i < 8; i++) {
         const y = 171 + i * 35.6;
-        b.poly('#3c3d40', [97, y], [567, y], [561, y + 9], [103, y + 9]);
-        b.poly('#4c4d51', [103, y + 9], [561, y + 9], [561, y + 14], [103, y + 14]);
-        b.poly('#9a9ca1', [103, y + 14], [561, y + 14], [567, y + 19], [97, y + 19]);
+        b.poly('#403e3c', [97, y], [567, y], [561, y + 9], [103, y + 9]);
+        b.poly('#4a4745', [103, y + 9], [561, y + 9], [561, y + 14], [103, y + 14]);
+        b.poly('#77757a', [103, y + 14], [561, y + 14], [567, y + 19], [97, y + 19]);
       }
       b.text(b.family, 77, 291, 226, W, { rot: -90, style: '700' });
       b.text('TUF', 170, 292, 116, '#1f2022', { style: '900', stretch: 0.95 });
@@ -1118,12 +1197,21 @@ const NITRO_BAR: EdgePrint[] = [{ s: 'RADEON', x: 0.1, w: 0.1, v: 0.24, tall: 0.
 
 export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   fe: [fam(0.84, 0.22, { lit: 1, v: 0.5, tall: 0.4 })],
-  'asus-tuf': [{ d: dashes(5, 0.22), x: 0.085, w: 0.075, ink: '#a7abb0' }, fam(0.42, 0.31, { ink: '#c3c6ca' }), { d: dashes(5, 0.3), x: 0.665, w: 0.13, ink: '#c3c6ca' }, { d: tufLamp, x: 0.905, w: 0.1, lit: 1 }],
+  'asus-tuf': [{ d: tufTicks, x: 0.13, w: 0.185, v: 0.28, tall: 0.7, ink: '#d8d9d8' }, fam(0.5, 0.33, { v: 0.2, tall: 0.3, ink: '#d3d3d0' }), { d: tufLamp, x: 0.875, w: 0.12, v: 0.4, tall: 0.62, lit: 1 }],
   'asus-prime': [fam(0.255, 0.35, { wrap: 1 }), { s: 'PRIME', x: 0.71, w: 0.46, style: '900', stretch: 2, ink: '#3f4146', wrap: 1, patch: '#101113' }, { s: 'ASUS', x: 0.79, w: 0.115, v: 0.84, style: IT, stretch: 1.4 }],
   'asus-dual': [fam(0.24, 0.36), { s: 'ASUS', x: 0.56, w: 0.17, style: IT, stretch: 1.4 }],
   'asus-dual-silver': [fam(0.22, 0.36), { s: 'ASUS', x: 0.56, w: 0.17, style: IT, stretch: 1.4 }],
   'rog-astral': [{ d: icon(ROG, 2), x: 0.065, w: 0.06, v: 0.17 }, fam(0.24, 0.27, { v: 0.17 }), { s: 'REPUBLIC OF GAMERS', x: 0.77, w: 0.3, v: 0.29, style: B7, stretch: 1.3, ink: '#2b2d31' }],
-  'msi-gaming': [{ d: dragonMark, x: 0.295, w: 0.06, v: 0.17, lit: 1 }, { s: 'msi', x: 0.405, w: 0.13, v: 0.17, style: IT, stretch: 1.2, lit: 1 }, { d: dashes(3, 0.8), x: 0.68, w: 0.08, v: 0.17, lit: 1 }, fam(0.765, 0.29, { v: 0.84 })],
+  'msi-gaming': [
+    { d: dragonMark, x: 0.31, w: 0.07, v: 0.17, lit: 1, fans: 3 },
+    { s: 'msi', x: 0.43, w: 0.13, v: 0.17, style: IT, stretch: 1.2, lit: 1, fans: 3 },
+    { d: dashes(3, 0.8), x: 0.68, w: 0.08, v: 0.17, lit: 1, fans: 3 },
+    fam(0.765, 0.29, { v: 0.84, fans: 3 }),
+    { d: dragonMark, x: 0.16, w: 0.072, v: 0.19, lit: 1, fans: 2 },
+    { s: 'msi', x: 0.31, w: 0.17, v: 0.19, style: IT, stretch: 1.2, lit: 1, fans: 2 },
+    { d: dashes(3, 0.8), x: 0.48, w: 0.12, v: 0.19, lit: 1, fans: 2 },
+    fam(0.745, 0.37, { v: 0.87, tall: 0.2, fans: 2 }),
+  ],
   'msi-ventus': [
     fam(0.23, 0.31, { fans: 3, v: 0.83, tall: 0.22 }),
     { s: 'msi', x: 0.77, w: 0.13, v: 0.83, tall: 0.24, style: IT, stretch: 1.3, fans: 3 },

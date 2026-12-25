@@ -134,7 +134,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#25272c',
     lights: [],
     open: false,
-    plug: { at: 0.5 },
+    plug: { at: 0.5, two: 0.46 },
   },
   // Ventus: silver front over a black body, no lights.
   'msi-ventus': {
@@ -429,7 +429,7 @@ export function gpuLookFor(g: CardRef | null | undefined): GpuLookId | null {
 
 /**
  * The power plugs on the card's top edge. Cards checked in reviews say so in their look (Pulse: two 8-pin; Steel
- * Legend: two 8-pin; GAMING OC and AORUS Elite RX 9070 XT: three 8-pin); the rest follow the usual rule for their chip and power.
+ * Legend: two 8-pin; GAMING OC, AORUS Elite and TUF RX 9070 XT: three 8-pin); the rest follow the usual rule for their chip and power.
  */
 export function powerPlugs(g: Part<GpuSpecs>, look: GpuLookId | null): PowerPlugs {
   const chip = g.specs.chip ?? g.name;
@@ -438,6 +438,6 @@ export function powerPlugs(g: Part<GpuSpecs>, look: GpuLookId | null): PowerPlug
   if (/GeForce/i.test(chip)) return w >= 240 ? '16pin' : '1x8';
   if (/Arc/i.test(chip)) return '1x8';
   if (look === 'sapphire-pulse' || look === 'sapphire-pulse-7' || look === 'sapphire-pure' || look === 'asrock-steel-legend') return w <= 160 ? '1x8' : '2x8';
-  if ((look === 'gb-gaming' || look === 'aorus-elite') && w >= 300) return '3x8';
+  if ((look === 'gb-gaming' || look === 'aorus-elite' || look === 'asus-tuf') && w >= 300) return '3x8';
   return w <= 160 ? '1x8' : w < 320 ? '2x8' : '3x8';
 }
