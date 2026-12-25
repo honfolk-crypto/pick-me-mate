@@ -1500,6 +1500,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'ch270-digital': CH270_TRAY,
   'ch360-digital': CH360_TRAY,
   cg580: CG580_TRAY,
+  'cg580-plain': CG580_TRAY,
   'cg580-mesh': CG580_MESH_TRAY,
   ch160: CH160_TRAY,
   'ch160-mesh': CH160_TRAY,

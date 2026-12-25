@@ -137,7 +137,7 @@ import { PROART_PA602, PROART_PA602_WOOD } from './casePa602';
 import { ANTEC_FLUX } from './caseFlux';
 import { DEEPCOOL_CH360_DIGITAL } from './caseCh360';
 import { DEEPCOOL_CG530 } from './caseCg530';
-import { DEEPCOOL_CG580, DEEPCOOL_CG580_MESH } from './caseCg580';
+import { DEEPCOOL_CG580, DEEPCOOL_CG580_MESH, DEEPCOOL_CG580_PLAIN } from './caseCg580';
 import { DEEPCOOL_CH160, DEEPCOOL_CH160_MESH, DEEPCOOL_CH160_PLUS } from './caseCh160';
 import { CORSAIR_7000D } from './case7000d';
 import { CORSAIR_9000D } from './case9000d';
@@ -611,6 +611,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'ch270-digital': DEEPCOOL_CH270_DIGITAL,
   'ch360-digital': DEEPCOOL_CH360_DIGITAL,
   cg580: DEEPCOOL_CG580,
+  'cg580-plain': DEEPCOOL_CG580_PLAIN,
   'cg580-mesh': DEEPCOOL_CG580_MESH,
   ch160: DEEPCOOL_CH160,
   'ch160-mesh': DEEPCOOL_CH160_MESH,

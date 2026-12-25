@@ -140975,5 +140975,833 @@
     "ref": "maker's straight-on pictures of every side"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-cg580-4f",
+  "name": "CG580 4F Black",
+  "brand": "DeepCool",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "R-CG580-BKADA4-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CG580-4F-Panoramic-Tempered-Glass-Panels-Single-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19761.shtml",
+  "specs": {
+   "D": 437,
+   "W": 235,
+   "H": 501,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 176,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.2,
+    "y": 66.4
+   },
+   "slotsIn": 10.9,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 297,
+     "y": 78.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 49,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 147.2,
+     "cz140": 137.2
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 9,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       67.7
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 157.9
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 29,
+     "y": 353,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 150
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 302,
+     "y": 450,
+     "w": 121,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 117
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 7,
+   "tz": 35,
+   "ft": 23,
+   "sh": 379,
+   "sx": 291.4,
+   "inc": "4 × 120 mm ARGB PWM (three at the side, with reversed blades, and one at the rear)",
+   "notes": [
+    "Takes rear-connector ATX and mATX motherboards.",
+    "The place on the floor takes a fan or a 3.5 inch drive.",
+    "The slot block turns for a card standing upright on a riser cable (sold separately)."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CG580-4F-Panoramic-Tempered-Glass-Panels-Single-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19761.shtml"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot block turns"
+    }
+   ],
+   "look": {
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures",
+    "col": [
+     [
+      "Black",
+      "#1c1d20"
+     ]
+    ]
+   },
+   "rs": [
+    "side"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-cg580",
+  "name": "CG580 Black",
+  "brand": "DeepCool",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "R-CG580-BKNDA0-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CG580-Panoramic-ATX-Case/2024/18933.shtml",
+  "specs": {
+   "D": 437,
+   "W": 235,
+   "H": 501,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 176,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.2,
+    "y": 66.4
+   },
+   "slotsIn": 10.9,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 297,
+     "y": 78.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 49,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 147.2,
+     "cz140": 137.2
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 9,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       67.7
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 157.9
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 29,
+     "y": 353,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 150
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 302,
+     "y": 450,
+     "w": 121,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 117
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "rx": 7,
+   "tz": 35,
+   "ft": 23,
+   "sh": 379,
+   "sx": 291.4,
+   "inc": "No fans included",
+   "notes": [
+    "No USB-C port at the front: two USB 3.0 ports and one for sound.",
+    "Takes rear-connector ATX and mATX motherboards.",
+    "The place on the floor takes a fan or a 3.5 inch drive.",
+    "The slot block turns for a card standing upright on a riser cable (sold separately)."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CG580-Panoramic-ATX-Case/2024/18933.shtml"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot block turns"
+    }
+   ],
+   "look": {
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures",
+    "col": [
+     [
+      "Black",
+      "#1c1d20"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-cg580-4f-white",
+  "name": "CG580 4F White",
+  "brand": "DeepCool",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "R-CG580-WHADA4-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CG580-4F-WH-Panoramic-Tempered-Glass-Panels-Single-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19762.shtml",
+  "specs": {
+   "D": 437,
+   "W": 235,
+   "H": 501,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 176,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.2,
+    "y": 66.4
+   },
+   "slotsIn": 10.9,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 297,
+     "y": 78.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 49,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 147.2,
+     "cz140": 137.2
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 9,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       67.7
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 157.9
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 29,
+     "y": 353,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 150
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 302,
+     "y": 450,
+     "w": 121,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 117
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 7,
+   "tz": 35,
+   "ft": 23,
+   "sh": 379,
+   "sx": 291.4,
+   "inc": "4 × 120 mm ARGB PWM (three at the side, with reversed blades, and one at the rear)",
+   "notes": [
+    "Takes rear-connector ATX and mATX motherboards.",
+    "The place on the floor takes a fan or a 3.5 inch drive.",
+    "The slot block turns for a card standing upright on a riser cable (sold separately)."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CG580-4F-Panoramic-Tempered-Glass-Panels-Single-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19761.shtml"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot block turns"
+    }
+   ],
+   "look": {
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures",
+    "col": [
+     [
+      "White",
+      "#eceef0"
+     ]
+    ],
+    "fans": "White"
+   },
+   "rs": [
+    "side"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-cg580-white",
+  "name": "CG580 White",
+  "brand": "DeepCool",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "R-CG580-WHNDA0-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CG580-WH-Panoramic-ATX-Case/2024/18934.shtml",
+  "specs": {
+   "D": 437,
+   "W": 235,
+   "H": 501,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 176,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.2,
+    "y": 66.4
+   },
+   "slotsIn": 10.9,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 297,
+     "y": 78.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 49,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 147.2,
+     "cz140": 137.2
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 9,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       67.7
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 157.9
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 29,
+     "y": 353,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 150
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 302,
+     "y": 450,
+     "w": 121,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 117
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "rx": 7,
+   "tz": 35,
+   "ft": 23,
+   "sh": 379,
+   "sx": 291.4,
+   "inc": "No fans included",
+   "notes": [
+    "No USB-C port at the front: two USB 3.0 ports and one for sound.",
+    "Takes rear-connector ATX and mATX motherboards.",
+    "The place on the floor takes a fan or a 3.5 inch drive.",
+    "The slot block turns for a card standing upright on a riser cable (sold separately)."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CG580-Panoramic-ATX-Case/2024/18933.shtml"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot block turns"
+    }
+   ],
+   "look": {
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures",
+    "col": [
+     [
+      "White",
+      "#eceef0"
+     ]
+    ],
+    "fans": "White"
+   }
+  }
  }
 ]

@@ -403,6 +403,8 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-deepcool-ch270-digital': { c: ['Black', 'White'] },
   'case-deepcool-ch360-digital': { c: ['Black', 'White'] },
   'case-deepcool-cg530-4f': { c: ['Black', 'White'] },
+  'case-deepcool-cg580': { c: ['Black', 'White'] },
+  'case-deepcool-cg580-4f': { c: ['Black', 'White'] },
   'case-deepcool-cg580-4f-v2': { c: ['Black', 'White'] },
   'case-deepcool-ch160': { c: ['Black', 'White'] },
   'case-deepcool-ch160-mesh': { c: ['Black', 'White'] },
