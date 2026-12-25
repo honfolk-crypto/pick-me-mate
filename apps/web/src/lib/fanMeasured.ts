@@ -343,6 +343,7 @@ const R9: Blades = { n: 9, r: [21, 30, 38, 46, 55], sweep: [0, 17, 31, 43, 54], 
 /** TL-H12-X28 and TL-HD13-X28: seven wide blades. */
 const H12: Blades = { n: 7, r: [21, 30, 38, 46, 55], sweep: [0, 13, 25, 35, 44], gap: [16, 14, 13, 13, 15], point: 0.3 };
 const H15: Blades = { n: 11, r: [21.5, 30, 38, 46, 55.5], sweep: [0, 6, 14, 24, 37], gap: [17, 17, 17, 17, 19], point: 0.2 };
+const ID12: Blades = { n: 7, r: [20.5, 30, 40, 50, 56], sweep: [0, 15, 30, 42, 49], gap: [12, 15.5, 14, 13, 12], point: 0.2 };
 const M12Q: Blades = { n: 7, r: [20.5, 30, 40, 50, 53.2], sweep: [0, 9, 20, 32, 39], gap: [13, 15, 18, 22, 26] };
 const E12: Blades = { n: 7, r: [21, 28, 36, 45, 55], sweep: [0, 4, 9, 15, 21], gap: [22, 20, 18, 18, 24], point: 0.3 };
 const HYPER: Blades = { n: 7, r: [21, 30, 38, 46, 55], sweep: [0, 12, 23, 32, 40], gap: [14, 13, 13, 14, 16], point: 0.3 };
@@ -812,6 +813,17 @@ function closedBody(k: Kit, ribs: boolean) {
   }
 }
 /** Four lit arcs beside the round opening, one towards each corner. */
+/** ID-COOLING's closed 25 mm frame: a long rubber pad in every corner, cut round along the opening. */
+function idBody(k: Kit) {
+  const { h, f, b } = k;
+  k.duct(1.4, 1.6);
+  k.put('frame', block(withHole(roundedSquare(h - 0.6, 2), 57.2), b + 0.3, f - 0.1, 48, 0.4));
+  const pad = k.corner([[3, 1], [36, 1], ...arcPts(60, 22, 68, 12).map(([x, y]): P => [60 - x, 60 - y]).reverse(), [1, 36], [1, 3]]);
+  k.piece('pad', pad, f - 3, f + 0.15, 0.1);
+  k.piece('pad', pad, b - 0.15, b + 3, 0.1);
+  k.blind(7.5, 2.4, 0.26);
+  k.screws(7.5, 2.4, 4, 'pad', 0.25);
+}
 const cornerArcs = (k: Kit) => {
   for (let i = 0; i < 4; i++) k.light(ribbon(arcPts(k.open + 2.6, 31 + i * 90, 59 + i * 90, 14), 1.3, k.f + 0.14, k.phase + i * 0.25, 1 / 260));
 };
@@ -860,15 +872,21 @@ const hexagon = (w: number, ink: string): Draw => (g) => {
   g.closePath();
   g.stroke();
 };
-/** ID-COOLING's folded diamond. */
+/** ID-COOLING's mark: "ID" in a five-sided shield. */
 const idCooling = (w: number, ink: string): Draw => (g) => {
-  g.fillStyle = ink;
-  for (const s of [1, -1]) {
+  const k = w / 2;
+  const at = (pts: P[], close: boolean) => {
     g.beginPath();
-    for (const [x, y] of [[0.12, -1], [1, 0], [0.12, 1], [0.12, 0.45], [0.5, 0], [0.12, -0.45]] as P[]) g.lineTo((s * x * w) / 2, (s * y * w) / 2);
-    g.closePath();
-    g.fill();
-  }
+    for (const [x, y] of pts) g.lineTo(x * k, y * k);
+    if (close) g.closePath();
+    g.stroke();
+  };
+  g.strokeStyle = ink;
+  g.lineWidth = 0.13 * k;
+  at([[-0.68, -0.85], [0.68, -0.85], [0.93, -0.08], [0, 0.9], [-0.93, -0.08]], true);
+  g.lineWidth = 0.22 * k;
+  at([[-0.38, -0.55], [-0.38, 0.28]], false);
+  at([[0, 0.46], [0, -0.44], [0.4, -0.44], [0.56, -0.06], [0.06, 0.46]], false);
 };
 /** Words set round a ring, tops outwards, or inwards along its lower half (`step` below 0). */
 const ringWord = (text: string, r: number, h: number, ink: string, from: number, step: number): Draw => (g) => {
@@ -1628,6 +1646,13 @@ const LOOKS: Record<MeasuredLookId, Look> = {
       for (const z of [f + 0.15, b - 0.15]) k.light(ribbon(arcPts(k.open + 2, 0, 360, 72), 2.6, z, k.phase, 1 / (2 * Math.PI * (k.open + 2)), true));
       k.put('frame', k.turned([[h - 1, f - 4], [h - 1, b + 4]]));
     },
+  },
+  // ID-COOLING AF-125-K (FROZN coolers), measured from their straight-on picture.
+  'id-af125': {
+    blades: ID12, hub: 20.8, cap: 17.6, open: 57, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#26272a', '#26272a'], blade: ['#2d2e32', '#2d2e32'], capCol: ['#2f3034', '#2f3034'],
+    print: () => idCooling(17, '#b9bcc2'),
+    body: idBody,
   },
   'id-a620': {
     blades: A620, hub: 21, cap: 19, open: 56.5, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },

@@ -770,6 +770,40 @@ const F36: Omit<TowerSpec, 'kind'> = {
 },
   fans: [{ at: 'front', size: 120, bot: 38.5, look: 'p14', noClip: 1 }, { at: 'back', size: 120, bot: 38.5, look: 'p14', noClip: 1 }],
 };
+/** ID-COOLING FROZN: a 10 mm cap with slanted stripes, three of them bright silver. */
+const froznTop = eachTop((c, t, i) => {
+  const [z0, z1] = [t.z[0] - 0.3, t.z[1] + 0.3];
+  const x = c.w / 2 - 0.4;
+  const d = z1 - z0;
+  c.k.put(`cover${i}`, 'cover', level(rect(x, z0, z1, 2), c.top + 0.4, c.h, 0.5));
+  const slant = d * 0.9;
+  /** A stripe across the cap with a jog in it. */
+  const stripe = (at: number, w: number, jog: number, ink: string): Draw => {
+    const p = (q: number, side = 0): P => [at - slant + slant * q + side, d / 2 - 1.5 - (d - 3) * q];
+    return (g) => line(g, [p(0), p(0.55), p(0.58, jog), p(1, jog)], w, ink);
+  };
+  c.art(`frozn cap ${Math.round(d)}`, x * 2 - 2, d - 2, c.h + 0.06, mid(t), (g) => {
+    for (let j = 0; j < 8; j++) line(g, [[8 + j * 3.2, -d / 2 + 11], [10 + j * 3.2, -d / 2 + 8.5]], 1.1, '#0c0d0f');
+    stripe(47.5, 1.8, 0, '#0c0d0f')(g);
+    stripe(53, 1.4, 0, '#0c0d0f')(g);
+    line(g, [[33, d / 2 - 3], [55, d / 2 - 3], [55, d / 2 - 3 - 24], [33, d / 2 - 3]], 0.9, '#0c0d0f');
+    for (let j = 0; j < 3; j++) line(g, [[41 + j * 4.5, d / 2 - 5.5], [42.5 + j * 4.5, d / 2 - 7.5]], 1.4, '#0c0d0f');
+    stripe(42, 0.7, 1.4, '#c9ccd2')(g);
+    stripe(45, 1.5, 0, '#c9ccd2')(g);
+    stripe(50.5, 0.8, 1.6, '#c9ccd2')(g);
+    moved(-49, 0, word('FROZN', 21, 0, '#b9bcc2', '600'), 90)(g);
+  });
+});
+const ID_FAN = (at: FanSpec['at'], bot: number): FanSpec => ({ at, size: 120, bot, look: 'id-af125' });
+const FROZN_410: Omit<TowerSpec, 'kind'> = {
+  h: 152, w: 120, towers: one(-29, 19), fins: [37, 141, 50], edge: 'wave', folds: TR_FOLD, pipes: { n: 4, pins: [[46, -16], [30, -8], [46, 1], [30, 9]] }, base: { w: 38, d: 38, h: 12 }, cover: froznTop, fans: [ID_FAN('front', 32)],
+};
+const FROZN_610: Omit<TowerSpec, 'kind'> = {
+  h: 155, w: 120, towers: one(-47, 19), fins: [37, 144.5, 52], edge: 'wave', folds: TR_FOLD, pipes: { n: 6, pins: [[46, -36], [30, -27], [46, -18], [30, -9], [46, 0], [30, 9]] }, base: { w: 40, d: 43, h: 13 }, cover: froznTop, fans: [ID_FAN('front', 35)],
+};
+const FROZN_620: Omit<TowerSpec, 'kind'> = {
+  h: 154, w: 120, towers: tw(40, 32, [61, 9]), fins: [37, 143.5, 52], edge: 'wave', folds: TR_FOLD, pipes: { n: 6, sp: 18 }, base: { w: 43, d: 40, h: 13 }, cover: froznTop, fans: [ID_FAN('mid', 33.5), ID_FAN('front', 33.5)],
+};
 export const DESIGNS: Record<CoolerLookId, Spec> = {
   // ----- Thermalright -----
   'pa120-se': T({
@@ -1001,6 +1035,9 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     }),
     fans: [{ at: 'mid', size: 120, bot: 30, look: 'id-a620' }, { at: 'front', size: 120, bot: 34, look: 'id-a620' }],
   }),
+  'frozn-a410': T(FROZN_410),
+  'frozn-a610': T(FROZN_610),
+  'frozn-a620-black': T(FROZN_620),
   'se-214': T({
     h: 154, w: 120, towers: one(-24, 24), fins: [38, 145, 52], edge: 'zig', folds: [[0.3, 0.7]], pipes: { n: 4, pins: [[46, -11], [26, -11], [26, 11], [46, 11]], tip: 7 }, base: { w: 42, d: 44, h: 14 },
     cover: (c) => {

@@ -47,6 +47,9 @@ export type CoolerLookId =
   | 'hyper-212-halo'
   | 'hyper-212-3dhp'
   | 'frozn-a620'
+  | 'frozn-a410'
+  | 'frozn-a610'
+  | 'frozn-a620-black'
   | 'se-214'
   | 'fuma-3'
   | 'nh-d15'
@@ -132,6 +135,9 @@ export const COOLER_LOOKS: Record<string, Entry> = {
   'cool-cooler-master-hyper-212-black': ['hyper-212', 'black'],
   'cool-cooler-master-hyper-212-halo-black': ['hyper-212-halo', 'black'],
   'cool-cooler-master-hyper-212-3dhp-black': ['hyper-212-3dhp', 'black'],
+  'cool-id-cooling-frozn-a410-black': ['frozn-a410', 'black'],
+  'cool-id-cooling-frozn-a610-black': ['frozn-a610', 'black'],
+  'cool-id-cooling-frozn-a620-black': ['frozn-a620-black', 'black'],
   'cool-id-cooling-frozn-a620-pro-se': ['frozn-a620', 'silver'],
   'cool-id-cooling-se-214-xt': ['se-214', 'silver'],
   'cool-scythe-fuma-3': ['fuma-3', 'silver'],

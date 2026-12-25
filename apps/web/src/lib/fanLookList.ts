@@ -77,6 +77,7 @@ export type MeasuredLookId =
   | 'hyper-212'
   | 'mf120-halo2'
   | 'id-a620'
+  | 'id-af125'
   | 'id-214'
   | 'cg-t12'
   | 'pure-wings-2'
@@ -228,6 +229,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'mobius-120': { sizes: [120], unlit: 1 },
   'mf120-halo2': { sizes: [120] },
   'id-a620': { sizes: [120], unlit: 1 },
+  'id-af125': { sizes: [120], unlit: 1 },
   'id-214': { sizes: [120], unlit: 1 },
   'cg-t12': { sizes: [120], unlit: 1 },
   'pure-wings-2': { sizes: [120], unlit: 1 },

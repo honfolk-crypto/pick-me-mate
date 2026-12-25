@@ -33003,6 +33003,97 @@
  },
  {
   "category": "cool",
+  "slug": "cool-id-cooling-frozn-a410-black",
+  "name": "FROZN A410 BLACK",
+  "brand": "ID-Cooling",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=411",
+  "specs": {
+   "h": 152,
+   "tdp": 220,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  },
+  "notes": [
+   "Also sold as FROZN A410 ARGB (lit cap and 27 mm fans, 2 mm deeper)."
+  ]
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-frozn-a610-black",
+  "name": "FROZN A610 BLACK",
+  "brand": "ID-Cooling",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=412",
+  "specs": {
+   "h": 155,
+   "tdp": 250,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  },
+  "notes": [
+   "Also sold as FROZN A610 ARGB (lit cap and 27 mm fans, 2 mm deeper)."
+  ]
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-frozn-a620-black",
+  "name": "FROZN A620 BLACK",
+  "brand": "ID-Cooling",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=410",
+  "specs": {
+   "h": 154,
+   "tdp": 270,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  },
+  "notes": [
+   "Also sold as FROZN A620 ARGB (lit cap and 27 mm fans, 2 mm deeper)."
+  ]
+ },
+ {
+  "category": "cool",
   "slug": "cool-scythe-fuma-3",
   "name": "Fuma 3",
   "brand": "Scythe",
