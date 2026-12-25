@@ -25,6 +25,9 @@ headers, chokes and capacitors sit where they are on the real board, in their re
   own: that colour is taken out of the photo, and what shone becomes a mask for the site's moving rainbow. An area that
   reaches past its cover shines from under it, onto the board. `lit` is print on the board itself that lights up
   (the edge of ASUS TUF boards).
+- Read headers off the photo at the height of what shows there: the low plastic base (2.5 mm), the rim of a boxed one
+  (8 mm, `z: 8` in the research) or, on MSI boards, the frame printed on the board (0). A `caps` entry can carry its
+  own radius as a third number. `latch` is the shape of the clip behind a card slot: MSI's is square, ASRock's slim.
 - **Slots:** `s` is how long the slot is, not how many lanes it has: many x1 slots are full length. `open`: no clip at
   its end.
 - **Test:** `moboTraced.test.ts` (every board has a layout and a photo, its socket sits between the I/O and the memory,

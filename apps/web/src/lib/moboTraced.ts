@@ -79,7 +79,8 @@ function boardFace(img: HTMLImageElement | HTMLCanvasElement, L: MoboLayout, w: 
     }
   };
   for (const v of L.covers) hide(v.p, v.h);
-  for (const [x, y, a, b, z] of L.boxes) if (z > 8) hide(rect(x, x + a, y, y + b), z);
+  for (const [x, y, a, b, z] of L.boxes) if (z >= 7) hide(rect(x, x + a, y, y + b), z);
+  for (const [x, y, r, z] of L.rounds) if (z > 6) hide(Array.from({ length: 16 }, (_, i): Pt => [x + r * Math.cos((i * Math.PI) / 8), y + r * Math.sin((i * Math.PI) / 8)]), z);
   return cv;
 }
 
@@ -403,18 +404,21 @@ function shape(c: TracedInput): Shapes {
 
   // ----- memory and expansion slots -----
   // Memory slots are channels: two walls with the contacts' gap between them, and a clip at each end.
+  // Measured from clip to clip: between them is room for a 133.35 mm stick.
+  const middle = (L.dimmY[0] + L.dimmY[1]) / 2;
+  const reach = Math.max(71.5, (L.dimmY[1] - L.dimmY[0]) / 2);
   for (const x of L.dimm) {
-    const [y0, y1] = L.dimmY;
+    const [y0, y1] = [middle - 66.9, middle + 66.9];
     for (const v of [-1, 1]) box(x + v * 2 - 1.2, x + v * 2 + 1.2, y0, y1, 0, 4, L.dimmC);
     put(HOLLOW, slab(x - 0.9, x + 0.9, y0, y1, 0, 1.4));
-    for (const [a, b, out] of [[y0 - 5, y0, -1], [y1, y1 + 5, 1]] as const) {
+    for (const [a, b, out] of [[middle - reach, y0, -1], [y1, middle + reach, 1]] as const) {
       const [p, q] = [Math.max(0, a), Math.min(h, b)];
       if (q - p < 1) continue;
       // Tallest next to the stick, sloping away from it.
       const [near, far] = out < 0 ? [q, p] : [p, q];
       const side = new THREE.Shape([[near, 0], [near, 8], [near + (far - near) * 0.45, 8], [far, 5], [far, 0]].map(([u, v]) => new THREE.Vector2(u, v)));
-      const g = new THREE.ExtrudeGeometry(side, { depth: 6.4, bevelEnabled: false });
-      g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0))).translate(x + 3.2, 0, 0);
+      const g = new THREE.ExtrudeGeometry(side, { depth: 5.8, bevelEnabled: false });
+      g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0))).translate(x + 2.9, 0, 0);
       dress(g, L.dimmC, false);
     }
   }
@@ -429,10 +433,15 @@ function shape(c: TracedInput): Shapes {
     tall.push({ x0: at[0], x1: at[1], y0: at[2], y1: at[3], z: 11 });
     dress(wall, col, true, [at]);
     put(HOLLOW, slab(s.x + 1, x1 - 1, s.y - 1.2, s.y + 1.2, 0, 4));
-    // The clip that holds a graphics card.
-    if (s.s === 16 && !s.open && x1 + 8 < w) {
-      box(x1 + 0.5, x1 + 8, s.y - 4, s.y + 4, 0, 5, s.c ?? black);
-      box(x1 + 3.4, x1 + 6, s.y - 4, s.y + 4, 5, 8, s.c ?? black);
+    // The clip that holds a graphics card: a neck, and the paddle you press, split down its middle.
+    const pad = x1 + 11;
+    if (s.s === 16 && !s.open && x1 + 17 < w && !L.covers.some((v) => rowsOf(v.p).some(([u0, u1, v0, v1]) => pad > u0 && pad < u1 && s.y > v0 && s.y < v1))) {
+      const col = s.c ?? black;
+      const paddle: Pt[] = { square: [[9, 5.6], [17, 5.6]], slim: [[5, 3.6], [16, 3.6]], wide: [[4.8, 2.8], [9.5, 7], [17, 7]] }[L.latch ?? 'wide'] as Pt[];
+      const foot = paddle[0]![0];
+      box(x1 + 0.3, x1 + foot, s.y - 2.8, s.y + 2.8, 0, 6, col);
+      const side = (k: number) => paddle.map(([u, v]): Pt => [x1 + u, s.y + v * k]);
+      block([...side(-1), ...side(1).reverse(), [x1 + foot, s.y + 1], [x1 + 13.6, s.y + 1], [x1 + 13.6, s.y - 1], [x1 + foot, s.y - 1]], 0, 8, col);
     }
   }
 
@@ -499,6 +508,8 @@ function shape(c: TracedInput): Shapes {
       box(port ? PORT_OUT : x0, x1, y0, y1, 0, z, col);
     }
   }
+  // A coin battery sits in a holder.
+  for (const [x, y, r] of L.rounds) if (r > 8) round(Math.max(r, x), y, r + 0.9, 3.4, black);
   for (const [x, y, r, z, col] of L.rounds) round(Math.min(w - r, Math.max(r, x)), Math.min(h - r, Math.max(r, y)), r, z, col);
 
   if (c.ssd && L.ssd) {

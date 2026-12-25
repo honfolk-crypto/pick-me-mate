@@ -63,6 +63,8 @@ export interface MoboLayout {
   dimmY: Pt;
   dimmC: string;
   slots: MoboSlot[];
+  /** Shape of the clip at the end of a card slot, where it isn't the usual wide one. */
+  latch?: 'square' | 'slim';
   /** Plugs, headers, ports and chips: a box and its height. */
   boxes: [...Box, z: number, colour: string][];
   /** Round parts (capacitors, the battery): centre, radius, height. */

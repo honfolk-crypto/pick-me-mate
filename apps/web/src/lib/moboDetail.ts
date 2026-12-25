@@ -81,7 +81,7 @@ export function plugKind([, , a, b, z]: Plug): PlugKind {
   if (z === 12.6 && s > 9 && s < 12) return 'power';
   if ((z === 14 && l > 13) || (z === 7 && b === 16 && a < 6.1)) return 'sata';
   if (z === 9 && s >= 5.5 && s <= 8.3 && l > 15 && l < 17.5) return 'sataUp';
-  if (z === 9 && s >= 4.5 && l > 18) return 'shroud';
+  if ((z === 9 && s >= 4.5 && l > 18) || (z === 8 && s >= 6.5 && l > 12)) return 'shroud';
   if (z === 7 && s >= 1.8 && s <= 8 && l >= 4.5) return 'pins';
   return null;
 }
@@ -105,7 +105,8 @@ export function pinsOf(o: Plug): Pt[] {
     case 'power':
       return grid(o, Math.max(2, Math.round((l - 1) / 4.2)), 2, 4.2);
     case 'shroud':
-      return grid(o, 10, 2, 2);
+      // USB 3 has two rows of ten; the taller-pitched ones are USB 2, audio, serial and front panel.
+      return o[4] === 9 ? grid(o, 10, 2, 2) : grid(o, l > 25 ? 10 : 5, 2, 2.54);
     case 'pins':
       // Fan and light headers have one row; USB, audio and front panel headers two.
       return grid(o, Math.max(2, Math.floor((l + 0.4) / 2.54)), s >= 5 && !(l < 10.6 && s < 6.5) ? 2 : 1, 2.54);
@@ -132,7 +133,7 @@ export function powerPlug(o: Plug): Bit[] {
   ];
 }
 
-/** A USB 3 header: a shroud with its pins standing in it. */
+/** A USB 3 or other boxed header: a shroud with its pins standing in it. */
 export function shroud(o: Plug): Bit[] {
   const z = o[4];
   return [

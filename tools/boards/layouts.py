@@ -248,8 +248,9 @@ def compact(d, w, h, img):
         boxes.append([q['x'], q['y'], q['w'], q['h'], z])
     for x, y in d.get('chokes') or []:
         boxes.append([x - 4.6, y - 4.6, 9.2, 9.2, 6])
-    under = lambda x, y: any(min(p[0] for p in c['p']) < x < max(p[0] for p in c['p']) and min(p[1] for p in c['p']) < y < max(p[1] for p in c['p']) for c in covers)
-    rounds = [[x, y, 3.2, 7.6] for x, y in (d.get('caps') or []) + (d.get('goldCaps') or [])]
+    # Behind a cover, by more than e.
+    under = lambda x, y, e=0: any(cv2.pointPolygonTest(np.float32(c['p']), (float(x), float(y)), True) > e for c in covers)
+    rounds = [[x, y, *(r or [3.2]), 7.6] for x, y, *r in (d.get('caps') or []) + (d.get('goldCaps') or [])]
     if d.get('battery') and not under(*d['battery']):
         rounds.append([*d['battery'], 10, 4.6])
     out = {
@@ -262,7 +263,7 @@ def compact(d, w, h, img):
         'dimmC': colour(min(d['dimm']), d['dimmY'][0] + 9, max(d['dimm']), d['dimmY'][1] - 9, 4),
         'slots': [{'y': r1(s['y']), 'x': r1(s['x0']), 's': connector(s), **({} if s.get('clip', True) else {'open': 1}), **({'a': 1} if s.get('armour') else {'c': colour(s['x0'] + 2, s['y'] - 3, s['x0'] + 22, s['y'] + 3, 11)})} for s in d['slots']],
         'boxes': [[*(r1(v) for v in b), colour(b[0] + 0.8, b[1] + 0.8, b[0] + b[2] - 0.8, b[1] + b[3] - 0.8, b[4])] for b in boxes if 1 - b[2] < b[0] < w - 1 and 1 - b[3] < b[1] < h - 1 and min(b[2:4]) > 0.5],
-        'rounds': [[*(r1(v) for v in b), colour(b[0] - 2, b[1] - 2, b[0] + 2, b[1] + 2, b[3], 0.9)] for b in rounds if not under(b[0], b[1])],
+        'rounds': [[*(r1(v) for v in b), colour(b[0] - 2, b[1] - 2, b[0] + 2, b[1] + 2, b[3], 0.9)] for b in rounds if not under(b[0], b[1], 1.5)],
     }
     if margin(d) != 8:
         out['m'] = margin(d)
@@ -343,6 +344,10 @@ def main(src):
         img = Image.open(os.path.join(src, 'photos', photo, 'top-wide.jpg' if d.get('photoWide') else 'top.jpg')).convert('RGB')
         kept = {k: v for k, v in old.get(slug, {}).items() if k in ('rear', 'rearSet')}
         old[slug] = compact(d, w, h, img)
+        # The clip at the end of a card slot, by maker.
+        latch = {'msi': 'square', 'asrock': 'slim'}.get(slug.split('-')[0])
+        if latch:
+            old[slug]['latch'] = latch
         old[slug] |= kept  # From photos.py and ports.py.
         set_specs(slug, old[slug], part['specs'], [round(w), round(h)] if small else None)
         if photo != slug:
