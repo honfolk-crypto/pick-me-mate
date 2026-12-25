@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { airCoolerHeight, allDrives, radiatorStack, effectiveGpuMount, gpuMounts, applyRadiatorFans, buildFanState, buildNotes, buildWarnings, caseFanSlots, checkCompat, cpuMemSpeed, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions, zoneBlockedByCooler } from './index';
+import { airCoolerHeight, allDrives, radiatorStack, effectiveGpuKit, effectiveGpuMount, GPU_KITS, gpuKitsFor, gpuMounts, applyRadiatorFans, buildFanState, buildNotes, buildWarnings, caseFanSlots, checkCompat, cpuMemSpeed, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions, zoneBlockedByCooler } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -254,6 +254,29 @@ describe('graphics card mounts', () => {
     expect(effectiveGpuMount(o11, 'upright')).toBe('flat');
     expect(effectiveGpuMount(north, 'vertical')).toBe('flat');
     expect(effectiveGpuMount(y70, null)).toBe('vertical');
+  });
+  it('offers bracket kits only where the case has a vertical mount without its own riser, and enough slots', () => {
+    const kits = (c: Part<CaseSpecs>) => gpuKitsFor(c, c.specs.gm?.find((m) => m.kind === 'vertical')).length;
+    expect(kits(o11)).toBe(GPU_KITS.length);
+    expect(kits(y70)).toBe(0);
+    expect(kits(north)).toBe(0);
+    expect(new Set(GPU_KITS.map((k) => k.id)).size).toBe(GPU_KITS.length);
+  });
+  it('uses the bracket that is picked, none for a cable alone, and none for a card in the board', () => {
+    expect(effectiveGpuKit(o11, 'vertical', 'phanteks-gen5')?.brand).toBe('Phanteks');
+    expect(effectiveGpuKit(o11, 'vertical', 'cable')).toBeNull();
+    expect(effectiveGpuKit(o11, 'flat', 'phanteks-gen5')).toBeNull();
+    expect(effectiveGpuKit(y70, 'vertical', 'phanteks-gen5')).toBeNull();
+    expect(effectiveGpuKit(o11, 'vertical', 'no-such-kit')).toEqual(effectiveGpuKit(o11, 'vertical', null));
+  });
+  it('checks the card against the bracket: length, thickness, and that it is bought separately', () => {
+    const kit = GPU_KITS.find((k) => k.id === 'cooler-master-v3')!;
+    const thick = { ...gpu320, specs: { ...gpu320.specs, th: 75 } };
+    const said = (gpu: typeof gpu320, gpuKit: string) => checkCompat({ case: o11, gpu, gpuMount: 'vertical', gpuKit }).map((p) => p.message).join(' ');
+    expect(said(thick, kit.id)).toMatch(/75 mm thick, the Cooler Master bracket takes 61 mm/);
+    expect(said(thick, 'lian-li-vg4v4')).not.toMatch(/bracket takes/);
+    expect(gpuLimit(o11, null, null, 'vertical', kit)).toBe(gpuLimit(o11, null, null, 'vertical') - kit.shift);
+    expect(buildNotes({ case: o11, gpu: gpu320, gpuMount: 'vertical', gpuKit: kit.id }).join(' ')).toMatch(/Cooler Master.*sold separately|sold separately.*Cooler Master/);
   });
   it('says when a riser kit must be bought separately, or comes with the case', () => {
     expect(buildNotes({ case: o11, gpu: gpu320, gpuMount: 'vertical' }).join(' ')).toMatch(/sold separately \(Lian Li O11D EVO Vertical GPU Kit\)/);

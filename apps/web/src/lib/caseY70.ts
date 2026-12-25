@@ -40,13 +40,11 @@ function hub(k: CaseKit) {
   k.plate('tray', circle, 0.2, 1, k.m.shell, CASE_DETAILS.y70!.open!.slice(1));
 }
 
-/** The riser that comes with the case: a canopy over the board's slot and three ribbons down to the card's socket. */
+/** The riser that comes with the case: a canopy over the board's slot. Its cable is drawn with the build (riser.ts). */
 function canopy(k: CaseKit) {
   const { m } = k;
   k.plate('tray', [[32, 256], [172, 256], [178, 261], [178, 265], [172, 270], [32, 270]], 26, 62, m.shell);
   k.text('tray', 'HYTE', 163, 263, 5.5, 62.2, { weight: 800, spacing: 0.15 });
-  for (const u of [68, 98, 128]) k.box('tray', [u, 270, u + 24, 388], 56, 58, m.rubber);
-  k.box('tray', [62, 388, 158, 399], 50, 64, m.dark);
 }
 
 const y70 = (touch: boolean, duo = false): CaseStyle => ({

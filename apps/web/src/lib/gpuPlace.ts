@@ -1,4 +1,4 @@
-import { caseFloor, effectiveGpuMount, cardRear, hasShroud, gpuLimit, gpuMountSpec, gpuThickness, type CaseSpecs, type CoolSpecs, type GpuMountKind, type GpuSpecs, type Part, RISER_GAP_MM, shroudTop, trayDepth } from '@pcbuilder/shared';
+import { caseFloor, effectiveGpuMount, cardRear, hasShroud, gpuLimit, gpuMountSpec, gpuThickness, kitBottom, type CaseSpecs, type CoolSpecs, type GpuKit, type GpuMountKind, type GpuSpecs, type Part, RISER_GAP_MM, shroudTop, trayDepth } from '@pcbuilder/shared';
 
 /** Where the graphics card sits, in case mm (x rear to front, y top to bottom), as seen through the glass. */
 export interface GpuPlace {
@@ -26,11 +26,11 @@ export const cardBehind = (C: CaseSpecs) => !!C.gm?.some((m) => m.far && (m.z ??
  * Place the card. flatY is the top of the card when it plugs into the board (just above the x16 slot line).
  * A vertical card hangs low, facing the glass, just above the PSU shroud or bottom fans; an upright card stands at the front.
  */
-export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolSpecs> | null, radPos: string | null, want: GpuMountKind | null | undefined, flatY: number): GpuPlace {
+export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolSpecs> | null, radPos: string | null, want: GpuMountKind | null | undefined, flatY: number, kit: GpuKit | null = null): GpuPlace {
   const C = c.specs;
   const mount = effectiveGpuMount(c, want);
   const spec = gpuMountSpec(c, mount);
-  const lim = gpuLimit(c, cool, radPos, mount);
+  const lim = gpuLimit(c, cool, radPos, mount, kit);
   const th = gpuThickness(g);
   const cardH = gpuCardHeight(g);
   const gx = cardRear(C);
@@ -42,6 +42,8 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
     const floor = hasShroud(C) ? shroudTop(C) : Math.min(caseFloor(C) - 12, C.sh ?? Infinity, ...bottomFans);
     // Usually the card stays below the CPU area. Where the maker gives a lower cooler limit for this mount (NR200P:
     // 76 mm), the card sits in front of the board, so it only has to clear what is below it.
+    // A bracket kit holds the card at the case's slots, a little further forward.
+    if (kit) return { mount, x: gx + kit.shift, y: kitBottom(C, floor) - cardH, w: g.specs.l, h: cardH, th, cardH, lim };
     const top = spec?.cc ? C.bd.y : C.bd.y + 120;
     const y = spec?.y ?? Math.max(top, floor - RISER_GAP_MM - cardH);
     return { mount, x: gx, y, w: g.specs.l, h: cardH, th, cardH, lim };

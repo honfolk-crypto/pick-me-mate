@@ -175,6 +175,13 @@ describe('accounts and saved builds', () => {
     expect((await app.inject({ method: 'POST', url: '/api/builds', payload: notDrive })).statusCode).toBe(400);
   });
 
+  it('keeps the bracket kit picked for an upright card', async () => {
+    const saved = await app.inject({ method: 'POST', url: '/api/builds', payload: build({ gpuMount: 'vertical', gpuKit: 'phanteks-gen5' }) });
+    expect(saved.statusCode).toBe(201);
+    expect(json(await app.inject(`/api/builds/${json(saved).slug}`)).data.gpuKit).toBe('phanteks-gen5');
+    expect((await app.inject({ method: 'POST', url: '/api/builds', payload: build({ gpuKit: '<script>' }) })).statusCode).toBe(400);
+  });
+
   it('keeps the 3D fan model chosen for each fan position', async () => {
     const fans = { front: { size: 140, dir: 'in', model: 'fan-noctua-nf-a14x25-g2-pwm', slots: [{ on: true, color: 'Black', rgb: 'none', glow: '#00e5ff' }] } };
     const saved = await app.inject({ method: 'POST', url: '/api/builds', payload: build({ fans }) });

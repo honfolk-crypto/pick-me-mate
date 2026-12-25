@@ -1827,12 +1827,9 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       for (let u = 40; u < 230; u += 25) bar(k, 'tray', [u, 98], [u + 105, 222], 2.6, -14, -13, frameMat);
       k.plate('tray', [55, 104, 157, 209], -7, -5.5, frameMat, [{ r: [82, 112, 138, 202], rad: 2 }], 2);
       for (let v = 118; v < 200; v += 10) k.box('tray', [80, v, 140, v + 4.5], -8, -7, frameMat);
-      // The riser's cover over the first slot, in the case's colour, and its three ribbons down to the floor.
+      // The riser's cover over the first slot, in the case's colour. Its cable is drawn with the build (riser.ts).
       k.plate('tray', [40, 229, 185, 243], 62, 96, m.shell, [], 3);
       k.text('tray', 'HYTE', 168, 236, 5.5, 96.3, { weight: 800, spacing: 0.15, color: k.shade(-0.5) });
-      for (const u of [70, 102, 134]) {
-        k.plate('tray', [[u, 243], [u + 22, 243], [u + 30, 300], [u + 26, 372], [u + 4, 372], [u + 8, 300]], 74, 75.6, k.paint('#17181b', { roughness: 0.8 }));
-      }
       // On the back: the slanted field round the board, the name plate, storage doors.
       k.plate('back', [197, 210, 272, 257], 0, 1.2, frameMat, [], 4);
       k.text('back', 'HYTE', 234, 230, 9, 1.4, { weight: 800, spacing: 0.15, color: '#d9dce1' });

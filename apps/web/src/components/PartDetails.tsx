@@ -24,7 +24,7 @@ const PartViewer3D = lazy(() => import('./PartViewer3D'));
 interface Props {
   slug: string;
   /** The build it is being looked at from, to say whether it fits. */
-  build?: { parts: Parts; extra: PartDto[]; radPos: string | null; gpuMount: GpuMountKind | null };
+  build?: { parts: Parts; extra: PartDto[]; radPos: string | null; gpuMount: GpuMountKind | null; gpuKit?: string | null };
   onPick?: (p: PartDto) => void;
   onClose: () => void;
 }
@@ -70,7 +70,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
     if (!part || !build) return null;
     const others = CATEGORIES.some(({ key }) => key !== part.category && build.parts[key]);
     if (!others) return { others: false, problems: [] as string[] };
-    const resolved = toResolved({ ...build.parts, [part.category]: part }, build.radPos, build.extra, build.gpuMount);
+    const resolved = toResolved({ ...build.parts, [part.category]: part }, build.radPos, build.extra, build.gpuMount, build.gpuKit);
     const problems = checkCompat(resolved).filter((x) => x.categories.includes(part.category)).map((x) => x.message);
     return { others: true, problems };
   }, [part, build]);

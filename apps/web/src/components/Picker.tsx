@@ -32,6 +32,7 @@ interface Props {
   extraDrive?: boolean;
   radPos: string | null;
   gpuMount?: GpuMountKind | null;
+  gpuKit?: string | null;
   onPick: (p: PartDto) => void;
   onClose: () => void;
   /** Cases only: open the add-a-case-from-photos dialog. */
@@ -41,7 +42,7 @@ interface Props {
 }
 
 /** Modal list of every part in a category, with search, filters and a compatible-only switch. */
-export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null, onPick, onClose, onAddCase, onDetails }: Props) {
+export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null, gpuKit = null, onPick, onClose, onAddCase, onDetails }: Props) {
   const label = CATEGORIES.find((c) => c.key === cat)!.label;
   const [items, setItems] = useState<PartDto[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -87,13 +88,13 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
   const checked = useMemo(
     () =>
       (items ?? []).map((p) => {
-        const build = extraDrive ? toResolved(parts, radPos, [...extra, p], gpuMount) : toResolved({ ...parts, [cat]: p }, radPos, extra, gpuMount);
+        const build = extraDrive ? toResolved(parts, radPos, [...extra, p], gpuMount, gpuKit) : toResolved({ ...parts, [cat]: p }, radPos, extra, gpuMount, gpuKit);
         const problem = checkCompat(build).find((x) => x.categories.includes(cat));
         // A board the case can't take is never offered, even with "Compatible only" off.
         const hidden = cat === 'mobo' && !!boardSizeClash(typed<CaseSpecs>(parts.case), typed<MoboSpecs>(p));
         return { p, problem: problem?.message ?? null, hidden, text: `${p.name} ${p.brand} ${specLine(p)}`.toLowerCase() };
       }),
-    [items, parts, extra, extraDrive, radPos, gpuMount, cat],
+    [items, parts, extra, extraDrive, radPos, gpuMount, gpuKit, cat],
   );
   // Typing stays instant on slow phones: the list catches up a moment later instead of holding up each key.
   const dq = useDeferredValue(q);

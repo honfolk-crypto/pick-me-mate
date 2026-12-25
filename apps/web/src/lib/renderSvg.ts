@@ -15,6 +15,7 @@ import {
   caseFloor,
   shroudTop,
   PSU_UP_Y,
+  effectiveGpuKit,
   gpuThickness,
   SLOT1_MM,
   SLOT_PITCH_MM,
@@ -59,6 +60,8 @@ export interface SceneInput {
   radTubes?: TubeEnd | null;
   /** Requested graphics card mount; the case's usual one when absent. */
   gpuMount?: GpuMountKind | null;
+  /** Requested bracket kit for a vertical card (gpuKits.ts). */
+  gpuKit?: string | null;
   fans: FanState;
   /**
    * Positions whose fans are reverse-blade (by zone id). They blow the way the position is set, but the struts face
@@ -220,7 +223,8 @@ export function renderScene(s: SceneInput): string {
   const ty = Math.round((580 - (H + 44) * k) / 2 + 4 * k);
   const rp = s.radPos;
   const mount = effectiveGpuMount(cp, s.gpuMount);
-  const lim = gpuLimit(cp, L, rp, mount);
+  const kit = effectiveGpuKit(cp, s.gpuMount, s.gpuKit);
+  const lim = gpuLimit(cp, L, rp, mount, kit);
   const itx = C.lay === 'itx';
   let h = `<g transform="translate(${tx},${ty})${k < 1 ? ` scale(${k.toFixed(4)})` : ''}" font-family="system-ui,sans-serif">`;
   h += `<rect x="-4" y="-4" width="${D + 8}" height="${H + 8}" rx="16" fill="var(--shell)"/><rect x="4" y="4" width="${D - 8}" height="${H - 8}" rx="10" fill="var(--glass)"/>`;
@@ -390,7 +394,7 @@ export function renderScene(s: SceneInput): string {
   // GPU. Makers don't all publish thickness, so cards without one are drawn at a typical size: about 2.5 slots, or 3
   // slots for long cards.
   if (G) {
-    const p = placeGpu(cp, G, L, rp, mount, gy);
+    const p = placeGpu(cp, G, L, rp, mount, gy, kit);
     const over = G.specs.l > lim;
     // A card behind the tray shows faintly, like a power supply there.
     const op = cardBehind(C) ? 0.3 : itx && mount === 'flat' ? 0.55 : 1;
@@ -398,10 +402,11 @@ export function renderScene(s: SceneInput): string {
     // The riser cable from the board's slot to the card, behind it.
     const lie = C.gm?.some((m) => m.lie);
     if (mount !== 'flat' && slot && !lie) {
-      const ex = mount === 'vertical' ? p.x + 40 : p.x + p.w / 2;
-      const ey = mount === 'vertical' ? p.y + p.h : p.y + p.h - 10;
-      const d = `M${slot.x},${slot.y} C${slot.x},${slot.y + 70} ${ex},${ey + 40} ${ex},${ey}`;
-      h += `<path d="${d}" fill="none" stroke="#0b0d12" stroke-width="9" opacity=".8"/><path d="${d}" fill="none" stroke="#6b7385" stroke-width="5" stroke-dasharray="2 3" opacity=".9"/>`;
+      const [ex, ey] = mount === 'vertical' ? [p.x + 87.5, p.y + p.h] : [p.x + p.w / 2, p.y + p.h - 10];
+      const d = `M${slot.x},${slot.y} C${slot.x},${slot.y + 60} ${ex},${ey + (mount === 'vertical' ? -50 : 40)} ${ex},${ey}`;
+      // Facing the glass, its flat side shows; to a card at the front it goes behind the tray.
+      if (mount === 'vertical') h += [-29, -9.5, 10, 29.5].map((o) => `<path d="${d}" transform="translate(${o} 0)" fill="none" stroke="#2a2e38" stroke-width="18.5"/>`).join('');
+      else h += `<path d="${d}" fill="none" stroke="#0b0d12" stroke-width="9" opacity=".8"/><path d="${d}" fill="none" stroke="#6b7385" stroke-width="5" stroke-dasharray="2 3" opacity=".9"/>`;
     }
     h += `<g opacity="${op}">`;
     if (mount === 'flat') {
@@ -440,7 +445,7 @@ export function renderScene(s: SceneInput): string {
       : `<text x="${p.x + 8}" y="${p.y + (mount === 'vertical' ? -6 : 22)}" fill="#aab" font-size="11">${label}</text>`;
   }
   if (mount === 'upright' && !C.gm?.some((m) => m.lie)) {
-    const p = placeGpu(cp, { slug: '', category: 'gpu', name: '', brand: '', type: null, samplePriceCents: null, specs: { l: lim, tdp: 0, c: '' } }, L, rp, mount, gy);
+    const p = placeGpu(cp, { slug: '', category: 'gpu', name: '', brand: '', type: null, samplePriceCents: null, specs: { l: lim, tdp: 0, c: '' } }, L, rp, mount, gy, kit);
     const ly = p.y;
     h += `<g stroke="#f59e0b" fill="#f59e0b"><line x1="${p.x - 12}" y1="${ly}" x2="${p.x + p.w + 12}" y2="${ly}" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${p.x + p.w + 12}" y="${ly - 6}" text-anchor="end" font-size="11" stroke="none">GPU limit ${lim} mm</text></g>`;
   } else {

@@ -87,6 +87,7 @@ export function Preview({ state, problems, onSelect, onLcd, onChooseCase, fanEdi
         radPos: state.radPos,
         radTubes: state.radTubes,
         gpuMount: state.gpuMount,
+        gpuKit: state.gpuKit,
         fans,
         reverse,
         thick,
@@ -94,7 +95,7 @@ export function Preview({ state, problems, onSelect, onLcd, onChooseCase, fanEdi
         selected: state.sel,
         spin: state.spin,
       }),
-    [c, p, state.radPos, state.radTubes, state.gpuMount, fans, reverse, thick, state.lcd, state.sel, state.spin],
+    [c, p, state.radPos, state.radTubes, state.gpuMount, state.gpuKit, fans, reverse, thick, state.lcd, state.sel, state.spin],
   );
   const svg = useMemo(() => renderScene(scene), [scene]);
   const flow = useMemo(() => coolerFlow(c, scene.cool, state.radPos, state.fans), [c, scene.cool, state.radPos, state.fans]);
