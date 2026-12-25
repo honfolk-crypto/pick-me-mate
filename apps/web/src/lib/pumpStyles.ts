@@ -14,6 +14,7 @@
  * every look to that.
  */
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { screenMm, type PumpScreen } from '@pcbuilder/shared';
 
 import { hueStrip, spun, turned } from './fanKit';
@@ -484,6 +485,73 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       // The OLED runs to the back edge of the face towards the glass (Lian Li's photos), the rest down the side.
       wrapHead({ x0: x1 - W, x1, z0: 30, d: D, r: 15, edge: 'glow', fillTop: true });
       tube = { at: new THREE.Vector3(0, 0, 18), face: [30, 30] };
+      break;
+    }
+
+    // ----- be quiet! -----
+    case 'light-loop-lcd': {
+      // Light Loop IO LCD: a dark ribbed cover over a lit body. The ribs run in from the sides to a bright ring round
+      // the screen, so the light shows in the slots between them, on the face and down the sides.
+      const [hw, hd] = [W / 2, D / 2];
+      const rim = 9;
+      /** The cover's edge, `inset` mm in, seen from the middle at this angle. */
+      const edge = (a: number, inset: number): [number, number] => {
+        const [c, sn] = [Math.cos(a), Math.sin(a)];
+        const [x, y, r] = [hw - inset, hd - inset, rim - inset];
+        const t = Math.min(x / Math.max(Math.abs(c), 1e-6), y / Math.max(Math.abs(sn), 1e-6));
+        const [ex, ey] = [Math.abs(c) * t - (x - r), Math.abs(sn) * t - (y - r)];
+        if (ex <= 0 || ey <= 0) return [c * t, sn * t];
+        const [qx, qy] = [x - r, y - r];
+        const b = Math.abs(c) * qx + Math.abs(sn) * qy;
+        const far = b + Math.sqrt(Math.max(0, b * b - (qx * qx + qy * qy - r * r)));
+        return [c * far, sn * far];
+      };
+      rbox(W - 8, D - 8, 0, 10, 8, body, 0, 0, 0.8);
+      rbox(W - 0.4, D - 0.4, 9, 17, rim, body, 0, 0, 0.8);
+      rbox(W - 3.6, D - 3.6, 17, H - 2.2, rim - 1.8, dark, 0, 0, 0.6);
+      const glow = lit();
+      const seg = 96;
+      const strip = (at: (a: number) => [number[], number[]]) => {
+        const g = ringGeo(1, 2, seg);
+        const pos = g.getAttribute('position');
+        for (let i = 0; i <= seg; i++) at((i / seg) * Math.PI * 2).forEach((v, j) => pos.setXYZ(i * 2 + j, v[0]!, v[1]!, v[2]!));
+        g.computeVertexNormals();
+        return g;
+      };
+      const R = 22.6;
+      mesh(strip((a) => [[Math.cos(a) * R, Math.sin(a) * R, H - 1.6], [...edge(a, 1.6), H - 1.6]]), glow);
+      mesh(strip((a) => [[...edge(a, 1.6), H - 1.6], [...edge(a, 1.6), 18]]), glow);
+      // Rib starts evenly spaced round the edge, each leaning a little on its way to the ring.
+      const ribs = 48;
+      const pts = Array.from({ length: 720 }, (_, i) => edge((i / 720) * Math.PI * 2, 0));
+      const bars: THREE.BufferGeometry[] = [];
+      const run = [0];
+      pts.forEach((q, i) => run.push(run[i]! + Math.hypot(pts[(i + 1) % 720]![0] - q[0], pts[(i + 1) % 720]![1] - q[1])));
+      for (let i = 0; i < ribs; i++) {
+        const want = ((i + 0.5) / ribs) * run[720]!;
+        const a = (run.findIndex((v) => v >= want) / 720) * Math.PI * 2;
+        const [x, y] = edge(a, 0.8);
+        const a1 = a + 0.1;
+        const [ix, iy] = [Math.cos(a1) * (R + 0.6), Math.sin(a1) * (R + 0.6)];
+        const [dx, dy] = [x - ix, y - iy];
+        const len = Math.hypot(dx, dy);
+        const [nx, ny] = [-dy / len, dx / len];
+        const bar = new THREE.Shape([[ix + nx * 0.7, iy + ny * 0.7], [ix - nx * 0.7, iy - ny * 0.7], [x - nx * 1.25, y - ny * 1.25], [x + nx * 1.25, y + ny * 1.25]].map(([u, v]) => new THREE.Vector2(u, v)));
+        bars.push(extrude(bar, H - 2.2, H, 0.3));
+        const wall = new THREE.Shape([[x - dx / len * 1.9 + nx * 1.25, y - dy / len * 1.9 + ny * 1.25], [x - dx / len * 1.9 - nx * 1.25, y - dy / len * 1.9 - ny * 1.25], [x - nx * 1.25, y - ny * 1.25], [x + nx * 1.25, y + ny * 1.25]].map(([u, v]) => new THREE.Vector2(u, v)));
+        bars.push(extrude(wall, 16, H - 0.4, 0));
+      }
+      mesh(mergeGeometries(bars)!, body);
+      bars.forEach((g) => g.dispose());
+      mesh(ringGeo(R - 2.6, R + 0.4), glow, 0, 0, H - 0.4);
+      cyl(R - 2.4, H - 4, H - 0.6, black);
+      disc(R - 2.8, H - 0.3, screenM);
+      // A tab with a cross-head screw at the top and the bottom.
+      for (const sg of [-1, 1]) {
+        rbox(12, 8, 10, 14, 2, body, 0, sg * (hd + 3), 0.4);
+        cyl(3.4, 14, 16.4, dark, 0, sg * (hd + 3.4));
+      }
+      tube = { at: new THREE.Vector3(0, 0, 24), face: [hw - 0.4, hd - 0.4] };
       break;
     }
 

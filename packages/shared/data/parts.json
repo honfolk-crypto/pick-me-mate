@@ -29593,6 +29593,148 @@
  },
  {
   "category": "cool",
+  "slug": "cool-be-quiet-light-loop-io-lcd-360mm",
+  "name": "Light Loop IO LCD 360mm",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW032",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-loop-io-lcd-360mm",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 64,
+    "d": 62,
+    "h": 54
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-light-loop-io-lcd-360mm-white",
+  "name": "Light Loop IO LCD 360mm White",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW033",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-loop-io-lcd-360mm-white",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 64,
+    "d": 62,
+    "h": 54
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-light-loop-io-lcd-240mm",
+  "name": "Light Loop IO LCD 240mm",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW034",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-loop-io-lcd-240mm",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 64,
+    "d": 62,
+    "h": 54
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-light-loop-io-lcd-240mm-white",
+  "name": "Light Loop IO LCD 240mm White",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW035",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-loop-io-lcd-240mm-white",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 64,
+    "d": 62,
+    "h": 54
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-be-quiet-silent-loop-3-360mm",
   "name": "Silent Loop 3 360mm",
   "brand": "be quiet!",
@@ -46480,6 +46622,48 @@
  },
  {
   "category": "fan",
+  "slug": "fan-be-quiet-silent-wings-4-140mm-pwm",
+  "name": "Silent Wings 4 140mm PWM Black",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL096",
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-wings-4-140mm-pwm",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1100,
+   "cfm": 51.3,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-silent-wings-4-140mm-pwm-white",
+  "name": "Silent Wings 4 140mm PWM White",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL116",
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-wings-4-140mm-pwm-white",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1100,
+   "cfm": 51.3,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-tl-120-3-pack",
   "name": "UNI FAN TL 120 Black (3 pack)",
   "brand": "Lian Li",
@@ -46608,6 +46792,134 @@
    ]
   },
   "image": "/parts/maker/fan-be-quiet-pure-wings-3-120mm-pwm-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-120mm-pwm-3-pack",
+  "name": "Pure Wings 3 120mm PWM Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL141",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-wings-3-120mm-pwm-3-pack",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1600,
+   "cfm": 49.9,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-120mm-pwm-high-speed",
+  "name": "Pure Wings 3 120mm PWM high-speed Black",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL106",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-wings-3-120mm-pwm-high-speed",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 59.6,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-120mm-pwm-high-speed-white",
+  "name": "Pure Wings 3 120mm PWM high-speed White",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL111",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-wings-3-120mm-pwm-hs-white",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 59.6,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-120mm-pwm-high-speed-3-pack",
+  "name": "Pure Wings 3 120mm PWM high-speed Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL140",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-wings-3-120mm-pwm-hs-3-pack",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 59.6,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-120mm-pwm-reverse-3-pack",
+  "name": "Pure Wings 3 120mm PWM Reverse Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL137",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-wings-3-120mm-pwm-reverse-3-pack",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 47.1,
+   "conn": "4-pin PWM",
+   "rev": 1,
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-120mm-pwm-reverse-3-pack-white",
+  "name": "Pure Wings 3 120mm PWM Reverse White (3 pack)",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL136",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-wings-3-120mm-pwm-reverse-white-3-pack",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 47.1,
+   "conn": "4-pin PWM",
+   "rev": 1,
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -47370,6 +47682,272 @@
  },
  {
   "category": "fan",
+  "slug": "fan-be-quiet-light-wings-120mm-pwm",
+  "name": "Light Wings 120mm PWM Black",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL072",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-120mm-pwm",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1700,
+   "cfm": 41.5,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-120mm-pwm-3-pack",
+  "name": "Light Wings 120mm PWM Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL076",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-120mm-pwm-3-pack",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1700,
+   "cfm": 41.5,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-120mm-pwm-3-pack-white",
+  "name": "Light Wings 120mm PWM White (3 pack)",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL100",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-120mm-pwm-3-pack-white",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1700,
+   "cfm": 41.5,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-120mm-pwm-high-speed",
+  "name": "Light Wings 120mm PWM high-speed Black",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL073",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-120mm-pwm-high-speed",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2500,
+   "cfm": 52.3,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-140mm-pwm",
+  "name": "Light Wings 140mm PWM Black",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL074",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-140mm-pwm",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 56,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-140mm-pwm-3-pack",
+  "name": "Light Wings 140mm PWM Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL078",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-140mm-pwm-3-pack",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 56,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-140mm-pwm-3-pack-white",
+  "name": "Light Wings 140mm PWM White (3 pack)",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL102",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-140mm-pwm-3-pack-white",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 56,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-140mm-pwm-high-speed",
+  "name": "Light Wings 140mm PWM high-speed Black",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL075",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-140mm-pwm-high-speed",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 2200,
+   "cfm": 71.7,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-140mm-pwm-high-speed-3-pack",
+  "name": "Light Wings 140mm PWM high-speed Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL079",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-140mm-pwm-hs-3-pack",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 2200,
+   "cfm": 71.7,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-140mm-pwm-high-speed-3-pack-white",
+  "name": "Light Wings 140mm PWM high-speed White (3 pack)",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL103",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-140mm-pwm-hs-3-pack-white",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 2200,
+   "cfm": 71.7,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-140mm-pwm-reverse",
+  "name": "Light Wings 140mm PWM Reverse Black",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL134",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-140mm-pwm-reverse-black",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1300,
+   "cfm": 51.4,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "rev": 1,
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-140mm-pwm-reverse-white",
+  "name": "Light Wings 140mm PWM Reverse White",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL135",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-140mm-pwm-reverse-white",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1300,
+   "cfm": 51.4,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "rev": 1,
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-be-quiet-light-wings-lx-120mm-pwm-high-speed",
   "name": "Light Wings LX 120mm PWM high-speed Black",
   "brand": "be quiet!",
@@ -47392,6 +47970,140 @@
  },
  {
   "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-120mm-pwm-high-speed-3-pack",
+  "name": "Light Wings LX 120mm PWM high-speed Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL124",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-120mm-pwm-hs-3-pack",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 61.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-120mm-pwm-high-speed-3-pack-white",
+  "name": "Light Wings LX 120mm PWM high-speed White (3 pack)",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL125",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-120mm-pwm-hs-3-pack-w",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 61.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-120mm-pwm-3-pack",
+  "name": "Light Wings LX 120mm PWM Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL121",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-120mm-pwm-3-pack",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1600,
+   "cfm": 51.5,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-120mm-pwm-3-pack-white",
+  "name": "Light Wings LX 120mm PWM White (3 pack)",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL122",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-120mm-pwm-3-pack-w",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1600,
+   "cfm": 51.5,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-120mm-pwm-reverse",
+  "name": "Light Wings LX 120mm PWM Reverse Black",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL132",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-120mm-pwm-reverse-black",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 48.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "rev": 1,
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-120mm-pwm-reverse-white",
+  "name": "Light Wings LX 120mm PWM Reverse White",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL133",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-120mm-pwm-reverse-white",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 48.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "rev": 1,
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-be-quiet-light-wings-lx-140mm-pwm-high-speed",
   "name": "Light Wings LX 140mm PWM high-speed Black",
   "brand": "be quiet!",
@@ -47409,6 +48121,162 @@
    "conn": "4-pin PWM",
    "col": [
     "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-140mm-pwm-high-speed-3-pack",
+  "name": "Light Wings LX 140mm PWM high-speed Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL130",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-140mm-pwm-hs-3-pack",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 75.3,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-140mm-pwm-high-speed-3-pack-white",
+  "name": "Light Wings LX 140mm PWM high-speed White (3 pack)",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL131",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-140mm-pwm-hs-3-pack-w",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 75.3,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-140mm-pwm",
+  "name": "Light Wings LX 140mm PWM Black",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL126",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-140mm-pwm",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1200,
+   "cfm": 56,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-140mm-pwm-3-pack",
+  "name": "Light Wings LX 140mm PWM Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL127",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-140mm-pwm-3-pack",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 1200,
+   "cfm": 56,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-140mm-pwm-3-pack-white",
+  "name": "Light Wings LX 140mm PWM White (3 pack)",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL128",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-140mm-pwm-3-pack-w",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 1200,
+   "cfm": 56,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-140mm-pwm-reverse-3-pack",
+  "name": "Light Wings LX 140mm PWM Reverse Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL154",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-140mm-pwm-reverse-3-pack",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 1200,
+   "cfm": 60.4,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "rev": 1,
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-140mm-pwm-reverse-3-pack-white",
+  "name": "Light Wings LX 140mm PWM Reverse White (3 pack)",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL155",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-140mm-pwm-reverse-3-pack-w",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 1200,
+   "cfm": 60.4,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "rev": 1,
+   "col": [
+    "White"
    ]
   }
  },
@@ -47814,6 +48682,48 @@
  },
  {
   "category": "fan",
+  "slug": "fan-be-quiet-silent-wings-4-120mm-pwm",
+  "name": "Silent Wings 4 120mm PWM Black",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL093",
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-wings-4-120mm-pwm",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1600,
+   "cfm": 48.7,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-silent-wings-4-120mm-pwm-white",
+  "name": "Silent Wings 4 120mm PWM White",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL114",
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-wings-4-120mm-pwm-white",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1600,
+   "cfm": 48.7,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-be-quiet-silent-wings-pro-4-140mm-pwm",
   "name": "Silent Wings Pro 4 140mm PWM Black",
   "brand": "be quiet!",
@@ -48064,6 +48974,27 @@
    ]
   },
   "image": "/parts/maker/fan-be-quiet-pure-wings-3-140mm-pwm-high-speed-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-140mm-pwm-high-speed-3-pack",
+  "name": "Pure Wings 3 140mm PWM high-speed Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL138",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-wings-3-140mm-pwm-hs-3-pack",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 72.2,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -48692,6 +49623,27 @@
    ]
   },
   "image": "/parts/maker/fan-be-quiet-pure-wings-3-140mm-pwm-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-140mm-pwm-3-pack",
+  "name": "Pure Wings 3 140mm PWM Black (3 pack)",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL139",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-wings-3-140mm-pwm-3-pack",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 1200,
+   "cfm": 57.4,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
  },
  {
   "category": "fan",

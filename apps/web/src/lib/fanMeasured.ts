@@ -302,6 +302,11 @@ const SW4: Blades = { n: 7, r: [27, 32, 38, 43, 48, 53, 59], sweep: [0, 7, 14, 2
 /** be quiet! Light Wings Pro IO, straight-on (the reverse one looks the same from the front). */
 /** be quiet! Light Wings high-speed, from its front picture squared up on the screw holes. */
 const LW: Blades = { n: 9, r: [20.7, 25, 30, 35, 40, 45, 50, 52.2], sweep: [0, 9, 17.5, 27, 35, 43, 50, 51], gap: [12, 10, 10, 9, 8, 8, 10, 15], ridges: 10, point: 0.15 };
+/** The quieter Light Wings: seven blades, squared up the same way. */
+const LW7: Blades = { n: 7, r: [20.7, 25, 30, 35, 40, 45, 50, 52.2], sweep: [0, 7, 14, 20, 25.5, 32, 36, 37], gap: [22, 20, 19, 17, 16, 14, 13, 18], ridges: 10, point: 0.15 };
+/** Light Wings Reverse, a 140 mm fan. */
+const LWR: Blades = { n: 7, r: [22.8, 29, 35, 41, 47, 52.5, 58, 60.8], sweep: [0, 6, 12, 18, 24, 29, 34, 36], gap: [17, 15, 14, 13, 12, 12, 13, 17], ridges: 10, point: 0.05 };
+const PW3R: Blades = { n: 7, r: [20, 25, 30, 35, 40, 45, 50, 55.5], sweep: [0, 7, 13, 20, 26, 32, 37, 41], gap: [14, 13, 12, 12, 12, 13, 14, 18], ridges: 10, point: 0.05 };
 const LWP: Blades = { n: 9, r: [20.5, 25, 30, 35, 40, 45, 48.6], sweep: [0, 10, 20, 30.5, 41.5, 52, 55], gap: [10.5, 10, 10, 10, 11, 13, 17], ridges: 10, point: 0.2 };
 const SWP4: Blades = { n: 9, r: [26, 30, 34, 38, 42, 46, 50], sweep: [0, 6, 12, 18, 24, 30, 37], gap: [5, 5, 4, 5, 6, 6, 8], ridges: 10, point: 0.3 };
 const PW3: Blades = { n: 7, r: [24, 30, 35, 41, 47, 53, 58, 64], sweep: [0, 5, 9, 13, 17, 22, 27, 32], gap: [14, 16, 18, 19, 19, 18, 18, 19], ridges: 11 };
@@ -1153,6 +1158,38 @@ const ringWord = (text: string, r: number, h: number, ink: string, from: number,
   g.restore();
 };
 
+/** be quiet! Light Wings: a frosted light ring stands round the opening; four thin arcs glow at the back, between the struts. */
+function lightWingsBody(k: Kit) {
+  const { h, f, b } = k;
+  const face = f - 1.6;
+  k.duct(1.6, 2);
+  // Each corner stands level with the face; between the corners the frame dips and draws in.
+  const outline = () => shapeOf([0, 1, 2, 3].flatMap((i) => turnPts([[h - 1.8, -30], [h - 1.8, 30], [h - 0.3, 35], [h - 0.3, h - 4.5], [h - 1.6, h - 1.6], [h - 4.5, h - 0.3], [35, h - 0.3], [30, h - 1.8]], i)));
+  k.flange(outline(), face - 4, face, [7.5, 2.3]);
+  k.flange(outline(), b, b + 4, [7.5, 2.3]);
+  k.posts(7.5, 5);
+  const pad = k.corner([[3.2, 6], [6, 3.2], [16, 3.2], [21.6, 6.4], [21.6, 13.5], [18, 20], [13.5, 21.6], [6.4, 21.6], [3.2, 16]]);
+  k.piece('pad', pad, face - 0.1, face + 0.35);
+  k.piece('pad', pad, b - 0.35, b + 0.1);
+  k.screws(7.5, 2.2, 3.4, 'pad', 0.4);
+  k.blind(7.5, 2.2, 0.45);
+  const lap = (r: number) => 1 / (2 * Math.PI * r);
+  // The ring's rounded front as three bands, over a frosted wall.
+  const r0 = k.open - 0.6;
+  k.light(ribbon(arcPts(r0 + 3, 0, 360, 72), 3.4, f - 0.05, k.phase, lap(r0 + 3), true));
+  for (const [r, z] of [[r0 + 0.7, f - 0.5], [r0 + 5.2, f - 0.5]] as const) k.light(ribbon(arcPts(r, 0, 360, 72), 1.4, z, k.phase, lap(r), true), 0.75);
+  for (const r of [r0, r0 + 5.9]) k.light(litWall(arcPts(r, 0, 360, 72), face - 0.4, f - 0.5, k.phase, lap(r)), 0.7);
+  const rb = k.open + 3.2;
+  for (let i = 0; i < 4; i++) k.light(ribbon(arcPts(rb, i * 90 - 10, i * 90 + 58, 18), 1, b - 0.14, k.phase + i / 4, lap(rb)), 0.8);
+  k.sideWord('be quiet!', 26, -1, k.open + 1.75, '#3d3f44', 2);
+}
+const LIGHT_WINGS: Look = {
+  blades: LW7, hub: 20.7, cap: 15.8, open: 54, back: 20.5, struts: { n: 4, w: 6, a: 19, bend: -45 },
+  frame: ['#26282b', '#e2e4e7'], blade: ['#303236', '#e6e8eb'], capCol: ['#1b1c1e', '#eceef0'],
+  print: (w) => beQuiet(27, w ? '#3a3c40' : '#ffffff'),
+  backLabel: () => label(19, '#141517', '#e9ebee', [['be quiet!', 18, -10], ['LIGHT WINGS', 23, -4], ['Made in China', 12, 9]]),
+  body: lightWingsBody,
+};
 /** be quiet! Light Wings Pro IO, from straight-on front and side pictures. */
 const PRO_IO: Look = {
   blades: LWP, hub: 20.2, cap: 17.6, open: 54, back: 20, struts: { n: 4, w: 5.5, a: 45, bend: -40 },
@@ -1485,36 +1522,13 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     backLabel: () => both(thinRing(18.5, 1, '#8b8e94'), word('PHANTEKS', 26, -3, '#b9bcc1', '700')),
     body: (k) => m25Body(k, false),
   },
-  // Light Wings: a frosted light ring stands round the opening; four thin arcs glow at the back, between the struts.
   'light-wings': {
-    blades: LW, hub: 20.7, cap: 15.8, open: 54, back: 20.5, struts: { n: 4, w: 6, a: 19, bend: -45 },
-    frame: ['#26282b', '#cfd2d5'], blade: ['#303236', '#d2d4d8'], capCol: ['#1b1c1e', '#eceef0'],
-    print: () => beQuietOrange(27),
-    backLabel: () => label(19, '#141517', '#e9ebee', [['be quiet!', 18, -10], ['LIGHT WINGS', 23, -4], ['Made in China', 12, 9]]),
-    body: (k) => {
-      const { h, f, b } = k;
-      const face = f - 1.6;
-      k.duct(1.6, 2);
-      // Each corner stands level with the face; between the corners the frame dips and draws in.
-      const outline = () => shapeOf([0, 1, 2, 3].flatMap((i) => turnPts([[h - 1.8, -30], [h - 1.8, 30], [h - 0.3, 35], [h - 0.3, h - 4.5], [h - 1.6, h - 1.6], [h - 4.5, h - 0.3], [35, h - 0.3], [30, h - 1.8]], i)));
-      k.flange(outline(), face - 4, face, [7.5, 2.3]);
-      k.flange(outline(), b, b + 4, [7.5, 2.3]);
-      k.posts(7.5, 5);
-      const pad = k.corner([[3.2, 6], [6, 3.2], [16, 3.2], [21.6, 6.4], [21.6, 13.5], [18, 20], [13.5, 21.6], [6.4, 21.6], [3.2, 16]]);
-      k.piece('pad', pad, face - 0.1, face + 0.35);
-      k.piece('pad', pad, b - 0.35, b + 0.1);
-      k.screws(7.5, 2.2, 3.4, 'pad', 0.4);
-      k.blind(7.5, 2.2, 0.45);
-      const lap = (r: number) => 1 / (2 * Math.PI * r);
-      // The ring's rounded front as three bands, over a frosted wall.
-      const r0 = k.open - 0.6;
-      k.light(ribbon(arcPts(r0 + 3, 0, 360, 72), 3.4, f - 0.05, k.phase, lap(r0 + 3), true));
-      for (const [r, z] of [[r0 + 0.7, f - 0.5], [r0 + 5.2, f - 0.5]] as const) k.light(ribbon(arcPts(r, 0, 360, 72), 1.4, z, k.phase, lap(r), true), 0.75);
-      for (const r of [r0, r0 + 5.9]) k.light(litWall(arcPts(r, 0, 360, 72), face - 0.4, f - 0.5, k.phase, lap(r)), 0.7);
-      for (let i = 0; i < 4; i++) k.light(ribbon(arcPts(57.2, i * 90 - 10, i * 90 + 58, 18), 1, b - 0.14, k.phase + i / 4, lap(57.2)), 0.8);
-      k.sideWord('be quiet!', 26, -1, k.open + 1.75, '#3d3f44', 2);
-    },
+    ...LIGHT_WINGS,
+    blades: LW,
+    print: (w) => (w ? beQuiet(27, '#3a3c40') : beQuietOrange(27)),
   },
+  'light-wings-7': LIGHT_WINGS,
+  'light-wings-r': { ...LIGHT_WINGS, blades: LWR, hub: 22.8, cap: 19.3, open: 63, back: 24, struts: { n: 4, w: 7, a: 19, bend: -45 } },
   'light-wings-lx': {
     blades: LWLX, hub: 22, cap: 17.5, open: 56.5, back: 21, struts: { n: 4, w: 4, a: 45, bend: -35 },
     frame: ['#26282b', '#cfd2d5'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#0f1012', '#eceef0'],
@@ -1771,6 +1785,14 @@ const LOOKS: Record<MeasuredLookId, Look> = {
       groove(k.corner([[28 * s, 2.6], [14.6, 2.6], [14.6, 7.5]]), 0.7);
       groove(k.corner([[2.6, 28 * s], [2.6, 14.6], [7.5, 14.6]]), 0.7);
     },
+  },
+  // Pure Wings 3 Reverse 120.
+  'pure-wings-3-r': {
+    blades: PW3R, hub: 20, cap: 16.5, open: 57, back: 18.5, struts: { n: 4, w: 4, a: 45, bend: 35 },
+    frame: ['#26282b', '#cfd2d5'], blade: ['#36393d', '#d6d8dc'], capCol: ['#17181a', '#eceef0'],
+    print: (w) => beQuiet(23, w ? '#8d9197' : '#ffffff'),
+    backLabel: () => label(17.5, '#121315', '#f2f3f5', [['be quiet!', 14, -9], ['PURE WINGS 3 REVERSE', 25, -4]]),
+    body: (k) => LOOKS['pure-wings-3'].body(k),
   },
   p28: {
     blades: P28, hub: 23, cap: 20, open: 54.5, back: 22, struts: { n: 4, w: 4.5, a: 30, bend: -35 },
@@ -2701,6 +2723,8 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     'p12-max': ['#5a5d62', '#b9bdc3'],
     'p12-argb': ['#5f666b', '#c9cccf'],
     'light-wings': ['#1e1f20', '#dfe1e4'],
+    'light-wings-7': ['#1e1f20', '#dfe1e4'],
+    'light-wings-r': ['#1e1f20', '#dfe1e4'],
     'p12-max-argb': ['#76797e', '#d6d9dd'],
     t30: ['#7b7e83', '#7b7e83'],
     'mobius-navy': ['#24334a', '#24334a'],

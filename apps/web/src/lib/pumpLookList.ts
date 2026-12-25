@@ -27,6 +27,7 @@ export type PumpLookId =
   | 'hs2-lcd-s'
   | 'hs-lcd'
   | 'hs2-oled'
+  | 'light-loop-lcd'
   | 'kraken'
   | 'kraken-elite'
   | 'titan-lcd'
@@ -91,6 +92,7 @@ export const PUMP_LOOK_INFO: Record<PumpLookId, LookInfo> = {
   'hs2-lcd-s': { cols: BW, sleeve: 1 },
   'hs-lcd': { cols: BW, sleeve: 1 },
   'hs2-oled': { cols: BW, sleeve: 1 },
+  'light-loop-lcd': { cols: BW, sleeve: 1 },
   kraken: { cols: BW, sleeve: 1 },
   'kraken-elite': { cols: BW, sleeve: 1 },
   'titan-lcd': { cols: BW, sleeve: 1 },
@@ -141,6 +143,8 @@ export const PUMP_LOOKS: Record<string, PumpLookId> = {
   'cool-lian-li-hydroshift-ii-lcd-c-360cl': 'hs2-lcd-c',
   'cool-lian-li-hydroshift-ii-lcd-s-360tl': 'hs2-lcd-s',
   'cool-lian-li-hydroshift-ii-lcd-s-360cl': 'hs2-lcd-s',
+  'cool-be-quiet-light-loop-io-lcd-240mm': 'light-loop-lcd',
+  'cool-be-quiet-light-loop-io-lcd-360mm': 'light-loop-lcd',
   'cool-lian-li-hydroshift-lcd-360s': 'hs-lcd',
   'cool-lian-li-hydroshift-lcd-360r': 'hs-lcd',
   'cool-lian-li-hydroshift-lcd-360tl': 'hs-lcd',

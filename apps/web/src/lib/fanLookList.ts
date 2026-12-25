@@ -23,6 +23,7 @@ export type MeasuredLookId =
   | 'silent-wings-4'
   | 'silent-wings-pro-4'
   | 'pure-wings-3'
+  | 'pure-wings-3-r'
   | 'p28'
   | 'tl-wireless'
   | 'tl-lcd-wireless'
@@ -84,6 +85,8 @@ export type MeasuredLookId =
   | 'fl12-se'
   | 'f120p'
   | 'light-wings'
+  | 'light-wings-7'
+  | 'light-wings-r'
   | 'light-wings-lx'
   | 'tl-c12b-s'
   | 'tl-e12b-s'
@@ -186,7 +189,9 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'rota-sl': { sizes: [120, 140] },
   'rota-pro': { sizes: [120], unlit: 1 },
   'air-fusion': { sizes: [120], depth: { 120: 28 } },
-  'light-wings': { sizes: [120] },
+  'light-wings': { sizes: [120, 140] },
+  'light-wings-7': { sizes: [120, 140] },
+  'light-wings-r': { sizes: [140] },
   fobr: { sizes: [120], uni: 3 },
   'air-fusion-3': { sizes: [120], depth: { 120: 28 }, uni: 3 },
   rx120: { sizes: [120, 140] },
@@ -264,6 +269,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'silent-wings-4': { sizes: [120, 140], unlit: 1 },
   'silent-wings-pro-4': { sizes: [120, 140], unlit: 1 },
   'pure-wings-3': { sizes: [120, 140], unlit: 1 },
+  'pure-wings-3-r': { sizes: [120], unlit: 1 },
   p28: { sizes: [120], depth: { 120: 28 }, unlit: 1 },
   'tl-wireless': { sizes: [120], depth: { 120: 28 } },
   'tl-lcd-wireless': { sizes: [120], depth: { 120: 28 } },
@@ -355,6 +361,29 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-formula-v-line-air-fusion-1': 'air-fusion',
   'fan-formula-v-line-air-fusion-1-reverse': 'air-fusion',
   'fan-be-quiet-light-wings-120mm-pwm-high-speed-3-pack': 'light-wings',
+  'fan-be-quiet-light-wings-120mm-pwm': 'light-wings-7',
+  'fan-be-quiet-light-wings-120mm-pwm-3-pack': 'light-wings-7',
+  'fan-be-quiet-light-wings-120mm-pwm-high-speed': 'light-wings',
+  'fan-be-quiet-light-wings-140mm-pwm': 'light-wings-7',
+  'fan-be-quiet-light-wings-140mm-pwm-3-pack': 'light-wings-7',
+  'fan-be-quiet-light-wings-140mm-pwm-high-speed': 'light-wings',
+  'fan-be-quiet-light-wings-140mm-pwm-high-speed-3-pack': 'light-wings',
+  'fan-be-quiet-light-wings-140mm-pwm-reverse': 'light-wings-r',
+  'fan-be-quiet-light-wings-lx-120mm-pwm-high-speed-3-pack': 'light-wings-lx',
+  'fan-be-quiet-light-wings-lx-120mm-pwm-3-pack': 'light-wings-lx',
+  'fan-be-quiet-light-wings-lx-120mm-pwm-reverse': 'light-wings-lx',
+  'fan-be-quiet-light-wings-lx-140mm-pwm-high-speed-3-pack': 'light-wings-lx',
+  'fan-be-quiet-light-wings-lx-140mm-pwm': 'light-wings-lx',
+  'fan-be-quiet-light-wings-lx-140mm-pwm-3-pack': 'light-wings-lx',
+  'fan-be-quiet-light-wings-lx-140mm-pwm-reverse-3-pack': 'light-wings-lx',
+  'fan-be-quiet-silent-wings-4-120mm-pwm': 'silent-wings-4',
+  'fan-be-quiet-silent-wings-4-140mm-pwm': 'silent-wings-4',
+  'fan-be-quiet-pure-wings-3-120mm-pwm-3-pack': 'pure-wings-3',
+  'fan-be-quiet-pure-wings-3-120mm-pwm-high-speed': 'pure-wings-3',
+  'fan-be-quiet-pure-wings-3-120mm-pwm-high-speed-3-pack': 'pure-wings-3',
+  'fan-be-quiet-pure-wings-3-120mm-pwm-reverse-3-pack': 'pure-wings-3-r',
+  'fan-be-quiet-pure-wings-3-140mm-pwm-3-pack': 'pure-wings-3',
+  'fan-be-quiet-pure-wings-3-140mm-pwm-high-speed-3-pack': 'pure-wings-3',
   'fan-tryx-fobr-argb-360': 'fobr',
   'fan-formula-v-line-air-fusion-3': 'air-fusion-3',
   'fan-formula-v-line-air-fusion-3-reverse': 'air-fusion-3',
@@ -575,7 +604,9 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-be-quiet-pure-loop-3-lx-240mm': 'light-wings-lx',
   'cool-be-quiet-pure-loop-3-lx-360mm': 'light-wings-lx',
   'cool-be-quiet-light-loop-240mm': 'light-wings-lx',
+  'cool-be-quiet-light-loop-io-lcd-240mm': 'light-wings-lx',
   'cool-be-quiet-light-loop-360mm': 'light-wings-lx',
+  'cool-be-quiet-light-loop-io-lcd-360mm': 'light-wings-lx',
   'cool-corsair-nautilus-240-rs': 'rs120-black',
   'cool-corsair-nautilus-360-rs': 'rs120-black',
   'cool-corsair-nautilus-240-rs-white': 'rs120',

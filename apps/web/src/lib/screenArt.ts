@@ -698,6 +698,16 @@ function atmosLoad(g: G, w: number, h: number) {
 }
 
 /** DeepCool MYSTIQUE: the CPU temperature over a round patch of fine teal squares, three smaller readings below. */
+/** Light Loop IO LCD: the name, the coolant temperature and "Liquid", white on black. */
+function beQuietLiquid(g: G, w: number, h: number) {
+  g.fillStyle = '#060607';
+  g.fillRect(0, 0, w, h);
+  text(g, 'be quiet!', w / 2, h * 0.245, w * 0.1, '#f2f3f5', 'center', 800);
+  text(g, '38', w * 0.47, h * 0.5, w * 0.38, '#f2f3f5', 'center', 800);
+  text(g, '°', w * 0.765, h * 0.46, w * 0.26, '#f2f3f5', 'center', 700);
+  text(g, 'Liquid', w / 2, h * 0.755, w * 0.1, '#b9bbbf', 'center', 500);
+}
+
 function mystiqueTemp(g: G, w: number, h: number) {
   g.fillStyle = '#050607';
   g.fillRect(0, 0, w, h);
@@ -982,6 +992,7 @@ const ART: Record<PumpLookId, (g: G, w: number, h: number) => void> = {
   'hs2-lcd-c': hs2c,
   'hs2-lcd-s': hs2s,
   'hs-lcd': hs1,
+  'light-loop-lcd': beQuietLiquid,
   'hs2-oled': hs2oled,
   kraken,
   'kraken-elite': krakenElite,
@@ -1026,6 +1037,7 @@ export const STOCK_WORDS: Record<PumpLookId, string> = {
   'galahad-lcd': 'the CPU temperature "58°C" over a colour swirl',
   'hs2-lcd-c': 'the CPU temperature and pump speed',
   'hs-lcd': 'the CPU and GPU load on round dials with their temperatures, over the Earth',
+  'light-loop-lcd': 'the coolant temperature "38°" in white on black under the be quiet! name',
   'hs2-lcd-s': 'the water temperature 24°C and pump speed 2000 RPM',
   kraken: 'NZXT, the liquid temperature "32°" and a cyan to violet arc',
   'kraken-elite': 'NZXT, the GPU temperature "32°" with CPU 34° and Liquid 29° beside it, and a thin cyan to violet arc round the edge',
