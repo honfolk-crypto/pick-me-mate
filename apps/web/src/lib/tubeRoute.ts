@@ -640,12 +640,13 @@ export function settleTube(r: TubeRoute, room = r.room): { curve: THREE.Curve<TH
 export function pairGap(pair: THREE.Curve<THREE.Vector3>[], parts: THREE.Box3[]): number {
   let least = Infinity;
   let through = 0;
+  const inside = parts.map((b) => b.clone().expandByScalar(-1)); // brushing past is not going through
   for (const c of pair) {
     const from = c.getPoint(0);
     for (const p of c.getPoints(80)) {
       if (p.distanceTo(from) <= 45) continue;
       for (const b of parts) least = Math.min(least, b.distanceToPoint(p));
-      if (parts.some((b) => b.containsPoint(p))) through++;
+      if (p.distanceTo(from) > 55 && inside.some((b) => b.containsPoint(p))) through++;
     }
   }
   return through ? -through : least;

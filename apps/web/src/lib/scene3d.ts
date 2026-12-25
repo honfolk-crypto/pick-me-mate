@@ -2108,7 +2108,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // On a small board the heatsinks can stand right against the fittings on every side: there they sit further up the head.
     let spot = { at: pumpAt, face };
     const own = spot;
-    for (let by = 0; (best?.gap ?? 0) < 2 && by <= 48; by += 8) {
+    for (let by = 0; (best?.gap ?? -1) < 0 && by <= 48; by += 8) {
       const up = by ? higher?.(by) : own;
       if (!up) break;
       ({ at: pumpAt, face } = up);
