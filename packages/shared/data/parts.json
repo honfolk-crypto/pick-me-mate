@@ -30676,6 +30676,32 @@
  },
  {
   "category": "cool",
+  "slug": "cool-cooler-master-hyper-212-halo-white",
+  "name": "Hyper 212 Halo White",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.coolermaster.com/en-global/products/hyper-212-halo-white/",
+  "specs": {
+   "h": 154,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-cooler-master-hyper-212-3dhp-black",
   "name": "Hyper 212 3DHP Black",
   "brand": "Cooler Master",
@@ -30698,6 +30724,86 @@
     ],
     "col": "black",
     "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-hyper-411-nano",
+  "name": "Hyper 411 Nano",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.coolermaster.com/en-global/products/hyper-411-nano/",
+  "specs": {
+   "h": 136,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     92
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-hyper-622-halo-black",
+  "name": "Hyper 622 Halo Black",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.coolermaster.com/en-global/products/hyper-622-halo-black/",
+  "specs": {
+   "h": 157,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-hyper-622-halo-white",
+  "name": "Hyper 622 Halo White",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.coolermaster.com/en-global/products/hyper-622-halo-white/",
+  "specs": {
+   "h": 157,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "white",
+    "fc": "white"
    }
   }
  },

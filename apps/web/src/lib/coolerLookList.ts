@@ -64,6 +64,8 @@ export type CoolerLookId =
   | 'freezer-36-argb'
   | 'hyper-212'
   | 'hyper-212-halo'
+  | 'hyper-622-halo'
+  | 'hyper-411'
   | 'hyper-212-3dhp'
   | 'frozn-a620'
   | 'frozn-a410'
@@ -194,6 +196,10 @@ export const COOLER_LOOKS: Record<string, Entry> = {
   'cool-arctic-freezer-36-white': ['freezer-36-argb', 'white'],
   'cool-cooler-master-hyper-212-black': ['hyper-212', 'black'],
   'cool-cooler-master-hyper-212-halo-black': ['hyper-212-halo', 'black'],
+  'cool-cooler-master-hyper-212-halo-white': ['hyper-212-halo', 'white'],
+  'cool-cooler-master-hyper-622-halo-black': ['hyper-622-halo', 'black'],
+  'cool-cooler-master-hyper-622-halo-white': ['hyper-622-halo', 'white'],
+  'cool-cooler-master-hyper-411-nano': ['hyper-411', 'black'],
   'cool-cooler-master-hyper-212-3dhp-black': ['hyper-212-3dhp', 'black'],
   'cool-id-cooling-frozn-a410-black': ['frozn-a410', 'black'],
   'cool-id-cooling-frozn-a610-black': ['frozn-a610', 'black'],

@@ -874,6 +874,26 @@ const AG500: Omit<TowerSpec, 'kind'> = {
   fans: [AK_FAN('front', 35)],
 };
 const G2_FAN = (at: FanSpec['at'], bot: number): FanSpec => ({ at, size: 120, d: 28, bot, look: 'ak-g2' });
+/** The Halo coolers' plate with its circuit lines, folded down along both edges. The front one of two is turned round. */
+const haloTop = (half: number) => eachTop((c, t, i) => {
+  const m = mid(t);
+  const x = 62;
+  c.k.put(`cover${i}`, 'cover', level([[-x, half - 6], [-x + 6, half], [-38, half], [-35, half - 2.6], [35, half - 2.6], [38, half], [x - 6, half], [x, half - 6], [x, 6 - half], [x - 6, -half], [38, -half], [35, 2.6 - half], [-35, 2.6 - half], [-38, -half], [-x + 6, -half], [-x, 6 - half]].map(([a, b]) => [a, b! + m] as P), c.h - 1.8, c.h, 0.5));
+  for (const s of [1, -1]) c.k.put(`cover${i}`, 'cover', bar(-58, 58, c.top + 0.6, c.h - 1.2, m + s * (half - 1.6) - 0.6, m + s * (half - 1.6) + 0.6));
+  c.art(`halo ${half} ${i} ${c.white}`, x * 2 - 1, half * 2 - 1, c.h + 0.06, m, (g) => {
+    const ink = c.white ? '#a9adb3' : '#08090b';
+    moved(0, 0, hexagon(18, ink, 1), 90)(g);
+    g.save();
+    if (i === 0) g.rotate(Math.PI);
+    // Read off the maker's straight-on picture, in mm from the middle.
+    for (const p of [
+      [[62.5, -6.2], [40.8, 13.3]], [[62.5, -11.2], [51.4, -1.3], [44.2, -1.3], [28, 13.3]], [[57.5, -10], [54, -10], [40, 2.3], [35.7, 2.3], [23.4, 13.3]],
+      [[58, -15], [46.8, -4.9], [43.4, -4.9], [23.4, 13.3]], [[52.3, -15], [45.3, -9], [38.8, -9], [13.5, 13.3]], [[49.9, 5.2], [42.2, 5.2]], [[31.2, 6.5], [21.5, 6.5]],
+      [[-11, -15], [-43.8, 13.3]], [[-20.8, -15], [-35, -2.6], [-44.3, -2.6], [-62, 13.3]], [[-21.8, -6], [-30.8, -6]], [[-40.8, -15], [-62.3, 3.7]], [[-50.8, 7.6], [-55.7, 7.6]], [[-50.8, 2.4], [-60.9, 2.4]],
+    ] as P[][]) line(g, p, 0.55, ink);
+    g.restore();
+  });
+});
 const HYPER: Omit<TowerSpec, 'kind'> = {
   h: 152, w: 122, towers: one(-23.5, 23.5), fins: [29, 142, 50], edge: 'wave', folds: [[0.3, 0.7]], pipes: { n: 4, pins: [[46, -13], [28, -6], [28, 6], [46, 13]] }, base: { w: 42, d: 40, h: 14 },
   // A folded channel over the pipe ends, open at both ends.
@@ -1300,16 +1320,29 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     fans: [{ at: 'front', size: 120, bot: 33, look: 'mobius-120' }],
   }),
   'hyper-212-halo': T({
-    ...HYPER, h: 154,
+    ...HYPER, h: 154, cover: haloTop(24),
+    fans: [{ at: 'front', size: 120, bot: 28, look: 'mf120-halo2' }],
+  }),
+  // Two towers of the same, measured from the maker's straight-on side picture.
+  'hyper-622-halo': T({
+    h: 157, w: 125, towers: [{ z: [15.3, 57.6], cut: [57.6, 10.4] }, { z: [-57, -14.9], cut: [57.6, 10.4] }], fins: [34.6, 148.3, 50], edge: 'wave', folds: [[0.4, 0.54]], pipes: { n: 6, sp: 17 }, base: { w: 42, d: 36, h: 14 }, cover: haloTop(20.6),
+    fans: [{ at: 'mid', size: 120, bot: 28.8, look: 'mf120-halo2' }, { at: 'front', size: 120, bot: 28.8, look: 'mf120-halo2' }],
+  }),
+  // The small one with a 92 mm fan on a plate, two bent arms holding it round the fins.
+  'hyper-411': T({
+    h: 136, w: 86, towers: one(-36.5, 20.4), fins: [31.4, 124.6, 39], edge: 'flat', folds: [], pipes: { n: 4, pins: [[30, -26.4], [30, -14.3], [30, -2.1], [30, 10]], tip: 11 }, base: { w: 40, d: 36, h: 12 },
     cover: (c) => {
-      c.k.put('cover0', 'cover', level(rect(62, -24, 24, 4), c.h - 2, c.h, 0.5));
-      for (const s of [1, -1]) c.k.put('cover0', 'cover', bar(-59, 59, c.top + 0.6, c.h - 1.4, s * 22.6 - 0.7, s * 22.6 + 0.7));
-      c.art('halo', 118, 44, c.h + 0.06, 0, (g) => {
-        hexagon(26, '#08090b', 1)(g);
-        for (const s of [1, -1]) for (const [a, o] of [[16, 0], [20, 6], [24, 12]] as const) line(g, [[s * a, -20 + o], [s * (a + 10), -20 + o], [s * (a + 20), -4 + o], [s * 56, -4 + o]], 0.6, '#090a0c');
+      c.k.put('cover0', 'cover', level([[-40, 19.6], [-43, -26], [-32, -36], [32, -36], [43, -26], [40, 19.6]], c.top + 0.6, c.top + 1.4));
+      for (const e of [1, -1]) {
+        const arm = plate([[19.6, 125], [-0.2, 104], [-0.2, 52], [19.6, 30.5], [19.6, 54.6], [11.8, 61], [11.8, 94.5], [19.6, 101]], 0, 1.4, 0.4).rotateY(-Math.PI / 2);
+        c.k.put('cover0', 'cover', arm.translate(e > 0 ? 45.4 : -44, 0, 0));
+      }
+      c.art('hyper 411', 86, 54, c.top + 1.46, -8, (g) => {
+        for (const e of [1, -1]) line(g, [[e * 17.5, -27], [e * 17.5, 27]], 2.4, '#3c3f45');
+        moved(0, -2, hexagon(15, '#8a8d93', 0.5), 90)(g);
       });
     },
-    fans: [{ at: 'front', size: 120, bot: 28, look: 'mf120-halo2' }],
+    fans: [{ at: 'front', size: 92, bot: 32, look: 'cm-92', noClip: 1 }],
   }),
   'frozn-a620': T({
     h: 157, w: 120, towers: tw(40, 30, [57, 10]), fins: [40, 152, 52], edge: 'wave', folds: TR_FOLD, pipes: { n: 6, sp: 17 }, base: { w: 46, d: 40, h: 15 },

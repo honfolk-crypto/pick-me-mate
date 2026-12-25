@@ -357,6 +357,8 @@ const ID12: Blades = { n: 7, r: [20.5, 30, 40, 50, 56], sweep: [0, 15, 30, 42, 4
 /** DeepCool's AK G2 fan, straight on, and the AG300's 92 mm one from an angled picture, in its own size. */
 const G2: Blades = { n: 7, r: [20, 21.5, 25, 30, 35, 40, 45, 50, 56.5], sweep: [0, 3, 14, 29.5, 37, 44, 50, 56, 64], gap: [6, 7, 9, 10.5, 12, 12, 12, 12, 12], point: 0.15 };
 const AG92: Blades = { n: 7, r: [16, 24, 32, 38, 42.4], sweep: [0, 15, 28, 36, 41], gap: [14, 14, 14, 15, 17], point: 0.3 };
+/** Cooler Master's 92 mm fan on the Hyper 411, from an angled picture. */
+const CM92: Blades = { n: 7, r: [15, 24, 33, 41.6], sweep: [0, 15, 28, 37], gap: [18, 18, 18, 20], point: 0.3 };
 const TF12: Blades = { n: 9, r: [20, 30, 40, 50, 56], sweep: [0, 8.5, 16.5, 23.5, 25], gap: [13, 13, 11, 13, 15], point: 0.2 };
 const IS67: Blades = { n: 11, r: [19.5, 28, 38, 48, 56], sweep: [0, 10, 20, 30, 34], gap: [13, 14, 14, 14, 16], point: 0.2 };
 const AF127: Blades = { n: 7, r: [20.5, 30, 40, 50, 55], sweep: [0, 11, 24, 39, 42.5], gap: [13, 14, 15, 14, 15], point: 0.2 };
@@ -1999,6 +2001,20 @@ const LOOKS: Record<MeasuredLookId, Look> = {
       sideWedges(k, 4.2, 17, 31, 1.2);
     },
   },
+  // An open frame, its flanges webbed at the corners.
+  'cm-92': {
+    blades: CM92, hub: 15, cap: 13.4, open: 43, back: 17, struts: { n: 4, w: 3.6, a: 45, bend: 0 },
+    frame: ['#2a2b2e', '#2a2b2e'], blade: ['#2f3034', '#2f3034'], capCol: ['#36373b', '#36373b'],
+    print: () => hexagon(14, '#8e9197'),
+    body: (k) => {
+      const { h, f, b } = k;
+      k.duct(1.6, 2);
+      const web = { cut: [[[h - 13, h - 2], [h - 23, h - 2], [h - 14.5, h - 8.5]], [[h - 2, h - 13], [h - 8.5, h - 14.5], [h - 2, h - 23]]] as P[][] };
+      k.flange(roundedSquare(h - 0.4, 3), f - 4, f, [5, 2.1], web);
+      k.flange(roundedSquare(h - 0.4, 3), b, b + 4, [5, 2.1], web);
+      k.posts(6, 3.4);
+    },
+  },
   'hyper-212': {
     blades: HYPER, hub: 20.5, cap: 18.5, open: 56.5, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
     frame: ['#2a2b2e', '#2a2b2e'], blade: ['#2f3034', '#2f3034'], capCol: ['#232427', '#232427'],
@@ -2012,8 +2028,8 @@ const LOOKS: Record<MeasuredLookId, Look> = {
   },
   'mf120-halo2': {
     blades: HYPER, hub: 21, cap: 19, open: 55, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
-    frame: ['#232427', '#232427'], blade: ['#e9ebee', '#e9ebee'], milky: 1, capCol: ['#17181a', '#17181a'],
-    print: () => hexagon(17, '#85888f'),
+    frame: ['#232427', '#e6e8eb'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#17181a', '#eceef0'],
+    print: (w) => hexagon(17, w ? '#9b9fa5' : '#85888f'),
     body: (k) => {
       const { h, f, b } = k;
       k.duct(1.6, 4);

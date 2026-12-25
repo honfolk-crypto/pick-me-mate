@@ -103,6 +103,7 @@ export type MeasuredLookId =
   | 'id-a620'
   | 'ak-g2'
   | 'ag300'
+  | 'cm-92'
   | 'id-tf12'
   | 'id-tf12-argb'
   | 'id-af127'
@@ -289,6 +290,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'id-a620': { sizes: [120], unlit: 1 },
   'ak-g2': { sizes: [120], depth: { 120: 28 }, unlit: 1 },
   ag300: { sizes: [92], unlit: 1 },
+  'cm-92': { sizes: [92], unlit: 1 },
   'id-tf12': { sizes: [120], unlit: 1 },
   'id-tf12-argb': { sizes: [120] },
   'id-af127': { sizes: [120], depth: { 120: 27 } },
