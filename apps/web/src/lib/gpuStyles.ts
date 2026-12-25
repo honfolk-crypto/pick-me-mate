@@ -363,7 +363,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   /** The front edge's rounding where it rolls over into the top edge. */
   const rolled = T?.roll ?? T?.facet?.size;
   const roll = rolled ? Math.max(0, Math.min(rolled, yt - (fy + r + 3.4), zBody - sinkTop - 2)) : 0;
-  const plugX = (c.fans < 3 && L.plug.two ? L.plug.two : (/GEFORCE/i.test(c.family ?? '') && L.plug.geforce) || L.plug.at) * len;
+  const plugX = (L.plug.chips?.[c.chip ?? ''] ?? (c.fans < 3 && L.plug.two ? L.plug.two : (/GEFORCE/i.test(c.family ?? '') && L.plug.geforce) || L.plug.at)) * len;
   const plugW = c.plugs === '16pin' ? 22 : 24 * Number(c.plugs[0]) - 1;
 
   const back = readBack();
@@ -1158,7 +1158,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     B.draw(pen);
     // A gap in the edge where the power plug sits, unless the plate covers it.
     const gap = typeof B.gap === 'function' ? B.gap(c.chip ?? '') : B.gap;
-    const notch: [number, number, number, number?] | null = B.closed || c.fe || L.plug.hidden || h < 90 ? null : gap ? [gap[0] * len, gap[1] * len, gap[2] * (yt - yb), gap[3]] : [plugX - plugW / 2 - 4, plugX + plugW / 2 + 4, 13];
+    const notch: [number, number, number, number?] | null = B.closed || c.fe || L.plug.hidden || h < 90 ? null : gap ? gap[2] === 0 ? null : [gap[0] * len, gap[1] * len, gap[2] * (yt - yb), gap[3]] : [plugX - plugW / 2 - 4, plugX + plugW / 2 + 4, 13];
     const clear = (p: Pt[]) => !notch || p.every(([x, y]) => x < notch[0] - 1 || x > notch[1] + 1 || y < yt - notch[2] - 1.5);
     return { windows, slots: slots.filter(clear), screws: screws.filter((q) => clear([[q.x - 3, q.y + 3], [q.x + 3, q.y + 3]])), springs, raised, prints, over, notch, words: printed, fan: fan as { x: number; y: number; r: number } | null };
   }

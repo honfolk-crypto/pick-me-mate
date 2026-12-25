@@ -172,6 +172,7 @@ describe('graphics card looks', () => {
     expect(plug('gpu-sapphire-pulse-radeon-rx-9070-xt')).toBe('2x8');
     expect(plug('gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb')).toBe('2x8');
     expect(plug('gpu-gigabyte-radeon-rx-9070-xt-gaming-oc-16g')).toBe('3x8');
+    expect(plug('gpu-asus-prime-radeon-rx-9070-xt-oc')).toBe('3x8');
     expect(plug('gpu-asus-tuf-gaming-geforce-rtx-5070-ti')).toBe('16pin');
     expect(plug('gpu-intel-arc-b580-limited-edition')).toBe('1x8');
   });

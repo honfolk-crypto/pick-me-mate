@@ -1672,8 +1672,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const lightM = G.specs.led === 'rgb' ? mat({ color: '#2a2d33', emissive: '#ffffff', emissiveMap: hueStrip(), emissiveIntensity: 1, roughness: 0.4 }) : G.specs.led === 'white' ? mat({ color: '#fff', emissive: '#ffffff', emissiveIntensity: 1.4 }) : null;
     const chip = G.specs.chip ?? G.name;
     const family = /GeForce/i.test(chip) ? 'GEFORCE RTX' : /Radeon/i.test(chip) ? 'RADEON' : /Arc/i.test(chip) ? 'INTEL ARC' : undefined;
-    /** The chip's own number, as printed on some cards: '5070 Ti', 'B580'. */
-    const chipNo = chip.replace(/^.*?(?:RTX|RX|Arc)\s+/i, '').replace(/\s+\d+\s?GB.*$/i, '');
+    /** The chip's own number, as printed on some cards: '5070 Ti', 'B580'. ASUS's EVO is a card of its own. */
+    const chipNo = chip.replace(/^.*?(?:RTX|RX|Arc)\s+/i, '').replace(/\s+\d+\s?GB.*$/i, '') + (/^ASUS .* EVO\b/i.test(`${G.brand} ${G.name}`) ? ' EVO' : '');
     const reg: GpuRegistry = {
       geo: (g) => (geos.add(g), g),
       mat: (q) => mat(q),

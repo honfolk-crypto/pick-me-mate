@@ -666,33 +666,91 @@ export const BACKS: Record<GpuLookId, Back> = {
   'asus-prime': {
     col: '#222327',
     fin: 'brushed',
-    box: [682, 44, 1262, 250],
+    box: [43, 82, 938, 412],
+    // The small cards' plug sits under the plate, the others have a gap for it.
+    gap: (chip) => ({ '5060 Ti': [0, 0, 0], '5070 Ti': [0.62, 0.717, 0.15, 2], '5080': [0.62, 0.717, 0.15, 2], '9060 XT': [0.503, 0.593, 0.22, 3], '9070': [0.493, 0.7, 0.115, 3], '9070 XT': [0.493, 0.7, 0.115, 3], '9070 EVO': [0.498, 0.692, 0.15, 3] } as Record<string, Gap>)[chip],
     draw(b) {
+      const FAR = '#3d3f43';
+      const NAME = '#17181a';
+      const COPPER = '#7a4a2c';
       if (b.chip === '5070') {
-        // RTX 5070: one tall window and the sprung bracket.
+        // One tall window and the sprung bracket.
         b.from(966, 1257, 1779, 1559);
-        b.poly('#3d3f43', [1510, 1257], [1779, 1257], [1779, 1559], [1510, 1559]);
+        b.poly(FAR, [1510, 1257], [1779, 1257], [1779, 1559], [1510, 1559]);
         b.line(W, 2.4, [1054, 1259], [1054, 1280], [1058, 1290], [1068, 1295], [1508, 1295]);
         b.line(W, 2.4, [968, 1524], [1508, 1524]);
         b.line(W, 2.4, [1508, 1258], [1508, 1524]);
         b.text(b.family, 1016, 1396, 236, W, { rot: -90, style: '700' });
-        b.text('PRIME', 1753, 1410, 104, '#17181a', { rot: -90, style: '400', stretch: 1.4 });
+        b.text('PRIME', 1753, 1410, 104, NAME, { rot: -90, style: '400', stretch: 1.4 });
         b.spring(1160, 1286, 1302, 1488);
         b.screws([[1538, 1319], [1538, 1463]], '#2a2b2d');
         b.screws([[1376, 1275], [1538, 1274], [1761, 1303], [1760, 1537], [984, 1544], [1357, 1543], [1453, 1543], [1441, 1444], [1557, 1444]]);
         b.window(...rr(1569, 1290, 1725, 1520, 14));
-        return;
+      } else if (b.chip === '9070' || b.chip === '9070 XT') {
+        // RX 9070: a silver bracket, and the white line curls the other way.
+        b.from(44, 86, 935, 419);
+        b.poly(FAR, [613, 86], [935, 86], [935, 419], [613, 419]);
+        b.line(W, 3, [613, 86], [613, 382]);
+        b.line(W, 3, [46, 363], [613, 363]);
+        b.line(W, 3, [46, 121], [540, 121], [551, 117], [557, 109], [559, 88]);
+        b.line('#1b1c1e', 1.4, ...rr(885, 142, 922, 362, 5), [890, 142]);
+        amd(b, 134, 221, 108, W);
+        b.text('PRIME', 500, 211, 110, NAME, { style: '400', stretch: 1.4 });
+        b.spring(248, 133, 405, 293, '#9a9691');
+        b.screws([[634, 143], [634, 308]], '#2a2b2d');
+        b.screws([[892, 387], [892, 128], [463, 375], [67, 398], [63, 340], [63, 91], [483, 103], [672, 242], [549, 242], [299, 101], [154, 101]]);
+        b.window(...rr(700, 128, 865, 377, 28));
+      } else if (b.chip === '9070 EVO') {
+        b.from(57, 74, 1198, 530);
+        b.poly(FAR, [781, 74], [1198, 74], [1198, 530], [781, 530]);
+        b.line(W, 3.4, [163, 76], [165, 138], [173, 152], [187, 158], [781, 158]);
+        b.line(W, 3.4, [781, 76], [781, 453], [60, 453]);
+        amd(b, 194, 293, 146, W);
+        b.line('#1b1c1e', 1.6, ...rr(1138, 196, 1180, 446, 5), [1143, 196]);
+        b.text('PRIME', 1156, 323, 144, NAME, { rot: -90, style: '400', stretch: 1.4 });
+        b.spring(325, 173, 525, 379, '#47413c');
+        b.screws([[79, 92], [387, 130], [630, 129], [198, 130], [81, 446], [605, 507], [1170, 168], [1170, 499], [725, 369], [886, 369]]);
+        b.window(...rr(918, 161, 1112, 476, 36));
+      } else if (b.chip === '9060 XT') {
+        b.from(44, 87, 935, 418);
+        b.poly(FAR, [613, 87], [935, 87], [935, 418], [613, 418]);
+        b.line(W, 3, [613, 88], [613, 377], [574, 377]);
+        b.line(W, 3, [46, 377], [490, 377]);
+        b.line(W, 3, [157, 89], [160, 112], [167, 122], [178, 127], [613, 127]);
+        amd(b, 138, 240, 106, W);
+        b.text('PRIME', 902, 251, 115, NAME, { rot: -90, style: '400', stretch: 1.4 });
+        b.screws(four(255, 125, 388, 260), COPPER);
+        b.screws([[636, 162], [636, 327]], '#2a2b2d');
+        b.screws([[917, 395], [917, 138], [472, 400], [63, 348], [63, 92], [493, 105], [693, 292], [565, 292], [483, 358], [145, 99], [92, 348]]);
+        b.slot(...rr(133, 347, 178, 387, 6));
+        b.window(...rr(718, 125, 858, 379, 28));
+      } else if (b.chip === '5060 Ti') {
+        // Plain screws round the chip and three windows.
+        b.from(43, 89, 938, 400);
+        b.poly(FAR, [549, 89], [938, 89], [938, 400], [549, 400]);
+        b.line(W, 3, [549, 91], [549, 398]);
+        b.line(W, 3, [46, 370], [549, 370]);
+        b.line(W, 3, [123, 91], [125, 111], [131, 121], [142, 126], [549, 126]);
+        b.text(b.family, 92, 233, 262, W, { rot: -90, style: '700' });
+        b.text('PRIME', 907, 247, 114, NAME, { rot: -90, style: '400', stretch: 1.4 });
+        b.screws(four(269, 165, 412, 309), '#3a3b3e');
+        b.screws([[917, 384], [917, 137], [446, 389], [145, 389], [56, 385], [62, 350], [531, 313], [694, 292], [567, 292], [525, 104], [222, 107], [143, 99], [62, 101]]);
+        b.window(...rr(710, 119, 877, 369, 34));
+        b.window(...rr(571, 303, 690, 369, 28));
+        b.window(...rr(571, 119, 690, 282, 28));
+      } else {
+        // RTX 5070 Ti and 5080.
+        b.poly(FAR, [638, 82], [938, 82], [938, 412], [638, 412]);
+        b.line(W, 3, [638, 84], [638, 360]);
+        b.line(W, 3, [46, 372], [597, 372]);
+        b.line(W, 3, [139, 84], [141, 104], [147, 114], [158, 119], [638, 119]);
+        b.text(b.family, 97, 229, 258, W, { rot: -90, style: '700' });
+        b.text('PRIME', 910, 250, 114, NAME, { rot: -90, style: '400', stretch: 1.4 });
+        b.spring(274, 131, 397, 320);
+        b.screws([[673, 149], [673, 306]], '#2a2b2d');
+        b.screws([[916, 390], [916, 132], [473, 395], [93, 397], [63, 397], [63, 345], [693, 286], [567, 286], [680, 182], [673, 100], [494, 100], [579, 395]]);
+        b.window(...rr(708, 121, 877, 372, 28));
       }
-      b.poly('#45474c', [1010, 44], [1262, 44], [1262, 250], [1010, 250]);
-      b.line('#d5d7da', 1.6, [734, 46], [734, 60], [737, 67], [745, 71], [1009, 71]);
-      b.line('#d5d7da', 1.4, [682, 228], [1009, 228]);
-      b.line('#e8eaec', 2.4, [1009, 44], [1009, 250]);
-      b.text(b.family, 714, 137, 176, W, { rot: -90, style: '700' });
-      b.text('PRIME', 1241, 150, 74, '#8a8d94', { rot: -90, style: '700', stretch: 1.2 });
-      b.screws(four(828, 97, 920, 189));
-      b.window(...rr(1023, 67, 1099, 170, 11));
-      b.window(...rr(1023, 185, 1099, 229, 11));
-      b.window(...rr(1113, 67, 1223, 229, 14));
     },
   },
 
@@ -1387,13 +1445,13 @@ const NITRO_BAR: EdgePrint[] = [{ s: 'RADEON', x: 0.1, w: 0.1, v: 0.24, tall: 0.
 export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   fe: [fam(0.84, 0.22, { lit: 1, v: 0.5, tall: 0.4 })],
   'asus-tuf': [{ d: tufTicks, x: 0.13, w: 0.185, v: 0.28, tall: 0.7, ink: '#d8d9d8' }, fam(0.5, 0.33, { v: 0.2, tall: 0.3, ink: '#d3d3d0' }), { d: tufLamp, x: 0.875, w: 0.12, v: 0.4, tall: 0.62, lit: 1 }],
-  'asus-prime': [fam(0.255, 0.35, { wrap: 1 }), { s: 'PRIME', x: 0.71, w: 0.46, style: '900', stretch: 2, ink: '#3f4146', wrap: 1, patch: '#101113' }, { s: 'ASUS', x: 0.79, w: 0.115, v: 0.84, style: IT, stretch: 1.4 }],
+  'asus-prime': [fam(0.255, 0.35, { wrap: 1 }), { s: 'PRIME', x: 0.71, w: 0.5, style: '900', stretch: 2, ink: '#0b0c0e', wrap: 1 }, { s: 'ASUS', x: 0.812, w: 0.125, v: 0.855, tall: 0.2, style: IT, stretch: 1.4 }],
   'asus-dual': [fam(0.24, 0.36), { s: 'ASUS', x: 0.56, w: 0.17, style: IT, stretch: 1.4 }],
   'asus-dual-silver': [fam(0.22, 0.36), { s: 'ASUS', x: 0.56, w: 0.17, style: IT, stretch: 1.4 }],
   'rog-astral': [{ d: icon(ROG, 2), x: 0.08, w: 0.055, v: 0.125, tall: 0.2, ink: '#c9c7c2' }, fam(0.235, 0.265, { v: 0.125, tall: 0.18, ink: '#c9c7c2' }), { s: 'REPUBLIC  OF  GAMERS', x: 0.755, w: 0.4, v: 0.22, tall: 0.08, style: B7, stretch: 1.9, ink: '#2b2d31' }],
   'msi-gaming': [
     { d: dragonMark, x: 0.31, w: 0.07, v: 0.17, lit: 1, fans: 3 },
-    { s: 'msi', x: 0.43, w: 0.13, v: 0.17, style: IT, stretch: 1.2, lit: 1, fans: 3 },
+    { s: 'msi', x: 0.435, w: 0.125, v: 0.17, tall: 0.36, style: IT, stretch: 1.35, lit: 1, fans: 3 },
     { d: dashes(3, 0.8), x: 0.68, w: 0.08, v: 0.17, lit: 1, fans: 3 },
     fam(0.765, 0.29, { v: 0.84, fans: 3 }),
     { d: dragonMark, x: 0.16, w: 0.072, v: 0.19, lit: 1, fans: 2 },
@@ -1426,7 +1484,7 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'gb-windforce': [{ s: 'GIGABYTE', x: 0.222, w: 0.235, v: 0.255, tall: 0.24, style: '800', stretch: 1.15, ink: '#141518' }, fam(0.78, 0.31, { v: 0.255, tall: 0.24, ink: '#a9acb1' })],
   'gb-eagle': [{ s: 'GIGABYTE', x: 0.235, w: 0.18, v: 0.265, tall: 0.24, style: '800', stretch: 1.1, ink: '#141518' }, fam(0.795, 0.27, { v: 0.265, tall: 0.24 })],
   'gb-gaming': [fam(0.293, 0.254, { v: 0.185, tall: 0.24, ink: '#d9dadb' }), { s: 'GIGABYTE', x: 0.747, w: 0.12, v: 0.19, tall: 0.18, style: '800', ink: '#e3e4e5' }],
-  aorus: [fam(0.24, 0.24, { v: 0.32 }), { s: 'AORUS', x: 0.685, w: 0.18, v: 0.28, tall: 0.3, style: IT, stretch: 1.3, ink: '#84878d' }],
+  aorus: [fam(0.25, 0.26, { v: 0.3, tall: 0.3 }), { s: 'AORUS', x: 0.685, w: 0.18, v: 0.28, tall: 0.3, style: IT, stretch: 1.3, ink: '#84878d' }],
   'aorus-elite': [{ s: 'RADEON', x: 0.15, w: 0.19, v: 0.24, tall: 0.24, style: '700', stretch: 1.25 }, { s: 'AORUS', x: 0.87, w: 0.16, v: 0.25, tall: 0.28, style: IT, stretch: 1.25, ink: '#77797e' }],
   'zotac-solid': [fam(0.24, 0.31, { ink: '#f4f2ec', strip: '#a8966f' }), { d: dashes(5, 0.9), x: 0.5, w: 0.07, ink: '#2b2b29' }, { s: 'ZOTAC GAMING', x: 0.7, w: 0.15, style: '900', stretch: 0.85, lit: 1 }, { d: hornMark, x: 0.88, w: 0.06, v: 0.38, lit: 1 }],
   'zotac-twin': [fam(0.24, 0.36), { d: dashes(3, 0.8), x: 0.46, w: 0.055, ink: '#1b1c1e' }, { s: 'ZOTAC GAMING', x: 0.62, w: 0.22, style: '900', stretch: 0.85, ink: '#8d9096' }, { d: hornMark, x: 0.87, w: 0.075, v: 0.4, ink: '#8d9096' }],

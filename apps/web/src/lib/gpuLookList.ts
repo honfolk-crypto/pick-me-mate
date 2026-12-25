@@ -68,7 +68,7 @@ export interface GpuLook {
   open: boolean;
   /** Power plugs: where along the top edge, and whether hidden under a cover (Nitro+). Count comes from powerPlugs. */
   /** `two`: its place on the two fan cards. `dark`: black sockets on the white card too. */
-  plug: { at: number; two?: number; geforce?: number; hidden?: 1; dark?: 1; plugs?: PowerPlugs };
+  plug: { at: number; two?: number; geforce?: number; chips?: Record<string, number>; hidden?: 1; dark?: 1; plugs?: PowerPlugs };
   /** A fourth fan on the backplate side, over the blow-through (ROG Astral). */
   backFan?: 1;
 }
@@ -100,7 +100,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#2a2d33',
     lights: [],
     open: true,
-    plug: { at: 0.55 },
+    plug: { at: 0.57, chips: { '5060 Ti': 0.53, '9060 XT': 0.54, '5070 Ti': 0.664, '5080': 0.664, '9070': 0.635, '9070 XT': 0.593, '9070 EVO': 0.625 } },
   },
   // Dual: the two-fan Prime style, grey trim, no lights.
   'asus-dual': {
@@ -439,7 +439,7 @@ export function gpuLookFor(g: CardRef | null | undefined): GpuLookId | null {
 
 /**
  * The power plugs on the card's top edge. Cards checked in reviews say so in their look (Pulse: two 8-pin; Steel
- * Legend: two 8-pin; GAMING OC, AORUS Elite and TUF RX 9070 XT: three 8-pin); the rest follow the usual rule for their chip and power.
+ * Legend: two 8-pin; GAMING OC, AORUS Elite, TUF and Prime RX 9070 XT: three 8-pin); the rest follow the usual rule for their chip and power.
  */
 export function powerPlugs(g: Part<GpuSpecs>, look: GpuLookId | null): PowerPlugs {
   const chip = g.specs.chip ?? g.name;
@@ -449,6 +449,6 @@ export function powerPlugs(g: Part<GpuSpecs>, look: GpuLookId | null): PowerPlug
   if (/GeForce/i.test(chip)) return w >= 240 ? '16pin' : '1x8';
   if (/Arc/i.test(chip)) return '1x8';
   if (look === 'sapphire-pulse' || look === 'sapphire-pulse-7' || look === 'sapphire-pure' || look === 'asrock-steel-legend') return w <= 160 ? '1x8' : '2x8';
-  if ((look === 'gb-gaming' || look === 'aorus-elite' || look === 'asus-tuf') && w >= 300) return '3x8';
+  if ((look === 'gb-gaming' || look === 'aorus-elite' || look === 'asus-tuf' || look === 'asus-prime') && w >= 300) return '3x8';
   return w <= 160 ? '1x8' : w < 320 ? '2x8' : '3x8';
 }

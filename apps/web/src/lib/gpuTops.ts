@@ -74,6 +74,15 @@ const NITRO_9: GpuTop = {
   ],
 };
 
+/** ASUS Prime: a bridge over the fins, and the far part folding over from the back with the maker's name on it. */
+const prime = (fold: number, strut: number, wide: number): GpuTop => ({
+  low: [[0, 1], [0.055, 1], [0.06, 0.62], [0.08, 0.46], [0.905, 0.46], [0.925, 0.6], [0.935, 1], [1, 1]],
+  struts: [[strut, strut, wide]],
+  rail: [[fold, 0.93, 0.27]],
+  railDark: 1,
+  roll: 9,
+});
+
 export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   // Closed pods at both ends, each with a long opening, and a raised plate between them for the name.
   'asus-tuf': {
@@ -84,8 +93,8 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
     pieces: [{ col: '#3b3a39', up: 0.8, p: [[0.292, 0], [0.708, 0], [0.708, 0.36], [0.292, 0.36]] }],
   },
   'asus-prime': {
-    low: [[0, 1], [0.03, 1], [0.08, 0.55], [0.4, 0.55], [0.42, 1], [0.475, 1], [0.495, 0.55], [0.71, 0.55], [0.725, 1], [0.86, 1], [0.875, 0.8], [1, 0.8]],
-    roll: 9,
+    ...prime(0.64, 0.478, 15),
+    chips: { '5060 Ti': prime(0.578, 0.454, 12), '5070 Ti': prime(0.709, 0.468, 14.5), '5080': prime(0.709, 0.468, 14.5), '9060 XT': prime(0.665, 0.453, 25), '9070': prime(0.71, 0.464, 15), '9070 XT': prime(0.71, 0.464, 15), '9070 EVO': prime(0.695, 0.476, 15) },
   },
   'asus-dual': plain(0.52),
   'asus-dual-silver': { low: [[0, 1], [0.012, 1], [0.03, 0.52], [0.4, 0.52], [0.425, 0.6], [0.445, 0.6], [0.47, 0.52], [0.86, 0.52], [0.9, 0.85], [1, 1]] },
