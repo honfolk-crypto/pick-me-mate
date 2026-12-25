@@ -14,11 +14,9 @@ are close estimates, not measurements.
 | `rota-sl` | TRYX ROTA SL ARGB 120, Reverse | Square frame with big grey triangular corner pads, 9 milky blades lit from the hub, spun aluminium cap in a frosted LED ring | |
 | `rota-pro` | TRYX ROTA Pro 120 | Same frame and pads, 9 grey (white fan) or black blades, reflective hub sticker, no lights | |
 | `air-fusion` | Formula V Line Air Fusion 1, Reverse | Soft rounded block with no visible screws, thin lit outline on the front, three stacked light lines in a slot on each side face, dark spun-metal hub with a lit ring, 9 blades | Blade count (about 9) read off renders |
-| `light-wings` | be quiet! Light Wings 120 PWM high-speed (3 pack) | Bright light ring round the duct at the front, a softer one at the back, 9 blades | |
 | `fobr` | TRYX FOBR ARGB 360 | One plain frame holding three fans, one thin light loop round all three on the front (straight along the top and bottom, turning round the end fans, as on TRYX's photos), a long light bar on each long side, scimitar blades in the frame colour, small hub cap with a lit ring | The TRYX "X" logo in the middle of the side bars is left as a gap |
 | `air-fusion-3` | Formula V Line Air Fusion 3, Reverse | The Air Fusion block for three fans: rounded-square openings, one lit outline round all three, stacked side lines on the long sides and both ends, spun-metal hubs with lit rings | Blade count (about 9) read off renders |
 | `rx120` | Corsair iCUE LINK RX120 RGB (the fans of the iCUE LINK TITAN 360 RX RGB) | Plain square frame, 7 frosted blades lit from 8 hub LEDs, black cap, 9 vanes at the back | The back vanes are drawn straight, not curved |
-| `p12-argb` | ARCTIC P12 PWM PST A-RGB 0dB, P14 PWM PST A-RGB (27 mm) | Standard frame (not lit), milky blades lit from 12 hub LEDs, white hub | Blade count isn't published: 5, as on the plain P12 / P14 |
 
 ## Fans built from measurements
 
@@ -88,6 +86,8 @@ Every catalogue fan now has its own look or a maker CAD model.
 | `fl12-se` | DeepCool FL12 SE (3 pack) | Lit rails on two sides of the frame, frosted blades | [DeepCool](https://www.deepcool.com/products/Cooling/fans/) | |
 | `f360p` | Fans of the NZXT Kraken Core 360 / 420 | One plain black frame for three fans, 7 blades, bare hubs, no lights | [NZXT](https://nzxt.com/products/kraken-core-360) | Blade curves by eye |
 | `light-wings-pro-io`, `-3` | be quiet! Light Wings Pro IO 120 / 140 (Expansion), 360 / 420 and Reverse | 28 mm frame, two lit bands round all sides, the front one wrapping onto the face, 9 frosted ridged blades; `-3` is the one-piece three-fan frame | [be quiet!](https://www.bequiet.com/en-us/products/light-wings-pro-io-360mm) | The hollows between two fans are left flat |
+| `p12-argb` | ARCTIC P12 PWM PST A-RGB 0dB, P14 PWM PST A-RGB (27 mm), and the fans of the white Liquid Freezer III | 5 frosted blades ending in a ring, black (grey on white) cap with the name, grey corner pads | [ARCTIC](https://www.arctic.de/en/P12-PWM-PST-A-RGB-0dB/ACFAN00231A) | |
+| `light-wings` | be quiet! Light Wings 120 PWM high-speed | Rounded light ring standing round the opening, four thin lit arcs at the back, 9 ridged blades, corner pads | [be quiet!](https://www.bequiet.com/en-us/products/light-wings-120mm-pwm-high-speed) | Blades read from a slanted picture squared up on the screw holes |
 | `light-wings-lx` | be quiet! Light Wings LX 120 / 140 PWM high-speed, and the fans of the Light Loop and Pure Loop 3 LX | Frosted ridged blades, name on a black cap | [be quiet!](https://www.bequiet.com/en-us/products/light-wings-lx-120mm-pwm-high-speed) | |
 | `tl-h12-x28`, `tl-h12-r9` | Thermalright TL-H12-X28 and TL-H12-X28-R9 | 28 mm; the R9 has 9 blades and a spun metal hub | [X28](https://www.thermalright.com/product/tl-h12-x28/), [R9](https://www.thermalright.com/product/tl-h12-x28-r9/) | |
 | `tl-k12-r9`, `tl-c12c-x28` | Thermalright TL-K12-X28-R9 and TL-C12C-X28 | 28 mm, 9 blades; the K12 has lit arcs in the corners | [K12](https://www.thermalright.com/product/tl-k12-x28-r9/), [C12C](https://www.thermalright.com/product/tl-c12c-x28/) | |

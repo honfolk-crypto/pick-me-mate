@@ -249,6 +249,15 @@ export const coolerMaster = (w: number, ink: string | CanvasGradient, line = tru
 
 /** be quiet!'s wordmark. */
 export const beQuiet = (w: number, ink: string, y = 0): Draw => word('be quiet!', w, y, ink, '800', 1.05);
+/** The two-colour name: "be" in white, "quiet!" in orange. */
+export const beQuietOrange = (w: number): Draw => (g) => {
+  for (const [t, share, x] of [['be', 0.27, -0.365], ['quiet!', 0.69, 0.155]] as const) {
+    g.save();
+    g.translate(x * w, 0);
+    word(t, share * w, 0, t === 'be' ? '#ffffff' : '#f39322', '800', 1.05)(g);
+    g.restore();
+  }
+};
 
 /** A back label: a plain disc with lines of words, [text, width, y]. */
 export const label = (r: number, paper: string, ink: string, lines: [string, number, number][], rim?: Draw): Draw => (g) => {

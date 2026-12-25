@@ -12,7 +12,7 @@ import type { FanSlot } from '@pcbuilder/shared';
 
 import { RAD, arcPts, band, block, dome, edgePath, hueStrip, hueWheel, octagon, plate, ribbon, shapeOf, sideLine, smooth, spun, turnPts, turned, whiteDisc, withHole, type P } from './fanKit';
 import { LOOK_INFO, type FanLookId, type MeasuredLookId } from './fanLookList';
-import { crossedScythes, arctic, beQuiet, both, coolerMaster, corsair, corsairDisc, deepcool, dot, iconMark, label, lianLi, lianLiDisc, notchedRing, printTexture, rainbowRing, thermalright, thermalrightBlocks, thinRing, tufMark, word, type Draw } from './fanMarks';
+import { crossedScythes, arctic, beQuiet, beQuietOrange, both, coolerMaster, corsair, corsairDisc, deepcool, dot, iconMark, label, lianLi, lianLiDisc, notchedRing, printTexture, rainbowRing, thermalright, thermalrightBlocks, thinRing, tufMark, word, type Draw } from './fanMarks';
 import { ASUS, DRAGON, ROG } from './gpuBadges';
 import { merge, roundedSquare } from './fanModel';
 import type { Registry, StyledFan } from './fanStyles';
@@ -295,9 +295,13 @@ const P12_REV: Blades = { n: 5, r: [22, 27, 31, 36, 40, 45, 49], sweep: [0, 12, 
 const P12_PRO: Blades = { n: 7, r: [27, 31, 35, 39, 42, 46, 50], sweep: [0, 6, 12, 18, 23, 29, 33], gap: [5, 5, 5, 5, 6, 5, 5] };
 /** P12 Slim: seven crescents with cut-off tips. */
 const P12_SLIM: Blades = { n: 7, r: [18, 20, 25, 30, 35, 40, 45, 50, 54], sweep: [0, 6, 18, 28, 37, 46, 55, 63, 68], gap: [10, 12, 11, 10, 12, 14, 14, 15, 21], point: 0.05 };
+/** P12 PWM PST A-RGB (straight-on picture): the frosted blades end in a ring of the same plastic. */
+const P12_RGB: Blades = { n: 5, r: [21, 25, 30, 35, 40, 45, 50, 54.6], sweep: [0, 10, 20, 28, 38, 48, 59, 70], gap: [12, 14, 15.5, 15, 16.5, 18.5, 20.5, 22] };
 const P14: Blades = { n: 5, r: [21, 27, 34, 40, 46, 52, 59], sweep: [0, 13, 23, 34, 44, 55, 67], gap: [4, 13, 17, 20, 22, 22, 25], point: 0.2 };
 const SW4: Blades = { n: 7, r: [27, 32, 38, 43, 48, 53, 59], sweep: [0, 7, 14, 20, 26, 32, 37], gap: [15, 17, 18, 20, 21, 22, 22], ridges: 10, point: 0.35 };
 /** be quiet! Light Wings Pro IO, straight-on (the reverse one looks the same from the front). */
+/** be quiet! Light Wings high-speed, from its front picture squared up on the screw holes. */
+const LW: Blades = { n: 9, r: [20.7, 25, 30, 35, 40, 45, 50, 52.2], sweep: [0, 9, 17.5, 27, 35, 43, 50, 51], gap: [12, 10, 10, 9, 8, 8, 10, 15], ridges: 10, point: 0.15 };
 const LWP: Blades = { n: 9, r: [20.5, 25, 30, 35, 40, 45, 48.6], sweep: [0, 10, 20, 30.5, 41.5, 52, 55], gap: [10.5, 10, 10, 10, 11, 13, 17], ridges: 10, point: 0.2 };
 const SWP4: Blades = { n: 9, r: [26, 30, 34, 38, 42, 46, 50], sweep: [0, 6, 12, 18, 24, 30, 37], gap: [5, 5, 4, 5, 6, 6, 8], ridges: 10, point: 0.3 };
 const PW3: Blades = { n: 7, r: [24, 30, 35, 41, 47, 53, 58, 64], sweep: [0, 5, 9, 13, 17, 22, 27, 32], gap: [14, 16, 18, 19, 19, 18, 18, 19], ridges: 11 };
@@ -1481,6 +1485,36 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     backLabel: () => both(thinRing(18.5, 1, '#8b8e94'), word('PHANTEKS', 26, -3, '#b9bcc1', '700')),
     body: (k) => m25Body(k, false),
   },
+  // Light Wings: a frosted light ring stands round the opening; four thin arcs glow at the back, between the struts.
+  'light-wings': {
+    blades: LW, hub: 20.7, cap: 15.8, open: 54, back: 20.5, struts: { n: 4, w: 6, a: 19, bend: -45 },
+    frame: ['#26282b', '#cfd2d5'], blade: ['#303236', '#d2d4d8'], capCol: ['#1b1c1e', '#eceef0'],
+    print: () => beQuietOrange(27),
+    backLabel: () => label(19, '#141517', '#e9ebee', [['be quiet!', 18, -10], ['LIGHT WINGS', 23, -4], ['Made in China', 12, 9]]),
+    body: (k) => {
+      const { h, f, b } = k;
+      const face = f - 1.6;
+      k.duct(1.6, 2);
+      // Each corner stands level with the face; between the corners the frame dips and draws in.
+      const outline = () => shapeOf([0, 1, 2, 3].flatMap((i) => turnPts([[h - 1.8, -30], [h - 1.8, 30], [h - 0.3, 35], [h - 0.3, h - 4.5], [h - 1.6, h - 1.6], [h - 4.5, h - 0.3], [35, h - 0.3], [30, h - 1.8]], i)));
+      k.flange(outline(), face - 4, face, [7.5, 2.3]);
+      k.flange(outline(), b, b + 4, [7.5, 2.3]);
+      k.posts(7.5, 5);
+      const pad = k.corner([[3.2, 6], [6, 3.2], [16, 3.2], [21.6, 6.4], [21.6, 13.5], [18, 20], [13.5, 21.6], [6.4, 21.6], [3.2, 16]]);
+      k.piece('pad', pad, face - 0.1, face + 0.35);
+      k.piece('pad', pad, b - 0.35, b + 0.1);
+      k.screws(7.5, 2.2, 3.4, 'pad', 0.4);
+      k.blind(7.5, 2.2, 0.45);
+      const lap = (r: number) => 1 / (2 * Math.PI * r);
+      // The ring's rounded front as three bands, over a frosted wall.
+      const r0 = k.open - 0.6;
+      k.light(ribbon(arcPts(r0 + 3, 0, 360, 72), 3.4, f - 0.05, k.phase, lap(r0 + 3), true));
+      for (const [r, z] of [[r0 + 0.7, f - 0.5], [r0 + 5.2, f - 0.5]] as const) k.light(ribbon(arcPts(r, 0, 360, 72), 1.4, z, k.phase, lap(r), true), 0.75);
+      for (const r of [r0, r0 + 5.9]) k.light(litWall(arcPts(r, 0, 360, 72), face - 0.4, f - 0.5, k.phase, lap(r)), 0.7);
+      for (let i = 0; i < 4; i++) k.light(ribbon(arcPts(57.2, i * 90 - 10, i * 90 + 58, 18), 1, b - 0.14, k.phase + i / 4, lap(57.2)), 0.8);
+      k.sideWord('be quiet!', 26, -1, k.open + 1.75, '#3d3f44', 2);
+    },
+  },
   'light-wings-lx': {
     blades: LWLX, hub: 22, cap: 17.5, open: 56.5, back: 21, struts: { n: 4, w: 4, a: 45, bend: -35 },
     frame: ['#26282b', '#cfd2d5'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#0f1012', '#eceef0'],
@@ -1599,6 +1633,13 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     blades: P12_MAX, hub: 20.5, cap: 19.6, open: 55, back: 21, struts: { n: 4, w: 4.5, a: 45 },
     frame: ['#2b2d30', '#dcdee2'], blade: ['#e6e8eb', '#e9ebee'], milky: 1, capCol: ['#3a3c40', '#c3c7cc'],
     print: () => both(arctic(15.1, '#ffffff'), thinRing(16.35, 0.4, '#ffffff')),
+    body: (k) => LOOKS['p12-max'].body(k),
+  },
+  // The P12 / P14 PWM PST A-RGB, also on the white Liquid Freezer III: black (grey on white) cap over a frosted hub.
+  'p12-argb': {
+    blades: P12_RGB, hub: 20.5, cap: 19.3, open: 56.4, back: 21, struts: { n: 4, w: 2.6, a: 55, bend: -80 }, ringed: 1,
+    frame: ['#2b2d30', '#dcdee2'], blade: ['#e6e8eb', '#e9ebee'], milky: 1, capCol: ['#1b1c1f', '#c3c7cc'],
+    print: () => both(arctic(15.4, '#ffffff'), thinRing(16.4, 0.5, '#ffffff')),
     body: (k) => LOOKS['p12-max'].body(k),
   },
   'p12-slim': {
@@ -2658,6 +2699,8 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
   if (milky && lit) bladeM.userData.glow = rainbow ? '#ff2d95' : slot.glow;
   const PADS: Partial<Record<MeasuredLookId, Two>> = {
     'p12-max': ['#5a5d62', '#b9bdc3'],
+    'p12-argb': ['#5f666b', '#c9cccf'],
+    'light-wings': ['#1e1f20', '#dfe1e4'],
     'p12-max-argb': ['#76797e', '#d6d9dd'],
     t30: ['#7b7e83', '#7b7e83'],
     'mobius-navy': ['#24334a', '#24334a'],

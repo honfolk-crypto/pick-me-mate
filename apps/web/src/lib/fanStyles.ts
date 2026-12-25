@@ -55,8 +55,6 @@ interface Spec {
   /** Thin lit ring round the hub cap. */
   hubRing?: boolean;
   outline?: boolean;
-  /** Front and back lit rings round the duct (be quiet! Light Wings). */
-  rings?: boolean;
   struts: number;
   /** TRYX FOBR's lights: a ring round each opening and a long bar down each long side. */
   fobr?: boolean;
@@ -84,13 +82,8 @@ const SPECS: Record<Exclude<FanLookId, MeasuredLookId>, Spec> = {
   // Formula V Line Air Fusion 3: the Air Fusion block for three fans, rounded-square openings, one lit outline round
   // all three, stacked side lines on the long sides and the ends.
   'air-fusion-3': { frame: 'uni-squircle', blades: 9, hub: 'spun-dark', cap: 0.135, hubRing: true, struts: 3 },
-  // be quiet! Light Wings: a bright front ring and a softer back ring round the duct.
-  'light-wings': { frame: 'open', blades: 9, hub: 'plain', cap: 0.15, rings: true, struts: 4 },
   // Phanteks D30-120: 30 mm thick, 7 blades, a lighting ring in the frame seen from every side ("HALOS" ring at the
   // front and back, a band round the sides). Phanteks' text gives no strip layout, so the band is a best guess.
-  // ARCTIC P12 / P14 PWM PST A-RGB: standard frame, 12 LEDs in the hub lighting milky blades; frame not lit. Blade
-  // count isn't published: 5, as on the plain P12 / P14, is a best guess.
-  'p12-argb': { frame: 'open', blades: 5, milky: true, hub: 'white', cap: 0.15, disc: true, struts: 4 },
   // Thermaltake SWAFAN EX (MAGFloe): corner pads, translucent blades, two lit rings (round the duct and round the hub),
   // TT logo cap.
   'swafan-ex': { frame: 'pads', blades: 9, milky: true, hub: 'white', cap: 0.13, ductRing: true, hubRing: true, struts: 4 },
@@ -426,11 +419,6 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
         }
       }
   }
-  if (sp.rings) {
-    // Bright ring round the duct at the front, a subtler one at the back.
-    for (const [z, dim] of [[z0 + 1.6, 1], [z1 - 1.6, 0.45]] as const) ringAt(hole + 0.3, 1.4, stripM(dim), z, group);
-  }
-
   if (sp.ductRing) ringAt(hole + 0.4, 1.1, stripM(), z0 + 1.4, group);
   if (sp.faceOutline) {
     const c = size * sp.chamfer!;
