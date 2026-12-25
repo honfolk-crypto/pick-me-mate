@@ -31,7 +31,7 @@ export function fixedCables(exit: THREE.Matrix4, floor: number): { mesh: THREE.M
         p.addScaledVector(u, r * Math.cos(a) * loose + Math.sin(k * 2.4) * 3 * t * t);
         p.addScaledVector(v, r * Math.sin(a) * loose + Math.cos(k * 1.7) * 3 * t * t);
         p.y -= t * t * 26;
-        p.y = Math.max(p.y, floor + R + (k % 3) * R * 1.6 * t);
+        p.y = Math.max(p.y, floor + R + 0.6 + (k % 3) * R * 1.6 * t);
         return p;
       });
       const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), STEPS, R, 7, false);
