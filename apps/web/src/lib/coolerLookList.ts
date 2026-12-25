@@ -24,6 +24,13 @@ export type CoolerLookId =
   | 'frost-tower-140'
   | 'royal-knight-120'
   | 'true-spirit'
+  | 'ak120-se'
+  | 'ak120-se-argb'
+  | 'ba120'
+  | 'pa120-mini'
+  | 'axp90-x47'
+  | 'axp90-x53'
+  | 'axp120-x67'
   | 'ak400'
   | 'ak400-digital'
   | 'ak500'
@@ -73,7 +80,7 @@ export type CoolerLookId =
   | 'nh-c14s';
 
 /** The metal's colour where one design is sold in several. */
-export type CoolerFinish = 'silver' | 'black' | 'white';
+export type CoolerFinish = 'silver' | 'black' | 'white' | 'copper';
 
 type Entry = [look: CoolerLookId, finish: CoolerFinish];
 
@@ -106,6 +113,22 @@ export const COOLER_LOOKS: Record<string, Entry> = {
   'cool-thermalright-assassin-x-120-refined-se': ['ax120-se', 'silver'],
   'cool-thermalright-assassin-spirit-120-evo-dark': ['as120-evo', 'black'],
   'cool-thermalright-true-spirit-120': ['true-spirit', 'silver'],
+  'cool-thermalright-assassin-king-120-se': ['ak120-se', 'silver'],
+  'cool-thermalright-assassin-king-120-se-argb-white': ['ak120-se-argb', 'white'],
+  'cool-thermalright-burst-assassin-120': ['ba120', 'silver'],
+  'cool-thermalright-peerless-assassin-120-mini-black': ['pa120-mini', 'black'],
+  'cool-thermalright-peerless-assassin-120-mini-white': ['pa120-mini', 'white'],
+  'cool-thermalright-axp90-x47': ['axp90-x47', 'silver'],
+  'cool-thermalright-axp90-x47-black': ['axp90-x47', 'black'],
+  'cool-thermalright-axp90-x47-white': ['axp90-x47', 'white'],
+  'cool-thermalright-axp90-x47-full': ['axp90-x47', 'copper'],
+  'cool-thermalright-axp90-x53': ['axp90-x53', 'silver'],
+  'cool-thermalright-axp90-x53-black': ['axp90-x53', 'black'],
+  'cool-thermalright-axp90-x53-white': ['axp90-x53', 'white'],
+  'cool-thermalright-axp90-x53-full': ['axp90-x53', 'copper'],
+  'cool-thermalright-axp120-x67': ['axp120-x67', 'silver'],
+  'cool-thermalright-axp120-x67-black-argb': ['axp120-x67', 'black'],
+  'cool-thermalright-axp120-x67-white-argb': ['axp120-x67', 'white'],
   'cool-deepcool-ak400': ['ak400', 'silver'],
   'cool-deepcool-ak500': ['ak500', 'silver'],
   'cool-deepcool-ak500-digital': ['ak500-digital', 'black'],

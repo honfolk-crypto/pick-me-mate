@@ -346,6 +346,10 @@ const R9: Blades = { n: 9, r: [21, 30, 38, 46, 55], sweep: [0, 17, 31, 43, 54], 
 /** TL-H12-X28 and TL-HD13-X28: seven wide blades. */
 const H12: Blades = { n: 7, r: [21, 30, 38, 46, 55], sweep: [0, 13, 25, 35, 44], gap: [16, 14, 13, 13, 15], point: 0.3 };
 const H15: Blades = { n: 11, r: [21.5, 30, 38, 46, 55.5], sweep: [0, 6, 14, 24, 37], gap: [17, 17, 17, 17, 19], point: 0.2 };
+/** TL-9015, in its own 92 mm size; TL-C12015 and TL-D12. */
+const TL90: Blades = { n: 9, r: [16.9, 23, 30.6, 38.3, 42.3], sweep: [0, 10, 19.5, 32, 36], gap: [16, 15, 16, 19, 23], point: 0.2 };
+const C15: Blades = { n: 11, r: [23.3, 34.5, 44.5, 55.5], sweep: [0, 12.5, 21.5, 28], gap: [12, 12, 13, 14], point: 0.15 };
+const D12: Blades = { n: 9, r: [21, 30, 40, 50, 56], sweep: [0, 11, 23, 31, 34.5], gap: [9, 11, 12.5, 11, 12.5], point: 0.2 };
 const WT12: Blades = { n: 9, r: [25, 30, 35, 40, 45, 50, 55.5], sweep: [0, -6, -13, -22, -31, -40, -47], gap: [11, 11, 12, 12, 13, 15, 21], point: 0.45 };
 const UC12: Blades = { n: 9, r: [19.5, 25, 30, 35, 40, 45, 50, 53], sweep: [0, 13, 22, 30.5, 38.5, 45, 50.5, 52], gap: [4, 6, 7, 8, 8, 8, 8, 8] };
 const UB12: Blades = { ...K12, r: [25.6, 32, 40, 48, 56.5] };
@@ -419,6 +423,57 @@ function c12cBody(k: Kit) {
 }
 
 /** Sloped walls between the flanges beside each corner, as on Thermalright's frames. */
+/** Thermalright's 15 mm TL-C12015: a slim ring of a frame between four chunky corner blocks. */
+function c12015Body(k: Kit) {
+  const { h, f, b } = k;
+  k.duct(1.4, 1.8);
+  k.flange(roundedSquare(h - 1.2, 4), f - 3.6, f - 0.4, [7.5, 2.6]);
+  k.flange(roundedSquare(h - 1.2, 4), b + 0.4, b + 3.6, [7.5, 2.6]);
+  // The blocks are split half way down by a thin dark line.
+  const block4 = k.corner([[4, 0.2], [28.5, 0.2], [28.5, 1.6], [25, 4.4], [15.5, 10.2], [10.2, 15.5], [4.4, 25], [1.6, 28.5], [0.2, 28.5], [0.2, 4], [1.3, 1.3]]);
+  k.piece('pad', block4, 0.35, f, 0.3);
+  k.piece('pad', block4, b, -0.35, 0.3);
+  k.screws(7.5, 2.5, 3.9, 'frame', 0.3);
+}
+/** Its 92 mm sister, a plain square frame with flat three-sided pads in the corners. The pads and holes sit closer in. */
+function tl9015Body(k: Kit) {
+  const { h, f, b } = k;
+  const e = 4.75;
+  k.duct(1.4, 1.6);
+  k.flange(roundedSquare(h - 0.3, 3), f - 3, f, [e, 2.1]);
+  k.flange(roundedSquare(h - 0.3, 3), b, b + 3, [e, 2.1]);
+  k.posts(e, 3.6);
+  const pad = k.corner([[8.4, 1], [16.5, 1], [15.4, 4.4], [8.6, 8.6], [4.4, 15.4], [1, 16.5], [1, 8.4], [6.4, 8], [8, 6.4]]);
+  k.piece('pad', pad, f - 0.2, f + 0.25);
+  k.piece('pad', pad, b - 0.25, b + 0.2);
+}
+/** The badge of the TL-9015: small blocks and name in a dashed ring. */
+const badge9015 = (disc: string, ink: string): Draw => both(dot(15, disc), (g) => {
+  g.strokeStyle = ink;
+  g.lineWidth = 0.3;
+  for (let i = 0; i < 60; i++) {
+    g.beginPath();
+    g.arc(0, 0, 14, (i / 60) * Math.PI * 2, ((i + 0.6) / 60) * Math.PI * 2);
+    g.stroke();
+  }
+  g.save();
+  g.translate(0, -2.4);
+  thermalrightBlocks(6, ink)(g);
+  g.restore();
+}, word('THERMALRIGHT', 20, 3.4, ink, '600'));
+const TL9015: Look = {
+  blades: TL90, hub: 16.7, cap: 15.6, open: 44.2, back: 16.5, struts: { n: 4, w: 3.4, a: 45, bend: 0 },
+  frame: ['#27282b', '#eceef0'], blade: ['#2d2e32', '#f0f1f3'], capCol: ['#26272a', '#f0f1f3'],
+  print: (w) => (w ? both(dot(15, '#17181a'), dot(14.4, '#f4f5f7'), badge9015('#f4f5f7', '#17181a')) : badge9015('#1b1c1f', '#f2f3f5')),
+  body: tl9015Body,
+};
+const TLC12015: Look = {
+  blades: C15, hub: 22.9, cap: 21.8, open: 57, back: 21, struts: { n: 4, w: 4.4, a: 60, bend: 60 },
+  // Sold in black only.
+  frame: ['#28292b', '#28292b'], blade: ['#2e2f32', '#2e2f32'], capCol: ['#2c2d30', '#2c2d30'],
+  print: () => both(dot(17.4, '#17181a'), thinRing(17.6, 0.6, '#a9acb2'), thermalright(1.08, '#f2f3f5')),
+  body: c12015Body,
+};
 function sideWedges(k: Kit, fl: number, x0: number, x1: number, back: number) {
   const z = k.d / 2 - fl;
   for (let i = 0; i < 4; i++)
@@ -1738,6 +1793,46 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     backLabel: () => label(18, '#eceef0', '#1a1b1e', [['TR', 6, -11], ['TL-C12C PWM', 20, -6], ['1550RPM', 9, -2.5]]),
     body: c12cBody,
   },
+  // The first TL-C12C: the same fan in grey-green with slate corners, still sold on the Assassin King and Burst Assassin.
+  'tl-c12c-v1': {
+    blades: C12C, hub: 21, cap: 20.2, open: 56.5, back: 20, struts: { n: 4, w: 5, a: 60, bend: 55 },
+    frame: ['#8a8c84', '#8a8c84'], blade: ['#44474d', '#44474d'], capCol: ['#3c3e43', '#3c3e43'],
+    print: () => both(dot(15, '#2a2b2e'), thinRing(15.5, 0.7, '#a9acb2'), thermalright(1, '#f2f3f5')),
+    body: c12cBody,
+  },
+  'tl-9015': TL9015,
+  'tl-9015-grey': {
+    ...TL9015, frame: ['#7a7c7d', '#7a7c7d'], blade: ['#4b5259', '#4b5259'], capCol: ['#4b5259', '#4b5259'],
+    print: () => badge9015('#3b3f45', '#f2f3f5'),
+  },
+  'tl-9015-red': {
+    ...TL9015, frame: ['#7c1f2d', '#7c1f2d'], blade: ['#e2712c', '#e2712c'], capCol: ['#e2712c', '#e2712c'],
+    print: () => badge9015('#7c2a33', '#f2f3f5'),
+  },
+  'tl-c12015': TLC12015,
+  'tl-c12015-grey': { ...TLC12015, frame: ['#84867e', '#84867e'], blade: ['#3b3e43', '#3b3e43'], capCol: ['#3b3e43', '#3b3e43'] },
+  'tl-c12015-s': {
+    ...TLC12015, frame: ['#28292b', '#e4e6e9'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#e9ebee', '#eef0f2'],
+    print: () => both(dot(17, '#141517'), thermalright(1, '#f2f3f5')),
+  },
+  // An eight-sided frame whose corner blocks clip on over the ring.
+  'tl-d12': {
+    blades: D12, hub: 20.8, cap: 19.6, open: 57, back: 20, struts: { n: 4, w: 4.2, a: 60, bend: 60 },
+    frame: ['#262729', '#e8eaed'], blade: ['#2b2c2f', '#eef0f2'], capCol: ['#2a2b2e', '#eef0f2'],
+    print: (w) => both(w ? dot(0, '#fff') : dot(15.2, '#1b1c1e'), thinRing(15.4, 0.6, w ? '#9ea2a8' : '#a9acb2'), thermalright(0.96, w ? '#8f949b' : '#f2f3f5')),
+    body: (k) => {
+      const { h, f, b } = k;
+      const fl = 5;
+      k.duct(1.6, 2);
+      k.flange(octagon(h - 1, 14), f - fl, f - 0.4, [12, 2.3]);
+      k.flange(octagon(h - 1, 14), b + 0.4, b + fl, [12, 2.3]);
+      k.posts(12, 4);
+      const pad = k.corner([[14, 0.1], [29, 0.1], [27, 3.6], [16.5, 10.4], [10.4, 16.5], [3.6, 27], [0.1, 29], [0.1, 14]]);
+      k.piece('pad', pad, f - fl - 1, f, 0.3);
+      k.piece('pad', pad, b, b + fl + 1, 0.3);
+      k.screws(12, 2.3, 3.4, 'dark', 0.2);
+    },
+  },
   'tl-c12c-s': {
     blades: C12C, hub: 21, cap: 20, open: 56.5, back: 20, struts: { n: 4, w: 5, a: 60, bend: 55 },
     frame: ['#2b2b2e', '#d2d4d8'], blade: ['#eceef0', '#eef0f2'], milky: 1, capCol: ['#eceef0', '#eef0f2'],
@@ -2203,6 +2298,10 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     'p12-max-argb': ['#76797e', '#d6d9dd'],
     t30: ['#7b7e83', '#7b7e83'],
     'id-214': ['#85888e', '#85888e'],
+    'tl-c12c-v1': ['#565c66', '#565c66'],
+    'tl-9015-grey': ['#5d646c', '#5d646c'],
+    'tl-9015-red': ['#7c1f2d', '#7c1f2d'],
+    'tl-c12015-grey': ['#3f4348', '#3f4348'],
     'rs140-max': ['#18191b', '#18191b'],
     'tl-wireless': ['#17181b', '#d9dbdf'],
     'tl-lcd-wireless': ['#17181b', '#d9dbdf'],
@@ -2250,7 +2349,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     if (rainbow) hueMaps.push(tex);
     for (const [z, opacity] of [[zf + 0.4, 0.62], [zr - 0.6, 0.35]] as const) {
       const m = reg.mat(new THREE.MeshBasicMaterial({ map: tex, color: rainbow ? '#ffffff' : glow, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
-      mesh(new THREE.RingGeometry(look === 'tl-c12c-s' || look === 'tl-c12b-s' || look === 'tl-e12b-s' ? 15.5 : l.cap, tip, 64).translate(0, 0, z), m).renderOrder = 2;
+      mesh(new THREE.RingGeometry(look === 'tl-c12c-s' || look === 'tl-c12b-s' || look === 'tl-e12b-s' ? 15.5 : look === 'tl-c12015-s' ? 17 : l.cap, tip, 64).translate(0, 0, z), m).renderOrder = 2;
     }
   }
   return { group, rotor, hueMaps, ownReverse: true };

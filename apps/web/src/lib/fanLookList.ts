@@ -61,6 +61,14 @@ export type MeasuredLookId =
   | 'lx360'
   | 'tl-c12c'
   | 'tl-c12c-s'
+  | 'tl-c12c-v1'
+  | 'tl-9015'
+  | 'tl-9015-grey'
+  | 'tl-9015-red'
+  | 'tl-c12015'
+  | 'tl-c12015-grey'
+  | 'tl-c12015-s'
+  | 'tl-d12'
   | 'tl-c12-pro'
   // Fans that come with an AIO (see AIO_FAN_LOOKS):
   | 'fk120'
@@ -246,6 +254,14 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'rs140-max': { sizes: [140], depth: { 140: 30 }, unlit: 1 },
   'tl-c12c': { sizes: [120], unlit: 1 },
   'tl-c12c-s': { sizes: [120] },
+  'tl-c12c-v1': { sizes: [120], unlit: 1 },
+  'tl-9015': { sizes: [92], depth: { 92: 15 }, unlit: 1 },
+  'tl-9015-grey': { sizes: [92], depth: { 92: 15 }, unlit: 1 },
+  'tl-9015-red': { sizes: [92], depth: { 92: 15 }, unlit: 1 },
+  'tl-c12015': { sizes: [120], depth: { 120: 15 }, unlit: 1 },
+  'tl-c12015-grey': { sizes: [120], depth: { 120: 15 }, unlit: 1 },
+  'tl-c12015-s': { sizes: [120], depth: { 120: 15 } },
+  'tl-d12': { sizes: [120], unlit: 1 },
   'tl-c12-pro': { sizes: [120], unlit: 1 },
   'tl-c12w': { sizes: [120], unlit: 1 },
   'tl-c12c-x28': { sizes: [120], depth: { 120: 28 }, unlit: 1 },
@@ -401,6 +417,10 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-thermalright-tl-h12-x28-r9': 'tl-h12-r9',
   'fan-thermalright-tl-k12-x28-r9': 'tl-k12-r9',
   'fan-thermalright-tl-c12c-x28': 'tl-c12c-x28',
+  'fan-thermalright-tl-c12015': 'tl-c12015-grey',
+  'fan-thermalright-tl-c12015b': 'tl-c12015',
+  'fan-thermalright-tl-c12015w-s': 'tl-c12015-s',
+  'fan-thermalright-tl-d12b': 'tl-d12',
   'fan-thermalright-tl-m12q-x3': 'tl-m12q',
   'fan-thermalright-tl-m12qr-x3': 'tl-m12q',
   'fan-thermalright-tl-uc36': 'tl-uc36',

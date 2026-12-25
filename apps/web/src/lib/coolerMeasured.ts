@@ -18,7 +18,7 @@ import { merge } from './fanModel';
 import type { Registry } from './fanStyles';
 
 type V3 = [x: number, y: number, z: number];
-type Mat = 'fin' | 'core' | 'fold' | 'pipe' | 'base' | 'cover' | 'cover2' | 'rim' | 'screw' | 'spring' | 'clip' | 'glass';
+type Mat = 'fin' | 'core' | 'fold' | 'pipe' | 'base' | 'cover' | 'cover2' | 'rim' | 'screw' | 'spring' | 'clip' | 'glass' | 'slate';
 
 /** How the front and back edges of the fins are cut. */
 type Edge = 'zig' | 'saw' | 'wave' | 'check' | 'flat' | 'flare';
@@ -49,6 +49,8 @@ interface Pipes {
   zig?: number;
   /** One tower: where each pipe comes up on one side, [x, z]. The other side mirrors it. */
   pins?: P[];
+  /** The other side's, where it is not a mirror image. */
+  pins2?: P[];
   /** Ends above the top fin: how high, and their shape. */
   tip?: number;
   cap?: 1;
@@ -91,7 +93,20 @@ interface FlatSpec {
   stack: 'side' | 'deep';
   fan: { size: number; d: number; under?: 1 };
 }
-type Spec = TowerSpec | FlatSpec;
+/** Thermalright's AXP coolers: one fan blowing down through a low block of fins. */
+interface LowSpec {
+  kind: 'low';
+  h: number;
+  /**
+   * 'wing': a block hugging the socket, narrower towards the base, its pipes looping round both ends (AXP90).
+   * 'arch': a block held up on pipes that all rise in one bend in front of the base (AXP120).
+   */
+  shape: 'wing' | 'arch';
+  /** How far below the top of the fins their outer edges, and the narrow middle, reach. */
+  drop: [edge: number, mid: number];
+  fan: { size: number; look: Partial<Record<CoolerFinish, FanLookId>> };
+}
+type Spec = TowerSpec | FlatSpec | LowSpec;
 
 /** A fan for the scene to add: its middle in this frame and which way it blows. */
 export interface CoolerFan {
@@ -129,6 +144,7 @@ const COLOURS: Record<CoolerFinish, Record<'fin' | 'core' | 'fold' | 'pipe' | 'b
   silver: { fin: '#c6cad0', core: '#4c5057', fold: '#dadde1', pipe: '#c9cdd3', base: '#c3c7cd' },
   black: { fin: '#25272b', core: '#0c0d0f', fold: '#2f3136', pipe: '#24262a', base: '#1f2125' },
   white: { fin: '#eceef0', core: '#a9adb4', fold: '#f3f4f6', pipe: '#e6e8eb', base: '#dfe2e5' },
+  copper: { fin: '#cf7d56', core: '#5a2a1a', fold: '#e0946d', pipe: '#d98a63', base: '#d48660' },
 };
 
 // ---------- shapes ----------
@@ -661,6 +677,12 @@ const woodCover = (c: Ctx) => {
   for (const s of [1, -1]) bar3(1.8, 5, m + s * (d / 2 - 3.9), c.h - 5);
 };
 /** The Vision's picture screen: grey facets with violet lines and two readings, as the maker shows it. */
+/** A thin plate over the last fin, in the fins' own outline, the pipe ends standing through it. */
+const plateTop = (key: string, draw: (c: Ctx) => Draw) => (c: Ctx) => {
+  const t = c.towers[0]!;
+  c.k.put('cover0', c.white ? 'cover' : 'slate', level(finOutline('zig', c.w, t.z[0], t.z[1], false), c.top + 0.6, c.top + 1.5));
+  c.art(key, 60, 34, c.top + 1.56, mid(t), draw(c));
+};
 const visionArt = (): Draw => (g) => {
   g.fillStyle = '#08080c';
   g.fillRect(-45, -45, 90, 90);
@@ -871,6 +893,17 @@ const FROZN_610: Omit<TowerSpec, 'kind'> = {
 const FROZN_620: Omit<TowerSpec, 'kind'> = {
   h: 154, w: 120, towers: tw(40, 32, [61, 9]), fins: [37, 143.5, 52], edge: 'wave', folds: TR_FOLD, pipes: { n: 6, sp: 18 }, base: { w: 43, d: 40, h: 13 }, cover: froznTop, fans: [ID_FAN('mid', 33.5), ID_FAN('front', 33.5)],
 };
+const L = (s: Omit<LowSpec, 'kind'>): LowSpec => ({ kind: 'low', ...s });
+const AXP90_FAN: LowSpec['fan'] = { size: 92, look: { silver: 'tl-9015-grey', black: 'tl-9015', white: 'tl-9015', copper: 'tl-9015-red' } };
+/** The Peerless Assassin's name in the middle of each cover, between angled steps. */
+const miniTop = (white: boolean, d: number): Draw => (g) => {
+  const h = d / 2;
+  for (const s of [1, -1]) {
+    groove([[s * 62, -h * 0.34], [s * 30, -h * 0.34], [s * 16, -h]], white, 0.9)(g);
+    groove([[s * 62, h * 0.34], [s * 40, h * 0.34], [s * 26, h]], white, 0.9)(g);
+  }
+  TR(66, 0, white ? '#2a2b2e' : '#e4e6e9')(g);
+};
 export const DESIGNS: Record<CoolerLookId, Spec> = {
   // ----- Thermalright -----
   'pa120-se': T({
@@ -992,6 +1025,34 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     },
     fans: [{ at: 'front', size: 120, bot: 27, look: 'cg-t12' }],
   }),
+
+  // Bare fins under a slate plate, the name pressed into it.
+  'ak120-se': T({
+    h: 148, w: 120, towers: one(-23, 23), fins: [39, 139.5, 51], edge: 'zig', folds: [[0.32, 0.62]], pipes: { n: 5, pins: [[45, -11.2], [24, -11.2], [34.5, 0], [24, 11.2], [45, 11.2]], tip: 8 }, base: { w: 40, d: 38, h: 14 },
+    cover: plateTop('ak120', (c) => TR(42, 0, c.white ? '#c6c9ce' : '#25272b')),
+    fans: [{ at: 'front', size: 120, bot: 23, look: 'tl-c12c-v1' }],
+  }),
+  'ak120-se-argb': T({
+    h: 148, w: 120, towers: one(-23, 23), fins: [39, 139.5, 51], edge: 'zig', folds: [[0.32, 0.62]], pipes: { n: 5, pins: [[45, -11.2], [24, -11.2], [34.5, 0], [24, 11.2], [45, 11.2]], tip: 8 }, base: { w: 40, d: 38, h: 14 },
+    cover: plateTop('ak120 plain', () => () => {}),
+    fans: [{ at: 'front', size: 120, bot: 23, look: 'tl-c12c-s' }],
+  }),
+  'ba120': T({
+    h: 154, w: 124, towers: one(-26, 26), fins: [43, 145.5, 55], edge: 'zig', folds: [[0.32, 0.68]],
+    pipes: { n: 6, pins: [[35.7, -14.4], [45.6, -7.2], [26, -0.7], [45.6, 5.9], [26, 13], [35.7, 19.7]], pins2: [[35.7, -14.4], [25.9, -7.2], [45.6, -0.7], [25.9, 5.9], [45.6, 13], [35.7, 19.7]], tip: 8 },
+    base: { w: 40, d: 44, h: 14 },
+    cover: plateTop('ba120', () => both(moved(0, -7, thermalrightBlocks(12, '#2b2d32')), moved(0, 6, TR(43, 0, '#25272b')))),
+    fans: [{ at: 'front', size: 120, bot: 27, look: 'tl-c12c-v1' }],
+  }),
+  // One fan between two short towers, 135 mm tall for smaller cases.
+  'pa120-mini': T({
+    h: 135, w: 125, towers: tw(40, 30, [58, 10]), fins: [37.6, 129.5, 47], edge: 'zig', folds: TR_FOLD, pipes: { n: 6, sp: 18 }, base: { w: 46, d: 36, h: 14 },
+    cover: slab('pa120mini', { corner: 7, screw: 'cover', draw: miniTop }),
+    fans: [{ at: 'mid', size: 120, bot: 14.5, look: 'tl-d12' }],
+  }),
+  'axp90-x47': L({ h: 47, shape: 'wing', drop: [20.7, 26], fan: AXP90_FAN }),
+  'axp90-x53': L({ h: 53, shape: 'wing', drop: [27, 32], fan: AXP90_FAN }),
+  'axp120-x67': L({ h: 67, shape: 'arch', drop: [17, 25.3], fan: { size: 120, look: { silver: 'tl-c12015-grey', black: 'tl-c12015-s', white: 'tl-c12015-s' } } }),
 
   // ----- DeepCool -----
   ak400: T({
@@ -1274,9 +1335,9 @@ function tower(k: Kit, s: TowerSpec, c: Ctx, room: CoolerRoom): CoolerFan[] {
         tip(k, p, x, z, top + 0.4);
       });
     } else {
-      const [x, z] = p.pins![i]!;
       const zb = j * Math.min(7, (s.base.d - 4) / p.n);
       for (const e of [1, -1]) {
+        const [x, z] = ((e < 0 && p.pins2) || p.pins!)[i]!;
         k.put('pipes', 'pipe', tube([[0, yb, zb], [e * (s.base.w / 2 + 2), yb, zb], [e * (x - 3), 24, (zb + z) / 2], [e * x, bot - 1, z], [e * x, top + 0.4, z]], PIPE_R, 11));
         tip(k, p, e * x, z, top + 0.4);
       }
@@ -1393,13 +1454,99 @@ function flat(k: Kit, s: FlatSpec, black: boolean, room: CoolerRoom): CoolerFan[
   return [{ size: s.fan.size, d: s.fan.d, at: [0, fanY, zf], down: true, look: 'noctua' }];
 }
 
+function low(k: Kit, s: LowSpec, finish: CoolerFinish, room: CoolerRoom): CoolerFan[] {
+  const top = s.h - 15.3;
+  const { size } = s.fan;
+  const yf = s.h - 7.5;
+  /** Bent wires from the fan's holes, in towards its middle and back out to a notch in the fins. */
+  const wires = (z: number, half: number, x: number, xt: number, inner: number, foot: P) => {
+    const y = s.h - 0.4;
+    for (const e of [1, -1]) for (const q of [1, -1])
+      k.put(`clip${e}`, 'clip', tube([[e * (x - 7), y, z + q * half], [e * (x + 0.9), y, z + q * half], [e * xt, top + 5, z + q * inner], [e * xt, foot[1], z + q * foot[0]]], 0.7, 2, 6));
+  };
+  if (s.shape === 'wing') {
+    const x = 47.25;
+    const z = 47.5;
+    // Parts of the board under the outer edges push those up, but not the narrow middle over the socket.
+    const under = Math.max(room.floor(-x, x, -z, -30), room.floor(-x, x, 30, z), room.ram && z > room.ram.z ? room.ram.top + 1 : 0) + 1;
+    const edge = Math.min(Math.max(top - s.drop[0], under), top - 9);
+    const bot = Math.min(Math.max(SEAT + 3, top - s.drop[1]), edge);
+    const pts: P[] = [[-z + 1.5, top], [z - 1.5, top], [z, top - 1.5], [z, edge], [37, edge], [13, bot], [-13, bot], [-37, edge], [-z, edge], [-z, top - 1.5]];
+    const n = 50;
+    // Shape x becomes z here, and the sheet's thickness runs across the cooler.
+    const sheet = (x0: number, x1: number, p = pts) => plate(p, x0, x1, 0).rotateY(-Math.PI / 2).scale(-1, 1, 1);
+    for (let i = 1; i < n - 1; i++) {
+      const at = -x + (2 * x * i) / (n - 1);
+      k.put('tower0-0', 'fin', sheet(at - 0.2, at + 0.2));
+    }
+    for (const e of [1, -1]) k.put('tower0-0', 'fold', sheet(e > 0 ? x - 0.5 : -x, e > 0 ? x : -x + 0.5));
+    const dark: P[] = [[-z + 2.5, top - 2.5], [z - 2.5, top - 2.5], [z - 2.5, edge + 1.5], [36, edge + 1.5], [12.5, bot + 1], [-12.5, bot + 1], [-36, edge + 1.5], [-z + 2.5, edge + 1.5]];
+    k.put('tower0-0', 'core', sheet(-x + 1, x - 1, dark));
+    // A folded seam along the middle of the top, and one half way down each side.
+    k.put('tower0-0', 'fold', bar(-x, x, top - 1, top + 0.1, -2.4, 2.4));
+    for (const q of [1, -1]) k.put('tower0-0', 'fold', bar(-x, x, (top + edge) / 2 - 2, (top + edge) / 2 + 2, q > 0 ? z - 1 : -z - 0.1, q > 0 ? z + 0.1 : -z + 1));
+    // Two loops at each end, turned half round from one end to the other, and the closed ends of the pipes beside them.
+    const yb = SEAT + 4;
+    const slot = (z0: number, y0: number, e: number): V3[] => [[e * (x - 6), yb, z0 < 0 ? -5 * e : 5 * e], [e * (x + 4), yb, (z0 < 0 ? -5 : 5) * e], [e * (x + 4), y0, z0 * e], [e * (x - 4), y0, z0 * e]];
+    for (const e of [1, -1]) {
+      k.put('pipes', 'pipe', tube(slot(-30, Math.max(top - 10.6, edge + 4), e), PIPE_R, 7), tube(slot(15, top - 5.4, e), PIPE_R, 7));
+      for (const [zt, yt] of [[-15.6, top - 6], [30, Math.max(top - 12, edge + 4)], [-11, yb], [11, yb]] as P[]) k.put('pipes', 'pipe', new THREE.CylinderGeometry(1.4, 2.9, 5, 14).rotateZ((-e * Math.PI) / 2).translate(e * (x + 2.4), yt, zt * e));
+    }
+    for (const q of [-16.5, -5.5, 5.5, 16.5]) k.put('pipes', 'pipe', tube([[-x, yb, q * 0.9], [x, yb, q * 0.9]], PIPE_R, 1));
+    k.put('base', 'base', bar(-26, 26, SEAT, SEAT + 2.6, -19, 19));
+    // Four arms from the corners of the base to the screws.
+    for (const e of [1, -1]) for (const q of [1, -1]) {
+      const a = Math.atan2(22, 14);
+      k.put('base', finish === 'black' ? 'spring' : 'screw', new THREE.BoxGeometry(27, 1.6, 6).rotateY(-e * q * a).translate(e * 29, SEAT + 3.4, q * 27));
+      k.put('base', 'spring', new THREE.CylinderGeometry(3.4, 3.4, 3.4, 18).translate(e * 37, SEAT + 1, q * 38));
+    }
+    wires(0, 41, 46, x + 0.9, 33, [45, top - 4]);
+    return [{ size, d: 15, at: [0, yf, 0], down: true, look: s.fan.look[finish]! }];
+  }
+
+  const x = 60;
+  const [z0, z1] = [-71.7, 27.6];
+  const zf = -22;
+  const n = 53;
+  const under = room.floor(-x, x, z0, z1) + 1;
+  const y0 = Math.min(Math.max(top - s.drop[0], under), top - 9);
+  const ylow = Math.max(top - s.drop[1], room.floor(-44, 44, -45, z1) + 1);
+  const cap: P[] = [[-x + 2, y0], [x - 2, y0], [x, y0 + 2], [x, y0 + 5], [x - 3, y0 + 7], [x - 3, top - 7], [x, top - 5], [x, top - 1.5], [x - 1.5, top], [-x + 1.5, top], [-x, top - 1.5], [-x, top - 5], [-x + 3, top - 7], [-x + 3, y0 + 7], [-x, y0 + 5], [-x, y0 + 2]];
+  for (let i = 0; i < n; i++) {
+    const at = z0 + ((z1 - z0) * i) / (n - 1);
+    k.put('tower0-0', 'fin', bar(-x, x, y0, top, at - 0.2, at + 0.2));
+    if (at > -45 && ylow < y0 - 2) k.put('tower0-1', 'fin', bar(-44, 44, ylow, y0, at - 0.2, at + 0.2));
+  }
+  k.put('tower0-0', 'core', bar(-x + 3, x - 3, y0 + 1.5, top - 2.5, z0 + 1, z1 - 1));
+  if (ylow < y0 - 2) k.put('tower0-1', 'core', bar(-42, 42, ylow + 1.5, y0 + 1, -44, z1 - 1));
+  // Folded seams across the top; the last one on each side also shows down the block's edge.
+  for (const q of [-52, -18.3, 18.3, 52]) k.put('tower0-0', 'fold', bar(q - 2, q + 2, top - 1, top + 0.1, z0, z1));
+  for (const e of [1, -1]) k.put('tower0-0', 'fold', bar(e > 0 ? x - 1 : -x - 0.1, e > 0 ? x + 0.1 : -x + 1, y0 + 6, y0 + 10, z0, z1));
+  // The end plate with a rubber cap over each pipe.
+  const end: Mat = finish === 'silver' ? 'slate' : 'cover';
+  k.put('end', end, plate(cap, z0 - 1.6, z0 - 0.3, 0.3));
+  const y = top - 8.6;
+  const xs = [-53.4, -27, -9, 9, 27, 53.4];
+  const room1 = room.ram ? room.ram.z - 1 : Infinity;
+  const zp = Math.min(43.3, room1 - PIPE_R);
+  xs.forEach((px, i) => {
+    for (let r = 0; r < 4; r++) k.put('end', end, new THREE.CylinderGeometry(r % 2 ? 4.3 : 3.9, r % 2 ? 4.3 : 3.9, 1.3, 18).rotateX(Math.PI / 2).translate(px, y, z0 - 2.2 - r * 1.2));
+    const xb = (i - 2.5) * 6.5;
+    k.put('pipes', 'pipe', tube([[xb, SEAT + 4.5, -21], [xb, SEAT + 4.5, 21], [xb + (px - xb) * 0.55, SEAT + 8, zp - 4], [px, y - 8, zp], [px, y, zp], [px, y, z1 - 3]], PIPE_R, 11));
+  });
+  base(k, { w: 43, d: 38, h: 15 }, 'x', finish === 'black');
+  wires(zf, 53, 60, x + 0.9, 30, [45, top - 7]);
+  return [{ size, d: 15, at: [0, yf, zf], down: true, look: s.fan.look[finish]! }];
+}
+
 /** Build one cooler for the room it has. The meshes and fan places are in the frame described at the top. */
 export function measuredCooler(look: CoolerLookId, finish: CoolerFinish, room: CoolerRoom, reg: Registry): MeasuredCooler {
   const s = DESIGNS[look];
   const k = new Kit();
   const white = finish === 'white';
   let fans: CoolerFan[];
-  if (s.kind === 'flat') fans = flat(k, s, finish === 'black', room);
+  if (s.kind === 'low') fans = low(k, s, finish, room);
+  else if (s.kind === 'flat') fans = flat(k, s, finish === 'black', room);
   else {
     // A heatsink set to one side leans only as far as the case's top fans allow, as the picture's few mm of doubt about
     // where the socket sits must not push it into them.
@@ -1423,7 +1570,7 @@ export function measuredCooler(look: CoolerLookId, finish: CoolerFinish, room: C
   const metal = COLOURS[(s.kind === 'tower' && s.metal) || finish];
   const shiny = (s.kind === 'tower' && s.metal) || finish;
   const std = (p: THREE.MeshStandardMaterialParameters) => reg.mat(new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, ...p }));
-  const metalness = shiny === 'silver' ? 0.82 : shiny === 'black' ? 0.35 : 0.1;
+  const metalness = shiny === 'silver' || shiny === 'copper' ? 0.82 : shiny === 'black' ? 0.35 : 0.1;
   const copper = s.kind === 'tower' && s.pipes.copper && finish === 'silver';
   const paint = white ? '#eef0f2' : '#26282c';
   const make: Record<Mat, () => THREE.Material> = {
@@ -1433,6 +1580,7 @@ export function measuredCooler(look: CoolerLookId, finish: CoolerFinish, room: C
     pipe: () => std(copper ? { color: '#c98560', metalness: 0.85, roughness: 0.28 } : { color: metal.pipe, metalness: shiny === 'white' ? 0.1 : 0.88, roughness: 0.24 }),
     base: () => std({ color: metal.base, metalness: shiny === 'white' ? 0.1 : 0.75, roughness: 0.32 }),
     cover: () => std({ color: paint, metalness: 0.15, roughness: 0.6 }),
+    slate: () => std({ color: '#3d4047', metalness: 0.2, roughness: 0.55 }),
     cover2: () => std({ color: '#4d5056', metalness: 0.4, roughness: 0.5 }),
     rim: () => std({ color: '#c3c7cc', metalness: 0.85, roughness: 0.3 }),
     screw: () => std({ color: '#c9ccd1', metalness: 0.85, roughness: 0.3 }),

@@ -31592,6 +31592,370 @@
  },
  {
   "category": "cool",
+  "slug": "cool-thermalright-assassin-king-120-se",
+  "name": "Assassin King 120 SE",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/assassin-king-120-se/",
+  "specs": {
+   "h": 148,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu-black",
+    "fc": "grey"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-assassin-king-120-se-argb-white",
+  "name": "Assassin King 120 SE ARGB White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/assassin-king-120-se-argb/",
+  "specs": {
+   "h": 148,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-burst-assassin-120",
+  "name": "Burst Assassin 120",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/burst-assassin-120/",
+  "specs": {
+   "h": 154,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu-black",
+    "fc": "grey"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-axp90-x47",
+  "name": "AXP90-X47",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/axp90-x47/",
+  "specs": {
+   "h": 47,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     92
+    ],
+    "col": "alu",
+    "fc": "grey"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-axp90-x47-black",
+  "name": "AXP90-X47 Black",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/axp90-x47-black/",
+  "specs": {
+   "h": 47,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     92
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-axp90-x47-white",
+  "name": "AXP90-X47 White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/axp90-x47-white/",
+  "specs": {
+   "h": 47,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     92
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-axp90-x47-full",
+  "name": "AXP90-X47 Full Copper",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/axp90-x47-full/",
+  "specs": {
+   "h": 47,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     92
+    ],
+    "col": "alu",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-axp90-x53",
+  "name": "AXP90-X53",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/axp90-x53/",
+  "specs": {
+   "h": 53,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     92
+    ],
+    "col": "alu",
+    "fc": "grey"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-axp90-x53-black",
+  "name": "AXP90-X53 Black",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/axp90-x53-black/",
+  "specs": {
+   "h": 53,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     92
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-axp90-x53-white",
+  "name": "AXP90-X53 White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/axp90-x53-white/",
+  "specs": {
+   "h": 53,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     92
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-axp90-x53-full",
+  "name": "AXP90-X53 Full Copper",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/axp90-x53-full/",
+  "specs": {
+   "h": 53,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     92
+    ],
+    "col": "alu",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-axp120-x67",
+  "name": "AXP120-X67",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/axp120-x67/",
+  "specs": {
+   "h": 67,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     120
+    ],
+    "col": "alu",
+    "fc": "grey"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-axp120-x67-black-argb",
+  "name": "AXP120-X67 Black ARGB",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/axp120-x67-black-argb/",
+  "specs": {
+   "h": 67,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-axp120-x67-white-argb",
+  "name": "AXP120-X67 White ARGB",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/axp120-x67-white-argb/",
+  "specs": {
+   "h": 67,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-thermalright-phantom-spirit-120-digital-snow",
   "name": "Phantom Spirit 120 Digital Snow",
   "brand": "Thermalright",
@@ -32262,6 +32626,58 @@
    }
   },
   "image": "/parts/maker/cool-thermalright-peerless-assassin-120-white.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-peerless-assassin-120-mini-black",
+  "name": "Peerless Assassin 120 Mini Black",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/peerless-assassin-120-mini-black/",
+  "specs": {
+   "h": 135,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-peerless-assassin-120-mini-white",
+  "name": "Peerless Assassin 120 Mini White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/peerless-assassin-120-mini-white/",
+  "specs": {
+   "h": 135,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
  },
  {
   "category": "cool",
@@ -46662,6 +47078,87 @@
    "conn": "4-pin PWM",
    "col": [
     "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-c12015",
+  "name": "TL-C12015 Slim",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-c12015/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 15,
+   "rpm": 1500,
+   "cfm": 52,
+   "conn": "4-pin PWM",
+   "col": [
+    "Grey"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-c12015b",
+  "name": "TL-C12015B Slim Black",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-c12015b/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 15,
+   "rpm": 1800,
+   "cfm": 59,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-c12015w-s",
+  "name": "TL-C12015W-S Slim White ARGB",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-c12015w-s/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 15,
+   "rpm": 1500,
+   "cfm": 52,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-d12b",
+  "name": "TL-D12B Black",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-d12b/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 64.87,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
    ]
   }
  },
