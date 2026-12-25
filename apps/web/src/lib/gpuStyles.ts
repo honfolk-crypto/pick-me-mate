@@ -756,7 +756,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       pile.add(paint({ col: '#a98a62', fin: 'metal' }), cubes(bits));
       for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) back.screws.push({ x: q.x + sx * (q.hx - 3), y: q.y + sy * (q.hy - 3), z: -0.05 });
     }
-    for (const q of back.raised) pile.add(paint({ ...q.paint, col: tone(q.paint.col) }), solid({ outer: q.p, holes: [] }, -0.4, 0.6, { bevel: 0.2 }));
+    for (const q of back.raised) pile.add(q.paint.col === 'lamp' ? lens : paint({ ...q.paint, col: tone(q.paint.col) }), solid({ outer: q.p, holes: [] }, -0.4, 0.6, { bevel: 0.2 }));
     // Screws at the corners too, where the plate has room for them.
     const solidAt = (x: number, y: number) => [...slots, ...back.raised.map((q) => q.p)].every((p) => [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3]].every(([a, b]) => !inside(p, x + a!, y + b!)) ) && (!back.fan || Math.hypot(x - back.fan.x, y - back.fan.y) > back.fan.r + 4) && [[4, 4], [-4, 4], [4, -4], [-4, -4]].every(([a, b]) => inside(outer, x + a!, y + b!));
     if (!c.fe) for (const x of [7, len * 0.32, len - 7]) for (const y of [yb + 7, yt - 7]) if (solidAt(x, y) && !back.words.some(([wx, wy, hx, hy]) => Math.abs(x - wx) < hx && Math.abs(y - yb - wy) < hy) && !back.screws.some((q) => Math.hypot(q.x - x, q.y - y) < 14)) back.screws.push({ x, y, z: 0 });
@@ -1060,9 +1060,9 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       const colour = lit ? '#ffffff' : (e.ink ?? (c.white ? '#4a4e56' : '#dfe2e6'));
       const t = picture(w, tall, 10, (g) => {
         if (e.d) {
-          const k = Math.min(w, tall) / 2;
+          const k = e.full ? w / 2 : w > tall * 1.4 ? Math.min(w / 2, tall) : Math.min(w, tall) / 2;
           g.translate(w / 2, tall / 2);
-          g.scale(w > tall * 1.4 ? Math.min(w / 2, tall) : k, w > tall * 1.4 ? Math.min(w / 2, tall) : k);
+          g.scale(k, k);
           e.d(g, colour);
         } else words(g, text!, w / 2, tall / 2, w * 0.98, colour, e, tall * 0.62);
       }, reg);

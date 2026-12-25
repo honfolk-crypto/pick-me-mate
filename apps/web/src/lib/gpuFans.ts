@@ -63,9 +63,9 @@ export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   'zotac-solid': ZOTAC,
   'zotac-amp': ZOTAC,
   'zotac-twin': ZOTAC,
-  pny: { ...BROAD, root: 0.7, sweep: 30, hub: 0.37 },
+  pny: { ...BROAD, root: 0.7, tip: 0.76, sweep: 42, hub: 0.34, cap: 0.92 },
   'pny-slim': { ...BROAD, n: 9, tip: 0.76, hub: 0.36, round: 1, size: 0.43 },
-  'pny-argb': { ...BROAD, n: 9, root: 0.7, tip: 0.86, sweep: 30, hub: 0.37, ribs: 2 },
+  'pny-argb': { ...BROAD, n: 9, root: 0.74, tip: 0.86, sweep: 36, hub: 0.39, ribs: 2, cap: 0.93 },
   'xfx-swift': XFX,
   'xfx-quicksilver': XFX,
   'xfx-mercury': XFX,
@@ -80,6 +80,8 @@ const PLAIN: GpuFan = { ...NARROW, n: 9, hub: 0.34 };
 export function fanFor(look: GpuLookId | null, fans: number, chip = ''): GpuFan {
   if (!look) return PLAIN;
   if (look === 'asus-tuf' && /50[89]0/.test(chip)) return { ...BROAD, sweep: 27, hub: 0.34, counter: 1, rim: 1, cap: 0.88 };
+  // PNY's biggest and its one fan card have broad blades, the others slim shiny ones.
+  if (look === 'pny' && fans > 2 && chip.startsWith('5070')) return { n: chip === '5070' ? 11 : 9, root: 0.52, tip: 0.6, sweep: 46, curl: 9, hub: 0.38, gloss: 1, cap: 0.92 };
   if (look === 'pny' && fans === 2) return { n: 9, root: 0.5, tip: 0.56, sweep: 38, curl: 6, hub: 0.32, round: 1, cap: 0.9 };
   // The RX 9060 XT Gaming has eleven slim blades where the bigger cards have seven broad ones.
   if (look === 'gb-gaming' && chip.startsWith('9060')) return { ...GIGABYTE, n: 11, root: 0.74, tip: 0.72, sweep: 40, curl: 9, hub: 0.36 };

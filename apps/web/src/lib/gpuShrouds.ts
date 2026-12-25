@@ -1138,7 +1138,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
 /** PNY's three fan OC front: a satin grey plate round the middle fan and at both ends, glossy black over
  * the outer fans. On the ARGB card the ribs and the arcs round the outer fans are lit. */
 function pnyTriple(k: Kit, lit: boolean) {
-  const GREY: Paint = { col: '#4e5157' };
+  const GREY: Paint = { col: '#3f4145' };
   const RIB: Paint = { col: '#5b5e64', fin: 'gloss' };
   const [x0, x2] = [k.xs[0]!, k.xs.at(-1)!];
   const [g1, g2] = [k.gaps[0]!, k.gaps.at(-1)!];

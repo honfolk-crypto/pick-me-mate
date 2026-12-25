@@ -310,7 +310,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#2a2d33',
     lights: [],
     open: true,
-    plug: { at: 0.46 },
+    plug: { at: 0.455, two: 0.2, chips: { '5060': 0.29, '5070 Ti': 0.5, '5090': 0.545 } },
   },
   // PNY Slim: a smooth two-fan slab in two greys, no lights.
   'pny-slim': {
@@ -318,7 +318,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#2a2d33',
     lights: [],
     open: true,
-    plug: { at: 0.5 },
+    plug: { at: 0.525 },
   },
   // PNY ARGB EPIC-X: lit ribs and arcs round the outer fans, and a lit name on the top edge.
   'pny-argb': {
@@ -326,7 +326,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#2a2d33',
     lights: [],
     open: true,
-    plug: { at: 0.46 },
+    plug: { at: 0.14 },
   },
   // Swift: mostly black soft-touch plastic, a lit XFX logo at the end of the top edge; white on the White Edition.
   'xfx-swift': {

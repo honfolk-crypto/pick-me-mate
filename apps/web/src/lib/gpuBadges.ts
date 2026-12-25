@@ -108,11 +108,11 @@ export const pnyMark: Draw = (g, ink) =>
   stroke(
     g,
     ink,
-    0.1,
-    [[-0.76, -0.21], [-0.36, -0.21], [-0.28, -0.14], [-0.28, 0], [-0.36, 0.07], [-0.66, 0.07], [-0.71, 0.12], [-0.71, 0.26]],
-    [[-0.15, 0.26], [-0.15, -0.18], [0.17, 0.2], [0.17, -0.26]],
-    [[0.28, -0.26], [0.5, 0.04], [0.74, -0.26]],
-    [[0.5, 0], [0.5, 0.26]],
+    0.08,
+    [[-0.78, -0.15], [-0.35, -0.15], [-0.3, -0.1], [-0.3, -0.01], [-0.35, 0.04], [-0.69, 0.04], [-0.74, 0.08], [-0.74, 0.19]],
+    [[-0.19, 0.19], [-0.19, -0.14], [0.17, 0.14], [0.17, -0.19]],
+    [[0.25, -0.17], [0.51, 0.05], [0.77, -0.17]],
+    [[0.51, 0.03], [0.51, 0.19]],
   );
 /** XFX's small X, off to one side of the hub. */
 const xfx: Draw = (g, ink) => {
@@ -430,8 +430,8 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
 
 /** The badge on fan `i` of a card. */
 export const badgeFor = (look: GpuLookId | null, i: number, fans = 0): Badge | null => {
-  // PNY's three fan cards have grey centres where the two fan ones are black.
-  if (look === 'pny' && fans > 2) return { draw: pnyMark, ink: '#ffffff', disc: '#74777d' };
+  // PNY's three fan cards have grey centres, the one fan card dark grey, the two fan ones black.
+  if (look === 'pny' && fans !== 2) return { draw: pnyMark, ink: '#ffffff', disc: fans > 2 ? '#4b4d51' : '#303134' };
   // The white middle dragon is on MSI's three fan cards only.
   if (look === 'msi-gaming' && fans < 3) i = 0;
   const list = look && BADGES[look];

@@ -40,7 +40,7 @@ export interface BackPen {
   spring(x0: number, y0: number, x1: number, y1: number, colour?: string): void;
   /** The fan on the backplate side. */
   fan(x: number, y: number, r: number): void;
-  /** A thin raised piece. */
+  /** A thin raised piece, or 'lamp' for one that lights up. */
   raise(colour: string, fin: Finish, ...p: Pt[]): void;
   /** Printing. Widths are in photo pixels; text and marks are placed by their middle and never stretched. */
   poly(colour: string, ...p: Pt[]): void;
@@ -302,13 +302,49 @@ function zotac2(b: BackPen, ink: string, washer?: string) {
   b.slot([1229, 90], [1236, 98], [1236, 230], [1229, 236]);
 }
 
-/** PNY's plate with the big arrow; the EPIC-X has it outlined in silver. */
+/** The band of fine lines looping over PNY's big plates, in a box. */
+function pnyBand(b: BackPen, x0: number, y0: number, x1: number, y1: number) {
+  const outer: Pt[] = [[400, 125], [330, 0], [195, 0], [95, 8], [25, 60], [0, 120], [15, 180], [75, 225], [165, 238], [245, 225], [325, 180], [415, 100], [505, 30], [555, 5], [582, 7], [575, 35], [535, 80], [465, 115], [400, 125]];
+  const inner: Pt[] = [[400, 125], [330, 55], [195, 14], [115, 28], [62, 62], [42, 100], [55, 135], [110, 160], [180, 165], [245, 150], [310, 112], [385, 62], [465, 25], [540, 8], [582, 7], [548, 40], [505, 65], [455, 82], [400, 90]];
+  const bend = (p: Pt[]): Pt[] =>
+    p.slice(0, -1).flatMap((b1, i) => {
+      const [a, c, d] = [p[Math.max(0, i - 1)]!, p[i + 1]!, p[Math.min(p.length - 1, i + 2)]!];
+      return [0, 0.25, 0.5, 0.75].map((t): Pt => [0, 1].map((k) => 0.5 * (2 * b1[k]! + (c[k]! - a[k]!) * t + (2 * a[k]! - 5 * b1[k]! + 4 * c[k]! - d[k]!) * t * t + (3 * b1[k]! - a[k]! - 3 * c[k]! + d[k]!) * t * t * t)) as Pt);
+    });
+  for (let i = 0; i < 12; i++) b.line('#060607', 2.6, ...bend(outer.map(([x, y], j): Pt => [x0 + ((x + ((inner[j]![0] - x) * i) / 11) / 582) * (x1 - x0), y0 + ((y + ((inner[j]![1] - y) * i) / 11) / 238) * (y1 - y0)])));
+}
+
+/** PNY's plate with the big arrow, each size from its own picture; the EPIC-X has the arrow outlined in silver. */
 function pny(b: BackPen, argb: boolean) {
+  const name = `${b.family} ${b.chip}`;
+  const MARKS = '#75777b';
+  if (b.fans === 1) {
+    // The one fan card: a plain plate with two corners cut, the names in the middle.
+    b.from(77, 107, 897, 787);
+    b.text(name, 492, 379, 730, W, { style: '700' });
+    b.mark(pnyMark, 708, 474, 300, W);
+    b.text('CE  FC  UK  CA', 377, 179, 370, MARKS, { style: '400' });
+    b.screws(four(274, 282, 546, 554), '#141516');
+    b.screws([[117, 126], [862, 192], [105, 680], [876, 688]]);
+    return;
+  }
   if (b.fans === 2) {
     // The two fan cards: the name right across, four sunk screws and an arrow cut into the far end.
+    if (b.chip === '5050') {
+      b.from(61, 100, 897, 568);
+      b.text(name, 366, 274, 560, W, { style: '700' });
+      b.mark(pnyMark, 527, 350, 238, W);
+      b.text('CE  FC  UK  CA', 280, 130, 290, MARKS, { style: '400' });
+      b.screws(four(204, 210, 408, 413), '#141516');
+      b.screws([[87, 116], [875, 139], [644, 143], [453, 127], [77, 508], [453, 515], [655, 515], [875, 545]]);
+      b.window([673, 262], [686, 253], [775, 342], [686, 430], [673, 415]);
+      b.window([690, 198], [718, 170], [838, 170], [866, 198], [866, 305], [770, 215], [690, 215]);
+      b.window([688, 468], [775, 468], [866, 380], [866, 490], [838, 514], [718, 514]);
+      return;
+    }
     b.from(115, 1265, 1084, 1694);
-    b.text(`${b.family} ${b.chip}`, 420, 1451, 588, W, { style: '700' });
-    b.mark(pnyMark, 600, 1520, 260, W);
+    b.text(name, 420, 1451, 588, W, { style: '700' });
+    b.mark(pnyMark, 600, 1520, 224, W);
     b.screws(four(252, 1349, 446, 1541), '#1b1c1f');
     b.screws([[272, 1280], [484, 1280], [664, 1293], [1062, 1291], [337, 1645], [484, 1645], [675, 1645], [1062, 1671], [129, 1640]]);
     b.window([723, 1386], [745, 1366], [882, 1492], [748, 1615], [723, 1592]);
@@ -317,15 +353,49 @@ function pny(b: BackPen, argb: boolean) {
     b.text('CE  FC  UK  CA', 903, 1283, 250, '#6f7278', { style: '400' });
     return;
   }
-  for (let i = 0; i < 7; i++) b.line('#33353a', 0.9, ...Array.from({ length: 25 }, (_, k): Pt => [60 + k * 16, 420 + Math.sin(k / 3.2 + 0.4) * (28 + i * 9)]));
-  b.spring(160, 334, 248, 464);
-  b.text(`${b.family} ${b.chip}`, 160, b.fans < 3 ? 484 : 514, 204, W, { style: '700' });
-  if (argb) b.line('#6b6e75', 1.2, [334, 466], [334, 448], [344, 442], [433, 442], [433, 466], [334, 466]);
-  b.mark(pnyMark, 384, 455, 84, W);
-  b.window([441, 370], [455, 362], [516, 427], [455, 492], [441, 484]);
-  b.window([470, 332], [583, 332], [599, 348], [599, 404], [530, 342], [480, 342]);
-  b.window([470, 522], [583, 522], [599, 506], [599, 450], [530, 512], [480, 512]);
-  if (argb) for (const d of [0]) b.line('#aeb2b8', 3, [460 + d, 354], [522, 354], [603, 427], [522, 500], [460, 500], [533, 427], [460, 354], [522, 354]);
+  if (!argb) {
+    b.text('CE  FC  UK  CA', 883, 182, 155, MARKS, { rot: 90, style: '400' });
+    if (b.chip.startsWith('5070')) {
+      const ti = b.chip !== '5070';
+      b.from(40, 88, 898, 389);
+      pnyBand(b, 55, 110, 637, 348);
+      b.spring(256, 128, 375, 312, '#2f3033');
+      b.text(name, ti ? 233 : 222, 371, ti ? 376 : 340, W, { style: '700' });
+      b.mark(pnyMark, 551, 295, 144, W);
+      b.screws([[88, 97], [200, 97], [390, 97], [ti ? 511 : 468, 104], [60, 346], [200, 346], [390, 346], [ti ? 536 : 492, 346], [861, 125], [861, 341]]);
+      b.window([656, 180], [672, 160], [755, 237], [672, 317], [656, 300]);
+      b.window([705, 118], [820, 118], [868, 165], [868, 222], [780, 133], [697, 133]);
+      b.window([705, 357], [820, 357], [868, 308], [868, 252], [780, 342], [697, 342]);
+      return;
+    }
+    // RTX 5080 and 5090: a silver bracket.
+    b.from(37, 80, 897, 400);
+    pnyBand(b, 68, 92, 654, 332);
+    const big = b.chip === '5090';
+    if (big) b.spring(232, 133, 400, 336, '#c9cacc');
+    else b.spring(233, 115, 343, 284, '#c9cacc');
+    b.text(name, big ? 252 : 219, big ? 110 : 362, 345, W, { style: '700' });
+    b.mark(pnyMark, 552, 280, 133, W);
+    b.screws(big ? [[82, 92], [299, 92], [568, 92], [83, 386], [300, 386], [592, 386]] : [[79, 92], [182, 92], [355, 92], [467, 94], [55, 316], [356, 316], [489, 316], [82, 387], [590, 387]], '#1a1b1d');
+    b.screws([[864, 100], [864, 380]]);
+    b.window([637, 168], [655, 150], [752, 241], [655, 332], [637, 316]);
+    b.window([692, 102], [825, 102], [873, 150], [873, 225], [760, 118], [684, 118]);
+    b.window([692, 380], [825, 380], [873, 332], [873, 262], [765, 362], [684, 362]);
+    return;
+  }
+  // The EPIC-X: a plain plate, its arrow outlined by a strip of light.
+  b.from(47, 518, 997, 858);
+  b.text(name, 442, 664, 472, W, { style: '700' });
+  b.mark(pnyMark, 587, 720, 182, W);
+  b.text('CE  FC  UK  CA', 678, 531, 225, MARKS, { style: '400' });
+  b.screws(four(157, 583, 311, 738), '#141516');
+  b.screws([[172, 530], [342, 530], [486, 541], [956, 549], [60, 817], [224, 821], [342, 821], [493, 821], [953, 811]]);
+  b.window([704, 620], [735, 598], [832, 694], [735, 790], [704, 760]);
+  b.window([775, 568], [800, 545], [900, 545], [930, 568], [930, 640], [854, 568]);
+  b.window([775, 820], [800, 842], [900, 842], [930, 820], [930, 748], [854, 820]);
+  const arrow: Pt[] = [[748, 588], [842, 588], [957, 694], [842, 800], [748, 800], [865, 694]];
+  const inner: Pt[] = [[762, 594], [839, 594], [948, 694], [839, 794], [762, 794], [873, 694]];
+  for (const [i, p] of arrow.entries()) b.raise('lamp', 'gloss', p, arrow[(i + 1) % 6]!, inner[(i + 1) % 6]!, inner[i]!);
 }
 
 /** XFX: a plain window and grooves pressed across the rest. */
@@ -1214,19 +1284,28 @@ export const BACKS: Record<GpuLookId, Back> = {
   // The AMP's plate in the Twin Edge's grey.
   'zotac-twin': { col: '#33353a', cut: 10, box: [692, 8, 1262, 278], draw: (b) => zotac2(b, '#a4a7ad') },
 
-  pny: { col: '#26282c', box: [28, 318, 625, 534], draw: (b) => pny(b, false) },
-  'pny-argb': { col: '#2a2c31', box: [28, 318, 625, 534], draw: (b) => pny(b, true) },
+  pny: {
+    col: '#1b1c1e',
+    box: [40, 88, 898, 389],
+    gap: (chip) => ({ '5050': [0, 0, 0], '5060 Ti': [0, 0, 0], '5060': [0.215, 0.366, 0.04, 1], '5070': [0.416, 0.51, 0.085, 1], '5070 Ti': [0.458, 0.545, 0.085, 1], '5080': [0.42, 0.515, 0.22, 1], '5090': [0.505, 0.6, 0.03, 1] } as Record<string, Gap>)[chip],
+    draw: (b) => pny(b, false),
+  },
+  'pny-argb': { col: '#1b1c1e', box: [47, 518, 997, 858], gap: [0, 0, 0], draw: (b) => pny(b, true) },
   'pny-slim': {
-    col: '#2b2d32',
+    col: '#242528',
     round: 9,
-    box: [677, 304, 1267, 567],
+    box: [42, 87, 898, 493],
+    gap: [0.455, 0.588, 0.3, 1],
     draw(b) {
-      b.mark(pnyMark, 750, 401, 126, W);
-      b.text(b.family.split(' ')[0]!, 748, 498, 122, W, { style: '700' });
-      b.text(`RTX ${b.chip}`, 752, 524, 130, W, { style: '700' });
-      b.spring(815, 320, 913, 465);
-      b.window(...disc(1138, 438, 103, 64));
-      b.line('#15161a', 3, ...disc(1138, 438, 107, 64), [1245, 438]);
+      b.mark(pnyMark, 150, 240, 196, W);
+      b.text(b.family.split(' ')[0]!, 148, 385, 183, W, { style: '700' });
+      b.text(`RTX ${b.chip}`, b.chip.length > 4 ? 172 : 148, 422, b.chip.length > 4 ? 233 : 183, W, { style: '700' });
+      b.text('CE  FC  UK  CA', 717, 108, 170, '#75777b', { style: '400' });
+      b.spring(265, 131, 387, 320);
+      // A round opening in a square one, the ring left standing between them.
+      b.window(...disc(712, 284, 146, 64));
+      for (const [x, y, sx, sy] of [[576, 145, 1, 1], [848, 145, -1, 1], [576, 423, 1, -1], [848, 423, -1, -1]] as const) b.window([x, y], [x + sx * 58, y], [x + sx * 26, y + sy * 24], [x, y + sy * 54]);
+      b.screws([[90, 99], [206, 99], [402, 99], [527, 108], [861, 129], [861, 355], [62, 358], [206, 358], [402, 344], [553, 344], [73, 474]]);
     },
   },
 
@@ -1410,6 +1489,8 @@ export interface EdgePrint {
   /** Words ({family} and {chip} are filled in from the card), or a mark. */
   s?: string;
   d?: Draw;
+  /** The mark is wide and low: as wide as given, however little room there is across. */
+  full?: 1;
   /** Middle and width, as fractions of the card's length. */
   x: number;
   w: number;
@@ -1534,9 +1615,16 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'zotac-solid': [fam(0.24, 0.31, { ink: '#f4f2ec', strip: '#a8966f' }), { d: dashes(5, 0.9), x: 0.5, w: 0.07, ink: '#2b2b29' }, { s: 'ZOTAC GAMING', x: 0.7, w: 0.15, style: '900', stretch: 0.85, lit: 1 }, { d: hornMark, x: 0.88, w: 0.06, v: 0.38, lit: 1 }],
   'zotac-twin': [fam(0.24, 0.36), { d: dashes(3, 0.8), x: 0.46, w: 0.055, ink: '#1b1c1e' }, { s: 'ZOTAC GAMING', x: 0.62, w: 0.22, style: '900', stretch: 0.85, ink: '#8d9096' }, { d: hornMark, x: 0.87, w: 0.075, v: 0.4, ink: '#8d9096' }],
   'zotac-amp': [fam(0.24, 0.34, { ink: '#f4f2ec', strip: '#b99470' }), { d: dashes(3, 0.8), x: 0.46, w: 0.055, ink: '#1b1c1e' }, { s: 'ZOTAC GAMING', x: 0.63, w: 0.22, style: '900', stretch: 0.85, lit: 1 }, { d: hornMark, x: 0.87, w: 0.075, v: 0.4, ink: '#8d9096' }],
-  pny: [{ d: pnyMark, x: 0.37, w: 0.15, v: 0.275, tall: 0.34 }, { s: '{family} {chip}', x: 0.765, w: 0.37, v: 0.275, tall: 0.24, style: B7 }],
-  'pny-slim': [{ s: '{family} {chip}', x: 0.26, w: 0.44, style: B7 }, { d: pnyMark, x: 0.88, w: 0.14 }],
-  'pny-argb': [{ d: pnyMark, x: 0.37, w: 0.13, v: 0.275, tall: 0.34, lit: 1 }, { s: '{family} {chip}', x: 0.765, w: 0.37, v: 0.275, tall: 0.24, style: B7 }],
+  pny: [
+    { d: pnyMark, full: 1, x: 0.31, w: 0.17, v: 0.36, tall: 0.3, fans: 3 },
+    { s: '{family} {chip}', x: 0.745, w: 0.42, v: 0.27, tall: 0.42, style: B7, fans: 3 },
+    { d: pnyMark, full: 1, x: 0.335, w: 0.2, v: 0.27, tall: 0.34, fans: 2, chip: '!5060' },
+    { s: '{family} {chip}', x: 0.72, w: 0.52, v: 0.27, tall: 0.5, style: B7, fans: 2, chip: '!5060' },
+    { d: pnyMark, full: 1, x: 0.19, w: 0.25, v: 0.26, tall: 0.36, chip: '5060' },
+    fam(0.665, 0.53, { v: 0.26, tall: 0.5, chip: '5060' }),
+  ],
+  'pny-slim': [{ s: '{family} {chip}', x: 0.235, w: 0.4, v: 0.22, tall: 0.42, style: B7 }, { d: pnyMark, full: 1, x: 0.89, w: 0.155, v: 0.22, tall: 0.3 }],
+  'pny-argb': [{ d: pnyMark, full: 1, x: 0.367, w: 0.15, v: 0.51, tall: 0.3, lit: 1 }, { s: '{family} {chip}', x: 0.775, w: 0.4, v: 0.25, tall: 0.42, style: B7 }],
   'xfx-swift': [fam(0.12, 0.17, { v: 0.25, tall: 0.22, style: '800', stretch: 1.25 }), { d: xfxWord, x: 0.885, w: 0.15, v: 0.24, tall: 0.42, lit: 1 }],
   'xfx-quicksilver': [fam(0.12, 0.17, { v: 0.25, tall: 0.22, style: '800', stretch: 1.25 }), { d: xfxWord, x: 0.885, w: 0.145, v: 0.24, tall: 0.42, lit: 1 }],
   // The Mercury wears its names on the lit slope.

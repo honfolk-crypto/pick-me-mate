@@ -50,13 +50,15 @@ export interface GpuTop {
 
 /** Closed at the ends, open to the fins between. */
 const plain = (cover: number): GpuTop => ({ low: [[0, 1], [0.012, 1], [0.03, cover], [0.965, cover], [0.985, 1], [1, 1]] });
-/** PNY: the name on a slanted glossy plate with a pale outline. */
-const PNY_OC: GpuTop = {
-  ...plain(0.52),
-  pieces: [
-    { col: '#b9bcc1', long: 1, up: 0.35, p: [[0.19, 0.09], [0.5, 0.09], [0.555, 0.46], [0.245, 0.46]] },
-    { col: '#16171a', fin: 'gloss', long: 1, up: 0.5, p: [[0.2, 0.115], [0.496, 0.115], [0.543, 0.435], [0.247, 0.435]] },
-  ],
+/** PNY's three fan cards: a hump towards the bracket with the name on a slanted glossy plate, outlined on the big ones. */
+const pnyTop = (hump: number, far: number, pale: boolean, on = 0): GpuTop => {
+  const [lo, hi] = [hump * 0.34, hump * 0.8];
+  const outline: [number, number][] = [[0.198 + on, lo], [0.497 + on, lo], [0.417 + on, hi], [0.118 + on, hi]];
+  const inside: [number, number][] = [[0.2 + on, lo + 0.02], [0.484 + on, lo + 0.02], [0.415 + on, hi - 0.02], [0.131 + on, hi - 0.02]];
+  return {
+    low: [[0, far], [0.035 + on, far], [0.1 + on, hump], [0.39 + on, hump], [0.47 + on, far], [1, far]],
+    pieces: [...(pale ? [{ col: '#b9bcc1', long: 1 as const, up: 0.35, p: outline }] : []), { col: '#141517', fin: 'gloss', long: 1, up: 0.5, p: pale ? inside : outline }],
+  };
 };
 const ZOTAC: GpuTop = { low: [[0, 1], [0.01, 1], [0.03, 0.5], [0.76, 0.5], [0.95, 1], [1, 1]] };
 /** The Ventus cards' silver. */
@@ -249,9 +251,19 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   'zotac-solid': ZOTAC,
   'zotac-twin': ZOTAC,
   'zotac-amp': ZOTAC,
-  pny: PNY_OC,
-  'pny-slim': plain(0.55),
-  'pny-argb': PNY_OC,
+  pny: {
+    ...pnyTop(0.62, 0.43, false),
+    chips: {
+      '5070 Ti': pnyTop(0.53, 0.36, false),
+      '5080': pnyTop(0.7, 0.44, true),
+      '5090': pnyTop(0.62, 0.38, true),
+      '5050': { low: [[0, 0.48], [0.92, 0.48], [0.945, 1], [1, 1]] },
+      '5060 Ti': { low: [[0, 0.48], [0.92, 0.48], [0.945, 1], [1, 1]] },
+      '5060': { low: [[0, 1], [0.08, 1], [0.09, 0.45], [0.895, 0.45], [0.905, 1], [1, 1]] },
+    },
+  },
+  'pny-slim': { low: [[0, 0.7], [0.075, 0.7], [0.09, 0.4], [1, 0.4]] },
+  'pny-argb': pnyTop(0.85, 0.42, true, 0.07),
   // Deep at both ends for the names, shallower between, with a glossy trim along the front that swells at the ends.
   'xfx-swift': {
     low: [[0, 1], [0.012, 1], [0.02, 0.5], [0.25, 0.5], [0.29, 0.4], [0.68, 0.4], [0.73, 0.52], [1, 0.52]],
