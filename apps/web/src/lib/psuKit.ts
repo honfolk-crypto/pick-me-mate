@@ -7,7 +7,7 @@
  * AC end (0) to the cable end, y up from the fan side (0), z across.
  */
 import * as THREE from 'three';
-import { CaseKit, type CaseMats, type Rect } from './caseKit';
+import { CaseKit, type CaseMats, type Face, type Hole, type Rect } from './caseKit';
 import { bladeGeometry } from './fanModel';
 import type { Draw } from './fanMarks';
 
@@ -209,6 +209,8 @@ export interface PsuMats {
   /** The fan's frame, in the shade behind the grille. */
   duct: THREE.Material;
   plastic: THREE.Material;
+  /** Cable sockets: matt, so their wells stay dark. */
+  socket: THREE.Material;
   screw: THREE.Material;
   pin: THREE.Material;
 }
@@ -218,21 +220,128 @@ export interface PsuKitRegistry {
   tex<T extends THREE.Texture>(t: T): T;
 }
 
+/** How round the casing's folded edges are, mm. */
+export const FOLD = 1;
+/** The paint's grain: a square of fine bumps this many mm wide, repeated. */
+const GRAIN = 24;
+const BUMP = 0.15;
+let grainCanvas: HTMLCanvasElement | null = null;
+function grain(): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined' || typeof ImageData === 'undefined') return null;
+  if (!grainCanvas) {
+    const n = 128;
+    const c = document.createElement('canvas');
+    c.width = c.height = n;
+    const g = c.getContext('2d');
+    if (!g) return null;
+    const d = new ImageData(n, n);
+    // The same speckle every time, so two pictures of one unit match.
+    let seed = 7;
+    for (let i = 0; i < n * n; i++) {
+      seed = (seed * 16807) % 2147483647;
+      d.data.set([seed % 256, seed % 256, seed % 256, 255], i * 4);
+    }
+    g.putImageData(d, 0, 0);
+    grainCanvas = c;
+  }
+  const t = new THREE.CanvasTexture(grainCanvas);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4;
+  return t;
+}
+
 export class PsuKit extends CaseKit {
   readonly F: ReturnType<typeof psuFrames>;
   readonly p: PsuMats;
   constructor(readonly len: number, readonly h: number, readonly w: number, private key: string, steel: THREE.Material, private r: PsuKitRegistry) {
     super({ D: len, H: h, W: w, trayZ: 0, floor: 0, rx: 0 }, { shell: steel, glass: r.own(new THREE.MeshStandardMaterial({ color: '#dfe6ee', transparent: true, opacity: 0.16, roughness: 0.06, metalness: 0, depthWrite: false })) } as Partial<CaseMats> as CaseMats, { geo: (g) => r.geo(g), mat: (m) => r.own(m), tex: (t) => r.tex(t) });
     this.F = psuFrames(len, h, w);
+    const bumps = grain();
+    if (bumps) {
+      const m = steel as THREE.MeshStandardMaterial;
+      m.bumpMap = r.tex(bumps);
+      m.bumpScale = BUMP;
+    }
     this.p = {
       steel,
       dark: this.paint('#050506', { roughness: 1, metalness: 0 }),
       duct: this.paint('#0a0a0b', { roughness: 1, metalness: 0 }),
       black: this.paint('#0f1011', { roughness: 0.45 }),
       plastic: this.paint('#1f2022', { roughness: 0.5 }),
+      socket: this.paint('#121315', { roughness: 0.9, metalness: 0, envMapIntensity: 0.6 }),
       screw: this.paint('#3a3c40', { roughness: 0.35, metalness: 0.7 }),
       pin: this.paint('#b9a77a', { roughness: 0.35, metalness: 0.8 }),
     };
+  }
+
+  /** Bare casing carries its grain at its real size: texture units are GRAIN mm, whatever the piece's shape. */
+  override put(f: Face, g: THREE.BufferGeometry, m: THREE.Material) {
+    if (m === this.p?.steel) {
+      const p = g.attributes.position!;
+      const uv = new Float32Array(p.count * 2);
+      for (let i = 0; i < p.count; i++) uv.set([(p.getX(i) + p.getZ(i)) / GRAIN, (p.getY(i) + p.getZ(i)) / GRAIN], i * 2);
+      g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    }
+    super.put(f, g, m);
+  }
+
+  /** The folded edges and corners of the casing, for sides that stop FOLD mm short of them. */
+  folds(m: THREE.Material = this.p.steel, len = this.len) {
+    const size = [len, this.h - 0.2, this.w];
+    const pos: number[] = [];
+    const nor: number[] = [];
+    const R = FOLD;
+    const N = 4;
+    type P = { p: number[]; n: number[] };
+    const tri = (a: P, b: P, c: P) => {
+      const [u, v] = [b.p.map((x, i) => x - a.p[i]!), c.p.map((x, i) => x - a.p[i]!)] as [number[], number[]];
+      const x = [u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, u[0]! * v[1]! - u[1]! * v[0]!];
+      const out = x[0]! * a.n[0]! + x[1]! * a.n[1]! + x[2]! * a.n[2]! + x[0]! * b.n[0]! + x[1]! * b.n[1]! + x[2]! * b.n[2]!;
+      for (const q of out > 0 ? [a, b, c] : [a, c, b]) (pos.push(...q.p), nor.push(...q.n));
+    };
+    /** A point on the fold round the corner or edge at `c`, its normal pointing along n. */
+    const on = (c: number[], n: number[]): P => ({ p: c.map((x, i) => x + R * n[i]!), n });
+    const near = (axis: number, s: number) => (s > 0 ? size[axis]! - R : R);
+    for (let a = 0; a < 3; a++) {
+      const [j, l] = [(a + 1) % 3, (a + 2) % 3];
+      for (const sj of [-1, 1])
+        for (const sl of [-1, 1]) {
+          const at = (t: number, x: number) => {
+            const [c, n] = [[0, 0, 0], [0, 0, 0]];
+            c[a] = x;
+            c[j] = near(j, sj);
+            c[l] = near(l, sl);
+            n[j] = Math.cos(t) * sj;
+            n[l] = Math.sin(t) * sl;
+            return on(c, n);
+          };
+          for (let i = 0; i < N; i++) {
+            const [t0, t1] = [(i * Math.PI) / 2 / N, ((i + 1) * Math.PI) / 2 / N];
+            const [x0, x1] = [R, size[a]! - R];
+            tri(at(t0, x0), at(t1, x0), at(t1, x1));
+            tri(at(t0, x0), at(t1, x1), at(t0, x1));
+          }
+        }
+    }
+    for (const sx of [-1, 1])
+      for (const sy of [-1, 1])
+        for (const sz of [-1, 1]) {
+          const c = [near(0, sx), near(1, sy), near(2, sz)];
+          const at = (i: number, k: number) => {
+            const [t, q] = [(i * Math.PI) / 2 / N, (k * Math.PI) / 2 / N];
+            return on(c, [Math.cos(t) * Math.cos(q) * sx, Math.sin(q) * sy, Math.sin(t) * Math.cos(q) * sz]);
+          };
+          for (let i = 0; i < N; i++)
+            for (let k = 0; k < N; k++) {
+              tri(at(i, k), at(i + 1, k), at(i + 1, k + 1));
+              if (k < N - 1) tri(at(i, k), at(i + 1, k + 1), at(i, k + 1));
+            }
+        }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2));
+    this.put(new THREE.Matrix4(), g, m);
   }
 
   /** Something painted over a whole side: print (see-through where nothing is drawn). */
@@ -268,11 +377,25 @@ export class PsuKit extends CaseKit {
       m.alphaMap = t;
       m.transparent = true;
       m.alphaTest = 0.02;
+      if (m.bumpMap) {
+        const b = this.r.tex(m.bumpMap.clone());
+        b.repeat.set(size[0] / GRAIN, size[1] / GRAIN);
+        m.bumpMap = b;
+      }
+      if (d === 0) {
+        // The cut edges of the sheet: the same holes again, a little further in each time, in the metal's shaded colour.
+        const cut = this.r.own(new THREE.MeshStandardMaterial({ color: m.color.clone().multiplyScalar(0.55), roughness: 0.8, metalness: 0.1, alphaMap: t, alphaTest: 0.5, side: THREE.DoubleSide }));
+        for (const x of [-0.35, -0.7, -1.05]) this.sheet(f, size, x, cut);
+      }
     }
     this.sheet(f, size, d, m);
   }
+  /** A flat picture over a side, stopping where the casing's edges fold over. */
   private sheet(f: THREE.Matrix4, [w, h]: Pt, d: number, m: THREE.Material) {
-    const g = new THREE.PlaneGeometry(w, h);
+    const [iw, ih] = [w - 2 * FOLD, h - 2 * FOLD];
+    const g = new THREE.PlaneGeometry(iw, ih);
+    const uv = g.attributes.uv!;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * iw + FOLD) / w, (uv.getY(i) * ih + FOLD) / h);
     g.translate(w / 2, -h / 2, d);
     this.put(f, g, m);
   }
@@ -293,6 +416,12 @@ export class PsuKit extends CaseKit {
       this.put(f, b, m);
     }
     blade.dispose();
+    // The arms that hold the motor, on the far side.
+    for (let i = 0; i < 4; i++) {
+      const a = Math.PI / 4 + 0.3 + (i * Math.PI) / 2;
+      const [c, e] = [Math.cos(a), Math.sin(a)];
+      this.wire(f, [u + c * hub * 0.9, v + e * hub * 0.9], [u + c * (r + 1), v + e * (r + 1)], 3.4, -25.5, this.p.duct);
+    }
   }
 
   screwHead(f: THREE.Matrix4, u: number, v: number, r = 3.2, m = this.p.screw) {
@@ -330,6 +459,8 @@ export class PsuKit extends CaseKit {
     if (ears) for (const s of [-1, 1]) this.screwHead(f, ears === 'h' ? (a + c) / 2 + s * ((c - a) / 2 + 4.5) : (a + c) / 2, ears === 'v' ? (b + e) / 2 + s * ((e - b) / 2 + 4.5) : (b + e) / 2, 2);
     const [u, v] = [(a + c) / 2, (b + e) / 2];
     this.box(f, [a + 2, b + 2, c - 2, e - 2], -11, -10, this.p.black);
+    // Its own walls, so the coils beside it don't show through the opening.
+    this.plate(f, [a + 2, b + 2, c - 2, e - 2], -10, 0, this.p.black, [{ pts: o }]);
     for (const [du, dv] of [[-7, 2], [7, 2], [0, -3]] as Pt[]) {
       const [x0, y0] = upright ? [u + dv, v + du] : [u + du, v + dv];
       this.box(f, upright ? [x0 - 2, y0 - 1, x0 + 2, y0 + 1] : [x0 - 1, y0 - 2, x0 + 1, y0 + 2], -10, -2, this.p.pin);
@@ -357,23 +488,34 @@ export class PsuKit extends CaseKit {
     this.put(f, o, mark);
   }
 
-  /** A cable socket: a black block of `cols` x `rows` square wells with a latch on side `tab`. */
-  socket(f: THREE.Matrix4, [a, b, c, e]: Rect, cols: number, rows: number, tab: 't' | 'b' | 'l' | 'r' | null, sense = false, m: THREE.Material = this.p.black) {
-    this.box(f, [a, b, c, e], 0, 1, m);
+  /**
+   * A cable socket: a black block of `cols` x `rows` wells, `deep` mm down to a pin each, with a latch on side `tab`.
+   * The panel must be left open behind it (`socketOpening`). Every other well has two corners cut, the keying that keeps
+   * a plug from going in the wrong way; which ones differs between sockets, so the pattern here is only typical.
+   */
+  socket(f: THREE.Matrix4, [a, b, c, e]: Rect, cols: number, rows: number, tab: 't' | 'b' | 'l' | 'r' | null, sense = false, m: THREE.Material = this.p.socket, deep = 6.5) {
     const [u, v] = [(a + c) / 2, (b + e) / 2];
-    // The 12V-2x6 has four small sense contacts under its latch.
     const [pw, ph] = [(c - a - 1.2) / cols, (e - b - 1.2) / rows];
+    const wells: Hole[] = [];
     for (let i = 0; i < cols; i++)
       for (let j = 0; j < rows; j++) {
         const [x, y] = [a + 0.6 + (i + 0.5) * pw, b + 0.6 + (j + 0.5) * ph];
-        const [hw, hh] = [pw / 2 - 0.4, ph / 2 - 0.4];
-        this.flat(f, [x - hw, y - hh, x + hw, y + hh], 1.05, this.p.dark);
-        this.flat(f, [x - 0.45, y - 0.45, x + 0.45, y + 0.45], 1.1, this.p.pin);
+        const [hw, hh] = [pw / 2 - 0.35, ph / 2 - 0.35];
+        const [x0, y0, x1, y1] = [x - hw, y - hh, x + hw, y + hh];
+        const q = Math.min(hw, hh) * 0.55;
+        wells.push({ pts: sense || (i + j) % 2 ? [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] : j < rows / 2 ? [[x0 + q, y0], [x1 - q, y0], [x1, y0 + q], [x1, y1], [x0, y1], [x0, y0 + q]] : [[x0, y0], [x1, y0], [x1, y1 - q], [x1 - q, y1], [x0 + q, y1], [x0, y1 - q]] });
+        const t = Math.min(0.55, hw * 0.4);
+        this.box(f, [x - t, y - t, x + t, y + t], -deep, -Math.min(0.8, deep * 0.3), this.p.pin);
       }
+    this.plate(f, [a, b, c, e], -deep, 1, m, wells);
+    this.flat(f, [a, b, c, e], -deep, this.p.dark);
     const t = sense ? 2.2 : 3;
     const l = 2.6;
-    if (tab === 't' || tab === 'b') this.box(f, tab === 't' ? [u - l, b - t, u + l, b] : [u - l, e, u + l, e + t], 0, 1.2, m);
-    if (tab === 'l' || tab === 'r') this.box(f, tab === 'l' ? [a - t, v - l, a, v + l] : [c, v - l, c + t, v + l], 0, 1.2, m);
+    // The ledge the plug's latch snaps over: it slopes up from the panel to a lip.
+    if (tab === 't') this.taper(f, [u - l, b - t, u + l, b], [u - l, b - t * 0.45, u + l, b], 0, 1.4, m);
+    if (tab === 'b') this.taper(f, [u - l, e, u + l, e + t], [u - l, e, u + l, e + t * 0.45], 0, 1.4, m);
+    if (tab === 'l') this.taper(f, [a - t, v - l, a, v + l], [a - t * 0.45, v - l, a, v + l], 0, 1.4, m);
+    if (tab === 'r') this.taper(f, [c, v - l, c + t, v + l], [c, v - l, c + t * 0.45, v + l], 0, 1.4, m);
   }
   flat(f: THREE.Matrix4, [a, b, c, e]: Rect, d: number, m: THREE.Material) {
     const g = new THREE.PlaneGeometry(c - a, e - b);
@@ -388,3 +530,6 @@ export function acOpening([a, b, c, e]: Rect): Pt[] {
   const [x0, y0, x1, y1] = [a + i, b + i, c - i, e - i];
   return e - b > c - a ? [[x0 + 4, y0], [x1, y0], [x1, y1], [x0 + 4, y1], [x0, y1 - 5], [x0, y0 + 5]] : [[x0 + 5, y0], [x1 - 5, y0], [x1, y0 + 4], [x1, y1], [x0, y1], [x0, y0 + 4]];
 }
+
+/** What a panel must leave open for a socket: a hair inside its outline, so the socket's rim covers the cut. */
+export const socketOpening = ([a, b, c, e]: Rect): Hole => ({ r: [a + 0.25, b + 0.25, c - 0.25, e - 0.25] });
