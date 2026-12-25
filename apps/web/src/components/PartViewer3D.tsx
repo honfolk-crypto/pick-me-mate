@@ -211,6 +211,7 @@ export default function PartViewer3D({ part }: { part: Part }) {
     }
     const k = RADIUS / (Math.hypot(...m.size) / 2);
     m.group.scale.setScalar(k);
+    if (m.cables) m.group.add(m.cables);
     l.root.add(m.group);
     l.ground([m.size[0] * k, m.size[1] * k, m.size[2] * k], 0.6);
     // Cases are lit from inside, so the fans show through the glass; other parts softly from the front.

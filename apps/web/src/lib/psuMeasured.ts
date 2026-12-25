@@ -4,6 +4,7 @@
  * fan side, the holes, socket and switch of the AC end, the cable sockets, and what is printed on each side.
  */
 import * as THREE from 'three';
+import { CABLE_EXIT } from './psuCables';
 import type { Rect } from './caseKit';
 import { beQuiet, corsair, deepcool, lianLi, type Draw } from './fanMarks';
 import { DRAGON, ROG, tuf } from './gpuBadges';
@@ -3002,12 +3003,16 @@ export function measuredPsu(look: MeasuredPsuId, c: { len: number; h: number; w:
   };
   sockets(out, s.cables.rows);
   if (s.cables.hole) {
-    // Fixed cables: a collar with the bundle's cut ends in it (the cables themselves aren't drawn).
+    // Fixed cables: a collar with the bundle's cut ends in it. The part page draws the bundle itself (psuCables.ts).
     const [u, v] = s.cables.hole;
     k.ring(out, u, v, 13.5, 1.3, 0, p.black);
     k.disc(out, u, v, 13, 0, 0.3, p.dark);
     const sleeve = k.paint('#26282b', { roughness: 0.8 });
     for (const [n, r] of [[1, 0], [6, 4.4], [12, 8.8]] as Pt[]) for (let i = 0; i < n; i++) k.disc(out, u + r * Math.cos((i / n) * Math.PI * 2), v + r * Math.sin((i / n) * Math.PI * 2), 2, 0.3, 1.4, sleeve);
+    const exit = new THREE.Object3D();
+    exit.name = CABLE_EXIT;
+    exit.applyMatrix4(out.clone().multiply(new THREE.Matrix4().makeTranslation(u, -v, 0)));
+    k.group.add(exit);
   }
 
   // ----- the two long sides, and the side away from the fan -----

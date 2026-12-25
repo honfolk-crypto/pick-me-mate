@@ -100,15 +100,17 @@ Two shapes to know about:
 - Where only one long side was seen, the other has a specification label, or the same print on both sides where the
   label is known to be elsewhere.
 - Specification labels (`psuLabels.ts`) follow Hardware Busters' straight photos of the Corsair RMe, RMx and SF, MSI A850GL,
-  A1000GLS and MPG A1000G, Seasonic Focus and Vertex, NZXT C1000, UD850GM, PN850M, Toughpower GF A3 and Lian Li SP850: layout,
+  A1000GLS and MPG A1000G, Seasonic Focus and Vertex, NZXT C1000, UD850GM, PN850M, Toughpower GF A3, Lian Li SP850, Lian Li EDGE 1000W and
+  HX1000i SHIFT Crystal: layout,
   colours, and the amps and watts of each wattage reviewed there. A wattage nobody read keeps the layout with grey bars for its
   figures. The A1000GL, MEG, Core and C750 use their sister's layout, and its place on the A1000GL, MEG, Core, C750 and
   Toughpower is a guess. The others have a plain label with the usual headings. Warnings, addresses, part and serial numbers
   are marks that only look like print.
 - The Pure Power 13 M's label side is taken from the Pure Power 12's, read on a photo of the 1000W. The amps on both are the
   ones be quiet!'s site gives for each wattage.
-- Units with fixed cables end in a collar with cut cables; the cable bundle isn't drawn. Its place is a guess on the MAG
-  BN III and Smart BX1.
+- Units with fixed cables end in a collar. On the part page the bundle leaves it and fades out (`psuCables.ts`), as in the
+  makers' pictures; the number of wires and their bend are typical. In a build only the cut ends show. The collar's place is
+  a guess on the MAG BN III and Smart BX1.
 - The MSI MPG and MEG slots follow the real angle, width and spacing, but not each slot's length.
 - The insides are one of four typical layouts, after TechPowerUp's photos of an open Leadex III, not the unit's own; the SHIFT
   Crystal has its own. Which wells of a socket have cut corners is typical too, not each socket's real keying.

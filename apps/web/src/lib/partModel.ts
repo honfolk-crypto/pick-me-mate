@@ -5,6 +5,7 @@
  */
 import * as THREE from 'three';
 import { isMeasured, psuLookFor } from './psuLookList';
+import { CABLE_EXIT, fixedCables } from './psuCables';
 import { psuPose } from './psuMeasured';
 import {
   newSlot,
@@ -40,6 +41,8 @@ export interface PartModel extends Pick<PcModel, 'rotors' | 'rainbow' | 'hueMaps
   from: [number, number, number];
   /** Not standing on anything (an AIO spread out), so no shadow on a floor. */
   floats?: boolean;
+  /** Cables fixed to a power supply, to add to the group: they trail off, so they aren't part of its size. */
+  cables?: THREE.Object3D;
   dispose: () => void;
 }
 
@@ -124,7 +127,12 @@ export function buildPartModel(part: Part): PartModel | null {
       if (look?.startsWith('corsair-shift')) return onBench({ psu }, is('psu'), [0.6, 0.45, 0.75], new THREE.Matrix4().makeRotationZ(Math.PI).multiply(STAND));
       if (!isMeasured(look)) return onBench({ psu }, is('psu'), [0.6, 0.45, 0.75], STAND);
       const { turn, lying, left } = psuPose(look, psu.specs.w);
-      return onBench({ psu }, is('psu'), [left ? -0.6 : 0.6, lying ? 0.75 : 0.5, lying ? 0.95 : 0.75], turn);
+      const m = onBench({ psu }, is('psu'), [left ? -0.6 : 0.6, lying ? 0.75 : 0.5, lying ? 0.95 : 0.75], turn);
+      const exit = m.group.getObjectByName(CABLE_EXIT);
+      if (!exit) return m;
+      m.group.updateMatrixWorld(true);
+      const { mesh, dispose } = fixedCables(exit.matrixWorld, -m.size[1] / 2);
+      return { ...m, cables: mesh, dispose: () => (m.dispose(), dispose()) };
     }
     case 'cool': {
       const c = as<CoolSpecs>(part);
