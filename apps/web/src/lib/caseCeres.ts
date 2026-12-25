@@ -69,7 +69,7 @@ const vent = (k: CaseKit, f: 'side' | 'far', v: Vent): Rect => {
 };
 
 /** The badge of the blue ones: a white disc for the maker's 25 years. */
-const anniversary = (k: CaseKit, f: Face, u: number, v: number) => {
+export const anniversary = (k: CaseKit, f: Face, u: number, v: number) => {
   k.disc(f, u, v, 6.6, 0, 0.3, k.paint('#e4e6ea', { roughness: 0.4 }));
   k.text(f, '25', u, v, 7, 0.35, { weight: 700, color: '#1b1c1f' });
 };

@@ -113513,5 +113513,2341 @@
     "fans": "White"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-e600-mx",
+  "name": "CTE E600 MX Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y3-00M1WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/cte-e600-mx-mid-tower-chassis-ca-1y3-00m1wn-00",
+  "specs": {
+   "D": 558.5,
+   "W": 270,
+   "H": 513,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 443,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 367,
+    "y": 509,
+    "z": 13
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 71.3,
+    "y": 167.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 56,
+     "y": 15,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       85,
+       205,
+       325
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 161
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 56,
+     "y": 480,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       86,
+       206,
+       326
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 191
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 12,
+     "y": 57,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       57,
+       177
+      ]
+     },
+     "cz": 182
+    },
+    {
+     "id": "side",
+     "label": "Beside the motherboard",
+     "ax": "fh",
+     "x": 70,
+     "y": 26,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       100,
+       220,
+       340
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "own": {
+      "140": {
+       "y": 16
+      }
+     },
+     "back": 1,
+     "cz": 69.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 480,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       78,
+       198,
+       318
+      ],
+      "140": [
+       48,
+       188,
+       328
+      ]
+     },
+     "cz": 182
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down behind the glass. The case also takes the card in two other ways, which are not shown.",
+    "It comes with a mesh front and a glass one; the mesh one is shown. Front fans need the mesh one to breathe.",
+    "E-ATX boards fit up to 285 mm wide. With a radiator at the bottom, graphics cards fit up to 415 mm."
+   ],
+   "src": [
+    "Thermaltake CTE E600 MX manual",
+    "https://file.thermaltake.com/file/qig/CTEE600MX_Manual.pdf"
+   ],
+   "tz": 90,
+   "ft": 36.5,
+   "rx": 68.5,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2d31"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-e600-mx-snow",
+  "name": "CTE E600 MX Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y3-00M6WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/cte-e600-mx-snow-mid-tower-chassis-ca-1y3-00m6wn-00",
+  "specs": {
+   "D": 558.5,
+   "W": 270,
+   "H": 513,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 443,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 367,
+    "y": 509,
+    "z": 13
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 71.3,
+    "y": 167.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 56,
+     "y": 15,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       85,
+       205,
+       325
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 161
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 56,
+     "y": 480,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       86,
+       206,
+       326
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 191
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 12,
+     "y": 57,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       57,
+       177
+      ]
+     },
+     "cz": 182
+    },
+    {
+     "id": "side",
+     "label": "Beside the motherboard",
+     "ax": "fh",
+     "x": 70,
+     "y": 26,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       100,
+       220,
+       340
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "own": {
+      "140": {
+       "y": 16
+      }
+     },
+     "back": 1,
+     "cz": 69.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 480,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       78,
+       198,
+       318
+      ],
+      "140": [
+       48,
+       188,
+       328
+      ]
+     },
+     "cz": 182
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down behind the glass. The case also takes the card in two other ways, which are not shown.",
+    "It comes with a mesh front and a glass one; the mesh one is shown. Front fans need the mesh one to breathe.",
+    "E-ATX boards fit up to 285 mm wide. With a radiator at the bottom, graphics cards fit up to 415 mm."
+   ],
+   "src": [
+    "Thermaltake CTE E600 MX manual",
+    "https://file.thermaltake.com/file/qig/CTEE600MX_Manual.pdf"
+   ],
+   "tz": 90,
+   "ft": 36.5,
+   "rx": 68.5,
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-e600-mx-hydrangea-blue",
+  "name": "CTE E600 MX Hydrangea Blue",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y3-00MFWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/cte-e600-mx-hydrangea-blue-mid-tower-chassis-ca-1y3-00mfwn-00",
+  "specs": {
+   "D": 558.5,
+   "W": 270,
+   "H": 513,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 443,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 367,
+    "y": 509,
+    "z": 13
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 71.3,
+    "y": 167.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 56,
+     "y": 15,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       85,
+       205,
+       325
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 161
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 56,
+     "y": 480,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       86,
+       206,
+       326
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 191
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 12,
+     "y": 57,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       57,
+       177
+      ]
+     },
+     "cz": 182
+    },
+    {
+     "id": "side",
+     "label": "Beside the motherboard",
+     "ax": "fh",
+     "x": 70,
+     "y": 26,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       100,
+       220,
+       340
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "own": {
+      "140": {
+       "y": 16
+      }
+     },
+     "back": 1,
+     "cz": 69.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 480,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       78,
+       198,
+       318
+      ],
+      "140": [
+       48,
+       188,
+       328
+      ]
+     },
+     "cz": 182
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down behind the glass. The case also takes the card in two other ways, which are not shown.",
+    "It comes with a mesh front and a glass one; the mesh one is shown. Front fans need the mesh one to breathe.",
+    "E-ATX boards fit up to 285 mm wide. With a radiator at the bottom, graphics cards fit up to 415 mm."
+   ],
+   "src": [
+    "Thermaltake CTE E600 MX manual",
+    "https://file.thermaltake.com/file/qig/CTEE600MX_Manual.pdf"
+   ],
+   "tz": 90,
+   "ft": 36.5,
+   "rx": 68.5,
+   "look": {
+    "col": [
+     [
+      "Hydrangea Blue",
+      "#a6c0ea"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-e660-mx",
+  "name": "CTE E660 MX Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y3-00M1WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/cte-e660-mx-mid-tower-chassis-ca-1y3-00m1wn-01",
+  "specs": {
+   "D": 558.5,
+   "W": 270,
+   "H": 513,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 443,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 367,
+    "y": 509,
+    "z": 13
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 71.3,
+    "y": 167.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 56,
+     "y": 15,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       85,
+       205,
+       325
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 161
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 56,
+     "y": 480,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       86,
+       206,
+       326
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 191
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 12,
+     "y": 57,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       57,
+       177
+      ]
+     },
+     "cz": 182
+    },
+    {
+     "id": "side",
+     "label": "Beside the motherboard",
+     "ax": "fh",
+     "x": 70,
+     "y": 26,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       100,
+       220,
+       340
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "own": {
+      "140": {
+       "y": 16
+      }
+     },
+     "back": 1,
+     "cz": 69.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 480,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       78,
+       198,
+       318
+      ],
+      "140": [
+       48,
+       188,
+       328
+      ]
+     },
+     "cz": 182
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down behind the glass. The case also takes the card in two other ways, which are not shown.",
+    "It comes with a mesh front and a glass one; the glass one is shown. Front fans need the mesh one to breathe.",
+    "E-ATX boards fit up to 285 mm wide. With a radiator at the bottom, graphics cards fit up to 415 mm."
+   ],
+   "src": [
+    "Thermaltake CTE E660 MX manual",
+    "https://file.thermaltake.com/file/qig/CTEE660MX_Manual.pdf"
+   ],
+   "tz": 90,
+   "ft": 36.5,
+   "rx": 68.5,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2d31"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-e660-mx-snow",
+  "name": "CTE E660 MX Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y3-00M6WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/cte-e660-mx-snow-mid-tower-chassis-ca-1y3-00m6wn-01",
+  "specs": {
+   "D": 558.5,
+   "W": 270,
+   "H": 513,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 443,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 367,
+    "y": 509,
+    "z": 13
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 71.3,
+    "y": 167.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 56,
+     "y": 15,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       85,
+       205,
+       325
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 161
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 56,
+     "y": 480,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       86,
+       206,
+       326
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 191
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 12,
+     "y": 57,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       57,
+       177
+      ]
+     },
+     "cz": 182
+    },
+    {
+     "id": "side",
+     "label": "Beside the motherboard",
+     "ax": "fh",
+     "x": 70,
+     "y": 26,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       100,
+       220,
+       340
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "own": {
+      "140": {
+       "y": 16
+      }
+     },
+     "back": 1,
+     "cz": 69.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 480,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       78,
+       198,
+       318
+      ],
+      "140": [
+       48,
+       188,
+       328
+      ]
+     },
+     "cz": 182
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down behind the glass. The case also takes the card in two other ways, which are not shown.",
+    "It comes with a mesh front and a glass one; the glass one is shown. Front fans need the mesh one to breathe.",
+    "E-ATX boards fit up to 285 mm wide. With a radiator at the bottom, graphics cards fit up to 415 mm."
+   ],
+   "src": [
+    "Thermaltake CTE E660 MX manual",
+    "https://file.thermaltake.com/file/qig/CTEE660MX_Manual.pdf"
+   ],
+   "tz": 90,
+   "ft": 36.5,
+   "rx": 68.5,
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-e660-mx-hydrangea-blue",
+  "name": "CTE E660 MX Hydrangea Blue",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y3-00MFWN-01",
+  "makerUrl": "https://thermaltake.com.au/products/cte-e660-mx-hydrangea-blue-mid-tower-chassis-ca-1y3-00mfwn-01",
+  "specs": {
+   "D": 558.5,
+   "W": 270,
+   "H": 513,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 443,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 367,
+    "y": 509,
+    "z": 13
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 71.3,
+    "y": 167.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 56,
+     "y": 15,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       85,
+       205,
+       325
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 161
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 56,
+     "y": 480,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       86,
+       206,
+       326
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ]
+     },
+     "cz": 191
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 12,
+     "y": 57,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       57,
+       177
+      ]
+     },
+     "cz": 182
+    },
+    {
+     "id": "side",
+     "label": "Beside the motherboard",
+     "ax": "fh",
+     "x": 70,
+     "y": 26,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       100,
+       220,
+       340
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "own": {
+      "140": {
+       "y": 16
+      }
+     },
+     "back": 1,
+     "cz": 69.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 480,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       78,
+       198,
+       318
+      ],
+      "140": [
+       48,
+       188,
+       328
+      ]
+     },
+     "cz": 182
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down behind the glass. The case also takes the card in two other ways, which are not shown.",
+    "It comes with a mesh front and a glass one; the glass one is shown. Front fans need the mesh one to breathe.",
+    "E-ATX boards fit up to 285 mm wide. With a radiator at the bottom, graphics cards fit up to 415 mm."
+   ],
+   "src": [
+    "Thermaltake CTE E660 MX manual",
+    "https://file.thermaltake.com/file/qig/CTEE660MX_Manual.pdf"
+   ],
+   "tz": 90,
+   "ft": 36.5,
+   "rx": 68.5,
+   "look": {
+    "col": [
+     [
+      "Hydrangea Blue",
+      "#a6c0ea"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-e550-tg",
+  "name": "CTE E550 TG Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z8-00M1WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/cte-e550-tg-mid-tower-chassis-ca-1z8-00m1wn-00",
+  "specs": {
+   "D": 558.5,
+   "W": 270,
+   "H": 513,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 443,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 367,
+    "y": 509,
+    "z": 13
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 71.3,
+    "y": 167.1
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Beside the motherboard",
+     "ax": "fh",
+     "x": 70,
+     "y": 26,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       100,
+       220,
+       340
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "own": {
+      "140": {
+       "y": 16
+      }
+     },
+     "back": 1,
+     "cz": 69.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 12,
+     "y": 57,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       57,
+       177
+      ]
+     },
+     "cz": 182
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 480,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       78,
+       198,
+       318
+      ],
+      "140": [
+       48,
+       188,
+       328
+      ]
+     },
+     "cz": 182
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down behind the glass. The case also takes the card in two other ways, which are not shown.",
+    "E-ATX boards fit up to 285 mm wide. With a radiator at the bottom, graphics cards fit up to 415 mm."
+   ],
+   "src": [
+    "Thermaltake CTE E550 TG manual",
+    "https://file.thermaltake.com/file/qig/CTEE550TG_Manual.pdf"
+   ],
+   "tz": 90,
+   "ft": 36.5,
+   "rx": 68.5,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2d31"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-e550-tg-snow",
+  "name": "CTE E550 TG Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z8-00M6WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/cte-e550-tg-snow-mid-tower-chassis-ca-1z8-00m6wn-00",
+  "specs": {
+   "D": 558.5,
+   "W": 270,
+   "H": 513,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 443,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 367,
+    "y": 509,
+    "z": 13
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 71.3,
+    "y": 167.1
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Beside the motherboard",
+     "ax": "fh",
+     "x": 70,
+     "y": 26,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       100,
+       220,
+       340
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "own": {
+      "140": {
+       "y": 16
+      }
+     },
+     "back": 1,
+     "cz": 69.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 12,
+     "y": 57,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       57,
+       177
+      ]
+     },
+     "cz": 182
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 480,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       78,
+       198,
+       318
+      ],
+      "140": [
+       48,
+       188,
+       328
+      ]
+     },
+     "cz": 182
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down behind the glass. The case also takes the card in two other ways, which are not shown.",
+    "E-ATX boards fit up to 285 mm wide. With a radiator at the bottom, graphics cards fit up to 415 mm."
+   ],
+   "src": [
+    "Thermaltake CTE E550 TG manual",
+    "https://file.thermaltake.com/file/qig/CTEE550TG_Manual.pdf"
+   ],
+   "tz": 90,
+   "ft": 36.5,
+   "rx": 68.5,
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-e550-tg-matcha-green",
+  "name": "CTE E550 TG Matcha Green",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z8-00MEWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/cte-e550-tg-matcha-green-mid-tower-chassis-ca-1z8-00mewn-00",
+  "specs": {
+   "D": 558.5,
+   "W": 270,
+   "H": 513,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 443,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 367,
+    "y": 509,
+    "z": 13
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 71.3,
+    "y": 167.1
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Beside the motherboard",
+     "ax": "fh",
+     "x": 70,
+     "y": 26,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       100,
+       220,
+       340
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "own": {
+      "140": {
+       "y": 16
+      }
+     },
+     "back": 1,
+     "cz": 69.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 12,
+     "y": 57,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       57,
+       177
+      ]
+     },
+     "cz": 182
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 480,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       78,
+       198,
+       318
+      ],
+      "140": [
+       48,
+       188,
+       328
+      ]
+     },
+     "cz": 182
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down behind the glass. The case also takes the card in two other ways, which are not shown.",
+    "E-ATX boards fit up to 285 mm wide. With a radiator at the bottom, graphics cards fit up to 415 mm."
+   ],
+   "src": [
+    "Thermaltake CTE E550 TG manual",
+    "https://file.thermaltake.com/file/qig/CTEE550TG_Manual.pdf"
+   ],
+   "tz": 90,
+   "ft": 36.5,
+   "rx": 68.5,
+   "look": {
+    "col": [
+     [
+      "Matcha Green",
+      "#c3cbb2"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-e550-tg-gravel-sand",
+  "name": "CTE E550 TG Gravel Sand",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z8-00MGWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/cte-e550-tg-gravel-sand-mid-tower-chassis-ca-1z8-00mgwn-00",
+  "specs": {
+   "D": 558.5,
+   "W": 270,
+   "H": 513,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 443,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 367,
+    "y": 509,
+    "z": 13
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 71.3,
+    "y": 167.1
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Beside the motherboard",
+     "ax": "fh",
+     "x": 70,
+     "y": 26,
+     "w": 420,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       100,
+       220,
+       340
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "own": {
+      "140": {
+       "y": 16
+      }
+     },
+     "back": 1,
+     "cz": 69.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 12,
+     "y": 57,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       57,
+       177
+      ]
+     },
+     "cz": 182
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 480,
+     "y": 48,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       78,
+       198,
+       318
+      ],
+      "140": [
+       48,
+       188,
+       328
+      ]
+     },
+     "cz": 182
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down behind the glass. The case also takes the card in two other ways, which are not shown.",
+    "E-ATX boards fit up to 285 mm wide. With a radiator at the bottom, graphics cards fit up to 415 mm."
+   ],
+   "src": [
+    "Thermaltake CTE E550 TG manual",
+    "https://file.thermaltake.com/file/qig/CTEE550TG_Manual.pdf"
+   ],
+   "tz": 90,
+   "ft": 36.5,
+   "rx": 68.5,
+   "look": {
+    "col": [
+     [
+      "Gravel Sand",
+      "#b7957e"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
  }
 ]
