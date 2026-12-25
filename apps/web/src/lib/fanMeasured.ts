@@ -1500,6 +1500,21 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     print: () => corsair(12, '#5a5d63'),
     body: (k) => LOOKS.rs120.body(k),
   },
+  // The lit fans of the HydroShift LCD 360R, from angled pictures lit and unlit.
+  'hydroshift-r': {
+    blades: P28, hub: 21.5, cap: 20.5, open: 55.5, back: 21, struts: { n: 4, w: 4.5, a: 30, bend: -35 },
+    frame: ['#2a2b2f', '#e4e6ea'], blade: ['#dfe2e6', '#eef0f3'], milky: 1, capCol: ['#0d0e10', '#0d0e10'],
+    print: () => both(dot(11.4, '#aeb2b8'), dot(10.6, '#dfe2e6'), lianLi(9, '#3a3d42')),
+    body: (k) => {
+      const { h, f } = k;
+      lianLiBody(k, 4);
+      const c: P[] = [[3.2, 3.2], [14, 3.2], [20, 7.4], [14.6, 14.6], [7.4, 20], [3.2, 14]];
+      k.piece('pad', k.corner(c), f - 0.2, f + 0.5);
+      k.blind(8, 2.1, 0.65, 1.3);
+      // A thin line of light down both long edges of the row, stepping in at the corners.
+      for (const s of [1, -1]) k.light(ribbon([[-h + 0.4, s * (h - 4.6)], [-h + 4.2, s * (h - 1.1)], [h - 4.2, s * (h - 1.1)], [h - 0.4, s * (h - 4.6)]], 1.1, f + 0.35, k.seg.i * 0.3 + (s > 0 ? 0.55 : 0.1), 1 / 300));
+    },
+  },
   'galahad-p28': {
     blades: P28, hub: 24, cap: 22.5, open: 54.5, back: 22, struts: { n: 4, w: 4.5, a: 30, bend: -35 },
     frame: ['#2a2a30', '#cccdd3'], blade: ['#3d3e47', '#d2d3d8'], capCol: ['#77797d', '#d6d7dc'],

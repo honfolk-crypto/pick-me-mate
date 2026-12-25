@@ -33,6 +33,7 @@ estimates. The TRYX HOLO's layout was checked against the line drawing in TRYX's
 | `galahad-lcd` | Lian Li Galahad II LCD 280 / 360 / 360 SL-INF | Soft-edged near-cube, brushed silver face on white, inset 2.88" screen, ARGB strips down the left and right front corners | |
 | `hs2-lcd-c` | Lian Li HydroShift II LCD-C 360TL / CL | Round cap: screen, black mask, rainbow ring, polished turning dial (silver on white, gunmetal on black) | |
 | `hs2-lcd-s` | Lian Li HydroShift II LCD-S 360TL / CL | Square slab screen with a thin rainbow-lit frame on a low skirted block | |
+| `hs-lcd` | Lian Li HydroShift LCD 360S / 360R / 360TL | Plain 72 mm block with a brushed frame sloping in to the 2.88" screen, a bracket with a chunky cut-cornered foot at each corner | Lian Li gives the block (72 x 72 x 59 mm); the bracket's reach (92 mm) and foot height are measured against it in angled pictures. The cover over the tubes beside the fans isn't drawn |
 | `hs2-oled` | Lian Li HydroShift II OLED Curved 360TL | Curved OLED covering the whole face towards the glass and wrapping round the side, with a lit edge line, on a separate low base | |
 | `atmos-lcd` | Cooler Master MasterLiquid 240 / 360 Atmos II LCD | The Atmos II block with a screen instead of the mirror | |
 | `strix-lcd` | ASUS ROG Strix LC III 360 ARGB LCD | The Strix block with a screen under the glass; no lights on the head | |

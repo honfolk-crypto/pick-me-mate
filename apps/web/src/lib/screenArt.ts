@@ -605,6 +605,37 @@ function hs2s(g: G, w: number, h: number) {
   text(g, '2000 RPM', w / 2, h * 0.74, m * 0.13, '#ffffff', 'center', 700);
 }
 
+/** The first HydroShift LCD: load dials for CPU and GPU with their temperatures over the edge of the Earth. */
+function hs1(g: G, w: number, h: number) {
+  fill(g, w, h, [
+    [0, '#0a1a33'],
+    [1, '#04101f'],
+  ]);
+  const m = Math.min(w, h);
+  g.fillStyle = '#2f7fd0';
+  g.beginPath();
+  g.arc(w * 0.72, h * 1.36, m * 0.6, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = '#07182c';
+  g.beginPath();
+  g.arc(w * 0.74, h * 1.39, m * 0.6, 0, Math.PI * 2);
+  g.fill();
+  for (const [x, y, n, t, c] of [
+    [0.28, 0.3, '9%', 'CPU LOAD', '#f08a3c'],
+    [0.74, 0.44, '3%', 'GPU LOAD', '#5ec8ff'],
+  ] as const) {
+    g.strokeStyle = c;
+    g.lineWidth = m * 0.025;
+    g.beginPath();
+    g.arc(w * x, h * y, m * 0.19, Math.PI * 0.75, Math.PI * 2.1);
+    g.stroke();
+    text(g, n, w * x, h * y - m * 0.02, m * 0.14, '#ffffff', 'center', 700);
+    text(g, t, w * x, h * y + m * 0.1, m * 0.045, '#dfe9f5');
+  }
+  text(g, 'CPU 63°C', w * 0.27, h * 0.68, m * 0.07, '#ffd23c', 'center', 700);
+  text(g, 'GPU 48°C', w * 0.27, h * 0.79, m * 0.07, '#4fe0c0', 'center', 700);
+}
+
 /** OLED Curved: flowing purple and cyan artwork with three reading tiles along the bottom. */
 function hs2oled(g: G, w: number, h: number) {
   fill(
@@ -950,6 +981,7 @@ const ART: Record<PumpLookId, (g: G, w: number, h: number) => void> = {
   'galahad-lcd': galahad,
   'hs2-lcd-c': hs2c,
   'hs2-lcd-s': hs2s,
+  'hs-lcd': hs1,
   'hs2-oled': hs2oled,
   kraken,
   'kraken-elite': krakenElite,
@@ -993,6 +1025,7 @@ export const STOCK_WORDS: Record<PumpLookId, string> = {
   'core-matrix': 'the CPU temperature in white with a gold bar',
   'galahad-lcd': 'the CPU temperature "58°C" over a colour swirl',
   'hs2-lcd-c': 'the CPU temperature and pump speed',
+  'hs-lcd': 'the CPU and GPU load on round dials with their temperatures, over the Earth',
   'hs2-lcd-s': 'the water temperature 24°C and pump speed 2000 RPM',
   kraken: 'NZXT, the liquid temperature "32°" and a cyan to violet arc',
   'kraken-elite': 'NZXT, the GPU temperature "32°" with CPU 34° and Liquid 29° beside it, and a thin cyan to violet arc round the edge',

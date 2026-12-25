@@ -90,6 +90,7 @@ export type MeasuredLookId =
   | 'cycloblade9'
   | 'rs120-black'
   | 'galahad-p28'
+  | 'hydroshift-r'
   // Fans that come on an air cooler (coolerMeasured.ts):
   | 'tl-c12w'
   | 'tl-c12c-x28'
@@ -245,6 +246,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   cycloblade7: { sizes: [120] },
   cycloblade9: { sizes: [120] },
   'rs120-black': { sizes: [120, 140], unlit: 1 },
+  'hydroshift-r': { sizes: [120], depth: { 120: 28 } },
   'galahad-p28': { sizes: [120], depth: { 120: 28 }, unlit: 1 },
   // The P12 PWM PST is the P14 PWM PST's smaller sister.
   p14: { sizes: [120, 140], depth: { 140: 27 }, unlit: 1 },
@@ -332,6 +334,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
 export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-lian-li-uni-fan-sl-v2-120': 'sl-v2',
   'fan-lian-li-uni-fan-sl-v2-120-3-pack': 'sl-v2',
+  'fan-lian-li-uni-fan-sl-v2-140': 'sl-v2',
   'fan-lian-li-uni-fan-sl-inf-120': 'sl-inf',
   'fan-lian-li-uni-fan-sl-inf-120-3-pack': 'sl-inf',
   'fan-lian-li-uni-fan-sl-inf-120-reverse-blade': 'sl-inf',
@@ -615,6 +618,9 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-lian-li-galahad-ii-trinity-240-sl-inf': 'sl-inf',
   'cool-lian-li-galahad-ii-trinity-360-sl-inf': 'sl-inf',
   'cool-lian-li-galahad-ii-trinity-performance-360': 'galahad-p28',
+  'cool-lian-li-hydroshift-lcd-360s': 'galahad-p28',
+  'cool-lian-li-hydroshift-lcd-360r': 'hydroshift-r',
+  'cool-lian-li-hydroshift-lcd-360tl': 'tl',
   'cool-msi-mpg-coreliquid-p22-240': 'cycloblade7',
   'cool-msi-mpg-coreliquid-p22-360': 'cycloblade7',
   'cool-msi-mpg-coreliquid-p13-360': 'cycloblade9',

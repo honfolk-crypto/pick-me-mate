@@ -34838,6 +34838,226 @@
  },
  {
   "category": "cool",
+  "slug": "cool-lian-li-hydroshift-lcd-360s",
+  "name": "HydroShift LCD 360S Black",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "HSLCD36SB",
+  "makerUrl": "https://lian-li.com/product/hydroshift-aio/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700"
+   ],
+   "t": 27,
+   "ft": 28,
+   "lcd": {
+    "sh": "square",
+    "in": 2.88,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 92,
+    "d": 92,
+    "h": 59,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-hydroshift-lcd-360s-white",
+  "name": "HydroShift LCD 360S White",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "HSLCD36SW",
+  "makerUrl": "https://lian-li.com/product/hydroshift-aio/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700"
+   ],
+   "t": 27,
+   "ft": 28,
+   "lcd": {
+    "sh": "square",
+    "in": 2.88,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 92,
+    "d": 92,
+    "h": 59,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-hydroshift-lcd-360r",
+  "name": "HydroShift LCD 360R Black",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "HSLCD36RB",
+  "makerUrl": "https://lian-li.com/product/hydroshift-aio/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 31,
+   "ft": 28,
+   "lcd": {
+    "sh": "square",
+    "in": 2.88,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 92,
+    "d": 92,
+    "h": 58.6,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-hydroshift-lcd-360r-white",
+  "name": "HydroShift LCD 360R White",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "HSLCD36RW",
+  "makerUrl": "https://lian-li.com/product/hydroshift-aio/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 31,
+   "ft": 28,
+   "lcd": {
+    "sh": "square",
+    "in": 2.88,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 92,
+    "d": 92,
+    "h": 58.6,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-hydroshift-lcd-360tl",
+  "name": "HydroShift LCD 360TL Black",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "HSLCD36TB",
+  "makerUrl": "https://lian-li.com/product/hydroshift-aio/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 31,
+   "ft": 28,
+   "lcd": {
+    "sh": "square",
+    "in": 2.88,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 92,
+    "d": 92,
+    "h": 58.6,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-hydroshift-lcd-360tl-white",
+  "name": "HydroShift LCD 360TL White",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "HSLCD36TW",
+  "makerUrl": "https://lian-li.com/product/hydroshift-aio/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 31,
+   "ft": 28,
+   "lcd": {
+    "sh": "square",
+    "in": 2.88,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 92,
+    "d": 92,
+    "h": 58.6,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-noctua-nh-d15",
   "name": "NH-D15",
   "brand": "Noctua",
@@ -35191,6 +35411,34 @@
    }
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-performance-360.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-galahad-ii-trinity-performance-360-white",
+  "name": "Galahad II Trinity Performance 360 White",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "GA2P36W",
+  "makerUrl": "https://lian-li.com/product/galahad-ii-trinity-performance/",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 32,
+   "ft": 28,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 74,
+    "h": 79
+   }
+  }
  },
  {
   "category": "cool",
@@ -48744,6 +48992,50 @@
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-v2-120-3-pack-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-v2-140",
+  "name": "UNI FAN SL V2 140 Black",
+  "brand": "Lian Li",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "UF-SL140V2-1B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-v2/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1600,
+   "cfm": 77.6,
+   "led": "ARGB",
+   "conn": "UNI FAN controller (sold separately)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-v2-140-white",
+  "name": "UNI FAN SL V2 140 White",
+  "brand": "Lian Li",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "UF-SL140V2-1W",
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-v2/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1600,
+   "cfm": 77.6,
+   "led": "ARGB",
+   "conn": "UNI FAN controller (sold separately)",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",

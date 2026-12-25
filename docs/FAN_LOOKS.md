@@ -11,7 +11,7 @@ are close estimates, not measurements.
 
 | Look | Fans | What it shows | Best guesses |
 | --- | --- | --- | --- |
-| `sl-v2` | Lian Li UNI FAN SL V2 120 (and 3 pack) | Square frame with chamfered corners, lit top and bottom edges (the row's rails) with 45° ends that wrap onto the side, silver side trim, brushed aluminium hub disc, dark unlit blades | Blade count (9) is not published |
+| `sl-v2` | Lian Li UNI FAN SL V2 120 (and 3 pack) and 140 | Square frame with chamfered corners, lit top and bottom edges (the row's rails) with 45° ends that wrap onto the side, silver side trim, brushed aluminium hub disc, dark unlit blades | Blade count (9) is not published |
 | `sl-inf` | Lian Li UNI FAN SL-INF 120, 140, 3 pack, Reverse Blade | 7 milky blades lit as one glowing disc (a colour wheel in rainbow), infinity-mirror tunnel in the hub, lit "< >" side edges with layered mirror lines on the side faces | |
 | `tl` | Lian Li UNI FAN TL 120, 140, 3 pack | Big chamfered corners with rubber screw covers, lit joining edges with 45° ends, layered infinity-mirror lines on the side faces, grey hub cap with a frosted centre, 9 dark blades | |
 | `tl-lcd` | Lian Li UNI FAN TL LCD 120, 3 pack | As TL, with a big hub holding a round 1.6" screen that stays still while the blades turn | That the screen doesn't spin is worked out, not stated by Lian Li |
@@ -44,6 +44,7 @@ Every catalogue fan now has its own look or a maker CAD model.
 | `silent-wings-pro-4` | be quiet! Silent Wings Pro 4 120 / 140 | Closed square frame with sunken corners, 9 ridged blades, speed switch on the back; shown with its square radiator corners | [be quiet!](https://www.bequiet.com/en-row/products/silent-wings-pro-4-120mm-pwm) | The 140 uses the 120's shape |
 | `pure-wings-3` | be quiet! Pure Wings 3 120 and 140 | 7 ridged blades, white name on a black cap | [be quiet!](https://www.bequiet.com/en-at/products/pure-wings-3-120mm-pwm) | The 120's hub: its pictures are the 140's |
 | `p28` | Lian Li UNI FAN P28 | 9 sickle blades, silver symbol on the hub, aluminium strips on the two outer sides, no lights | [Lian Li](https://lian-li.com/product/uni-fan-p28/) | Back |
+| `hydroshift-r` | Fans of the HydroShift LCD 360R | Frosted blades round a black hub with a metal symbol disc, a thin light down both long edges | [Lian Li](https://lian-li.com/product/hydroshift-aio/) | Blades (the P28's sweep) and corners, from angled pictures. The 360S has the P28's shape without lights |
 | `tl-wireless`, `tl-lcd-wireless` | Lian Li UNI FAN TL and TL LCD Wireless | Lit rails, stacked mirror lines on the sides, spun metal cap or round screen | [Lian Li](https://lian-li.com/product/uni-fan-tl-wireless/) | Back; blade sweep, taken from the P28 |
 | `sl-wireless`, `sl-wireless-lcd` | Lian Li UNI FAN SL and SL LCD Wireless | Wide lit strips on the front and a second thin line along the side edge; 7 blades and a silver cap, or 9 and a screen | [Lian Li](https://lian-li.com/product/uni-fan-sl-wireless/) | Back; blade sweep, taken from the P28; hub size (2 mm) |
 | `t30` | Phanteks T30-120, T30-140 | 7 thick blades, grey rubber corners, brass centre with no name, split rib along the sides | [Phanteks](https://phanteks.com/product/t30-120/) | |

@@ -452,6 +452,31 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       flatScreen(H, 0, 0, 1.5);
       break;
     }
+    case 'hs-lcd': {
+      // The first HydroShift LCD: a plain square block (72 mm) with a brushed frame that slopes in to the screen, held
+      // by a bracket with a chunky cut-cornered foot at each corner, joined by thin rails. The tubes leave the block
+      // over the top rail.
+      const s = 72;
+      rbox(s, s, 0, H - 3.6, 3, body);
+      const brushed = reg.mat(new THREE.MeshStandardMaterial({ color: white ? '#c9cdd3' : '#2b2e34', metalness: 0.85, roughness: 0.38, flatShading: true }));
+      const [a, b] = [s / 2 - 0.4, lw / 2 + 1];
+      const slope = new THREE.CylinderGeometry(b * Math.SQRT2, a * Math.SQRT2, 3.6, 4, 1, true);
+      slope.rotateY(Math.PI / 4).rotateX(Math.PI / 2);
+      mesh(slope, brushed, 0, 0, H - 1.8);
+      flatScreen(H - 0.6, 0, 0, 0.9);
+      for (const sx of [-1, 1])
+        for (const sy of [-1, 1]) {
+          const [x, y] = [sx * (W / 2 - 8), sy * (D / 2 - 8)];
+          mesh(extrude(chamfered(16, 16, 3.6), 2, 31, 1), body, x, y);
+          mesh(extrude(chamfered(11, 11, 2.4), 31, 31.8, 0), white ? body : black, x, y);
+        }
+      for (const sg of [-1, 1]) {
+        box(-W / 2 + 14, W / 2 - 14, sg * (D / 2 - 8) - 2.5, sg * (D / 2 - 8) + 2.5, 14, 25, body);
+        box(sg * (W / 2 - 8) - 2.5, sg * (W / 2 - 8) + 2.5, -D / 2 + 14, D / 2 - 14, 14, 25, body);
+      }
+      tube = { at: new THREE.Vector3(0, 0, 40), face: [s / 2, s / 2] };
+      break;
+    }
     case 'hs2-oled': {
       // Curved OLED wrapping round to the front-facing side, a lit line round the panel, on a separate low base.
       const x1 = Math.min(W / 2, RAM_CLEAR_X);

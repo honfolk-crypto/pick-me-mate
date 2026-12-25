@@ -25,6 +25,7 @@ export type PumpLookId =
   | 'galahad-lcd'
   | 'hs2-lcd-c'
   | 'hs2-lcd-s'
+  | 'hs-lcd'
   | 'hs2-oled'
   | 'kraken'
   | 'kraken-elite'
@@ -88,6 +89,7 @@ export const PUMP_LOOK_INFO: Record<PumpLookId, LookInfo> = {
   'galahad-lcd': { cols: BW, sleeve: 1 },
   'hs2-lcd-c': { cols: BW, sleeve: 1 },
   'hs2-lcd-s': { cols: BW, sleeve: 1 },
+  'hs-lcd': { cols: BW, sleeve: 1 },
   'hs2-oled': { cols: BW, sleeve: 1 },
   kraken: { cols: BW, sleeve: 1 },
   'kraken-elite': { cols: BW, sleeve: 1 },
@@ -139,6 +141,9 @@ export const PUMP_LOOKS: Record<string, PumpLookId> = {
   'cool-lian-li-hydroshift-ii-lcd-c-360cl': 'hs2-lcd-c',
   'cool-lian-li-hydroshift-ii-lcd-s-360tl': 'hs2-lcd-s',
   'cool-lian-li-hydroshift-ii-lcd-s-360cl': 'hs2-lcd-s',
+  'cool-lian-li-hydroshift-lcd-360s': 'hs-lcd',
+  'cool-lian-li-hydroshift-lcd-360r': 'hs-lcd',
+  'cool-lian-li-hydroshift-lcd-360tl': 'hs-lcd',
   'cool-lian-li-hydroshift-ii-oled-curved-360tl': 'hs2-oled',
   'cool-nzxt-kraken-360': 'kraken',
   'cool-nzxt-kraken-plus-240': 'kraken',
