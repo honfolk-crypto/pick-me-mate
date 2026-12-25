@@ -4,7 +4,7 @@
  * motherboard's screws setting the scale, and its manual. Sources and guesses in docs/CASE_LOOKS.md. All sizes in mm.
  */
 import type { TrayDetails } from './caseDetails';
-import type { Hole, Pattern, Rect } from './caseKit';
+import type { CaseKit, Hole, Pattern, Rect } from './caseKit';
 import { glassPanel, ports, thumb } from './caseParts';
 import type { CaseStyle } from './caseStyle';
 
@@ -32,7 +32,13 @@ export const VIEW_170_TRAY: TrayDetails = {
   taps: [[199.6, 27.6], [291.2, 27.6], [307.7, 61.3], [75.0, 316.3], [208.2, 316.3], [228.4, 93.4], [228.4, 302.9], [105.3, 301.4]],
 };
 
-export const VIEW_170: CaseStyle = {
+/** The WS's four wooden bars round the base, standing out 4.5 mm. */
+const bars = (k: CaseKit, f: 'front' | 'side', a: number, b: number) => {
+  for (let i = 0; i < 4; i++) k.box(f, [a, 337.3 + i * 22.2, b, 347 + i * 22.2], -0.4, 4.4, k.m.wood);
+};
+
+/** `wood`: the WS, with bars of wood round its base and no name plate. */
+const view170 = (wood = false): CaseStyle => ({
   front1: 373,
   trayEnd: 370,
   trayPast: 1,
@@ -62,9 +68,10 @@ export const VIEW_170: CaseStyle = {
     k.plate('front', [W - 31, 10, W - 3, FLOOR - 1], 371.5 - D, 373 - D, m.shell, [], 1);
     k.plate('front', [3, BASE - 14, W - 3, BASE + 3], 371.5 - D, 373 - D, m.shell);
     // The base: small holes in straight rows, and a plain strip on the far side.
-    const field: Rect = [3.7, 331, 180, 417.5];
+    const field: Rect = wood ? [30, 341, 181, 410] : [3.7, 331, 180, 417.5];
     k.plate('front', [0.4, BASE, W - 0.4, FLOOR], -2, -0.4, m.shell, [{ r: field }], 1);
     k.mesh('front', field, -1.2, FINE, [], 0, m.shell);
+    if (wood) bars(k, 'front', 0.4, W - 0.4);
   },
   top(k) {
     const { W, D, m } = k;
@@ -100,7 +107,7 @@ export const VIEW_170: CaseStyle = {
   },
   sides(k, _L, o) {
     const { D, W, m } = k;
-    const field: Rect = [16.4, 330.6, 371.6, 417];
+    const field: Rect = wood ? [39.5, 341, 334.7, 410] : [16.4, 330.6, 371.6, 417];
     for (const f of ['side', 'far'] as const) {
       const far = f === 'far';
       const u = (a: number, b: number, c: number, e: number): Rect => (far ? [D - c, b, D - a, e] : [a, b, c, e]);
@@ -117,6 +124,10 @@ export const VIEW_170: CaseStyle = {
       if (!o.open) glassPanel(k, 'side', [BACK, 1.6, D - 0.6, BASE - 1], -4, 0, [26.6, 25, 0.6, 26], 1, m.shell);
       k.plate(f, [BACK, BASE, D - 0.6, FLOOR], -2, 0, m.shell, [{ r: field }], 1);
       k.mesh(f, field, -0.9, FINE, [], 0, m.shell);
+      if (wood) {
+        bars(k, 'side', BACK, D + 4);
+        continue;
+      }
       // The name plate on the holes: black in every colour but white, as the picture shows.
       const plate: Rect = [290, 388.6, 351.8, 403.4];
       k.plate(f, plate, 0, 0.8, o.white ? m.shell : m.dark, [], 0.6);
@@ -146,4 +157,7 @@ export const VIEW_170: CaseStyle = {
     for (const z of [40, 144]) k.plate('side', [a, b, c, d], z - W - 1, z - W, m.shell, [360, 388].flatMap((y) => [a + 8, a + 56].map((p): Hole => ({ r: [p, y, p + 34, y + 14], rad: 2 }))), 2);
     for (const y of [b, 382]) k.plate('top', [a, 40, c, 144], -y - 1, -y, m.shell, [{ r: [a + 14, 58, c - 14, 126], rad: 5 }], 2);
   },
-};
+});
+
+export const VIEW_170 = view170();
+export const VIEW_170_WS = view170(true);

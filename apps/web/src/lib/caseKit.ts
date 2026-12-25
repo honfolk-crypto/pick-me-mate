@@ -23,7 +23,7 @@ export type FaceId = 'front' | 'back' | 'side' | 'far' | 'top' | 'bottom' | 'tra
 export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: number } | { pts: [number, number][] };
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
-  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'level' | 'pill' | 'brick' | 'y' | 'y-up' | 'half' | 'truss' | 'herring';
+  k: 'round' | 'dots' | 'cut' | 'hex' | 'square' | 'tri' | 'tri-up' | 'weave' | 'slot' | 'diag' | 'bars' | 'level' | 'pill' | 'brick' | 'y' | 'y-up' | 'half' | 'truss' | 'herring' | 'gem';
   /** Spacing across, and down where it differs. */
   p: number;
   q?: number;
@@ -91,6 +91,9 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
   } else if (k === 'square') {
     const s = Math.sqrt(open);
     g.fillRect((w * (1 - s)) / 2, (h * (1 - s)) / 2, w * s, h * s);
+  } else if (k === 'gem') {
+    // Squares standing on a corner, two staggered rows a repeat.
+    for (const [x, y] of spots) poly(x, y, (w * Math.sqrt(open)) / 2, 4, 0);
   } else if (k === 'truss') {
     // Drawn for rows with the bars rising to the right; turned and mirrored for the others.
     g.fillRect(0, 0, w, h);
@@ -493,7 +496,10 @@ export class CaseKit {
   }
 
   private shape(o: Rect | [number, number][], rad: number, holes: Hole[]): THREE.Shape {
-    const s = typeof o[0] === 'number' ? rrect(new THREE.Shape(), o as Rect, rad) : new THREE.Shape(outline(o as [number, number][]));
+    const pts = typeof o[0] === 'number' ? [] : outline(o as [number, number][]);
+    // Three.js turns the walls of the holes the right way only where the outline runs anticlockwise.
+    if (pts.length && THREE.ShapeUtils.isClockWise(pts)) pts.reverse();
+    const s = pts.length ? new THREE.Shape(pts) : rrect(new THREE.Shape(), o as Rect, rad);
     for (const h of holes) {
       if ('r' in h) s.holes.push(rrect(new THREE.Path(), h.r, h.rad));
       else if ('c' in h) {

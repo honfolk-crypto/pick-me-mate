@@ -51,6 +51,8 @@ import { ELITE_502_TRAY } from './caseElite502';
 import { C102_TRAY } from './caseC102';
 import { VIEW_170_TRAY } from './caseView170';
 import { VIEW_200_TRAY } from './caseView200';
+import { VIEW_370_TRAY } from './caseView370';
+import { VIEW_290_TRAY } from './caseView290';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -326,7 +328,10 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'elite-502': ELITE_502_TRAY,
   'c102': C102_TRAY,
   'view-170': VIEW_170_TRAY,
+  'view-170-ws': VIEW_170_TRAY,
   'view-200': VIEW_200_TRAY,
+  'view-370': VIEW_370_TRAY,
+  'view-290': VIEW_290_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,
@@ -1460,5 +1465,6 @@ CASE_DETAILS['torrent-2-ambience'] = CASE_DETAILS['torrent-2'];
 CASE_DETAILS['flux-pro-digital'] = CASE_DETAILS['flux-pro'];
 CASE_DETAILS['flux-pro-noctua'] = CASE_DETAILS['flux-pro'];
 CASE_DETAILS['h9-elite'] = CASE_DETAILS['h9-2023'];
+CASE_DETAILS['view-270-ws'] = CASE_DETAILS['view-270'];
 // The CH510's manual draws its bare tray to scale: the CH560's to within 1 mm, without its two extra screws and lettering.
 CASE_DETAILS.ch510 = { ...CASE_DETAILS.ch560, screws: undefined, etch: undefined };

@@ -103481,476 +103481,6 @@
  },
  {
   "category": "case",
-  "slug": "case-thermaltake-view-170-tg-argb",
-  "name": "View 170 TG ARGB Black",
-  "brand": "Thermaltake",
-  "type": "mATX tower",
-  "samplePriceCents": null,
-  "mpn": "CA-1Z4-00M1WN-00",
-  "makerUrl": "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf",
-  "specs": {
-   "D": 377.5,
-   "W": 212,
-   "H": 438,
-   "rx": 14.2,
-   "ff": [
-    "mATX",
-    "ITX"
-   ],
-   "gp": 340,
-   "cc": 160,
-   "psu": {
-    "t": [
-     "ATX"
-    ],
-    "z": 105.5,
-    "len": 180,
-    "pos": "bottom rear, under the PSU cover"
-   },
-   "lay": "std",
-   "bd": {
-    "x": 16.6,
-    "y": 74
-   },
-   "zones": [
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 48,
-     "y": 8,
-     "w": 284,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      140,
-      240,
-      280
-     ],
-     "opts": {
-      "120": 2,
-      "140": 2
-     },
-     "at": {
-      "120": [
-       60,
-       180
-      ],
-      "140": [
-       40,
-       180
-      ]
-     },
-     "cz": 113
-    },
-    {
-     "id": "side",
-     "label": "Side (beside the motherboard)",
-     "ax": "fv",
-     "x": 251,
-     "y": 70,
-     "from": "t",
-     "inw": [
-      0,
-      0
-     ],
-     "cz": 14,
-     "dir": "in",
-     "rad": [],
-     "opts": {
-      "120": 2
-     },
-     "tray": 1
-    },
-    {
-     "id": "rear",
-     "label": "Rear",
-     "ax": "v",
-     "x": 16,
-     "y": 69.5,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      1,
-      0
-     ],
-     "dir": "out",
-     "rad": [
-      120
-     ],
-     "opts": {
-      "120": 1
-     },
-     "cz": 138.9
-    }
-   ],
-   "stock": [
-    [
-     "side",
-     2,
-     120,
-     "rgb"
-    ],
-    [
-     "rear",
-     1,
-     120,
-     "rgb"
-    ]
-   ],
-   "sv": 1,
-   "tz": 26.3,
-   "ft": 17.4,
-   "sh": 318.5,
-   "sx": 370,
-   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
-   "notes": [
-    "mATX and Mini-ITX boards up to 244 mm wide.",
-    "PSU up to 180 mm long.",
-    "The PSU cover also has room for 2 × 120 mm fans."
-   ],
-   "src": [
-    "Thermaltake manual",
-    "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf"
-   ],
-   "look": {
-    "col": [
-     [
-      "Black",
-      "#1d1e21"
-     ]
-    ],
-    "fr": "glass",
-    "sd": [
-     "glass"
-    ],
-    "tp": "mesh",
-    "ref": "maker's straight-on pictures"
-   }
-  }
- },
- {
-  "category": "case",
-  "slug": "case-thermaltake-view-170-tg-argb-snow",
-  "name": "View 170 TG ARGB Snow",
-  "brand": "Thermaltake",
-  "type": "mATX tower",
-  "samplePriceCents": null,
-  "mpn": "CA-1Z4-00M6WN-00",
-  "makerUrl": "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf",
-  "specs": {
-   "D": 377.5,
-   "W": 212,
-   "H": 438,
-   "rx": 14.2,
-   "ff": [
-    "mATX",
-    "ITX"
-   ],
-   "gp": 340,
-   "cc": 160,
-   "psu": {
-    "t": [
-     "ATX"
-    ],
-    "z": 105.5,
-    "len": 180,
-    "pos": "bottom rear, under the PSU cover"
-   },
-   "lay": "std",
-   "bd": {
-    "x": 16.6,
-    "y": 74
-   },
-   "zones": [
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 48,
-     "y": 8,
-     "w": 284,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      140,
-      240,
-      280
-     ],
-     "opts": {
-      "120": 2,
-      "140": 2
-     },
-     "at": {
-      "120": [
-       60,
-       180
-      ],
-      "140": [
-       40,
-       180
-      ]
-     },
-     "cz": 113
-    },
-    {
-     "id": "side",
-     "label": "Side (beside the motherboard)",
-     "ax": "fv",
-     "x": 251,
-     "y": 70,
-     "from": "t",
-     "inw": [
-      0,
-      0
-     ],
-     "cz": 14,
-     "dir": "in",
-     "rad": [],
-     "opts": {
-      "120": 2
-     },
-     "tray": 1
-    },
-    {
-     "id": "rear",
-     "label": "Rear",
-     "ax": "v",
-     "x": 16,
-     "y": 69.5,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      1,
-      0
-     ],
-     "dir": "out",
-     "rad": [
-      120
-     ],
-     "opts": {
-      "120": 1
-     },
-     "cz": 138.9
-    }
-   ],
-   "stock": [
-    [
-     "side",
-     2,
-     120,
-     "rgb"
-    ],
-    [
-     "rear",
-     1,
-     120,
-     "rgb"
-    ]
-   ],
-   "sv": 1,
-   "tz": 26.3,
-   "ft": 17.4,
-   "sh": 318.5,
-   "sx": 370,
-   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
-   "notes": [
-    "mATX and Mini-ITX boards up to 244 mm wide.",
-    "PSU up to 180 mm long.",
-    "The PSU cover also has room for 2 × 120 mm fans."
-   ],
-   "src": [
-    "Thermaltake manual",
-    "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf"
-   ],
-   "look": {
-    "col": [
-     [
-      "Snow",
-      "#e6e6ea"
-     ]
-    ],
-    "fr": "glass",
-    "sd": [
-     "glass"
-    ],
-    "tp": "mesh",
-    "ref": "maker's straight-on pictures",
-    "fans": "White"
-   }
-  }
- },
- {
-  "category": "case",
-  "slug": "case-thermaltake-view-170-tg-argb-bubble-pink",
-  "name": "View 170 TG ARGB Bubble Pink",
-  "brand": "Thermaltake",
-  "type": "mATX tower",
-  "samplePriceCents": null,
-  "mpn": "CA-1Z4-00MAWN-00",
-  "makerUrl": "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf",
-  "specs": {
-   "D": 377.5,
-   "W": 212,
-   "H": 438,
-   "rx": 14.2,
-   "ff": [
-    "mATX",
-    "ITX"
-   ],
-   "gp": 340,
-   "cc": 160,
-   "psu": {
-    "t": [
-     "ATX"
-    ],
-    "z": 105.5,
-    "len": 180,
-    "pos": "bottom rear, under the PSU cover"
-   },
-   "lay": "std",
-   "bd": {
-    "x": 16.6,
-    "y": 74
-   },
-   "zones": [
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 48,
-     "y": 8,
-     "w": 284,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      140,
-      240,
-      280
-     ],
-     "opts": {
-      "120": 2,
-      "140": 2
-     },
-     "at": {
-      "120": [
-       60,
-       180
-      ],
-      "140": [
-       40,
-       180
-      ]
-     },
-     "cz": 113
-    },
-    {
-     "id": "side",
-     "label": "Side (beside the motherboard)",
-     "ax": "fv",
-     "x": 251,
-     "y": 70,
-     "from": "t",
-     "inw": [
-      0,
-      0
-     ],
-     "cz": 14,
-     "dir": "in",
-     "rad": [],
-     "opts": {
-      "120": 2
-     },
-     "tray": 1
-    },
-    {
-     "id": "rear",
-     "label": "Rear",
-     "ax": "v",
-     "x": 16,
-     "y": 69.5,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      1,
-      0
-     ],
-     "dir": "out",
-     "rad": [
-      120
-     ],
-     "opts": {
-      "120": 1
-     },
-     "cz": 138.9
-    }
-   ],
-   "stock": [
-    [
-     "side",
-     2,
-     120,
-     "rgb"
-    ],
-    [
-     "rear",
-     1,
-     120,
-     "rgb"
-    ]
-   ],
-   "sv": 1,
-   "tz": 26.3,
-   "ft": 17.4,
-   "sh": 318.5,
-   "sx": 370,
-   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
-   "notes": [
-    "mATX and Mini-ITX boards up to 244 mm wide.",
-    "PSU up to 180 mm long.",
-    "The PSU cover also has room for 2 × 120 mm fans."
-   ],
-   "src": [
-    "Thermaltake manual",
-    "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf"
-   ],
-   "look": {
-    "col": [
-     [
-      "Bubble Pink",
-      "#eeb9c8"
-     ]
-    ],
-    "fr": "glass",
-    "sd": [
-     "glass"
-    ],
-    "tp": "mesh",
-    "ref": "maker's straight-on pictures",
-    "fans": "White"
-   }
-  }
- },
- {
-  "category": "case",
   "slug": "case-thermaltake-view-200-plus-tg-argb",
   "name": "View 200 Plus TG ARGB Black",
   "brand": "Thermaltake",
@@ -104675,6 +104205,2808 @@
     ],
     "tp": "mesh",
     "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-270-plus-tg-argb",
+  "name": "View 270 Plus TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y7-00M1WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/view-270-plus-tg-argb-mid-tower-chassis-ca-1y7-00m1wn-01",
+  "specs": {
+   "D": 454,
+   "W": 230,
+   "H": 456,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24,
+    "y": 31.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Right side (beside the motherboard)",
+     "ax": "fv",
+     "x": 306.5,
+     "y": 56.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": [],
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 3,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "cz": 158.4,
+     "cz140": 148.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 20,
+     "y": 48.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120
+     ],
+     "cz": 150,
+     "at": {
+      "120": [
+       48.2
+      ],
+      "140": [
+       38.4
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 50,
+     "y": 312,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Glass front and left side. The front fan mount is a 2 × 120 mm intake on the right side panel, next to the motherboard; Thermaltake lists no radiator there.",
+    "The bottom mount is the PSU cover (3 × 120 mm fans, no radiator listed).",
+    "Vertical graphics card mounting isn't mentioned by Thermaltake."
+   ],
+   "src": [
+    "Thermaltake",
+    "https://thermaltake.com.au/products/view-270-plus-tg-argb-mid-tower-chassis-ca-1y7-00m1wn-01"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures"
+   },
+   "tz": 29,
+   "ft": 20,
+   "sh": 337,
+   "rx": 18,
+   "sx": 445
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-270-plus-tg-argb-snow",
+  "name": "View 270 Plus TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y7-00M6WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/view-270-plus-tg-argb-snow-mid-tower-chassis-ca-1y7-00m6wn-01",
+  "specs": {
+   "D": 454,
+   "W": 230,
+   "H": 456,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24,
+    "y": 31.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Right side (beside the motherboard)",
+     "ax": "fv",
+     "x": 306.5,
+     "y": 56.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": [],
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 3,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "cz": 158.4,
+     "cz140": 148.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 20,
+     "y": 48.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120
+     ],
+     "cz": 150,
+     "at": {
+      "120": [
+       48.2
+      ],
+      "140": [
+       38.4
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 50,
+     "y": 312,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Glass front and left side. The front fan mount is a 2 × 120 mm intake on the right side panel, next to the motherboard; Thermaltake lists no radiator there.",
+    "The bottom mount is the PSU cover (3 × 120 mm fans, no radiator listed).",
+    "Vertical graphics card mounting isn't mentioned by Thermaltake."
+   ],
+   "src": [
+    "Thermaltake",
+    "https://thermaltake.com.au/products/view-270-plus-tg-argb-snow-mid-tower-chassis-ca-1y7-00m6wn-01"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "tz": 29,
+   "ft": 20,
+   "sh": 337,
+   "rx": 18,
+   "sx": 445
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-270-plus-tg-argb-matcha-green",
+  "name": "View 270 Plus TG ARGB Matcha Green",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y7-00MEWN-01",
+  "makerUrl": "https://thermaltake.com.au/products/view-270-plus-tg-argb-matcha-green-mid-tower-chassis-ca-1y7-00mewn-01",
+  "specs": {
+   "D": 454,
+   "W": 230,
+   "H": 456,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24,
+    "y": 31.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Right side (beside the motherboard)",
+     "ax": "fv",
+     "x": 306.5,
+     "y": 56.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": [],
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 3,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "cz": 158.4,
+     "cz140": 148.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 20,
+     "y": 48.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120
+     ],
+     "cz": 150,
+     "at": {
+      "120": [
+       48.2
+      ],
+      "140": [
+       38.4
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 50,
+     "y": 312,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Glass front and left side. The front fan mount is a 2 × 120 mm intake on the right side panel, next to the motherboard; Thermaltake lists no radiator there.",
+    "The bottom mount is the PSU cover (3 × 120 mm fans, no radiator listed).",
+    "Vertical graphics card mounting isn't mentioned by Thermaltake."
+   ],
+   "src": [
+    "Thermaltake",
+    "https://thermaltake.com.au/products/view-270-plus-tg-argb-matcha-green-mid-tower-chassis-ca-1y7-00mewn-01"
+   ],
+   "look": {
+    "col": [
+     [
+      "Matcha Green",
+      "#c3cbb2"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures"
+   },
+   "tz": 29,
+   "ft": 20,
+   "sh": 337,
+   "rx": 18,
+   "sx": 445
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-270-plus-tg-argb-hydrangea-blue",
+  "name": "View 270 Plus TG ARGB Hydrangea Blue",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y7-00MFWN-01",
+  "makerUrl": "https://thermaltake.com.au/products/view-270-plus-tg-argb-hydrangea-blue-mid-tower-chassis-ca-1y7-00mfwn-01",
+  "specs": {
+   "D": 454,
+   "W": 230,
+   "H": 456,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24,
+    "y": 31.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Right side (beside the motherboard)",
+     "ax": "fv",
+     "x": 306.5,
+     "y": 56.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": [],
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 3,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "cz": 158.4,
+     "cz140": 148.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 20,
+     "y": 48.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120
+     ],
+     "cz": 150,
+     "at": {
+      "120": [
+       48.2
+      ],
+      "140": [
+       38.4
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 50,
+     "y": 312,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Glass front and left side. The front fan mount is a 2 × 120 mm intake on the right side panel, next to the motherboard; Thermaltake lists no radiator there.",
+    "The bottom mount is the PSU cover (3 × 120 mm fans, no radiator listed).",
+    "Vertical graphics card mounting isn't mentioned by Thermaltake."
+   ],
+   "src": [
+    "Thermaltake",
+    "https://thermaltake.com.au/products/view-270-plus-tg-argb-hydrangea-blue-mid-tower-chassis-ca-1y7-00mfwn-01"
+   ],
+   "look": {
+    "col": [
+     [
+      "Hydrangea Blue",
+      "#a6c0ea"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "tz": 29,
+   "ft": 20,
+   "sh": 337,
+   "rx": 18,
+   "sx": 445
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-270-plus-tg-argb-bubble-pink",
+  "name": "View 270 Plus TG ARGB Bubble Pink",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y7-00MAWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/view-270-plus-tg-argb-bubble-pink-mid-tower-chassis",
+  "specs": {
+   "D": 454,
+   "W": 230,
+   "H": 456,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24,
+    "y": 31.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Right side (beside the motherboard)",
+     "ax": "fv",
+     "x": 306.5,
+     "y": 56.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": [],
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 3,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "cz": 158.4,
+     "cz140": 148.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 20,
+     "y": 48.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120
+     ],
+     "cz": 150,
+     "at": {
+      "120": [
+       48.2
+      ],
+      "140": [
+       38.4
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 50,
+     "y": 312,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Glass front and left side. The front fan mount is a 2 × 120 mm intake on the right side panel, next to the motherboard; Thermaltake lists no radiator there.",
+    "The bottom mount is the PSU cover (3 × 120 mm fans, no radiator listed).",
+    "Vertical graphics card mounting isn't mentioned by Thermaltake."
+   ],
+   "src": [
+    "Thermaltake",
+    "https://thermaltake.com.au/products/view-270-plus-tg-argb-bubble-pink-mid-tower-chassis"
+   ],
+   "look": {
+    "col": [
+     [
+      "Bubble Pink",
+      "#ea86b8"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "tz": 29,
+   "ft": 20,
+   "sh": 337,
+   "rx": 18,
+   "sx": 445
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-270-plus-ws-argb",
+  "name": "View 270 Plus WS ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y7-00M1WN-WS",
+  "makerUrl": "https://thermaltake.com.au/products/view-270-plus-ws-argb-mid-tower-chassis-ca-1y7-00m1wn-ws",
+  "specs": {
+   "D": 454,
+   "W": 230,
+   "H": 456,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24,
+    "y": 31.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Right side (beside the motherboard)",
+     "ax": "fv",
+     "x": 306.5,
+     "y": 56.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": [],
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 3,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "cz": 158.4,
+     "cz140": 148.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 20,
+     "y": 48.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120
+     ],
+     "cz": 150,
+     "at": {
+      "120": [
+       48.2
+      ],
+      "140": [
+       38.4
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 50,
+     "y": 312,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Glass front and left side. The front fan mount is a 2 × 120 mm intake on the right side panel, next to the motherboard; Thermaltake lists no radiator there.",
+    "The bottom mount is the PSU cover (3 × 120 mm fans, no radiator listed).",
+    "Vertical graphics card mounting isn't mentioned by Thermaltake."
+   ],
+   "src": [
+    "Thermaltake",
+    "https://thermaltake.com.au/products/view-270-plus-ws-argb-mid-tower-chassis-ca-1y7-00m1wn-ws"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24",
+      "#6b3a2a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures"
+   },
+   "tz": 29,
+   "ft": 20,
+   "sh": 337,
+   "rx": 18,
+   "sx": 445
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-270-plus-ws-argb-snow",
+  "name": "View 270 Plus WS ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y7-00M6WN-WS",
+  "makerUrl": "https://thermaltake.com.au/products/view-270-plus-ws-argb-snow-mid-tower-chassis-ca-1y7-00m6wn-ws",
+  "specs": {
+   "D": 454,
+   "W": 230,
+   "H": 456,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24,
+    "y": 31.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Right side (beside the motherboard)",
+     "ax": "fv",
+     "x": 306.5,
+     "y": 56.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": [],
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 3,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "cz": 158.4,
+     "cz140": 148.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 20,
+     "y": 48.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120
+     ],
+     "cz": 150,
+     "at": {
+      "120": [
+       48.2
+      ],
+      "140": [
+       38.4
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 50,
+     "y": 312,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [],
+     "cz": 140
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Glass front and left side. The front fan mount is a 2 × 120 mm intake on the right side panel, next to the motherboard; Thermaltake lists no radiator there.",
+    "The bottom mount is the PSU cover (3 × 120 mm fans, no radiator listed).",
+    "Vertical graphics card mounting isn't mentioned by Thermaltake."
+   ],
+   "src": [
+    "Thermaltake",
+    "https://thermaltake.com.au/products/view-270-plus-ws-argb-snow-mid-tower-chassis-ca-1y7-00m6wn-ws"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e7e9ee",
+      "#d9a27c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   },
+   "tz": 29,
+   "ft": 20,
+   "sh": 337,
+   "rx": 18,
+   "sx": 445
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-370-tg-argb",
+  "name": "View 370 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11N-00M1WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/View_370_TG_ARGB_Manual.pdf",
+  "specs": {
+   "D": 471.4,
+   "W": 235,
+   "H": 492.5,
+   "rx": 1,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 130.5,
+    "len": 279,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.5,
+    "y": 63.2
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 289,
+     "y": 15,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 18,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       40,
+       160,
+       280
+      ],
+      "140": [
+       80,
+       220
+      ]
+     },
+     "cz": 164
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 79,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 163
+    },
+    {
+     "id": "bottom",
+     "label": "On the power supply cover",
+     "ax": "h",
+     "x": 24,
+     "y": 354,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 164
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 44.5,
+   "ft": 14,
+   "sh": 379.5,
+   "sx": 440,
+   "rs": [
+    "side"
+   ],
+   "inc": "3 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "478.8 mm deep with the parts that stand out at the back.",
+    "Takes boards with the connectors on the back.",
+    "Thermaltake suggests a power supply of 200 mm or less."
+   ],
+   "src": [
+    "Thermaltake View 370 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/View_370_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-370-tg-argb-snow",
+  "name": "View 370 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11N-00M6WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/View_370_TG_ARGB_Manual.pdf",
+  "specs": {
+   "D": 471.4,
+   "W": 235,
+   "H": 492.5,
+   "rx": 1,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 130.5,
+    "len": 279,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.5,
+    "y": 63.2
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 289,
+     "y": 15,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 18,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       40,
+       160,
+       280
+      ],
+      "140": [
+       80,
+       220
+      ]
+     },
+     "cz": 164
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 79,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 163
+    },
+    {
+     "id": "bottom",
+     "label": "On the power supply cover",
+     "ax": "h",
+     "x": 24,
+     "y": 354,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 164
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 44.5,
+   "ft": 14,
+   "sh": 379.5,
+   "sx": 440,
+   "rs": [
+    "side"
+   ],
+   "inc": "3 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "478.8 mm deep with the parts that stand out at the back.",
+    "Takes boards with the connectors on the back.",
+    "Thermaltake suggests a power supply of 200 mm or less."
+   ],
+   "src": [
+    "Thermaltake View 370 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/View_370_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e8e8eb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-170-tg-argb",
+  "name": "View 170 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "mATX tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z4-00M1WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf",
+  "specs": {
+   "D": 377.5,
+   "W": 212,
+   "H": 438,
+   "rx": 14.2,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 105.5,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.6,
+    "y": 74
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 48,
+     "y": 8,
+     "w": 284,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       60,
+       180
+      ],
+      "140": [
+       40,
+       180
+      ]
+     },
+     "cz": 113
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 251,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "cz": 14,
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 69.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.9
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.3,
+   "ft": 17.4,
+   "sh": 318.5,
+   "sx": 370,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "mATX and Mini-ITX boards up to 244 mm wide.",
+    "PSU up to 180 mm long.",
+    "The PSU cover also has room for 2 × 120 mm fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1d1e21"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-170-tg-argb-snow",
+  "name": "View 170 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "mATX tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z4-00M6WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf",
+  "specs": {
+   "D": 377.5,
+   "W": 212,
+   "H": 438,
+   "rx": 14.2,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 105.5,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.6,
+    "y": 74
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 48,
+     "y": 8,
+     "w": 284,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       60,
+       180
+      ],
+      "140": [
+       40,
+       180
+      ]
+     },
+     "cz": 113
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 251,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "cz": 14,
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 69.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.9
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.3,
+   "ft": 17.4,
+   "sh": 318.5,
+   "sx": 370,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "mATX and Mini-ITX boards up to 244 mm wide.",
+    "PSU up to 180 mm long.",
+    "The PSU cover also has room for 2 × 120 mm fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e6e6ea"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-170-tg-argb-bubble-pink",
+  "name": "View 170 TG ARGB Bubble Pink",
+  "brand": "Thermaltake",
+  "type": "mATX tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z4-00MAWN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf",
+  "specs": {
+   "D": 377.5,
+   "W": 212,
+   "H": 438,
+   "rx": 14.2,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 105.5,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.6,
+    "y": 74
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 48,
+     "y": 8,
+     "w": 284,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       60,
+       180
+      ],
+      "140": [
+       40,
+       180
+      ]
+     },
+     "cz": 113
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 251,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "cz": 14,
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 69.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.9
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.3,
+   "ft": 17.4,
+   "sh": 318.5,
+   "sx": 370,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "mATX and Mini-ITX boards up to 244 mm wide.",
+    "PSU up to 180 mm long.",
+    "The PSU cover also has room for 2 × 120 mm fans."
+   ],
+   "src": [
+    "Thermaltake manual",
+    "https://file.thermaltake.com/file/qig/View_170_TG_ARGB_Micro_Chassis_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Bubble Pink",
+      "#eeb9c8"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-170-ws-argb",
+  "name": "View 170 WS ARGB Black",
+  "brand": "Thermaltake",
+  "type": "mATX tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z4-00M1WN-WS",
+  "makerUrl": "https://thermaltake.com.au/products/view-170-ws-argb-micro-chassis-ca-1z4-00m1wn-ws",
+  "specs": {
+   "D": 377.5,
+   "W": 212,
+   "H": 438,
+   "rx": 14.2,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 105.5,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.6,
+    "y": 74
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 48,
+     "y": 8,
+     "w": 284,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       60,
+       180
+      ],
+      "140": [
+       40,
+       180
+      ]
+     },
+     "cz": 113
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 251,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "cz": 14,
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 69.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.9
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.3,
+   "ft": 17.4,
+   "sh": 318.5,
+   "sx": 370,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "mATX and Mini-ITX boards up to 244 mm wide.",
+    "PSU up to 180 mm long.",
+    "The PSU cover also has room for 2 × 120 mm fans."
+   ],
+   "src": [
+    "Thermaltake",
+    "https://thermaltake.com.au/products/view-170-ws-argb-micro-chassis-ca-1z4-00m1wn-ws"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1d1e21",
+      "#6b3a2a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-170-ws-argb-snow",
+  "name": "View 170 WS ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "mATX tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z4-00M6WN-WS",
+  "makerUrl": "https://thermaltake.com.au/products/view-170-ws-argb-snow-micro-chassis-ca-1z4-00m6wn-ws",
+  "specs": {
+   "D": 377.5,
+   "W": 212,
+   "H": 438,
+   "rx": 14.2,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 105.5,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.6,
+    "y": 74
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 48,
+     "y": 8,
+     "w": 284,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       60,
+       180
+      ],
+      "140": [
+       40,
+       180
+      ]
+     },
+     "cz": 113
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 251,
+     "y": 70,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "cz": 14,
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 69.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.9
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.3,
+   "ft": 17.4,
+   "sh": 318.5,
+   "sx": 370,
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "mATX and Mini-ITX boards up to 244 mm wide.",
+    "PSU up to 180 mm long.",
+    "The PSU cover also has room for 2 × 120 mm fans."
+   ],
+   "src": [
+    "Thermaltake",
+    "https://thermaltake.com.au/products/view-170-ws-argb-snow-micro-chassis-ca-1z4-00m6wn-ws"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e6e6ea",
+      "#d08a60"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-290-tg-argb",
+  "name": "View 290 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11G-00M1WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf",
+  "specs": {
+   "D": 473,
+   "W": 242,
+   "H": 497,
+   "rx": 1,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 450,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 126,
+    "len": 237,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.9,
+    "y": 64.8
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 293,
+     "y": 63,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "cz": 28.5,
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       63,
+       187
+      ]
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 24.4,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 62.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "140": [
+       59.4
+      ]
+     },
+     "cz": 163.8
+    },
+    {
+     "id": "bottom",
+     "label": "On the power supply cover",
+     "ax": "h",
+     "x": 20,
+     "y": 360.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 160
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 38.5,
+   "ft": 15,
+   "sh": 386,
+   "sx": 424,
+   "rs": [
+    "side"
+   ],
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "477 mm deep with the parts that stand out at the back.",
+    "Power supplies up to 252 mm with the drive cage moved to the front.",
+    "Comes with a holder for the graphics card, which the preview leaves out."
+   ],
+   "src": [
+    "Thermaltake View 290 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-290-tg-argb-snow",
+  "name": "View 290 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11G-00M6WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf",
+  "specs": {
+   "D": 473,
+   "W": 242,
+   "H": 497,
+   "rx": 1,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 450,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 126,
+    "len": 237,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 16.9,
+    "y": 64.8
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 293,
+     "y": 63,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "cz": 28.5,
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       63,
+       187
+      ]
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 24.4,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 62.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "140": [
+       59.4
+      ]
+     },
+     "cz": 163.8
+    },
+    {
+     "id": "bottom",
+     "label": "On the power supply cover",
+     "ax": "h",
+     "x": 20,
+     "y": 360.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 160
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 38.5,
+   "ft": 15,
+   "sh": 386,
+   "sx": 424,
+   "rs": [
+    "side"
+   ],
+   "inc": "2 × 120 mm ARGB beside the motherboard and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "477 mm deep with the parts that stand out at the back.",
+    "Power supplies up to 252 mm with the drive cage moved to the front.",
+    "Comes with a holder for the graphics card, which the preview leaves out."
+   ],
+   "src": [
+    "Thermaltake View 290 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e8e8eb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
     "fans": "White"
    }
   }

@@ -1,4 +1,4 @@
-/** Every cut-out of every case panel is really there: where two run into each other, or one passes the edge, the panel is drawn shut. */
+/** Every cut-out of every case panel is really there: where two run into each other, or one passes the edge, the panel is drawn shut; and its walls face the right way. */
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { expect, it } from 'vitest';
@@ -38,6 +38,8 @@ it('cuts every opening through its panel', async () => {
     if (!shape.holes.length) return shape;
     panels++;
     const { shape: edge, holes } = shape.extractPoints(8);
+    // Three.js leaves the walls of the holes inside out where the outline runs clockwise.
+    if (THREE.ShapeUtils.isClockWise(edge)) wrong.push(`${now}: ${JSON.stringify(a[0]).slice(0, 70)} runs clockwise`);
     const want = Math.abs(THREE.ShapeUtils.area(edge)) - holes.reduce((n, h) => n + Math.abs(THREE.ShapeUtils.area(h)), 0);
     const got = drawn(shape);
     // The triangulation itself loses a slot now and then.
