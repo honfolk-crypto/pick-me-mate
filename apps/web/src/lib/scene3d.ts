@@ -1799,7 +1799,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // Popular screen AIOs have their own pump head (pumpStyles.ts): block, screen shape and bezel, lights, colour.
     let tubeAt = P(sx, sy, z0 + pb.h * 0.6);
     // How far the block's faces are from there along x and y: the tube fittings stand out of them.
-    let tubeFace: [number, number] = pb.sh === 'round' ? [pb.w / 2, pb.w / 2] : [pb.w / 2, pb.d / 2];
+    let tubeFace: PumpFace = pb.sh === 'round' ? [pb.w / 2, pb.w / 2] : [pb.w / 2, pb.d / 2];
     /** The sides its fittings can stand on, where that is not all of them. */
     let tubeSides: readonly PumpSide[] | undefined;
     let sleeve = '#121318';
@@ -2078,11 +2078,25 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const pairOf = (curve: THREE.Curve<THREE.Vector3>, port: THREE.Vector3, open?: number) => tubePair(curve, across, 9, new THREE.Vector3().crossVectors(port, new THREE.Vector3(0, 0, 1)).normalize(), bounds, open);
     // Of the pump's sides, the one the tubes lie easiest in: the least bend, without going a long way round for it.
     const effort = ({ curve: c, port }: { curve: THREE.Curve<THREE.Vector3>; port: THREE.Vector3 }) => bendOf(c) + c.getLength() * 2e-5 + (above && port.y < -0.5 ? 1 : 0) + (a0.x > pumpAt.x + 40 && port.x < -0.5 ? 0.5 : 0);
+    /** How much more tube than the way needs is tried, most first. */
+    const SLACK = [1.4, 1.25, 1.12];
     type Laid = { pair: THREE.Curve<THREE.Vector3>[]; side: THREE.Vector3; port: THREE.Vector3; gap: number };
     /** The best pair of tubes into the fittings as they stand now; with `all`, every way in is tried, and with `last`, a simple bend where nothing gets through. */
     const lay = (all = false, last = false): Laid | undefined => {
       const routes = search(all);
-      const ways = [...routes.flatMap((r) => settleTube(r) ?? []).sort((p, q) => effort(p) - effort(q)), ...routes.map((r) => ({ curve: smoothPath(r.points, r.clear), side: r.pumpSide, port: r.port })).sort((p, q) => effort(p) - effort(q))];
+      // A loose loop also stays out of the space just round the front of the head, where it would hang across the screen seen from an angle.
+      const round = view.clone().expandByVector(new THREE.Vector3(30, 45, 0));
+      const crosses = (c: THREE.Curve<THREE.Vector3>) => c.getPoints(60).some((p) => round.containsPoint(p));
+      type Way = { curve: THREE.Curve<THREE.Vector3>; side: THREE.Vector3; port: THREE.Vector3 };
+      const settled = routes.flatMap((r) => {
+        const way = settleTube(r);
+        return way ? [{ r, way, effort: effort(way) }] : [];
+      });
+      // Of each, the loosest tube that lies clear of everything comes first: with only as much tube as the way needs, it would look stretched.
+      const ways: (() => Way | null)[] = [
+        ...settled.sort((p, q) => p.effort - q.effort).flatMap(({ r, way }) => [...SLACK.map((k) => () => { const w = settleTube(r, k); return w && !crosses(w.curve) ? w : null; }), () => way]),
+        ...routes.map((r) => ({ curve: smoothPath(r.points, r.clear), side: r.pumpSide, port: r.port })).sort((p, q) => effort(p) - effort(q)).map((w) => () => w),
+      ];
       if (!ways.length) {
         if (!last) return undefined;
         const dx = a0.x - pumpAt.x;
@@ -2090,18 +2104,23 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         const side = sides ? sideVector(sides[0]!) : Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
         const e = pumpAt.clone().addScaledVector(side, faceOn(face, side) + FITTING_LEN);
         const arm = Math.max(30, Math.min(110, a0.distanceTo(pumpAt) * 0.4));
-        ways.push({ curve: new THREE.CubicBezierCurve3(a0, a0.clone().addScaledVector(d, arm), e.clone().addScaledVector(side, arm), e), side, port: side });
+        ways.push(() => ({ curve: new THREE.CubicBezierCurve3(a0, a0.clone().addScaledVector(d, arm), e.clone().addScaledVector(side, arm), e), side, port: side }));
       }
       // The first where neither tube of the pair touches a part, or else the one that comes nearest to that.
-      const others = obstacles.filter((b) => !b.containsPoint(pumpAt));
+      const others = [...obstacles, ...ahead.slice(0, 1)].filter((b) => !b.containsPoint(pumpAt));
       let best: Laid | undefined;
-      for (const { curve, side, port } of ways)
+      for (const lie of ways) {
+        if (best && best.gap >= 5) break;
+        const way = lie();
+        if (!way) continue;
+        const { curve, side, port } = way;
         for (const open of [0.7, 0]) {
           if (best && best.gap >= 5) break;
           const pair = pairOf(curve, port, open);
           const gap = pairGap(pair, others);
           if (!best || gap > best.gap) best = { pair, side, port, gap };
         }
+      }
       return best;
     };
     let best = lay();

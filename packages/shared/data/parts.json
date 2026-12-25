@@ -38351,9 +38351,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 125,
+    "w": 92,
     "d": 94,
-    "h": 92
+    "h": 125
    },
    "notes": [
     "Holographic display: a 3.5\" screen in the top bar reflected off a 45° glass, so the picture floats inside the box."
@@ -38383,9 +38383,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 125,
+    "w": 92,
     "d": 94,
-    "h": 92
+    "h": 125
    },
    "notes": [
     "Holographic display: a 3.5\" screen in the top bar reflected off a 45° glass, so the picture floats inside the box."
@@ -38416,9 +38416,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 118,
+    "w": 92,
     "d": 92,
-    "h": 92
+    "h": 118
    }
   },
   "image": "/parts/maker/cool-tryx-panorama-argb-240.webp"
@@ -38446,9 +38446,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 118,
+    "w": 92,
     "d": 92,
-    "h": 92
+    "h": 118
    }
   },
   "image": "/parts/maker/cool-tryx-panorama-argb-240-white.webp"
@@ -38476,9 +38476,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 115.5,
+    "w": 92,
     "d": 92,
-    "h": 92
+    "h": 115.5
    }
   },
   "image": "/parts/maker/cool-tryx-panorama-argb-280.webp"
@@ -38506,9 +38506,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 115.5,
+    "w": 92,
     "d": 92,
-    "h": 92
+    "h": 115.5
    }
   },
   "image": "/parts/maker/cool-tryx-panorama-argb-280-white.webp"
@@ -38536,9 +38536,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 118,
+    "w": 92,
     "d": 92,
-    "h": 92
+    "h": 118
    }
   },
   "image": "/parts/maker/cool-tryx-panorama-argb-360.webp"
@@ -38566,9 +38566,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 118,
+    "w": 92,
     "d": 92,
-    "h": 92
+    "h": 118
    }
   },
   "image": "/parts/maker/cool-tryx-panorama-argb-360-white.webp"
@@ -38596,9 +38596,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 125,
-    "d": 94,
-    "h": 92
+    "w": 94,
+    "d": 92,
+    "h": 125
    }
   },
   "image": "/parts/maker/cool-tryx-panorama-se-360.webp"
@@ -38626,9 +38626,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 125,
-    "d": 94,
-    "h": 92
+    "w": 94,
+    "d": 92,
+    "h": 125
    }
   },
   "image": "/parts/maker/cool-tryx-panorama-se-360-white.webp"
@@ -38656,9 +38656,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 125,
-    "d": 94,
-    "h": 92
+    "w": 94,
+    "d": 92,
+    "h": 125
    },
    "notes": [
     "The maker doesn't list the SE V2 screen's pixels; shown with the SE's 2240 × 1080."
@@ -38689,9 +38689,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 125,
-    "d": 94,
-    "h": 92
+    "w": 94,
+    "d": 92,
+    "h": 125
    },
    "notes": [
     "The maker doesn't list the SE V2 screen's pixels; shown with the SE's 2240 × 1080."
@@ -38722,10 +38722,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 118,
-    "d": 90,
-    "h": 90,
-    "est": 1
+    "w": 91,
+    "d": 104,
+    "h": 125
    },
    "notes": [
     "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos.",
@@ -38757,10 +38756,9 @@
    },
    "pump": {
     "sh": "square",
-    "w": 118,
-    "d": 90,
-    "h": 90,
-    "est": 1
+    "w": 91,
+    "d": 104,
+    "h": 125
    },
    "notes": [
     "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos.",

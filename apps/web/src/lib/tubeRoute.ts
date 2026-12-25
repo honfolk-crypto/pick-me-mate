@@ -551,8 +551,11 @@ const DRAG = 0.003;
  * way. The shape with the least bend is found from the route's own length of tube, so it keeps to the side of each part
  * the route took and never cuts through one. Between parts that sit tight
  * together it is let closer to them; null where even that has no room (the caller keeps to the route).
+ *
+ * `slack` is how much more tube there is than the route needs: a real cooler comes with 400 mm or so whatever the case,
+ * so in most builds it leaves the tank and the pump in wide loops instead of taking the shortest way.
  */
-export function settleTube(r: TubeRoute, room = r.room): { curve: THREE.Curve<THREE.Vector3>; side: THREE.Vector3; port: THREE.Vector3 } | null {
+export function settleTube(r: TubeRoute, slack = 1, room = r.room): { curve: THREE.Curve<THREE.Vector3>; side: THREE.Vector3; port: THREE.Vector3 } | null {
   const { points, parts, bounds } = r;
   const first = points[0]!;
   const last = points[points.length - 1]!;
@@ -560,8 +563,8 @@ export function settleTube(r: TubeRoute, room = r.room): { curve: THREE.Curve<TH
   const line = new THREE.CurvePath<THREE.Vector3>();
   for (let i = 1; i < points.length; i++) line.add(new THREE.LineCurve3(points[i - 1]!, points[i]!));
   const len = line.getLength();
-  const n = Math.max(12, Math.round(len / LINK));
-  const h = len / n;
+  const n = Math.max(12, Math.round((len * slack) / LINK));
+  const h = (len * slack) / n;
   // Both ends are held: the collar at the tank, and the straight run into the pump's fitting.
   const headArm = points[points.length - 2]!.distanceTo(last);
   const holdA = Math.max(1, Math.round(16 / h));
@@ -632,7 +635,7 @@ export function settleTube(r: TubeRoute, room = r.room): { curve: THREE.Curve<TH
     if (most < 0.05) break;
   }
   // Resting against a part is fine; anything deeper means it didn't find its way.
-  for (let i = lo; i < lo + m; i++) if (push(y[i]!.copy(x[i]!), i).distanceTo(x[i]!) > 4) return room > 7 ? settleTube(r, 7) : null;
+  for (let i = lo; i < lo + m; i++) if (push(y[i]!.copy(x[i]!), i).distanceTo(x[i]!) > 4) return room > 7 ? settleTube(r, slack, 7) : null;
   return { curve: new THREE.CatmullRomCurve3(x, false, 'centripetal'), side: r.pumpSide, port: r.port };
 }
 

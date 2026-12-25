@@ -207,8 +207,8 @@ function holoRock(g: G, w: number, h: number) {
   g.lineWidth = 1;
   g.setLineDash?.([3, 3]);
   g.beginPath();
-  g.moveTo(w * 0.78, h * 0.15);
-  g.lineTo(w * 0.78, h * 0.85);
+  g.moveTo(w * 0.73, h * 0.15);
+  g.lineTo(w * 0.73, h * 0.85);
   g.stroke();
   g.setLineDash?.([]);
   const lab = (x: number, y: number, tx: number, ty: number, t: string) => {
@@ -216,11 +216,11 @@ function holoRock(g: G, w: number, h: number) {
     g.moveTo(x, y);
     g.lineTo(tx, ty);
     g.stroke();
-    text(g, t, tx + 3, ty, h * 0.035, 'rgba(230,240,220,0.85)', 'left');
+    text(g, t, tx + 3, ty, h * 0.024, 'rgba(230,240,220,0.85)', 'left');
   };
   lab(cx - R * 0.6, cy - R * 0.5, w * 0.1, h * 0.2, 'SURFACE FEATURE A1');
-  lab(cx + R * 0.8, cy - R * 0.3, w * 0.8, h * 0.3, 'SURFACE FEATURE B3');
-  lab(cx + R * 0.5, cy + R * 0.6, w * 0.8, h * 0.72, 'TARGET ACQUIRED');
+  lab(cx + R * 0.8, cy - R * 0.3, w * 0.75, h * 0.3, 'SURFACE FEATURE B3');
+  lab(cx + R * 0.5, cy + R * 0.6, w * 0.75, h * 0.72, 'TARGET ACQUIRED');
 }
 
 /** Panorama: the TRYX "X" drawn across the corner on pale teal glass. `cx` is where the corner falls. */

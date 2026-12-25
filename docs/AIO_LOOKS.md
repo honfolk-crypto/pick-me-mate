@@ -9,14 +9,15 @@ is sold in, is in `apps/web/src/lib/pumpLookList.ts`. Test: `apps/web/src/lib/pu
 Source sheet: the project's AIO looks research (`aio-looks.md`, 18 Dec 2026), built from the makers' own spec pages,
 line drawings and product renders, plus Tom's Hardware and APH Networks reviews where the maker gives no figure. No
 shop photos. Sizes come from the maker's spec; proportions read off renders (bezel widths, strip positions) are close
-estimates. The TRYX HOLO's layout was checked against the line drawing in TRYX's own user manual.
+estimates. The TRYX HOLO's layout was checked against the line drawing in TRYX's own user manual. TRYX lists sizes depth
+first (125 x 94 x 92): the 125 is how far the head stands off the CPU, not its width.
 
 | Look | Coolers | What it shows | Best guesses |
 | --- | --- | --- | --- |
-| `holo` | TRYX HOLO ARGB 360 | Matched to TRYX's product photo: an open display box with no pump showing. Thick side plates with rounded corners and screws, front edge sloping back 30°; a top bar with a brushed panel in a thin dark frame and a spaced TRYX wordmark; a 45° glass in a thin dark frame; a rounded lip along the bottom front; a dark grooved back wall; the picture floating inside behind the opening. Tube fittings come out underneath | Drawn in a fixed pose over the CPU, lifted clear of the memory. On the real cooler the box sits on a hinge (up to 60°) |
-| `panorama` | TRYX PANORAMA ARGB 240 / 280 / 360 | Near-cube block (about 90 mm long: TRYX's 118 mm counts the mounting ears) sitting straight on the cold plate; 6.67" AMOLED covering the whole face towards the glass to its back edge and wrapping round a smooth corner down the side facing the front of the case, framed on its long edges only; a narrow strip below the screen on that side with the spaced TRYX name and the ARGB line at its foot; ribbed faces above and below the screen | Block length and 14 mm corner radius from TRYX's photos (Dec 2026) |
-| `panorama-se` | TRYX PANORAMA SE 360, SE V2 360 | Faceted pump box with the TRYX label, and a separate L-folded screen module beside it in the cooler's colour, open inside (no brace, as in TRYX's photos) | Pump box about 45 mm wide and module about 80 mm, from renders |
-| `stage` | TRYX STAGE ARGB 360 | Two 4.0" square screens standing on a mirror base, meeting at a corner towards the glass like an open book; one picture across both | Whole head size (118 × 90 × 90) estimated from the 4" panels: TRYX doesn't publish it |
+| `holo` | TRYX HOLO ARGB 360 | An open display box in front of a square 35 mm pump: closed bar along the top with a brushed panel and the spaced TRYX wordmark, side plates cut along the slope of a 45° glass, the 71 x 53 mm picture floating behind it. The hose fittings come out underneath | Size is 92 wide, 94 tall and 125 mm off the CPU (TRYX lists depth first; an APH Networks review measured the same way round). The box is drawn straight; the real one turns on a hinge (up to 60°) |
+| `panorama` | TRYX PANORAMA ARGB 240 / 280 / 360 | Near-cube block, 92 x 92 mm and 118 mm off the CPU (115.5 on the 280), sitting straight on the cold plate; 6.67" AMOLED covering the whole face towards the glass to its back edge and wrapping round a smooth corner down the side facing the front of the case, framed on its long edges only; a narrow strip below the screen on that side with the spaced TRYX name and the ARGB line at its foot; ribbed faces above and below the screen | Block length and 14 mm corner radius from TRYX's photos (Dec 2026) |
+| `panorama-se` | TRYX PANORAMA SE 360, SE V2 360 | A 62 mm pump box and, standing off it on a hinge, an L-folded screen shell in the cooler's colour. Fittings underneath | 94 x 92 mm and 125 mm off the CPU is TRYX's; the split between pump and shell is read off its photos |
+| `stage` | TRYX STAGE ARGB 360 | An open box you look into: two square 4.0" screens at right angles, one facing the glass and one along the rear side, over a mirror floor; one picture across both. Fittings underneath | 91 x 104 mm and 125 mm off the CPU, from a review that measured it; positions read off photos |
 | `kraken` | NZXT Kraken 360, Kraken Plus 240 | Plain black round cap with a wide sloping rim round a small round screen (stock picture: NZXT, liquid temperature, a cyan to purple arc), four slotted mounting legs | Measured from NZXT's straight-on pictures; the legs are drawn about 2 mm shorter so they stay within the cap |
 | `kraken-elite` | NZXT Kraken Elite 240 / 360 | Round cap with a glowing ring round a larger round screen (stock picture: GPU temperature, CPU and liquid beside it) | Same |
 | `magfloe` | Thermaltake MAGFloe 360 / 420 Ultra | Square box, 3.95" screen to the edge on three sides with a deeper black strip down the side towards the case front (by the fittings), thin copper line along the top and bottom edges | Pump size estimated (Thermaltake doesn't publish it) |
@@ -81,8 +82,7 @@ Vision in every case against the memory and graphics card.
   strips) and TL-M12Q (Core Matrix, dashed corner lines); Lian Li Galahad II LCD RGB fans (lit blades), SL-INF and TL;
   Corsair RX120 (TITAN 360 RX RGB). A fan model picked for that position replaces them. The HydroShift II CL has its own UNI FAN CL
   Wireless fans; the PANORAMA SE keeps plain ones. The TL-M12Q's lit sides are drawn flush, 2 mm less on each side.
-- TRYX HOLO: the display box is drawn straight. Its hinge (three knuckles along the pump's side, from TRYX's manual
-  drawing; mostly hidden under the box) is drawn, and the pump controls say it turns up to 60°. Drawing it turned
+- TRYX HOLO: the display box is drawn straight, and the pump controls say it turns up to 60°. Drawing it turned
   would need the swing axis measured, so it isn't offered.
 - Not drawn: Thermaltake ST360 Ultra (sold out, not in the catalogue). ASUS TUF Gaming LC III LCD and Prime LC LCD: ASUS
   doesn't publish their screens' resolution.
@@ -91,7 +91,9 @@ Vision in every case against the memory and graphics card.
 
 The tubes are laid along a clear route from the tank to the pump and then left to settle, as a springy hose held square
 at both ends does: the bend spreads over the whole length, long runs sag a little (about 15 mm over 350 mm, judged from
-photos of built PCs, not a maker's figure), and a tube rests against whatever is in its way. Each open side of the pump
+photos of built PCs, not a maker's figure), and a tube rests against whatever is in its way. Real tubes are longer than
+the way they have to go, so each is given 40, 25 or 12% spare length, the most that still hangs clear of the other parts
+and of the head's front. Each open side of the pump
 is tried and the one that needs the least bend is used, except that tubes from above the pump go in at its top. Upright
 radiators have their tubes at the top unless the user picks the bottom. The two tubes lie side by side, a little closer together midway.
 
