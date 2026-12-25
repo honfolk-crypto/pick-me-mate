@@ -85,6 +85,7 @@ import { S370_WS } from './caseS370';
 import { S380 } from './caseS380';
 import { T500_AIR, T500_TG } from './caseT500';
 import { C750_AIR, C750_TG } from './caseC750';
+import { C700_AIR, C700_TG } from './caseC700';
 import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
 import { FLUX_REAR } from './caseFluxRear';
 import { SUGO_16 } from './caseSugo16';
@@ -2731,6 +2732,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   't500-tg': T500_TG,
   'c750-air': C750_AIR,
   'c750-tg': C750_TG,
+  'c700-air': C700_AIR,
+  'c700-tg': C700_TG,
   'shadow-800': SHADOW_800,
   'shadow-800-dx': SHADOW_800_DX,
   'shadow-800-fx': SHADOW_800_FX,

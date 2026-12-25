@@ -112425,5 +112425,1093 @@
     "fans": "White"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-c700-air",
+  "name": "CTE C700 Air Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X7-00F1WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/cte-c700-air-mid-tower-chassis-ca-1x7-00f1wn-00",
+  "specs": {
+   "D": 566.5,
+   "W": 327.6,
+   "H": 505.5,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 355,
+    "y": 499,
+    "z": 15
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 109.7,
+    "y": 120.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 73,
+     "y": 69,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       103,
+       223,
+       343
+      ],
+      "140": [
+       73,
+       213,
+       353
+      ]
+     },
+     "cz": 190
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 70,
+     "y": 430.5,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       103,
+       223,
+       343
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "cz": 215
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 38,
+     "y": 105,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       115,
+       265
+      ],
+      "140": [
+       105,
+       255
+      ]
+     },
+     "cz": 183
+    },
+    {
+     "id": "right",
+     "label": "Behind the motherboard",
+     "ax": "fh",
+     "x": 145,
+     "y": 135.5,
+     "w": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       155
+      ],
+      "140": [
+       145
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 145.5
+      }
+     },
+     "back": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 489,
+     "y": 87,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       87,
+       207,
+       327
+      ],
+      "140": [
+       127,
+       267
+      ]
+     },
+     "cz": 200
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ],
+    [
+     "top",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × CT140, 140 mm (front, rear and top)",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down between the front and the rear fans.",
+    "A 420 mm radiator has to be an all-in-one. With a radiator at the bottom, graphics cards fit up to 327 mm.",
+    "Two 200 mm fans fit at the front instead; they are not shown. Nor is the bracket for a pump that comes on the floor."
+   ],
+   "src": [
+    "Thermaltake CTE C700 Air manual",
+    "https://file.thermaltake.com/file/qig/CTEC700Air_Manual.pdf"
+   ],
+   "tz": 107,
+   "ft": 36.5,
+   "rx": 106.9,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2d31"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-c700-air-snow",
+  "name": "CTE C700 Air Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X7-00F6WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/cte-c700-air-snow-mid-tower-chassis-ca-1x7-00f6wn-00",
+  "specs": {
+   "D": 566.5,
+   "W": 327.6,
+   "H": 505.5,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 355,
+    "y": 499,
+    "z": 15
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 109.7,
+    "y": 120.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 73,
+     "y": 69,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       103,
+       223,
+       343
+      ],
+      "140": [
+       73,
+       213,
+       353
+      ]
+     },
+     "cz": 190
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 70,
+     "y": 430.5,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       103,
+       223,
+       343
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "cz": 215
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 38,
+     "y": 105,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       115,
+       265
+      ],
+      "140": [
+       105,
+       255
+      ]
+     },
+     "cz": 183
+    },
+    {
+     "id": "right",
+     "label": "Behind the motherboard",
+     "ax": "fh",
+     "x": 145,
+     "y": 135.5,
+     "w": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       155
+      ],
+      "140": [
+       145
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 145.5
+      }
+     },
+     "back": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 489,
+     "y": 87,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       87,
+       207,
+       327
+      ],
+      "140": [
+       127,
+       267
+      ]
+     },
+     "cz": 200
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ],
+    [
+     "top",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × CT140, 140 mm (front, rear and top)",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down between the front and the rear fans.",
+    "A 420 mm radiator has to be an all-in-one. With a radiator at the bottom, graphics cards fit up to 327 mm.",
+    "Two 200 mm fans fit at the front instead; they are not shown. Nor is the bracket for a pump that comes on the floor."
+   ],
+   "src": [
+    "Thermaltake CTE C700 Air manual",
+    "https://file.thermaltake.com/file/qig/CTEC700Air_Manual.pdf"
+   ],
+   "tz": 107,
+   "ft": 36.5,
+   "rx": 106.9,
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-c700-tg-argb",
+  "name": "CTE C700 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X7-00F1WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/cte-c700-tg-argb-mid-tower-chassis-ca-1x7-00f1wn-01",
+  "specs": {
+   "D": 566.5,
+   "W": 327.6,
+   "H": 505.5,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 355,
+    "y": 499,
+    "z": 15
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 109.7,
+    "y": 120.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 73,
+     "y": 69,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       103,
+       223,
+       343
+      ],
+      "140": [
+       73,
+       213,
+       353
+      ]
+     },
+     "cz": 190
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 70,
+     "y": 430.5,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       103,
+       223,
+       343
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "cz": 215
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 38,
+     "y": 105,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       115,
+       265
+      ],
+      "140": [
+       105,
+       255
+      ]
+     },
+     "cz": 183
+    },
+    {
+     "id": "right",
+     "label": "Behind the motherboard",
+     "ax": "fh",
+     "x": 145,
+     "y": 135.5,
+     "w": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       155
+      ],
+      "140": [
+       145
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 145.5
+      }
+     },
+     "back": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 489,
+     "y": 87,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       87,
+       207,
+       327
+      ],
+      "140": [
+       127,
+       267
+      ]
+     },
+     "cz": 200
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ],
+    [
+     "top",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × CT140 ARGB Sync, 140 mm (front, rear and top)",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down between the front and the rear fans.",
+    "A 420 mm radiator has to be an all-in-one. With a radiator at the bottom, graphics cards fit up to 327 mm.",
+    "Two 200 mm fans fit at the front instead; they are not shown. Nor is the bracket for a pump that comes on the floor."
+   ],
+   "src": [
+    "Thermaltake CTE C700 Air manual",
+    "https://file.thermaltake.com/file/qig/CTEC700Air_Manual.pdf"
+   ],
+   "tz": 107,
+   "ft": 36.5,
+   "rx": 106.9,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2d31"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-c700-tg-argb-snow",
+  "name": "CTE C700 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X7-00F6WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/cte-c700-tg-argb-snow-mid-tower-chassis-ca-1x7-00f6wn-01",
+  "specs": {
+   "D": 566.5,
+   "W": 327.6,
+   "H": 505.5,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, behind the motherboard tray",
+    "at": "foot",
+    "x": 355,
+    "y": 499,
+    "z": 15
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 109.7,
+    "y": 120.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 73,
+     "y": 69,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       103,
+       223,
+       343
+      ],
+      "140": [
+       73,
+       213,
+       353
+      ]
+     },
+     "cz": 190
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 70,
+     "y": 430.5,
+     "w": 420,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       103,
+       223,
+       343
+      ],
+      "140": [
+       70,
+       210,
+       350
+      ]
+     },
+     "cz": 215
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 38,
+     "y": 105,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       115,
+       265
+      ],
+      "140": [
+       105,
+       255
+      ]
+     },
+     "cz": 183
+    },
+    {
+     "id": "right",
+     "label": "Behind the motherboard",
+     "ax": "fh",
+     "x": 145,
+     "y": 135.5,
+     "w": 140,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       155
+      ],
+      "140": [
+       145
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 145.5
+      }
+     },
+     "back": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "v",
+     "x": 489,
+     "y": 87,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       87,
+       207,
+       327
+      ],
+      "140": [
+       127,
+       267
+      ]
+     },
+     "cz": 200
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ],
+    [
+     "top",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × CT140 ARGB Sync, 140 mm (front, rear and top)",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down between the front and the rear fans.",
+    "A 420 mm radiator has to be an all-in-one. With a radiator at the bottom, graphics cards fit up to 327 mm.",
+    "Two 200 mm fans fit at the front instead; they are not shown. Nor is the bracket for a pump that comes on the floor."
+   ],
+   "src": [
+    "Thermaltake CTE C700 Air manual",
+    "https://file.thermaltake.com/file/qig/CTEC700Air_Manual.pdf"
+   ],
+   "tz": 107,
+   "ft": 36.5,
+   "rx": 106.9,
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures",
+    "fans": "White"
+   }
+  }
  }
 ]
