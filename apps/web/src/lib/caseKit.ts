@@ -319,15 +319,16 @@ function rrect<T extends THREE.Path>(s: T, [a, b, c, d]: Rect, rad = 0): T {
     s.lineTo(a, b);
     return s;
   }
+  // Small corners, a slot's ends above all, look round with few edges; there are thousands of them.
+  const n = r <= 3.2 ? 4 : r <= 10 ? 7 : 16;
+  const turn = (x: number, y: number, from: number) => {
+    for (let i = 0; i <= n; i++) s.lineTo(x + r * Math.cos(from + (i * Math.PI) / 2 / n), y + r * Math.sin(from + (i * Math.PI) / 2 / n));
+  };
   s.moveTo(a + r, b);
-  s.lineTo(c - r, b);
-  s.absarc(c - r, b + r, r, -Math.PI / 2, 0, false);
-  s.lineTo(c, d - r);
-  s.absarc(c - r, d - r, r, 0, Math.PI / 2, false);
-  s.lineTo(a + r, d);
-  s.absarc(a + r, d - r, r, Math.PI / 2, Math.PI, false);
-  s.lineTo(a, b + r);
-  s.absarc(a + r, b + r, r, Math.PI, Math.PI * 1.5, false);
+  turn(c - r, b + r, -Math.PI / 2);
+  turn(c - r, d - r, 0);
+  turn(a + r, d - r, Math.PI / 2);
+  turn(a + r, b + r, Math.PI);
   return s;
 }
 const outline = (pts: [number, number][]) => pts.map(([x, y]) => new THREE.Vector2(x, y));

@@ -1551,8 +1551,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     inside(k) {
       const { W, m } = k;
       // The drive plate beside the board, with its keyhole slots.
-      const keys: Hole[] = [266, 328, 346].flatMap((u) => [{ c: [u, 140] as [number, number], rad: 5 }, { r: [u - 2.5, 143, u + 2.5, 153] as Rect, rad: 2 }]);
-      k.plate('tray', [263, 56, 426, 193], -4, -2.6, m.inner, [{ r: [274, 84, 338, 126], rad: 3 }, ...keys]);
+      const keys: Hole[] = [266, 328, 346].map((u) => ({ pts: [[u - 2.5, 153], [u - 2.5, 144.3], ...Array.from({ length: 13 }, (_, i): [number, number] => [u - 5 * Math.sin(Math.PI / 6 + (i * Math.PI * 5) / 36), 140 + 5 * Math.cos(Math.PI / 6 + (i * Math.PI * 5) / 36)]), [u + 2.5, 144.3], [u + 2.5, 153]] as [number, number][] }));
+      k.plate('tray', [258, 56, 426, 193], -4, -2.6, m.inner, [{ r: [274, 84, 338, 126], rad: 3 }, ...keys]);
       // The wall socket, the badge, upright fan slots and the cover beside the card slots, all on the back.
       k.plate('back', [11, 15, 42, 40], 0, 1.6, m.dark, [], 3);
       for (const u of [19.5, 26.5, 33.5]) k.box('back', [u - 0.9, 24, u + 0.9, 31], 1.6, 1.8, m.metal);
