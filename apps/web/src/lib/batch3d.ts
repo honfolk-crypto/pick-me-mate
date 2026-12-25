@@ -9,6 +9,7 @@
  * Run by the viewers on a finished model (never by the builders), so the fit and overlap tests still see every piece.
  */
 import * as THREE from 'three';
+import { shaded, shadeGrid } from './occlude3d';
 import type { PcModel } from './scene3d';
 
 type Batchable = Pick<PcModel, 'group' | 'rotors' | 'rainbow' | 'arrows' | 'dispose'>;
@@ -280,11 +281,56 @@ export function batchModel<T extends Batchable>(model: T): T {
     out.add(stand);
     steps.push(flatten(r, r.matrixWorld.clone().invert(), pivot, true));
   }
+  /** Give every solid piece the soft shade of the parts around it (occlude3d.ts). */
+  const shade = () => {
+    const solid: { g: THREE.BufferGeometry; at: THREE.Matrix4 }[] = [];
+    const painted: THREE.Mesh[] = [];
+    out.updateMatrixWorld(true);
+    out.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      const m = mesh.material as THREE.Material;
+      if (!mesh.isMesh || Array.isArray(m) || m.type !== 'MeshStandardMaterial') return;
+      painted.push(mesh);
+      let turns = false;
+      o.traverseAncestors((p) => (turns ||= turning.includes(p)));
+      if (!m.transparent && !turns && !(mesh as THREE.InstancedMesh).isInstancedMesh) solid.push({ g: mesh.geometry, at: mesh.matrixWorld });
+    });
+    const s = shadeGrid(solid);
+    if (!s) return;
+    made.push(s);
+    // A copy for each material, as some are kept from one model to the next and each model has its own shade.
+    const copies = new Map<THREE.Material, THREE.Material>();
+    for (const mesh of painted) {
+      const m = mesh.material as Mat;
+      let c = copies.get(m);
+      if (!c) {
+        c = m.clone();
+        if (Object.hasOwn(m, 'onBeforeCompile')) {
+          c.onBeforeCompile = m.onBeforeCompile;
+          c.customProgramCacheKey = m.customProgramCacheKey;
+        }
+        shaded(c, s);
+        made.push(c);
+        copies.set(m, c);
+        if (rainbow.delete(m)) rainbow.add(c as Mat);
+      }
+      mesh.material = c;
+    }
+    // Wherever the model is put, and at whatever scale, its grid goes along.
+    const update = out.updateMatrixWorld;
+    const from = s.uniforms.shadeFrom.value;
+    const corner = new THREE.Matrix4().makeTranslation(s.box.min.clone().negate());
+    out.updateMatrixWorld = function (force) {
+      update.call(this, force);
+      from.copy(this.matrixWorld).invert().premultiply(corner);
+    };
+  };
   const guides: THREE.Object3D[] = [];
   group.traverse((o) => {
     if (o.userData.guide && o !== group) guides.push(o);
   });
   for (const s of steps) s();
+  shade();
   for (const g of guides) if (g.parent !== group) group.attach(g);
   group.clear();
   group.add(out, ...guides);

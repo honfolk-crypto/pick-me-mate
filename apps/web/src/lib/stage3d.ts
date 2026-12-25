@@ -44,8 +44,11 @@ function studio(): THREE.Scene {
   const s = new THREE.Scene();
   const room = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.24, 0.24, 0.25), side: THREE.BackSide }));
   s.add(room);
-  const light = (w: number, h: number, v: number, x: number, y: number, z: number) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(v, v, v), side: THREE.DoubleSide }));
+  /** A soft light, dimmer towards its lower edge (`low`, a share of v), so flat panels shade from top to bottom. */
+  const light = (w: number, h: number, v: number, x: number, y: number, z: number, low = 1) => {
+    const g = new THREE.PlaneGeometry(w, h);
+    g.setAttribute('color', new THREE.Float32BufferAttribute([1, 1, 1, 1, 1, 1, low, low, low, low, low, low], 3));
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(v, v, v), vertexColors: true, side: THREE.DoubleSide }));
     m.position.set(x, y, z);
     m.lookAt(0, 0, 0);
     s.add(m);
@@ -54,6 +57,11 @@ function studio(): THREE.Scene {
   light(2.2, 9, 5, 9, 1, 5);
   light(2.2, 9, 3.5, -8, 1, 7);
   light(9, 2, 2.5, 0, 2, -9);
+  // Big dim screens facing the panels, brighter at the top: what gives black steel and plastic their shape.
+  light(13, 9, 1.5, 0, 1, 9.6, 0.1);
+  light(13, 9, 1.6, 0, 1, -9.7, 0.1);
+  light(13, 9, 1.4, 9.7, 1, 0, 0.1);
+  light(13, 9, 1.6, -9.7, 1, 0, 0.1);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.07, 0.07, 0.075) }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -5.9;
@@ -94,7 +102,7 @@ export function createStage(el: HTMLElement, { fanGlow = false } = {}): Stage3d 
   el.appendChild(renderer.domElement);
 
   const root = new THREE.Scene();
-  const backdrop = radial([[0, '#24262b'], [0.55, '#15161a'], [1, '#0b0b0e']], 0.55);
+  const backdrop = radial([[0, '#4a4e57'], [0.5, '#2b2d33'], [1, '#121317']], 0.55);
   root.background = backdrop;
   const pmrem = new THREE.PMREMGenerator(renderer);
   const room = studio();
@@ -106,7 +114,7 @@ export function createStage(el: HTMLElement, { fanGlow = false } = {}): Stage3d 
     (m.material as THREE.Material).dispose();
   });
   root.environment = env.texture;
-  root.environmentIntensity = 0.55;
+  root.environmentIntensity = 0.62;
   const key = new THREE.DirectionalLight('#fffaf4', 2.4);
   key.position.set(500, 900, 800);
   key.castShadow = true;
@@ -121,7 +129,7 @@ export function createStage(el: HTMLElement, { fanGlow = false } = {}): Stage3d 
   fill.position.set(-500, 60, -700);
   root.add(fill);
   // Light inside the case so the parts show through the glass.
-  const inside = new THREE.PointLight('#ffffff', 1.1, 0, 0);
+  const inside = new THREE.PointLight('#ffffff', 1.3, 0, 0);
   inside.name = 'inside';
   root.add(inside);
   const glow = fanGlow ? createFanGlow(root) : null;
@@ -134,7 +142,7 @@ export function createStage(el: HTMLElement, { fanGlow = false } = {}): Stage3d 
   floor.name = 'floor';
   root.add(floor);
   // The soft dark patch where the case meets the ground, and a pool of light around it. Both move with the floor.
-  const poolTex = radial([[0, 'rgba(255,255,255,0.16)'], [0.45, 'rgba(255,255,255,0.05)'], [1, 'rgba(255,255,255,0)']]);
+  const poolTex = radial([[0, 'rgba(255,255,255,0.2)'], [0.45, 'rgba(255,255,255,0.07)'], [1, 'rgba(255,255,255,0)']]);
   const patchTex = radial([[0, 'rgba(0,0,0,0.85)'], [0.5, 'rgba(0,0,0,0.6)'], [1, 'rgba(0,0,0,0)']]);
   const flat = new THREE.PlaneGeometry(1, 1);
   const layer = (map: THREE.Texture, size: number, order: number) => {
