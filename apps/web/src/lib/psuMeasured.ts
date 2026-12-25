@@ -487,11 +487,10 @@ const V12 = 12.6;
 
 // ----- the designs -----
 
-const Y_CRYSTAL = ys(7.6, 11.2, 3);
-/** On the fan sides the foot points at the mains end: to the left of the picture, or to the right. */
+/** On the fan sides the foot points at the mains end: up the picture, to the left of it, or to the right. */
+const Y_UP = ys(10.65, 12.3, 3.4, -1, 0.475);
 const Y_LEFT = turned(ys(10.65, 12.3, 3.4, -1, 0.475));
 const Y_RIGHT = turned(ys(11, 12.7, 3.4, 1, 0.475));
-const Y_SMALL = ys(6, 9, 2.3);
 /** The mains ends' own, closer set. */
 const Y_AC = ys(6.15, 6.95, 2.1, 1, 0.41);
 const Y_AC_UP = ys(6.15, 6.95, 2.1, -1, 0.41);
@@ -1481,7 +1480,7 @@ const mweGold = (w: number): PsuSpec => ({
 
 const mwe1050: PsuSpec = {
   fan: {
-    ac: 'left', at: [91, 75, 67, 7],
+    ac: 'left', at: [91, 75, 67, 5],
     holes: () => opening(cutRect([24, 9, 158, 142], 13)),
     more: (k, f) => { wireOct(91, 75.5, 15, 64, 9, 66)(k, f); shellScrews([8, 25], [175, 20], [8, 131], [175, 135])(k, f); k.print('badge', f, [180, 150], coolerMaster(90, 76, 32, 25, '#c9cbce', '#5b5d61', -Math.PI / 2), 1.3); },
   },
@@ -2231,6 +2230,22 @@ const shift = (w: number): PsuSpec => ({
   },
 });
 
+/** Corsair's three-armed marks pressed into the steel: only their edges show. */
+const pressedYs = (way: 1 | -1, size: Pt, inside: (x: number, y: number) => boolean): Draw => (g) => {
+  const c = document.createElement('canvas');
+  const px = 6;
+  [c.width, c.height] = [size[0] * px, size[1] * px];
+  const h = c.getContext('2d');
+  if (!h) return;
+  h.scale(px, px);
+  ys(10.65, 12.3, 3.5, way, 0.475)(size, inside)(h);
+  h.globalCompositeOperation = 'source-in';
+  h.fillStyle = '#4a4e55';
+  h.fillRect(0, 0, ...size);
+  h.globalCompositeOperation = 'destination-out';
+  ys(10.65, 12.3, 2.9, way, 0.475)(size, inside)(h);
+  g.drawImage(c, 0, 0, ...size);
+};
 /** The same idea with three clear sides: white boards, coils, capacitors and the white fan frame show through. */
 const shiftCrystal = (w: number): PsuSpec => {
   const name = `HX${w}i`;
@@ -2265,28 +2280,32 @@ const shiftCrystal = (w: number): PsuSpec => {
     clear: 1,
     fan: {
       ac: 'top', at: [75, 100, 64, 7, '#e4e6ea', 21],
-      holes: (s) => Y_CRYSTAL(s, but(inCut([11, 31, 139, 171], 12), [8, 32, 17, 42], [133, 32, 142, 42], [8, 158, 17, 168], [133, 158, 142, 168])),
+      holes: (s) => Y_UP(s, but(inCut([11, 31, 139, 171], 12), [8, 32, 17, 42], [133, 32, 142, 42], [8, 158, 17, 168], [133, 158, 142, 168])),
       ink: (g) => {
         corsairWord([61, 189.2, 92, 192.8])(g);
         // The pattern runs on past the holes, only pressed in.
-        g.save();
-        g.globalAlpha = 0.45;
-        Y_CRYSTAL([150, 200], inRects([18, 14, 132, 28], [18, 174, 132, 186]))(g);
-        g.restore();
+        pressedYs(-1, [150, 200], inRects([16, 14, 134, 30], [16, 172, 134, 186]))(g);
       },
-      more: cornerScrews([12, 37], [138, 37], [12, 163], [138, 163]),
+      more: (k, f) => {
+        // The white frame of the fan fills the whole width behind the holes.
+        k.plate(f, cutRect([4, 30, 146, 170], 4), -4, -2.6, k.paint('#e9ebee', { roughness: 0.5 }), [{ pts: Array.from({ length: 48 }, (_, i): Pt => [75 + 66 * Math.cos((i * Math.PI) / 24), 100 + 66 * Math.sin((i * Math.PI) / 24)]) }]);
+        cornerScrews([12, 37], [138, 37], [12, 163], [138, 163])(k, f);
+      },
     },
     ac: {
-      fan: 'fan-down', socket: [109, 34, 142, 58], sw: [88, 35, 102, 56],
-      holes: (s) => Y_SMALL(s, inRects([8, 5, 143, 24], [8, 24, 85, 70])),
+      fan: 'fan-down', socket: [109, 34, 142, 58], flip: true, sw: [88, 35, 102, 56], oFirst: true,
+      holes: (s) => Y_AC_UP(s, inRects([8, 5, 143, 24], [8, 24, 85, 70])),
       ink: (g) => {
         at(g, 95.5, 30.5, corsair(6, WHITE));
         words(g, `// ${name}`, [87.5, 58.5, 103, 61], WHITE, '500');
         words(g, 'SHIFT', [90.5, 62.5, 99.5, 64.6], WHITE, '500');
         line(g, '#0c0d0e', 0.6, [[12, 86], [18, 76], [132, 76], [138, 86]]);
+        line(g, '#0c0d0e', 0.4, [0, 1, 2, 3, 4, 5, 6].map((i): Pt => [125.5 + 5 * Math.cos((i * Math.PI) / 3), 67 + 5 * Math.sin((i * Math.PI) / 3)]));
       },
       more: (k, f) => {
-        cornerScrews([25, 81], [125, 81])(k, f);
+        shellScrews([25, 80.5], [125, 80.5], [126, 25.5])(k, f);
+        // The end of the fan's white frame, in front of the shade there.
+        k.box(f, [6, 57, 107, 76], -3.8, -3.3, k.paint('#e9ebee', { roughness: 0.5 }));
         // The socket's own walls: light comes in all round here.
         for (const r of [[109, 34, 111, 58], [140, 34, 142, 58], [109, 34, 142, 36], [109, 56, 142, 58]] as Rect[]) k.box(f, r, -11, -0.1, k.p.black);
       },
@@ -2373,12 +2392,23 @@ const shiftCrystal = (w: number): PsuSpec => {
     },
     top: (g) => {
       const hex = (r: number): Pt[] => [0, 1, 2, 3, 4, 5].map((i): Pt => [100 + r * Math.cos((i * Math.PI) / 3), 75 + r * Math.sin((i * Math.PI) / 3)]);
-      area(g, '#0b0b0c', hex(52));
-      corsairName([66, 38, 88, 42])(g);
-      shiftName(name, [94, 36, 130, 43])(g);
-      for (let i = 0; i < 5; i++) line(g, WHITE, 0.3, [[60, 56 + i * 7], [140, 56 + i * 7]]);
-      for (const u of [76, 92, 108, 124]) line(g, WHITE, 0.3, [[u, 56], [u, 84]]);
-      for (let i = 0; i < 7; i++) line(g, GREY, 0.5, [[72 + i, 90 + i * 3], [98, 90 + i * 3]], [[102, 90 + i * 3], [128 - i, 90 + i * 3]]);
+      pressedYs(-1, [200, 150], (x, y) => inRects([22, 14, 178, 136])(x, y))(g);
+      area(g, '#0b0b0c', hex(45));
+      corsairName([78, 41.5, 95, 44.6])(g);
+      shiftName(name, [97, 40, 122, 45])(g);
+      const [x0, x1, y0] = [74, 126, 52];
+      const cell = (t: string, x: number, y: number, h = 1.5) => label(g, t, x, y, h, WHITE);
+      for (const y of [0, 5, 9, 13, 17, 21]) line(g, WHITE, 0.25, [[y === 17 ? 87 : y > 4 && y < 17 ? x0 - 3 : x0, y0 + y], [y > 4 && y < 17 ? x1 + 3 : x1, y0 + y]]);
+      line(g, WHITE, 0.25, [[87, y0], [87, y0 + 21]], [[97, y0 + 5], [97, y0 + 13]], [[107, y0 + 5], [107, y0 + 17]], [[117, y0 + 5], [117, y0 + 17]]);
+      cell('AC INPUT', 80.5, y0 + 2.5); cell('100-240V a.c.', 106.5, y0 + 2.5);
+      cell('DC OUTPUT', 80, y0 + 7); cell('MAX LOAD', 80, y0 + 11); cell('MAX POWER', 80, y0 + 17);
+      ['+3.3V', '+5V', '+12V', '+5Vsb'].forEach((t, i) => cell(t, 92 + i * 10, y0 + 7));
+      // As printed on the 1000 W unit.
+      if (w === 1000) { ['25A', '25A', '83.3A', '3A'].forEach((t, i) => cell(t, 92 + i * 10, y0 + 11)); cell('150W', 97, y0 + 15); cell('15W', 122, y0 + 15); }
+      cell(`${w}W`, 112, y0 + 15);
+      cell(`TOTAL POWER: ${w}W`, 106.5, y0 + 19);
+      for (let i = 0; i < 9; i++) line(g, i % 4 ? GREY : WHITE, 0.4, [[70 + i, 77 + i * 2.4], [98 - (i * 5) % 7, 77 + i * 2.4]], [[102, 77 + i * 2.4], [130 - i - (i * 3) % 5, 77 + i * 2.4]]);
+      for (const x of [84, 89.5]) area(g, WHITE, [[x - 2.4, 104], [x, 99.8], [x + 2.4, 104]]);
     },
   };
 };
