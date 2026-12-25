@@ -663,6 +663,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   'gb-windforce': {
     body: { col: '#292a2d' },
     corners: [{ cut: 5 }, { cut: 9 }, { cut: 9 }, { cut: 5 }],
+    dish: 1,
     lip: { col: '#1d1e20', fin: 'gloss' },
     face(k) {
       const g = k.gaps[0] ?? k.len / 2;
@@ -731,6 +732,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   'gb-eagle': {
     body: { col: '#3a3f41' },
     corners: [{ round: 9 }, { round: 9 }, { round: 9 }, { round: 9 }],
+    dish: 1,
     lip: { col: '#2b2f31' },
     face(k) {
       // Smooth and rounded: a grained triangle outside the fan in each corner, split by a slit, fine grain between the
@@ -859,11 +861,12 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
 
   'aorus-elite': {
     body: { col: '#303136' },
+    dish: 1,
     lip: { col: '#17181b', fin: 'gloss' },
     face(k) {
       const at = photo(k, [33, 64, 1780, 712], 620, 1188);
       // Shallow brushed wedges along the bottom, longer towards the far end.
-      const W: Paint = { col: '#606268', fin: 'coated' };
+      const W: Paint = { col: '#1b1c20', fin: 'gloss' };
       const wedge = (x0: number, x1: number, y: number, tall: number, lean = 26) => k.panel(at([x0, y], [x1 - 6, y], [x1 + lean, y + tall], [x0 + lean, y + tall]), W, { down: 0.35 });
       for (const [x0, x1] of [[255, 300], [325, 372], [435, 500], [560, 640], [690, 780], [830, 950], [1010, 1180], [1290, 1500], [1600, 1735]] as const) wedge(x0, x1, 670, 27);
       for (const [x0, x1] of [[385, 425], [495, 540], [590, 650], [730, 820], [880, 990], [1060, 1170], [1480, 1590], [1690, 1745]] as const) wedge(x0, x1, 625, 17, 18);

@@ -266,6 +266,11 @@ const PRIME_DISC: Draw = (g, ink) => {
     for (let i = 0; i < 4; i++) circle(g, ink, 0.09, 0.84, a + 0.2 + i * 0.11, a + 0.25 + i * 0.11);
   }
 };
+/** A dark metal disc turned with fine rings. */
+const grooved = (dark: string, light: string, ring: string): Draw => (g, ink) => {
+  spun(dark, light)(g, ink);
+  for (let i = 0; i < 9; i++) circle(g, ring, 0.02, 0.18 + i * 0.09);
+};
 const silver = spun('#74787e', '#cdd0d4');
 const shift = (x: number, d: Draw): Draw => (g, ink) => {
   g.save();
@@ -391,7 +396,7 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'sapphire-nitro-79': [plainHub, { draw: all(silver, fox), ink: '#565b66' }, plainHub],
   'gb-windforce': [gigabyte],
   'gb-low': [{ draw: word('GIGABYTE', 1.7, 0, '900'), ink: PALE, disc: '#434448' }],
-  'gb-eagle': [{ draw: all(silver, word('EAGLE', 1.45, 0, '700')), ink: '#1f93c4', keep: 1 }, { draw: all(silver, word('GIGABYTE', 1.55, 0, '900')), ink: INK }],
+  'gb-eagle': [{ draw: all(grooved('#3f4346', '#7d8286', '#6a6e72'), word('EAGLE', 1.45, 0, '700')), ink: '#4fd0f0', keep: 1 }, { draw: all(grooved('#3f4346', '#7d8286', '#6a6e72'), word('GIGABYTE', 1.55, 0, '900')), ink: '#e6e8ea', keep: 1 }],
   'gb-gaming': [{ draw: word('GIGABYTE', 1.6, 0, '900'), ink: '#ffffff', disc: '#46525f' }, { draw: gigabyteG, ink: '#ffffff', disc: '#46525f' }],
   aorus: [
     { draw: master(word('AORUS', 1.45, 0, 'italic 900'), false), ink: '#c9c4ba', disc: '#101114' },
@@ -401,7 +406,7 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'zotac-solid': [{ draw: all(spun('#9c8656', '#dfcd98'), hornMark), ink: '#ffffff' }],
   'zotac-amp': [{ draw: all(spun('#a07c55', '#e0bd95'), hornMark), ink: '#ffffff' }],
   'zotac-twin': [{ draw: hornMark, ink: '#ffffff', disc: '#8d9096', white: '#d3b95c' }],
-  'aorus-elite': [{ draw: word('AORUS', 1.45, 0, 'italic 900'), ink: PALE }, { draw: falcon, ink: PALE }, { draw: word('AORUS', 1.45, 0, 'italic 900'), ink: PALE }],
+  'aorus-elite': [{ draw: all(grooved('#2f3035', '#4d4f55', '#6a6c72'), word('AORUS', 1.45, 0, 'italic 900')), ink: PALE }, { draw: all(grooved('#2f3035', '#4d4f55', '#6a6c72'), falcon), ink: PALE }],
   'intel-le': [{ draw: spun('#1f2023', '#4a4c50'), ink: PALE, plain: 1 }],
   pny: [{ draw: pnyMark, ink: PALE }],
   'pny-slim': [{ draw: pnyMark, ink: '#0e0f12', disc: '#4a4d53' }],
