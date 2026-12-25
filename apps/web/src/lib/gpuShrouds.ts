@@ -569,25 +569,26 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     face(k) {
       const D: Paint = { col: '#4c4a48', fin: 'coated' };
       const C: Paint = { col: '#212226', fin: 'carbon' };
-      const at = photo(k, [668, 22, 1262, 252], 866, 1071);
-      // Warm grey metal, with carbon bands crossing between the fans.
-      k.panel(at([670, 24], [850, 24], [832, 48], [858, 88], [866, 160], [718, 250], [670, 250]), D);
-      k.panel(at([980, 24], [1228, 24], [1218, 62], [1256, 96], [1256, 168], [1186, 236], [1204, 250], [836, 250], [1070, 186], [1090, 176], [1074, 110], [900, 100]), D);
-      k.panel(at([856, 24], [974, 24], [890, 100], [874, 120], [862, 88], [838, 48]), C, { down: 0.8 });
-      k.panel(at([726, 250], [870, 162], [1068, 168], [1070, 122], [1084, 172], [1066, 182], [828, 250]), C, { down: 0.8 });
-      k.panel(at([1232, 26], [1260, 26], [1260, 92], [1224, 60]), GLOSS);
-      for (let i = 0; i < 4; i++) k.panel(at([1194 + i * 5, 238 - i * 17], [1260, 176 + i * 19], [1260, 186 + i * 19], [1200 + i * 5, 246 - i * 17]), GLOSS, { down: 0.4 });
-      // One light runs up the carbon band under the first fan, the other out to the corner past the last.
-      const R = k.r + 5;
-      const x0 = k.xs[0]!;
-      const along = (t: number): Pt => [x0 + R * 0.5 + t * 0.866, k.fy - R * 0.866 + t * 0.5];
-      const from = (k.yb + 3.5 - (k.fy - R * 0.866)) * 2;
-      let to = from;
-      while (to < 60 && Math.hypot(along(to)[0] - k.xs[1]!, along(to)[1] - k.fy) > R) to++;
-      if (to - from > 8) k.lamp(ribbon([along(from), along(to)], 2.4));
-      const last = k.xs.at(-1)!;
-      const [c, d] = [Math.cos(0.72), Math.sin(0.72)];
-      k.lamp(ribbon([[last + c * R, k.fy + d * R], [k.len - 5, k.fy + ((k.len - 5 - last) * d) / c]], 2.6));
+      const FIN: Paint = { col: '#3c3d40', fin: 'coated' };
+      const at = photo(k, [75, 10, 2588, 972], 881, 1707);
+      // Warm grey metal, with black and carbon bands crossing between the fans.
+      k.panel(at([75, 10], [750, 10], [790, 40], [715, 175], [700, 495], [350, 860], [290, 972], [75, 972]), D);
+      k.panel(at([1340, 10], [2515, 10], [2440, 160], [2390, 180], [2140, 480], [1756, 419], [1698, 440], [1274, 495], [1280, 105]), D);
+      k.panel(at([770, 930], [900, 880], [1721, 733], [1800, 690], [2140, 500], [2295, 880], [2380, 972], [805, 972]), D);
+      k.panel(at([800, 50], [830, 14], [1040, 14], [842, 300], [740, 190]), C, { down: 0.8 });
+      k.panel(at([406, 968], [900, 742], [1640, 600], [1750, 446], [1790, 470], [1796, 684], [1721, 727], [900, 874], [764, 928], [796, 968]), C, { down: 0.8 });
+      k.panel(at([2584, 112], [2584, 330], [2510, 345], [2404, 184], [2446, 166]), C, { down: 0.8 });
+      // Curved fins like claws where the first band meets the fan, and one more below it.
+      k.panel(at([786, 48], [806, 26], [858, 58], [886, 98], [905, 150], [850, 104]), FIN, { bevel: 0.4 });
+      k.panel(at([738, 124], [756, 98], [806, 120], [842, 160], [862, 208], [806, 172]), FIN, { bevel: 0.4 });
+      k.panel(at([362, 878], [396, 890], [384, 916], [366, 940]), FIN, { bevel: 0.4 });
+      // Ribs running side by side down to the far corner.
+      for (const [x, y, u, v] of [[2530, 650, 2570, 686], [2500, 705, 2570, 768], [2455, 770, 2566, 892], [2390, 830, 2500, 950], [2330, 870, 2404, 950]] as const) {
+        k.panel(at([x, y], [x + 22, y - 18], [u, v - 14], [u, v + 14], [u - 12, v]), FIN, { bevel: 0.4 });
+      }
+      // The lights lie along the edges of the bands: under the first fan, and past the last one.
+      k.lamp(ribbon(at([412, 962], [880, 750]), 2.4));
+      k.lamp(ribbon(at([2448, 158], [2582, 108]), 2.4));
     },
   },
 
