@@ -166,11 +166,11 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): { curve: THREE.Cu
     const to = exit.at;
     // Up from below: out over the card's edge, straight down past it, and in under it to the hole.
     if (exit.under !== undefined)
-      for (const x of [from.x, to.x])
+      for (const x of [from.x, THREE.MathUtils.lerp(from.x, to.x, 0.4), to.x])
         for (const arm of [18, 26, 12, 34, 8, 5])
           for (const radius of [60, 36, 20]) {
             const a = from.clone().addScaledVector(plug.out, arm);
-            const b = a.clone().setX(x).setY(exit.out ? Math.max(exit.under, to.y + 24) : to.y);
+            const b = a.clone().setX(x).setY(exit.out ? Math.max(exit.under, to.y + 8) : to.y);
             const pts = [from, a, b, ...(exit.out ? [to.clone().setY(b.y)] : []), to];
             const c = bent(pts, arm * 1.4, radius);
             const roll = rollFor(c, plug.row, exit.along);

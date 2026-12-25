@@ -1973,15 +1973,16 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const cover = new Set(obstacles.filter((q) => shroudBoxes.has(q)));
       const real = (C.inv || behind ? [] : cableHoles).flatMap(({ r: [x0, v0, x1, v1], y }): (Exit & { far: number })[] => {
         const [w, h] = [x1 - x0, v1 - v0];
-        // Too small for the ribbon, or behind the board.
-        if (Math.min(w, h) < 12 || Math.max(w, h) < wide * 0.8) return [];
+        // Too small for the ribbon, or an opening in the cover for a fan.
+        if (Math.min(w, h) < 12 || Math.max(w, h) < wide * 0.8 || (y !== undefined && Math.min(w, h) > 60)) return [];
         const flat = w >= h;
         const [spare, mid] = [Math.max(0, (Math.max(w, h) - wide) / 2 - 2), [(x0 + x1) / 2, (v0 + v1) / 2] as const];
         return [0, -1, 1].flatMap((k) => {
           if (k && spare < 8) return [];
           const [u, v] = flat ? [mid[0] + k * spare, mid[1]] : [mid[0], mid[1] + k * spare];
-          const far = Math.abs(u - sx0) + (y === undefined ? Math.abs(v - low) * 0.5 : 0);
-          if (y !== undefined) return y > low + 12 ? [{ at: P(u, y - 0.5, v), out: Y, along: flat ? X : Z, real: true, into: cover, far }] : [];
+          const far = Math.abs(u - sx0) + (y === undefined ? Math.abs(v - low) * 0.5 : Math.max(0, v - trayZ - 40));
+          // The slots along the glass are for air or fans.
+          if (y !== undefined) return y > low + 12 && v < (trayZ + W) / 2 ? [{ at: P(u, y - 0.5, v), out: Y, along: flat ? X : Z, real: true, into: cover, far }] : [];
           if (v < low + 12 || v > B - 14 || (u < edge + 6 && v < C.bd.y + bh + 4)) return [];
           return [{ at: P(u, v, trayZ + 0.5), along: flat ? X : Y, real: true, far }];
         });
