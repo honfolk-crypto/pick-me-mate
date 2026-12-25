@@ -139358,5 +139358,181 @@
     "ref": "reviewers' photos"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-inwin-n515",
+  "name": "N515 Black",
+  "brand": "InWin",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "IW-CS-N515BLK-3AL120",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/n515",
+  "specs": {
+   "D": 515,
+   "W": 225,
+   "H": 502,
+   "slotsIn": 12,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 385,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "top rear, on its side behind the fan bracket",
+    "at": "side",
+    "y": 12
+   },
+   "lay": "std",
+   "bd": {
+    "x": 21,
+    "y": 168
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 449,
+     "y": 200,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       200.5,
+       323.8
+      ]
+     },
+     "cz": 112.5
+    },
+    {
+     "id": "side",
+     "label": "Upper left side",
+     "ax": "fh",
+     "x": 65,
+     "y": 21.2,
+     "from": "l",
+     "cz": 202,
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 445,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 191.3,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 148
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 33,
+   "ft": 20.5,
+   "inc": "3 × Luna AL120 ARGB, 120 mm (2 front, 1 rear)",
+   "notes": [
+    "InWin also sells a version with one fan.",
+    "A radiator at the bottom has to be a slim one, with the graphics card holder taken out.",
+    "Two 3.5-inch drives fit behind the motherboard tray and two 2.5-inch drives on it."
+   ],
+   "src": [
+    "InWin N515 product page",
+    "https://www.in-win.com/en/gaming-chassis/n515"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker's straight-on pictures"
+   }
+  }
  }
 ]
