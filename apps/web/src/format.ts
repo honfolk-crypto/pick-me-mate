@@ -85,11 +85,11 @@ export function priceText(p: PartDto): string {
 
 /**
  * Pgrid is a price-tracking site, not a store: it gives the lowest price across Australian stores without saying
- * which one. Its prices are shown as "Lowest AU price", never as a store to buy from.
+ * which one. Its prices are shown as "Pgrid lowest", never as a store to buy from.
  */
 export const isPgrid = (o: { retailer: string; retailerSlug?: string | null }) => (o.retailerSlug || o.retailer).toLowerCase() === 'pgrid';
-/** The name to show for where a price came from: the store, or "Lowest AU price" for Pgrid. */
-export const priceSource = (o: { retailer: string; retailerSlug?: string | null }) => (isPgrid(o) ? 'Lowest AU price' : o.retailer);
+/** The name to show for where a price came from: the store, or "Pgrid lowest" for Pgrid. */
+export const priceSource = (o: { retailer: string; retailerSlug?: string | null }) => (isPgrid(o) ? 'Pgrid lowest' : o.retailer);
 
 /** Where a part's shown price comes from: a store, Pgrid's lowest AU price, the sample price list, or nowhere. */
 export type Source = 'store' | 'pgrid' | 'sample' | 'none';

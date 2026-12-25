@@ -14,15 +14,16 @@ import { ThemeToggle } from './components/ThemeToggle';
 import { Menu } from './components/Menu';
 import { ProductsMenu } from './components/ProductsMenu';
 import { Toast } from './components/Toast';
-import { SectionNav, type NavItem } from './components/SectionNav';
-import { buildTotal } from './lib/total';
+import { PanelTabs, type PanelTab, type TabId } from './components/PanelTabs';
+import { Money } from './components/Money';
+import { buildTotal, totalCaveat, totalNote } from './lib/total';
 import { useFanCatalog } from './lib/fanCatalog';
-import { PartsTable } from './components/PartsTable';
+import { PartsList } from './components/PartsList';
 import { PartDetails } from './components/PartDetails';
 import { Picker } from './components/Picker';
 import { PriceKey } from './components/PriceCompare';
 import { PowerUse } from './components/PowerUse';
-import { Preview } from './components/Preview';
+import { CoolingNotes, Preview } from './components/Preview';
 import { getCategory, refreshCatalog } from './lib/catalog';
 import { loadBuildParts } from './lib/loadBuild';
 import { draftFor, keepDraft, readStored } from './lib/draft';
@@ -60,7 +61,9 @@ export function Builder() {
   const [message, setMessage] = useState<{ text: string; bad?: boolean; action?: { label: string; run: () => void } } | null>(null);
   const [loading, setLoading] = useState(false);
   const justSaved = useRef<string | null>(null);
-  const sideRef = useStickySide();
+  /** Which tab of the panel beside the 3D view is open. */
+  const [tab, setTab] = useState<TabId>('parts');
+  const panelRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useSearchParams();
 
   useEffect(() => { api.me().then((r) => { setUser(r.user); setEmailEnabled(!!r.emailEnabled); }, () => {}); }, []);
@@ -176,6 +179,7 @@ export function Builder() {
       }),
     );
     dispatch({ type: 'load', parts, radPos: null });
+    setTab('parts');
     setSaved(null);
     setSavedBuild(null);
     setName(preset.name);
@@ -252,6 +256,7 @@ export function Builder() {
   const newBuild = () => {
     const was = { state, name, saved, savedBuild, slug };
     dispatch({ type: 'clear' });
+    setTab('parts');
     setSaved(null);
     setSavedBuild(null);
     setName('My build');
@@ -277,13 +282,24 @@ export function Builder() {
 
   const fanCat = useFanCatalog();
   const total = useMemo(() => buildTotal(state, fanCat), [state, fanCat]);
-  const navItems: NavItem[] = [
+  const fitTone = problems.length ? 'bad' : warnings.length ? 'warn' : 'ok';
+  const tabs: PanelTab[] = [
     { id: 'parts', label: 'Parts', badge: partCount ? `${partCount}/${CATEGORIES.length}` : undefined },
-    { id: 'preview', label: 'Preview' },
-    { id: 'fan-editor', label: 'Fans', badge: state.parts.case ? String(fanCount(state.fans)) : undefined },
-    { id: 'checks', label: 'Checks', badge: partCount < 2 ? undefined : problems.length ? String(problems.length) : '✓', tone: problems.length ? 'bad' : 'ok' },
+    { id: 'fans', label: 'Fans', badge: state.parts.case ? String(fanCount(state.fans)) : undefined },
+    { id: 'fit', label: 'Fit', badge: partCount < 2 ? undefined : problems.length ? String(problems.length) : warnings.length ? String(warnings.length) : '✓', tone: fitTone },
     { id: 'power', label: 'Power', badge: watts ? `${watts} W` : undefined },
   ];
+  /** Nothing picked yet: the welcome card takes the 3D view's place. */
+  const welcome = partCount === 0 && !loading && !slug;
+
+  /** Open a tab from its top. On phones the panel scrolls with the page, under the 3D view. */
+  const openTab = (id: TabId) => {
+    setTab(id);
+    panelRef.current?.scrollTo({ top: 0 });
+    // The welcome card is taller than a phone, so go past it to the tab just opened.
+    if (welcome && window.matchMedia('(max-width:900px)').matches) panelRef.current?.scrollIntoView();
+    else window.scrollTo({ top: 0 });
+  };
 
   /** Put a part in the build, saying so when the case and board sizes don't go together. */
   const setPart = (cat: Category, p: PartDto) => {
@@ -314,12 +330,12 @@ export function Builder() {
 
   return (
     <>
-      <header className="top">
-        <a className="brand" href="/" onClick={(e) => { e.preventDefault(); navigate('/'); }}>
+      <header className="top builder-top">
+        <a className="brand" href="/" aria-label="Pick Me Mate" onClick={(e) => { e.preventDefault(); navigate('/'); }}>
           <span className="logo" aria-hidden="true">
             <svg viewBox="0 0 32 32"><path className="bubble" d="M9 3h14a7 7 0 0 1 7 7v8a7 7 0 0 1-7 7H14.5l-6 5.2a.8.8 0 0 1-1.3-.7l.6-4.6A7 7 0 0 1 2 18v-8a7 7 0 0 1 7-7z" /><path className="tick" d="M9.5 14.5l4.3 4.3 8.7-9" /></svg>
           </span>
-          <span><h1>pick me mate</h1><small>See your dream PC before you buy a thing</small></span>
+          <span className="hide-sm"><h1>pick me mate</h1><small>See your dream PC before you buy a thing</small></span>
         </a>
         <nav className="sitenav hide-sm" aria-label="Site">
           <NavLink to="/" className={() => 'navlink active'} aria-current="page">Builder</NavLink>
@@ -327,36 +343,32 @@ export function Builder() {
           <NavLink to="/builds" end className="navlink">Gallery</NavLink>
           <NavLink to="/price-history" end className="navlink">Price history</NavLink>
         </nav>
+        <input className="name show-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
         <div className="actions">
-          <input className="name hide-md" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
-          <button className="build-btn" onClick={() => navigate('/summary')} disabled={partCount === 0} title="See a summary of the whole build: parts, total price, fit checks and power"><span>Build</span><Icon d="M5 12h14M13 6l6 6-6 6" /></button>
-          <button className="pri" onClick={() => save()}><span>{saved?.owned ? 'Update' : 'Save'}<span className="hide-md"> build</span></span></button>
-          <Menu label="Build options" className="hide-md">
-<button onClick={() => shareToGallery()} disabled={partCount === 0} title="List this build in the gallery with its own page"><Icon d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" />{savedBuild?.share.public ? 'Gallery listing' : 'Share in the gallery'}</button>
-            {saved && <button onClick={copyLink}><Icon d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />Copy link</button>}
-            <button onClick={copyText} disabled={partCount === 0} title="Copy the parts list as a Markdown table"><Icon d="M9 9h10v12H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />Copy parts list</button>
-            <GuideSelect onPick={loadPreset} />
-            <hr />
-            <button onClick={newBuild} disabled={loading || !canStartNew}><Icon d="M12 5v14M5 12h14" />New build</button>
-          </Menu>
           {user ? (
-            <Menu label="Account" className="hide-md" icon={<Icon d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />}>
+            <Menu label="Account" className="hide-sm" icon={<Icon d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />}>
               <div className="menu-note">Signed in as<br /><b>{user.username ?? user.email}</b></div>
               <button onClick={() => setDialog({ kind: 'builds' })}><Icon d="M4 4h16v16H4zM4 9h16M9 4v16" />My builds</button>
               <Link className="btn menu-link" to="/account"><Icon d={GEAR_ICON} />Account settings</Link>
               <button onClick={logout}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log out</button>
             </Menu>
           ) : (
-            <Link className="btn hide-md" to="/login">Log in</Link>
+            <Link className="btn hide-sm" to="/login">Log in</Link>
           )}
-          <ThemeToggle className="hide-xs" />
-          <Menu label="Menu" className="show-md" icon={<Icon d="M4 6h16M4 12h16M4 18h16" />}>
-            <label htmlFor="bn-sm" className="menu-label">Build name</label>
-            <input id="bn-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} onClick={(e) => e.stopPropagation()} />
-<button onClick={() => shareToGallery()} disabled={partCount === 0} title="List this build in the gallery with its own page"><Icon d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" />{savedBuild?.share.public ? 'Gallery listing' : 'Share in the gallery'}</button>
+          <ThemeToggle className="hide-sm" />
+          <button className="pri show-sm" onClick={() => save()}>{saved?.owned ? 'Update' : 'Save'}</button>
+          <Menu label="Menu" className="show-sm" icon={<Icon d="M4 6h16M4 12h16M4 18h16" />}>
+            <Link className="btn menu-link" to="/products"><Icon d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />Products</Link>
+            <Link className="btn menu-link" to="/builds"><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />Build gallery</Link>
+            <Link className="btn menu-link" to="/price-history"><Icon d="M3 3v18h18M7 15l4-4 3 3 6-7" />Price history</Link>
+            <hr />
+            <button onClick={() => navigate('/summary')} disabled={partCount === 0} title="Parts, total price, fit checks and power on one page"><Icon d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01" />Full summary</button>
+            <button onClick={() => shareToGallery()} disabled={partCount === 0} title="List this build in the gallery with its own page"><Icon d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" />{savedBuild?.share.public ? 'Gallery listing' : 'Share in the gallery'}</button>
             {saved && <button onClick={copyLink}><Icon d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />Copy link</button>}
-            <button onClick={copyText} disabled={partCount === 0}><Icon d="M9 9h10v12H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />Copy parts list</button>
+            <button onClick={copyText} disabled={partCount === 0} title="Copy the parts list as a Markdown table"><Icon d="M9 9h10v12H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />Copy parts list</button>
             <GuideSelect onPick={loadPreset} />
+            <hr />
+            <button onClick={newBuild} disabled={loading || !canStartNew}><Icon d="M12 5v14M5 12h14" />New build</button>
             <hr />
             {user ? (
               <>
@@ -371,23 +383,87 @@ export function Builder() {
                 <Link className="btn menu-link" to="/register"><Icon d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />Register</Link>
               </>
             )}
-            <Link className="btn menu-link show-sm" to="/products"><Icon d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />Products</Link>
-            <Link className="btn menu-link show-sm" to="/builds"><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />Build gallery</Link>
-            <Link className="btn menu-link show-sm" to="/price-history"><Icon d="M3 3v18h18M7 15l4-4 3 3 6-7" />Price history</Link>
-            <ThemeToggle className="show-xs" inline />
-            <hr />
-            <button onClick={newBuild} disabled={loading || !canStartNew}><Icon d="M12 5v14M5 12h14" />New build</button>
+            <ThemeToggle className="" inline />
           </Menu>
         </div>
       </header>
-      <SectionNav items={navItems} total={partCount ? total : null} />
       <VerifyEmailNotice user={user} emailEnabled={emailEnabled} />
       {(message || loading) && (
         <Toast key={loading ? 'loading' : message!.text} text={loading ? 'Loading build…' : message!.text} bad={!loading && message?.bad} busy={loading} action={loading ? undefined : message?.action} onClose={dismiss} />
       )}
-      <main>
-        <div className="col">
-          {partCount === 0 && !loading && !slug && (
+      <main className={welcome ? 'bench welcome' : 'bench'}>
+        <div className="buildbar">
+          <input className="name hide-sm" aria-label="Build name" title="Rename this build" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
+          {partCount >= 2 && (
+            <button className={`pill ${problems.length ? 'bad' : 'ok'}`} onClick={() => openTab('fit')}>
+              {problems.length ? `✕ ${problems.length} problem${problems.length > 1 ? 's' : ''}` : <>✓ <span className="hide-sm">Everything fits</span><span className="show-sm">Fits</span></>}
+            </button>
+          )}
+          {partCount >= 2 && warnings.length > 0 && <button className="pill warn" onClick={() => openTab('fit')}>! {warnings.length} to check</button>}
+          <span className="bar-space" />
+          {total.cents > 0 && (
+            <div className="bar-total" title={totalNote(total)}>
+              <span><span className="hint hide-sm">Total</span> <b><Money cents={total.cents} /></b></span>
+              <small>{totalCaveat(total.sources)}</small>
+            </div>
+          )}
+          <Menu label="More" className="hide-sm">
+            <button onClick={() => navigate('/summary')} disabled={partCount === 0} title="Parts, total price, fit checks and power on one page"><Icon d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01" />Full summary</button>
+            <button onClick={() => shareToGallery()} disabled={partCount === 0} title="List this build in the gallery with its own page"><Icon d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" />{savedBuild?.share.public ? 'Gallery listing' : 'Share in the gallery'}</button>
+            {saved && <button onClick={copyLink}><Icon d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />Copy link</button>}
+            <button onClick={copyText} disabled={partCount === 0} title="Copy the parts list as a Markdown table"><Icon d="M9 9h10v12H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />Copy parts list</button>
+            <GuideSelect onPick={loadPreset} />
+            <hr />
+            <button onClick={newBuild} disabled={loading || !canStartNew}><Icon d="M12 5v14M5 12h14" />New build</button>
+          </Menu>
+          <button className="pri hide-sm" onClick={() => save()}>{saved?.owned ? 'Update' : 'Save'}</button>
+        </div>
+        <div className="panel">
+          <PanelTabs tabs={tabs} active={tab} onOpen={openTab} />
+          <div className="panel-body" ref={panelRef} role="tabpanel" id="panel-body" aria-labelledby={`tab-${tab}`}>
+            <div hidden={tab !== 'parts'}>
+              <PartsList
+              state={state}
+              problems={problems}
+              onChoose={(cat) => setDialog({ kind: 'pick', cat })}
+              onRemove={(cat) => dispatch({ type: 'setPart', cat, part: null })}
+              onAddDrive={() => setDialog({ kind: 'pick', cat: 'stor', extraDrive: true })}
+              onRemoveDrive={(index) => dispatch({ type: 'removeDrive', index })}
+              onRadPos={(id) => dispatch({ type: 'setRadPos', id })}
+              onRadTubes={(end) => dispatch({ type: 'setRadTubes', end })}
+              onGpuMount={(mount) => dispatch({ type: 'setGpuMount', mount })}
+              onGpuKit={(kit) => dispatch({ type: 'setGpuKit', kit })}
+              onEditFans={() => openTab('fans')}
+              onDetails={openDetails}
+            />
+              <div className="panel-pad">
+                {total.cents > 0 && <p className="hint">{totalNote(total)}</p>}
+    <PriceKey parts={[...CATEGORIES.map(({ key }) => state.parts[key]).filter((x): x is PartDto => !!x), ...state.extra]} />
+                {partCount > 0 && <button className="wide" onClick={() => navigate('/summary')}>See the full summary<Icon d="M5 12h14M13 6l6 6-6 6" /></button>}
+              </div>
+            </div>
+            <div hidden={tab !== 'fans'} className="panel-pad">
+              {!state.parts.case && (
+                <div className="panel-empty">
+                  <p className="hint">Choose a case to see its fan positions.</p>
+                  <button className="pri" onClick={() => setDialog({ kind: 'pick', cat: 'case' })}>Choose a case</button>
+                </div>
+              )}
+              <FanEditor
+                state={state}
+                onFans={(fans) => dispatch({ type: 'setFans', fans })}
+                onSelect={(id) => dispatch({ type: 'select', id })}
+                onPreset={(preset) => dispatch({ type: 'preset', preset })}
+                onSpin={() => dispatch({ type: 'spin' })}
+              />
+              <CoolingNotes state={state} onLcd={(lcd) => dispatch({ type: 'setLcd', lcd })} />
+            </div>
+            <div hidden={tab !== 'fit'}><Compat problems={problems} warnings={warnings} notes={notes} partCount={partCount} watts={watts} psuWatts={resolved.psu?.specs.w ?? null} chosen={state.parts} onChoose={(cat) => setDialog({ kind: 'pick', cat })} /></div>
+            <div hidden={tab !== 'power'}><PowerUse power={power} psuWatts={resolved.psu?.specs.w ?? null} /></div>
+          </div>
+        </div>
+        <div className="stage-area">
+          {welcome ? (
             <section className="card hero">
               <p className="hero-tag">FREE PC VISUALISER · MADE IN AUSTRALIA</p>
               <h2 className="hero-title">See your <span className="glow">dream PC</span> before you buy a thing.</h2>
@@ -404,61 +480,21 @@ export function Builder() {
                 <li className="buy"><b>Ready to buy?</b>Only if you want to: we'll show where Aussie stores have each part.</li>
               </ol>
             </section>
-          )}
-          <section className="card" id="parts">
-            <div className="build-head">
-              <h2>Your build</h2>
-              <button className="new-build" onClick={newBuild} disabled={loading || !canStartNew} title="Start again with an empty build"><Icon d="M12 5v14M5 12h14" />New build</button>
-            </div>
-            <PartsTable
+          ) : (
+            <Preview
+              fill
               state={state}
-              problems={problems}
-              onChoose={(cat) => setDialog({ kind: 'pick', cat })}
-              onRemove={(cat) => dispatch({ type: 'setPart', cat, part: null })}
-              onAddDrive={() => setDialog({ kind: 'pick', cat: 'stor', extraDrive: true })}
-              onRemoveDrive={(index) => dispatch({ type: 'removeDrive', index })}
-              onRadPos={(id) => dispatch({ type: 'setRadPos', id })}
-              onRadTubes={(end) => dispatch({ type: 'setRadTubes', end })}
-              onGpuMount={(mount) => dispatch({ type: 'setGpuMount', mount })}
-              onGpuKit={(kit) => dispatch({ type: 'setGpuKit', kit })}
-              onEditFans={() => document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-              onDetails={openDetails}
+              onSelect={(id) => {
+                dispatch({ type: 'select', id });
+                openTab('fans');
+              }}
+              onLcd={(lcd) => dispatch({ type: 'setLcd', lcd })}
+              onChooseCase={() => setDialog({ kind: 'pick', cat: 'case' })}
             />
-            <PriceKey parts={[...CATEGORIES.map(({ key }) => state.parts[key]).filter((x): x is PartDto => !!x), ...state.extra]} />
-            {partCount > 0 && (
-              <div className="build-next">
-                <span className="hint">Done picking? See everything about this build on one page.</span>
-                <button className="pri" onClick={() => navigate('/summary')}>Build<Icon d="M5 12h14M13 6l6 6-6 6" /></button>
-              </div>
-            )}
-          </section>
-          <section id="checks"><Compat problems={problems} warnings={warnings} notes={notes} partCount={partCount} watts={watts} psuWatts={resolved.psu?.specs.w ?? null} chosen={state.parts} onChoose={(cat) => setDialog({ kind: 'pick', cat })} /></section>
-          <section id="power"><PowerUse power={power} psuWatts={resolved.psu?.specs.w ?? null} /></section>
-        </div>
-        <div className="col side" id="preview" ref={sideRef}>
-          <Preview
-            state={state}
-            problems={problems}
-            onSelect={(id) => {
-              dispatch({ type: 'select', id });
-              // The fan editor sits right under the view; bring it into view if it is off screen.
-              document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }}
-            onLcd={(lcd) => dispatch({ type: 'setLcd', lcd })}
-            onChooseCase={() => setDialog({ kind: 'pick', cat: 'case' })}
-            fanEditor={
-              <FanEditor
-                state={state}
-                onFans={(fans) => dispatch({ type: 'setFans', fans })}
-                onSelect={(id) => dispatch({ type: 'select', id })}
-                onPreset={(preset) => dispatch({ type: 'preset', preset })}
-                onSpin={() => dispatch({ type: 'spin' })}
-              />
-            }
-          />
+          )}
         </div>
       </main>
-      <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures come from the makers, via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> or the makers' own product pages, and belong to them.{AMAZON_AU_TAG && ` ${AMAZON_DISCLOSURE}`}</p><nav className="legal-links" aria-label="Site rules"><Link to="/terms">Terms of Service</Link><Link to="/conduct">Code of Conduct</Link><Link to="/privacy">Privacy Policy</Link></nav></footer>
+      <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. The 3D view and 2D plan are drawn to scale from published sizes, not product photos; sizes makers don't publish (such as card height) use typical ones. Product pictures come from the makers, via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> or the makers' own product pages, and belong to them.{AMAZON_AU_TAG && ` ${AMAZON_DISCLOSURE}`}</p><nav className="legal-links" aria-label="Site rules"><Link to="/terms">Terms of Service</Link><Link to="/conduct">Code of Conduct</Link><Link to="/privacy">Privacy Policy</Link></nav></footer>
       {dialog?.kind === 'pick' && (
         <Picker
           cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} gpuMount={state.gpuMount} gpuKit={state.gpuKit} onPick={pick} onClose={() => setDialog(null)} onDetails={openDetails}
@@ -522,28 +558,4 @@ function GuideSelect({ onPick }: { onPick: (p: PresetBuild) => void }) {
       </select>
     </>
   );
-}
-
-/**
- * Keeps the preview column in view while the page scrolls. When the column (preview plus fan editor) is taller than
- * the window, it scrolls with the page until its bottom shows, then sticks there, so nothing in it is out of reach.
- */
-function useStickySide() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === 'undefined') return;
-    const fit = () => {
-      const css = getComputedStyle(document.documentElement);
-      const head = (parseFloat(css.getPropertyValue('--header-h')) || 0) + (parseFloat(css.getPropertyValue('--subnav-h')) || 0) + 16;
-      const room = window.innerHeight - el.offsetHeight - 16;
-      el.style.top = `${Math.min(head, room)}px`;
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    window.addEventListener('resize', fit);
-    return () => { ro.disconnect(); window.removeEventListener('resize', fit); };
-  }, []);
-  return ref;
 }

@@ -188,7 +188,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                     <tbody>
                       {offers.map((o) => (
                         <tr key={o.retailerSlug ?? o.retailer}>
-                          <td>{isPgrid(o) ? <>Lowest AU price <span className="hint small">(from {https(o.url) ? <a href={o.url!} target="_blank" rel="noopener noreferrer">Pgrid</a> : 'Pgrid'}, not a store)</span></> : https(o.url) ? <a href={o.url!} target="_blank" rel="noopener noreferrer sponsored">{o.retailer}</a> : o.retailer}</td>
+                          <td>{isPgrid(o) ? <>Pgrid lowest <span className="hint small">({https(o.url) ? <a href={o.url!} target="_blank" rel="noopener noreferrer">Pgrid</a> : 'Pgrid'} is a price tracker, not a store)</span></> : https(o.url) ? <a href={o.url!} target="_blank" rel="noopener noreferrer sponsored">{o.retailer}</a> : o.retailer}</td>
                           <td className="pr">{o === lowest ? <b style={{ color: 'var(--ok)' }}>{formatPrice(o.priceCents)} · lowest</b> : formatPrice(o.priceCents)}</td>
                           <td>{o.stock === 'out' ? 'Out of stock' : o.stock === 'in' ? 'In stock' : 'Not stated'}</td>
                           <td>{o.shippingCents != null ? formatPrice(o.shippingCents) : 'not stated'}</td>

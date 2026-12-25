@@ -26,6 +26,8 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Fans and radiator mounts | `packages/shared/src/fans.ts`, `radiator.test.ts` |
 | Catalogue tests (duplicates, sizes) | `packages/shared/src/catalog.test.ts` |
 | Main builder page | `apps/web/src/Builder.tsx`, state in `apps/web/src/store.ts` |
+| Builder layout (3D view always on screen; Parts, Fans, Fit and Power tabs in a panel beside it, or along the bottom on phones) | `apps/web/src/Builder.tsx`, `components/PanelTabs.tsx`, `components/PartsList.tsx` (one row per part, opens on tap), `components/Preview.tsx` with `fill`; "Layout" part of `styles.css` |
+| What each colour means | tokens at the top of `apps/web/src/styles.css`: orange only for things you can press, green fits or store price, blue Pgrid price, dashed grey sample price, amber needs a look, solid red doesn't fit |
 | Flat plan drawing | `apps/web/src/lib/renderSvg.ts`, `components/Preview.tsx` |
 | 3D view | `apps/web/src/lib/scene3d.ts` (scene), `components/Viewer3D.tsx`, `lib/fanModel.ts`, `lib/gpuPlace.ts` |
 | One part on its own in 3D (part pages) | `apps/web/src/components/PartViewer3D.tsx` (view), `lib/partModel.ts` (fits the part to an invisible bench in `scene3d.ts` and keeps only the part, so both views always match), `lib/looseParts.ts` (bare CPUs and drives), `lib/stage3d.ts` (renderer and lights shared with the build view); test `partModel.test.ts` |

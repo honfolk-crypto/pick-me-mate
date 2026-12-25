@@ -51,10 +51,10 @@ export function totalSourceShort(s: Record<PricedSource, number>): string {
   return used.map((k) => `${s[k]} ${SHORT[k]}`).join(' · ');
 }
 
-/** The shortest label, for narrow screens: "sample prices" or "mixed prices". */
-export function totalSourceTiny(s: Record<PricedSource, number>): string {
-  const used = (Object.keys(SHORT) as PricedSource[]).filter((k) => s[k] > 0);
-  return !used.length ? '' : used.length === 1 ? ONLY[used[0]!] : 'mixed prices';
+/** What to know about a total at a glance: how many of its prices are only samples, else where they are from. */
+export function totalCaveat(s: Record<PricedSource, number>): string {
+  if (!s.sample || (!s.store && !s.pgrid)) return totalSourceShort(s);
+  return `includes ${s.sample} sample price${s.sample > 1 ? 's' : ''}`;
 }
 
 /** One sentence saying what a total adds up, for under the total on the builder, summary and build pages. */
