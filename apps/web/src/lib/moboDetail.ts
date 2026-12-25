@@ -74,7 +74,7 @@ export function fins(p: Pt[], h: number, plate: number): Geo[] | null {
 
 // ----- plugs and headers -----
 
-export type PlugKind = 'power' | 'sata' | 'sataUp' | 'shroud' | 'pins' | null;
+export type PlugKind = 'power' | 'sata' | 'sataUp' | 'shroud' | 'usbC' | 'pins' | null;
 /** What a box in the layout is, told by the size and height the importer gives each kind (tools/boards/layouts.py). */
 export function plugKind([, , a, b, z]: Plug): PlugKind {
   const [s, l] = [Math.min(a, b), Math.max(a, b)];
@@ -82,6 +82,7 @@ export function plugKind([, , a, b, z]: Plug): PlugKind {
   if ((z === 14 && l > 13) || (z === 7 && b === 16 && a < 6.1)) return 'sata';
   if (z === 9 && s >= 5.5 && s <= 8.3 && l > 15 && l < 17.5) return 'sataUp';
   if ((z === 9 && s >= 4.5 && l > 18) || (z === 8 && s >= 6.5 && l > 12)) return 'shroud';
+  if (z === 6.5 && s >= 4.5 && l > 11) return 'usbC';
   if (z === 7 && s >= 1.8 && s <= 8 && l >= 4.5) return 'pins';
   return null;
 }
@@ -140,6 +141,21 @@ export function shroud(o: Plug): Bit[] {
     [`${o[5]}${PLASTIC}` as Bit[0], upright(box4(o), 0, z, [box4(o, 1.1)])],
     [HOLLOW, slab(o[0] + 1, o[0] + o[2] - 1, o[1] + 1, o[1] + o[3] - 1, 0, 1.6)],
     ...pinsOf(o).map(([u, v]): Bit => [GOLD, slab(u - 0.3, u + 0.3, v - 0.3, v + 0.3, 1.6, z - 2)]),
+  ];
+}
+
+/** A front USB-C header: a steel shell with a tongue standing in it. The box in the layout has the board's print round it. */
+export function usbC([x, y, a, b, z]: Plug): Bit[] {
+  const flat = a >= b;
+  const [cx, cy] = [x + a / 2, y + b / 2];
+  const around = (l: number, t: number): Pt[] => {
+    const [u, v] = flat ? [l / 2, t / 2] : [t / 2, l / 2];
+    return [[cx - u, cy - v], [cx + u, cy - v], [cx + u, cy + v], [cx - u, cy + v]];
+  };
+  return [
+    [STEEL, upright(around(11.4, 4.8), 0, z, [around(10.4, 3.8)])],
+    [HOLLOW, upright(around(10.6, 4), 0, 1.4)],
+    [`#1b1b1e${PLASTIC}`, upright(around(8.4, 1), 1.4, z - 0.8)],
   ];
 }
 

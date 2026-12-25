@@ -28,7 +28,7 @@ PHOTOS = os.path.join(ROOT, 'apps/web/public/boards')
 SIZE = {'EATX': (277, 305), 'ATX': (244, 305), 'mATX': (244, 244), 'ITX': (170, 170)}
 KIND = {'io': 'io', 'vrmTop': 'vrm', 'vrmSide': 'vrm', 'm2': 'm2', 'chipset': 'chipset', 'plate': 'plate'}
 # Heights off the board (mm) of plugs and headers, by what the research calls them; 7 for anything else.
-HEADER_Z = [('usb3', 9), ('usbc', 7), ('pcie-8pin', 12.6), ('qcode', 3), ('debug', 1), ('button', 5), ('chip', 1.5)]
+HEADER_Z = [('usb3', 9), ('usbc', 6.5), ('hdmi', 5.5), ('pcie-8pin', 12.6), ('qcode', 3), ('debug', 1), ('button', 5), ('chip', 1.5)]
 
 # Nothing stands taller than the opening for the rear I/O.
 TOP = 43.8

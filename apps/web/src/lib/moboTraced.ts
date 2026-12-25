@@ -10,7 +10,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-import { fins, headerPins, HOLLOW, plugKind, PORT_OUT, powerPlug, rearPorts, sataBlock, sataUp, shroud, slab, STEEL, underside, upright, type Bit } from './moboDetail';
+import { fins, headerPins, HOLLOW, plugKind, PORT_OUT, powerPlug, rearPorts, sataBlock, sataUp, shroud, usbC, slab, STEEL, underside, upright, type Bit } from './moboDetail';
 import { REAR_VIEW, type MoboLayout, type Pt } from './moboLayout';
 import { lightMask, quiet, shinesUnder, SPREAD } from './moboLight';
 import type { MoboRegistry } from './moboStyles';
@@ -499,6 +499,7 @@ function shape(c: TracedInput): Shapes {
       if (c.photo) put('photo', wear(new THREE.PlaneGeometry(x1 - x0, y1 - y0).translate((x0 + x1) / 2, -(y0 + y1) / 2, z + 0.05)));
     } else if (kind === 'sataUp') putTall(sataUp(o), z, at);
     else if (kind === 'shroud') putTall(shroud(o), z, at);
+    else if (kind === 'usbC') putTall(usbC(o), z, at);
     else if (kind === 'pins') {
       box(x0, x1, y0, y1, 0, 2.4, col);
       for (const [m, g] of headerPins(o)) put(m, g);
