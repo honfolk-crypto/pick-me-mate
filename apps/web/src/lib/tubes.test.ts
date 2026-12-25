@@ -102,10 +102,11 @@ describe('3D view: AIO tubes', () => {
     expect(bad).toEqual([]);
   }, 120_000);
 
-  it('leave an upright radiator at its top and go in at the top of the pump by default', () => {
-    for (const [caseSlug, id] of [['case-lian-li-o11-dynamic-evo', 'side'], ['case-nzxt-h9-flow-2025', 'side'], ['case-corsair-4000d-airflow', 'front']])
+  // With every top fan in place the H9's tubes have no room over the pump, so there they go in at its side.
+  it('leave an upright radiator at its top and go in at the top of the pump by default, never from underneath', () => {
+    for (const [caseSlug, id, into] of [['case-lian-li-o11-dynamic-evo', 'side', -0.99], ['case-nzxt-h9-flow-2025', 'side', 0.01], ['case-corsair-4000d-airflow', 'front', -0.99]] as const)
       for (const cool of AIOS.map(by)) {
-        const c = by(caseSlug!) as Part<CaseSpecs>;
+        const c = by(caseSlug) as Part<CaseSpecs>;
         const z = c.specs.zones.find((q) => q.id === id)!;
         if (!z.rad.includes(cool.specs.r)) continue;
         expect(tubeEnds(z)[0], caseSlug).toBe('top');
@@ -115,7 +116,7 @@ describe('3D view: AIO tubes', () => {
         for (const t of tubes) {
           const path = (t.geometry as THREE.TubeGeometry).parameters.path;
           expect(path.getPoint(0).y, `${caseSlug} ${cool.slug}: tank end above the pump`).toBeGreaterThan(path.getPoint(1).y);
-          expect(path.getTangent(1).y, `${caseSlug} ${cool.slug}: into the pump from above`).toBeLessThan(-0.99);
+          expect(path.getTangent(1).y, `${caseSlug} ${cool.slug}: into the pump from above`).toBeLessThan(into);
         }
       }
   });
