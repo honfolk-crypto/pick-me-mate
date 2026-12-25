@@ -32,9 +32,9 @@ const screenless = aios.filter((p) => !p.specs.lcd);
 /** Heads with no lights on the real ones. */
 const UNLIT: MeasuredPumpId[] = ['nautilus', 'pure-loop-3', 'liquid-freezer-iii', 'liquid-freezer-iii-pro', 'kraken-core-plain', 'asus-proart', 'noctua-lc1'];
 /** Screw tabs and clamp plates that stick out past the head's catalogue size, along y (mm in all). */
-const TABS: Partial<Record<MeasuredPumpId, number>> = { 'silent-loop-3': 11, 'aqua-elite-v3': 33, 'asus-proart': 20 };
-/** The Aqua Elite's metal foot plate and the ProArt LC's bracket are wider than the body (mm in all). */
-const PLATE: Partial<Record<MeasuredPumpId, number>> = { 'aqua-elite-v3': 4, 'asus-proart': 13 };
+const TABS: Partial<Record<MeasuredPumpId, number>> = { 'silent-loop-3': 11, 'aqua-elite-v3': 33, 'asus-proart': 20, 'frozen-prism': 29 };
+/** The Aqua Elite's and Frozen Prism's metal foot plates and the ProArt LC's bracket are wider than the body (mm in all). */
+const PLATE: Partial<Record<MeasuredPumpId, number>> = { 'aqua-elite-v3': 4, 'asus-proart': 13, 'frozen-prism': 2.4 };
 /** Coolers whose own fans aren't drawn yet (docs/AIO_LOOKS.md), so the general fan stands in. */
 const GENERAL_FANS = ['cool-tryx-panorama-se-360'];
 

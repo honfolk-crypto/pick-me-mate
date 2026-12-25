@@ -1890,6 +1890,12 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     print: (w) => (w ? thermalrightBlocks(15, '#cfd3d8') : both(dot(15, '#212225'), thinRing(15.5, 0.7, '#a9acb2'), thermalright(1, '#f2f3f5'))),
     body: c12cBody,
   },
+  'tl-c12c-x28-s': {
+    blades: C12C, hub: 21, cap: 20.2, open: 56.5, back: 20, struts: { n: 4, w: 5, a: 60, bend: 55 },
+    frame: ['#2b2b2e', '#e9ebee'], blade: ['#eceef0', '#eef0f2'], milky: 1, capCol: ['#eceef0', '#eef0f2'],
+    print: () => both(dot(15.5, '#141517'), thermalright(0.92, '#f2f3f5')),
+    body: c12cBody,
+  },
   'tl-k12': {
     blades: K12, hub: 22, cap: 20, open: 56, back: 21, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
     frame: ['#2b2c30', '#e6e8eb'], blade: ['#303136', '#e9ebee'], capCol: ['#26272b', '#e3e5e8'],
@@ -2349,7 +2355,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     if (rainbow) hueMaps.push(tex);
     for (const [z, opacity] of [[zf + 0.4, 0.62], [zr - 0.6, 0.35]] as const) {
       const m = reg.mat(new THREE.MeshBasicMaterial({ map: tex, color: rainbow ? '#ffffff' : glow, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
-      mesh(new THREE.RingGeometry(look === 'tl-c12c-s' || look === 'tl-c12b-s' || look === 'tl-e12b-s' ? 15.5 : look === 'tl-c12015-s' ? 17 : l.cap, tip, 64).translate(0, 0, z), m).renderOrder = 2;
+      mesh(new THREE.RingGeometry(look === 'tl-c12c-s' || look === 'tl-c12c-x28-s' || look === 'tl-c12b-s' || look === 'tl-e12b-s' ? 15.5 : look === 'tl-c12015-s' ? 17 : l.cap, tip, 64).translate(0, 0, z), m).renderOrder = 2;
     }
   }
   return { group, rotor, hueMaps, ownReverse: true };

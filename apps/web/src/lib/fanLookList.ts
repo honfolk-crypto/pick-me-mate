@@ -89,6 +89,7 @@ export type MeasuredLookId =
   // Fans that come on an air cooler (coolerMeasured.ts):
   | 'tl-c12w'
   | 'tl-c12c-x28'
+  | 'tl-c12c-x28-s'
   | 'tl-k12'
   | 'tl-k12-r9'
   | 'tl-h12-x28'
@@ -265,6 +266,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'tl-c12-pro': { sizes: [120], unlit: 1 },
   'tl-c12w': { sizes: [120], unlit: 1 },
   'tl-c12c-x28': { sizes: [120], depth: { 120: 28 }, unlit: 1 },
+  'tl-c12c-x28-s': { sizes: [120], depth: { 120: 28 } },
   'tl-k12': { sizes: [120] },
   'tl-k12-r9': { sizes: [120], depth: { 120: 28 } },
   'tl-h12-x28': { sizes: [120, 130], depth: { 120: 28, 130: 28 }, unlit: 1 },
@@ -566,6 +568,18 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-nzxt-kraken-elite-420-rgb': 'f360-core',
   'cool-thermalright-aqua-elite-240-v3': 'tl-c12b-s',
   'cool-thermalright-aqua-elite-360-v3': 'tl-c12b-s',
+  'cool-thermalright-frozen-prism-240-black-argb': 'tl-e12b-s',
+  'cool-thermalright-frozen-prism-240-white-argb': 'tl-e12b-s',
+  'cool-thermalright-frozen-horizon-240-argb-black-v2': 'tl-c12c-x28-s',
+  'cool-thermalright-frozen-horizon-240-argb-white-v2': 'tl-c12c-x28-s',
+  'cool-thermalright-frozen-magic-240-argb': 'tl-c12b-s',
+  'cool-thermalright-frozen-magic-240-white-argb': 'tl-c12b-s',
+  'cool-thermalright-frozen-prism-360-black-argb': 'tl-e12b-s',
+  'cool-thermalright-frozen-prism-360-white-argb': 'tl-e12b-s',
+  'cool-thermalright-frozen-horizon-360-argb-black-v2': 'tl-c12c-x28-s',
+  'cool-thermalright-frozen-horizon-360-argb-white-v2': 'tl-c12c-x28-s',
+  'cool-thermalright-frozen-magic-360-argb': 'tl-c12b-s',
+  'cool-thermalright-frozen-magic-360-white-argb': 'tl-c12b-s',
   'cool-thermalright-frozen-notte-240-black-argb': 'tl-e12b-s',
   'cool-thermalright-frozen-notte-360-black': 'tl-e12b-s',
 };

@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 
 import { RAD, band, block, hueStrip, plate, shapeOf, turned, type P } from './fanKit';
-import { arctic, beQuiet, coolerMaster, corsair, deepcool, iconMark, printTexture, thermalrightBlocks, TUF_SLABS, tufMark, word, type Draw } from './fanMarks';
+import { arctic, beQuiet, both, coolerMaster, corsair, deepcool, iconMark, printTexture, thermalrightBlocks, TUF_SLABS, tufMark, word, type Draw } from './fanMarks';
 import { merge } from './fanModel';
 import { ASUS, ROG } from './gpuBadges';
 import type { MeasuredPumpId } from './pumpLookList';
@@ -175,6 +175,23 @@ const tabs = (k: Head, m: Mat, screw: Mat, w: number, from: number, to: number, 
 };
 
 // ---------- the designs ----------
+
+/** Thermalright's logos lit in changing colours: a drawing recoloured from left to right. */
+const hued = (w: number, d: Draw): Draw => (g) => {
+  d(g);
+  const c = g.createLinearGradient(-w / 2, -w / 5, w / 2, w / 5);
+  for (const [at, ink] of [[0, '#ff3d8b'], [0.35, '#b23dff'], [0.65, '#4a5bff'], [1, '#25d0ff']] as const) c.addColorStop(at, ink);
+  g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = c;
+  g.fillRect(-w, -w, w * 2, w * 2);
+  g.globalCompositeOperation = 'source-over';
+};
+const shifted = (y: number, d: Draw): Draw => (g) => {
+  g.save();
+  g.translate(0, y);
+  d(g);
+  g.restore();
+};
 
 const BODY: Record<'black' | 'white', Paint> = { black: { color: '#151618', roughness: 0.52, metalness: 0.12 }, white: { color: '#dfe1e4', roughness: 0.5, metalness: 0.02 } };
 const CYAN = '#25e2dc';
@@ -1340,6 +1357,50 @@ const DESIGNS: Record<MeasuredPumpId, (k: Head) => void> = {
     for (const l of lines) k.light(face(band(l.map(([x, y]) => [x - 31, 31 - y] as P), 1), h - 1.9));
     k.print('thermalright 11', 12, 12, thermalrightBlocks(11, '#d9ecff'), 0, 0, h - 1.85, true);
     k.tube = { z: 24, face: [31, 31] };
+  },
+  'frozen-prism': (k) => {
+    const { h } = k;
+    const o = (i: number) => chamfered(61.7 - i, 61.7 - i, 10.4 - i * 0.29);
+    k.put('copper', ...solid([rrectPts(46, 46, 4), 0], [rrectPts(46, 46, 4), 1.6]));
+    k.put('silver', ...solid([rrectPts(64, 60, 5), 1.6], [rrectPts(64, 60, 5), 4]));
+    tabs(k, 'silver', 'silver', 18, 29, 45, 1.8);
+    k.put('body', loft(o(1.2), 4, o(1.2), h - 7), loft(o(1.2), h - 7, o(0), h - 6), loft(o(0), h - 6, o(0), h - 0.7), loft(o(0), h - 0.7, o(1.2), h), loft(o(1.2), h, o(4), h));
+    // A light channel sinks between the rim and a raised slab of glass.
+    k.light(loft(o(4), h, o(5), h - 1.2));
+    k.light(loft(o(5), h - 1.2, o(9.4), h - 1.2));
+    if (k.white) k.paint.gloss = { color: '#dfe5ec', roughness: 0.18 };
+    k.put('gloss', loft(o(9.4), h - 1.2, o(9.6), h - 0.4), loft(o(9.6), h - 0.4, o(11), h - 0.1), face(o(11), h - 0.1));
+    k.print('frozen prism', 44, 18, hued(44, both(shifted(-3.4, thermalrightBlocks(8.6, '#fff')), word('THERMALRIGHT', 41, 5.2, '#fff', '600', 0.9))), 0, 0, h - 0.04, true);
+    k.tube = { z: 20, face: [30.8, 30.8] };
+  },
+  'frozen-horizon': (k) => {
+    const { h } = k;
+    // A square with bulging sides.
+    const o = (i: number): P[] => circle(1, 72).map(([x, y]) => {
+      const q = (36.5 - i) / (Math.abs(x) ** 3.6 + Math.abs(y) ** 3.6) ** (1 / 3.6);
+      return [x * q, y * q];
+    });
+    k.put('foot', ...solid([o(9), 0], [o(3), 3.6]));
+    k.put('body', ...solid([o(2.4), 3.6], [o(0), 7], [o(0), h - 1.6]));
+    k.put('silver', loft(o(0), h - 1.6, o(0), h - 0.7), loft(o(0), h - 0.7, o(0.5), h - 0.2));
+    k.light(loft(o(0.5), h - 0.2, o(1.9), h));
+    // Black glass on the white one too.
+    k.paint.gloss = { color: '#060708', roughness: 0.12, metalness: 0.2 };
+    k.put('gloss', face(o(1.9), h));
+    k.print('frozen horizon', 20, 20, hued(20, thermalrightBlocks(18.6, '#fff')), 0, 0, h + 0.05, true);
+    k.tube = { z: 16, face: [36.5, 36.5] };
+  },
+  'frozen-magic': (k) => {
+    const { h } = k;
+    k.put('foot', turned([[24, 0], [30, 0.6], [34, 3.4]]));
+    k.put('body', turned([[34, 3.4], [36, 4.4], [36, h - 1.6]]));
+    for (let i = 0; i < 6; i++) k.put('black', new THREE.BoxGeometry(11, 1, 2.6).translate(0, 35.3, 5).rotateZ(((i + 0.5) / 6) * Math.PI * 2));
+    k.put('silver', turned([[36, h - 1.6], [36, h - 0.7], [35.5, h - 0.2]]));
+    k.light(turned([[35.5, h - 0.2], [34.4, h]]));
+    k.paint.gloss = k.white ? { color: '#c9ccd2', roughness: 0.12, metalness: 0.35 } : { color: '#232427', roughness: 0.14, metalness: 0.25 };
+    k.put('gloss', face(circle(34.4), h));
+    k.print('frozen magic', 22, 22, hued(22, thermalrightBlocks(20.6, '#fff')), 0, 0, h + 0.05, true);
+    k.tube = { z: 16, face: [36, 36] };
   },
   'frozen-notte': (k) => {
     const { h } = k;

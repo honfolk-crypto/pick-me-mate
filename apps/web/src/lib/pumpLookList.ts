@@ -193,6 +193,9 @@ export type MeasuredPumpId =
   | 'silent-loop-3'
   | 'aqua-elite-v3'
   | 'frozen-notte'
+  | 'frozen-prism'
+  | 'frozen-horizon'
+  | 'frozen-magic'
   | 'kraken-core'
   | 'kraken-core-plain'
   | 'glacier-one-m25'
@@ -260,6 +263,18 @@ export const MEASURED_PUMPS: Record<string, MeasuredPumpId> = {
   'cool-thermalright-aqua-elite-360-v3-white': 'aqua-elite-v3',
   'cool-thermalright-frozen-notte-240-black-argb': 'frozen-notte',
   'cool-thermalright-frozen-notte-360-black': 'frozen-notte',
+  'cool-thermalright-frozen-prism-240-black-argb': 'frozen-prism',
+  'cool-thermalright-frozen-prism-240-white-argb': 'frozen-prism',
+  'cool-thermalright-frozen-horizon-240-argb-black-v2': 'frozen-horizon',
+  'cool-thermalright-frozen-horizon-240-argb-white-v2': 'frozen-horizon',
+  'cool-thermalright-frozen-magic-240-argb': 'frozen-magic',
+  'cool-thermalright-frozen-magic-240-white-argb': 'frozen-magic',
+  'cool-thermalright-frozen-prism-360-black-argb': 'frozen-prism',
+  'cool-thermalright-frozen-prism-360-white-argb': 'frozen-prism',
+  'cool-thermalright-frozen-horizon-360-argb-black-v2': 'frozen-horizon',
+  'cool-thermalright-frozen-horizon-360-argb-white-v2': 'frozen-horizon',
+  'cool-thermalright-frozen-magic-360-argb': 'frozen-magic',
+  'cool-thermalright-frozen-magic-360-white-argb': 'frozen-magic',
   'cool-nzxt-kraken-core-240-rgb': 'kraken-core',
   'cool-nzxt-kraken-core-360-rgb': 'kraken-core',
   'cool-nzxt-kraken-core-360': 'kraken-core-plain',

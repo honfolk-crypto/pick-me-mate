@@ -32786,6 +32786,324 @@
  },
  {
   "category": "cool",
+  "slug": "cool-thermalright-frozen-prism-240-black-argb",
+  "name": "Frozen Prism 240 Black ARGB",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-prism-240-black-argb/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "rl": 276,
+   "pump": {
+    "sh": "square",
+    "w": 61.7,
+    "d": 61.7,
+    "h": 53
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-prism-240-white-argb",
+  "name": "Frozen Prism 240 White ARGB",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-prism-240-white-argb/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "rl": 276,
+   "pump": {
+    "sh": "square",
+    "w": 61.7,
+    "d": 61.7,
+    "h": 53
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-prism-360-black-argb",
+  "name": "Frozen Prism 360 Black ARGB",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-prism-360-black-argb/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "rl": 396,
+   "pump": {
+    "sh": "square",
+    "w": 61.7,
+    "d": 61.7,
+    "h": 53
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-prism-360-white-argb",
+  "name": "Frozen Prism 360 White ARGB",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-prism-360-white-argb/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "rl": 396,
+   "pump": {
+    "sh": "square",
+    "w": 61.7,
+    "d": 61.7,
+    "h": 53
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-horizon-240-argb-black-v2",
+  "name": "Frozen Horizon 240 Black ARGB V2",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-horizon-240-argb-black-v2/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "rl": 277,
+   "pump": {
+    "sh": "square",
+    "w": 73,
+    "d": 73,
+    "h": 53
+   },
+   "ft": 28
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-horizon-240-argb-white-v2",
+  "name": "Frozen Horizon 240 White ARGB V2",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-horizon-240-argb-white-v2/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "rl": 277,
+   "pump": {
+    "sh": "square",
+    "w": 73,
+    "d": 73,
+    "h": 53
+   },
+   "ft": 28
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-horizon-360-argb-black-v2",
+  "name": "Frozen Horizon 360 Black ARGB V2",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-horizon-360-argb-black-v2/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "rl": 397,
+   "pump": {
+    "sh": "square",
+    "w": 73,
+    "d": 73,
+    "h": 53
+   },
+   "ft": 28
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-horizon-360-argb-white-v2",
+  "name": "Frozen Horizon 360 White ARGB V2",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-horizon-360-argb-white-v2/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "rl": 397,
+   "pump": {
+    "sh": "square",
+    "w": 73,
+    "d": 73,
+    "h": 53
+   },
+   "ft": 28
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-magic-240-argb",
+  "name": "Frozen Magic 240 Black ARGB",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-magic-240-argb/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "rl": 277,
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 52.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-magic-240-white-argb",
+  "name": "Frozen Magic 240 White ARGB",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-magic-240-white-argb/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "rl": 277,
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 52.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-magic-360-argb",
+  "name": "Frozen Magic 360 Black ARGB",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-magic-360-argb/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "rl": 397,
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 52.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-magic-360-white-argb",
+  "name": "Frozen Magic 360 White ARGB",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-magic-360-white-argb/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "rl": 397,
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "h": 52.5
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-lian-li-galahad-ii-lcd-360",
   "name": "Galahad II LCD 360 Black",
   "brand": "Lian Li",
