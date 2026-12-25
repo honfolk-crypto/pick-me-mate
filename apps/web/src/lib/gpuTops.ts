@@ -113,6 +113,13 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
     frame: [0.3, 0.63, 0.1, 0.42],
     window: '#cfcbe0',
   },
+  'gb-low': {
+    ...plain(0.42),
+    pieces: [
+      { col: '#3a3c40', fin: 'gloss', p: [[0.05, 0.05], [0.42, 0.05], [0.4, 0.34], [0.08, 0.34]] },
+      { col: '#1b1c1f', fin: 'gloss', p: [[0.425, 0.05], [0.96, 0.05], [0.96, 0.34], [0.405, 0.34]] },
+    ],
+  },
   'gb-windforce': { ...plain(0.48), struts: [[0.34, 0.34, 14], [0.68, 0.68, 14]] },
   'gb-eagle': { ...plain(0.48), struts: [[0.34, 0.34, 14], [0.68, 0.68, 14]] },
   'gb-gaming': {

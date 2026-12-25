@@ -668,6 +668,27 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     },
   },
 
+  'gb-low': {
+    body: { col: '#232427' },
+    corners: chamfer(4),
+    lip: { col: '#1a1b1d' },
+    face(k) {
+      const T: Paint = { col: '#17181a' };
+      const { yb, yt, fy, r, len: L } = k;
+      const x0 = k.gaps[0]! / 2;
+      // Knurled plates in the bracket corner and in the hollows between the fans; smooth bands cross over them.
+      k.panel([[3, fy - r * 0.35], [3, yt - 14], [14, yt - 4], [x0 + r * 0.9, yt - 4], [x0 + r * 0.6, fy], [x0 - r * 0.8, fy - r * 0.5]], T, { down: 0.6 });
+      for (const m of k.gaps) for (const s of [1, -1]) k.panel([[m - 1, fy + s * 3], [m - s * 8, fy + s * (r + 1)], [m - s * 11, yb + (s > 0 ? yt - yb - 3 : 3)], [m + s * 3, yb + (s > 0 ? yt - yb - 3 : 3)], [m + 1, fy + s * 3]], T, { down: 0.6 });
+      for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) dash(k, 4.2 + j * 1.6 + (i % 2) * 0.8, fy - r * 0.25 + i * 2.6, 0.7, 0, '#2b2c30');
+      // Three little openings in the corner, and an oval at each of the others.
+      for (const p of [[[5, yt - 5], [12, yt - 5]], [[4.5, yt - 8], [4.5, yt - 14]], [[8, yt - 9], [11, yt - 9]]] as Pt[][]) k.line(p, 1.4, { col: '#070708' });
+      for (const [x, y, d] of [[6, yb + 6, 1], [L - 6, yb + 6, -1], [L - 6, yt - 6, 1]] as const) {
+        k.line([[x - 1.8 * d, y - 1.8], [x + 1.8 * d, y + 1.8]], 2.6, { col: '#111214' });
+        k.line([[x - 1.6 * d, y - 1.6], [x + 1.6 * d, y + 1.6]], 1.6, { col: '#2c2d31' });
+      }
+    },
+  },
+
   'gb-eagle': {
     body: { col: '#2e3035' },
     outline: (l, b, t) => {

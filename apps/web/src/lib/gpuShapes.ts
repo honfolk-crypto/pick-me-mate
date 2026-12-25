@@ -128,9 +128,25 @@ function toShape(r: Region, slots: Pt[][] = []): THREE.Shape {
   return s;
 }
 
+/** The narrowest strip between two round openings, or between one and the edge. */
+function thinnest({ outer, holes }: Region): number {
+  let least = Infinity;
+  for (const h of holes) {
+    for (const o of holes) if (o !== h) least = Math.min(least, Math.hypot(o.x - h.x, o.y - h.y) - o.r - h.r);
+    outer.forEach(([x0, y0], i) => {
+      const [x1, y1] = outer[(i + 1) % outer.length]!;
+      const [dx, dy] = [x1 - x0, y1 - y0];
+      const t = Math.min(1, Math.max(0, ((h.x - x0) * dx + (h.y - y0) * dy) / (dx * dx + dy * dy || 1)));
+      least = Math.min(least, Math.hypot(x0 + dx * t - h.x, y0 + dy * t - h.y) - h.r);
+    });
+  }
+  return Math.max(0, least);
+}
+
 /** A solid from z0 to z1 with softened edges. `slope` lifts or drops the face at a point, for slanted facets. */
 export function solid(r: Region, z0: number, z1: number, opt: { bevel?: number; round?: boolean; slope?: (x: number, y: number) => number; slots?: Pt[][] } = {}): THREE.BufferGeometry {
-  const b = Math.min(opt.bevel ?? 0.7, (z1 - z0) / 2 - 0.05);
+  // Softening eats into the strip between an opening and the edge from both sides; where they met, the face would close up.
+  const b = Math.min(opt.bevel ?? 0.7, (z1 - z0) / 2 - 0.05, thinnest(r) * 0.4);
   const g: THREE.BufferGeometry = new THREE.ExtrudeGeometry(toShape(r, opt.slots), {
     depth: z1 - z0 - 2 * b,
     bevelEnabled: b > 0.05,

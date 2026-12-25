@@ -33,7 +33,7 @@ function build(g: Part<GpuSpecs>) {
   s.group.updateMatrixWorld(true);
   let lit = 0;
   s.group.traverse((o) => (o as THREE.Mesh).isMesh && (o as THREE.Mesh).material === lightM && lit++);
-  return { group: s.group, spinners: s.rotors, tris: triangles(s.group), box: new THREE.Box3().setFromObject(s.group), rotors: s.rotors.length, lit, n, h, th };
+  return { group: s.group, spinners: s.rotors, tris: triangles(s.group), box: new THREE.Box3().setFromObject(s.group), rotors: s.rotors.length, lit, n, h, th, fs };
 }
 
 function triangles(g: THREE.Object3D) {
@@ -163,25 +163,23 @@ describe('graphics card looks', () => {
     expect(plug('gpu-intel-arc-b580-limited-edition')).toBe('1x8');
   });
 
-  it('leaves every fan open to the front, on every line', () => {
-    const seen = new Set<string>();
+  it('leaves every fan open to the front, on every card', () => {
     for (const g of gpus) {
-      const key = `${gpuLookFor(g)}|${g.specs.fans}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
       const r = build(g);
+      // The low profile card's fans are only 50 mm across.
+      const off = Math.min(26, r.fs * 0.4);
       for (const rotor of r.spinners.slice(0, r.n)) {
         const hub = rotor.getWorldPosition(new THREE.Vector3());
         // Looking straight in at eight points round each fan: a blade, the fins or a gap between them, never the shroud.
         for (let i = 0; i < 8; i++) {
           const a = (i / 8) * Math.PI * 2;
-          const from = new THREE.Vector3(hub.x + Math.cos(a) * 26, hub.y + Math.sin(a) * 26, r.th + 50);
+          const from = new THREE.Vector3(hub.x + Math.cos(a) * off, hub.y + Math.sin(a) * off, r.th + 50);
           const hit = new THREE.Raycaster(from, new THREE.Vector3(0, 0, -1)).intersectObject(r.group, true)[0];
           expect(hit ? hit.point.z : 0, `${g.brand} ${g.name}`).toBeLessThan(r.th - 2);
         }
       }
     }
-  });
+  }, 30_000);
 
   it('stays light enough for phones: under 60,000 triangles a card', () => {
     for (const g of gpus) expect(build(g).tris, `${g.brand} ${g.name}`).toBeLessThan(60000);

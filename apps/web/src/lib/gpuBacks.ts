@@ -305,6 +305,67 @@ function xfxLong(b: BackPen, ends: boolean) {
 const asusMark = icon(ASUS, 2);
 
 
+/** No backplate at all: the black board with its printing, small parts, ringed holes and labels. */
+function bareBoard(b: BackPen) {
+  const X = (x: number) => 960 - x;
+  const Y = (y: number) => 1215 - y;
+  const box = (col: string, x: number, y: number, w: number, h: number) => b.poly(col, [X(x), Y(y)], [X(x + w), Y(y)], [X(x + w), Y(y + h)], [X(x), Y(y + h)]);
+  const GOLD = '#b98a4a';
+  const CAP = '#a8997a';
+  const print = (s: string, x: number, y: number, w: number) => b.text(s, X(x), Y(y), w, '#d5d7da', { rot: 180, style: '700' });
+  // The cooler looks out past the board's far end.
+  box('#050506', 150, 925, 38, 290);
+  box(GOLD, 158, 988, 28, 10);
+  // Traces fan out over the board.
+  for (let i = 0; i < 26; i++) b.line('#1d1d22', 1.6, [X(470 + i * 5), Y(1020 + (i % 5) * 4)], [X(470 + i * 5), Y(1160)], [X(430 + i * 8), Y(1200)]);
+  for (let i = 0; i < 18; i++) b.line('#1d1d22', 1.6, [X(196), Y(1010 + i * 9)], [X(330 + i * 3), Y(1010 + i * 9)], [X(375 + i * 3), Y(970 + i * 9)]);
+  // Clusters of small parts: under the chip, round the memory, along the power stage and by the sockets.
+  const parts: [x: number, y: number, w: number, h: number, step: number, col: string][] = [
+    [502, 1056, 84, 82, 9, CAP], [468, 932, 64, 72, 13, CAP], [548, 932, 64, 72, 13, CAP], [376, 1030, 70, 62, 13, CAP], [376, 1112, 70, 62, 13, CAP],
+    [240, 1025, 36, 22, 8, '#8d8f94'], [184, 1096, 28, 36, 8, CAP], [318, 975, 40, 28, 11, CAP], [320, 1085, 40, 34, 11, '#c5c7ca'], [832, 1130, 20, 40, 9, CAP],
+    [900, 1000, 60, 160, 13, '#9b9da2'], [735, 932, 36, 34, 9, '#8d8f94'], [515, 1158, 60, 26, 10, '#8d8f94'], [820, 990, 20, 100, 12, '#8d8f94'],
+  ];
+  parts.forEach(([x, y, w, h, step, col], n) => {
+    for (let i = 0; i * step < w; i++)
+      for (let j = 0; j * step < h; j++) {
+        const q = (i * 7 + j * 13 + n * 5 + i * j * 3) % 8;
+        if (step > 9 && q > 5) continue;
+        const long = q % 2 ? 1 : 0;
+        box(col, x + i * step + (q % 3), y + j * step + (q % 2), step * (long ? 0.62 : 0.4), step * (long ? 0.36 : 0.6));
+      }
+  });
+  for (const [x, y] of [[638, 1016], [638, 1045], [638, 1062], [638, 1090], [638, 1108], [638, 1124], [624, 940], [650, 940], [388, 985], [388, 1010]] as const) box('#c98238', x, y, 13, 9);
+  for (let i = 0; i < 8; i++) box('#9c8c52', 248 + (i % 2) * 20, 948 + (i >> 1) * 15, 9, 9);
+  box('#1f2024', 190, 958, 32, 50);
+  box('#8a8c90', 286, 964, 30, 18);
+  // Copper dots, and the holes in rings of them.
+  for (const [x, y] of [[753, 997], [760, 1040], [712, 1072], [712, 1105], [300, 1085], [258, 1100], [845, 1010], [845, 1050], [845, 1085]] as const) b.poly(GOLD, ...disc(X(x), Y(y), 5, 12));
+  for (const [x, y] of [[182, 1063], [182, 1155], [360, 945], [797, 948], [797, 1155]] as const) {
+    b.poly('#c9cbce', ...disc(X(x), Y(y), 17, 24));
+    b.poly('#111114', ...disc(X(x), Y(y), 15.5, 24));
+    for (let i = 0; i < 8; i++) b.poly(GOLD, ...disc(X(x + Math.cos(i * 0.785) * 11.5), Y(y + Math.sin(i * 0.785) * 11.5), 2.6, 8));
+    b.poly('#030303', ...disc(X(x), Y(y), 7, 16));
+  }
+  print('CE', 418, 948, 38);
+  print('FC', 313, 1064, 30);
+  print('CAN ICES-003(B)/NMB-003(B)', 753, 973, 186);
+  print('RoHS', 680, 1062, 24);
+  print('PCB MADE IN CHINA', 252, 1177, 128);
+  b.poly('#d5d7da', ...disc(X(680), Y(1125), 23, 28));
+  b.poly('#111114', ...disc(X(680), Y(1125), 20, 28));
+  print('Pb', 680, 1125, 26);
+  b.line('#d5d7da', 2.5, [X(582), Y(1168)], [X(605), Y(1136)], [X(628), Y(1168)], [X(582), Y(1168)], [X(605), Y(1136)]);
+  // The serial number and the maker's label.
+  for (const [x, y, w, h, up] of [[853, 950, 33, 207, 1], [378, 1184, 98, 22, 0]] as const) {
+    box('#dcdddf', x, y, w, h);
+    const n = Math.floor((up ? h * 0.45 : w - 12) / 3.4);
+    for (let i = 0; i < n; i++) if (up) box('#1a1b1d', x + 4, y + 8 + i * 3.4, 12, 1 + (i % 3) * 0.6);
+    else box('#1a1b1d', x + 6 + i * 3.4, y + 6, 1 + (i % 3) * 0.6, 11);
+  }
+  b.screws([[X(728), Y(1035)], [X(728), Y(1152)], [X(348), Y(1152)]], '#0b0b0c');
+  b.screws([[X(350), Y(1035)]], '#d9dadc');
+}
+
 /** The GeForce Gigabyte Gaming's backplate: a band of fine dark lines round the chip, its names set round it. */
 function gamingRtx(b: BackPen) {
   b.from(0, 0, 1340, 480);
@@ -676,6 +737,14 @@ export const BACKS: Record<GpuLookId, Back> = {
       b.window([547, 352], [592, 352], [592, 508], [547, 508]);
       b.screws([[97, 411], [410, 403], [410, 486], [257, 505]]);
     },
+  },
+
+  'gb-low': {
+    col: '#111114',
+    box: [0, 0, 810, 290],
+    cut: 1.5,
+    closed: 1,
+    draw: bareBoard,
   },
 
   'gb-windforce': {
@@ -1070,6 +1139,7 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'sapphire-nitro': [{ s: 'RADEON', x: 0.1, w: 0.12, v: 0.72, style: '800', stretch: 1.2, ink: '#c9c5bd', plate: 1.2 }],
   'sapphire-nitro-7': NITRO_BAR,
   'sapphire-nitro-79': NITRO_BAR,
+  'gb-low': [{ s: 'GIGABYTE', x: 0.24, w: 0.26, v: 0.2, tall: 0.2, style: '800', ink: '#b9bcc1' }, fam(0.69, 0.38, { v: 0.2, tall: 0.2, ink: '#b9bcc1' })],
   'gb-windforce': [{ s: 'GIGABYTE', x: 0.17, w: 0.26, style: '800' }, fam(0.8, 0.32)],
   'gb-eagle': [{ s: 'GIGABYTE', x: 0.17, w: 0.25, style: '800' }, fam(0.8, 0.31)],
   'gb-gaming': [fam(0.293, 0.254, { v: 0.185, tall: 0.24, ink: '#d9dadb' }), { s: 'GIGABYTE', x: 0.747, w: 0.12, v: 0.19, tall: 0.18, style: '800', ink: '#e3e4e5' }],

@@ -48,6 +48,7 @@ export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   'sapphire-nitro-7': NITRO,
   'sapphire-nitro-79': NITRO,
   'gb-windforce': { ...GIGABYTE, n: 11 },
+  'gb-low': { ...BROAD, n: 7, root: 0.5, tip: 0.66, sweep: 24, hub: 0.44 },
   'gb-eagle': GIGABYTE,
   'gb-gaming': { ...GIGABYTE, n: 7, root: 0.6, tip: 0.74, sweep: 33, curl: 13, hub: 0.4 },
   aorus: { ...GIGABYTE, n: 7, hub: 0.36 },

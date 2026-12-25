@@ -28,6 +28,7 @@ export type GpuLookId =
   | 'sapphire-nitro-7'
   | 'sapphire-nitro-79'
   | 'gb-windforce'
+  | 'gb-low'
   | 'gb-eagle'
   | 'gb-gaming'
   | 'aorus'
@@ -228,6 +229,14 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     open: true,
     plug: { at: 0.59 },
   },
+  // Low profile RTX 5060: three small fans in plain black, and no backplate, so the bare board shows.
+  'gb-low': {
+    ring: false,
+    hub: '#3a3b3e',
+    lights: [],
+    open: true,
+    plug: { at: 0.93 },
+  },
   // EAGLE SFF: raised textured areas and a subtle LED strip along the top edge.
   'gb-eagle': {
     ring: false,
@@ -393,7 +402,7 @@ const RULES: [RegExp, GpuLookId][] = [
   [/^Gigabyte .*Windforce/i, 'gb-windforce'],
   [/^Gigabyte .*Eagle/i, 'gb-eagle'],
   [/^Gigabyte .*Gaming/i, 'gb-gaming'],
-  [/^Gigabyte .*Low Profile/i, 'gb-windforce'],
+  [/^Gigabyte .*Low Profile/i, 'gb-low'],
   [/^ZOTAC .*Solid/i, 'zotac-solid'],
   [/^ZOTAC .*AMP/i, 'zotac-amp'],
   [/^ZOTAC .*Twin Edge/i, 'zotac-twin'],

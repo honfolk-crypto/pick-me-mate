@@ -314,6 +314,7 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'sapphire-nitro-7': [plainHub, { draw: all(silver, fox), ink: '#565b66' }, plainHub],
   'sapphire-nitro-79': [plainHub, { draw: all(silver, fox), ink: '#565b66' }, plainHub],
   'gb-windforce': [gigabyte],
+  'gb-low': [{ draw: word('GIGABYTE', 1.7, 0, '900'), ink: PALE, disc: '#434448' }],
   'gb-eagle': [{ draw: all(dashRing(4, 0.3), word('EAGLE', 1.3, 0, '900')), ink: INK, disc: '#a4a8af' }, { draw: word('GIGABYTE', 1.55, 0, '900'), ink: INK, disc: '#a4a8af' }],
   'gb-gaming': [{ draw: word('GIGABYTE', 1.6, 0, '900'), ink: '#ffffff', disc: SLATE }, { draw: gigabyteG, ink: '#ffffff', disc: SLATE }],
   aorus: [
