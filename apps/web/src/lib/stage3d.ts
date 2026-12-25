@@ -135,7 +135,7 @@ export function createStage(el: HTMLElement, { fanGlow = false } = {}): Stage3d 
   const glow = fanGlow ? createFanGlow(root) : null;
 
   const floorGeo = new THREE.PlaneGeometry(4000, 4000);
-  const floorMat = new THREE.ShadowMaterial({ opacity: 0.45 });
+  const floorMat = new THREE.ShadowMaterial({ opacity: 0.3 });
   const floor = new THREE.Mesh(floorGeo, floorMat);
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
