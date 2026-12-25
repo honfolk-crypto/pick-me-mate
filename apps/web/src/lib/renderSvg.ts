@@ -259,11 +259,17 @@ export function renderScene(s: SceneInput): string {
     const [x1, y] = [C.psu.x1 ?? D - 9, C.psu.y ?? 60];
     h += `<rect x="${x1 - 86}" y="${y}" width="86" height="150" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) h += `<rect x="${x1 - pH}" y="${y}" width="${pH}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x1 - pH + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+  } else if (C.psu.at === 'cross') {
+    // Seen from the end it plugs its cables in, on the floor at the front (Flux Rear).
+    const x = (C.psu.x1 ?? D - 9) - 150;
+    h += `<rect x="${x}" y="${B - 95}" width="150" height="86" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${x}" y="${B - 9 - pH}" width="${pH === 86 ? 150 : 125}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x + 8}" y="${B - 9 - pH + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
   } else if (C.psu.at === 'edge') {
-    // On its edge at the back, under the motherboard (H2 Flow).
+    // On its edge at the back, under the motherboard (H2 Flow), or behind the front panel (Sugo 16).
+    const ex = (l: number) => (C.psu.x1 !== undefined ? C.psu.x1 - l : 2 + rx);
     const y = C.psu.y ?? B - 134;
-    h += `<rect x="${2 + rx}" y="${y}" width="${bl}" height="125" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
-    if (W) h += `<rect x="${2 + rx}" y="${y}" width="${W.specs.len}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${10 + rx}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
+    h += `<rect x="${ex(bl)}" y="${y}" width="${bl}" height="125" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${ex(W.specs.len)}" y="${y}" width="${W.specs.len}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${ex(W.specs.len) + 8}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
   } else if (C.psu.at === 'top' || C.psu.at === 'floor') {
     // Flat under the roof, above the motherboard (HYTE X50), or in the open under it, its cable end in one place (Core P3).
     const y = C.psu.y ?? (C.psu.at === 'top' ? 9 : B - 95);

@@ -386,6 +386,8 @@ export function glassPanel(k: CaseKit, f: Face, r: Rect, d0: number, d1: number,
 }
 
 export interface TraySpec {
+  /** The colour of the rubber round the cable holes, where it is neither black nor white (Flux Pro Noctua Edition). */
+  rubber?: string;
   /**
    * Cable holes in the tray [x0, y0, x1, y1], with a rubber grommet or bare. Cases whose tray has been measured have
    * theirs in caseDetails.ts instead (`open`).
@@ -433,7 +435,7 @@ export function tray(k: CaseKit, L: CaseLayout, s: TraySpec, more: TrayDetails =
   }
   for (const r of s.marks ?? []) frame(k, 'tray', inset(r, 1), 1, 0, 0.8, m.inner);
   if (s.bar) k.box('tray', [s.bar.x[0], s.bar.y[0], s.bar.x[1], s.bar.y[1]], 0, s.bar.d, m[s.bar.m]);
-  for (const o of more.open ?? []) if (o.rim) sleeve(k, o, o.rim, o.slit ?? 'grid', white && !!o.white, 'tray', 0, plain);
+  for (const o of more.open ?? []) if (o.rim) sleeve(k, o, o.rim, o.slit ?? 'grid', white && !!o.white, 'tray', 0, plain, s.rubber);
   standoffs(k, L, [...hs, ...as], more.open ?? [], y1);
   trayDetails(k, more);
 }
@@ -525,10 +527,10 @@ export function within(h: Hole, x: number, y: number): boolean {
 const shrink = (h: Hole, n: number): Hole => ('r' in h ? { r: inset(h.r, n), rad: 3 } : 'c' in h ? { c: h.c, rad: h.rad - n } : { pts: insetPts(h.pts, n) });
 
 /** A rubber grommet filling a cut-out: its rim, and the flaps inside with their slits; on the tray, or `d` out from another face. */
-function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening['slit']>, white: boolean, f: 'tray' | 'top' = 'tray', d0 = 0, plain = false) {
+function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening['slit']>, white: boolean, f: 'tray' | 'top' = 'tray', d0 = 0, plain = false, tone?: string) {
   if ('c' in h) return;
   const { m } = k;
-  const rubber = white ? k.paint(plain ? '#dfe0e4' : k.shade(-0.07), { roughness: 0.9 }) : m.rubber;
+  const rubber = tone ? k.paint(tone, { roughness: 0.9 }) : white ? k.paint(plain ? '#dfe0e4' : k.shade(-0.07), { roughness: 0.9 }) : m.rubber;
   const line = white ? k.paint('#5b5f66', { roughness: 0.9 }) : m.dark;
   // The later Corsair cases' have a grey rim and light flaps in the white case.
   const rim2 = white && slit === 'wave' ? k.paint('#a3a1a1', { roughness: 0.9 }) : rubber;
@@ -640,6 +642,8 @@ export interface ShroudSpec {
   /** How far in from the case's edge it ends on the glass side, where that isn't the usual 5 mm (FRAME 5000D). */
   edge?: number;
   mat?: 'shell' | 'inner';
+  /** A colour of its own, where it goes with neither (Flux Pro Noctua Edition). */
+  paint?: string;
 }
 /** The power supply shroud: a folded steel cover, open where the case's is, so the power supply shows through. */
 export function shroud(k: CaseKit, L: CaseLayout, s: ShroudSpec, into: THREE.Object3D, white = false) {
@@ -651,7 +655,7 @@ export function shroud(k: CaseKit, L: CaseLayout, s: ShroudSpec, into: THREE.Obj
   const x0 = k.rx + 6;
   const zs = W - (s.edge ?? 5);
   const z1 = zs - (s.bevel?.[0] ?? 0);
-  const mt = m[s.mat ?? 'shell'];
+  const mt = s.paint ? k.paint(s.paint) : m[s.mat ?? 'shell'];
   const fits = (r: Rect, lim: Rect) => r[0] > lim[0] && r[1] > lim[1] && r[2] < lim[2] && r[3] < lim[3];
   const tops = s.top.filter((q) => fits(q.r, [x0, trayZ, x1, z1]));
   const sides = s.side.filter((q) => fits(q.r, [x0, y0, x2 + 1, y1 + 1]));

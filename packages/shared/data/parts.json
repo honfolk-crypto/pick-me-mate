@@ -93641,5 +93641,1211 @@
     "fans": "White"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-sugo-16",
+  "name": "Sugo 16 Black",
+  "brand": "SilverStone",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "SST-SG16B",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/SUGO16/",
+  "specs": {
+   "D": 280,
+   "W": 200,
+   "H": 232,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 271,
+   "inv": 1,
+   "cc": 85,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 150,
+    "pos": "behind the front panel, on its edge",
+    "at": "edge",
+    "y": 14,
+    "z": 196,
+    "x1": 259
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.9,
+    "y": 11
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 233,
+     "y": 23,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 62,
+     "np": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 29,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 126.6
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "rx": 1.5,
+   "tz": 6.3,
+   "ft": 0,
+   "inc": "No fans",
+   "notes": [
+    "Mini-ITX and Mini-DTX boards only.",
+    "SilverStone lists graphics cards up to 275 mm long and 147 mm wide. The last 4 mm are left as clearance here.",
+    "The front fan or radiator fits only with an SFX or SFX-L power supply. With an ATX one, an 80 or 92 mm fan or a drive can go there.",
+    "A cooler taller than 85 mm fits only where it clears the power supply (SilverStone lists up to 172 mm).",
+    "Comes with four stick-on feet, 10 mm high, which are not drawn or counted in the height."
+   ],
+   "src": [
+    "APH Networks",
+    "https://aphnetworks.com/reviews/silverstone-sugo-16"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "straight-on shop pictures and review photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-sugo-16-white",
+  "name": "Sugo 16 White",
+  "brand": "SilverStone",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "SST-SG16W",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/SUGO16/",
+  "specs": {
+   "D": 280,
+   "W": 200,
+   "H": 232,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 271,
+   "inv": 1,
+   "cc": 85,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 150,
+    "pos": "behind the front panel, on its edge",
+    "at": "edge",
+    "y": 14,
+    "z": 196,
+    "x1": 259
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.9,
+    "y": 11
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 233,
+     "y": 23,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 62,
+     "np": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 29,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 126.6
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "rx": 1.5,
+   "tz": 6.3,
+   "ft": 0,
+   "inc": "No fans",
+   "notes": [
+    "Mini-ITX and Mini-DTX boards only.",
+    "SilverStone lists graphics cards up to 275 mm long and 147 mm wide. The last 4 mm are left as clearance here.",
+    "The front fan or radiator fits only with an SFX or SFX-L power supply. With an ATX one, an 80 or 92 mm fan or a drive can go there.",
+    "A cooler taller than 85 mm fits only where it clears the power supply (SilverStone lists up to 172 mm).",
+    "Comes with four stick-on feet, 10 mm high, which are not drawn or counted in the height."
+   ],
+   "src": [
+    "APH Networks",
+    "https://aphnetworks.com/reviews/silverstone-sugo-16"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eeefee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "straight-on shop pictures and review photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-flux-m",
+  "name": "Flux M",
+  "brand": "Antec",
+  "type": "Micro ATX",
+  "samplePriceCents": null,
+  "mpn": "FLUX M",
+  "makerUrl": "https://www.antec.com/product/case/flux-m",
+  "specs": {
+   "D": 459,
+   "W": 247,
+   "H": 365,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 405,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "front, standing behind a wall beside the motherboard",
+    "at": "front-up",
+    "x": 281.5,
+    "y": 38,
+    "z": 7,
+    "away": 1
+   },
+   "lay": "std",
+   "bd": {
+    "x": 15,
+    "y": 64.2
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 424,
+     "y": 62.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       62.5,
+       183.5
+      ]
+     },
+     "cz": 169,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 52,
+     "y": 5,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "at": {
+      "120": [
+       52,
+       172,
+       292
+      ]
+     },
+     "cz": 172
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 13.5,
+     "y": 79.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 174
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 52,
+     "y": 316,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "at": {
+      "120": [
+       52,
+       173,
+       294
+      ]
+     },
+     "cz": 172
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ],
+    [
+     "bottom",
+     3,
+     120
+    ]
+   ],
+   "sv": 1,
+   "rx": 12,
+   "tz": 49,
+   "ft": 19.5,
+   "inc": "6 fans: 2 × 120 mm ARGB (front), 120 mm ARGB (rear), 3 × 120 mm reverse (bottom)",
+   "notes": [
+    "The power supply stands behind the wall at the front and breathes through the right side panel.",
+    "The plate behind the processor swings out and holds two 2.5 inch drives or one 3.5 inch drive.",
+    "The card's own support slides on a plate beside the board."
+   ],
+   "src": [
+    "Antec",
+    "https://www.antec.com/product/case/flux-m"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "the manual's scaled drawings and maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-flux-rear",
+  "name": "Flux Rear",
+  "brand": "Antec",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FLUX REAR",
+  "makerUrl": "https://www.antec.com/product/case/flux-rear",
+  "specs": {
+   "D": 460,
+   "W": 240,
+   "H": 460,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 170,
+    "pos": "bottom front, lying across the case",
+    "at": "cross",
+    "x1": 424.5,
+    "z": 8
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17,
+    "y": 61.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 427,
+     "y": 59,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "140": 2
+     },
+     "at": {
+      "140": [
+       59,
+       199.5
+      ]
+     },
+     "cz": 141.5,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 7,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       42,
+       162,
+       282
+      ],
+      "140": [
+       82,
+       222
+      ]
+     },
+     "cz": 141
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 13.3,
+     "y": 61,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       71
+      ],
+      "140": [
+       61
+      ]
+     },
+     "cz": 161
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 30,
+     "y": 367,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 141
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ],
+    [
+     "bottom",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "rx": 13,
+   "tz": 34.5,
+   "ft": 10,
+   "inc": "5 fans: 2 × 140 mm ARGB (front), 140 mm ARGB (rear), 2 × 120 mm reverse (bottom)",
+   "notes": [
+    "The power supply goes in from the right side, with its socket behind the right side panel; a lead runs from there to the back.",
+    "With a radiator and fans thicker than 55 mm at the top, the rear takes a 120 mm fan instead of a 140 mm one.",
+    "The card's own support slides in two slots in the tray."
+   ],
+   "src": [
+    "Antec",
+    "https://www.antec.com/product/case/flux-rear"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a",
+      "#8a5a3c"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "the manual's scaled drawings and maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-flux-se",
+  "name": "Flux SE",
+  "brand": "Antec",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FLUX SE",
+  "makerUrl": "https://www.antec.com/product/case/flux-se",
+  "specs": {
+   "D": 484,
+   "W": 239,
+   "H": 502,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 408,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 235,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 29,
+    "y": 69.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 438.5,
+     "y": 45,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       57,
+       183,
+       309
+      ]
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "cz": 115
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 9,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "cz": 148
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 14,
+     "y": 72.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       82.5
+      ]
+     },
+     "rad": [
+      120,
+      140
+     ],
+     "cz": 162.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 40,
+     "y": 354.5,
+     "w": 290,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [],
+     "cz": 141
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ],
+    [
+     "bottom",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 12,
+   "tz": 35.5,
+   "ft": 20.5,
+   "sh": 380,
+   "sx": 375,
+   "inc": "3×120 mm front + 1×120 mm on the PSU shroud + 1×140 mm rear",
+   "notes": [
+    "The bottom mount here is the top of the PSU shroud; its fan blows up at the graphics card.",
+    "PSU up to 235 mm long including its cables with the drive cage fitted.",
+    "E-ATX motherboards up to 330 mm wide.",
+    "The steel side panel version of the Flux: no window and no lights."
+   ],
+   "src": [
+    "Antec product page and manual",
+    "https://www.antec.com/product/case/flux-se"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1b1d21",
+      "#9a674b"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "scale drawings in the maker's manual and its straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-flux-pro-digital",
+  "name": "Flux Pro Digital",
+  "brand": "Antec",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.antec.com/product/case/flux-pro-digital",
+  "specs": {
+   "D": 530,
+   "W": 245,
+   "H": 545,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 455,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 300,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 12,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 465,
+     "y": 92,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "cz": 123
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 6,
+     "w": 450,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "cz": 151
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 83,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120,
+      140
+     ],
+     "cz": 161
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 33,
+     "y": 380,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "bottom",
+     2,
+     120
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3×140 mm front + 2×120 mm bottom + 1×140 mm rear",
+   "notes": [
+    "The bottom mount here is the top of the PSU shroud. There is also a floor mount for 2 × 120/140 mm fans or a 240 mm radiator.",
+    "PSU up to 300 mm with the drive cage fitted, or 470 mm without it.",
+    "Vertical graphics card mounting needs a separate vertical bracket and riser cable.",
+    "The 6.28-inch screen in the side needs Antec iFusion software. It is drawn switched off."
+   ],
+   "src": [
+    "Antec product page",
+    "https://www.antec.com/product/case/flux-pro-digital"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "Vertical GPU bracket and PCIe riser cable (sold separately)"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24",
+      "#8a5d42"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   },
+   "ft": 22,
+   "sh": 405,
+   "sx": 420,
+   "tz": 32
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-flux-pro-noctua-edition",
+  "name": "Flux Pro Noctua Edition",
+  "brand": "Antec",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.antec.com/product/case/flux-pro-noctua-edition",
+  "specs": {
+   "D": 530,
+   "W": 245,
+   "H": 545,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 455,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 300,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 12,
+    "y": 84
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 465,
+     "y": 92,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "cz": 123
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 6,
+     "w": 450,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "cz": 151
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 83,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120,
+      140
+     ],
+     "cz": 161
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 33,
+     "y": 380,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "cz": 150
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "bottom",
+     2,
+     120
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3×140 mm Noctua NF-A14x25 G2 front + 2×120 mm NF-A12x25 G2 on the PSU shroud + 1×140 mm NF-A14x25 G2 rear",
+   "notes": [
+    "The bottom mount here is the top of the PSU shroud. There is also a floor mount for 2 × 120/140 mm fans or a 240 mm radiator.",
+    "PSU up to 300 mm with the drive cage fitted, or 470 mm without it.",
+    "Vertical graphics card mounting needs a separate vertical bracket and riser cable.",
+    "Made with Noctua and sold only through Noctua."
+   ],
+   "src": [
+    "Antec product page",
+    "https://www.antec.com/product/case/flux-pro-noctua-edition"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "Vertical GPU bracket and PCIe riser cable (sold separately)"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24",
+      "#8a5d42"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos",
+    "fans": "Beige"
+   },
+   "ft": 22,
+   "sh": 405,
+   "sx": 420,
+   "tz": 32
+  }
  }
 ]

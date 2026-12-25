@@ -35,6 +35,9 @@ import { VIEW_600_TRAY } from './caseView600';
 import { TR300_TRAY } from './caseTr300';
 import { S200_TRAY } from './caseS200';
 import { ELITE_301_TRAY } from './caseElite301';
+import { FLUX_M_TRAY } from './caseFluxM';
+import { FLUX_REAR_TRAY } from './caseFluxRear';
+import { SUGO_16_TRAY } from './caseSugo16';
 import { HAF_500_TRAY } from './caseHaf500';
 import { NR200P_V2_TRAY } from './caseNr200pV2';
 import { TD300_TRAY } from './caseTd300';
@@ -270,6 +273,9 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   tr100: TR100_TRAY,
   s200: S200_TRAY,
   'elite-301': ELITE_301_TRAY,
+  'flux-m': FLUX_M_TRAY,
+  'flux-rear': FLUX_REAR_TRAY,
+  'sugo-16': SUGO_16_TRAY,
   'haf-500': HAF_500_TRAY,
   'nr200p-v2': NR200P_V2_TRAY,
   'nr200p-v3': NR200P_V2_TRAY,
@@ -1413,6 +1419,8 @@ CASE_DETAILS['pb501-dx'] = CASE_DETAILS.pb501;
 CASE_DETAILS['x50-air'] = CASE_DETAILS.x50;
 CASE_DETAILS['xt-view-matrix'] = CASE_DETAILS['xt-view'];
 CASE_DETAILS['torrent-2-ambience'] = CASE_DETAILS['torrent-2'];
+CASE_DETAILS['flux-pro-digital'] = CASE_DETAILS['flux-pro'];
+CASE_DETAILS['flux-pro-noctua'] = CASE_DETAILS['flux-pro'];
 CASE_DETAILS['h9-elite'] = CASE_DETAILS['h9-2023'];
 // The CH510's manual draws its bare tray to scale: the CH560's to within 1 mm, without its two extra screws and lettering.
 CASE_DETAILS.ch510 = { ...CASE_DETAILS.ch560, screws: undefined, etch: undefined };

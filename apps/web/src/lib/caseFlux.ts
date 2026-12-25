@@ -57,10 +57,16 @@ const screw = (k: CaseKit, f: FaceId, u: number, v: number, d: number, r = 2.6) 
 };
 
 /**
- * The folds pressed into the front mesh, top to bottom: heights at the mesh's edge on the glass side and on the far side,
- * and where along it each is deepest and where it has run out (0 = glass side, 1 = far side).
+ * A fold pressed into the front mesh: its heights at the mesh's edge on the glass side and on the far side, and where
+ * along it it is deepest and where it has run out (0 = glass side, 1 = far side).
  */
-const FOLDS: { at: Pt; deep: number; gone: number }[] = [
+export interface Fold {
+  at: Pt;
+  deep: number;
+  gone: number;
+}
+/** The Flux's folds, top to bottom. */
+const FOLDS: Fold[] = [
   { at: [115, 34], deep: 0.02, gone: 0.36 },
   { at: [197, 41], deep: 0.02, gone: 1.05 },
   { at: [344, 122], deep: 0.02, gone: 1.2 },
@@ -69,7 +75,7 @@ const FOLDS: { at: Pt; deep: number; gone: number }[] = [
 ];
 
 /** The mesh in the wooden frame: one sheet, its edges rolled back and the folds standing out of it. */
-function foldedMesh(k: CaseKit, [a, b, c, e]: Rect) {
+export function foldedMesh(k: CaseKit, [a, b, c, e]: Rect, folds: Fold[] = FOLDS) {
   const { W, D, m } = k;
   const cols = 26;
   const rows: { p: [number, number, number][]; at: Pt[] }[] = [];
@@ -79,10 +85,10 @@ function foldedMesh(k: CaseKit, [a, b, c, e]: Rect) {
   const heights = (t: number): number[] => {
     const out = [b, b + 2.5, b + 7];
     let from = b + 7;
-    const line = (f: (typeof FOLDS)[number]) => f.at[0] + (f.at[1] - f.at[0]) * t;
-    FOLDS.forEach((f, n) => {
+    const line = (f: Fold) => f.at[0] + (f.at[1] - f.at[0]) * t;
+    folds.forEach((f, n) => {
       const v = Math.max(from + 0.6, line(f));
-      const room = Math.max(1, (FOLDS[n + 1] ? line(FOLDS[n + 1]!) : e - 8) - v);
+      const room = Math.max(1, (folds[n + 1] ? line(folds[n + 1]!) : e - 8) - v);
       const steep = Math.min(STEEP, room * 0.3);
       const easy = Math.min(EASY, (room - steep) * 0.9);
       out.push((from + v) / 2, v, v + steep, v + steep + easy * 0.35, v + steep + easy);
@@ -105,7 +111,7 @@ function foldedMesh(k: CaseKit, [a, b, c, e]: Rect) {
     heights(t).forEach((v, j) => {
       const edge = Math.min(u - a, c - u, v - b, e - v);
       let h = -13 - 7 * Math.exp(-edge / 4);
-      FOLDS.forEach((f, n) => {
+      folds.forEach((f, n) => {
         const base = 3 + n * 5;
         const left = Math.min(1, Math.max(0, (f.gone - t) / (f.gone - f.deep)));
         const up = j === base + 2 ? 1 : j === base + 3 ? 0.55 : 0;
@@ -239,7 +245,10 @@ export const ANTEC_FLUX: CaseStyle = {
     k.box('side', [BACK, 7, 455, 8.4], d, d + 2.4, m.inner);
     for (const x of [24, 452]) (k.disc('side', x, 15.5, 4.6, d, d + 0.6, m.inner), k.disc('side', x, 15.5, 2.3, d + 0.6, d + 1, m.metal));
     for (const x of [72, 383]) for (const [a, b] of [[0, 6.5], [8.5, 13.5], [15.5, 22]] as Pt[]) k.box('side', [x + a, 10.5, x + b, 19], d, d + 0.2, m.dark);
-    if (!o.open) glassPanel(k, 'side', [BACK + 0.4, 0.6, FRONT - 0.3, SKIRT - 0.5], -4, 0, [18, 25, 27, 25], 1.5);
+    // Glass on the Flux, steel on the Flux SE.
+    const main: Rect = [BACK + 0.4, 0.6, FRONT - 0.3, SKIRT - 0.5];
+    if (!o.open && o.side === 'solid') k.plate('side', main, -1.5, 0, m.shell, [], 1.5);
+    else if (!o.open) glassPanel(k, 'side', main, -4, 0, [18, 25, 27, 25], 1.5);
     // Under the glass, and along the bottom of the far panel, a skirt of fine holes.
     const r = [17.5, 386, 458.5, 474] as Rect;
     k.plate('side', [BACK, SKIRT, FRONT, BASE], -1.5, 0, m.shell, [{ r }]);

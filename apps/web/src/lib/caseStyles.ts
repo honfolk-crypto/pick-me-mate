@@ -58,6 +58,10 @@ import { VIEW_600 } from './caseView600';
 import { TR300, TR300_WS } from './caseTr300';
 import { S200 } from './caseS200';
 import { ELITE_301 } from './caseElite301';
+import { FLUX_PRO, FLUX_PRO_DIGITAL, FLUX_PRO_NOCTUA } from './caseFluxPro';
+import { FLUX_M } from './caseFluxM';
+import { FLUX_REAR } from './caseFluxRear';
+import { SUGO_16 } from './caseSugo16';
 import { HAF_500 } from './caseHaf500';
 import { NR200P_V2, NR200P_V3 } from './caseNr200pV2';
 import { TD300 } from './caseTd300';
@@ -2749,6 +2753,9 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   tr100: TR100,
   s200: S200,
   'elite-301': ELITE_301,
+  'flux-m': FLUX_M,
+  'flux-rear': FLUX_REAR,
+  'sugo-16': SUGO_16,
   'haf-500': HAF_500,
   'nr200p-v2': NR200P_V2,
   'nr200p-v3': NR200P_V3,
@@ -2770,92 +2777,9 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   pa602: PROART_PA602,
   'pa602-wood': PROART_PA602_WOOD,
   flux: ANTEC_FLUX,
-  'flux-pro': {
-    front1: 500,
-    back: {
-      slots: 8,
-      slotW: 102,
-      vent: { k: 'square', p: 8.5, open: 0.4 },
-      ventPts: [[94, 34], [232, 34], [232, 405], [158, 405], [158, 246], [94, 246]],
-      covers: { k: 'square', p: 7, open: 0.4 },
-      screws: [16, 480],
-      screwLen: 9,
-    },
-    feet: { len: 62, wid: 30, h: 22, rear: 6, front: 28, side: 4, slope: [6, 14], cap: 'shell' },
-    tray: {},
-    shroud: { open: 1, top: [{ r: [30, 60, 145, 215], p: { k: 'square', p: 8.5, open: 0.45 } }, { r: [153, 72, 272, 205], rad: 14 }, { r: [276, 72, 393, 205], rad: 14 }], side: [], mat: 'inner' },
-    front(k) {
-      const { W, D, m } = k;
-      const [h0, h1] = [2, 523];
-      // A thin dark edge, then the wooden frame, its pieces mitred and sloping in to the mesh.
-      k.plate('front', [0, h0, W, h1], 500 - D, -5, m.shell, [{ r: [7, h0 + 7, W - 7, h1 - 7], rad: 3 }], 4);
-      const [o, i]: [Rect, Rect] = [[6, 8, W - 6, 517], [24, 27, W - 24, 499]];
-      const ring = (a: Rect, b: Rect, d0: number, d1: number) => {
-        const [p, q] = [[[a[0], a[1]], [a[2], a[1]], [a[2], a[3]], [a[0], a[3]]], [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]] as [number, number][][];
-        for (let n = 0; n < 4; n++) k.plate('front', [p![n]!, p![(n + 1) % 4]!, q![(n + 1) % 4]!, q![n]!], d0, d1, m.wood);
-      };
-      ring(o, [18, 20, W - 18, 505], -16, 0);
-      ring([18, 20, W - 18, 505], i, -18, -4);
-      k.mesh('front', i, -14, { k: 'round', p: 3.4, open: 0.45 });
-      // Folds run up across the mesh from lower left to upper right.
-      for (const c of [166, 272, 378, 484, 590]) {
-        const at = (u: number) => c - 0.72 * (u - i[0]);
-        const lo = Math.max(i[0], i[0] + (c + 5 - i[3]) / 0.72);
-        const hi = Math.min(i[2], i[0] + (c - 5 - i[1]) / 0.72);
-        if (hi - lo > 12) k.plate('front', [[lo, at(lo) - 5], [hi, at(hi) - 5], [hi, at(hi) + 5], [lo, at(lo) + 5]], -14, -10, m.shell);
-      }
-      k.text('front', 'Antec', W - 12, 470, 8, 0.1, { turn: Math.PI / 2, weight: 500, spacing: 0.06, color: '#2a1c14' });
-      k.plate('front', [5, 5, W - 5, 519], 498.5 - D, 500 - D, m.inner, [162, 303, 445].map((v) => ({ c: [122, v] as [number, number], rad: 67 })));
-    },
-    top(k) {
-      const { W, m } = k;
-      const r: Rect = [10, W - 165, 494, W - 22];
-      k.plate('top', [0, 0, 502, W], -2, 0, m.shell, [{ r, rad: 2 }], 2);
-      k.mesh('top', r, -0.8, { k: 'hex', p: 5.6, open: 0.45 }, [], 2);
-      k.plate('top', [4, 6, 498, W - 6], -5, -3.8, m.inner, [{ r: [30, W - 152, 480, W - 40], rad: 5 }]);
-      const at = W - 213;
-      k.plate('top', [472, at - 7, 488, at + 7], 0, 0.9, m.trim, [], 2);
-      k.ring('top', 480, at, 3.2, 0.35, 0.9, m.logo);
-      for (const d of [458, 444]) k.plate('top', [d - 3.5, at - 3.5, d + 3.5, at + 3.5], 0, 0.8, m.trim, [], 1);
-      ports(k, 'top', 'u', at, [['usb', 424], ['usb', 404], ['c', 386], ['jack', 370]], 0);
-      k.text('top', 'FLUX PRO', 484, W - 11, 4, 0.1, { weight: 600, spacing: 0.15, turn: Math.PI });
-    },
-    bottom(k) {
-      const { W, D, m } = k;
-      const r: Rect = [24, 48, 470, W - 48];
-      k.plate('bottom', [0, 0, D - 4, W], -2, 0, m.shell, [{ r, rad: 6 }], 2);
-      k.mesh('bottom', r, -1, { k: 'slot', p: 9, q: 30, open: 0.45 }, [], 6);
-      k.plate('bottom', [18, 42, 480, W - 42], 0, 3, m.dark, [{ r, rad: 6 }], 6);
-      k.mesh('bottom', r, 1, { k: 'square', p: 1.6, open: 0.5 }, [], 6, m.dark);
-      for (let u = 40; u < 400; u += 46) k.plate('bottom', [[u, r[3]], [u + 6, r[3]], [u + 72, r[1]], [u + 66, r[1]]], 1, 3, m.dark);
-    },
-    sides(k) {
-      const { D, m } = k;
-      sideFrame(k, 500, [18, 24, 486, 400]);
-      glassPanel(k, 'side', [0, 1, 499, 404], -4, 0, [10, 24, 6, 5]);
-      const skirt = { k: 'hex', p: 4.6, open: 0.42 } as const;
-      for (const f of ['side', 'far'] as const) {
-        const u = (d: number) => (f === 'side' ? d : D - d);
-        const r = (a: number, b: number, c: number, e: number): Rect => (f === 'side' ? [a, b, c, e] : [u(c), b, u(a), e]);
-        const cut: Hole[] = [{ r: r(14, 416, 488, 512), rad: 2 }];
-        k.plate(f, r(0, 406, 499, 523), -2, 0, m.shell, cut, 1);
-        k.mesh(f, r(14, 416, 488, 512), -1, skirt, [], 2);
-      }
-      k.plate('far', [D - 499, 1, D, 404], -2, 0, m.shell, [], 1);
-      // The temperature display: CPU and graphics card, with example readings as in Antec's pictures.
-      k.plate('side', [412, 415, 486, 441], -2, 0.5, m.dark, [], 2);
-      k.plate('side', [414, 417, 484, 439], 0.5, 0.8, k.paint('#050608', { roughness: 0.15 }), [], 1.5);
-      const lcd = '#e8f2ff';
-      k.text('side', '42.8', 434, 430, 9, 1, { color: lcd, spacing: 0.02 });
-      k.text('side', '45.2', 466, 430, 9, 1, { color: lcd, spacing: 0.02 });
-      k.text('side', 'CPU', 426, 421, 2.6, 1, { color: lcd });
-      k.text('side', 'GPU', 458, 421, 2.6, 1, { color: lcd });
-    },
-    inside(k) {
-      const { m } = k;
-      k.box('tray', [337, 4, 339, 400], 0, 4, m.inner);
-    },
-  },
+  'flux-pro': FLUX_PRO,
+  'flux-pro-digital': FLUX_PRO_DIGITAL,
+  'flux-pro-noctua': FLUX_PRO_NOCTUA,
   'h9-2023': firstH9((k) => {
     const { W, D, m } = k;
     const r: Rect = [12, W - 214, D - 12, W - 12];

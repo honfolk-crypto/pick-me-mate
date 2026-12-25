@@ -705,9 +705,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     } else if (C.psu.at === 'end') {
       // At the far end from the board's ports, its length running out from behind the tray (Tower 300).
       placePsu([0, 0, 1], [-1, 0, 0], P(C.psu.x1 ?? D - 9, C.psu.y ?? 60, C.psu.z ?? 10));
+    } else if (C.psu.at === 'cross') {
+      // On the floor across the case, its fan down and its socket at the far side panel (Flux Rear).
+      placePsu([0, 0, 1], [0, 1, 0], P(C.psu.x1 ?? D - 9, B - 9, C.psu.z ?? 8));
     } else if (C.psu.at === 'edge') {
-      const [, , z1, y1] = psuEdge(atx ? 86 : 64, atx ? 150 : 125);
-      placePsu([1, 0, 0], [0, 0, -1], P(2 + rx, y1, z1));
+      const [, y0, z1, y1] = psuEdge(atx ? 86 : 64, atx ? 150 : 125);
+      if (C.psu.x1 !== undefined) placePsu([-1, 0, 0], [0, 0, -1], P(C.psu.x1, y0, z1));
+      else placePsu([1, 0, 0], [0, 0, -1], P(2 + rx, y1, z1));
     } else if ((dual && !shrouded) || C.psu.at === 'side') {
       // On its side in the rear chamber.
       const th = atx ? 86 : 64;
@@ -772,7 +776,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // The unit's threaded holes, from the corner by its fan: Intel's ATX12V design guide 2.2, figure 9, and SFX units' own.
     const psuHoles: [number, number][] = pw === 150 ? [[6, 6], [144, 6], [6, 70], [120, 80]] : [[6, 6], [119, 6], [6, 57.5], [119, 57.5]];
     const y0 = C.psu.y ?? B - 9 - pw;
-    const edge = C.psu.at === 'edge' ? psuEdge(ph, pw) : null;
+    const edge = C.psu.at === 'edge' && C.psu.x1 === undefined ? psuEdge(ph, pw) : null;
     return {
       // Openings are placed from an ATX board's top edge; a Mini-ITX case gives its own board's.
       bd: bd,
@@ -1116,13 +1120,15 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       return;
     }
     const f = fanParts(size, !!o.bare, o.depth);
-    const fc = o.frameColor ?? FAN_COLORS[slot.color];
+    // The Flux Pro Noctua Edition's own fans: Noctua's tan frames and brown blades.
+    const noctua = slot.color === 'Beige' && caseLookFor(s.case?.slug ?? '') === 'flux-pro-noctua';
+    const fc = o.frameColor ?? (noctua ? '#d9c7a7' : FAN_COLORS[slot.color]);
     const frameM = mat({ color: fc, roughness: 0.55, metalness: 0.1, side: THREE.DoubleSide });
     const lit = slot.rgb !== 'none';
     // Black blades are a shade lighter than the frame so their shape reads; RGB fans have milky see-through blades.
     const bladeM = lit
       ? mat({ color: slot.color === 'Black' ? '#30343d' : fc, emissive: slot.rgb === 'rainbow' ? '#000000' : slot.glow, emissiveIntensity: 0.55, roughness: 0.35, transparent: true, opacity: 0.82, side: THREE.DoubleSide })
-      : mat({ color: o.bladeColor ?? (slot.color === 'Black' ? '#262931' : fc), roughness: 0.5, metalness: 0.05, side: THREE.DoubleSide });
+      : mat({ color: o.bladeColor ?? (noctua ? '#5d4032' : slot.color === 'Black' ? '#262931' : fc), roughness: 0.5, metalness: 0.05, side: THREE.DoubleSide });
     // The AI photo's reference picture lights translucent blades in the fan's colour, as RGB fans look in photos.
     if (lit) bladeM.userData.glow = slot.rgb === 'rainbow' ? '#ff2d95' : slot.glow;
     const g = new THREE.Group();
