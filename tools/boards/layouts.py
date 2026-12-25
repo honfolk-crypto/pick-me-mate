@@ -270,6 +270,8 @@ def compact(d, w, h, img):
         out['edge'] = edge
     if d.get('photoCamera'):
         out['cam'] = [r1(v) for v in d['photoCamera'][:2]]
+    if d.get('boardLight'):
+        out['lit'] = [pts(p) for p in d['boardLight']]
     if d.get('photoShiftPerMm'):
         out['shift'] = [round(v, 4) for v in d['photoShiftPerMm']]
     if d.get('io'):

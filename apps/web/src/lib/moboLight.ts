@@ -27,12 +27,11 @@ export function shinesUnder(v: Cover, p: Pt[]): boolean {
 
 /** Every lit area with its outline in the photo (mm, board frame) as `at` places it. */
 function areas(L: MoboLayout, at: (p: Pt, z: number) => Pt) {
-  return L.covers.flatMap((v) =>
-    (v.light ?? []).map((p) => {
-      const under = shinesUnder(v, p);
-      return { under, p: p.map((q) => at(q, v.h)), flat: p, pale: parseInt(v.c.slice(1, 3), 16) > 0x68 };
-    }),
-  );
+  const pale = (c: string) => parseInt(c.slice(1, 3), 16) > 0x68;
+  return [
+    ...L.covers.flatMap((v) => (v.light ?? []).map((p) => ({ under: shinesUnder(v, p), p: p.map((q) => at(q, v.h)), flat: p, pale: pale(v.c) }))),
+    ...(L.lit ?? []).map((p) => ({ under: false, p, flat: p, pale: pale(L.pcb) })),
+  ];
 }
 
 const canvas = (w: number, h: number) => {

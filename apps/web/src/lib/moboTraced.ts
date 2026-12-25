@@ -153,7 +153,7 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
   const made = new Map<Skin, THREE.Material>();
   const M = L.m ?? MARGIN;
   const at = seenAt(L, c.w, c.h);
-  const lights = L.covers.some((v) => v.light);
+  const lights = L.lit || L.covers.some((v) => v.light);
   const plain = () => (lights ? kept(c.photo!, 'quiet', () => quiet(c.photo!, L, c.w, M, at)) : c.photo!);
   const material = (m: Skin): THREE.Material => {
     const img = c.photo;
@@ -314,6 +314,22 @@ function shape(c: TracedInput): Shapes {
     }
   }
 
+  // ----- lights -----
+  /** A lit area at height z, with room round it for its glow, which fades out before the edge. */
+  const shine = (p: Pt[], z: number, room: number, x0: number) => {
+    const b = bbox(p);
+    const far = c.photo ? room : 0;
+    const [lx, ly] = [[Math.max(x0, b.x0 - far), Math.min(w, b.x1 + far)], [Math.max(0, b.y0 - far), Math.min(h, b.y1 + far)]] as [Pt, Pt];
+    if (lx[1] - lx[0] < 1 || ly[1] - ly[0] < 1) return;
+    const g = new THREE.PlaneGeometry(lx[1] - lx[0], ly[1] - ly[0]).translate((lx[0] + lx[1]) / 2, -(ly[0] + ly[1]) / 2, z);
+    wear(g, 'uv1');
+    // The colours run across the board, one round of them every 160 mm.
+    const [pos, uv] = [g.attributes.position!, g.attributes.uv!];
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) - pos.getY(i) * 0.7) / 160, 0.5);
+    put('lit', g);
+  };
+  for (const p of L.lit ?? []) shine(p, 0.2, 8, 0);
+
   // ----- heatsinks and covers -----
   for (const v of L.covers) {
     // Kept to the board: a real I/O cover reaches a few mm past its edge, into the case's rear opening.
@@ -334,16 +350,9 @@ function shape(c: TracedInput): Shapes {
       const under = shinesUnder(v, p);
       const [mx, my] = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
       const over = (v.steps ?? []).filter((s) => inside(s.p, mx, my)).map((s) => s.h);
-      // Wide enough for the glow round it, which fades out before the edge. Under a cover it lies on the board.
-      const [z, far] = under ? [0.2, SPREAD * 1.5] : [Math.max(v.h, ...over) + 0.15, 8];
-      const [lx, ly] = [[Math.max(under ? 0 : io0, b.x0 - far), Math.min(w, b.x1 + far)], [Math.max(0, b.y0 - far), Math.min(h, b.y1 + far)]] as [Pt, Pt];
-      if (lx[1] - lx[0] < 1 || ly[1] - ly[0] < 1) continue;
-      const g = new THREE.PlaneGeometry(lx[1] - lx[0], ly[1] - ly[0]).translate((lx[0] + lx[1]) / 2, -(ly[0] + ly[1]) / 2, z);
-      wear(g, 'uv1');
-      // The colours run across the board, one round of them every 160 mm.
-      const [pos, uv] = [g.attributes.position!, g.attributes.uv!];
-      for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) - pos.getY(i) * 0.7) / 160, 0.5);
-      put('lit', g);
+      // Light from under a cover lies on the board.
+      if (under) shine(p, 0.2, SPREAD * 1.5, 0);
+      else shine(p, Math.max(v.h, ...over) + 0.15, 8, io0);
     }
   }
 
@@ -473,8 +482,11 @@ function shape(c: TracedInput): Shapes {
     const kind = whole ? plugKind(o) : null;
     const at: Rows[number] = [x0, x1, y0, y1];
     if (kind === 'power') putTall(powerPlug(o), z, at);
-    else if (kind === 'sata' && (x + a > w - 3 || y + b > h - 3)) putTall(sataBlock(o, w), z, at);
-    else if (kind === 'sataUp') putTall(sataUp(o), z, at);
+    else if (kind === 'sata' && (x + a > w - 3 || y + b > h - 3)) {
+      putTall(sataBlock(o, w), z, at);
+      // Its top as the photo shows it.
+      if (c.photo) put('photo', wear(new THREE.PlaneGeometry(x1 - x0, y1 - y0).translate((x0 + x1) / 2, -(y0 + y1) / 2, z + 0.05)));
+    } else if (kind === 'sataUp') putTall(sataUp(o), z, at);
     else if (kind === 'shroud') putTall(shroud(o), z, at);
     else if (kind === 'pins') {
       box(x0, x1, y0, y1, 0, 2.4, col);

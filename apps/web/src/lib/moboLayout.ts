@@ -55,6 +55,8 @@ export interface MoboLayout {
   /** The board's right-hand edge from top to bottom, where it steps in (often at the SATA ports). */
   edge?: Pt[];
   covers: MoboCover[];
+  /** Areas of the board itself that light up, through its print. */
+  lit?: Pt[][];
   socket: Pt;
   /** Centre line of each memory slot, and where they start and end. */
   dimm: number[];
