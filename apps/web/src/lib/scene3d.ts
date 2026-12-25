@@ -226,7 +226,7 @@ export function caseLook(c: Part<CaseSpecs>): CaseLook {
  * film and no shine; here only the tint is see-through and the studio's reflections stay at full strength.
  */
 function caseGlass(): THREE.MeshPhysicalMaterial {
-  const m = new THREE.MeshPhysicalMaterial({ color: '#0b0c0e', metalness: 0, roughness: 0.04, transparent: true, opacity: 0.1, envMapIntensity: 0.9, side: THREE.DoubleSide, depthWrite: false });
+  const m = new THREE.MeshPhysicalMaterial({ color: '#0b0c0e', metalness: 0, roughness: 0.04, transparent: true, opacity: 0.1, envMapIntensity: 0.36, side: THREE.DoubleSide, depthWrite: false });
   m.onBeforeCompile = (sh) => {
     sh.fragmentShader = sh.fragmentShader.replace(
       '#include <opaque_fragment>',

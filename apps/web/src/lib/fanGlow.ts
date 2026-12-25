@@ -19,8 +19,9 @@ export interface FanLight {
 }
 
 /**
- * How many lamps the stage always holds. The number never changes while the view is open: adding a light makes the
- * browser rebuild every material, which would freeze the view for a moment each time a fan is switched on.
+ * How many lamps the stage holds: all of them when any fan is lit, none otherwise, as every lamp costs time on every pixel.
+ * Not one by one: each change of number makes the browser rebuild every material. The viewer has the new ones prepared on
+ * the side (`ready`), so switching the first fan's lights on doesn't freeze the view.
  */
 export const LAMPS = 4;
 /** Brightness of a one-fan lamp, for distances in mm: a white case throws far more of it back than a black one. */
@@ -82,6 +83,8 @@ function halo(kind: 'white' | 'rainbow'): THREE.DataTexture {
 export interface FanGlow {
   /** Light the case for these fans (none switches the lamps off); `pale` for a white or light-coloured case. */
   set: (lights: FanLight[], pale?: boolean) => void;
+  /** Run `prepare` with the lamps as they will be for these fans, then put them back as they are. */
+  ready: <T>(lights: FanLight[], prepare: () => T) => T;
   /** Move rainbow lamps and halos on to time `now` (ms), in step with the fans' own rainbow. */
   drift: (now: number) => void;
   dispose: () => void;
@@ -90,6 +93,7 @@ export interface FanGlow {
 export function createFanGlow(root: THREE.Scene): FanGlow {
   const lamps = Array.from({ length: LAMPS }, () => {
     const l = new THREE.PointLight('#ffffff', 0, REACH, 2);
+    l.visible = false;
     root.add(l);
     return l;
   });
@@ -108,9 +112,21 @@ export function createFanGlow(root: THREE.Scene): FanGlow {
     for (const m of moving) m.colour.setHSL((now / 4000 + m.offset) % 1, 1, 0.5);
     if (haloTex.rainbow) haloTex.rainbow.rotation = (-now / 4000) * Math.PI * 2;
   };
+  const show = (on: boolean) => {
+    const was = lamps[0]!.visible;
+    for (const l of lamps) l.visible = on;
+    return was;
+  };
   return {
+    ready: (lights, prepare) => {
+      const was = show(lights.length > 0);
+      const out = prepare();
+      show(was);
+      return out;
+    },
     set: (lights, pale) => {
       clear();
+      show(lights.length > 0);
       const plan = planLamps(lights, pale);
       lamps.forEach((l, i) => {
         const p = plan[i];
