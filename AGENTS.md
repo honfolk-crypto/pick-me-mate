@@ -29,6 +29,8 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Flat plan drawing | `apps/web/src/lib/renderSvg.ts`, `components/Preview.tsx` |
 | 3D view | `apps/web/src/lib/scene3d.ts` (scene), `components/Viewer3D.tsx`, `lib/fanModel.ts`, `lib/gpuPlace.ts` |
 | One part on its own in 3D (part pages) | `apps/web/src/components/PartViewer3D.tsx` (view), `lib/partModel.ts` (fits the part to an invisible bench in `scene3d.ts` and keeps only the part, so both views always match), `lib/looseParts.ts` (bare CPUs and drives), `lib/stage3d.ts` (renderer and lights shared with the build view); test `partModel.test.ts` |
+| Keeping the 3D view smooth | `apps/web/src/lib/batch3d.ts` (joins a finished model's look-alike pieces, run by both viewers, never by the builders), `createPace` in `stage3d.ts` (softer picture while turning on slow devices), shadows drawn once per model in `ground()`; test `batch3d.test.ts` |
+| Soft shade in corners and between parts | `apps/web/src/lib/occlude3d.ts` (a small 3D grid of where the parts are, made once per model by `batch3d.ts` and read in the materials' shader); studio, lights and backdrop in `stage3d.ts`; test `occlude3d.test.ts` |
 | 3D overlap and fit tests | `apps/web/src/lib/scene3d.test.ts` (no part through another), `fit3d.test.ts` (parts inside the case, radiator in every position; known problems listed in it) |
 | Airflow in the 3D view (streams through the case, blue to orange) | `apps/web/src/lib/airflow.ts` (paths and drawing), scene data gathered at the end of `buildPcModel` in `scene3d.ts`; test `airflow.test.ts` |
 | AIO radiators (rails, tanks, channels, fins, screws) and the woven tube sleeve | `apps/web/src/lib/radiator.ts`; sources in `docs/AIO_LOOKS.md` |

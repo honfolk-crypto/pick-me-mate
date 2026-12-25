@@ -38,10 +38,10 @@ describe('power supply looks', () => {
     expect(look(/Leadex III Gold 850W White/)).toBe('sf-leadex');
   });
 
-  it('gives every other unit its own measured look, thirty-three designs in all', () => {
+  it('gives every other unit its own measured look, thirty-four designs in all', () => {
     const looks = psus.map((p) => psuLookFor(p));
     for (const [i, p] of psus.entries()) expect(looks[i], `${p.brand} ${p.name}`).not.toBeNull();
-    expect(new Set(looks.filter(isMeasured)).size).toBe(33);
+    expect(new Set(looks.filter(isMeasured)).size).toBe(34);
     expect(looks.filter(isMeasured)).toHaveLength(62);
   });
 });

@@ -486,11 +486,14 @@ export class CaseKit {
 
   /** A flat plate with cut-outs, from depth d0 to d1: an outline (rectangle with corner radius, or points). */
   plate(f: Face, o: Rect | [number, number][], d0: number, d1: number, m: THREE.Material, holes: Hole[] = [], rad = 0) {
-    const depth = d1 - d0;
     if (this.rails.length && m !== this.m.glass && m !== this.m.frit) holes = [...holes, ...this.railCuts(f, o, d0, d1, holes)];
+    this.put(f, this.slab(o, d0, d1, holes, rad), m);
+  }
+  /** The solid behind `plate`, its triangles unshared. */
+  protected slab(o: Rect | [number, number][], d0: number, d1: number, holes: Hole[] = [], rad = 0): THREE.BufferGeometry {
+    const depth = d1 - d0;
     const g = cut([o, rad, holes, depth], () => new THREE.ExtrudeGeometry(this.shape(o, rad, holes), { depth, bevelEnabled: false, curveSegments: 8 }));
-    g.translate(0, 0, d0);
-    this.put(f, g, m);
+    return g.translate(0, 0, d0);
   }
 
   /** A perforated sheet at depth d: the holes really let the inside show. */

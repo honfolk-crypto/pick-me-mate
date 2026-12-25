@@ -336,6 +336,8 @@ label.tick{display:inline-flex;gap:6px;align-items:center;margin:0 10px 0 0;colo
 .stage.three{overflow:hidden;cursor:grab;touch-action:none;min-height:200px}
 .stage.three:active{cursor:grabbing}
 .stage.three canvas{display:block}
+.stage.three{position:relative}
+.three-wait{position:absolute;inset:0;display:grid;place-items:center;color:#a9adb6;pointer-events:none}
 .stage.three.loading{display:grid;place-items:center;aspect-ratio:1/.85;color:var(--muted)}
 .lcd-ctl{margin:12px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel-2)}
 .lcd-ctl .swatch{margin-right:0}
@@ -794,7 +796,6 @@ tr.prices-row td{border-top:0;padding-top:0}
   .pc-cell{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;text-align:left}
   .pc-more{margin-left:0;max-width:none}
 }
-=======
 /* Part reviews (part details page) */
 .pdet-rating{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--text);width:max-content}
 .pdet-rating:hover .hint{text-decoration:underline}
