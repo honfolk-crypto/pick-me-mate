@@ -208,7 +208,7 @@ def compact(d, w, h, img):
             q['steps'] = steps
         light = c.get('light')
         if light:
-            if isinstance(light, dict) or (light and isinstance(light[0][0], (int, float))):
+            if isinstance(light, dict) or isinstance(light[0], list) and isinstance(light[0][0], (int, float)):
                 light = [light]
             q['light'] = [pts(outline(p)) for p in light]
         covers.append(q)
