@@ -36,6 +36,8 @@ export interface Raised {
   finish?: Finish;
   /** How far its sides slope in, in mm; 0.2 when left out. */
   slope?: number;
+  /** Where its sides meet the plate, one point for each of `pts`, when they slope by different amounts. */
+  foot?: Pt[];
   /** Its colour and finish on the far side, where that differs. */
   back?: { col: string; finish: Finish };
 }
@@ -608,24 +610,51 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
       },
     };
   },
+  // Traced from Corsair's own picture, at 1500 pixels to half a stick; the far side's label from thepcenthusiast's photos.
   'vengeance-lpx': () => {
-    const teeth = (x0: number, n: number): Pt[] => range(n).flatMap((i): Pt[] => [[x0 + i * 40, 975], [x0 + 4 + i * 40, 962], [x0 + 18 + i * 40, 962], [x0 + 22 + i * 40, 975]]);
+    const W = 3077;
+    const teeth = range(7).map((i) => 250 + i * 125.8);
+    const edge: Pt[] = [[140, 142], [244, 142], [250, 122], ...teeth.flatMap((x): Pt[] => [[x, 100], [x + 6, 82], [x + 56, 82], [x + 62, 100], [x + 66, 122]]), [1098, 122], [1104, 104]];
+    const plate = (p: Pen) => {
+      // Where each tooth is rolled over the top, and the long edge of the middle part.
+      p.poly('rgba(255,255,255,0.3)', ...teeth.flatMap((x) => both(rect(x + 4, 82, x + 58, 100), W)), rect(1104, 104, W - 1104, 119));
+      p.poly('rgba(0,0,0,0.55)', ...teeth.slice(0, 6).flatMap((x) => both(rect(x + 67, 122, x + 121, 130), W)));
+      p.line('rgba(255,255,255,0.16)', 5, ...both([[1070, 215], [1180, 498], [1539, 498]], W), ...both([[1112, 645], [1118, 492], [1182, 640]], W));
+      for (const x of [1284, 1412, 1538.5]) p.line('rgba(255,255,255,0.2)', 5, ...both([[x - 30, 645], [x - 28, 572], [x - 20, 565], [x + 20, 565], [x + 28, 572], [x + 30, 645]], W));
+      p.line('rgba(255,255,255,0.35)', 5, [[1176, 366], [W - 1176, 366]]);
+    };
     return {
-      frame: [765, 1418, 1122, 962],
+      frame: [170, 2905, 765, 80],
       ddr4: true,
-      key: 0.53,
-      body: [[766, 978], ...teeth(772, 5), [972, 975], [978, 968], [1206, 968], [1212, 975], ...teeth(1222, 5), [1417, 978], [1417, 996], [1410, 1000], [1410, 1086], [773, 1086], [773, 1000], [766, 996]],
+      key: 0.541,
+      body: [...edge, ...flip([...edge], W).reverse(), [2935, 245], [2830, 252], [2830, 645], [250, 645], [250, 252], [140, 245]],
       raised: [
-        { pts: [[968, 970], [1216, 970], [1190, 1060], [996, 1060]], up: 0.7, slope: 0.6 },
-        ...[782, 1222].flatMap((x0) => range(7).map((i) => ({ pts: rect(x0 + i * 27.5, 981, x0 + 22 + i * 27.5, 1084), up: 0.55, slope: 0.6 }))),
-        ...[1012, 1043, 1074, 1105, 1136].map((x): Raised => ({ pts: [[x + 2, 1070], [x + 20, 1070], [x + 23, 1085], [x - 1, 1085]], up: 0.45, slope: 0.4 })),
-        { pts: [[986, 975], [1198, 975], [1180, 1028], [1006, 1028]], up: 0.95, col: '#08090a', finish: 'gloss' },
+        ...teeth.flatMap((x) => both(rect(x + 1, 126, x + 61, 642), W)).map((pts): Raised => ({ pts, up: 0.42, slope: 0.3 })),
+        { pts: [[1066, 126], [1084, 215], [1182, 497], [W - 1182, 497], [W - 1084, 215], [W - 1066, 126]], up: 0.75, slope: 0.6 },
+        ...[1284, 1412, 1538.5, 1665, 1793].map((x): Raised => ({ pts: [[x - 30, 643], [x - 28, 572], [x - 20, 565], [x + 20, 565], [x + 28, 572], [x + 30, 643]], up: 0.45, slope: 0.4 })),
+        ...both([[1112, 643], [1118, 492], [1182, 643]], W).map((pts): Raised => ({ pts, up: 0.45, slope: 0.3 })),
+        { pts: [[1115, 150], [W - 1115, 150], [W - 1180, 360], [1180, 360]], up: 0.95, col: '#060607', finish: 'gloss', back: { col: '#c9ccd1', finish: 'satin' } },
       ],
       art: (p) => {
-        p.tech('VENGEANCE', 1091, 993, 164, '#e6df1c', { h: 17, weight: 0.27, gap: 0.14 });
-        p.tech('LPX', 1091, 1013, 48, '#b9bcc2', { h: 11, weight: 0.16, gap: 0.2 });
-        p.tech('DDR4', 1091, 1043, 36, '#f2f3f5', { h: 9.5, weight: 0.24 });
+        plate(p);
+        // Faint wings printed on the label.
+        p.poly('#17181b', ...both([[1200, 340], [1370, 275], [1420, 300], [1330, 350]], W), ...both([[1140, 152], [1380, 152], [1440, 175], [1160, 190]], W));
+        p.poly('#101113', ...both([[1180, 215], [1420, 300], [1330, 350], [1190, 350]], W));
+        p.tech('VENGEANCE', 1537, 225, 704, '#e9e11c', { h: 62, weight: 0.24, gap: 0.14 });
+        p.tech('LPX', 1540, 301, 204, '#c3c6cb', { h: 40, weight: 0.17, gap: 0.2 });
+        p.word('DDR4', 1538.5, 425, 154, '#f2f3f5', { weight: 800 });
       },
+      back: (p) => {
+        plate(p);
+        p.group(1538.5, () => {
+          smallPrint(p, 1230, 1600, [172], 22, '#2a2c31');
+          code(p, 1215, 206, 1640, 246, '#1d1f23');
+          smallPrint(p, 1240, 1640, [262, 300], 18, '#3a3c42');
+          p.word('CE', 1800, 285, 110, '#1d1f23', { weight: 500 });
+          smallPrint(p, 1690, 1890, [176], 16, '#2a2c31');
+        });
+      },
+      top: (p) => p.tech('CORSAIR', 1538.5, 3.5, 300, '#d6d8dc', { h: 42, weight: 0.17, gap: 0.24 }),
     };
   },
   // Read off Kingston's own datasheets, square-on: picture pixels for DDR4, tenths of a mm for DDR5.
@@ -760,51 +789,110 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
     };
   },
   // The bare board: chips and parts are drawn by ramStyles.ts, this is the maker's sticker.
+  // funkykit's photos of the bare stick. The chips and parts are drawn by ramStyles.ts, this is the maker's label.
   'crucial-bare': () => ({
     frame: [193, 686, 382, 271],
     body: [],
     // Drawn on the board itself: its rows of vias and the edge of the ground plane.
     relief: (p) => {
-      p.dots('#14161b', 0.9, [...range(38).flatMap((i): Pt[] => [[214 + i * 4.8, 298 - (i % 2) * 3], [474 + i * 4.8, 298 - (i % 2) * 3]]), ...range(24).map((i): Pt => [400 + i * 3.6, 332 - (i % 2) * 3])]);
-      p.line('#1b1e25', 0.7, [[200, 372], [200, 283], [207, 276], [396, 276], [396, 306], [408, 318], [462, 318], [474, 306], [474, 276], [672, 276], [679, 283], [679, 372]]);
+      p.dots('#2c2d33', 0.8, [...range(38).flatMap((i): Pt[] => [[214 + i * 4.8, 298 - (i % 2) * 3], [474 + i * 4.8, 298 - (i % 2) * 3]]), ...range(24).map((i): Pt => [400 + i * 3.6, 332 - (i % 2) * 3])]);
+      p.line('#26272d', 0.7, [[200, 372], [200, 283], [207, 276], [396, 276], [396, 306], [408, 318], [462, 318], [474, 306], [474, 276], [672, 276], [679, 283], [679, 372]]);
+      // Runs of copper under the lacquer, a solder pad with the maker's code, and the gold rings in the corners.
+      p.line('#1d1e23', 0.6, ...range(16).map((i): Pt[] => [[402 + i * 3.4, 374], [402 + i * 3.4, 350 - (i % 4) * 3], [398 + i * 3.4, 344 - (i % 4) * 3]]));
+      matrix(p, 498, 281, 9, '#b9764a');
+      p.dots('#c9a04e', 2.6, [[202, 277], [677, 277]]);
+      p.dots('#101114', 1.3, [[202, 277], [677, 277]]);
+      p.dots('#c9a04e', 0.8, [[222, 312], [226, 312], [230, 312], [640, 312], [644, 312], [648, 312]]);
     },
     art: (p) => {
-      p.poly('#1d9ad6', rect(468, 318, 542, 364));
-      p.poly('#17181c', rect(542, 318, 660, 364));
-      p.word('crucial', 505, 338, 58, '#ffffff', { weight: 700 });
-      p.word('by Micron', 505, 348, 20, '#ffffff', { weight: 600 });
-      p.line('#ffffff', 0.7, [[478, 348], [492, 348]], [[518, 348], [532, 348]]);
+      p.poly('#1787dc', [[471, 317], [543, 317], [543, 365], [471, 365], [469, 363], [469, 319]]);
+      p.poly('#121316', [[543, 317], [658, 317], [660, 319], [660, 363], [658, 365], [543, 365]]);
+      crucial(p, 505.5, 334, 57, '#ffffff');
+      p.word('Removal will void warranty', 506, 359, 60, '#ffffff', { weight: 700 });
       const say = '#e4e6ea';
-      p.word('16GB DDR5-5600 UDIMM 1.1V CL46', 597, 357, 104, say, { weight: 600 });
-      p.word('CT16G56C46U5', 575, 350, 46, say, { weight: 600 });
-      for (const [x0, y0, n] of [[547, 321, 8], [637, 321, 8]] as const) for (const i of range(n * n)) if ((i * 7 + ((i * i) % 11)) % 3) p.poly(say, rect(x0 + (i % n) * 2.2, y0 + Math.floor(i / n) * 2.2, x0 + 2.2 + (i % n) * 2.2, y0 + 2.2 + Math.floor(i / n) * 2.2));
-      p.word('CE', 578, 330, 14, say, { weight: 700 });
-      // The marks on the chips left of the sticker.
-      for (const i of range(4)) p.word('D8DDZ', 229 + i * 41.8, 344, 18, '#6f7178', { weight: 500, turn: 90 });
+      p.word('16GB DDR5-5600 UDIMM 1.1V CL46', 600, 360, 108, say, { weight: 600 });
+      p.word('CT16G56C46U5', 572, 351.5, 52, say, { weight: 600 });
+      smallPrint(p, 547, 640, [340.5], 5, say);
+      matrix(p, 547, 320, 16, say);
+      matrix(p, 641, 320, 16, say);
+      p.word('CE', 574, 328, 15, say, { weight: 500 });
+      p.word('UK', 591, 324.5, 11, say, { weight: 700 });
+      p.word('CA', 591, 332.5, 11, say, { weight: 700 });
+      p.dots(say, 6, [[607, 328]]);
+      p.dots('#121316', 4.8, [[607, 328]]);
+      p.word('20', 607, 328, 6, say, { weight: 700 });
+      smallPrint(p, 618, 636, [321, 329], 5, say);
+      // The marks on the chips left of the label, which read up the stick.
+      for (const i of range(4)) {
+        const x = 212 + i * 41.8;
+        p.word('2MG45', x + 11, 346, 19, '#a9abb1', { weight: 500, turn: -90 });
+        p.word('D8DDZ', x + 18, 346, 19, '#a9abb1', { weight: 500, turn: -90 });
+        p.line('#a9abb1', 0.8, [[x + 9, 329], [x + 14, 322], [x + 20, 325], [x + 15, 332], [x + 9, 329]]);
+        p.dots('#7d7f86', 1.6, [[x + 27, 361]]);
+        matrix(p, x + 25, 328, 5, '#8b8d94');
+      }
     },
   }),
-  'crucial-pro': () => ({
-    frame: [0, 400, 95, 3],
-    body: [[8, 3], [392, 3], [392, 80], [8, 80]],
-    raised: [{ pts: rect(8, 3, 392, 11), up: 0.5 }, { pts: rect(8, 26, 392, 72), up: 0.4, slope: 0.3 }],
-    relief: (p) => p.line(DARK, 1.2, [[8, 13], [392, 13]], [[8, 16], [392, 16]], [[8, 76], [392, 76]]),
-    art: (p) => {
-      crucial(p, 62, 42, 54, '#a9adb5');
-      p.word('DDR5 Pro', 356, 60, 44, '#c9ccd2', { weight: 600 });
-    },
-  }),
-  'crucial-pro-oc': (pale) => ({
-    frame: [0, 400, 105, 3],
-    body: [[8, 5], [30, 3], [370, 3], [392, 5], [392, 90], [8, 90]],
-    raised: [{ pts: [[52, 32], [348, 32], [378, 90], [22, 90]], up: 0.9, slope: 2.2 }],
-    art: (p) => {
-      // Folded-paper facets: the upper slope catches the light, the ends turn away from it.
-      p.poly(pale ? 'rgba(90,96,108,0.16)' : 'rgba(255,255,255,0.07)', [[30, 3], [370, 3], [348, 32], [52, 32]]);
-      for (const s of both([[8, 5], [30, 3], [52, 32], [22, 90], [8, 90]])) p.poly(pale ? 'rgba(60,66,78,0.28)' : 'rgba(255,255,255,0.14)', s);
-      p.line(pale ? '#b5b9c1' : '#3a3d44', 1.2, [[30, 3], [52, 32], [348, 32], [370, 3]], [[52, 32], [22, 90]], [[348, 32], [378, 90]]);
-      crucial(p, 200, 58, 64, pale ? '#7d828b' : '#b9bcc2');
-    },
-  }),
+  // The maker's picture, and Newegg Insider's photo of a pair in a board: ribbed black metal, a tab with its name on top.
+  'crucial-pro': () => {
+    const ribs = (p: Pen) => {
+      for (const y of [6, 8.5, 14, 17, 73.5, 76]) p.line('rgba(0,0,0,0.75)', 0.7, [[8, y], [392, y]]);
+      for (const y of [7, 9.5, 15, 18, 26.6, 74.5, 77]) p.line('rgba(255,255,255,0.13)', 0.5, [[8, y], [392, y]]);
+      crucial(p, 62, 50, 58, '#e4e6ea');
+      p.word('DDR5 Pro', 356, 40, 44, '#e4e6ea', { weight: 700 });
+    };
+    return {
+      frame: [0, 400, 95, 3],
+      twin: true,
+      body: [[8, 3], [392, 3], [392, 80], [8, 80]],
+      raised: [{ pts: rect(8, 3, 392, 11), up: 0.5, finish: 'brushed', col: '#26272b' }, { pts: rect(8, 26, 392, 72), up: 0.4, slope: 0.3, finish: 'brushed', col: '#26272b' }],
+      relief: (p) => p.line(DARK, 1.2, [[8, 13], [392, 13]], [[8, 16], [392, 16]], [[8, 76], [392, 76]]),
+      top: (p) => {
+        p.line('#b9bcc2', 0.5, [[158, 5.7], [162, 4.6], [166, 1.3], [234, 1.3], [238, 4.6], [242, 5.7]]);
+        p.word('Crucial DDR5 Pro', 200, 3.4, 58, '#e4e6ea', { weight: 700 });
+      },
+      back: (p) => {
+        ribs(p);
+        crucialLabel(p, 138, 52, 262, 71);
+      },
+      art: ribs,
+    };
+  },
+  // Traced from ThinkComputers' square-on photos of both sides: folded like paper, and wider than its board at the top.
+  'crucial-pro-oc': (pale) => {
+    const folds = (p: Pen) => {
+      const [up, side, corner, low] = pale
+        ? ['rgba(88,94,125,0.17)', 'rgba(88,94,125,0.09)', 'rgba(255,255,255,0.55)', 'rgba(88,94,125,0.07)']
+        : ['rgba(255,255,255,0.09)', 'rgba(255,255,255,0.05)', 'rgba(255,255,255,0.17)', 'rgba(255,255,255,0.04)'];
+      p.poly(up, [[125, 25], [1463, 25], [1485, 128], [122, 128]]);
+      p.poly(side, ...both([[25, 118], [122, 128], [122, 340], [65, 385], [65, 212], [25, 200]], 1588));
+      p.poly(corner, ...both([[25, 25], [125, 25], [25, 118]], 1588));
+      p.poly(low, [[122, 340], [1466, 340], [1523, 385], [65, 385]]);
+    };
+    const ink = pale ? '#8b9190' : '#c3c6cb';
+    return {
+      frame: [36, 1552, 425, 28],
+      key: 0.527,
+      twin: true,
+      body: [[25, 34], [34, 25], [1554, 25], [1563, 34], [1563, 190], [1550, 200], [1530, 201], [1523, 212], [1523, 372], [1510, 385], [78, 385], [65, 372], [65, 212], [58, 201], [38, 200], [25, 190]],
+      raised: [
+        {
+          foot: [[125, 27], [1463, 27], [1561, 118], [1561, 196], [1521, 214], [1521, 383], [67, 383], [67, 214], [27, 196], [27, 118]],
+          pts: [[122, 128], [1466, 128], [1466, 128.1], [1466, 196], [1466, 214], [1466, 340], [122, 340], [122, 214], [122, 196], [122, 128.1]],
+          up: 0.95,
+        },
+      ],
+      art: (p) => {
+        folds(p);
+        crucial(p, 800, 214, 278, ink);
+      },
+      back: (p) => {
+        folds(p);
+        p.word('Crucial DDR5 Pro', 800, 162, 292, ink, { weight: 700 });
+        crucialLabel(p, 540, 222, 1056, 314);
+      },
+    };
+  },
   lancer: lancer(false),
   'lancer-rgb': lancer(true),
   // Pixels of LanOC's square-on photo; the far side has the same print and a sticker.
@@ -861,7 +949,25 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
       art: print,
     };
   },
+  // ThinkComputers' square-on photos of both sides: the far one is the same plate, with a white sticker across its middle.
   'viper-venom': () => ({
+    twin: true,
+    sticker: {
+      box: [610, 246, 1112, 370],
+      art: (p) => {
+        const ink = '#15161a';
+        p.poly('#f4f5f6', rect(610, 246, 1112, 370));
+        smallPrint(p, 626, 880, [258], 17, ink);
+        smallPrint(p, 626, 770, [282], 12, ink);
+        smallPrint(p, 626, 796, [303, 325], 10, ink);
+        p.word('WARRANTY VOID IF REMOVED', 756, 355, 262, ink, { weight: 700 });
+        p.word('Made In Taiwan', 972, 266, 104, ink, { weight: 600 });
+        p.word('P', 1072, 266, 24, '#1d4fa3', { weight: 800, slant: 1 });
+        p.dots('#1d4fa3', 2, [[1046, 260], [1052, 268], [1040, 270], [1056, 258]]);
+        code(p, 812, 290, 1092, 338, ink);
+        smallPrint(p, 924, 1050, [349], 11, ink);
+      },
+    },
     frame: [270, 1508, 452, 43],
     body: [[288, 50], [300, 43], [1490, 48], [1506, 70], [1506, 190], [1492, 215], [1492, 404], [288, 404]],
     raised: [
@@ -973,9 +1079,32 @@ function vengeance(p: Pen, x: number, y: number, w: number, ink: string) {
     p.tech('VeNGEaNCe', x, y, w, ink, { h: w * 0.115, weight: 0.13, gap: 0.24, accent: '#d9d02c' });
   });
 }
-/** crucial, underlined by its small "by Micron". */
+/** crucial, its long bar standing in for the dot of the i, over its small "by Micron". */
 function crucial(p: Pen, x: number, y: number, w: number, ink: string) {
-  p.word('crucial', x, y, w, ink, { weight: 600 });
-  p.word('by Micron', x, y + w * 0.24, w * 0.36, ink, { weight: 500 });
-  p.line(ink, 0.8, [[x - w * 0.4, y + w * 0.24], [x - w * 0.22, y + w * 0.24]], [[x + w * 0.22, y + w * 0.24], [x + w * 0.4, y + w * 0.24]]);
+  const at = (pts: Pt[]): Pt[] => pts.map(([a, b]) => [x + a * w, y + b * w]);
+  p.group(x, () => {
+    p.word('cruc\u0131al', x, y, w, ink, { weight: 700 });
+    p.poly(ink, at([[-0.44, -0.09], [0.2, -0.158], [0.238, -0.158], [0.238, -0.09], [0.165, -0.107]]));
+    p.word('by Micron', x, y + w * 0.23, w * 0.42, ink, { weight: 600 });
+    p.line(ink, w * 0.008, at([[-0.49, 0.23], [-0.24, 0.23]]), at([[0.24, 0.23], [0.49, 0.23]]));
+  });
+}
+/** Crucial's black label: a code at each end, the approval marks and three lines of small print. */
+function crucialLabel(p: Pen, x0: number, y0: number, x1: number, y1: number) {
+  p.group((x0 + x1) / 2, () => {
+    const k = (y1 - y0) / 92;
+    const at = (a: number, b: number): Pt => [x0 + a * k, y0 + b * k];
+    const say = '#e6e8eb';
+    const right = (x1 - x0) / k;
+    p.poly('#0d0e10', rect(x0, y0, x1, y1));
+    matrix(p, ...at(28, 18), 54 * k, say);
+    matrix(p, ...at(right - 86, 18), 54 * k, say);
+    p.word('CE', ...at(120, 28), 46 * k, say, { weight: 500 });
+    p.word('UK', ...at(123, 57), 34 * k, say, { weight: 700 });
+    p.word('CA', ...at(123, 78), 34 * k, say, { weight: 700 });
+    for (const [i, end] of [150, 236, 136].entries()) smallPrint(p, at(150, 0)[0], at(150 + end, 0)[0], [at(0, 22 + i * 23)[1]], 13 * k, say);
+    p.dots(say, 14 * k, [at(right - 112, 28)]);
+    p.dots('#0d0e10', 11 * k, [at(right - 112, 28)]);
+    p.word('20', ...at(right - 112, 28), 14 * k, say, { weight: 700 });
+  });
 }

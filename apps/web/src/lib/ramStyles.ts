@@ -257,7 +257,7 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
   // ----- circuit board and its gold contacts, 144 a side, either side of the key notch -----
   const top = Math.min(bare ? h : h - 1.2, PCB_H - SEAT);
   const key = len * (D.key ?? (D.ddr4 ? KEY.ddr4 : KEY.ddr5));
-  add([new THREE.ExtrudeGeometry(boardShape(len, top, key), { depth: PCB, bevelEnabled: false, curveSegments: 5 }).translate(0, 0, b0)], reg.mat({ color: bare ? '#262a33' : '#121418', roughness: 0.55 }));
+  add([new THREE.ExtrudeGeometry(boardShape(len, top, key), { depth: PCB, bevelEnabled: false, curveSegments: 5 }).translate(0, 0, b0)], reg.mat({ color: bare ? '#15161a' : '#121418', roughness: 0.55 }));
   const pins: THREE.BufferGeometry[] = [];
   for (const [x0, x1] of [[3.2, key - 2.2], [key + 2.2, len - 3.2]] as const) {
     const n = Math.round((x1 - x0) / 0.85);
@@ -295,7 +295,7 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
   } else {
     for (const [x0, x1] of [[7, key - 8], [key + 8, len - 7]] as const) for (let x = x0, i = 0; x < x1; x += 1.7, i++) if (i % 7 < 5) both(caps, x, x + 0.6, 0.1, 1, 0.35);
   }
-  add(chips, reg.mat({ color: '#17181b', roughness: 0.5 }), bare);
+  add(chips, reg.mat({ color: bare ? '#2e3034' : '#17181b', roughness: 0.6 }), bare);
   add(caps, reg.mat({ color: '#a39b8c', metalness: 0.35, roughness: 0.45 }), false);
 
   const H = h + SEAT;
@@ -313,6 +313,8 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
     const t = face('bare', (p) => D.art(p, '#f2f3f5'));
     const etched = face('etched', (p) => D.relief?.(p));
     for (const [q, z] of [[etched, 0.03], [t, 0.9]] as const) if (q) add([new THREE.PlaneGeometry(len, H).translate(len / 2, h - H / 2, b1 + z)], reg.mat({ map: q, transparent: true, depthWrite: false, roughness: 0.5 }), false);
+    // The far side has no chips, only the same copper under its lacquer.
+    if (etched) add([new THREE.PlaneGeometry(len, H).rotateY(Math.PI).translate(len / 2, h - H / 2, b0 - 0.05)], reg.mat({ map: etched, transparent: true, depthWrite: false, roughness: 0.5 }), false);
     return out;
   }
 
@@ -330,6 +332,35 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
   /** A raised part standing `d` out of the plate at z, its sides sloping in by `slope` mm. */
   const rise = (pts: Pt[], z: number, d: number, slope: number) =>
     new THREE.ExtrudeGeometry(shape(pts), { depth: 0.01, bevelEnabled: true, bevelThickness: d, bevelSize: slope, bevelOffset: -slope, bevelSegments: 1 }).translate(0, 0, z);
+
+  /** The same, with its sides reaching out to a foot of any shape. */
+  const loft = (pts: Pt[], foot: Pt[], z: number, d: number) => {
+    const at: number[] = [];
+    const [a, b] = [foot, pts].map((q) => q.map(([x, y]): Pt => [X(x), Y(y)])) as [Pt[], Pt[]];
+    const tri = (...q: [number, number, number][]) => at.push(...q.flat());
+    const cap = THREE.ShapeUtils.triangulateShape(b.map(([x, y]) => new THREE.Vector2(x, y)), []);
+    // Points run clockwise seen from the front, as in the pictures.
+    for (const s of [1, -1]) {
+      const face = (...q: [number, number, number][]) => (s > 0 ? tri(...q) : tri(...q.reverse()));
+      for (let i = 0; i < a.length; i++) {
+        const j = (i + 1) % a.length;
+        const [p, q, r, t]: [number, number, number][] = [[...a[i]!, z], [...a[j]!, z], [...b[j]!, z + s * d], [...b[i]!, z + s * d]];
+        face(p!, r!, q!);
+        face(p!, t!, r!);
+      }
+      for (const [i, j, k] of cap as [number, number, number][]) {
+        const [p, q, r] = [b[i]!, b[j]!, b[k]!];
+        const ccw = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]) > 0;
+        const [u, v] = ccw ? [q, r] : [r, q];
+        face([...p, z + s * d], [...u, z + s * d], [...v, z + s * d]);
+      }
+    }
+    const g3 = new THREE.BufferGeometry();
+    g3.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
+    g3.setAttribute('uv', new THREE.Float32BufferAttribute(new Array((at.length / 3) * 2).fill(0), 2));
+    g3.computeVertexNormals();
+    return g3;
+  };
 
   // ----- heatspreader: a plate either side of the board, closed along the top -----
   const lit = c.rgb && !!D.light;
@@ -376,7 +407,9 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
   for (const r of D.raised ?? []) {
     const d = INSET * r.up * 0.95;
     for (const back of [false, true]) {
-      const q = mapped(back ? rise(far(r.pts), f0, d, r.slope ?? 0.2) : rise(r.pts, f1, d, r.slope ?? 0.2), back && twin);
+      const place = (pts: Pt[]) => (back ? far(pts) : pts);
+      const z = back ? f0 : f1;
+      const q = mapped(r.foot ? loft(place(r.pts), place(r.foot), z, d) : rise(place(r.pts), z, d, r.slope ?? 0.2), back && twin);
       const col = (back && r.back?.col) || r.col;
       const finish = (back && r.back?.finish) || r.finish || 'paint';
       if (!col && finish === 'paint') same.push(q);
