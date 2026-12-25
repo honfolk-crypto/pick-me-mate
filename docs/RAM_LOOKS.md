@@ -34,6 +34,8 @@ Read by eye from these pictures; nothing is copied from them. The marks remain t
 | Vengeance RGB, Vengeance (DDR5) | StorageReview, YugaTech |
 | Vengeance RGB Pro | Overclock3D |
 | Vengeance LPX | Corsair's catalogue picture; the far side's label and the name on the top edge from thepcenthusiast.com |
+| Dominator Titanium | Corsair's catalogue picture; the top edge and the far side from [Tom's Hardware](https://www.tomshardware.com/reviews/corsair-dominator-titanium-first-edition-ddr5-6600-c32-2x32gb-review) (the white First Edition) |
+| Vulcan Z | TeamGroup's catalogue picture; the name on the top edge from [Tom's Hardware](https://www.tomshardware.com/reviews/t-force-vulcan-z-ddr4-3200-c16-memory-kit,6163.html) |
 | Lancer, Lancer Blade RGB | KitGuru, Overclock3D |
 | Lexar ARES RGB | LanOC, ThinkComputers |
 | T-Force Delta RGB | wccftech, Tech4Gamers |
@@ -61,11 +63,13 @@ stickers are drawn as marks that only look like print: no part or serial number 
 - The board under every heatspreader is laid out like the Crucial Pro's; DDR4 boards differ from the key notch only.
 - Memory chips are drawn on both sides of every board that has a heatspreader, whatever the kit's size.
 - Far sides not seen, and drawn with the near side's names: the lines not named above.
+- The Dominator Titanium's far side was seen on the white kit without lights; the black RGB one is assumed to be printed the same.
 - The Crucial Pro's label is drawn on the far side only; the photo of it shows one side.
 - How far each part stands out from the plate, on every line.
 
 ## Known limits
 
 - Names are drawn in one squared alphabet close to the makers' lettering, not in each maker's own. FURY and the viper's
-  head are drawn by eye; Lexar and crucial use the site's font.
+  head are drawn by eye; crucial uses the site's font. Lexar's
+  is traced from a photo.
 - The light runs through the whole rainbow on every RGB kit.

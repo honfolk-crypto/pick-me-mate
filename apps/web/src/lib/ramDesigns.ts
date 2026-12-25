@@ -415,6 +415,13 @@ const corsairLabel = (p: Pen, y: number) => p.group(667, () => {
   p.poly(ink, rect(628, y + 38, 876, y + 84));
   code(p, 638, y + 48, 866, y + 75, '#16171a');
 });
+const titaniumFace = (p: Pen) => {
+  p.line('#000', 1.6, [[544, 249], [951, 249]]);
+  p.mark(748, 274, corsair(18, '#e8eaed'));
+  p.word('DOMINATOR', 748, 294, 98, '#e8eaed', { weight: 500, gap: 0.38 });
+  p.word('TITANIUM', 748, 306, 50, '#9a9ea6', { weight: 400, gap: 0.5 });
+  upright(p, '//DHX', 921, 297, 26, '#6d717a');
+};
 const ripjawsM5 = (p: Pen, ink: string, pale: boolean) => {
   p.line(pale ? '#9a9ea6' : '#07080a', 2, [[968, 633], [1780, 633]], [[968, 646], [1780, 646]], [[968, 659], [1780, 659]]);
   p.group(1622, () => {
@@ -539,13 +546,29 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
     twin: true,
     screws: [[576, 271, 2.1], [919, 271, 2.1]],
     relief: (p) => p.line(DARK, 2, [[544, 249], [951, 249]]),
+    top: (p) => {
+      // A darker strip let into the cap, and the two screws that hold it.
+      p.poly('#0d0e10', [[559, 1.8], [936, 1.8], [940, 3.5], [936, 5.2], [559, 5.2], [555, 3.5]]);
+      p.tech('DOMINATOR', 747.5, 3.5, 78, '#8b8f97', { h: 4.6, weight: 0.14, gap: 0.5 });
+      p.dots('#4a4d53', 5, [[549, 3.5], [946, 3.5]]);
+      p.dots('#050506', 3, [[549, 3.5], [946, 3.5]]);
+    },
+    back: (p) => {
+      titaniumFace(p);
+      // The kit's details and serial number under the name, in place of DDR5.
+      p.group(748, () => {
+        const ink = '#c9ccd2';
+        p.word('CE', 690, 338, 12, ink, { weight: 500 });
+        p.poly(ink, rect(704, 332, 730, 344));
+        code(p, 706, 334, 728, 342, '#16171a');
+        smallPrint(p, 736, 800, [332, 336.5, 341], 2.6, ink);
+        p.word('UK', 809, 335.5, 9, ink, { weight: 800 });
+        p.word('CA', 809, 340.5, 9, ink, { weight: 800 });
+      });
+    },
     art: (p) => {
-      p.line('#000', 1.6, [[544, 249], [951, 249]]);
-      p.mark(748, 274, corsair(18, '#e8eaed'));
-      p.word('DOMINATOR', 748, 294, 98, '#e8eaed', { weight: 500, gap: 0.38 });
-      p.word('TITANIUM', 748, 306, 50, '#9a9ea6', { weight: 400, gap: 0.5 });
+      titaniumFace(p);
       p.word('DDR5', 748, 338, 24, '#a9adb5', { weight: 600, tall: 1.5 });
-      upright(p, '//DHX', 921, 297, 26, '#6d717a');
     },
   }),
   // Tenths of a mm, off StorageReview's square-on photos of both sides.
@@ -1085,6 +1108,7 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
       dents: [...slots, ...deep],
       emboss: range(3).map((i) => shift([[134, 97], [152, 97], [160, 116], [156, 120], [144, 119]], i * 42, i * 10)),
       twin: true,
+      top: (p, ink) => p.tech('T-FORCE', 472, 3.5, 118, ink, { h: 15, slant: -0.12, weight: 0.25, gap: 0.12 }),
       art: (p, ink) => {
         face(p);
         wings(p, 472, 125, 91, ink);
