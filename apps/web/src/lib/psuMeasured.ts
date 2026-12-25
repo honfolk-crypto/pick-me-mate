@@ -38,7 +38,7 @@ interface PsuSpec {
   /** Clear long sides and cable end; what is seen through them is drawn by those sides' `more`. */
   clear?: 1;
   fan: { ac: AcEdge; holes: (size: Pt) => Draw; at: [u: number, v: number, r: number, blades: number, colour?: string, hub?: number, grooved?: boolean]; ink?: Draw; more?: (k: PsuKit, f: Frame) => void };
-  ac: { fan: FanEdge; holes: (size: Pt) => Draw; socket: Rect; ears?: 'h' | 'v'; /** How far its block stands out, mm. */ proud?: number; sw: Rect; swColour?: string; /** The switch's O is at its top or left end. */ oFirst?: true; ink?: Draw; more?: (k: PsuKit, f: Frame) => void };
+  ac: { fan: FanEdge; holes: (size: Pt) => Draw; socket: Rect; ears?: 'h' | 'v'; sw: Rect; swColour?: string; /** The switch's O is at its top or left end. */ oFirst?: true; ink?: Draw; more?: (k: PsuKit, f: Frame) => void };
   cables: { fan: FanEdge; rows?: Row[]; hole?: Pt; screws?: Pt[]; ink?: Draw; more?: (k: PsuKit, f: Frame) => void };
   near?: Side;
   far?: Side;
@@ -1697,7 +1697,7 @@ const pp12: PsuSpec = {
     more: (k, f) => { bqGrille('#141517')(k, f); k.print('hub', f, [160, 150], bqName(67, 72.6, 26, WHITE), -5.9); },
   },
   ac: {
-    fan: 'fan-down', socket: [11.8, 25.5, 34.2, 56.5], ears: 'v', proud: 4, sw: [38.4, 33, 52.6, 54],
+    fan: 'fan-down', socket: [11.8, 25.5, 34.2, 56.5], ears: 'v', sw: [38.4, 33, 52.6, 54],
     holes: (s) => hexes(4.03, 0.95)(s, (x, y) => PP12_HOLES(150 - x, 86 - y)),
     ink: (g) => at(g, 150, 86, () => {
       block(g, '#33342f', [121, 13.4, 135, 17.2], 0.4);
@@ -2866,7 +2866,7 @@ export function measuredPsu(look: MeasuredPsuId, c: { len: number; h: number; w:
   // ----- AC end -----
   const ac = F.ac(s.ac.fan);
   k.holed('ac', ac, end, all(s.ac.holes(end), (g) => area(g, '#000', acOpening(s.ac.socket))));
-  k.acSocket(ac, s.ac.socket, s.ac.ears, s.ac.proud);
+  k.acSocket(ac, s.ac.socket, s.ac.ears);
   // The fan is out of the light behind the lowest rows of holes.
   const g0 = 1 + k.cut;
   const low: Rect = s.ac.fan === 'fan-up' ? [g0, 1, w - g0, 32] : [g0, h - 32, w - g0, h - 1];
