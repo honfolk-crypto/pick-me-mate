@@ -1872,7 +1872,23 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       }
     }
     mark('pump');
-    if (radTube) addTubes(radTube.at, radTube.dir, tubeAt, tubeFace, radTube.across, sleeve, tubeSides);
+    // The head's sides further up, for boards where nothing gets out at the height of its own fittings.
+    // Many heads are narrower there than at their widest, so the sides are felt for on the pump as drawn.
+    const higher = (by: number): { at: THREE.Vector3; face: PumpFace } | null => {
+      const at = tubeAt.clone().setZ(tubeAt.z + by);
+      if (at.z > P(0, 0, z0 + pb.h * 0.75).z) return null;
+      const head = group.children.filter((o) => o.userData.part === 'pump');
+      for (const o of head) o.updateMatrixWorld(true);
+      const reach = (way: THREE.Vector3) => {
+        const most = Math.max(pb.w, pb.d ?? pb.w) + 5;
+        const hits = [-8, 0, 8].flatMap((o) =>
+          new THREE.Raycaster(at.clone().addScaledVector(way, most).add(new THREE.Vector3(way.y, way.x, 0).multiplyScalar(o)), way.clone().negate(), 0, most).intersectObjects(head, true).slice(0, 1).map((q) => most - q.distance),
+        );
+        return hits.length ? Math.max(...hits) : faceOn(tubeFace, way);
+      };
+      return { at, face: [reach(sideVector('front')), reach(sideVector('top')), reach(sideVector('back')), reach(sideVector('bottom'))] };
+    };
+    if (radTube) addTubes(radTube.at, radTube.dir, tubeAt, tubeFace, radTube.across, sleeve, tubeSides, higher);
   }
   mark('tubes');
 
@@ -1976,7 +1992,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * through the open space of the case around the other parts (see tubeRoute.ts), and come into whichever side of the
    * pump has a clear way in, as a builder would lay them. Should no clear way exist, they take a simple bend.
    */
-  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, face: PumpFace, across: THREE.Vector3, sleeve = '#121318', sides?: readonly PumpSide[]) {
+  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, face: PumpFace, across: THREE.Vector3, sleeve = '#121318', sides?: readonly PumpSide[], higher?: (by: number) => { at: THREE.Vector3; face: PumpFace } | null) {
     const tubeM = mat({ color: sleeve === '#121318' ? '#2c2e35' : sleeve, map: braid(), bumpMap: braid(), bumpScale: 1.5, roughness: 0.7 });
     const avoid = new Set(['gpu', 'ram', 'fans', 'radiator', 'psu', 'shroud', 'board', 'pump', 'drive', 'cooler']);
     const obstacles: THREE.Box3[] = [];
@@ -2002,9 +2018,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // A small board can hem the pump in with heatsinks, memory and the card, so low fittings have no way out sideways, or a tight one.
     // Real ones are elbows that swivel, so there the tubes climb beside the head.
     const above = a0.y > pumpAt.y + 40;
-    const search = () => {
-      // Where the fittings have one place, both ways out of them are weighed up: straight, and turned up as elbows.
-      if (sides) return [...find(false), ...find(true)];
+    const search = (all: boolean) => {
+      // Where the fittings have one place, or nothing else gets through, every way out of them is weighed up: straight, and turned up as elbows.
+      if (sides || all) return [...find(false), ...find(true)];
       let routes = find(false);
       // Tubes from a tank above the pump go in at the top of it, not round underneath, wherever there is a way.
       const fromTop = (r: { port: THREE.Vector3 }) => r.port.y > 0.5;
@@ -2016,34 +2032,58 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       }
       return routes;
     };
-    let routes = search();
-    if (!routes.length) {
-      ahead = [];
-      routes = search();
-    }
     // The two fittings stand side by side on the block's face, level with each other (parallel to the board).
     const pairOf = (curve: THREE.Curve<THREE.Vector3>, port: THREE.Vector3, open?: number) => tubePair(curve, across, 9, new THREE.Vector3().crossVectors(port, new THREE.Vector3(0, 0, 1)).normalize(), bounds, open);
     // Of the pump's sides, the one the tubes lie easiest in: the least bend, without going a long way round for it.
     const effort = ({ curve: c, port }: { curve: THREE.Curve<THREE.Vector3>; port: THREE.Vector3 }) => bendOf(c) + c.getLength() * 2e-5 + (above && port.y < -0.5 ? 1 : 0) + (a0.x > pumpAt.x + 40 && port.x < -0.5 ? 0.5 : 0);
-    const ways = [...routes.flatMap((r) => settleTube(r) ?? []).sort((p, q) => effort(p) - effort(q)), ...routes.map((r) => ({ curve: smoothPath(r.points, r.clear), side: r.pumpSide, port: r.port })).sort((p, q) => effort(p) - effort(q))];
-    if (!ways.length) {
-      const dx = a0.x - pumpAt.x;
-      const dy = a0.y - pumpAt.y;
-      const side = sides ? sideVector(sides[0]!) : Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
-      const e = pumpAt.clone().addScaledVector(side, faceOn(face, side) + FITTING_LEN);
-      const arm = Math.max(30, Math.min(110, a0.distanceTo(pumpAt) * 0.4));
-      ways.push({ curve: new THREE.CubicBezierCurve3(a0, a0.clone().addScaledVector(d, arm), e.clone().addScaledVector(side, arm), e), side, port: side });
-    }
-    // The first where neither tube of the pair touches a part, or else the one that comes nearest to that.
-    const others = obstacles.filter((b) => !b.containsPoint(pumpAt));
-    let best: { pair: THREE.Curve<THREE.Vector3>[]; side: THREE.Vector3; port: THREE.Vector3; gap: number } | undefined;
-    for (const { curve, side, port } of ways)
-      for (const open of [0.7, 0]) {
-        if (best && best.gap >= 5) break;
-        const pair = pairOf(curve, port, open);
-        const gap = pairGap(pair, others);
-        if (!best || gap > best.gap) best = { pair, side, port, gap };
+    type Laid = { pair: THREE.Curve<THREE.Vector3>[]; side: THREE.Vector3; port: THREE.Vector3; gap: number };
+    /** The best pair of tubes into the fittings as they stand now; with `all`, every way in is tried, and with `last`, a simple bend where nothing gets through. */
+    const lay = (all = false, last = false): Laid | undefined => {
+      const routes = search(all);
+      const ways = [...routes.flatMap((r) => settleTube(r) ?? []).sort((p, q) => effort(p) - effort(q)), ...routes.map((r) => ({ curve: smoothPath(r.points, r.clear), side: r.pumpSide, port: r.port })).sort((p, q) => effort(p) - effort(q))];
+      if (!ways.length) {
+        if (!last) return undefined;
+        const dx = a0.x - pumpAt.x;
+        const dy = a0.y - pumpAt.y;
+        const side = sides ? sideVector(sides[0]!) : Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
+        const e = pumpAt.clone().addScaledVector(side, faceOn(face, side) + FITTING_LEN);
+        const arm = Math.max(30, Math.min(110, a0.distanceTo(pumpAt) * 0.4));
+        ways.push({ curve: new THREE.CubicBezierCurve3(a0, a0.clone().addScaledVector(d, arm), e.clone().addScaledVector(side, arm), e), side, port: side });
       }
+      // The first where neither tube of the pair touches a part, or else the one that comes nearest to that.
+      const others = obstacles.filter((b) => !b.containsPoint(pumpAt));
+      let best: Laid | undefined;
+      for (const { curve, side, port } of ways)
+        for (const open of [0.7, 0]) {
+          if (best && best.gap >= 5) break;
+          const pair = pairOf(curve, port, open);
+          const gap = pairGap(pair, others);
+          if (!best || gap > best.gap) best = { pair, side, port, gap };
+        }
+      return best;
+    };
+    let best = lay();
+    // On a small board the heatsinks can stand right against the fittings on every side: there they sit further up the head.
+    let spot = { at: pumpAt, face };
+    const own = spot;
+    for (let by = 0; (best?.gap ?? 0) < 2 && by <= 48; by += 8) {
+      const up = by ? higher?.(by) : own;
+      if (!up) break;
+      ({ at: pumpAt, face } = up);
+      const next = lay(true);
+      if (next && next.gap > (best?.gap ?? -Infinity)) [best, spot] = [next, up];
+    }
+    ({ at: pumpAt, face } = best ? spot : own);
+    // Squeezed between a fan and the head, they may run along the very edge of its front.
+    if (!best || best.gap < 0) {
+      view.expandByVector(new THREE.Vector3(-12, -12, 0));
+      const next = lay(true);
+      if (next && next.gap > (best?.gap ?? -Infinity)) best = next;
+    }
+    if (!best) {
+      ahead = [];
+      best = lay(true, true);
+    }
     const { pair, side, port } = best!;
     const elbow = side !== port && Math.abs(side.dot(port)) < 0.5;
     // Fittings in the cooler's colour: black, or white on the white versions with white sleeves.

@@ -86,6 +86,13 @@ export function routeTubes(r: TubeRouteInput): TubeRoute[] {
     arm -= 10;
   }
   const a = r.start.clone().addScaledVector(dir, Math.max(ARM, arm));
+  // A tank right behind the fans of the next position: the tubes come out past those fans' edge, leaning away from what
+  // is beside them, before they turn.
+  if (r.obstacles.some((b) => b.containsPoint(a))) {
+    const lean = [dir.x, dir.y, dir.z].flatMap((v, i) => (Math.abs(v) > 0.5 ? [] : [new THREE.Vector3().setComponent(i, 1), new THREE.Vector3().setComponent(i, -1)]));
+    const spots = [0, 8, 16, 24].flatMap((by) => [28, 34, 40, 46].flatMap((k) => lean.map((v) => r.start.clone().addScaledVector(dir, k).addScaledVector(v, by))));
+    a.copy(spots.find((p) => !blocked(p)) ?? a);
+  }
   // The pump takes tubes on any of its four sides; the route picks the one with the easiest way in.
   // Each side can be taken straight out, or rising towards the glass to clear tall memory or heatsinks beside the pump.
   const names = Object.keys(SIDES) as PumpSide[];
@@ -629,12 +636,17 @@ export function settleTube(r: TubeRoute, room = r.room): { curve: THREE.Curve<TH
   return { curve: new THREE.CatmullRomCurve3(x, false, 'centripetal'), side: r.pumpSide, port: r.port };
 }
 
-/** How close (mm) a pair of tubes comes to any of the parts, by their centre lines, past the fittings at the tank. */
+/** How close (mm) a pair of tubes comes to any of the parts, by their centre lines, past the fittings at the tank. Below zero where they go through one, by how many of the points looked at do. */
 export function pairGap(pair: THREE.Curve<THREE.Vector3>[], parts: THREE.Box3[]): number {
   let least = Infinity;
+  let through = 0;
   for (const c of pair) {
     const from = c.getPoint(0);
-    for (const p of c.getPoints(80)) if (p.distanceTo(from) > 45) for (const b of parts) least = Math.min(least, b.distanceToPoint(p));
+    for (const p of c.getPoints(80)) {
+      if (p.distanceTo(from) <= 45) continue;
+      for (const b of parts) least = Math.min(least, b.distanceToPoint(p));
+      if (parts.some((b) => b.containsPoint(p))) through++;
+    }
   }
-  return least;
+  return through ? -through : least;
 }
