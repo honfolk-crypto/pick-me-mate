@@ -18,7 +18,7 @@ beforeAll(async () => {
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
 
-/** A full build with lit fans, airflow arrows and a mirrored (reversed) fan position. */
+/** A full build with lit fans, moving air and a mirrored (reversed) fan position. */
 function build() {
   let s = initialState;
   for (const slug of [
@@ -85,11 +85,12 @@ describe('a build joined up for drawing', () => {
       expect(r.getWorldPosition(new THREE.Vector3()).distanceTo(rotors[i]!)).toBeLessThan(0.01);
       expect(meshes(r).length).toBeGreaterThan(0);
     });
-    // Rainbow lights and airflow arrows are still in the picture for the viewer to move.
+    // Rainbow lights and the moving air are still in the picture for the viewer to move.
     const shown = new Set(after.map((m) => m.material));
     expect(b.rainbow.length).toBeGreaterThan(0);
     for (const m of b.rainbow) expect(shown.has(m)).toBe(true);
-    for (const x of b.arrows!) expect(x.parent).toBe(b.group);
+    expect(b.air).toBeDefined();
+    expect(b.air!.object.parent).toBe(b.group);
     a.dispose();
     b.dispose();
   }, 30_000);

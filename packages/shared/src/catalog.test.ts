@@ -96,8 +96,9 @@ function problems(p: Part<any>): string[] {
           (p.type === 'AIO' && ['round', 'square', 'rect'].includes(s.lcd.sh) && num(s.lcd.in, 1, 7) && Array.isArray(s.lcd.px) && s.lcd.px.length === 2 && s.lcd.px.every((n: number) => Number.isInteger(n) && n >= 64 && n <= 2500) && (s.lcd.sh !== 'rect' || s.lcd.px[0] !== s.lcd.px[1]) && [undefined, 1].includes(s.lcd.curve) && [undefined, 2].includes(s.lcd.n) && !(s.lcd.curve && s.lcd.sh !== 'rect')),
         'lcd (pump screen, AIOs only)',
       );
-      // A head with its screen on a stand or bracket (Thermalright Trofeo Vision) can be up to 190 mm wide.
-      need(s.pump === undefined || (p.type === 'AIO' && ['round', 'square'].includes(s.pump.sh) && num(s.pump.w, 40, 190) && optNum(s.pump.d, 40, 120) && optNum(s.pump.h, 25, 110) && [undefined, 1].includes(s.pump.est)), 'pump (block, AIOs only)');
+      // A head with its screen on a stand or bracket can be up to 190 mm wide (Thermalright Trofeo Vision) or 135 mm tall (Corsair TITAN II LCD).
+      // It can stand up to 125 mm off the CPU: TRYX publishes that as the CPU cooler clearance its HOLO and Panorama SE need.
+      need(s.pump === undefined || (p.type === 'AIO' && ['round', 'square'].includes(s.pump.sh) && num(s.pump.w, 40, 190) && optNum(s.pump.d, 40, 140) && optNum(s.pump.h, 25, 125) && [undefined, 1].includes(s.pump.est)), 'pump (block, AIOs only)');
       if (s.lcd && s.pump) {
         const [w, h] = screenFaceMm(s.lcd);
         need(w <= s.pump.w && h <= (s.pump.d ?? s.pump.w), 'lcd fits on the pump');
@@ -245,7 +246,7 @@ describe('parts.json', () => {
           !Array.isArray(a.fans) ||
           a.fans.length < 1 ||
           a.fans.length > (a.tw === 'down' ? 1 : 2) ||
-          !a.fans.every((f: unknown) => [92, 120, 130, 135, 140].includes(f as number)) ||
+          !a.fans.every((f: unknown) => [92, 100, 120, 130, 135, 140].includes(f as number)) ||
           !['alu', 'alu-black', 'black', 'white'].includes(a.col) ||
           !['noctua', 'black', 'white', 'grey', 'argb'].includes(a.fc) ||
           !optFlag(a.scr)

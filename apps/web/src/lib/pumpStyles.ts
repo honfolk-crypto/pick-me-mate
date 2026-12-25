@@ -13,13 +13,15 @@
  * nothing behind the socket comes lower than 26 mm (16 mm close in), so they clear both. pumpStyles.test.ts holds
  * every look to that.
  */
+import type { PumpFace, PumpSide } from './tubeRoute';
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { screenMm, type PumpScreen } from '@pcbuilder/shared';
 
 import { hueStrip, spun, turned } from './fanKit';
 import { merge } from './fanModel';
 import type { PumpLookId } from './pumpLookList';
-import { legs } from './pumpMeasured';
+import { atmosScreenHead, corsairScreenHead, legs, strixScreenHead, lmHead, msiScreenHead, mystiqueHead, RYUJIN_SCREEN, ryujinHead, spaceScreenHead, titanPanelHead } from './pumpMeasured';
 
 export interface PumpRegistry {
   geo<T extends THREE.BufferGeometry>(g: T): T;
@@ -47,7 +49,7 @@ export interface StyledPump {
    * Where the tubes come in (local), and how far from there the block's faces are along x and along y: the tube
    * fittings stand out of those faces.
    */
-  tube: { at: THREE.Vector3; face: [number, number] };
+  tube: { at: THREE.Vector3; face: PumpFace; sides?: readonly PumpSide[] };
 }
 
 /** Furthest forward (mm from the socket's middle) a head may reach below memory height, and that height. */
@@ -353,6 +355,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       mesh(ringGeo(r + 3.4, r + 6.4), lit(), 0, 0, H + 0.2);
       disc(r, H + 0.35, screenM);
       tube.face = [R - 1.5, R - 1.5];
+      tube.sides = ['top'];
       break;
     }
     // ----- NZXT -----
@@ -362,7 +365,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       // frosted lit ring at the edge of the glass.
       const R = W / 2;
       const elite = look === 'kraken-elite';
-      const matt = std({ color: '#232427', metalness: 0.15, roughness: 0.6 });
+      const matt = std({ color: white ? '#eceef1' : '#232427', metalness: white ? 0.05 : 0.15, roughness: 0.6 });
       const z0 = elite ? H - 45 : 3;
       if (elite) rbox(62, 62, 3, z0 + 1, 8, matt);
       cyl(R, z0, H - 0.6, matt);
@@ -374,7 +377,71 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       const plate: THREE.BufferGeometry[] = [extrude(rrect(56, 56, 6), 0, 3)];
       legs({ put: (_, ...g) => plate.push(...g) }, Math.min(R, 34));
       mesh(merge(plate), black);
-      tube = { at: new THREE.Vector3(0, 0, elite ? 11 : 18), face: elite ? [31, 31] : [R, R] };
+      tube = { at: new THREE.Vector3(0, 0, 18), face: elite ? [31, 31] : [R, R] };
+      break;
+    }
+    // ----- Corsair -----
+    case 'titan-lcd':
+    case 'nautilus-lcd': {
+      // The round screen in the middle of Corsair's rounded square cap: frosted and lit on the TITAN, plain on the NAUTILUS.
+      const head = corsairScreenHead(look === 'titan-lcd', inp.pump, white, reg);
+      group.add(head.group);
+      hueMaps.push(...head.hueMaps);
+      disc(lw / 2, H + 0.02, screenM);
+      tube = head.tube;
+      break;
+    }
+    case 'titan-ii-lcd': {
+      const head = titanPanelHead(inp.pump, white, reg);
+      group.add(head.group);
+      hueMaps.push(...head.hueMaps);
+      face(lw, lh, H - 2.5, screenM);
+      tube = head.tube;
+      break;
+    }
+    // ----- Cooler Master and ASUS -----
+    case 'atmos-lcd':
+    case 'strix-lcd': {
+      const head = (look === 'atmos-lcd' ? atmosScreenHead : strixScreenHead)(inp.pump, white, reg);
+      group.add(head.group);
+      hueMaps.push(...head.hueMaps);
+      disc(lw / 2, H, screenM);
+      tube = head.tube;
+      break;
+    }
+    case 'ryujin-iii':
+    case 'ryujin-iii-x': {
+      const x = look === 'ryujin-iii-x';
+      const head = ryujinHead(x, inp.pump, white, reg);
+      group.add(head.group);
+      face(lw, lh, H - (x ? 1.5 : 0.4), screenM, ...RYUJIN_SCREEN);
+      tube = head.tube;
+      break;
+    }
+    case 'msi-p22':
+    case 'msi-p13': {
+      const head = msiScreenHead(look === 'msi-p13', inp.pump, white, reg);
+      group.add(head.group);
+      disc(lw / 2, H - (look === 'msi-p13' ? 0 : 0.35), screenM);
+      tube = head.tube;
+      break;
+    }
+    case 'id-space': {
+      const head = spaceScreenHead(inp.pump, white, reg);
+      group.add(head.group);
+      hueMaps.push(...head.hueMaps);
+      disc(lw / 2, H - 0.5, screenM);
+      tube = head.tube;
+      break;
+    }
+    case 'mystique':
+    case 'deepcool-lm': {
+      const head = (look === 'mystique' ? mystiqueHead : lmHead)(inp.pump, white, reg);
+      group.add(head.group);
+      hueMaps.push(...head.hueMaps);
+      // The LM's screen sits at the bottom of a sloping bezel.
+      face(lw, lh, look === 'mystique' ? H + 0.05 : H - 8.4, screenM);
+      tube = head.tube;
       break;
     }
     case 'hs2-lcd-s': {
@@ -382,10 +449,36 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       rbox(W, D, 0, 9, 9, body, 0, 0, 1.5);
       rbox(W - 14, D - 14, 9, H - 11, 6, body);
       tube.face = [(W - 14) / 2, (D - 14) / 2];
+      tube.sides = ['top'];
       const s = lw + 6;
       rbox(s, s, H - 10, H, 3, white ? body : black, 0, 0, 1);
       frame(s - 1, s - 1, 2.4, H - 9.5, H - 0.6, lit());
       flatScreen(H, 0, 0, 1.5);
+      break;
+    }
+    case 'hs-lcd': {
+      // The first HydroShift LCD: a plain square block (72 mm) with a brushed frame that slopes in to the screen, held
+      // by a bracket with a chunky cut-cornered foot at each corner, joined by thin rails. The tubes leave the block
+      // over the top rail.
+      const s = 72;
+      rbox(s, s, 0, H - 3.6, 3, body);
+      const brushed = reg.mat(new THREE.MeshStandardMaterial({ color: white ? '#c9cdd3' : '#2b2e34', metalness: 0.85, roughness: 0.38, flatShading: true }));
+      const [a, b] = [s / 2 - 0.4, lw / 2 + 1];
+      const slope = new THREE.CylinderGeometry(b * Math.SQRT2, a * Math.SQRT2, 3.6, 4, 1, true);
+      slope.rotateY(Math.PI / 4).rotateX(Math.PI / 2);
+      mesh(slope, brushed, 0, 0, H - 1.8);
+      flatScreen(H - 0.6, 0, 0, 0.9);
+      for (const sx of [-1, 1])
+        for (const sy of [-1, 1]) {
+          const [x, y] = [sx * (W / 2 - 8), sy * (D / 2 - 8)];
+          mesh(extrude(chamfered(16, 16, 3.6), 2, 31, 1), body, x, y);
+          mesh(extrude(chamfered(11, 11, 2.4), 31, 31.8, 0), white ? body : black, x, y);
+        }
+      for (const sg of [-1, 1]) {
+        box(-W / 2 + 14, W / 2 - 14, sg * (D / 2 - 8) - 2.5, sg * (D / 2 - 8) + 2.5, 14, 25, body);
+        box(sg * (W / 2 - 8) - 2.5, sg * (W / 2 - 8) + 2.5, -D / 2 + 14, D / 2 - 14, 14, 25, body);
+      }
+      tube = { at: new THREE.Vector3(0, 0, 40), face: [s / 2, s / 2], sides: ['top'] };
       break;
     }
     case 'hs2-oled': {
@@ -394,7 +487,75 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       base(30);
       // The OLED runs to the back edge of the face towards the glass (Lian Li's photos), the rest down the side.
       wrapHead({ x0: x1 - W, x1, z0: 30, d: D, r: 15, edge: 'glow', fillTop: true });
-      tube = { at: new THREE.Vector3(0, 0, 18), face: [30, 30] };
+      tube = { at: new THREE.Vector3(0, 0, 18), face: [30, 30], sides: ['top'] };
+      break;
+    }
+
+    // ----- be quiet! -----
+    case 'light-loop-lcd': {
+      // Light Loop IO LCD: a dark ribbed cover over a lit body. The ribs run in from the sides to a bright ring round
+      // the screen, so the light shows in the slots between them, on the face and down the sides.
+      const [w, d] = [W, 62];
+      const [hw, hd] = [w / 2, d / 2];
+      const rim = 9;
+      /** The cover's edge, `inset` mm in, seen from the middle at this angle. */
+      const edge = (a: number, inset: number): [number, number] => {
+        const [c, sn] = [Math.cos(a), Math.sin(a)];
+        const [x, y, r] = [hw - inset, hd - inset, rim - inset];
+        const t = Math.min(x / Math.max(Math.abs(c), 1e-6), y / Math.max(Math.abs(sn), 1e-6));
+        const [ex, ey] = [Math.abs(c) * t - (x - r), Math.abs(sn) * t - (y - r)];
+        if (ex <= 0 || ey <= 0) return [c * t, sn * t];
+        const [qx, qy] = [x - r, y - r];
+        const b = Math.abs(c) * qx + Math.abs(sn) * qy;
+        const far = b + Math.sqrt(Math.max(0, b * b - (qx * qx + qy * qy - r * r)));
+        return [c * far, sn * far];
+      };
+      rbox(w - 8, d - 8, 0, 10, 8, body, 0, 0, 0.8);
+      rbox(w - 0.4, d - 0.4, 9, 17, rim, body, 0, 0, 0.8);
+      rbox(w - 3.6, d - 3.6, 17, H - 2.2, rim - 1.8, dark, 0, 0, 0.6);
+      const glow = lit();
+      const seg = 96;
+      const strip = (at: (a: number) => [number[], number[]]) => {
+        const g = ringGeo(1, 2, seg);
+        const pos = g.getAttribute('position');
+        for (let i = 0; i <= seg; i++) at((i / seg) * Math.PI * 2).forEach((v, j) => pos.setXYZ(i * 2 + j, v[0]!, v[1]!, v[2]!));
+        g.computeVertexNormals();
+        return g;
+      };
+      const R = 22.6;
+      mesh(strip((a) => [[Math.cos(a) * R, Math.sin(a) * R, H - 1.6], [...edge(a, 1.6), H - 1.6]]), glow);
+      mesh(strip((a) => [[...edge(a, 1.6), H - 1.6], [...edge(a, 1.6), 18]]), glow);
+      // Rib starts evenly spaced round the edge, each leaning a little on its way to the ring.
+      const ribs = 48;
+      const pts = Array.from({ length: 720 }, (_, i) => edge((i / 720) * Math.PI * 2, 0));
+      const bars: THREE.BufferGeometry[] = [];
+      const run = [0];
+      pts.forEach((q, i) => run.push(run[i]! + Math.hypot(pts[(i + 1) % 720]![0] - q[0], pts[(i + 1) % 720]![1] - q[1])));
+      for (let i = 0; i < ribs; i++) {
+        const want = ((i + 0.5) / ribs) * run[720]!;
+        const a = (run.findIndex((v) => v >= want) / 720) * Math.PI * 2;
+        const [x, y] = edge(a, 0.8);
+        const a1 = a + 0.1;
+        const [ix, iy] = [Math.cos(a1) * (R + 0.6), Math.sin(a1) * (R + 0.6)];
+        const [dx, dy] = [x - ix, y - iy];
+        const len = Math.hypot(dx, dy);
+        const [nx, ny] = [-dy / len, dx / len];
+        const bar = new THREE.Shape([[ix + nx * 0.7, iy + ny * 0.7], [ix - nx * 0.7, iy - ny * 0.7], [x - nx * 1.25, y - ny * 1.25], [x + nx * 1.25, y + ny * 1.25]].map(([u, v]) => new THREE.Vector2(u, v)));
+        bars.push(extrude(bar, H - 2.2, H, 0.3));
+        const wall = new THREE.Shape([[x - dx / len * 1.9 + nx * 1.25, y - dy / len * 1.9 + ny * 1.25], [x - dx / len * 1.9 - nx * 1.25, y - dy / len * 1.9 - ny * 1.25], [x - nx * 1.25, y - ny * 1.25], [x + nx * 1.25, y + ny * 1.25]].map(([u, v]) => new THREE.Vector2(u, v)));
+        bars.push(extrude(wall, 16, H - 0.4, 0));
+      }
+      mesh(mergeGeometries(bars)!, body);
+      bars.forEach((g) => g.dispose());
+      mesh(ringGeo(R - 2.6, R + 0.4), glow, 0, 0, H - 0.4);
+      cyl(R - 2.4, H - 4, H - 0.6, black);
+      disc(R - 2.8, H - 0.3, screenM);
+      // A tab with a cross-head screw at the top and the bottom.
+      for (const sg of [-1, 1]) {
+        rbox(12, 8, 10, 14, 2, body, 0, sg * (hd + 3), 0.4);
+        cyl(3.4, 14, 16.4, dark, 0, sg * (hd + 3.4));
+      }
+      tube = { at: new THREE.Vector3(0, 0, 24), face: [hw - 0.4, hd - 0.4] };
       break;
     }
 
@@ -444,8 +605,8 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       for (const sg of [-1, 1]) box(sg * (W / 2) - (sg > 0 ? 3 : 0), sg * (W / 2) + (sg < 0 ? 3 : 0), -D / 2, D / 2, 0, H - 12, grille);
       box(-W / 2 + 3, W / 2 - 3, -D / 2, -D / 2 + 3, 0, H - 12, body);
       cyl(26, 0, H - 13, dark);
-      // The tubes come in through the open side of the U to the pump inside it.
-      tube.face = [W / 2, 26];
+      // The tubes leave low down on the side below the lettering.
+      tube = { at: new THREE.Vector3(0, 0, 18), face: [W / 2, D / 2], sides: ['bottom'] };
       frame(W - 2, D - 2, 1, H - 12, H - 10, lit());
       rbox(W, D, H - 10, H, 3, white ? body : black, 0, 0, 1);
       flatScreen(H, 0, 0, 1.5);
@@ -458,7 +619,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       const sy = D / 2 - 3.5 - lh / 2;
       flatScreen(H, 0, sy, 1.5);
       thermalright(-D / 2 + (D - lh - 7) / 2, H, 0, 40);
-      tube = { at: new THREE.Vector3(0, 0, 28), face: [30, 30] };
+      tube = { at: new THREE.Vector3(0, 0, 28), face: [30, 30], sides: ['bottom'] };
       break;
     }
     case 'wonder-vision': {
@@ -468,7 +629,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       // The screen covers the whole face towards the glass (Thermalright's photos and drawing) and curves a little way round.
       // The block stops 1.5 mm short at the back so the frame's end across the face stays inside the head size.
       wrapHead({ x0: x1 - W + 1.5, x1, z0: 26, d: D, r: 16, edge: 'all', fillTop: true });
-      tube = { at: new THREE.Vector3(0, 0, 16), face: [30, 30] };
+      tube = { at: new THREE.Vector3(0, 0, 16), face: [30, 30], sides: ['bottom'] };
       break;
     }
     case 'core-matrix': {
@@ -520,7 +681,8 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       base(26);
       // The block stops 1.5 mm short at the back so the frame's end across the face stays inside the head size.
       wrapHead({ x0: x1 - W + 1.5, x1, z0: 26, d: D, r: 18, edge: 'all' });
-      tube = { at: new THREE.Vector3(0, 0, 16), face: [30, 30] };
+      // Two elbows on the block's upper side, low down behind the screen (Thermaltake's picture of the cold plate side).
+      tube = { at: new THREE.Vector3(0, 0, 16), face: [30, 30], sides: ['top'] };
       break;
     }
 
@@ -530,9 +692,9 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       // towards the glass, to its back edge, and wraps round a smooth corner down the side facing the front of the
       // case, framed only on its long edges. Below the screen on that side a narrow strip carries the spaced TRYX
       // name, with the ARGB line along its foot by the mounting ears; the faces above and below the screen are ribbed.
-      // The maker's 118 mm length counts the mounting ears; the block itself is about as long as it is tall.
+      // 118 mm off the CPU (TRYX's "CPU clearance") and 92 mm square.
       const x1 = Math.min(W / 2, RAM_CLEAR_X);
-      const x0 = x1 - Math.min(W, 90);
+      const x0 = x1 - W;
       const z0 = 8;
       base(z0, (x0 + x1) / 2);
       const p = wrapHead({ x0, x1, z0, d: D, r: 14, edge: 'tb', fillTop: true });
@@ -547,155 +709,166 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
         const z = z0 + 14 + i * ((H - z0 - 30) / 4);
         box(x0 + 8, x1 - 16, sg * (D / 2) - (sg > 0 ? 0 : 0.4), sg * (D / 2) + (sg > 0 ? 0.4 : 0), z - 0.6, z + 0.6, rib);
       }
-      tube = { at: new THREE.Vector3((x0 + x1) / 2, 0, 20), face: [(x1 - x0) / 2, D / 2] };
+      tube = { at: new THREE.Vector3((x0 + x1) / 2, 0, 20), face: [(x1 - x0) / 2, D / 2], sides: ['bottom'] };
       break;
     }
     case 'panorama-se': {
-      // A faceted pump box with the TRYX label, and beside it a detachable screen module: a panel folded round a
-      // rounded corner into an open L, framed in the cooler's colour. TRYX's photos show the inside of the L open, with
-      // no brace across it.
-      const x1 = RAM_CLEAR_X;
-      const mw = 80;
-      const px1 = x1 - mw;
+      // A faceted pump box, 62 mm tall, and a detachable screen module: a panel folded round a rounded corner into an
+      // open L. One leg stands on a hinge at the side of the box facing the front of the case and the other reaches
+      // back over the box, 125 mm off the CPU (TRYX's "CPU cooler clearance"), so from the glass the screen hides it.
+      const x1 = Math.min(W / 2, RAM_CLEAR_X);
+      const bw = 66;
+      const bh = 62;
       base(20, 0, 56);
-      mesh(extrude(chamfered(W - mw, D, 6), 20, H, 1.2), body, px1 - (W - mw) / 2, 0, 0);
-      face(W - mw - 10, (W - mw - 10) / 7, H + 0.05, label('TRYX', white ? '#3c424c' : '#dfe3e8', true), px1 - (W - mw) / 2, 8);
-      face(W - mw - 14, (W - mw - 14) / 8, H + 0.05, label('PANORAMA SE', white ? '#6a717c' : '#9aa1ab'), px1 - (W - mw) / 2, 1);
+      mesh(extrude(chamfered(bw, bw, 9), 14, bh, 1.2), body, -4, 0, 0);
+      rbox(40, 36, bh - 0.6, bh + 0.8, 3, dark, -4, 0, 0.4);
+      face(30, 4.3, bh + 0.95, label('TRYX', white ? '#3c424c' : '#dfe3e8', true), -4, 8);
+      face(28, 3.5, bh + 0.95, label('PANORAMA SE', white ? '#6a717c' : '#9aa1ab'), -4, 1);
       const r = 12;
       const [L, wd] = [lw, lh];
-      const arc = (Math.PI / 2) * r;
-      const side = Math.min((L - arc) / 2, H - r - 14);
-      const top = L - arc - side;
-      const p: WrapPath = { x0: x1 - r - top, xc: x1 - r, zc: H - r, r, zEnd: H - r - side };
-      const frameM = reg.mat(new THREE.MeshStandardMaterial({ color: white ? '#e6e8ec' : '#1b1e25', metalness: 0.4, roughness: 0.4, side: THREE.DoubleSide }));
-      mesh(wrapGeo(p, -wd / 2 - 3, wd / 2 + 3, -1.5), frameM);
-      mesh(wrapGeo(p, -wd / 2 - 3, wd / 2 + 3, 0), frameM);
-      mesh(wrapGeo(p, -wd / 2 - 0.5, wd / 2 + 0.5, 0.2), glass);
-      mesh(wrapGeo(p, -wd / 2, wd / 2, 0.4), screenM);
-      tube = { at: new THREE.Vector3(px1 - (W - mw) / 2, 0, 50), face: [(W - mw) / 2, D / 2] };
+      const top = W - r - 4;
+      const side = L - (Math.PI / 2) * r - top;
+      const p: WrapPath = { x0: x1 - r - top, xc: x1 - r, zc: H - r - 0.6, r, zEnd: H - r - side };
+      const foot = p.zEnd - 14;
+      const hd = wd / 2 + 4;
+      // The shell the panel is set in: the L in outline, 5 mm thick, as deep as the panel and its rims.
+      const shell = new THREE.Shape();
+      shell.moveTo(x1 - W, p.zc + r);
+      shell.lineTo(p.xc, p.zc + r);
+      shell.absarc(p.xc, p.zc, r, Math.PI / 2, 0, true);
+      shell.lineTo(x1, foot);
+      shell.lineTo(x1 - 5, foot);
+      shell.lineTo(x1 - 5, p.zc);
+      shell.absarc(p.xc, p.zc, r - 5, 0, Math.PI / 2, false);
+      shell.lineTo(x1 - W, p.zc + r - 5);
+      shell.closePath();
+      const sg = new THREE.ExtrudeGeometry(shell, { depth: hd * 2, bevelEnabled: false, curveSegments: 16 });
+      sg.rotateX(Math.PI / 2);
+      sg.translate(0, hd, 0);
+      mesh(sg, body);
+      mesh(wrapGeo(p, -wd / 2 - 1.5, wd / 2 + 1.5, 0.15), glass);
+      mesh(wrapGeo(p, -wd / 2, wd / 2, 0.35), screenM);
+      // TRYX on the strip under the panel's end, and the hinge that carries the module.
+      const tx = mesh(new THREE.PlaneGeometry(40, 5), label('TRYX', white ? '#59606b' : '#c9ced6', true), x1 + 0.2, 0, foot + 7);
+      tx.rotation.set(Math.PI / 2, Math.PI / 2, 0);
+      for (const y of [-hd + 14, hd - 14]) box(28, x1 - 4, y - 5, y + 5, foot + 1, foot + 11, body);
+      // The fittings are on the pump's lower side, under the box.
+      tube = { at: new THREE.Vector3(0, 0, 20), face: [bw / 2, bw / 2], sides: ['bottom'] };
       break;
     }
     case 'stage': {
-      // Two square screens standing on a mirror base and meeting at a corner towards the glass, like an open book.
-      const th = (41 * Math.PI) / 180;
-      const pw = lw + 4;
-      const ph = lw + 4;
-      const xc = -11;
-      const zc = H - 2;
-      const yb = -D / 2 + 8;
-      const reach = pw * Math.cos(th);
-      const backZ = zc - pw * Math.sin(th);
-      rbox(60, 60, 0, backZ - 1, 6, dark, xc, 0);
-      // Base: the outline under the two panels, cut to follow them.
-      const bs = new THREE.Shape();
-      bs.moveTo(xc, zc + 2);
-      bs.lineTo(xc + reach + 1.5, backZ + 0.5);
-      bs.lineTo(xc + reach + 1.5, 18);
-      bs.lineTo(xc - reach - 1.5, 18);
-      bs.lineTo(xc - reach - 1.5, backZ + 0.5);
-      bs.closePath();
-      const bg = new THREE.ExtrudeGeometry(bs, { depth: 8, bevelEnabled: false });
-      bg.rotateX(Math.PI / 2);
-      bg.translate(0, yb, 0);
-      mesh(bg, white ? std({ color: '#eef0f3', roughness: 0.6 }) : std({ color: '#cfd5de', metalness: 1, roughness: 0.04 }));
-      const alu = white ? std({ color: '#e9ebef', metalness: 0.3, roughness: 0.35 }) : std({ color: '#2a2d33', metalness: 0.8, roughness: 0.3 });
-      for (const sg of [-1, 1]) {
-        const panel = new THREE.Group();
-        panel.rotation.y = sg * th;
-        const dir = new THREE.Vector3(sg * Math.cos(th), 0, -Math.sin(th));
-        const nrm = new THREE.Vector3(Math.sin(th) * sg, 0, Math.cos(th));
-        panel.position.set(xc, yb + ph / 2, zc).addScaledVector(dir, pw / 2).addScaledVector(nrm, -2);
-        group.add(panel);
-        const pb = new THREE.Mesh(reg.geo(new THREE.BoxGeometry(pw, ph, 4)), alu);
-        pb.castShadow = true;
-        panel.add(pb);
-        const gl = new THREE.Mesh(reg.geo(new THREE.PlaneGeometry(lw + 1, lw + 1)), glass);
-        gl.position.z = 2.05;
-        panel.add(gl);
-        // Left panel shows the left half of the picture, right panel the right half.
-        const sg2 = new THREE.PlaneGeometry(lw, lw);
-        const uv = sg2.getAttribute('uv') as THREE.BufferAttribute;
-        for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 0.5 + (sg > 0 ? 0.5 : 0));
-        const sc = new THREE.Mesh(reg.geo(sg2), screenM);
-        sc.position.z = 2.2;
-        panel.add(sc);
-      }
-      tube = { at: new THREE.Vector3(xc, 0, 22), face: [30, 30] };
+      // An open box you look into (TRYX's photos from every side, and Tom's Hardware's of one in a build): one square
+      // screen faces the glass, 41 mm off the CPU, and the other stands at right angles to it along the side by the
+      // rear of the case, its face towards the front. Between them lies a mirror floor. The pump is behind.
+      const xa = -37.5;
+      const xb = 44;
+      const yb = -31;
+      const yt = 59;
+      const zb = 41;
+      const wall = 4.5;
+      const floor = yb + 9;
+      rbox(66, 66, 6, zb - 5, 5, body, 0, 4);
+      base(12, 0, 60);
+      const rib = std(white ? { color: '#d3d6dc', metalness: 0.15, roughness: 0.55 } : { color: '#2a2e37', metalness: 0.5, roughness: 0.45 });
+      for (let z = 10; z < zb - 7; z += 3) box(33, 33.4, -25, 33, z, z + 1.4, rib);
+      // The hinge housing at the rear side of the block.
+      box(xa - 9, xa + 4, 14, 34, 14, 32, body);
+      box(xa, xb, yb, yt, zb - 5, zb, body);
+      box(xa, xa + wall, yb, yt, zb, H, body);
+      box(xa, xb, yb, floor - 0.4, zb, H, body);
+      box(xa + wall, xb - 2, floor - 0.4, floor, zb, H - 2, std({ color: white ? '#e4e8ee' : '#cfd5de', metalness: 1, roughness: 0.04 }));
+      const tx = mesh(new THREE.PlaneGeometry(34, 4), label('TRYX', white ? '#59606b' : '#c9ced6', true), xb + 0.15, yt - 24, zb - 2.5);
+      tx.rotation.set(Math.PI / 2, Math.PI / 2, 0);
+      // The picture runs across both screens: the left half on the side wall, the right half on the one behind.
+      const half = (right: boolean) => {
+        const g = new THREE.PlaneGeometry(lw, lw);
+        const uv = g.getAttribute('uv') as THREE.BufferAttribute;
+        for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 0.5 + (right ? 0.5 : 0));
+        return g;
+      };
+      const ys = floor + 1 + lw / 2;
+      const xi = xa + wall;
+      face(xb - xi - 1, yt - floor - 2, zb + 0.15, glass, (xi + xb) / 2, (yt + floor) / 2);
+      mesh(half(true), screenM, xi + 1.5 + lw / 2, ys, zb + 0.3);
+      const sideGlass = mesh(new THREE.PlaneGeometry(H - zb - 1, yt - floor - 2), glass, xi + 0.15, (yt + floor) / 2, (H + zb) / 2);
+      const sideScreen = mesh(half(false), screenM, xi + 0.3, ys, zb + 1.5 + lw / 2);
+      sideGlass.rotation.y = sideScreen.rotation.y = Math.PI / 2;
+      tube = { at: new THREE.Vector3(0, 0, 18), face: [33, 37, 33, 29], sides: ['bottom'] };
       break;
     }
     case 'holo': {
-      // Built from TRYX's product photo and manual drawing: an open display box with no pump showing. A closed bar
-      // across the top (brushed panel, spaced TRYX wordmark) hides the 3.5" screen; a framed glass sheet at 45
-      // degrees reflects it so the picture floats in the box behind the opening. Thick side plates with rounded
-      // corners and screws, the front edge sloping back about 30 degrees going down; a rounded lip along the bottom
-      // front; a dark back wall with faint vertical grooves. The Asetek pump sits hidden under the box, its tube
-      // fittings coming out underneath. Lifted clear of the memory, on the hinge it turns on.
-      const x0 = RAM_CLEAR_X - W;
-      const x1 = RAM_CLEAR_X;
-      const t = 6;
-      const z0 = 26;
+      // From TRYX's straight-on photo, its size (125 mm off the CPU, 94 tall, 92 wide; a review measured the same way
+      // round, 35 mm of it the pump and 90 the display) and photos of the display from both sides. An open display box
+      // on a square pump. A closed bar along the top (brushed panel, spaced TRYX name) holds the 3.5" screen, facing
+      // down; a glass sheet slopes back at 45 degrees from the lip at the bottom front to the back of the bar and
+      // mirrors it, so the picture floats behind the glass. The side plates are cut along that slope. The box sits
+      // 11 mm nearer the rear of the case than the pump, whose tube fittings come out underneath it.
+      const x0 = -57.5 + 2;
+      const x1 = x0 + W - 4;
+      const t = 4;
+      const z0 = 35;
       const yTop = D / 2;
-      const yBar = yTop - 22;
-      const yBot = -D / 2 + 6;
-      const zFront = H - Math.tan((30 * Math.PI) / 180) * (yBar - yBot);
-      base(z0, -10, 56);
-      // Side plates: the outline in (z, y) with rounded corners, pushed out t mm along x.
+      const yBar = yTop - 18;
+      const yBot = yTop - 82;
+      const zLip = H - 4;
+      // Where the slope meets the bar: 45 degrees back from the lip.
+      const zs = zLip - (yBar - yBot - 6);
+      rbox(66, 66, 8, z0, 4, body, 0, 0);
+      base(12, 0, 60);
+      const rib = std(white ? { color: '#23262d', metalness: 0.4, roughness: 0.5 } : { color: '#2a2e37', metalness: 0.5, roughness: 0.45 });
+      for (let z = 11; z < z0 - 2; z += 3.2) box(33, 33.5, -30, 30, z, z + 1.6, rib);
       const plate = roundedPoly(
         [
           [z0, yTop],
           [H, yTop],
           [H, yBar],
-          [zFront, yBot],
+          [zs, yBar],
+          [zLip, yBot + 6],
+          [zLip, yBot],
           [z0, yBot],
         ],
-        [8, 10, 3, 9, 6],
+        [3, 3, 2, 4, 3, 3, 3],
       );
       for (const x of [x0 + t, x1]) {
-        const g = new THREE.ExtrudeGeometry(plate, { depth: t - 2, bevelEnabled: true, bevelThickness: 1, bevelSize: 1, bevelOffset: -1, bevelSegments: 3, curveSegments: 10 });
-        g.translate(0, 0, 1);
+        const g = new THREE.ExtrudeGeometry(plate, { depth: t - 1, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.5, bevelOffset: -0.5, bevelSegments: 2, curveSegments: 10 });
+        g.translate(0, 0, 0.5);
         g.rotateY(-Math.PI / 2);
         mesh(g, body, x, 0, 0);
       }
-      // Screws at the plates' corners, on their outer faces.
-      const screw = metal(white ? '#b9bec6' : '#3a3e46', 0.3);
-      for (const [x, sgn] of [
-        [x0, -1],
-        [x1, 1],
-      ] as const) {
+      const screw = metal(white ? '#8d929b' : '#3a3e46', 0.3);
+      for (const x of [x0 - 0.7, x1 + 0.7])
         for (const [z, y] of [
-          [z0 + 7, yTop - 7],
-          [z0 + 7, yBot + 7],
-          [zFront - 5, yBot + 7],
-          [H - 9, yTop - 7],
-        ]) {
-          const g = new THREE.CylinderGeometry(2.3, 2.3, 1, 16);
+          [z0 + 6, yTop - 8],
+          [z0 + 6, yBot + 7],
+          [zLip - 8, yBot + 6],
+          [H - 9, yTop - 9],
+        ] as const) {
+          const g = new THREE.CylinderGeometry(2.4, 2.4, 2, 16);
           g.rotateZ(Math.PI / 2);
-          mesh(g, screw, x - sgn * 0.1, y, z);
+          mesh(g, screw, x, y, z);
         }
-      }
-      // Top bar: brushed panel set in a thin dark frame, TRYX at the right.
+      // The bar: brushed panel set in a thin dark line, TRYX at the right.
       const ix0 = x0 + t;
       const ix1 = x1 - t;
-      box(ix0, ix1, yBar, yTop, z0, H, body);
-      face(ix1 - ix0 - 6, yTop - yBar - 6, H + 0.1, black, (ix0 + ix1) / 2, (yTop + yBar) / 2);
+      const xm = (ix0 + ix1) / 2;
+      box(ix0, ix1, yBar, yTop - 0.3, z0, H - 0.3, body);
+      face(ix1 - ix0 - 1, yTop - yBar - 4, H - 0.15, black, xm, (yTop + yBar) / 2);
       const br = reg.tex(brushedTexture(white));
       br.repeat.set(3, 1);
-      face(ix1 - ix0 - 8, yTop - yBar - 8, H + 0.2, std({ map: br, metalness: 0.75, roughness: 0.4 }), (ix0 + ix1) / 2, (yTop + yBar) / 2);
-      face(56, 7, H + 0.35, label('TRYX', white ? '#f4f5f7' : '#c8ccd3', true), ix1 - 32, (yTop + yBar) / 2);
-      // Back wall with faint grooves, floor, and the rounded lip along the bottom front.
-      box(ix0, ix1, yBot + 3, yBar, z0, z0 + 3, black);
-      const groove = std({ color: '#121419', metalness: 0, roughness: 0.95 });
-      for (let x = ix0 + 7; x < ix1 - 4; x += 6) box(x - 0.35, x + 0.35, yBot + 4, yBar - 1, z0 + 3, z0 + 3.4, groove);
-      box(ix0, ix1, yBot, yBot + 3, z0, zFront - 3, body);
-      const lip = new THREE.CylinderGeometry(4, 4, ix1 - ix0, 24);
-      lip.rotateZ(Math.PI / 2);
-      mesh(lip, body, (ix0 + ix1) / 2, yBot + 4, zFront - 4.5);
-      // The 45 degree glass in a thin dark frame, from under the bar at the front down to the back.
-      const run = H - 3 - (z0 + 6);
-      const gw = ix1 - ix0 - 1;
+      face(ix1 - ix0 - 2.4, yTop - yBar - 5.4, H, std({ map: br, metalness: 0.75, roughness: 0.4 }), xm, (yTop + yBar) / 2);
+      face(44, 5.5, H + 0.15, label('TRYX', white ? '#f4f5f7' : '#c8ccd3', true), ix1 - 18, (yTop + yBar) / 2);
+      // Dark ribbed back, the floor, and the lip along the bottom front.
+      box(ix0, ix1, yBot + 3, yBar, z0, z0 + 2, black);
+      const groove = std({ color: '#16181d', metalness: 0, roughness: 0.95 });
+      for (let x = ix0 + 5; x < ix1 - 3; x += 5) box(x - 0.8, x + 0.8, yBot + 4, yBar - 1, z0 + 2, z0 + 2.8, groove);
+      box(ix0, ix1, yBot, yBot + 2, z0, zLip - 1, black);
+      box(ix0, ix1, yBot, yBot + 5, zLip - 4, zLip, body);
+      // The glass, in a thin dark frame.
+      const run = zLip - 4 - zs;
+      const gw = ix1 - ix0 - 0.6;
       const gl = new THREE.Group();
-      gl.position.set((ix0 + ix1) / 2, yBar - run / 2, H - 3 - run / 2);
-      gl.rotation.x = Math.PI / 4;
+      gl.position.set(xm, yBar - run / 2, zs + run / 2);
+      gl.rotation.x = -Math.PI / 4;
       group.add(gl);
       const gs = Math.SQRT2 * run;
       mesh(
@@ -707,31 +880,16 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
         gl,
       ).castShadow = false;
       const gf = std({ color: '#121418', metalness: 0.4, roughness: 0.35 });
-      box(-gw / 2, gw / 2, gs / 2 - 1.5, gs / 2, -0.8, 0.8, gf, gl);
-      box(-gw / 2, gw / 2, -gs / 2, -gs / 2 + 1.5, -0.8, 0.8, gf, gl);
-      box(-gw / 2, -gw / 2 + 1.5, -gs / 2, gs / 2, -0.8, 0.8, gf, gl);
-      box(gw / 2 - 1.5, gw / 2, -gs / 2, gs / 2, -0.8, 0.8, gf, gl);
-      // The floating picture: light only (black shows nothing), a little see-through, filling most of the box.
+      box(-gw / 2, gw / 2, gs / 2 - 1.5, gs / 2, -0.6, 0.6, gf, gl);
+      box(-gw / 2, gw / 2, -gs / 2, -gs / 2 + 1.5, -0.6, 0.6, gf, gl);
+      box(-gw / 2, -gw / 2 + 1.5, -gs / 2, gs / 2, -0.6, 0.6, gf, gl);
+      box(gw / 2 - 1.5, gw / 2, -gs / 2, gs / 2, -0.6, 0.6, gf, gl);
+      // The floating picture, as large as the 3.5" screen it mirrors (71 x 53 mm): light only (black shows nothing).
       const fl = inp.screen
         ? reg.mat(new THREE.MeshBasicMaterial({ map: inp.screen, toneMapped: false, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }))
         : glass;
-      const ih = Math.min(lh * 1.3, yBar - yBot - 10);
-      const iw = Math.min((ih * lw) / lh, ix1 - ix0 - 10);
-      face(iw, ih, 50, fl, (ix0 + ix1) / 2, (yBar + yBot) / 2).castShadow = false;
-      // The hinge the box turns on (up to 60 degrees, from TRYX's manual drawing): three knuckles along the pump's side
-      // edge where it meets the box, the axis running across the case. Drawn with the box straight; its exact spot on
-      // the pump is read off the drawing, not measured.
-      const hm = metal(white ? '#c3c8cf' : '#41454d', 0.3);
-      for (const [y0, y1] of [
-        [-24, -9],
-        [-7, 7],
-        [9, 24],
-      ]) {
-        const k = new THREE.CylinderGeometry(3.5, 3.5, y1 - y0, 20);
-        mesh(k, hm, 18 - 3.5, (y0 + y1) / 2, z0 - 3.5);
-      }
-      // The tubes plug into the pump block under the box (the fittings are drawn with the tubes).
-      tube = { at: new THREE.Vector3(-10, 0, 14), face: [28, 28] };
+      face(lw, lh, zs, fl, xm, (yBar + yBot + 3) / 2).castShadow = false;
+      tube = { at: new THREE.Vector3(0, 0, 18), face: [33, 33], sides: ['bottom'] };
       break;
     }
   }

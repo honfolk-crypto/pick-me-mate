@@ -122,6 +122,30 @@ describe('3D view: AIO tubes', () => {
     expect(bad).toEqual([]);
   }, 120_000);
 
+  // With every top fan in place the H9's tubes have no room over the pump, so there they go in at its side.
+  it('leave an upright radiator at its top and go in at the top of the pump by default, never from underneath', () => {
+    for (const [caseSlug, id, up] of [['case-lian-li-o11-dynamic-evo', 'side', 20], ['case-nzxt-h9-flow-2025', 'side', -15], ['case-corsair-4000d-airflow', 'front', 20]] as const)
+      for (const cool of AIOS.map(by)) {
+        const c = by(caseSlug) as Part<CaseSpecs>;
+        const z = c.specs.zones.find((q) => q.id === id)!;
+        if (!z.rad.includes(cool.specs.r)) continue;
+        expect(tubeEnds(z)[0], caseSlug).toBe('top');
+        const m = buildPcModel({ case: c, mobo: by('mobo-msi-mag-b650-tomahawk-wifi'), cpu: by('cpu-amd-ryzen-5-7600'), cool, ram: by('ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30'), gpu: by('gpu-sapphire-pulse-radeon-rx-9060-xt-16gb'), stor: null, psu: by('psu-corsair-rm850e'), radPos: id, fans: buildFanState(c.specs), selected: null, spin: false } as unknown as SceneInput, { airflow: false });
+        const pump = new THREE.Box3();
+        for (const o of m.group.children) if (o.userData.part === 'pump') pump.expandByObject(o);
+        const middle = (pump.min.y + pump.max.y) / 2;
+        const tubes = m.group.children.filter((o) => o.userData.part === 'tubes') as THREE.Mesh[];
+        m.dispose();
+        for (const t of tubes) {
+          const path = (t.geometry as THREE.TubeGeometry).parameters.path;
+          expect(path.getPoint(0).y, `${caseSlug} ${cool.slug}: tank end above the pump`).toBeGreaterThan(path.getPoint(1).y);
+          // The fitting stands on the pump's upper side, straight up or as an elbow turned towards the glass.
+          expect(t.userData.foot[1] - middle, `${caseSlug} ${cool.slug}: fittings on the upper side`).toBeGreaterThan(up);
+          expect(path.getTangent(1).y, `${caseSlug} ${cool.slug}: not from underneath`).toBeLessThan(0.01);
+        }
+      }
+  });
+
   it('plug into fittings that stand square on the pump block, side by side and level, on every pump look', async () => {
     const { PUMP_LOOKS } = await import('./pumpLookList');
     const { FITTING_LEN } = await import('./tubeRoute');
@@ -151,16 +175,18 @@ describe('3D view: AIO tubes', () => {
           const tag = `${caseSlug} ${z.id} ${slug}`;
           const ends = tubes.map((t) => {
             const path = (t.geometry as THREE.TubeGeometry).parameters.path;
-            return { end: path.getPoint(1), out: path.getTangent(1).negate().normalize(), back: path.getPoint(1 - Math.min(0.5, (FITTING_LEN * 0.8) / path.getLength())) };
+            return { foot: new THREE.Vector3(...(t.userData.foot as [number, number, number])), end: path.getPoint(1), out: path.getTangent(1).negate().normalize(), back: path.getPoint(1 - Math.min(0.5, (FITTING_LEN * 0.8) / path.getLength())) };
           });
           for (const e of ends) {
             // The last stretch runs straight out of the fitting.
             const run = e.back.clone().sub(e.end).normalize();
             if (run.dot(e.out) < 0.99) bad.push(`${tag}: tube bends inside its fitting`);
             // The fitting's foot sits on the block.
-            const foot = e.end.clone().addScaledVector(e.out, -FITTING_LEN);
-            const gap = Math.min(...pump.map((bx) => bx.distanceToPoint(foot)));
+            const gap = Math.min(...pump.map((bx) => bx.distanceToPoint(e.foot)));
             if (gap > 1.5) bad.push(`${tag}: fitting ${gap.toFixed(1)} mm off the pump`);
+            // The tube starts at the fitting's tip: straight out from the foot, or over an elbow no longer than it has to be.
+            const reach = e.end.distanceTo(e.foot);
+            if (Math.abs(e.out.z) < 0.5 ? Math.abs(reach - FITTING_LEN) > 0.5 : reach > 50) bad.push(`${tag}: tube ${reach.toFixed(1)} mm from its fitting's foot`);
           }
           // Both fittings level with each other and the same way out.
           if (Math.abs(ends[0]!.end.z - ends[1]!.end.z) > 0.5) bad.push(`${tag}: fittings not level`);
@@ -168,6 +194,36 @@ describe('3D view: AIO tubes', () => {
         }
       }
     expect(checked).toBeGreaterThan(40);
+    expect([...new Set(bad)]).toEqual([]);
+  }, 120_000);
+
+  // Kittin, 25 Dec 2026: the MAGCurve's tubes went straight into its screen. The sides are the ones in the makers' photos.
+  it('leave wrap-round and display heads on the side the maker puts their fittings, and never cross in front of any head', async () => {
+    const { PUMP_LOOKS } = await import('./pumpLookList');
+    const SIDES: Record<string, 1 | -1> = { magcurve: 1, 'hs-lcd': 1, 'hs2-lcd-c': 1, 'hs2-lcd-s': 1, 'hs2-oled': 1, panorama: -1, 'panorama-se': -1, stage: -1, holo: -1, trofeo: -1, 'wonder-vision': -1, 'hyper-vision': -1 };
+    const bad: string[] = [];
+    for (const look of new Set(Object.values(PUMP_LOOKS)))
+      for (const [caseSlug, radPos] of [['case-lian-li-o11-dynamic-evo', 'side'], ['case-lian-li-lancool-216', 'top'], ['case-corsair-4000d-airflow', 'front']] as const) {
+        const cool = parts.find((q) => PUMP_LOOKS[q.slug] === look && q.specs.r === 360) ?? by(Object.keys(PUMP_LOOKS).find((k) => PUMP_LOOKS[k] === look)!);
+        const c = by(caseSlug) as Part<CaseSpecs>;
+        if (!c.specs.zones.find((z) => z.id === radPos)!.rad.includes(cool.specs.r)) continue;
+        const m = buildPcModel({ case: c, mobo: by('mobo-msi-mag-b650-tomahawk-wifi'), cpu: by('cpu-amd-ryzen-5-7600'), cool, ram: by('ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30'), gpu: by('gpu-sapphire-pulse-radeon-rx-9060-xt-16gb'), stor: null, psu: by('psu-corsair-rm850e'), radPos, fans: buildFanState(c.specs), selected: null, spin: false } as unknown as SceneInput, { airflow: false });
+        m.group.updateMatrixWorld(true);
+        const head = new THREE.Box3();
+        for (const o of m.group.children) if (o.userData.part === 'pump') head.expandByObject(o);
+        const tag = `${cool.slug} in ${caseSlug}`;
+        const mid = head.getCenter(new THREE.Vector3());
+        // Inside the head, or ahead of its face, more than a tube's radius in from its edges.
+        const front = head.clone().expandByVector(new THREE.Vector3(-8, -8, 0));
+        front.max.z += 400;
+        for (const t of m.group.children.filter((o) => o.userData.part === 'tubes') as THREE.Mesh[]) {
+          const foot = new THREE.Vector3(...(t.userData.foot as [number, number, number]));
+          if (SIDES[look] && Math.sign(foot.y - mid.y) !== SIDES[look]) bad.push(`${tag}: fittings on the wrong side`);
+          const path = (t.geometry as THREE.TubeGeometry).parameters.path;
+          if (path.getPoints(100).some((p) => p.distanceTo(foot) > 30 && front.containsPoint(p))) bad.push(`${tag}: tube through or across the head`);
+        }
+        m.dispose();
+      }
     expect([...new Set(bad)]).toEqual([]);
   }, 120_000);
 });

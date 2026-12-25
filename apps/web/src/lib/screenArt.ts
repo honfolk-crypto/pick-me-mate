@@ -5,6 +5,8 @@
  * our own drawings of what each default page shows, not the makers' pictures. Readings are samples, as the preview has
  * no live sensors.
  */
+import { coolerMaster, iconMark } from './fanMarks';
+import { ROG } from './gpuBadges';
 import type { PumpLookId } from './pumpLookList';
 
 type G = CanvasRenderingContext2D;
@@ -205,8 +207,8 @@ function holoRock(g: G, w: number, h: number) {
   g.lineWidth = 1;
   g.setLineDash?.([3, 3]);
   g.beginPath();
-  g.moveTo(w * 0.78, h * 0.15);
-  g.lineTo(w * 0.78, h * 0.85);
+  g.moveTo(w * 0.73, h * 0.15);
+  g.lineTo(w * 0.73, h * 0.85);
   g.stroke();
   g.setLineDash?.([]);
   const lab = (x: number, y: number, tx: number, ty: number, t: string) => {
@@ -214,11 +216,11 @@ function holoRock(g: G, w: number, h: number) {
     g.moveTo(x, y);
     g.lineTo(tx, ty);
     g.stroke();
-    text(g, t, tx + 3, ty, h * 0.035, 'rgba(230,240,220,0.85)', 'left');
+    text(g, t, tx + 3, ty, h * 0.024, 'rgba(230,240,220,0.85)', 'left');
   };
   lab(cx - R * 0.6, cy - R * 0.5, w * 0.1, h * 0.2, 'SURFACE FEATURE A1');
-  lab(cx + R * 0.8, cy - R * 0.3, w * 0.8, h * 0.3, 'SURFACE FEATURE B3');
-  lab(cx + R * 0.5, cy + R * 0.6, w * 0.8, h * 0.72, 'TARGET ACQUIRED');
+  lab(cx + R * 0.8, cy - R * 0.3, w * 0.75, h * 0.3, 'SURFACE FEATURE B3');
+  lab(cx + R * 0.5, cy + R * 0.6, w * 0.75, h * 0.72, 'TARGET ACQUIRED');
 }
 
 /** Panorama: the TRYX "X" drawn across the corner on pale teal glass. `cx` is where the corner falls. */
@@ -603,6 +605,37 @@ function hs2s(g: G, w: number, h: number) {
   text(g, '2000 RPM', w / 2, h * 0.74, m * 0.13, '#ffffff', 'center', 700);
 }
 
+/** The first HydroShift LCD: load dials for CPU and GPU with their temperatures over the edge of the Earth. */
+function hs1(g: G, w: number, h: number) {
+  fill(g, w, h, [
+    [0, '#0a1a33'],
+    [1, '#04101f'],
+  ]);
+  const m = Math.min(w, h);
+  g.fillStyle = '#2f7fd0';
+  g.beginPath();
+  g.arc(w * 0.72, h * 1.36, m * 0.6, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = '#07182c';
+  g.beginPath();
+  g.arc(w * 0.74, h * 1.39, m * 0.6, 0, Math.PI * 2);
+  g.fill();
+  for (const [x, y, n, t, c] of [
+    [0.28, 0.3, '9%', 'CPU LOAD', '#f08a3c'],
+    [0.74, 0.44, '3%', 'GPU LOAD', '#5ec8ff'],
+  ] as const) {
+    g.strokeStyle = c;
+    g.lineWidth = m * 0.025;
+    g.beginPath();
+    g.arc(w * x, h * y, m * 0.19, Math.PI * 0.75, Math.PI * 2.1);
+    g.stroke();
+    text(g, n, w * x, h * y - m * 0.02, m * 0.14, '#ffffff', 'center', 700);
+    text(g, t, w * x, h * y + m * 0.1, m * 0.045, '#dfe9f5');
+  }
+  text(g, 'CPU 63°C', w * 0.27, h * 0.68, m * 0.07, '#ffd23c', 'center', 700);
+  text(g, 'GPU 48°C', w * 0.27, h * 0.79, m * 0.07, '#4fe0c0', 'center', 700);
+}
+
 /** OLED Curved: flowing purple and cyan artwork with three reading tiles along the bottom. */
 function hs2oled(g: G, w: number, h: number) {
   fill(
@@ -633,6 +666,311 @@ function hs2oled(g: G, w: number, h: number) {
   tile(g, w * 0.68, h * 0.7, w * 0.24, th, 'WATER', '31°', '#8fe6ff');
 }
 
+/** Cooler Master Atmos II LCD: processor and graphics load inside a ring of fine ticks. */
+function atmosLoad(g: G, w: number, h: number) {
+  const m = Math.min(w, h);
+  g.fillStyle = '#0a0b0d';
+  g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 120; i++) {
+    const a = (i / 120) * Math.PI * 2;
+    // Teal on the left through blue to violet on the right.
+    const t = (1 + Math.sin(a)) / 2;
+    g.strokeStyle = `rgb(${Math.round(40 + 90 * t)}, ${Math.round(200 - 140 * t)}, ${Math.round(205 + 20 * t)})`;
+    g.lineWidth = m * 0.009;
+    g.beginPath();
+    g.moveTo(w / 2 + m * 0.4 * Math.sin(a), h / 2 - m * 0.4 * Math.cos(a));
+    g.lineTo(w / 2 + m * 0.45 * Math.sin(a), h / 2 - m * 0.45 * Math.cos(a));
+    g.stroke();
+  }
+  g.save();
+  g.translate(w / 2, h * 0.25);
+  coolerMaster(m * 0.15, '#e8e9eb')(g);
+  g.restore();
+  for (const [name, load, y, ink] of [['CPU', 90, 0.46, '#35e0d8'], ['GPU', 35, 0.66, '#8a4dff']] as const) {
+    text(g, name, w * 0.26, h * y, m * 0.06, '#ffffff', 'left', 600);
+    text(g, String(load), w * 0.62, h * y, m * 0.14, '#ffffff', 'right', 700);
+    text(g, '%', w * 0.68, h * y, m * 0.07, '#ffffff', 'left', 600);
+    g.fillStyle = '#4b4d52';
+    g.fillRect(w * 0.26, h * (y + 0.075), w * 0.48, m * 0.018);
+    g.fillStyle = ink;
+    g.fillRect(w * 0.26, h * (y + 0.075), (w * 0.48 * load) / 100, m * 0.018);
+  }
+}
+
+/** DeepCool MYSTIQUE: the CPU temperature over a round patch of fine teal squares, three smaller readings below. */
+/** Light Loop IO LCD: the name, the coolant temperature and "Liquid", white on black. */
+function beQuietLiquid(g: G, w: number, h: number) {
+  g.fillStyle = '#060607';
+  g.fillRect(0, 0, w, h);
+  text(g, 'be quiet!', w / 2, h * 0.245, w * 0.1, '#f2f3f5', 'center', 800);
+  text(g, '38', w * 0.47, h * 0.5, w * 0.38, '#f2f3f5', 'center', 800);
+  text(g, '°', w * 0.765, h * 0.46, w * 0.26, '#f2f3f5', 'center', 700);
+  text(g, 'Liquid', w / 2, h * 0.755, w * 0.1, '#b9bbbf', 'center', 500);
+}
+
+function mystiqueTemp(g: G, w: number, h: number) {
+  g.fillStyle = '#050607';
+  g.fillRect(0, 0, w, h);
+  const [cx, cy, r, s] = [w * 0.52, h * 0.4, w * 0.4, w / 34];
+  for (let x = cx - r; x < cx + r; x += s)
+    for (let y = cy - r; y < cy + r; y += s) {
+      const d = Math.hypot(x + s / 2 - cx, y + s / 2 - cy) / r;
+      if (d > 1) continue;
+      g.fillStyle = `rgba(60,150,150,${(0.34 * (1 - d * d)).toFixed(3)})`;
+      g.fillRect(x, y, s * 0.78, s * 0.78);
+    }
+  text(g, 'CPU TEMPERATURE', w / 2, h * 0.25, w * 0.062, '#6fe3e0', 'center', 500);
+  text(g, '68', w / 2, h * 0.43, w * 0.36, '#ffffff', 'center', 600);
+  text(g, '°C', w * 0.76, h * 0.355, w * 0.075, '#ffffff', 'center', 400);
+  for (const [v, u, x] of [['2.22', 'GHz', 0.21], ['32', '%', 0.5], ['21', '%', 0.79]] as const) {
+    text(g, v, w * x, h * 0.78, w * 0.095, '#6fe3e0', 'center', 500);
+    g.strokeStyle = '#6fe3e0';
+    g.lineWidth = w * 0.01;
+    g.strokeRect(w * (x - 0.07), h * 0.838, w * 0.045, w * 0.045);
+    text(g, u, w * (x + 0.05), h * 0.857, w * 0.045, '#6fe3e0', 'center', 500);
+  }
+}
+
+/** DeepCool LM: power on the left, clock and temperature on the right, parted by a thin line. */
+function lmPower(g: G, w: number, h: number) {
+  g.fillStyle = '#070809';
+  g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(255,255,255,0.05)';
+  g.lineWidth = 1;
+  for (let i = 1; i < 32; i++) {
+    g.beginPath();
+    g.moveTo((i / 32) * w, 0);
+    g.lineTo((i / 32) * w, h);
+    if (i < 24) {
+      g.moveTo(0, (i / 24) * h);
+      g.lineTo(w, (i / 24) * h);
+    }
+    g.stroke();
+  }
+  g.strokeStyle = '#9a9ea5';
+  g.lineWidth = w * 0.005;
+  for (const p of [[[0.12, 0.2], [0.55, 0.2], [0.58, 0.24], [0.58, 0.46], [0.93, 0.46], [0.93, 0.2]], [[0.93, 0.52], [0.62, 0.52], [0.62, 0.84], [0.6, 0.88], [0.12, 0.88]]]) {
+    g.beginPath();
+    p.forEach(([x, y]) => g.lineTo(x! * w, y! * h));
+    g.stroke();
+  }
+  for (let i = 0; i < 4; i++) {
+    g.fillStyle = i < 1 ? '#2f4a50' : '#59d7ea';
+    g.fillRect(w * 0.535, h * (0.27 + i * 0.05), w * 0.028, h * 0.035);
+  }
+  for (const [v, u, name, x, y, s] of [['123', 'W', 'CPU Power', 0.13, 0.52, 0.2], ['5.4', 'GHz', 'CPU FREQ', 0.64, 0.29, 0.105], ['55', '°C', 'CPU TEMP', 0.66, 0.66, 0.105]] as const) {
+    text(g, v, w * x, h * y, w * s, '#ffffff', 'left', 600);
+    const right = w * x + g.measureText(v).width;
+    text(g, u, right + w * 0.02, h * y + w * s * 0.24, w * s * 0.36, '#ffffff', 'left', 500);
+    g.fillStyle = '#59d7ea';
+    g.fillRect(w * x, h * y + w * s * 0.62, w * 0.032, w * 0.032);
+    text(g, name, w * (x + 0.045), h * y + w * s * 0.62 + w * 0.016, w * 0.035, '#c9ccd2', 'left', 500);
+  }
+}
+
+/** ROG Strix LC III LCD: the CPU temperature over a dark globe with fine lines of latitude and longitude. */
+function strixTemp(g: G, w: number, h: number) {
+  const m = Math.min(w, h);
+  g.fillStyle = '#0d1016';
+  g.fillRect(0, 0, w, h);
+  const [cx, cy, r] = [w / 2, h * 0.46, m * 0.34];
+  g.fillStyle = '#2a3346';
+  g.beginPath();
+  g.arc(cx, cy, r, 0, Math.PI * 2);
+  g.fill();
+  g.strokeStyle = 'rgba(140,165,210,0.45)';
+  g.lineWidth = m * 0.004;
+  for (let i = -3; i <= 3; i++) {
+    const y = (i / 4) * r;
+    const half = Math.sqrt(r * r - y * y);
+    g.beginPath();
+    g.moveTo(cx - half, cy + y);
+    g.lineTo(cx + half, cy + y);
+    g.stroke();
+    g.beginPath();
+    g.ellipse(cx, cy, Math.abs(Math.sin((i * Math.PI) / 8)) * r, r, 0, 0, Math.PI * 2);
+    g.stroke();
+  }
+  text(g, 'CPU', w / 2, h * 0.34, m * 0.11, '#7cc0f5', 'center', 700);
+  text(g, '56.0', w * 0.46, h * 0.52, m * 0.22, '#ffffff', 'center', 800);
+  text(g, '°C', w * 0.78, h * 0.55, m * 0.1, '#ffffff', 'center', 700);
+}
+
+/** Corsair TITAN II LCD: a tall page with the coolant temperature and a line graph, four dials and a clock. */
+function titanPage(g: G, w: number, h: number) {
+  fill(g, w, h, [[0, '#15161c'], [0.5, '#191722'], [1, '#12151b']]);
+  const r = rng(12);
+  g.lineCap = 'round';
+  for (let i = 0; i < 46; i++) {
+    // Short slanted dashes in dim blue and pink behind everything.
+    const [x, y, l] = [r() * w, r() * h, w * (0.04 + r() * 0.1)];
+    g.strokeStyle = i % 2 ? 'rgba(210,50,110,0.28)' : 'rgba(60,170,190,0.24)';
+    g.lineWidth = w * 0.012;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + l, y - l * 0.6);
+    g.stroke();
+  }
+  text(g, 'COOLANT', w * 0.07, h * 0.055, w * 0.045, '#e8ecf2', 'left', 600);
+  text(g, '42.6', w * 0.06, h * 0.13, w * 0.15, '#ffffff', 'left', 800);
+  text(g, '°C', w * 0.415, h * 0.142, w * 0.05, '#ffffff', 'left', 600);
+  g.strokeStyle = '#4fc3cf';
+  g.lineWidth = w * 0.008;
+  g.beginPath();
+  const line = [0, 0.02, 0.01, 0.07, 0.02, 0.015, 0.06, 0.01, 0.02, 0.01, 0.015, 0.075, 0.02, 0.05];
+  line.forEach((v, i) => g.lineTo(w * (0.5 + (i / (line.length - 1)) * 0.46), h * (0.205 - v)));
+  g.stroke();
+  const dial = (x: number, y: number, v: string, unit: string, name: string, part: number, col: string) => {
+    for (const [to, c] of [[1, 'rgba(255,255,255,0.25)'], [part, col]] as const) {
+      g.strokeStyle = c;
+      g.lineWidth = w * 0.028;
+      g.beginPath();
+      g.arc(w * x, h * y, w * 0.155, Math.PI * 0.8, Math.PI * (0.8 + 1.4 * to));
+      g.stroke();
+    }
+    text(g, unit, w * x, h * y - w * 0.085, w * 0.045, '#ffffff');
+    text(g, v, w * x, h * y, w * 0.115, '#ffffff', 'center', 800);
+    text(g, name, w * x, h * y + w * 0.125, w * 0.045, '#ffffff');
+  };
+  dial(0.28, 0.385, '42.6', '°C', 'CPU Temp', 0.3, '#ff5fb0');
+  dial(0.72, 0.385, '81', '%', 'CPU Load', 0.81, '#ff5fb0');
+  dial(0.28, 0.63, '58.4', '°C', 'GPU Temp', 0.6, '#57d6e6');
+  dial(0.72, 0.63, '73', '%', 'GPU Load', 0.6, '#57d6e6');
+  ['10', '22', '01'].forEach((t, i) => {
+    const x = w * (0.24 + i * 0.26);
+    g.fillStyle = '#4fd3e4';
+    g.fillRect(x - w * 0.115, h * 0.825, w * 0.23, h * 0.118);
+    g.fillStyle = '#12151b';
+    g.fillRect(x - w * 0.003, h * 0.825, w * 0.006, h * 0.118);
+    text(g, t[0]!, x - w * 0.058, h * 0.886, w * 0.16, '#12151b', 'center', 700);
+    text(g, t[1]!, x + w * 0.058, h * 0.886, w * 0.16, '#12151b', 'center', 700);
+  });
+}
+
+/** ROG Ryujin III: the ROG eye in chrome over clouds of violet, pink and blue. */
+function ryujinEye(g: G, w: number, h: number) {
+  fill(g, w, h, [[0, '#0b0a2e'], [1, '#160a3c']]);
+  const r = rng(31);
+  const tint = ['120,40,220', '230,50,140', '50,70,230', '255,110,150'];
+  for (let i = 0; i < 90; i++) {
+    // Thicker towards the edges, so the eye stands on the dark middle.
+    const a = r() * Math.PI * 2;
+    const d = 0.3 + r() * 0.35;
+    const [x, y, s] = [w * (0.5 + Math.cos(a) * d), h * (0.5 + Math.sin(a) * d), h * (0.05 + r() * 0.16)];
+    const c = g.createRadialGradient(x, y, 0, x, y, s);
+    c.addColorStop(0, `rgba(${tint[i % 4]},0.5)`);
+    c.addColorStop(1, `rgba(${tint[i % 4]},0)`);
+    g.fillStyle = c;
+    g.fillRect(x - s, y - s, s * 2, s * 2);
+  }
+  const u = w * 0.7;
+  const c = g.createLinearGradient(3, 5, 21, 19);
+  for (const [at, col] of [[0, '#5a8cff'], [0.35, '#f4f1ff'], [0.55, '#8d7be8'], [0.75, '#ffffff'], [1, '#c070e0']] as const) c.addColorStop(at, col);
+  g.translate(w / 2, h / 2);
+  // Tests have no Path2D.
+  if (typeof Path2D !== 'undefined') iconMark(ROG, u, c)(g);
+}
+
+/** ID-COOLING SPACE: the CPU's clock inside a rainbow ring, the series' name on top. */
+function spaceClock(g: G, w: number, h: number) {
+  fill(g, w, h, [[0, '#07080a'], [1, '#0c0e11']]);
+  for (let i = 0; i < 180; i++) {
+    g.strokeStyle = `hsl(${(i * 2 + 300) % 360},95%,56%)`;
+    g.lineWidth = w * 0.085;
+    g.beginPath();
+    g.arc(w / 2, h / 2, w * 0.455, (i / 180) * Math.PI * 2, ((i + 1.4) / 180) * Math.PI * 2);
+    g.stroke();
+  }
+  text(g, 'SPACE', w * 0.5, h * 0.24, w * 0.075, '#ffffff', 'center', 800);
+  text(g, 'CPU', w * 0.31, h * 0.37, w * 0.07, '#ffffff');
+  text(g, 'MHz', w * 0.68, h * 0.37, w * 0.07, '#ffffff');
+  text(g, '5087', w * 0.5, h * 0.54, w * 0.25, '#ffffff', 'center', 600);
+  for (let i = 0; i < 9; i++) {
+    g.fillStyle = `hsl(${i * 34},90%,58%)`;
+    g.beginPath();
+    g.arc(w * (0.34 + i * 0.04), h * 0.74, w * 0.011, 0, Math.PI * 2);
+    g.fill();
+  }
+}
+
+/** MSI: the MPG emblem in poured metal, pink at the top to violet at the bottom, on a dark disc. */
+function msiEmblem(g: G, w: number, h: number) {
+  const c = g.createRadialGradient(w / 2, h / 2, w * 0.28, w / 2, h / 2, w * 0.5);
+  c.addColorStop(0, '#1c0f19');
+  c.addColorStop(1, '#070506');
+  g.fillStyle = c;
+  g.fillRect(0, 0, w, h);
+  const u = (w * 0.68) / 1000;
+  g.translate(w * 0.5 - 500 * u, h * 0.5 - 500 * u);
+  g.scale(u, u);
+  const strokes: [number, number][][] = [
+    [[47, 470], [50, 418], [620, 84], [675, 110]], [[0, 540], [415, 298], [415, 525], [355, 562], [355, 400], [0, 602]],
+    [[462, 268], [521, 236], [521, 402], [927, 168], [927, 236], [462, 502]], [[226, 665], [768, 350], [768, 558], [462, 734], [462, 665], [704, 523], [704, 450], [415, 612], [415, 1000], [355, 1000], [355, 655], [226, 732]],
+  ];
+  g.beginPath();
+  for (const p of strokes) {
+    p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.closePath();
+  }
+  // The broken ring round them.
+  for (const [a, b] of [[187, 286], [-23, 90], [134, 165]] as const) {
+    const [p, q] = [(a * Math.PI) / 180, (b * Math.PI) / 180];
+    g.moveTo(465 + 420 * Math.cos(p), 473 + 420 * Math.sin(p));
+    g.arc(465, 473, 420, p, q);
+    g.arc(465, 473, 362, q, p, true);
+    g.closePath();
+  }
+  const m = g.createLinearGradient(420, 0, 300, 1000);
+  for (const [at, col] of [[0, '#d6156f'], [0.3, '#cf3f92'], [0.55, '#b45fb4'], [0.8, '#7a4fb0'], [1, '#4c3b9c']] as const) m.addColorStop(at, col);
+  g.fillStyle = m;
+  g.fill();
+  g.clip();
+  // Bright streaks along the strokes, as on polished metal.
+  const r = rng(22);
+  for (let i = 0; i < 46; i++) {
+    const [x, y, l] = [r() * 1000, r() * 1000, 60 + r() * 190];
+    g.strokeStyle = `rgba(255,${200 + Math.floor(r() * 55)},255,${0.25 + r() * 0.45})`;
+    g.lineWidth = 3 + r() * 9;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.bezierCurveTo(x + l * 0.3, y - l * 0.05, x + l * 0.6, y - l * 0.45, x + l, y - l * 0.52);
+    g.stroke();
+  }
+}
+
+/** Corsair: the CPU temperature inside rings of fine teal, blue and violet lines. */
+function corsairTemp(g: G, w: number, h: number) {
+  const m = Math.min(w, h);
+  g.fillStyle = '#101114';
+  g.fillRect(0, 0, w, h);
+  const c = g.createLinearGradient(w * 0.1, h * 0.1, w * 0.9, h * 0.9);
+  c.addColorStop(0, 'rgba(30,60,130,0.75)');
+  c.addColorStop(0.5, 'rgba(24,100,110,0.75)');
+  c.addColorStop(1, 'rgba(60,40,140,0.75)');
+  g.strokeStyle = c;
+  g.lineWidth = m * 0.16;
+  g.beginPath();
+  g.arc(w / 2, h / 2, m * 0.415, 0, Math.PI * 2);
+  g.stroke();
+  g.lineWidth = m * 0.008;
+  for (let i = 0; i < 6; i++) {
+    const ring = g.createLinearGradient(w * (i % 2 ? 0.9 : 0.1), 0, w * (i % 2 ? 0.1 : 0.9), h);
+    ring.addColorStop(0, '#7f6cf0');
+    ring.addColorStop(0.45, '#58b8f4');
+    ring.addColorStop(1, '#36d8c4');
+    g.strokeStyle = ring;
+    g.beginPath();
+    g.arc(w / 2, h / 2, m * (0.485 - i * 0.026), 0, Math.PI * 2);
+    g.stroke();
+  }
+  text(g, 'CPU TEMP', w / 2, h * 0.27, m * 0.075, '#7fb0ff', 'center', 600);
+  text(g, '42', w / 2, h * 0.51, m * 0.42, '#d5e8ff', 'center', 500);
+  g.strokeStyle = '#4f82d8';
+  g.lineWidth = m * 0.006;
+  g.strokeRect(w / 2 - m * 0.065, h * 0.755, m * 0.13, m * 0.08);
+  text(g, '°C', w / 2, h * 0.797, m * 0.055, '#ffffff', 'center', 600);
+}
+
 const ART: Record<PumpLookId, (g: G, w: number, h: number) => void> = {
   holo: holoRock,
   // The Panorama's corner falls a little past the middle: the screen runs to the back edge of the face towards the glass.
@@ -653,9 +991,23 @@ const ART: Record<PumpLookId, (g: G, w: number, h: number) => void> = {
   'galahad-lcd': galahad,
   'hs2-lcd-c': hs2c,
   'hs2-lcd-s': hs2s,
+  'hs-lcd': hs1,
+  'light-loop-lcd': beQuietLiquid,
   'hs2-oled': hs2oled,
   kraken,
   'kraken-elite': krakenElite,
+  'titan-lcd': corsairTemp,
+  'titan-ii-lcd': titanPage,
+  'nautilus-lcd': corsairTemp,
+  'atmos-lcd': atmosLoad,
+  'strix-lcd': strixTemp,
+  'ryujin-iii': ryujinEye,
+  'ryujin-iii-x': ryujinEye,
+  'msi-p22': msiEmblem,
+  'msi-p13': msiEmblem,
+  'id-space': spaceClock,
+  mystique: mystiqueTemp,
+  'deepcool-lm': lmPower,
 };
 
 /** Paint the cooler's own default screen onto a w × h canvas context. */
@@ -684,8 +1036,22 @@ export const STOCK_WORDS: Record<PumpLookId, string> = {
   'core-matrix': 'the CPU temperature in white with a gold bar',
   'galahad-lcd': 'the CPU temperature "58°C" over a colour swirl',
   'hs2-lcd-c': 'the CPU temperature and pump speed',
+  'hs-lcd': 'the CPU and GPU load on round dials with their temperatures, over the Earth',
+  'light-loop-lcd': 'the coolant temperature "38°" in white on black under the be quiet! name',
   'hs2-lcd-s': 'the water temperature 24°C and pump speed 2000 RPM',
   kraken: 'NZXT, the liquid temperature "32°" and a cyan to violet arc',
   'kraken-elite': 'NZXT, the GPU temperature "32°" with CPU 34° and Liquid 29° beside it, and a thin cyan to violet arc round the edge',
+  'titan-ii-lcd': 'the coolant temperature with a line graph, four round dials for CPU and GPU, and a clock',
+  'titan-lcd': 'the CPU temperature "42 °C" inside rings of fine teal, blue and violet lines',
+  'nautilus-lcd': 'the CPU temperature "42 °C" inside rings of fine teal, blue and violet lines',
+  'atmos-lcd': 'the CPU and GPU load, "90 %" and "35 %", inside a ring of fine ticks',
+  'strix-lcd': 'the CPU temperature "56.0 °C" over a dark globe',
+  'ryujin-iii': 'the ROG eye in chrome over violet, pink and blue clouds',
+  'ryujin-iii-x': 'the ROG eye in chrome over violet, pink and blue clouds',
+  'msi-p22': 'the angular MPG emblem in a broken ring, in polished pink to violet metal on black',
+  'msi-p13': 'the angular MPG emblem in a broken ring, in polished pink to violet metal on black',
+  'id-space': 'the CPU clock "5087" MHz inside a rainbow ring, SPACE written above it',
+  mystique: 'the CPU temperature "68 °C" over a round patch of teal squares, with three smaller readings below',
+  'deepcool-lm': 'the CPU power "123 W", clock "5.4 GHz" and temperature "55 °C"',
   'hs2-oled': 'flowing purple and cyan artwork with three small temperature tiles along the bottom',
 };

@@ -6,7 +6,8 @@
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { colourBase, pumpBlock, radBase, type Part } from '@pcbuilder/shared';
+import { colourBase, pumpBlock, radBase, type CoolSpecs, type Part } from '@pcbuilder/shared';
+import { coolerCadFan } from './coolerLookList';
 import { aioFanLookFor } from './fanLookList';
 import { hasPumpLook, MEASURED_PUMPS, measuredPumpFor, type MeasuredPumpId } from './pumpLookList';
 import type { PumpRegistry } from './pumpStyles';
@@ -29,13 +30,13 @@ const reg: PumpRegistry = { geo: (g) => g, mat: (x) => x, tex: (t) => t };
 const aios = parts.filter((p) => p.category === 'cool' && p.specs.r);
 const screenless = aios.filter((p) => !p.specs.lcd);
 /** Heads with no lights on the real ones. */
-const UNLIT: MeasuredPumpId[] = ['nautilus', 'pure-loop-3', 'liquid-freezer-iii', 'liquid-freezer-iii-pro'];
+const UNLIT: MeasuredPumpId[] = ['nautilus', 'pure-loop-3', 'liquid-freezer-iii', 'liquid-freezer-iii-pro', 'kraken-core-plain', 'asus-proart', 'noctua-lc1', 'id-fx'];
 /** Screw tabs and clamp plates that stick out past the head's catalogue size, along y (mm in all). */
-const TABS: Partial<Record<MeasuredPumpId, number>> = { 'silent-loop-3': 11, 'aqua-elite-v3': 33 };
-/** The Aqua Elite's metal foot plate is wider than its body (mm in all). */
-const PLATE: Partial<Record<MeasuredPumpId, number>> = { 'aqua-elite-v3': 4 };
+const TABS: Partial<Record<MeasuredPumpId, number>> = { 'silent-loop-3': 11, 'aqua-elite-v3': 33, 'asus-proart': 20, 'frozen-prism': 29 };
+/** The Aqua Elite's and Frozen Prism's metal foot plates and the ProArt LC's bracket are wider than the body (mm in all). */
+const PLATE: Partial<Record<MeasuredPumpId, number>> = { 'aqua-elite-v3': 4, 'asus-proart': 13, 'frozen-prism': 2.4 };
 /** Coolers whose own fans aren't drawn yet (docs/AIO_LOOKS.md), so the general fan stands in. */
-const GENERAL_FANS = ['cool-lian-li-hydroshift-ii-lcd-c-360cl', 'cool-lian-li-hydroshift-ii-lcd-s-360cl', 'cool-tryx-panorama-se-360'];
+const GENERAL_FANS = ['cool-tryx-panorama-se-360'];
 
 describe('measured pump heads', () => {
   it('cover every AIO without a screen in the catalogue, each with a measured size', () => {
@@ -52,7 +53,7 @@ describe('measured pump heads', () => {
   it('leave no AIO in the catalogue on a general pump, and only the listed ones on general fans', () => {
     for (const p of aios) {
       expect(hasPumpLook(p.slug), `${p.slug} pump`).toBe(true);
-      expect(!!aioFanLookFor(p.slug, radBase(p.specs.r)), `${p.slug} fans`).toBe(!GENERAL_FANS.includes(colourBase(p.slug)));
+      expect(!!aioFanLookFor(p.slug, radBase(p.specs.r)) || !!coolerCadFan(p.slug), `${p.slug} fans`).toBe(!GENERAL_FANS.includes(colourBase(p.slug)));
     }
   });
 
@@ -90,4 +91,21 @@ describe('measured pump heads', () => {
       }
     });
   }
+});
+
+describe("an AIO's own fans", () => {
+  it('are white on a white cooler and black on a black one, whatever the case fans are', async () => {
+    const { aioFanColours } = await import('./pumpLookList');
+    const slot = (color: 'Black' | 'White') => ({ on: true, color, rgb: 'none' as const, glow: '#fff' });
+    const fans = { top: { size: 120, dir: 'out' as const, slots: [slot('Black'), slot('Black'), slot('Black'), slot('Black')] }, rear: { size: 120, dir: 'out' as const, slots: [slot('White')] } };
+    const cool = (slug: string) => parts.find((p) => p.slug === slug) as Part<CoolSpecs>;
+    const white = aioFanColours(fans, cool('cool-thermalright-aqua-elite-360-v3-white'), 'top');
+    expect(white.top!.slots.map((f) => f.color)).toEqual(['White', 'White', 'White', 'Black']);
+    expect(white.rear).toBe(fans.rear);
+    expect(aioFanColours(fans, cool('cool-thermalright-aqua-elite-360-v3'), 'rear').rear!.slots[0]!.color).toBe('Black');
+    // A fan model picked for the radiator keeps its own colour, and air coolers change nothing.
+    const picked = { ...fans, top: { ...fans.top, model: 'fan-noctua-nf-a12x25-pwm' } };
+    expect(aioFanColours(picked, cool('cool-thermalright-aqua-elite-360-v3-white'), 'top')).toBe(picked);
+    expect(aioFanColours(fans, cool('cool-noctua-nh-d15'), null)).toBe(fans);
+  });
 });

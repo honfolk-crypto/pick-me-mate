@@ -8,6 +8,7 @@ import { caseOf, typed, type BuilderState } from '../store';
 import { PumpScreenControls } from './PumpScreen';
 import { pumpColours, pumpLookFor } from '../lib/pumpLookList';
 import { coolerFlow } from '../lib/coolerFlow';
+import { aioFanColours } from '../lib/pumpLookList';
 
 // three.js is large, so the 3D view loads only when it is first shown.
 // It is fetched ahead, once a case is chosen and the page is idle, or as soon as the pointer nears the 3D tab, so the
@@ -58,8 +59,8 @@ export function Preview({ state, problems, onSelect, onLcd, onChooseCase, fanEdi
       const named = part ? (/white/i.test(part.name) ? 'White' : 'Black') : null;
       out[id] = part ? { ...zs, slots: zs.slots.map((f) => ({ ...f, color: sold?.length ? (sold.includes(f.color) ? f.color : sold[0]!) : named! })) } : zs;
     }
-    return out;
-  }, [state.fans, p.fan, fanCat]);
+    return aioFanColours(out, typed<CoolSpecs>(p.cool), state.radPos);
+  }, [state.fans, p.fan, fanCat, p.cool, state.radPos]);
   // Frame thickness of each position's fan model when it isn't 25 mm (TL and Air Fusion 28, Phanteks T30 and D30 30),
   // so the 3D view draws them at their real size.
   const thick = useMemo(() => {

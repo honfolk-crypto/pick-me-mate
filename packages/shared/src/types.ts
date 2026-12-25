@@ -110,7 +110,7 @@ export interface Zone {
   outer?: 1;
   /** 1 for a top position over the chamber behind the tray, which stops short below it (O11 Vision-M). */
   over?: 1;
-  /** The end the tubes should leave a side radiator from, where the usual bottom end is hemmed in by the shroud's fans (Retro 360); or 'rear' where that is the only end of a top radiator with a way out for them (O11 Vision-M). */
+  /** 'top' where the bottom end of a side radiator is hemmed in by the shroud's fans (Retro 360); 'rear' where that is the only end of a top radiator with a way out for them (O11 Vision-M). */
   tubeEnd?: 'top' | 'rear';
   /** 1 where a front radiator hangs on the inner face of its bracket and its fans stay ahead of it (H2 Flow), instead of the other way round. */
   radIn?: 1;

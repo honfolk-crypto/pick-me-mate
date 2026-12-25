@@ -176,14 +176,8 @@ export default function Viewer3D({ scene, below }: Props) {
       }
       if (c.model) {
         if (c.spin) for (const r of c.model.rotors) r.rotation.z += dt * 18 * (r.userData.dir ?? 1);
-        // Airflow arrows drift a little way along the air's path, fading in and out, while the fans spin.
-        if (c.model.arrows?.length && c.model.arrowMat) {
-          const calm = !c.spin || reduceMotion.matches;
-          const phase = calm ? 0.5 : (now / 1400) % 1;
-          for (const a of c.model.arrows) a.position.copy(a.userData.base).addScaledVector(a.userData.dir, (phase - 0.5) * 16);
-          c.model.arrowMat.opacity = calm ? 0.8 : 0.25 + 0.6 * Math.sin(Math.PI * phase);
-        }
-        if ((c.spin && c.model.rotors.length) || (c.spin && c.model.arrows?.length && !reduceMotion.matches)) moving = true;
+        if (c.model.air) c.model.air.tick(reduceMotion.matches ? null : now);
+        if ((c.spin && c.model.rotors.length) || (c.model.air && !reduceMotion.matches)) moving = true;
         // Rainbow lighting drifts slowly, so when nothing else moves 15 frames a second is plenty for it.
         if (hasMovingLights(c.model) && !reduceMotion.matches && (moving || now - drawn > 66)) {
           driftLights(c.model, now);
@@ -338,7 +332,7 @@ export default function Viewer3D({ scene, below }: Props) {
 
   /**
    * Send a small copy of the current view to the AI image model, which redraws it as a photo. Guides such as the
-   * airflow arrows are hidden for the copy so the model doesn't draw them as parts.
+   * airflow is hidden for the copy so the model doesn't draw them as parts.
    */
   const aiPhoto = async (another = false) => {
     const c = ctx.current;
@@ -421,9 +415,17 @@ export default function Viewer3D({ scene, below }: Props) {
         {shut && (
           <button className={panelOff ? '' : 'on'} aria-pressed={!panelOff} onClick={() => setPanel({ slug: caseSlug, off: !panelOff })} title="Put the side panel on or take it off">Side panel</button>
         )}
-        <button className={airflow ? 'on' : ''} aria-pressed={airflow} onClick={() => setAirflow((a) => !a)}>Airflow arrows</button>
+        <button className={airflow ? 'on' : ''} aria-pressed={airflow} onClick={() => setAirflow((a) => !a)}>Airflow</button>
         <button onClick={savePicture}>Save picture</button>
       </div>
+      {airflow && (
+        <div className="air-key">
+          <span>Room air</span>
+          <i aria-hidden="true" />
+          <span>Warmed by parts</span>
+          <span className="hint">Shows which way the air goes with your fans, not how fast or how hot.</span>
+        </div>
+      )}
       <p className="hint" style={{ margin: '8px 0 0' }}>
         Drag to turn the build, scroll or pinch to zoom. Built to scale from published sizes; parts makers don't publish (such as card height) use typical sizes.
       </p>

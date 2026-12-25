@@ -9,14 +9,15 @@ is sold in, is in `apps/web/src/lib/pumpLookList.ts`. Test: `apps/web/src/lib/pu
 Source sheet: the project's AIO looks research (`aio-looks.md`, 18 Dec 2026), built from the makers' own spec pages,
 line drawings and product renders, plus Tom's Hardware and APH Networks reviews where the maker gives no figure. No
 shop photos. Sizes come from the maker's spec; proportions read off renders (bezel widths, strip positions) are close
-estimates. The TRYX HOLO's layout was checked against the line drawing in TRYX's own user manual.
+estimates. The TRYX HOLO's layout was checked against the line drawing in TRYX's own user manual. TRYX lists sizes depth
+first (125 x 94 x 92): the 125 is how far the head stands off the CPU, not its width.
 
 | Look | Coolers | What it shows | Best guesses |
 | --- | --- | --- | --- |
-| `holo` | TRYX HOLO ARGB 360 | Matched to TRYX's product photo: an open display box with no pump showing. Thick side plates with rounded corners and screws, front edge sloping back 30°; a top bar with a brushed panel in a thin dark frame and a spaced TRYX wordmark; a 45° glass in a thin dark frame; a rounded lip along the bottom front; a dark grooved back wall; the picture floating inside behind the opening. Tube fittings come out underneath | Drawn in a fixed pose over the CPU, lifted clear of the memory. On the real cooler the box sits on a hinge (up to 60°) |
-| `panorama` | TRYX PANORAMA ARGB 240 / 280 / 360 | Near-cube block (about 90 mm long: TRYX's 118 mm counts the mounting ears) sitting straight on the cold plate; 6.67" AMOLED covering the whole face towards the glass to its back edge and wrapping round a smooth corner down the side facing the front of the case, framed on its long edges only; a narrow strip below the screen on that side with the spaced TRYX name and the ARGB line at its foot; ribbed faces above and below the screen | Block length and 14 mm corner radius from TRYX's photos (Dec 2026) |
-| `panorama-se` | TRYX PANORAMA SE 360, SE V2 360 | Faceted pump box with the TRYX label, and a separate L-folded screen module beside it in the cooler's colour, open inside (no brace, as in TRYX's photos) | Pump box about 45 mm wide and module about 80 mm, from renders |
-| `stage` | TRYX STAGE ARGB 360 | Two 4.0" square screens standing on a mirror base, meeting at a corner towards the glass like an open book; one picture across both | Whole head size (118 × 90 × 90) estimated from the 4" panels: TRYX doesn't publish it |
+| `holo` | TRYX HOLO ARGB 360 | An open display box in front of a square 35 mm pump: closed bar along the top with a brushed panel and the spaced TRYX wordmark, side plates cut along the slope of a 45° glass, the 71 x 53 mm picture floating behind it. The hose fittings come out underneath | Size is 92 wide, 94 tall and 125 mm off the CPU (TRYX lists depth first; an APH Networks review measured the same way round). The box is drawn straight; the real one turns on a hinge (up to 60°) |
+| `panorama` | TRYX PANORAMA ARGB 240 / 280 / 360 | Near-cube block, 92 x 92 mm and 118 mm off the CPU (115.5 on the 280), sitting straight on the cold plate; 6.67" AMOLED covering the whole face towards the glass to its back edge and wrapping round a smooth corner down the side facing the front of the case, framed on its long edges only; a narrow strip below the screen on that side with the spaced TRYX name and the ARGB line at its foot; ribbed faces above and below the screen | Block length and 14 mm corner radius from TRYX's photos (Dec 2026) |
+| `panorama-se` | TRYX PANORAMA SE 360, SE V2 360 | A 62 mm pump box and, standing off it on a hinge, an L-folded screen shell in the cooler's colour. Fittings underneath | 94 x 92 mm and 125 mm off the CPU is TRYX's; the split between pump and shell is read off its photos |
+| `stage` | TRYX STAGE ARGB 360 | An open box you look into: two square 4.0" screens at right angles, one facing the glass and one along the rear side, over a mirror floor; one picture across both. Fittings underneath | 91 x 104 mm and 125 mm off the CPU, from a review that measured it; positions read off photos |
 | `kraken` | NZXT Kraken 360, Kraken Plus 240 | Plain black round cap with a wide sloping rim round a small round screen (stock picture: NZXT, liquid temperature, a cyan to purple arc), four slotted mounting legs | Measured from NZXT's straight-on pictures; the legs are drawn about 2 mm shorter so they stay within the cap |
 | `kraken-elite` | NZXT Kraken Elite 240 / 360 | Round cap with a glowing ring round a larger round screen (stock picture: GPU temperature, CPU and liquid beside it) | Same |
 | `magfloe` | Thermaltake MAGFloe 360 / 420 Ultra | Square box, 3.95" screen to the edge on three sides with a deeper black strip down the side towards the case front (by the fittings), thin copper line along the top and bottom edges | Pump size estimated (Thermaltake doesn't publish it) |
@@ -33,7 +34,15 @@ estimates. The TRYX HOLO's layout was checked against the line drawing in TRYX's
 | `galahad-lcd` | Lian Li Galahad II LCD 280 / 360 / 360 SL-INF | Soft-edged near-cube, brushed silver face on white, inset 2.88" screen, ARGB strips down the left and right front corners | |
 | `hs2-lcd-c` | Lian Li HydroShift II LCD-C 360TL / CL | Round cap: screen, black mask, rainbow ring, polished turning dial (silver on white, gunmetal on black) | |
 | `hs2-lcd-s` | Lian Li HydroShift II LCD-S 360TL / CL | Square slab screen with a thin rainbow-lit frame on a low skirted block | |
+| `hs-lcd` | Lian Li HydroShift LCD 360S / 360R / 360TL | Plain 72 mm block with a brushed frame sloping in to the 2.88" screen, a bracket with a chunky cut-cornered foot at each corner | Lian Li gives the block (72 x 72 x 59 mm); the bracket's reach (92 mm) and foot height are measured against it in angled pictures. The cover over the tubes beside the fans isn't drawn |
+| `light-loop-lcd` | be quiet! Light Loop IO LCD 240 / 360 | Ribbed square cover lit from inside, a bright ring round the round screen, a screw tab at the top and bottom | be quiet! gives the block (63.8 x 61.9 x 54 mm) and a 2.1" screen; its picture shows the visible circle at about 38 mm, which is what is drawn. Rib count read from the picture |
 | `hs2-oled` | Lian Li HydroShift II OLED Curved 360TL | Curved OLED covering the whole face towards the glass and wrapping round the side, with a lit edge line, on a separate low base | |
+| `atmos-lcd` | Cooler Master MasterLiquid 240 / 360 Atmos II LCD | The Atmos II block with a screen instead of the mirror | |
+| `strix-lcd` | ASUS ROG Strix LC III 360 ARGB LCD | The Strix block with a screen under the glass; no lights on the head | |
+| `ryujin-iii`, `ryujin-iii-x` | ASUS ROG Ryujin III 240 / 360 ARGB, 360 ARGB Extreme | An eight-sided fan housing under a vented box with the ROG eye and letters in its slots, a 3.5" screen across its top; the Extreme's box is rounder with a raised eye and a rim round the screen. Head, radiator and fan sizes from [ASUS's spec pages](https://rog.asus.com/cooling/cpu-liquid-coolers/rog-ryujin/rog-ryujin-iii-360-argb/spec/), the rest off its straight-on and corner pictures | Box and housing heights (read off the corner picture), blade shape (ASUS shows the fans lit up only). The screen picture is our own drawing. The small fan inside isn't drawn: it can't be seen |
+| `msi-p22`, `msi-p13` | MSI MPG CoreLiquid P22 240 / 360, P13 360 | Round 2.1" screen on a drum over a square plate that is open where the tubes leave; the P22's plate has cut corners, brushed parts and the MPG letters, the P13 has a domed black glass | MSI gives the P22's size; the P13's 75 mm height is KitGuru's, its width measured against that. Fans: `cycloblade7` (blade shape judged from pictures of turning fans) and `cycloblade9` |
+| `nautilus-lcd`, `titan-lcd` | Corsair NAUTILUS RS LCD, iCUE LINK TITAN RX LCD | Round cap with a 2.1" screen | Head size: Corsair gives none for the LCD versions (`est` in the catalogue) |
+| `titan-ii-lcd` | Corsair iCUE LINK TITAN II 360 RX LCD, TITAN II ULTRA 360 LX LCD | A 5" portrait screen in a wide sloping frame over the TITAN's body, whose smoky sides glow behind it. Frame size measured from the screen's size in Corsair's straight-on picture | Overall height (`est`): Corsair gives none. The screen page is our own drawing |
 
 ## Default screens
 
@@ -70,19 +79,39 @@ Vision in every case against the memory and graphics card.
   STAGE); Thermaltake SWAFAN EX (MAGFloe, dual lit rings), TOUGHFAN EX (MAGCurve, lit face outline) and the TH360 V3 /
   LB360 one-piece frame (lit milky blades); Thermalright TL-P12 (Frozen Warframe, lit hub ring), TL-H12-X28 (Grand
   Vision, 28 mm, lit blades), Hyper Vision fans (corner arcs), the TL-UB36 / Wonder Vision one-piece frame (corner
-  strips) and TL-M12Q (Core Matrix, dashed edge lines); Lian Li Galahad II LCD RGB fans (lit blades), SL-INF and TL;
-  Corsair RX120 (TITAN 360 RX RGB). A fan model picked for that position replaces them. PANORAMA SE and HydroShift II
-  CL keep plain fans (their fans aren't sheeted). The Core Matrix's 4 mm light bar on the TL-M12Q is left out.
-- TRYX HOLO: the display box is drawn straight. Its hinge (three knuckles along the pump's side, from TRYX's manual
-  drawing; mostly hidden under the box) is drawn, and the pump controls say it turns up to 60°. Drawing it turned
+  strips) and TL-M12Q (Core Matrix, dashed corner lines); Lian Li Galahad II LCD RGB fans (lit blades), SL-INF and TL;
+  Corsair RX120 (TITAN 360 RX RGB). A fan model picked for that position replaces them. The HydroShift II CL has its own UNI FAN CL
+  Wireless fans; the PANORAMA SE keeps plain ones. The TL-M12Q's lit sides are drawn flush, 2 mm less on each side.
+- TRYX HOLO: the display box is drawn straight, and the pump controls say it turns up to 60°. Drawing it turned
   would need the swing axis measured, so it isn't offered.
-- Not drawn: Thermaltake ST360 Ultra (sold out, not in the catalogue).
+- Not drawn: Thermaltake ST360 Ultra (sold out, not in the catalogue). ASUS TUF Gaming LC III LCD and Prime LC LCD: ASUS
+  doesn't publish their screens' resolution.
 
 ## Tubes
 
+The tubes are laid along a clear route from the tank to the pump and then left to settle, as a springy hose held square
+at both ends does: the bend spreads over the whole length, long runs sag a little (about 15 mm over 350 mm, judged from
+photos of built PCs, not a maker's figure), and a tube rests against whatever is in its way. Real tubes are longer than
+the way they have to go, so each is given 40, 25 or 12% spare length, the most that still hangs clear of the other parts
+and of the head's front. Each open side of the pump
+is tried and the one that needs the least bend is used, except that tubes from above the pump go in at its top. Upright
+radiators have their tubes at the top unless the user picks the bottom. The two tubes lie side by side, a little closer together midway.
+
 Each head says how high off the board its hose fittings sit. Many are low, under a wide cap, so the tubes run out from
-under it, then climb past the graphics card. Where low fittings have no clear way out (most Mini-ITX boards), the tubes
-plug in higher up the head's side instead: real fittings swivel and the hose climbs beside the head.
+under it, then climb past the graphics card. Where parts stand too close for that (tall heatsinks, most Mini-ITX
+boards), the fittings are drawn as elbows turned towards the glass, as the real ones swivel, and the tubes climb beside
+the head. Nothing is laid across the front of a head, over its screen or lights.
+
+Heads that only go one way up, because of a wrap-round or wide screen or the way they are built, have their fittings on
+one fixed side (`sides` in `pumpStyles.ts`), read off the makers' own photos on 25 Dec 2026:
+
+| Side | Heads | Seen in |
+| --- | --- | --- |
+| Top | MAGCurve; HydroShift LCD, HydroShift II LCD-C, LCD-S and OLED Curved | Thermaltake's cold plate and build photos; Lian Li's build and product photos |
+| Bottom | Panorama, Panorama SE, Stage, HOLO; Trofeo Vision, Hyper Vision, Wonder Vision | TRYX's product and build photos; Thermalright's photos and line drawings |
+
+Best guesses: the Wonder Vision's side (its drawing shows two fittings on a long side, not which one) and how high off
+the board most of these fittings sit. Other heads can be turned on their mount, so any side that has room is used.
 
 ## AIOs without a screen
 
@@ -98,10 +127,13 @@ Lights drift through the rainbow, as the makers show them.
 | `galahad-trinity` | Lian Li Galahad II Trinity 240 / 360, SL-INF, white | Round metal ring on a square base, infinity mirror with the LIAN LI name in the middle, lit seam under the ring | Radii of the mirror's rings |
 | `galahad-performance` | Lian Li Galahad II Trinity Performance 360 | The taller, eight-sided version of it | Same |
 | `nautilus` | Corsair NAUTILUS 240 / 360 RS | Unlit rounded square with a round, finely patterned face and the sails mark | |
-| `titan-rx` | Corsair iCUE LINK TITAN 360 RX RGB | Rounded square with a round patterned face in a lit ring | Overall width (Corsair doesn't give it) |
+| `titan-rx` | Corsair iCUE LINK TITAN 240 / 280 / 360 / 420 RX RGB | Rounded square with a round patterned face in a lit ring | Overall width (Corsair doesn't give it) |
 | `light-loop` | be quiet! Light Loop 360 | Frosted cover lit all over, slanted grooves that run down the sides, name badge | |
 | `pure-loop-3`, `-lx` | be quiet! Pure Loop 3 / LX 360 | Hexagon bracket, slanted slots round a square badge; the slots glow on the LX only | The LX with the cap plate it ships fitted with |
-| `silent-loop-3` | be quiet! Silent Loop 3 360 | Cut-corner block, two banks of lit ribs with the name bar between them | |
+| `silent-loop-3` | be quiet! Silent Loop 3 240 / 360 / 420 | Cut-corner block, two banks of lit ribs with the name bar between them | |
+| `frozen-prism`, `frozen-horizon`, `frozen-magic` | Thermalright Frozen Prism, Frozen Horizon V2 and Frozen Magic ARGB, 240 / 360, black and white ([Prism](https://www.thermalright.com/product/frozen-prism-360-black-argb/), [Horizon](https://www.thermalright.com/product/frozen-horizon-360-argb-black-v2/), [Magic](https://www.thermalright.com/product/frozen-magic-360-argb/)) | Cut-corner square with a sunken light channel; square with bulging sides; round. Each a lit edge round glass with the logo in changing colours | The colours in the logo. The white Magic's mirror top is drawn pale |
+| `id-fx`, `id-fx-argb`, `id-space` | ID-COOLING FX240 / FX360, their ARGB versions, and SL240 / SL360 (SPACE LCD), each in black and white ([FX360](https://www.idcooling.com/product/detail?id=434), [FX360 ARGB](https://www.idcooling.com/product/detail?id=382), [SL360](https://www.idcooling.com/product/detail?id=402)) | Round head with a spun metal top; the same with a light ring; round 2.1 inch screen in a cut metal ring with a thin light line round the body | The screen's picture is our own drawing of the maker's clock speed page |
+| `deepcool-le-v2`, `deepcool-ld`, `deepcool-ls-digital` | DeepCool LE240 / LE360 V2, LD240 / LD360, and LS520 / LS720 SE Digital, each in black and white ([LE360 V2](https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LE360-V2-Liquid-CPU-Cooler-1851-1700-AM5/2025/20138.shtml), [LD360](https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LD360-Liquid-Cooler-with-a-Multi-Line-Display-1851-1700-AM5/2024/17717.shtml), [LS720 SE Digital](https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS720-SE-DIGITAL-360mm-Liquid-Cooler-With-Status-Display-1851-1700-AM5/2024/17234.shtml)) | Smoky lit upper half round a raised plate; three rows of figures inside three lit lines; logo and temperature inside a lit line | The figures are the maker's example readings |
 | `aqua-elite-v3` | Thermalright Aqua Elite 240 / 360 V3, white | Cut-corner square, lit edge and a pinwheel of eight lit lines, metal foot plate, tubes out of the top | The white one's blue hose collars are drawn plain |
 | `frozen-notte` | Thermalright Frozen Notte 240 / 360 | Round, a deep infinity mirror with the lit mark in the middle | |
 | `kraken-core` | NZXT Kraken Core 240 RGB | Round, nine lit pointed ribs with NZXT across them, a lit line round the side | Legs about 4 mm shorter, as above |
@@ -110,12 +142,48 @@ Lights drift through the rainbow, as the makers show them.
 | `deepcool-ls-se` | DeepCool LS520 SE White | White rounded block, a deep square infinity mirror | |
 | `deepcool-le` | DeepCool LE520, LE720 | Black block, one thin lit line round a black face | |
 | `deepcool-lt` | DeepCool LT520, LT720 | Metal cube with a glass part cut across one corner, four square light tunnels, seen from the two glass sides too | The tunnels on the sides |
+| `nautilus-argb` | Corsair NAUTILUS RS ARGB, white (only sold with lights) | The `nautilus` head with a lit ring | |
+| `titan-rx-ii` | Corsair iCUE LINK TITAN II 360 RX RGB | The newer TITAN cap | |
+| `atmos-ii` | Cooler Master MasterLiquid 240 / 360 Atmos II | Hexagonal block with a lit hexagonal mirror | |
+| `core-nex`, `-digital` | Cooler Master MasterLiquid 240 / 360 Core Nex, Digital | Rounded hexagon round a deep hole; the Digital shows a temperature in it | The temperature is an example |
+| `glacier-one-d30` | Phanteks Glacier One 240 / 360 / 420 D30 (black and white) | Block folded down at the top and bottom, a lit rim along both folds and four lit bars | Depth of the folds |
+| `glacier-one-s25` | Phanteks Glacier One 360S25 SE | Rounded block with a lit square ring and the lit mark | |
+| `l-core` | Cooler Master MasterLiquid 240L / 360L Core ARGB (black and white) | Drum with slants cut in its face and a lit hexagon, off the maker's straight-on picture | The bracket is drawn 4 mm shorter each way than it is, to stay inside the size given |
+| `atmos` | Cooler Master MasterLiquid 240 / 360 Atmos (black and white) | Clear lit hexagon over a silver tray of slanted ribs | Rib spacing; the clear cap is drawn as light, not glass |
+| `asus-prime` | ASUS Prime LC 240 / 360 ARGB | Round lit cap, name on the side | |
+| `asus-tuf` | ASUS TUF Gaming LC III 240 / 360 ARGB | Cut-corner block, lit TUF mark, prints on the sides | |
+| `asus-proart` | ASUS ProArt LC 360 / 420 | Plain metal block, ribbed on the right of a white light bar with six gold marks, on a bracket with an eye at each corner | The bracket's eyes sit a little closer in than on the real one, to clear the board. The gold mark and lines on the radiator's sides aren't drawn |
+| `noctua-lc1` | Noctua NL-LC1-24 / 36 / 42 | Round sound-damping shell with six thin fins and a scoop for each screw, cut flat where the tubes leave, brown metal faceplate with the owl | Noctua gives the height (70 mm) and cold plate (55.5 mm); the shell's 88 x 82 mm is measured against the cold plate in reviewers' photos. Drawn with the tubes to the right and the magnetic faceplate turned upright. The name pressed into the radiator's side isn't drawn |
+| `rog-strix` | ASUS ROG Strix LC III 240 / 360 ARGB | Black glass over a lit ROG eye | |
+| `deepcool-lp` | DeepCool LP240 / LP360, white | Grey metal block, a dot matrix behind black glass in a wide lit rim. What the dots show is an example | Head width, see below |
+| `deepcool-lq` | DeepCool LQ240 / LQ360, white | Black block, lit figures behind black glass with a two-step lit rim. The figures are an example | Head width, see below |
+| `kraken-core-plain` | NZXT Kraken Core 360 / 420 | Round and unlit: a body that goes from square to round, a dished lid with NZXT in it | Overall width: NZXT gives only the height, so the RGB one's is used |
+| `glacier-one-m25` | Phanteks Glacier One 360M25G2, white | Cut-corner block, a grille of brick-shaped slots over a ring of light, name along the lower edge | Slot size and how far the light sits below the grille (angled pictures only). The white one is the black one's shape in white |
+
+DeepCool publishes the LP, LQ, LM and MYSTIQUE heads' size with the hose fittings included. The width used here is that less
+the fittings, checked against DeepCool's straight-on pictures; expect about 1 mm. The LT240 / LT360 ARGB use the
+`deepcool-lt` head. The LM (`deepcool-lm`, 2.4 inch) and MYSTIQUE (`mystique`, 2.83 inch) have screens, so they are in
+`pumpStyles.ts`; what their screens show is an example.
 
 Their radiator fans are in `AIO_FAN_LOOKS`: ARCTIC P12/P14 PWM PST, P12 Pro and A-RGB; be quiet! Silent Wings 4, Pure
-Wings 3 and Light Wings LX; Corsair RS120; DeepCool FK120 and FC120; Lian Li's RGB, SL-INF and 28 mm performance fans;
+Wings 3 and Light Wings LX; Corsair RS120; DeepCool FK120, FC120, FD12 and FL12 SE; Phanteks M25 Gen2 D-RGB; NZXT's unlit one-piece F360P and F420P; Lian Li's RGB, SL-INF and 28 mm performance fans;
 MSI's own; NZXT F120P and the one-piece F240 RGB Core; Thermalright TL-C12B-S and TL-E12B-S. These new fans were drawn by
 eye from the makers' pictures, so blade curves are close, not exact. MSI's dragon on the hub is left out. The ARCTIC 280
 and 420 fans are drawn 27 mm thick, from a shop's listing; one review says 25 mm. ARCTIC doesn't give the thickness of the cooler with its fans.
 
 `parts.json` also got the makers' radiator lengths (396 to 397 mm) for the Aqua Elite 360 V3, Frozen Notte 360 and TITAN
 360 RX, and the LS520 SE White's radiator is now white.
+
+## Radiators
+
+`apps/web/src/lib/radiator.ts` draws every AIO's radiator at its catalogue size (`r`, `rl`, `t`; 27 mm thick when `t` is
+left out): two folded side rails with screw tabs at the fans' real hole spacing (105 mm on 120 mm fans, 124.5 mm on
+140 mm ones), a tank at each end, flat water channels every 8.7 mm and corrugated fins set 2.5 mm back. The proportions
+were read off Corsair's render of a bare TITAN radiator; other makers' may differ by a channel or two. The fins are one
+repeating picture, so their number per inch is not any one maker's.
+
+- The heads of the long fan screws show in the corners of fans with open corners. Black, or steel on white coolers.
+- A name on the side rails only where the maker's own pictures show one: ARCTIC, LIAN LI, NZXT (towards one end) and
+  THERMALRIGHT. DeepCool's and MSI's show none. Not seen from the side, so left plain: be quiet!, Corsair, Thermaltake, TRYX.
+- Tubes wear a woven sleeve, as in the makers' pictures, with a nut and collar at both ends.
+- An AIO's own fans are drawn in the cooler's colour in a build too, not only on its part page.
