@@ -62,6 +62,7 @@ import { C750_TRAY } from './caseC750';
 import { C700_TRAY } from './caseC700';
 import { E600_TRAY, E660_TRAY } from './caseCteE';
 import { H570_TRAY } from './caseH570';
+import { AX500_TRAY } from './caseAx500';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -358,6 +359,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'cte-e660': E660_TRAY,
   'cte-e550': E660_TRAY,
   'h570': H570_TRAY,
+  'ax500': AX500_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,

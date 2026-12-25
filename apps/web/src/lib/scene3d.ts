@@ -27,7 +27,7 @@ import {
   zoneBlockedByPsu,
   effectiveTubeEnd,
   hasShroud,
-  GPU_REAR_X,
+  cardRear,
   caseFloor,
   caseSize,
   shroudTop,
@@ -880,7 +880,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   let sx = 0;
   let sy = 0;
   let gy = C.bd.y + (itx ? 100 : 92);
-  const gx = GPU_REAR_X + rx;
+  const gx = cardRear(C);
   let b: SlotRect | null = null;
   let slotAt: THREE.Vector3 | null = null;
   /** Where the memory sits and how far it stands off the board, so a cooler's fins and fans can clear it. */
@@ -1752,20 +1752,20 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const z0 = boardZ + 2;
       put(styled(ht, th, fs), X, Z, Y.clone().negate(), P(gx, p.y, z0));
       // PCIe bracket at the rear.
-      put(bracket(ht, th), X, Z, Y.clone().negate(), P(1 + rx, p.y, z0));
+      put(bracket(ht, th), X, Z, Y.clone().negate(), P(gx - 4, p.y, z0));
     } else if (p.mount === 'vertical') {
       // Fans face the glass, about 20 mm behind it (8 mm in a small case, where the card fills the width); the
       // backplate faces the board and the top edge faces up.
       const zf = W - t - (itx ? 8 : 20);
       const zb = Math.max(boardZ + 12, zf - th);
       put(styled(p.h, zf - zb, Math.round(Math.min(fs, p.h - 20))), X, Y, Z, P(p.x, p.y + p.h, zb));
-      put(bracket(p.h, zf - zb), X, Y, Z, P(1 + rx, p.y + p.h, zb));
+      put(bracket(p.h, zf - zb), X, Y, Z, P(gx - 4, p.y + p.h, zb));
       if (slotAt) riser(slotAt, P(p.x + 40, p.y + p.h, zb + 8));
     } else if (farCard?.lie) {
       // Behind the tray, along the case: connector up, fans to the far side panel, ports at the back.
       const zb = farCard.z ?? trayZ - 5;
       put(styled(p.cardH, th, fs), X, Y.clone().negate(), Z.clone().negate(), P(p.x, p.y, zb));
-      put(bracket(Math.min(p.cardH, 111), th), X, Y.clone().negate(), Z.clone().negate(), P(1 + rx, p.y, zb));
+      put(bracket(Math.min(p.cardH, 111), th), X, Y.clone().negate(), Z.clone().negate(), P(gx - 4, p.y, zb));
     } else if (farCard) {
       // Behind the tray, on its end: fans to the far side panel, connector to the back, ports down.
       const zb = farCard.z ?? trayZ - 14;

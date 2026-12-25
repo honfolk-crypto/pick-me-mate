@@ -11,7 +11,7 @@ import {
   zoneBlockedByGpu,
   zoneBlockedByPsu,
   hasShroud,
-  GPU_REAR_X,
+  cardRear,
   caseFloor,
   shroudTop,
   PSU_UP_Y,
@@ -294,7 +294,7 @@ export function renderScene(s: SceneInput): string {
 
   // Motherboard, memory, storage, CPU
   let gy = C.bd.y + (itx ? 100 : 92);
-  const gx = GPU_REAR_X + rx;
+  const gx = cardRear(C);
   let b: { x: number; y: number; w: number; h: number } | null = null;
   let sx = 0;
   let sy = 0;

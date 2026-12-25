@@ -236,6 +236,8 @@ export const hasShroud = (C: CaseSpecs) => !C.psu.at && (C.lay === 'std' || (C.l
  * the expansion-slot bracket at the rear panel, so the card starts there, not at the motherboard's edge.
  */
 export const GPU_REAR_X = 5;
+/** The same from the back of the case's depth. */
+export const cardRear = (c: { rx?: number; slotsIn?: number }) => GPU_REAR_X + (c.rx ?? 0) + (c.slotsIn ?? 0);
 /** A vertical card's lower edge sits this far above the bottom fans or shroud, on its riser's connector. */
 export const RISER_GAP_MM = 8;
 /** The board's face stands this far off the tray (spacers and the board itself). */
@@ -268,14 +270,14 @@ export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, ra
   // room at its inner face.
   const front = c.specs.zones.find((q) => q.id === radPos && q.ax === 'v' && q.inw[0] < 0);
   if (mount !== 'upright' && c.specs.ft !== undefined && front && cooler && isAio(cooler)) {
-    limit = Math.min(limit, front.x - (cooler.specs.t ?? 27) - 1 - GPU_REAR_X - (c.specs.rx ?? 0));
+    limit = Math.min(limit, front.x - (cooler.specs.t ?? 27) - 1 - cardRear(c.specs));
   }
   // The same cases, with a radiator on the bracket beside the board: where there isn't depth for it behind the tray
   // (3500X), a thick one pushes its fans out into the card's way, and the card has to end before them.
   const side = c.specs.zones.find((q) => q.id === radPos && q.tray);
   if (mount !== 'upright' && c.specs.ft !== undefined && side && cooler && isAio(cooler)) {
     const out = (side.czRad !== undefined ? trayRadBack(side.czRad) : SIDE_PANEL_MM) + radiatorStack(cooler);
-    if (out > trayDepth(c.specs) + BOARD_FACE_MM + GPU_OFF_BOARD_MM) limit = Math.min(limit, side.x - 1 - GPU_REAR_X - (c.specs.rx ?? 0));
+    if (out > trayDepth(c.specs) + BOARD_FACE_MM + GPU_OFF_BOARD_MM) limit = Math.min(limit, side.x - 1 - cardRear(c.specs));
   }
   return limit;
 }
@@ -407,7 +409,7 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
   } else if (C && C.specs.ft !== undefined && C.specs.psu.dn && M && G && W && effectiveGpuMount(C, b.gpuMount) === 'flat') {
     // The power supply hangs behind the front panel: a card longer than the space behind it has to pass under it.
     const slotY = C.specs.bd.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
-    const room = (C.specs.psu.x1 ?? C.specs.D - 9) - (W.specs.ff === 'ATX' ? 86 : 64) - GPU_REAR_X - (C.specs.rx ?? 0);
+    const room = (C.specs.psu.x1 ?? C.specs.D - 9) - (W.specs.ff === 'ATX' ? 86 : 64) - cardRear(C.specs);
     if (G.specs.l > room && hungPsuTop(C.specs, L, rp, false) + W.specs.len > slotY - GPU_ABOVE_SLOT_MM) {
       bad(['case', 'gpu', 'psu'], `GPU is ${G.specs.l} mm long and meets the power supply hanging at the front; there is ${Math.round(room)} mm behind it`, `Pick a card up to ${Math.round(room)} mm long or a shorter power supply${L && isAio(L) ? ', or move the radiator away from the top' : ''}`);
     }

@@ -348,6 +348,8 @@ export interface CaseSpecs {
   dr?: [number, number, number, number, number, number];
   /** How far (mm) the rear panel sits in from the back of the published depth, where thumbscrews or a lip stick out past it. */
   rx?: number;
+  /** How much further in (mm) the card's slots are, where they are in a deep recess in the rear panel. */
+  slotsIn?: number;
   zones: Zone[];
   /** Starter fans: [zoneId, count, size, style?]. */
   stock: [string, number, number, string?][];

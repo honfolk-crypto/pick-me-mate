@@ -72941,6 +72941,7 @@
     "x": 38.3,
     "y": 118
    },
+   "slotsIn": 21,
    "zones": [
     {
      "id": "front",
@@ -73147,6 +73148,7 @@
     "x": 38.3,
     "y": 118
    },
+   "slotsIn": 21,
    "zones": [
     {
      "id": "front",
@@ -73354,6 +73356,7 @@
     "x": 36.2,
     "y": 199.5
    },
+   "slotsIn": 21,
    "zones": [
     {
      "id": "front",
@@ -73626,6 +73629,7 @@
     "x": 36.2,
     "y": 199.5
    },
+   "slotsIn": 21,
    "zones": [
     {
      "id": "front",
@@ -75037,6 +75041,7 @@
     "x": 24.2,
     "y": 66.4
    },
+   "slotsIn": 10.9,
    "zones": [
     {
      "id": "side",
@@ -75250,6 +75255,7 @@
     "x": 24.2,
     "y": 66.4
    },
+   "slotsIn": 10.9,
    "zones": [
     {
      "id": "side",
@@ -75464,6 +75470,7 @@
     "x": 28.9,
     "y": 66.4
    },
+   "slotsIn": 10.9,
    "zones": [
     {
      "id": "front",
@@ -77822,6 +77829,7 @@
     "x": 28.5,
     "y": 69.1
    },
+   "slotsIn": 13.5,
    "zones": [
     {
      "id": "side",
@@ -78006,6 +78014,7 @@
     "x": 28.5,
     "y": 69.1
    },
+   "slotsIn": 13.5,
    "zones": [
     {
      "id": "side",
@@ -78291,6 +78300,7 @@
    ],
    "sv": 1,
    "rx": 11,
+   "slotsIn": 21,
    "tz": 39,
    "ft": 41,
    "sh": 418,
@@ -78455,6 +78465,7 @@
    ],
    "sv": 1,
    "rx": 11,
+   "slotsIn": 21,
    "tz": 39,
    "ft": 41,
    "sh": 418,
@@ -78620,6 +78631,7 @@
    ],
    "sv": 1,
    "rx": 11,
+   "slotsIn": 21,
    "tz": 39,
    "ft": 41,
    "sh": 418,
@@ -78775,6 +78787,7 @@
    ],
    "sv": 1,
    "rx": 9,
+   "slotsIn": 18,
    "tz": 38,
    "ft": 18,
    "sh": 384,
@@ -78928,6 +78941,7 @@
    ],
    "sv": 1,
    "rx": 9,
+   "slotsIn": 18,
    "tz": 38,
    "ft": 18,
    "sh": 384,
@@ -79873,6 +79887,7 @@
     "x": 17.5,
     "y": 58.7
    },
+   "slotsIn": 10,
    "zones": [
     {
      "id": "top",
@@ -80042,6 +80057,7 @@
     "x": 17.5,
     "y": 58.7
    },
+   "slotsIn": 10,
    "zones": [
     {
      "id": "top",
@@ -91037,6 +91053,7 @@
     "y": 84.6
    },
    "gm": null,
+   "slotsIn": 14,
    "zones": [
     {
      "id": "side",
@@ -91213,6 +91230,7 @@
     "y": 84.6
    },
    "gm": null,
+   "slotsIn": 14,
    "zones": [
     {
      "id": "side",
@@ -91390,6 +91408,7 @@
     "y": 84.6
    },
    "gm": null,
+   "slotsIn": 14,
    "zones": [
     {
      "id": "side",
@@ -91566,6 +91585,7 @@
     "y": 84.6
    },
    "gm": null,
+   "slotsIn": 14,
    "zones": [
     {
      "id": "side",
@@ -91742,6 +91762,7 @@
     "y": 84.6
    },
    "gm": null,
+   "slotsIn": 14,
    "zones": [
     {
      "id": "side",
@@ -91918,6 +91939,7 @@
     "y": 84.6
    },
    "gm": null,
+   "slotsIn": 14,
    "zones": [
     {
      "id": "side",
@@ -92095,6 +92117,7 @@
     "y": 84.6
    },
    "gm": null,
+   "slotsIn": 14,
    "zones": [
     {
      "id": "side",
@@ -92272,6 +92295,7 @@
     "y": 84.6
    },
    "gm": null,
+   "slotsIn": 14,
    "zones": [
     {
      "id": "side",
@@ -92450,6 +92474,7 @@
     "y": 84.6
    },
    "gm": null,
+   "slotsIn": 14,
    "zones": [
     {
      "id": "side",
@@ -92634,6 +92659,7 @@
      "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
     }
    ],
+   "slotsIn": 13.6,
    "zones": [
     {
      "id": "side",
@@ -92815,6 +92841,7 @@
      "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
     }
    ],
+   "slotsIn": 13.6,
    "zones": [
     {
      "id": "side",
@@ -92996,6 +93023,7 @@
      "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
     }
    ],
+   "slotsIn": 13.6,
    "zones": [
     {
      "id": "side",
@@ -93177,6 +93205,7 @@
      "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
     }
    ],
+   "slotsIn": 13.6,
    "zones": [
     {
      "id": "side",
@@ -93358,6 +93387,7 @@
      "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
     }
    ],
+   "slotsIn": 13.6,
    "zones": [
     {
      "id": "side",
@@ -93539,6 +93569,7 @@
      "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
     }
    ],
+   "slotsIn": 13.6,
    "zones": [
     {
      "id": "side",
@@ -95355,6 +95386,7 @@
     "x": 18.4,
     "y": 68.9
    },
+   "slotsIn": 11.5,
    "zones": [
     {
      "id": "front",
@@ -95521,6 +95553,7 @@
     "x": 18.4,
     "y": 68.9
    },
+   "slotsIn": 11.5,
    "zones": [
     {
      "id": "front",
@@ -99045,6 +99078,7 @@
     "x": 37,
     "y": 88.5
    },
+   "slotsIn": 31,
    "zones": [
     {
      "id": "front",
@@ -99205,6 +99239,7 @@
     "x": 37,
     "y": 88.5
    },
+   "slotsIn": 31,
    "zones": [
     {
      "id": "front",
@@ -99365,6 +99400,7 @@
     "x": 37,
     "y": 88.5
    },
+   "slotsIn": 31,
    "zones": [
     {
      "id": "front",
@@ -99525,6 +99561,7 @@
     "x": 37,
     "y": 88.5
    },
+   "slotsIn": 31,
    "zones": [
     {
      "id": "front",
@@ -100945,6 +100982,7 @@
     "x": 17,
     "y": 62.7
    },
+   "slotsIn": 6,
    "zones": [
     {
      "id": "front",
@@ -101131,6 +101169,7 @@
     "x": 17,
     "y": 62.7
    },
+   "slotsIn": 6,
    "zones": [
     {
      "id": "front",
@@ -101722,6 +101761,7 @@
     "x": 62,
     "y": 60.3
    },
+   "slotsIn": 7,
    "zones": [
     {
      "id": "top",
@@ -101893,6 +101933,7 @@
     "x": 17,
     "y": 59.8
    },
+   "slotsIn": 8,
    "zones": [
     {
      "id": "top",
@@ -102035,6 +102076,7 @@
     "x": 17,
     "y": 59.8
    },
+   "slotsIn": 8,
    "zones": [
     {
      "id": "top",
@@ -102177,6 +102219,7 @@
     "x": 17,
     "y": 59.8
    },
+   "slotsIn": 8,
    "zones": [
     {
      "id": "top",
@@ -102332,6 +102375,7 @@
     "x": 17,
     "y": 59.8
    },
+   "slotsIn": 8,
    "zones": [
     {
      "id": "top",
@@ -103030,6 +103074,7 @@
     "x": 30,
     "y": 57.5
    },
+   "slotsIn": 13,
    "zones": [
     {
      "id": "front",
@@ -103194,6 +103239,7 @@
     "x": 30,
     "y": 57.5
    },
+   "slotsIn": 13,
    "zones": [
     {
      "id": "front",
@@ -116195,6 +116241,453 @@
    "src": [
     "Thermaltake H570 TG ARGB manual",
     "https://file.thermaltake.com/file/qig/H570TGARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ax500",
+  "name": "AX500 Black",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11D-00F1WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/ax500-full-tower-chassis-ca-11d-00f1wn-00",
+  "specs": {
+   "D": 535,
+   "W": 248,
+   "H": 550,
+   "rx": 1.4,
+   "slotsIn": 33.6,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 126.6,
+    "len": 220,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 37.5,
+    "y": 99.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 502,
+     "y": 20,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 4,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       22,
+       142,
+       262,
+       382
+      ],
+      "140": [
+       45,
+       193,
+       339
+      ]
+     },
+     "cz": 124
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 17,
+     "y": 12,
+     "w": 460,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       66,
+       186,
+       306
+      ],
+      "140": [
+       36,
+       176,
+       316
+      ]
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 101,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       111
+      ],
+      "140": [
+       101
+      ]
+     },
+     "cz": 170
+    },
+    {
+     "id": "bottom",
+     "label": "On the power supply cover",
+     "ax": "h",
+     "x": 50,
+     "y": 406.4,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "at": {
+      "120": [
+       52,
+       192,
+       332
+      ]
+     },
+     "cz": 138
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "tz": 37,
+   "ft": 19,
+   "sh": 431.6,
+   "sx": 483,
+   "rs": [
+    "front"
+   ],
+   "inc": "4 × 140 mm CT140: 3 at the front, 1 at the rear",
+   "notes": [
+    "548 mm deep with the thumbscrews at the back.",
+    "A plate beside the motherboard comes out to make room for 3 × 120 or 2 × 140 mm side fans. They are not shown.",
+    "The power supply can be 220 mm long with one drive cage in place, 180 mm with both. Graphics cards fit up to 430 mm with a front radiator."
+   ],
+   "src": [
+    "Thermaltake AX500 manual",
+    "https://file.thermaltake.com/file/qig/AX500_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2d31"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ax500-snow",
+  "name": "AX500 Snow",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11D-00F6WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/ax500-snow-full-tower-chassis-ca-11d-00f6wn-00",
+  "specs": {
+   "D": 535,
+   "W": 248,
+   "H": 550,
+   "rx": 1.4,
+   "slotsIn": 33.6,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 126.6,
+    "len": 220,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 37.5,
+    "y": 99.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 502,
+     "y": 20,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 4,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       22,
+       142,
+       262,
+       382
+      ],
+      "140": [
+       45,
+       193,
+       339
+      ]
+     },
+     "cz": 124
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 17,
+     "y": 12,
+     "w": 460,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       66,
+       186,
+       306
+      ],
+      "140": [
+       36,
+       176,
+       316
+      ]
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 101,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       111
+      ],
+      "140": [
+       101
+      ]
+     },
+     "cz": 170
+    },
+    {
+     "id": "bottom",
+     "label": "On the power supply cover",
+     "ax": "h",
+     "x": 50,
+     "y": 406.4,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "at": {
+      "120": [
+       52,
+       192,
+       332
+      ]
+     },
+     "cz": 138
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "tz": 37,
+   "ft": 19,
+   "sh": 431.6,
+   "sx": 483,
+   "rs": [
+    "front"
+   ],
+   "inc": "4 × 140 mm CT140: 3 at the front, 1 at the rear",
+   "notes": [
+    "548 mm deep with the thumbscrews at the back.",
+    "A plate beside the motherboard comes out to make room for 3 × 120 or 2 × 140 mm side fans. They are not shown.",
+    "The power supply can be 220 mm long with one drive cage in place, 180 mm with both. Graphics cards fit up to 430 mm with a front radiator."
+   ],
+   "src": [
+    "Thermaltake AX500 manual",
+    "https://file.thermaltake.com/file/qig/AX500_Manual.pdf"
    ],
    "look": {
     "col": [
