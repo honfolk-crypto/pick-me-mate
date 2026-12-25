@@ -48,6 +48,8 @@ export interface Kit {
   mark(d: Draw, x: number, y: number, size: number, colour: string): void;
   /** A screw head on the front. */
   screw(x: number, y: number): void;
+  /** A big round bolt with a hexagon socket. */
+  bolt(x: number, y: number): void;
   /** A shape on the top edge between two heights through the card (0 to 1 across the closed part of the edge). */
   edge(x0: number, x1: number, a: number, b: number, paint: Paint | 'lamp', slant?: number): void;
 }
@@ -302,7 +304,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
         k.panel(m([232, 8], [1396, 8], [1396, 176], [232, 176]), M, { bevel: 1.4 });
         k.panel(m([78, 8], [228, 8], [228, 176], [44, 176], [38, 168], [38, 40]), A, { bevel: 1.4 });
         k.panel(m([1400, 8], [1556, 8], [1594, 48], [1594, 168], [1588, 180], [1400, 180]), A, { bevel: 1.4 });
-        for (const x of [108, 1524]) k.screw(...flat(m([x, 80])));
+        for (const x of [108, 1524]) k.bolt(...flat(m([x, 80])));
       }
       k.text('TUF GAMING', ...flat(at([1068, 72])), 184 * mm, '#dcdcd8', { style: '900', stretch: 0.85 });
       if (k.gaps.length > 1) k.text('GET TUF \u00b7 GAME TOUGH', ...flat(at([560, 505])), 130 * mm, '#dcdcd8', { style: '900', stretch: 0.8 });
@@ -314,6 +316,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   'asus-prime': {
     body: { col: '#36383c' },
     corners: [{ round: 3 }, { round: 14 }, { round: 9 }, { round: 3 }],
+    dish: 1,
     lip: { col: '#1d1e22', fin: 'gloss' },
     face(k) {
       const W: Paint = { col: '#e3e5e8' };
@@ -406,7 +409,9 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
       const at = photo(k, [38, 2, 1577, 600], 545, 1040);
       const mm = k.len / 1539;
       const F: Paint = { col: '#333332' };
-      const S: Paint = { col: '#878583', fin: 'metal' };
+      const S: Paint = { col: '#9d9a97', fin: 'metal' };
+      // Glossy black round the last fan, inside the frame.
+      k.panel(at([950, 34], [1538, 34], [1538, 550], [1500, 568], [1440, 520], [1150, 540], [1040, 330], [1060, 160]), { col: '#0d0e10', fin: 'gloss' }, { down: 0.8 });
       // A dark cast frame all the way round, split at a slant before the last fan.
       k.panel(at([40, 40], [75, 4], [912, 4], [962, 34], [960, 62], [928, 30], [90, 30], [72, 48], [72, 552], [92, 574], [1420, 574], [1446, 598], [70, 598], [40, 562]), F);
       k.panel(at([924, 4], [1545, 4], [1575, 34], [1575, 566], [1545, 598], [1482, 598], [1420, 520], [1444, 510], [1500, 566], [1535, 548], [1535, 36], [1016, 36], [1078, 150], [1052, 166], [950, 40]), F);
@@ -939,6 +944,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   'xfx-swift': {
     body: { col: '#222325' },
     outline: (l, b, t) => [[1.5, b], [l - 1.5, b], [l, b + 1.5], [l, t - 1.5], [l - 1.5, t], [1.5, t], [0, t - 1.5], [0, b + 1.5]],
+    dish: 1,
     lip: { col: '#151618', fin: 'gloss' },
     face(k) {
       // One flat plate; glossy pieces run along both edges from the first fan to the last, sweeping round their corners.
@@ -960,26 +966,31 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'xfx-quicksilver': {
-    outline: (l, b, t) => [[l * 0.09, b], [l * 0.91, b], [l, b + 13], [l, t - 9], [l - 14, t], [14, t], [0, t - 9], [0, b + 13]],
+    body: { col: '#2b2c30' },
+    outline: (l, b, t) => [[0.5, b], [l * 0.976, b], [l, b + (t - b) * 0.27], [l, t - (t - b) * 0.27], [l * 0.976, t], [0.5, t], [0, t - 0.5], [0, b + 0.5]],
+    dish: 1,
     lip: { col: '#121316', fin: 'gloss' },
     face(k) {
-      // A flat middle with long slanted facets falling away to the outline.
-      const c = { col: '#34363b' };
-      const d = { col: '#2a2c31' };
-      const w = k.len * 0.13;
-      k.panel([[w, k.yt - 1.5], [2, k.yt - 10], [2, k.fy + 4], [k.xs[0]!, k.fy + 4], [k.xs[0]! + 14, k.yt - 1.5]], d, { slope: (x) => -Math.max(0, w - x) * 0.07 });
-      k.panel([[k.len - w, k.yt - 1.5], [k.len - 2, k.yt - 10], [k.len - 2, k.fy + 4], [k.xs.at(-1)!, k.fy + 4], [k.xs.at(-1)! - 14, k.yt - 1.5]], c, { slope: (x) => -Math.max(0, x - k.len + w) * 0.07 });
-      k.panel([[w * 0.75, k.yb + 1.5], [2, k.yb + 14], [2, k.fy + 2], [k.xs[0]!, k.fy + 2], [k.xs[0]! + 14, k.yb + 1.5]], c, { slope: (x) => -Math.max(0, w - x) * 0.07 });
-      k.panel([[k.len - w * 0.75, k.yb + 1.5], [k.len - 2, k.yb + 14], [k.len - 2, k.fy + 2], [k.xs.at(-1)!, k.fy + 2], [k.xs.at(-1)! - 14, k.yb + 1.5]], d, { slope: (x) => -Math.max(0, x - k.len + w) * 0.07 });
-      for (const m of k.gaps) for (const top of [true, false]) gapTri(k, m, top, COAL, 0.6, 0.2, { slope: (x) => -Math.abs(x - m) * 0.05 });
+      // One long plate, widest over the first gap and narrowing to the far end, between slopes along both edges.
+      const at = photo(k, [33, 452, 1000, 777], 344, 643);
+      const slope = (x: number, y: number) => -Math.max(0, Math.abs(y - k.fy) - k.r + 4) * 0.05 - Math.max(0, x - k.len * 0.93) * 0.03;
+      k.panel(at([35, 456], [185, 456], [120, 480], [35, 504]), { col: '#393a3f' }, { down: 0.8, slope });
+      k.panel(at([400, 456], [975, 456], [997, 530], [905, 511], [700, 486], [540, 470]), { col: '#26272b' }, { down: 0.8, slope });
+      k.panel(at([180, 773], [35, 773], [35, 740]), { col: '#393a3f' }, { down: 0.8 });
+      k.panel(at([440, 773], [975, 773], [997, 694], [910, 709], [680, 726], [540, 754]), { col: '#303136' }, { down: 0.8, slope });
+      k.panel(at([36, 507], [120, 483], [200, 456], [385, 456], [540, 474], [700, 490], [905, 515], [997, 535], [997, 690], [910, 705], [680, 722], [540, 750], [425, 773], [190, 773], [36, 736]), { col: '#36373b' }, { bevel: 0.8 });
     },
   },
 
   'xfx-mercury': {
-    outline: (l, b, t) => [[l * 0.09, b], [l * 0.91, b], [l, b + 13], [l, t - 9], [l - 14, t], [14, t], [0, t - 9], [0, b + 13]],
+    body: { col: '#29292d' },
+    outline: (l, b, t) => [[l * 0.012, b], [l * 0.945, b], [l, b + (t - b) * 0.14], [l, t - 9], [l - 14, t], [14, t], [0, t - 9], [0, b + (t - b) * 0.11]],
+    dish: 1,
     lip: { col: '#121316', fin: 'gloss' },
     face(k) {
-      SHROUDS['xfx-quicksilver'].face(k);
+      // One smooth plate under the light, its lower edge folding away.
+      const at = photo(k, [33, 503, 897, 823], 325, 595);
+      k.panel(at([36, 560], [205, 517], [715, 517], [894, 560], [894, 777], [780, 792], [170, 797], [36, 774]), { col: '#39393d' }, { bevel: 0.8 });
       // The lit rail turns over onto the front, wide enough at the ends to carry the names.
       const L = k.len;
       const rail: Pt[] = [[15, k.yt - 0.8], [3, k.yt - 8.5], [3, k.yt - 15], [L * 0.2, k.yt - 3.4], [L * 0.8, k.yt - 3.4], [L - 3, k.yt - 15], [L - 3, k.yt - 8.5], [L - 15, k.yt - 0.8]];

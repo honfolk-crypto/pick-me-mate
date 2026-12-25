@@ -116,7 +116,7 @@ export const pnyMark: Draw = (g, ink) =>
   );
 /** XFX's small X, off to one side of the hub. */
 const xfx: Draw = (g, ink) => {
-  const at = (...p: P[]): P[] => p.map(([x, y]) => [0.5 + x * 0.17, y * 0.17]);
+  const at = (...p: P[]): P[] => p.map(([x, y]) => [0.46 + x * 0.2, y * 0.2]);
   fill(g, ink, at([-1, -0.62], [-0.45, -0.62], [0.2, 0], [-0.45, 0.62], [-1, 0.62], [-0.3, 0]), at([0.5, -0.62], [1, -0.62], [0.42, -0.1], [0.15, -0.32]), at([0.42, 0.1], [1, 0.62], [0.5, 0.62], [0.15, 0.32]));
 };
 /** XFX's name as it is moulded on the edge: the arrow-like X at both ends, a leaning stroke and two bars between. */
@@ -376,7 +376,7 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'asus-prime': [{ draw: all(PRIME_DISC, wide('PRIME', 1.35)), ink: '#c3c6cb' }, { draw: all(PRIME_DISC, icon(ASUS, 1.15)), ink: '#c3c6cb' }],
   'asus-dual': [{ ...asus, ink: '#8d929a' }],
   'asus-dual-silver': [{ draw: all(spun('#1c1d20', '#54575d'), dashRing(4, 0.3, 0.06), icon(ASUS, 1.15)), ink: '#b9bdc4' }],
-  'rog-astral': [{ draw: all((g) => circle(g, '#a9a39b', 0.08, 0.95), icon(ROG, 1.5)), ink: '#c9c4bd' }],
+  'rog-astral': [{ draw: icon(ROG, 1.6), ink: '#c9c4bd' }],
   'msi-gaming': [dragon('#7fc6d6'), dragon(INK, '#c9ccd1'), dragon('#7fc6d6')],
   'msi-ventus': [{ draw: all((g) => circle(g, '#5b5d62', 0.025, 0.86, 2.3, Math.PI * 2 + 0.85), (g) => stroke(g, '#5b5d62', 0.025, [[-0.5, 0.86], [-0.42, 0.52], [0.42, 0.52], [0.5, 0.86]]), word('msi', 1.15)), ink: INK, disc: '#d6d8da' }],
   'msi-shadow': [{ ...msi, draw: all(msiTicks, word('msi', 1)) }],
@@ -406,9 +406,9 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   pny: [{ draw: pnyMark, ink: PALE }],
   'pny-slim': [{ draw: pnyMark, ink: '#0e0f12', disc: '#4a4d53' }],
   'pny-argb': [{ draw: pnyMark, ink: PALE }],
-  'xfx-swift': [{ draw: xfx, ink: '#a4a7ab' }],
-  'xfx-quicksilver': [{ draw: xfx, ink: '#a4a7ab' }],
-  'xfx-mercury': [{ draw: xfx, ink: '#a4a7ab' }],
+  'xfx-swift': [{ draw: xfx, ink: '#a4a7ab', disc: '#3b3c40', white: '#d3d5d9' }],
+  'xfx-quicksilver': [{ draw: xfx, ink: '#a4a7ab', disc: '#3b3c40', white: '#d3d5d9' }],
+  'xfx-mercury': [{ draw: xfx, ink: '#a4a7ab', disc: '#3b3c40', white: '#d3d5d9' }],
   'asrock-steel-legend': [
     { draw: steelLegend, ink: '#4a4e55', disc: '#d7dade' },
     { draw: word('ASRock', 1.4), ink: '#3a3d43', disc: '#b4b8be' },

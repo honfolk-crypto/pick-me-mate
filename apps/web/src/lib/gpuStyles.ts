@@ -283,7 +283,7 @@ function words(g: CanvasRenderingContext2D, text: string, x: number, y: number, 
   g.restore();
 }
 /** Printing laid just over a surface. */
-const ink = (map: THREE.Texture): THREE.MeshStandardMaterialParameters => ({ map, transparent: true, metalness: 0.1, roughness: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 2-2 });
+const ink = (map: THREE.Texture): THREE.MeshStandardMaterialParameters => ({ map, transparent: true, metalness: 0.1, roughness: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
 
 /** Founders Edition: where the slanted sides of the bays start and end along the card, the frame's width at the edges and at the slants. */
 const FE_X = [0.315, 0.472] as const;
@@ -572,6 +572,11 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
           g.restore();
         }),
       screw: (x, y) => trim.add(steel, ...screw(2.3).map((g) => g.rotateX(Math.PI / 2).translate(x, y, th + 0.1))),
+      // A turned aluminium head with a small hexagon socket.
+      bolt: (x, y) => {
+        trim.add(steel, turned([[4, 0], [4, 0.6], [3.6, 1], [1.3, 1], [1.3, 0.2]], 32).translate(x, y, th));
+        trim.add(dark, new THREE.CircleGeometry(1.35, 6).translate(x, y, th + 0.55));
+      },
       edge: (x0, x1, a, b, col, slant = 0) => {
         const z0 = BACK + 2;
         const z1 = zBody - 1.5;
@@ -847,6 +852,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   const bladeSets = new Map<string, THREE.BufferGeometry>();
   const makeRotor = (rad: number, lit: boolean, badge: Badge | null, hand: 1 | -1) => {
     const hr = rad * F.hub;
+    const q = F.cap ?? 0.8;
     const rotor = new THREE.Group();
     const p = new Pile();
     const bm = lit && clearM ? clearM : bladeM;
@@ -870,10 +876,10 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     // Hub: a cup with a rounded shoulder and a stepped cap, facing the inlet (-z).
     const f = -FAN_D / 2 + 0.6;
     p.add(wallM, turned([[hr, 4], [hr, f + 2.2]], 48));
-    p.add(bladeM, turned([[hr, f + 2.2], [hr - 0.5, f + 0.9], [hr - 1.6, f + 0.25], [hr * 0.86, f + 0.2], [hr * 0.83, f + 0.9], [0, f + 0.9]], 48));
+    p.add(bladeM, turned([[hr, f + 2.2], [hr - 0.5, f + 0.9], [F.cap ? hr * (q + 0.07) : hr - 1.6, f + 0.25], [hr * (q + 0.06), f + 0.2], [hr * (q + 0.03), f + 0.9], [0, f + 0.9]], 48));
     const cap = (c.white && badge?.white) || badge?.disc;
-    p.add(cap ? reg.mat({ color: cap, metalness: 0.6, roughness: 0.35 }) : lit && light ? light : disc, turned([[0.01, f], [hr * 0.74, f], [hr * 0.79, f + 0.3], [hr * 0.8, f + 0.9]], 48));
-    p.add(hubRing ?? (F.rim ? steel : dark), turned([[hr * 0.8, f + 0.3], [hr * 0.81, f - 0.05], [hr * 0.84, f - 0.05], [hr * 0.85, f + 0.3]], 48));
+    p.add(cap ? reg.mat({ color: cap, metalness: 0.6, roughness: 0.35 }) : lit && light ? light : disc, turned([[0.01, f], [hr * (q - 0.06), f], [hr * (q - 0.01), f + 0.3], [hr * q, f + 0.9]], 48));
+    p.add(hubRing ?? (F.rim ? steel : dark), turned([[hr * q, f + 0.3], [hr * (q + 0.01), f - 0.05], [hr * (q + 0.04), f - 0.05], [hr * (q + 0.05), f + 0.3]], 48));
     p.into(rotor, reg);
     const cv = badge && badgeCanvas(badge, c.white && !badge.disc && !badge.keep && !L.hubRing ? '#24262b' : badge.ink);
     if (cv) {
@@ -881,8 +887,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = 8;
       const plane = new THREE.Mesh(
-        reg.geo(new THREE.PlaneGeometry(hr * 1.46, hr * 1.46)),
-        reg.mat({ map: t, transparent: true, metalness: 0.2, roughness: 0.45, polygonOffset: true, polygonOffsetFactor: 2-2 }),
+        reg.geo(new THREE.PlaneGeometry(hr * 1.825 * q, hr * 1.825 * q)),
+        reg.mat({ map: t, transparent: true, metalness: 0.2, roughness: 0.45, polygonOffset: true, polygonOffsetFactor: -2 }),
       );
       plane.rotation.x = Math.PI;
       plane.position.z = f - 0.08;
