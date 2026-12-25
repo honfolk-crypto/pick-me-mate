@@ -8,6 +8,12 @@ import { colourBase } from '@pcbuilder/shared';
 
 /** Fans built from measurements of the maker's straight-on pictures (fanMeasured.ts). */
 export type MeasuredLookId =
+  // NZXT's one-piece frames: on the Kraken coolers, and as case fans, 1 mm thinner.
+  | 'f240-core'
+  | 'f360-core'
+  | 'f240-rgb-core'
+  | 'f360-rgb-core'
+  | 'f360-rgb'
   | 'tl-m12q'
   | 'p14'
   | 'p12-max'
@@ -160,11 +166,6 @@ export type FanLookId =
   | 'tl-h12'
   | 'tr-arc'
   | 'tr-uni'
-  | 'f240-core'
-  | 'f360-core'
-  // The same frames sold as case fans, 1 mm thinner.
-  | 'f240-rgb-core'
-  | 'f360-rgb-core'
   | 'f360p'
   | 'galahad-rgb';
 
@@ -231,6 +232,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'f360-core': { sizes: [120, 140], depth: { 120: 26, 140: 26 }, uni: 3 },
   'f240-rgb-core': { sizes: [120, 140], uni: 2 },
   'f360-rgb-core': { sizes: [120, 140], uni: 3 },
+  'f360-rgb': { sizes: [120, 140], uni: 3 },
   f360p: { sizes: [120, 140], uni: 3, unlit: 1 },
   fk120: { sizes: [120], unlit: 1 },
   'fk120-argb': { sizes: [120] },
@@ -480,8 +482,8 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-nzxt-f120-rgb-duo': 'f120-duo',
   'fan-nzxt-f240-rgb-core': 'f240-rgb-core',
   'fan-nzxt-f280-rgb-core': 'f240-rgb-core',
-  'fan-nzxt-f360-rgb': 'f360-rgb-core',
-  'fan-nzxt-f420-rgb': 'f360-rgb-core',
+  'fan-nzxt-f360-rgb': 'f360-rgb',
+  'fan-nzxt-f420-rgb': 'f360-rgb',
   'fan-nzxt-f360-rgb-core': 'f360-rgb-core',
   'fan-nzxt-f420-rgb-core': 'f360-rgb-core',
   'fan-deepcool-fc120-3-in-1': 'fc120',

@@ -99,13 +99,8 @@ const SPECS: Record<Exclude<FanLookId, MeasuredLookId>, Spec> = {
   'tr-arc': { frame: 'open', blades: 9, hub: 'plain', cap: 0.14, cornerArcs: true, struts: 4 },
   // Thermalright TL-UB36 and the Wonder Vision unibody: one frame for three fans, black blades, short lit corner strips.
   'tr-uni': { frame: 'uni-square', blades: 9, hub: 'plain', cap: 0.13, cornerArcs: true, struts: 4 },
-  // NZXT F240 and F360 RGB Core (Kraken RGB): one frame for two or three fans, milky blades, a bright ring round each hub.
-  'f240-core': { frame: 'uni-square', blades: 7, milky: true, hub: 'frost', cap: 0.14, disc: true, struts: 4, edgeLine: true },
-  'f360-core': { frame: 'uni-square', blades: 7, milky: true, hub: 'frost', cap: 0.14, disc: true, struts: 4, edgeLine: true },
-  'f240-rgb-core': { frame: 'uni-square', blades: 7, milky: true, hub: 'frost', cap: 0.14, disc: true, struts: 4, edgeLine: true },
   // NZXT F360P and F420P (Kraken Core without lights): one plain black frame, nothing on the hubs.
   f360p: { frame: 'uni-square', blades: 7, hub: 'plain', cap: 0.145, bladeCol: ['#232427', '#232427'], struts: 4 },
-  'f360-rgb-core': { frame: 'uni-square', blades: 7, milky: true, hub: 'frost', cap: 0.14, disc: true, struts: 4, edgeLine: true },
   // Lian Li Galahad II LCD's RGB fans: lit translucent blades in a colour wheel, metal hub cap.
   'galahad-rgb': { frame: 'open', blades: 9, milky: true, hub: 'brushed', cap: 0.13, disc: true, struts: 4 },
 };

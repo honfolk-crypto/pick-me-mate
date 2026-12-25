@@ -64,6 +64,8 @@ interface Look {
   ringed?: 1;
   /** Frosted blades lit from the hub. */
   milky?: 1;
+  /** The hub's flat front takes the lights' colour too. */
+  glowCap?: 1;
   /** `mid`: this is the fan of a one-piece row that carries the maker's name (ASUS). */
   print?: (white: boolean, mid: boolean) => Draw;
   backLabel?: (white: boolean) => Draw;
@@ -335,6 +337,8 @@ const FL12: Blades = { n: 9, r: [18, 20, 25, 30, 35, 40, 45, 50], sweep: [0, 3, 
 const FK120: Blades = { n: 9, r: [21, 30, 39, 48, 55], sweep: [0, 9, 18, 26, 32], gap: [6, 8, 10, 11, 12], point: 0.4 };
 /** NZXT F120P: plain broad blades with little sweep. */
 const F120Q: Blades = { n: 9, r: [17, 20, 25, 30, 40, 50, 55], sweep: [0, 4, 12, 19, 29, 36, 39], gap: [11, 12, 13, 14, 15, 17, 19], point: 0.15 };
+/** NZXT RGB Core: broad blades, from NZXT's picture of the F360 RGB taken apart. */
+const CORE: Blades = { n: 9, r: [17, 20, 25, 30, 40, 50, 55], sweep: [0, 5, 14, 22, 34, 43, 47], gap: [9, 8, 7, 7, 8, 9, 11], point: 0.15 };
 /** Cooler Master SickleFlow Edge: crescents that narrow to a point. */
 const SICKLE: Blades = { n: 7, r: [20, 28, 36, 44, 50, 55], sweep: [0, 13, 25, 35, 42, 47], gap: [10, 11, 14, 19, 26, 36], point: 0.5 };
 /** Cooler Master Mobius 120P, its tips joined by a ring. */
@@ -909,7 +913,8 @@ function m25Body(k: Kit, lit: boolean) {
 function nzxtBody(k: Kit, window: boolean) {
   const { h, f, b } = k;
   k.duct(1.6, 2.4);
-  k.put('frame', block(withHole(roundedSquare(h - 0.3, 4), k.open + 1.4), b, f, 48, 0.4));
+  // The eased edges stand 0.4 mm out from the outline.
+  k.put('frame', block(withHole(roundedSquare(h - 0.7, 4), k.open + 1.4), b, f, 48, 0.4));
   for (const s of [f, b]) {
     const out = s > 0 ? 0.16 : -0.16;
     // The seam between the corner panels and the rim.
@@ -933,6 +938,61 @@ function nzxtBody(k: Kit, window: boolean) {
   else k.sideWord('NZXT', 13, 0, h - 0.1, k.white ? '#c9ccd1' : '#17181a', 2);
   const c = h - 13.5;
   if (!window) k.print(`nzxt corner ${k.white}`, 18, 6, word('NZXT', 16, 0, k.white ? '#c9ccd1' : '#17181a', '700'), new THREE.Matrix4().makeRotationZ(Math.PI / 4).premultiply(new THREE.Matrix4().makeTranslation(c, -c, f + 0.3)));
+}
+
+/**
+ * NZXT's RGB Core fans, two or three in one frame: a triangle panel and a screw only in the frame's outer corners, plain
+ * faces between the openings, and a lit slot down the middle of every side. The F360 RGB (`window`) has wide clear
+ * windows along its long sides instead, with the name on a plate at one end. From angled pictures of both.
+ */
+function nzxtCoreBody(k: Kit, window = false) {
+  const { h, f, b, open } = k;
+  const s = k.size / 120;
+  const [first, last] = [k.seg.i === 0, k.seg.i === k.seg.n - 1];
+  const e = h - 0.3;
+  k.duct(1.6, 1.8);
+  const corner = (cx: number, cy: number, from: number): P[] => arcPts(4, from, from + 90, 6).map(([x, y]) => [cx + x, cy + y] as P);
+  // The eased edges stand 0.4 mm out from the outline.
+  const t = e - 0.4;
+  const right: P[] = last ? [...corner(t - 4, -t + 4, -90), ...corner(t - 4, t - 4, 0)] : [[h, -t], [h, t]];
+  const left: P[] = first ? [...corner(-t + 4, t - 4, 90), ...corner(-t + 4, -t + 4, 180)] : [[-h, t], [-h, -t]];
+  k.put('frame', block(withHole(shapeOf([...right, ...left]), open + 1.4), b, f, 48, 0.4));
+  const seam = k.tri(1.8, 34 * s, open + 3.4);
+  for (const [x, y] of k.holes(7.5)) {
+    if (!(x < 0 ? first : last)) continue;
+    const [sx, sy] = [Math.sign(x), Math.sign(y)];
+    const pts = seam.map(([a, q]) => [sx * a, sy * q] as P);
+    k.put('pad', plate(sx * sy > 0 ? pts : pts.reverse(), f, f + 0.16, 0), plate(sx * sy > 0 ? pts : pts.reverse(), b - 0.16, b, 0));
+    for (const [z, q] of [[f, 1], [b, -1]] as const) {
+      k.put('frame', k.turned([[2.4, z - q * 3], [2.4, z + q * 0.4], [3.4, z + q * 0.4], [4.2, z - q * 0.4]], 20).translate(x, y, 0));
+      k.put('dark', (q > 0 ? new THREE.CircleGeometry(2.4, 20) : new THREE.CircleGeometry(2.4, 20).rotateY(Math.PI)).translate(x, y, z + q * 0.3));
+    }
+  }
+  // The slots: one along each long side, a shorter one on each end.
+  const kk = 1 / (k.size * k.seg.n);
+  const u0 = k.seg.i / k.seg.n;
+  const line = (side: 1 | -1, a: number, c: number, from: number) => [
+    new THREE.PlaneGeometry(c - a + 2, window ? 10.5 : 3.6).rotateX((-side * Math.PI) / 2).translate((a + c) / 2, side * (e + 0.05), 0),
+    sideLine(side, e + 0.12, a, c, 0, window ? 8.5 : 1.8, from, kk),
+  ];
+  for (const side of [1, -1] as const) {
+    const [near, far] = window ? [36, 12] : [15, 15];
+    const [dark, lit] = line(side, first ? -h + near : -h, last ? h - far : h, u0 + (first ? near * kk : 0));
+    k.put('dark', dark!);
+    k.light(lit!, window ? 0.75 : 1);
+    if (window) {
+      if (!first) continue;
+      k.put('pad', new THREE.PlaneGeometry(24, 10.5).rotateX((-side * Math.PI) / 2).translate(-h + 22, side * (e + 0.06), 0));
+      continue;
+    }
+    if (!(side > 0 ? last : first)) continue;
+    const [endDark, endLit] = line(side, -h + 18, h - 18, side > 0 ? 0.8 : 0);
+    k.put('dark', endDark!.rotateZ(-Math.PI / 2));
+    k.light(endLit!.rotateZ(-Math.PI / 2));
+  }
+  // The name, pressed into the frame beside the last fan's lower corner.
+  const c = h - 14.5 * s;
+  if (last && !window) k.print(`nzxt core ${k.white}`, 16, 5, word('NZXT', 14, 0, k.white ? '#d3d6da' : '#141517', '700'), new THREE.Matrix4().makeRotationZ(Math.PI / 4).premultiply(new THREE.Matrix4().makeTranslation(c, -c, f + 0.3)));
 }
 
 /**
@@ -1207,6 +1267,12 @@ const EDGE: Look = {
 /** Seven wide blades with narrow gaps, from ASUS's box picture of the ROG Strix fans unlit; its other coolers' pictures show the fans lit up only. */
 const STRIX: Blades = { n: 7, r: [17, 26, 35, 45, 55], sweep: [0, 8, 16, 23, 29], gap: [12, 14, 13, 11, 9], point: 0.2 };
 const ASUS_LIT = { blades: STRIX, open: 56.5, back: 20, struts: { n: 4, w: 4, a: 45 }, frame: ['#242528', '#dfe1e5'], blade: ['#e9ebee', '#eef0f2'], milky: 1 } satisfies Partial<Look>;
+/** NZXT's RGB Core: hazy blades that glow as one disc, and a bright rim round a frosted hub. */
+const NZXT_CORE: Look = {
+  blades: CORE, hub: 18.4, cap: 16, open: 56.5, back: 18, struts: { n: 4, w: 6, a: 45, bend: 32 },
+  frame: ['#26272a', '#e4e6e9'], blade: ['#e9ebee', '#eef0f2'], hubCol: ['#f4f5f7', '#f4f5f7'], milky: 1, glowCap: 1, capCol: ['#6f7278', '#8d9096'],
+  body: (k) => nzxtCoreBody(k),
+};
 const PRIME_FAN: Look = {
   ...ASUS_LIT, hub: 20.5, cap: 18.4, capCol: ['#b9bcc0', '#e3e5e8'],
   print: (w, mid) => (mid ? iconMark(ASUS, 25, w ? '#a5a9ae' : '#1a1b1d') : word('PRIME', 26, 0, w ? '#a5a9ae' : '#1a1b1d', '700', 0.75)),
@@ -1450,6 +1516,12 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     frame: ['#1f2023', '#e4e6e9'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#c4c6ca', '#d6d8dc'],
     body: (k) => nzxtBody(k, true),
   },
+  'f240-core': NZXT_CORE,
+  'f360-core': NZXT_CORE,
+  'f240-rgb-core': NZXT_CORE,
+  'f360-rgb-core': NZXT_CORE,
+  // The older F360 RGB: no bright rim round the hub.
+  'f360-rgb': { ...NZXT_CORE, hubCol: undefined, capCol: ['#a9acb1', '#b9bcc0'], body: (k) => nzxtCoreBody(k, true) },
   // Phanteks D30, its hub a turned metal disc in a clear rim.
   d30: {
     blades: D30, hub: 20.7, cap: 19, open: 51.8, back: 20, struts: { n: 4, w: 5, a: 58, bend: 0 },
@@ -2778,6 +2850,11 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     f120p: ['#25272a', '#d6d9dd'],
     f120q: ['#25272a', '#d6d9dd'],
     'f120-rgb': ['#151618', '#d6d9dd'],
+    'f240-core': ['#1c1d1f', '#dcdee2'],
+    'f360-core': ['#1c1d1f', '#dcdee2'],
+    'f240-rgb-core': ['#1c1d1f', '#dcdee2'],
+    'f360-rgb-core': ['#1c1d1f', '#dcdee2'],
+    'f360-rgb': ['#1c1d1f', '#dcdee2'],
   };
   const make: Record<Mat, () => THREE.Material> = {
     frame: () => frameM,
@@ -2805,6 +2882,16 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     for (const [z, opacity] of [[zf + 0.4, 0.62], [zr - 0.6, 0.35]] as const) {
       const m = reg.mat(new THREE.MeshBasicMaterial({ map: tex, color: rainbow ? '#ffffff' : glow, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
       mesh(new THREE.RingGeometry(look === 'tl-c12c-s' || look === 'tl-c12c-x28-s' || look === 'tl-c12b-s' || look === 'tl-e12b-s' ? 15.5 : look === 'tl-c12015-s' ? 17 : l.cap, tip, 64).translate(0, 0, z), m).renderOrder = 2;
+    }
+    if (l.glowCap && rainbow) {
+      // The colours round the hub carry on across its front (the wheel's own middle is blank, so take them further out).
+      const g = new THREE.RingGeometry(0.5, l.cap, 48);
+      const [pos, uv] = [g.getAttribute('position'), g.getAttribute('uv') as THREE.BufferAttribute];
+      for (let i = 0; i < pos.count; i++) {
+        const q = 0.3 / Math.hypot(pos.getX(i), pos.getY(i));
+        uv.setXY(i, 0.5 + pos.getX(i) * q, 0.5 + pos.getY(i) * q);
+      }
+      mesh(g.translate(0, 0, zf + 0.4), reg.mat(new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.75, depthWrite: false, toneMapped: false }))).renderOrder = 2;
     }
   }
   return { group, rotor, hueMaps, ownReverse: true };
