@@ -581,16 +581,40 @@ export function settleTube(r: TubeRoute, slack = 1, room = r.room): { curve: THR
   const inner = x.map((_, i) => bounds.clone().expandByScalar(-Math.min(room, 11, wallA + Math.max(0, i - holdA) * h * 0.4, wallB + Math.max(0, n - i - holdB) * h * 0.4)));
   // A tube from the other chamber starts outside the open space: that stretch is not pushed back into it.
   const roomy = laid.map((p, i) => bounds.clone().expandByScalar(-room).distanceToPoint(p) < 6);
+  // The parts' faces for each point, pushed out by how far that point keeps off: this is looked at millions of times.
+  const faces = new Float64Array((n + 1) * parts.length * 6);
+  for (let i = 0, at = 0; i <= n; i++)
+    for (const [j, b] of parts.entries()) {
+      const k = keepOff(i, j);
+      for (const v of [b.min.x - k, b.max.x + k, b.min.y - k, b.max.y + k, b.min.z - k, b.max.z + k]) faces[at++] = v;
+    }
   const push = (p: THREE.Vector3, i: number) => {
+    const from = i * parts.length * 6;
+    const to = from + parts.length * 6;
     for (let go = 0; go < 3; go++) {
       let moved = false;
-      for (const [j, b] of parts.entries()) {
-        const k = keepOff(i, j);
-        const out = [p.x - b.min.x + k, b.max.x + k - p.x, p.y - b.min.y + k, b.max.y + k - p.y, p.z - b.min.z + k, b.max.z + k - p.z];
-        const least = Math.min(...out);
-        if (least <= 0.01) continue;
-        const side = out.indexOf(least);
-        p.setComponent(side >> 1, p.getComponent(side >> 1) + (side % 2 ? least : -least));
+      for (let f = from; f < to; f += 6) {
+        // Most points are nowhere near most parts, so the first side found clear settles it.
+        const left = p.x - faces[f]!;
+        if (left <= 0.01) continue;
+        const right = faces[f + 1]! - p.x;
+        if (right <= 0.01) continue;
+        const under = p.y - faces[f + 2]!;
+        if (under <= 0.01) continue;
+        const over = faces[f + 3]! - p.y;
+        if (over <= 0.01) continue;
+        const behind = p.z - faces[f + 4]!;
+        if (behind <= 0.01) continue;
+        const before = faces[f + 5]! - p.z;
+        if (before <= 0.01) continue;
+        // Out by the nearest face.
+        const least = Math.min(left, right, under, over, behind, before);
+        if (least === left) p.x -= least;
+        else if (least === right) p.x += least;
+        else if (least === under) p.y -= least;
+        else if (least === over) p.y += least;
+        else if (least === behind) p.z -= least;
+        else p.z += least;
         moved = true;
       }
       if (!moved) break;
