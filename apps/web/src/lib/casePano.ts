@@ -68,7 +68,7 @@ export const PANO130_TRAY: TrayDetails = {
 const on = (k: CaseKit, f: FaceId, [a, b, c, d]: Rect): Rect => (f === 'side' ? [a, b, c, d] : [k.D - c, b, k.D - a, d]);
 
 /** MSI's shield with a dragon in it, `h` mm tall. */
-function shield(k: CaseKit, f: Face, u: number, v: number, h: number, d: number, m: THREE.Material) {
+export function shield(k: CaseKit, f: Face, u: number, v: number, h: number, d: number, m: THREE.Material) {
   const at = ([a, b]: Pt): Pt => [u + a * h, v + b * h];
   const edge = ([[-0.48, -0.36], [0, -0.5], [0.48, -0.36], [0.44, 0.1], [0.27, 0.36], [0, 0.5], [-0.27, 0.36], [-0.44, 0.1]] as Pt[]).map(at);
   edge.forEach((p, i) => bar(k, f, p, edge[(i + 1) % edge.length]!, 0.7, d, d + 0.15, m));

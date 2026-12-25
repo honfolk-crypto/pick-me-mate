@@ -31,8 +31,15 @@ import { TK0_TRAY } from './caseTk0';
 import { CERES_300_TRAY, CERES_500_TRAY } from './caseCeres';
 import { CORE_P3_TRAY } from './caseCoreP3';
 import { TR100_TRAY } from './caseTr100';
+import { VIEW_600_TRAY } from './caseView600';
 import { TR300_TRAY } from './caseTr300';
 import { S200_TRAY } from './caseS200';
+import { ELITE_301_TRAY } from './caseElite301';
+import { NR200P_V2_TRAY } from './caseNr200pV2';
+import { TD300_TRAY } from './caseTd300';
+import { MASTERFRAME_600_TRAY } from './caseMasterFrame600';
+import { FORGE_320_TRAY } from './caseForge320';
+import { VELOX_300_TRAY } from './caseVelox300';
 import { VIEW_380_XL_TRAY } from './caseView380Xl';
 import { PANO100_TRAY, PANO110_TRAY, PANO130_TRAY, PANOM100_TRAY, PANOM110_TRAY } from './casePano';
 import { P20C_TRAY } from './caseP20c';
@@ -261,6 +268,15 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'core-p3': CORE_P3_TRAY,
   tr100: TR100_TRAY,
   s200: S200_TRAY,
+  'elite-301': ELITE_301_TRAY,
+  'nr200p-v2': NR200P_V2_TRAY,
+  'nr200p-v3': NR200P_V2_TRAY,
+  td300: TD300_TRAY,
+  'masterframe-600': MASTERFRAME_600_TRAY,
+  'masterframe-600-mesh': MASTERFRAME_600_TRAY,
+  'forge-320': FORGE_320_TRAY,
+  'velox-300': VELOX_300_TRAY,
+  'view-600': VIEW_600_TRAY,
   tr300: TR300_TRAY,
   'tr300-ws': TR300_TRAY,
   'view-380-xl': VIEW_380_XL_TRAY,

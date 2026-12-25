@@ -7,7 +7,7 @@ export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow'
   | 'lancool-iii' | 'lancool-217' | 'lancool-217-inf' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'torrent' | 'torrent-rgb' | 'torrent-compact' | 'torrent-compact-rgb' | 'torrent-2' | 'torrent-2-ambience' | 'h3-flow' | 'h2-flow' | 'a4-h2o' | 'terra' | 'era-2' | 'ridge' | 'q58' | 'o11-vision-m' | 'o11-vision-m-digital' | 'retro-360' | 'retro-260' | 'flp02' | 'xt-view' | 'xt-view-matrix' | 'frame-4500x' | 'frame-5000d' | '2000d-airflow' | '7000d-airflow' | '9000d' | 'frame-5000d-wood' | 'frame-5000d-workstation' | 'air-5400' | 'x50' | 'x50-air' | 'north-xl' | 'nv5-mkii' | 'ap201'
   | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x'
   | 'o11-evo-xl' | 'o11-evo-rgb' | 'o11-air-mini'
-  | 'c5' | 'c3' | 'c7' | 'a21' | 'gt302' | 'hyperion' | 'p20c' | 'p20ce' | 'pano130' | 'pano110' | 'pano100' | 'panom110' | 'panom100' | 'light-base-500' | 'light-base-900' | 'd31-mesh' | 'd31-std' | 'd31-sc' | 'd41-mesh' | 'd41-std' | 'd41-sc' | 'tk-1' | 'tk-2' | 'tk-3' | 'tk-4' | 'tk-4-wood' | 'tk-5' | 'tk-0' | 'ceres-300' | 'ceres-500' | 'core-p3' | 'tr100' | 'tr300' | 'tr300-ws' | 's200' | 'view-380-xl' | 'view-380-xl-ws' | 'ap202' | 'ap303' | 'pa401' | 'pa602' | 'pa602-wood' | 'flux' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'view-380' | 'view-380-ws' | 'view-390-air' | 'view-390-tg' | 'mood' | 'tower-300' | 'tower-600' | 'tower-250' | 'tower-200' | 'tower-100' | 'ncore-100-air' | 'ncore-100-max' | 'pb501' | 'pb501-dx' | 'gt502'
+  | 'c5' | 'c3' | 'c7' | 'a21' | 'gt302' | 'hyperion' | 'p20c' | 'p20ce' | 'pano130' | 'pano110' | 'pano100' | 'panom110' | 'panom100' | 'light-base-500' | 'light-base-900' | 'd31-mesh' | 'd31-std' | 'd31-sc' | 'd41-mesh' | 'd41-std' | 'd41-sc' | 'tk-1' | 'tk-2' | 'tk-3' | 'tk-4' | 'tk-4-wood' | 'tk-5' | 'tk-0' | 'ceres-300' | 'ceres-500' | 'core-p3' | 'tr100' | 'tr300' | 'tr300-ws' | 'view-600' | 's200' | 'elite-301' | 'nr200p-v2' | 'nr200p-v3' | 'td300' | 'masterframe-600' | 'masterframe-600-mesh' | 'forge-320' | 'velox-300' | 'view-380-xl' | 'view-380-xl-ws' | 'ap202' | 'ap303' | 'pa401' | 'pa602' | 'pa602-wood' | 'flux' | 'flux-pro' | 'h9-2023' | 'h9-elite' | 'focus-2' | 'view-270' | 'view-380' | 'view-380-ws' | 'view-390-air' | 'view-390-tg' | 'mood' | 'tower-300' | 'tower-600' | 'tower-250' | 'tower-200' | 'tower-100' | 'ncore-100-air' | 'ncore-100-max' | 'pb501' | 'pb501-dx' | 'gt502'
   | 'define-7' | 'define-7-compact' | 'define-7-xl' | 'meshify-2' | 'meshify-2-compact' | 'meshify-3' | 'meshify-3-xl'
   | 'pop-air' | 'pop-mini-air' | 'pop-xl-air' | 'pop-2-air' | 'pop-2-vision' | 'epoch'
   | 'g400a' | 'nv7' | 'evolv-x2' | 'light-base-600' | 'y40' | '6500x' | 'td500-mesh' | 'lancool-205' | 'air-903' | 'king-95' | 'king-65' | 'sky-two' | 'air-100' | 'c8'
@@ -91,6 +91,16 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-thermaltake-ceres-500': 'ceres-500',
   'case-thermaltake-core-p3-tg-pro': 'core-p3',
   'case-thermaltake-tr100': 'tr100',
+  'case-cooler-master-elite-301': 'elite-301',
+  'case-cooler-master-nr200p-v2': 'nr200p-v2',
+  'case-cooler-master-nr200p-max-v2': 'nr200p-v2',
+  'case-cooler-master-nr200p-v3': 'nr200p-v3',
+  'case-cooler-master-td300-mesh': 'td300',
+  'case-cooler-master-masterframe-600': 'masterframe-600',
+  'case-cooler-master-masterframe-600-mesh-argb': 'masterframe-600-mesh',
+  'case-msi-mag-forge-320r-airflow': 'forge-320',
+  'case-msi-mpg-velox-300r-airflow-pz': 'velox-300',
+  'case-thermaltake-view-600-tg': 'view-600',
   'case-thermaltake-tr300-tg': 'tr300',
   'case-thermaltake-tr300-ws': 'tr300-ws',
   'case-thermaltake-view-380-xl-tg-argb': 'view-380-xl',

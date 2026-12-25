@@ -35,7 +35,7 @@ export interface Pattern {
   /** 'cut': how many long slots a repeat holds, side by side ('u', running down) or one under the other ('v', running across). */
   n?: number;
   side?: 'u' | 'v';
-  /** 'cut' and 'half': how the thin bar crossing the holes leans, once a repeat: 1 down to the right, -1 up (as 'half' does unless told). */
+  /** 'cut' and 'half': how the thin bar crossing the holes leans, once a repeat: 1 down to the right, -1 up (as 'half' does unless told). 'diag': -1 turns the slots the other way. */
   lean?: 1 | -1;
   /** Width (mm) of the bars between triangles. */
   bar?: number;
@@ -54,7 +54,7 @@ export interface CaseRegistry {
 const patternCache = new Map<string, HTMLCanvasElement>();
 /** One repeat of a perforation as an alpha map: white metal, black holes. */
 function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n: number; side: 'u' | 'v'; lean: 1 | -1 }): HTMLCanvasElement {
-  const key = `${k}:${ratio.toFixed(2)}:${open}${k === 'cut' ? Object.values(slots).join() : k === 'half' ? slots.lean : k === 'truss' ? Object.values(slots).join() : ''}`;
+  const key = `${k}:${ratio.toFixed(2)}:${open}${k === 'cut' ? Object.values(slots).join() : k === 'half' || k === 'diag' ? slots.lean : k === 'truss' ? Object.values(slots).join() : ''}`;
   const hit = patternCache.get(key);
   if (hit) return hit;
   const c = document.createElement('canvas');
@@ -265,6 +265,7 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
     }
   } else {
     // Slanted slots.
+    if (slots.lean < 0) (g.translate(w, 0), g.scale(-1, 1));
     g.lineWidth = w * open * 0.7;
     for (const o of [-w, 0, w]) {
       g.beginPath();

@@ -117,7 +117,7 @@ export interface BackSpec {
   tilt?: number;
   /** Covers in the case's colour, black, or a colour of their own. */
   coverMat?: 'shell' | 'dark' | 'inner' | `#${string}`;
-  /** The part round the board's ports and the slots, where it is pressed in: how deep (mm), and its outline of upright and level edges (7000D). */
+  /** The part round the board's ports and the slots (and vents that lie in it), where it is pressed in: how deep (mm), and its outline of upright and level edges (7000D). */
   sunk?: { d: number; pts: [number, number][] };
 }
 
@@ -128,6 +128,18 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   /** What the ports and slots are cut in: the panel, or the part of it that is pressed in. */
   const near: Hole[] = s.sunk ? [] : holes;
   const f: Face = s.sunk ? k.corner([k.rx + s.sunk.d, W], [k.rx + s.sunk.d, 0]) : 'back';
+  /** The same for a vent or slot: by whether its middle is in the pressed-in part. */
+  const deep = (o: Hole) => {
+    if (!s.sunk) return false;
+    const pts: [number, number][] = 'pts' in o ? o.pts : 'c' in o ? [o.c] : [[o.r[0], o.r[1]], [o.r[2], o.r[3]]];
+    const mid = (i: 0 | 1) => (Math.min(...pts.map((p) => p[i])) + Math.max(...pts.map((p) => p[i]))) / 2;
+    const [u, v] = [mid(0), mid(1)];
+    return s.sunk.pts.reduce((n, [a, b], i, all) => {
+      const [c, d] = all[(i + 1) % all.length]!;
+      return b > v !== d > v && u < a + ((v - b) / (d - b)) * (c - a) ? !n : n;
+    }, false);
+  };
+  const cutIn = (o: Hole) => (deep(o) ? near : holes).push(o);
   // A card's bracket sits 6 mm lower than the middle of its slot: so do the covers in ten of Lian Li's CAD files (4.5 to 7 mm).
   const slotV = (i: number) => L.bd.y + SLOT1_MM + i * SLOT_PITCH_MM + 6;
   // Rear I/O opening: 158.75 x 44.45 mm (ATX), ending just above the first slot. The two must not touch: a plate with
@@ -154,8 +166,9 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
     const sq: Rect = [z - r, y - r, z + r, y + r];
     const cut = Math.max(sq[0], io[2] + 3);
     if (s.ventPts) {
-      holes.push({ pts: s.ventPts });
-      k.mesh('back', s.ventPts, -0.8, s.vent, [], 0, m[s.mat ?? 'shell']);
+      const o: Hole = { pts: s.ventPts };
+      cutIn(o);
+      k.mesh(deep(o) ? f : 'back', s.ventPts, -0.8, s.vent, [], 0, m[s.mat ?? 'shell']);
     } else if (s.ventShape === 'square' || cut > z - r * 0.8) {
       const rr: Rect = [cut, sq[1], sq[2], sq[3]];
       holes.push({ r: rr, rad: 14 });
@@ -171,10 +184,11 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
     }
   }
   for (const a of s.areas ?? []) {
-    holes.push({ r: a.r, rad: a.rad ?? 2 });
-    k.mesh('back', a.r, -0.8, a.p, [], a.rad ?? 2);
+    const o: Hole = { r: a.r, rad: a.rad ?? 2 };
+    cutIn(o);
+    k.mesh(deep(o) ? f : 'back', a.r, -0.8, a.p, [], a.rad ?? 2);
   }
-  holes.push(...(s.cuts ?? []));
+  for (const c of s.cuts ?? []) cutIn(c);
   if (s.sunk) holes.push({ pts: s.sunk.pts });
   k.plate('back', s.outline ?? (s.tilt ? [[0, 0], [W, 0], [W, k.floor], [0, k.floor - s.tilt]] : [0, s.from ?? s.cut ?? 0, s.to ?? W, k.floor - (s.cut ?? 0)]), -1.5, 0, m[s.mat ?? 'shell'], holes, s.outline ? 0 : (s.rad ?? 2));
   if (s.sunk) {
@@ -363,7 +377,7 @@ export function ports(k: CaseKit, f: Face, along: 'u' | 'v', at: number, list: [
 }
 
 /** A glass panel with its printed border (widths left, top, right, bottom), from depth d0 to d1. */
-export function glassPanel(k: CaseKit, f: FaceId, r: Rect, d0: number, d1: number, frit: [number, number, number, number] | null, rad = 1, border = k.m.frit) {
+export function glassPanel(k: CaseKit, f: Face, r: Rect, d0: number, d1: number, frit: [number, number, number, number] | null, rad = 1, border = k.m.frit) {
   k.plate(f, r, d0, d1, k.m.glass, [], rad);
   if (frit) {
     const [a, b, c, d] = r;

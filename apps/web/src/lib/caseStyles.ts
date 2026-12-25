@@ -54,8 +54,15 @@ import { TK_0 } from './caseTk0';
 import { CERES_300, CERES_500 } from './caseCeres';
 import { CORE_P3 } from './caseCoreP3';
 import { TR100 } from './caseTr100';
+import { VIEW_600 } from './caseView600';
 import { TR300, TR300_WS } from './caseTr300';
 import { S200 } from './caseS200';
+import { ELITE_301 } from './caseElite301';
+import { NR200P_V2, NR200P_V3 } from './caseNr200pV2';
+import { TD300 } from './caseTd300';
+import { MASTERFRAME_600, MASTERFRAME_600_MESH } from './caseMasterFrame600';
+import { FORGE_320 } from './caseForge320';
+import { VELOX_300 } from './caseVelox300';
 import { VIEW_380_XL, VIEW_380_XL_WS } from './caseView380Xl';
 import { PANO_100R, PANO_110R, PANO_130R, PANO_M100R, PANO_M110R } from './casePano';
 import { P20C, P20CE } from './caseP20c';
@@ -2740,6 +2747,15 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'core-p3': CORE_P3,
   tr100: TR100,
   s200: S200,
+  'elite-301': ELITE_301,
+  'nr200p-v2': NR200P_V2,
+  'nr200p-v3': NR200P_V3,
+  td300: TD300,
+  'masterframe-600': MASTERFRAME_600,
+  'masterframe-600-mesh': MASTERFRAME_600_MESH,
+  'forge-320': FORGE_320,
+  'velox-300': VELOX_300,
+  'view-600': VIEW_600,
   tr300: TR300,
   'tr300-ws': TR300_WS,
   'view-380-xl': VIEW_380_XL,
