@@ -86,7 +86,13 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   },
   'msi-shadow': { ...plain(0.48), struts: [[0.36, 0.36, 10], [0.68, 0.68, 10]] },
   // A long window with square corners; the ribbed strip along its lower side is part of the shroud.
-  'rog-astral': { low: [[0, 1], [0.02, 1], [0.032, 0.36], [0.962, 0.36], [0.974, 1], [1, 1]] },
+  'rog-astral': {
+    low: [[0, 1], [0.02, 1], [0.032, 0.39], [0.962, 0.39], [0.974, 1], [1, 1]],
+    rail: [[0.68, 0.98, 0.13]],
+    railDark: 1,
+    // The chrome strip that carries the Republic of Gamers name.
+    pieces: [{ col: '#d2d2d0', fin: 'metal', up: 0.5, p: [[0.516, 0.27], [0.974, 0.27], [0.974, 0.17], [0.534, 0.17]] }],
+  },
   'msi-gaming': {
     low: [[0, 1], [0.05, 1], [0.077, 0.42], [0.2, 0.36], [0.8, 0.36], [0.925, 0.42], [0.945, 0.97], [1, 1]],
     struts: [[0.41, 0.41, 14]],
@@ -99,8 +105,25 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
       pieces: [{ col: '#2b2826', fin: 'gloss', up: 0.9, p: [[0.07, 0], [0.72, 0], [0.715, 0.35], [0.07, 0.36]] }],
     },
   },
-  'msi-suprim': { low: [[0, 1], [0.03, 1], [0.042, 0.36], [0.765, 0.36], [0.777, 1], [1, 1]], rail: [[0.5, 0.77, 0.24]], railDark: 1 },
-  'msi-vanguard': { low: [[0, 1], [0.03, 1], [0.045, 0.36], [0.95, 0.36], [0.965, 1], [1, 1]], struts: [[0.56, 0.56, 10]], rail: [[0.04, 0.33, 0.22]] },
+  // One long opening in a slate frame; the silver blade from the front folds over the edge between two screws.
+  'msi-suprim': {
+    low: [[0, 1], [0.02, 1], [0.03, 0.36], [0.915, 0.36], [0.926, 1], [1, 1]],
+    rail: [[0.005, 0.35, 0.17], [0.48, 0.99, 0.17]],
+    railDark: 1,
+    pieces: [{ col: '#a3a19c', fin: 'coated', up: 0.9, p: [[0.25, 0], [0.766, 0], [0.766, 0.25], [0.25, 0.25]] }],
+    screws: [[0.264, 0.19], [0.752, 0.19]],
+  },
+  'msi-vanguard': {
+    low: [[0, 1], [0.04, 1], [0.05, 0.36], [0.945, 0.36], [0.955, 1], [1, 1]],
+    struts: [[0.427, 0.427, 8]],
+    rail: [[0.005, 0.36, 0.2], [0.72, 0.985, 0.18]],
+    // A name plate with a bright rim hangs over the fins, and a comb of notches runs along the front edge.
+    pieces: [
+      { col: '#9a9da2', fin: 'metal', up: 0.4, p: [[0.632, 0.25], [0.924, 0.25], [0.868, 0.65], [0.69, 0.65]] },
+      { col: '#17181a', fin: 'gloss', up: 0.8, p: [[0.643, 0.28], [0.913, 0.28], [0.861, 0.62], [0.697, 0.62]] },
+      ...Array.from({ length: 8 }, (_, i): Paint & { p: [number, number][]; up: number } => ({ col: '#050506', up: 0.1, p: [[0.55 + i * 0.044, 0.04], [0.572 + i * 0.044, 0.04], [0.566 + i * 0.044, 0.12], [0.55 + i * 0.044, 0.12]] })),
+    ],
+  },
   'sapphire-nitro': { low: [[0, 1], [0.012, 1], [0.016, 0.3], [0.984, 0.3], [0.988, 1], [1, 1]], lattice: 1 },
   'sapphire-nitro-7': NITRO_7,
   'sapphire-nitro-79': NITRO_7,

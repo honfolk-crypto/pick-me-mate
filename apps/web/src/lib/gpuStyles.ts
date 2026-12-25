@@ -494,7 +494,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   // ----- heatsink: separate thin fins in two stacks, heat pipes crossing the gap between them -----
   {
     // The offset keeps fins seen exactly edge-on from bleeding through the plates in front of them.
-    const finM = reg.mat({ color: c.fe || c.look === 'intel-le' ? '#1f2023' : '#6a6660', metalness: 0.75, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: 2 });
+    const finM = reg.mat({ color: c.fe || c.look === 'intel-le' || c.look === 'rog-astral' ? '#1f2023' : '#6a6660', metalness: 0.75, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: 2 });
     const top = c.fe ? th - 6.2 : sinkTop;
     const mid = c.fe ? len / 2 : (gaps[0] ?? len * 0.7);
     const half = c.fe ? len * 0.05 : 4;

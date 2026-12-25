@@ -377,15 +377,15 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'rog-astral': {
-    body: { col: '#131416' },
+    body: { col: '#2b2b2a' },
     corners: chamfer(8),
     lip: { col: '#1b1c1f', fin: 'gloss' },
     lastLip: { col: '#d9dce0', fin: 'metal' },
     face(k) {
       const at = photo(k, [38, 2, 1577, 600], 545, 1040);
       const mm = k.len / 1539;
-      const F: Paint = { col: '#4b494a', fin: 'metal' };
-      const S: Paint = { col: '#8f8e90', fin: 'metal' };
+      const F: Paint = { col: '#333332' };
+      const S: Paint = { col: '#8d8780', fin: 'metal' };
       // A dark cast frame all the way round, split at a slant before the last fan.
       k.panel(at([40, 40], [75, 4], [912, 4], [962, 34], [960, 62], [928, 30], [90, 30], [72, 48], [72, 552], [92, 574], [1420, 574], [1446, 598], [70, 598], [40, 562]), F);
       k.panel(at([924, 4], [1545, 4], [1575, 34], [1575, 566], [1545, 598], [1482, 598], [1420, 520], [1444, 510], [1500, 566], [1535, 548], [1535, 36], [1016, 36], [1078, 150], [1052, 166], [950, 40]), F);
@@ -502,12 +502,12 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'msi-suprim': {
-    body: { col: '#2d3036', fin: 'metal' },
+    body: { col: '#3b424a' },
     corners: [{ cut: 6 }, { cut: 6 }, { cut: 6 }, { cut: 6 }],
     lip: { col: '#15161a', fin: 'gloss' },
     face(k) {
-      const S: Paint = { col: '#8f9093', fin: 'coated' };
-      const B: Paint = { col: '#3d3f44', fin: 'coated' };
+      const S: Paint = { col: '#a3a19c', fin: 'coated' };
+      const B: Paint = { col: '#454d56', fin: 'coated' };
       const at = photo(k, [36, 20, 612, 238], 226, 420);
       // Eight-sided black surrounds, blue-grey ends and one long silver blade across the middle.
       k.panel(at([184, 22], [500, 22], [446, 62], [422, 108], [432, 158], [396, 236], [105, 236], [176, 202], [224, 150], [224, 100], [206, 58]), S, { down: 0.8 });
@@ -530,12 +530,12 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'msi-vanguard': {
-    body: { col: '#26272b' },
+    body: { col: '#1f2023' },
     corners: [{ cut: 4 }, { cut: 7 }, { cut: 7 }, { cut: 4 }],
     lip: { col: '#101115', fin: 'gloss' },
     face(k) {
-      const D: Paint = { col: '#656568', fin: 'coated' };
-      const C: Paint = { col: '#2b2d32', fin: 'carbon' };
+      const D: Paint = { col: '#605c58', fin: 'coated' };
+      const C: Paint = { col: '#212226', fin: 'carbon' };
       const at = photo(k, [668, 22, 1262, 252], 866, 1071);
       // Warm grey metal, with carbon bands crossing between the fans.
       k.panel(at([670, 24], [850, 24], [832, 48], [858, 88], [866, 160], [718, 250], [670, 250]), D);

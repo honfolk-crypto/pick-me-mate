@@ -118,11 +118,11 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     plug: { at: 0.7 },
   },
   // ROG Astral: four fans (three on the front with chrome rings, one on the back over the blow-through), a soft light
-  // bar along the top edge above the ROG logo.
+  // bar along the whole top edge above the ROG logo.
   'rog-astral': {
     ring: true,
     hub: '#33353b',
-    lights: [{ k: 'edge', x0: 0.56, x1: 0.965, v: 0.29, tall: 0.1 }],
+    lights: [{ k: 'edge', x0: 0.04, x1: 0.96, v: 0.34, tall: 0.07 }],
     open: false,
     plug: { at: 0.65 },
     backFan: 1,

@@ -607,11 +607,11 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'rog-astral': {
-    col: '#414348',
+    col: '#30302f',
     box: [36, 318, 624, 544],
     draw(b) {
-      const D = '#2d2f33';
-      b.text(b.family, 46, 430, 172, '#9a9da2', { rot: -90, style: '700' });
+      const D = '#1c1c1c';
+      b.text(b.family, 46, 430, 172, '#b5b3ae', { rot: -90, style: '700' });
       b.line(D, 1, [80, 334], [395, 334], [432, 366]);
       b.line(D, 1, [68, 348], [68, 520], [80, 532], [330, 532], [396, 470], [430, 470]);
       b.line(D, 1, [110, 334], [172, 396]);
@@ -679,12 +679,14 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'msi-suprim': {
-    col: '#9a9a9b',
+    col: '#a19d97',
     fin: 'brushed',
     box: [33, 31, 621, 254],
     draw(b) {
-      b.poly('#8a8a8c', [33, 31], [310, 31], [33, 176]);
-      b.poly('#3a3c42', [486, 31], [621, 31], [621, 254], [398, 254]);
+      // Brushed three ways, meeting in two slanted seams.
+      b.poly('#8d8983', [33, 31], [212, 31], [33, 172]);
+      b.poly('#97938d', [212, 31], [268, 31], [176, 254], [33, 254], [33, 172]);
+      b.poly('#3a4048', [486, 31], [621, 31], [621, 254], [398, 254]);
       b.text(b.family, 145, 46, 152, '#3a373b', { style: '700' });
       for (const q of hatch([[494, 40], [612, 40], [612, 190], [500, 247], [412, 247]], -26, 7.5, 7)) b.window(...q);
       b.raise('#c9cacd', 'metal', [532, 98], [557, 113], [557, 166], [532, 181], [508, 166], [508, 113]);
@@ -697,13 +699,14 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'msi-vanguard': {
-    col: '#9c9a97',
+    col: '#a39c94',
     fin: 'brushed',
     box: [672, 37, 1258, 254],
     draw(b) {
       const K = '#1b1b1e';
       b.text(b.family, 793, 46, 153, '#38363a', { style: '700' });
-      b.mark(dragonMark, 790, 176, 166, K);
+      // The dragon runs off the plate's top.
+      b.mark(dragonMark, 776, 205, 212, K);
       b.raise('#26272b', 'carbon', [908, 48], [1046, 40], [1083, 62], [1052, 80], [950, 84]);
       b.raise('#26272b', 'carbon', [923, 114], [1038, 143], [1041, 214], [1012, 230], [918, 160]);
       b.line('#74726f', 1.2, [900, 40], [880, 60], [1070, 254]);
@@ -1201,7 +1204,7 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'asus-prime': [fam(0.255, 0.35, { wrap: 1 }), { s: 'PRIME', x: 0.71, w: 0.46, style: '900', stretch: 2, ink: '#3f4146', wrap: 1, patch: '#101113' }, { s: 'ASUS', x: 0.79, w: 0.115, v: 0.84, style: IT, stretch: 1.4 }],
   'asus-dual': [fam(0.24, 0.36), { s: 'ASUS', x: 0.56, w: 0.17, style: IT, stretch: 1.4 }],
   'asus-dual-silver': [fam(0.22, 0.36), { s: 'ASUS', x: 0.56, w: 0.17, style: IT, stretch: 1.4 }],
-  'rog-astral': [{ d: icon(ROG, 2), x: 0.065, w: 0.06, v: 0.17 }, fam(0.24, 0.27, { v: 0.17 }), { s: 'REPUBLIC OF GAMERS', x: 0.77, w: 0.3, v: 0.29, style: B7, stretch: 1.3, ink: '#2b2d31' }],
+  'rog-astral': [{ d: icon(ROG, 2), x: 0.08, w: 0.055, v: 0.125, tall: 0.2, ink: '#c9c7c2' }, fam(0.235, 0.265, { v: 0.125, tall: 0.18, ink: '#c9c7c2' }), { s: 'REPUBLIC  OF  GAMERS', x: 0.755, w: 0.4, v: 0.22, tall: 0.08, style: B7, stretch: 1.9, ink: '#2b2d31' }],
   'msi-gaming': [
     { d: dragonMark, x: 0.31, w: 0.07, v: 0.17, lit: 1, fans: 3 },
     { s: 'msi', x: 0.43, w: 0.13, v: 0.17, style: IT, stretch: 1.2, lit: 1, fans: 3 },
@@ -1219,8 +1222,8 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
     { s: 'msi', x: 0.15, w: 0.16, v: 0.82, tall: 0.24, style: IT, stretch: 1.3, fans: 2 },
   ],
   'msi-shadow': [{ s: 'msi', x: 0.14, w: 0.13, style: IT, stretch: 1.2 }, fam(0.72, 0.3)],
-  'msi-suprim': [{ s: 'SUPRIM', x: 0.19, w: 0.19, v: 0.46, style: B7, stretch: 1.3, lit: 1, plate: 1.22 }, fam(0.63, 0.23, { v: 0.88 }), { d: suprimGem, x: 0.87, w: 0.07, v: 0.56, tall: 0.42, lit: 1 }],
-  'msi-vanguard': [fam(0.175, 0.24, { v: 0.89, ink: '#1d1e21' }), { s: 'msi', x: 0.78, w: 0.13, v: 0.5, style: IT, stretch: 1.2, lit: 1, plate: 1.6 }],
+  'msi-suprim': [{ s: 'SUPRIM', x: 0.265, w: 0.25, v: 0.455, tall: 0.18, style: B7, stretch: 1.5, lit: 1, plate: 1.24 }, fam(0.677, 0.255, { v: 0.915, tall: 0.17 }), { d: suprimGem, x: 0.963, w: 0.055, v: 0.56, tall: 0.4, lit: 1 }],
+  'msi-vanguard': [fam(0.185, 0.27, { v: 0.9, tall: 0.18, ink: '#1d1e21' }), { d: dragonMark, x: 0.735, w: 0.05, v: 0.45, tall: 0.26, lit: 1 }, { s: 'msi', x: 0.825, w: 0.085, v: 0.45, tall: 0.26, style: IT, stretch: 1.2, lit: 1 }],
   'sapphire-pulse': [{ s: 'SAPPHIRE', x: 0.46, w: 0.155, v: 0.26, tall: 0.2, style: B7, stretch: 1.4, ink: '#d8411f' }, fam(0.875, 0.14, { v: 0.17, ink: '#e0523c', style: '800', stretch: 1.2 })],
   'sapphire-pulse-7': [{ s: 'SAPPHIRE', x: 0.3, w: 0.2, style: B7, stretch: 1.3, ink: '#b6b9be' }, fam(0.86, 0.2, { ink: '#d3262f', style: '800', stretch: 1.2 })],
   'sapphire-pure': [{ s: 'SAPPHIRE', x: 0.45, w: 0.12, v: 0.27, tall: 0.18, style: B7, stretch: 1.4, ink: '#3a3c42' }, fam(0.875, 0.14, { v: 0.17, ink: '#a3a6ac', style: '800', stretch: 1.2 })],
