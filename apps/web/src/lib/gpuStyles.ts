@@ -283,7 +283,7 @@ function words(g: CanvasRenderingContext2D, text: string, x: number, y: number, 
   g.restore();
 }
 /** Printing laid just over a surface. */
-const ink = (map: THREE.Texture): THREE.MeshStandardMaterialParameters => ({ map, transparent: true, metalness: 0.1, roughness: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+const ink = (map: THREE.Texture): THREE.MeshStandardMaterialParameters => ({ map, transparent: true, metalness: 0.1, roughness: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 2-2 });
 
 /** Founders Edition: where the slanted sides of the bays start and end along the card, the frame's width at the edges and at the slants. */
 const FE_X = [0.315, 0.472] as const;
@@ -614,7 +614,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       return [lo, hi];
     };
     const pitch = c.fe ? 2.1 : 1.9;
-    for (let x = 5; x < len - 5; x += pitch) {
+    // The card's middle falls between two fins, so none is seen exactly edge-on from straight behind.
+    for (let x = 5 + ((len / 2 - 5 + pitch / 2) % pitch); x < len - 5; x += pitch) {
       if (Math.abs(x - mid) < half) continue;
       const z0 = x > cutX ? (L.backFan ? BACK + 17 : BACK + 0.4) : BACK + 4.4;
       if (c.fe) {
@@ -630,7 +631,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     if (c.fe) pile.add(finM, cube(len - 7.4, len - 3, yb + 5, yt - 5, BACK, sinkTop));
     // Between the fins it goes dark a little way in, as it does in a real stack.
     if (!c.fe) {
-      const deep = reg.mat({ color: '#08090a', roughness: 1 });
+      const deep = reg.mat({ color: '#08090a', roughness: 1, polygonOffset: true, polygonOffsetFactor: 2 });
       // Behind an open window the fan shows through the fins, so it stays open there.
       for (const [a, b] of [[5, mid - half], [mid + half, L.backFan ? len - 5 : Math.min(len - 5, cutX - 2)]] as const) {
         if (b - a < 6) continue;
@@ -652,7 +653,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       // The pipes running on through the fins behind the window.
       if (len - 9 - cutX > 20 && !L.backFan) for (let i = 0; i < n - 1; i++) {
         const y = yb + 15 + ((yt - yb - 30) * i) / (n - 2);
-        pile.add(pipeM, rod(3, len - 9 - cutX).rotateZ(Math.PI / 2).translate((cutX + len - 9) / 2, y, BACK + 9 + (i % 2) * 5));
+        pile.add(pipeM, rod(3, len - 9 - cutX).rotateZ(Math.PI / 2).translate((cutX + len - 9) / 2, y, BACK + 6.5 + (i % 2) * 4));
       }
       // A nickel base plate under the stacks, over the chip.
       pile.add(reg.mat({ color: '#4d4a46', metalness: 0.7, roughness: 0.5 }), cube(Math.max(20, mid - 60), Math.min(cutX - 4, mid + 40), yb + 14, yt - 14, BACK + 4.4, BACK + 6.4));
@@ -818,7 +819,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       t.anisotropy = 8;
       const plane = new THREE.Mesh(
         reg.geo(new THREE.PlaneGeometry(hr * 1.46, hr * 1.46)),
-        reg.mat({ map: t, transparent: true, metalness: 0.2, roughness: 0.45, polygonOffset: true, polygonOffsetFactor: -2 }),
+        reg.mat({ map: t, transparent: true, metalness: 0.2, roughness: 0.45, polygonOffset: true, polygonOffsetFactor: 2-2 }),
       );
       plane.rotation.x = Math.PI;
       plane.position.z = f - 0.08;
