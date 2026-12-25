@@ -30,6 +30,10 @@ import { TK5_TRAY } from './caseTk5';
 import { TK0_TRAY } from './caseTk0';
 import { CERES_300_TRAY, CERES_500_TRAY } from './caseCeres';
 import { CORE_P3_TRAY } from './caseCoreP3';
+import { TR100_TRAY } from './caseTr100';
+import { TR300_TRAY } from './caseTr300';
+import { S200_TRAY } from './caseS200';
+import { VIEW_380_XL_TRAY } from './caseView380Xl';
 import { PANO100_TRAY, PANO110_TRAY, PANO130_TRAY, PANOM100_TRAY, PANOM110_TRAY } from './casePano';
 import { P20C_TRAY } from './caseP20c';
 import { AP202_TRAY } from './caseAp202';
@@ -255,6 +259,12 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'ceres-300': CERES_300_TRAY,
   'ceres-500': CERES_500_TRAY,
   'core-p3': CORE_P3_TRAY,
+  tr100: TR100_TRAY,
+  s200: S200_TRAY,
+  tr300: TR300_TRAY,
+  'tr300-ws': TR300_TRAY,
+  'view-380-xl': VIEW_380_XL_TRAY,
+  'view-380-xl-ws': VIEW_380_XL_TRAY,
   p20c: P20C_TRAY,
   p20ce: P20C_TRAY,
   ap202: AP202_TRAY,
@@ -1100,6 +1110,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   },
   // From the scale side views in Thermaltake's manual, both sides of the bare tray.
   'view-380': VIEW_380_TRAY,
+  'view-380-ws': VIEW_380_TRAY,
   mood: MOOD_TRAY,
   'tower-300': TOWER_300_TRAY,
   'tower-600': TOWER_600_TRAY,

@@ -86377,5 +86377,3095 @@
     "ref": "maker's scaled drawings"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-tr100",
+  "name": "TR100 Black",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-11A-00S1NN-00",
+  "makerUrl": "https://www.thermaltake.com/tr100-mini-tower-chassis.html",
+  "specs": {
+   "D": 380,
+   "W": 179,
+   "H": 294,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 360,
+     "th": 70,
+     "riser": 1,
+     "def": 1,
+     "y": 47,
+     "z": 80
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 68,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard, on a bracket",
+    "at": "front-up",
+    "x": 204,
+    "y": 58.3,
+    "z": 167
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.6,
+    "y": 43.95
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 44.5,
+     "y": 255,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 89.5,
+     "over": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser: up to 360 mm long and 70 mm thick (347 mm with a drive behind the front).",
+    "SFX or SFX-L power supply, up to 130 mm long.",
+    "CPU cooler up to 68 mm tall.",
+    "The top holds two 120 or 140 mm fans, or a radiator up to 280 mm.",
+    "Thermaltake sells a screen for the front separately; it isn't shown here."
+   ],
+   "src": [
+    "Thermaltake TR100 manual",
+    "https://file.thermaltake.com/file/qig/TR100_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#33353a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on photos"
+   },
+   "tz": 88,
+   "ft": 24,
+   "rx": 1.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-tr100-snow",
+  "name": "TR100 Snow",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-11A-00S6NN-00",
+  "makerUrl": "https://www.thermaltake.com/tr100-mini-tower-chassis.html",
+  "specs": {
+   "D": 380,
+   "W": 179,
+   "H": 294,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 360,
+     "th": 70,
+     "riser": 1,
+     "def": 1,
+     "y": 47,
+     "z": 80
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 68,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard, on a bracket",
+    "at": "front-up",
+    "x": 204,
+    "y": 58.3,
+    "z": 167
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.6,
+    "y": 43.95
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 44.5,
+     "y": 255,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 89.5,
+     "over": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser: up to 360 mm long and 70 mm thick (347 mm with a drive behind the front).",
+    "SFX or SFX-L power supply, up to 130 mm long.",
+    "CPU cooler up to 68 mm tall.",
+    "The top holds two 120 or 140 mm fans, or a radiator up to 280 mm.",
+    "Thermaltake sells a screen for the front separately; it isn't shown here."
+   ],
+   "src": [
+    "Thermaltake TR100 manual",
+    "https://file.thermaltake.com/file/qig/TR100_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on photos"
+   },
+   "tz": 88,
+   "ft": 24,
+   "rx": 1.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-tr100-matcha-green",
+  "name": "TR100 Matcha Green",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-11A-00SENN-00",
+  "makerUrl": "https://www.thermaltake.com/tr100-mini-tower-chassis.html",
+  "specs": {
+   "D": 380,
+   "W": 179,
+   "H": 294,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 360,
+     "th": 70,
+     "riser": 1,
+     "def": 1,
+     "y": 47,
+     "z": 80
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 68,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard, on a bracket",
+    "at": "front-up",
+    "x": 204,
+    "y": 58.3,
+    "z": 167
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.6,
+    "y": 43.95
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 44.5,
+     "y": 255,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 89.5,
+     "over": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser: up to 360 mm long and 70 mm thick (347 mm with a drive behind the front).",
+    "SFX or SFX-L power supply, up to 130 mm long.",
+    "CPU cooler up to 68 mm tall.",
+    "The top holds two 120 or 140 mm fans, or a radiator up to 280 mm.",
+    "Thermaltake sells a screen for the front separately; it isn't shown here."
+   ],
+   "src": [
+    "Thermaltake TR100 manual",
+    "https://file.thermaltake.com/file/qig/TR100_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Matcha Green",
+      "#c3cbb2"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on photos"
+   },
+   "tz": 88,
+   "ft": 24,
+   "rx": 1.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-tr100-hydrangea-blue",
+  "name": "TR100 Hydrangea Blue",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-11A-00SFNN-00",
+  "makerUrl": "https://www.thermaltake.com/tr100-mini-tower-chassis.html",
+  "specs": {
+   "D": 380,
+   "W": 179,
+   "H": 294,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 360,
+     "th": 70,
+     "riser": 1,
+     "def": 1,
+     "y": 47,
+     "z": 80
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 68,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard, on a bracket",
+    "at": "front-up",
+    "x": 204,
+    "y": 58.3,
+    "z": 167
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.6,
+    "y": 43.95
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 44.5,
+     "y": 255,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 89.5,
+     "over": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser: up to 360 mm long and 70 mm thick (347 mm with a drive behind the front).",
+    "SFX or SFX-L power supply, up to 130 mm long.",
+    "CPU cooler up to 68 mm tall.",
+    "The top holds two 120 or 140 mm fans, or a radiator up to 280 mm.",
+    "Thermaltake sells a screen for the front separately; it isn't shown here."
+   ],
+   "src": [
+    "Thermaltake TR100 manual",
+    "https://file.thermaltake.com/file/qig/TR100_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Hydrangea Blue",
+      "#a6c0ea"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on photos"
+   },
+   "tz": 88,
+   "ft": 24,
+   "rx": 1.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-tr100-bubble-pink",
+  "name": "TR100 Bubble Pink",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-11A-00SANN-00",
+  "makerUrl": "https://www.thermaltake.com/tr100-mini-tower-chassis.html",
+  "specs": {
+   "D": 380,
+   "W": 179,
+   "H": 294,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 360,
+     "th": 70,
+     "riser": 1,
+     "def": 1,
+     "y": 47,
+     "z": 80
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 68,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard, on a bracket",
+    "at": "front-up",
+    "x": 204,
+    "y": 58.3,
+    "z": 167
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.6,
+    "y": 43.95
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 44.5,
+     "y": 255,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 89.5,
+     "over": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser: up to 360 mm long and 70 mm thick (347 mm with a drive behind the front).",
+    "SFX or SFX-L power supply, up to 130 mm long.",
+    "CPU cooler up to 68 mm tall.",
+    "The top holds two 120 or 140 mm fans, or a radiator up to 280 mm.",
+    "Thermaltake sells a screen for the front separately; it isn't shown here."
+   ],
+   "src": [
+    "Thermaltake TR100 manual",
+    "https://file.thermaltake.com/file/qig/TR100_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Bubble Pink",
+      "#ee86b7"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on photos"
+   },
+   "tz": 88,
+   "ft": 24,
+   "rx": 1.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-tr100-mint-strawberry",
+  "name": "TR100 Mint Strawberry",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-11A-00SLNN-00",
+  "makerUrl": "https://www.thermaltake.com/tr100-mini-tower-chassis.html",
+  "specs": {
+   "D": 380,
+   "W": 179,
+   "H": 294,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 360,
+     "th": 70,
+     "riser": 1,
+     "def": 1,
+     "y": 47,
+     "z": 80
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 68,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard, on a bracket",
+    "at": "front-up",
+    "x": 204,
+    "y": 58.3,
+    "z": 167
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.6,
+    "y": 43.95
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 44.5,
+     "y": 255,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 89.5,
+     "over": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser: up to 360 mm long and 70 mm thick (347 mm with a drive behind the front).",
+    "SFX or SFX-L power supply, up to 130 mm long.",
+    "CPU cooler up to 68 mm tall.",
+    "The top holds two 120 or 140 mm fans, or a radiator up to 280 mm.",
+    "Thermaltake sells a screen for the front separately; it isn't shown here."
+   ],
+   "src": [
+    "Thermaltake TR100 manual",
+    "https://file.thermaltake.com/file/qig/TR100_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Mint Strawberry",
+      "#7fdcd2"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on photos"
+   },
+   "tz": 88,
+   "ft": 24,
+   "rx": 1.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-tr100-gravel-sand",
+  "name": "TR100 Gravel Sand",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-11A-00SGNN-00",
+  "makerUrl": "https://www.thermaltake.com/tr100-mini-tower-chassis.html",
+  "specs": {
+   "D": 380,
+   "W": 179,
+   "H": 294,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 360,
+     "th": 70,
+     "riser": 1,
+     "def": 1,
+     "y": 47,
+     "z": 80
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 68,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard, on a bracket",
+    "at": "front-up",
+    "x": 204,
+    "y": 58.3,
+    "z": 167
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.6,
+    "y": 43.95
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 44.5,
+     "y": 255,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 89.5,
+     "over": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser: up to 360 mm long and 70 mm thick (347 mm with a drive behind the front).",
+    "SFX or SFX-L power supply, up to 130 mm long.",
+    "CPU cooler up to 68 mm tall.",
+    "The top holds two 120 or 140 mm fans, or a radiator up to 280 mm.",
+    "Thermaltake sells a screen for the front separately; it isn't shown here."
+   ],
+   "src": [
+    "Thermaltake TR100 manual",
+    "https://file.thermaltake.com/file/qig/TR100_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Gravel Sand",
+      "#c39e8b"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on photos"
+   },
+   "tz": 88,
+   "ft": 24,
+   "rx": 1.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-tr100-future-dusk",
+  "name": "TR100 Future Dusk",
+  "brand": "Thermaltake",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "mpn": "CA-11A-00SNNN-00",
+  "makerUrl": "https://www.thermaltake.com/tr100-mini-tower-chassis.html",
+  "specs": {
+   "D": 380,
+   "W": 179,
+   "H": 294,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 360,
+   "gm": [
+    {
+     "kind": "upright",
+     "far": 1,
+     "lie": 1,
+     "len": 360,
+     "th": 70,
+     "riser": 1,
+     "def": 1,
+     "y": 47,
+     "z": 80
+    }
+   ],
+   "noFlat": 1,
+   "inv": 1,
+   "cc": 68,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front, beside the motherboard, on a bracket",
+    "at": "front-up",
+    "x": 204,
+    "y": 58.3,
+    "z": 167
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 3.6,
+    "y": 43.95
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 44.5,
+     "y": 255,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 89.5,
+     "over": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Mini-ITX boards only. The motherboard hangs upside down and faces the right side panel.",
+    "The graphics card stands in its own chamber behind the motherboard, on the included PCIe 4.0 riser: up to 360 mm long and 70 mm thick (347 mm with a drive behind the front).",
+    "SFX or SFX-L power supply, up to 130 mm long.",
+    "CPU cooler up to 68 mm tall.",
+    "The top holds two 120 or 140 mm fans, or a radiator up to 280 mm.",
+    "Thermaltake sells a screen for the front separately; it isn't shown here."
+   ],
+   "src": [
+    "Thermaltake TR100 manual",
+    "https://file.thermaltake.com/file/qig/TR100_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Future Dusk",
+      "#6a60a4"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and straight-on photos"
+   },
+   "tz": 88,
+   "ft": 24,
+   "rx": 1.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-s200-tg-argb",
+  "name": "S200 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X2-00M1WN-00",
+  "makerUrl": "https://www.thermaltake.com/s200-tg-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 380.85,
+   "W": 210,
+   "H": 460,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 330,
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 190,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 105
+   },
+   "lay": "std",
+   "bd": {
+    "x": 3.1,
+    "y": 40.85
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 340.4,
+     "y": 46.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 105,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 35,
+     "y": 3,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 116
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 43,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.5
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 1.6,
+   "tz": 23,
+   "ft": 15,
+   "sh": 348.6,
+   "sx": 300,
+   "inc": "3 × 120 mm ARGB at the front",
+   "notes": [
+    "A graphics card can be up to 300 mm long with a radiator at the front.",
+    "Two plates behind the motherboard hold 2.5\" drives; the cage under the cover holds two 3.5\" ones."
+   ],
+   "src": [
+    "Thermaltake S200 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/S200_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#33353a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-s200-tg-argb-snow",
+  "name": "S200 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X2-00M6WN-00",
+  "makerUrl": "https://www.thermaltake.com/s200-tg-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 380.85,
+   "W": 210,
+   "H": 460,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 330,
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 190,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 105
+   },
+   "lay": "std",
+   "bd": {
+    "x": 3.1,
+    "y": 40.85
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 340.4,
+     "y": 46.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 105,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 35,
+     "y": 3,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 116
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 43,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.5
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 1.6,
+   "tz": 23,
+   "ft": 15,
+   "sh": 348.6,
+   "sx": 300,
+   "inc": "3 × 120 mm ARGB at the front",
+   "notes": [
+    "A graphics card can be up to 300 mm long with a radiator at the front.",
+    "Two plates behind the motherboard hold 2.5\" drives; the cage under the cover holds two 3.5\" ones."
+   ],
+   "src": [
+    "Thermaltake S200 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/S200_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-xl-tg-argb",
+  "name": "View 380 XL TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11E-00M1WN-00",
+  "makerUrl": "https://www.thermaltake.com/view-380-xl-tg-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 456.5,
+   "W": 288,
+   "H": 471,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 107.3
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.5,
+    "y": 84.6
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 322.8,
+     "y": 44,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 382.8,
+      "z": 54,
+      "a": 25
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 23,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 195
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 77.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 215.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 56,
+     "y": 418.2,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 188
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm ARGB (side, reverse blades) and 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake View 380 XL manual",
+    "https://file.thermaltake.com/file/qig/View_380_XL_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2a2b2e"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   },
+   "ft": 26,
+   "tz": 101.7,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-xl-tg-argb-snow",
+  "name": "View 380 XL TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11E-00M6WN-00",
+  "makerUrl": "https://www.thermaltake.com/view-380-xl-tg-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 456.5,
+   "W": 288,
+   "H": 471,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 107.3
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.5,
+    "y": 84.6
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 322.8,
+     "y": 44,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 382.8,
+      "z": 54,
+      "a": 25
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 23,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 195
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 77.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 215.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 56,
+     "y": 418.2,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 188
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm ARGB (side, reverse blades) and 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake View 380 XL manual",
+    "https://file.thermaltake.com/file/qig/View_380_XL_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   },
+   "ft": 26,
+   "tz": 101.7,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-xl-tg-argb-gravel-sand",
+  "name": "View 380 XL TG ARGB Gravel Sand",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11E-00MGWN-00",
+  "makerUrl": "https://www.thermaltake.com/view-380-xl-tg-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 456.5,
+   "W": 288,
+   "H": 471,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 107.3
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.5,
+    "y": 84.6
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 322.8,
+     "y": 44,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 382.8,
+      "z": 54,
+      "a": 25
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 23,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 195
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 77.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 215.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 56,
+     "y": 418.2,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 188
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm ARGB (side, reverse blades) and 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake View 380 XL manual",
+    "https://file.thermaltake.com/file/qig/View_380_XL_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Gravel Sand",
+      "#c39e8b"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   },
+   "ft": 26,
+   "tz": 101.7,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-xl-tg-argb-future-dusk",
+  "name": "View 380 XL TG ARGB Future Dusk",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11E-00MNWN-00",
+  "makerUrl": "https://www.thermaltake.com/view-380-xl-tg-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 456.5,
+   "W": 288,
+   "H": 471,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 107.3
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.5,
+    "y": 84.6
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 322.8,
+     "y": 44,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 382.8,
+      "z": 54,
+      "a": 25
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 23,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 195
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 77.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 215.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 56,
+     "y": 418.2,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 188
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm ARGB (side, reverse blades) and 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake View 380 XL manual",
+    "https://file.thermaltake.com/file/qig/View_380_XL_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Future Dusk",
+      "#4d4a63"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   },
+   "ft": 26,
+   "tz": 101.7,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-xl-ws",
+  "name": "View 380 XL WS ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11E-00M1WN-WS",
+  "makerUrl": "https://www.thermaltake.com/view-380-xl-ws-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 456.5,
+   "W": 288,
+   "H": 471,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 107.3
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.5,
+    "y": 84.6
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 322.8,
+     "y": 44,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 382.8,
+      "z": 54,
+      "a": 25
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 23,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 195
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 77.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 215.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 56,
+     "y": 418.2,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 188
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm ARGB (side, reverse blades) and 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake View 380 XL manual",
+    "https://file.thermaltake.com/file/qig/View_380_XL_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2a2b2e",
+      "#5e3a2a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   },
+   "ft": 26,
+   "tz": 101.7,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-xl-ws-snow",
+  "name": "View 380 XL WS ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11E-00M6WN-WS",
+  "makerUrl": "https://www.thermaltake.com/view-380-xl-ws-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 456.5,
+   "W": 288,
+   "H": 471,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 107.3
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.5,
+    "y": 84.6
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 322.8,
+     "y": 44,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 382.8,
+      "z": 54,
+      "a": 25
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 23,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 195
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 77.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 215.5
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 56,
+     "y": 418.2,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 188
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm ARGB (side, reverse blades) and 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake View 380 XL manual",
+    "https://file.thermaltake.com/file/qig/View_380_XL_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee",
+      "#b4704a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   },
+   "ft": 26,
+   "tz": 101.7,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-ws-argb",
+  "name": "View 380 WS ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z2-00M1WN-WS",
+  "makerUrl": "https://www.thermaltake.com/view-380-ws-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 447,
+   "W": 285,
+   "H": 411,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 90
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.1,
+    "y": 69.6
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 294.7,
+     "y": 20,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 20,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 200
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 213
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 48,
+     "y": 368,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 195
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × ARGB Lite 120 mm (side, reverse blades) and 1 × ARGB Lite 120 mm (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake manual and Funky Kit review",
+    "https://file.thermaltake.com/file/qig/View_380_WS_ARGB_Manual.PDF"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24",
+      "#6a3f2c"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker manual and review photos"
+   },
+   "ft": 16,
+   "tz": 104,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-tr300-tg",
+  "name": "TR300 TG Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11M-00M1WN-00",
+  "makerUrl": "https://www.thermaltake.com/tr300-tg-mid-tower-chassis.html",
+  "specs": {
+   "D": 467,
+   "W": 205,
+   "H": 419,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "front, standing behind the front panel (four heights)",
+    "at": "front-up",
+    "dn": 1,
+    "y": 53,
+    "x1": 432
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19.1,
+    "y": 76.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front (bottom)",
+     "ax": "v",
+     "x": 409.3,
+     "y": 250.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 105
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 50,
+     "y": 20,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 102.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 15,
+     "y": 89,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 36,
+     "y": 356.6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 102.5
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "rx": 13.5,
+   "tz": 17,
+   "ft": 25,
+   "inc": "1 × 120 mm at the rear",
+   "notes": [
+    "Over 325 mm of graphics card, the power supply can be up to 160 mm long.",
+    "The drive cage on the floor (two 3.5\" drives) comes out to make room for fans there and at the front; the preview leaves it out.",
+    "Thermaltake sells a 6\" screen that takes the place of the plate at the top of the front."
+   ],
+   "src": [
+    "Thermaltake TR300 TG manual",
+    "https://file.thermaltake.com/file/qig/TR300TG_Manual.PDF"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2a2b2e"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-tr300-tg-snow",
+  "name": "TR300 TG Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11M-00M6WN-00",
+  "makerUrl": "https://www.thermaltake.com/tr300-tg-mid-tower-chassis.html",
+  "specs": {
+   "D": 467,
+   "W": 205,
+   "H": 419,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "front, standing behind the front panel (four heights)",
+    "at": "front-up",
+    "dn": 1,
+    "y": 53,
+    "x1": 432
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19.1,
+    "y": 76.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front (bottom)",
+     "ax": "v",
+     "x": 409.3,
+     "y": 250.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 105
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 50,
+     "y": 20,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 102.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 15,
+     "y": 89,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 36,
+     "y": 356.6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 102.5
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "rx": 13.5,
+   "tz": 17,
+   "ft": 25,
+   "inc": "1 × 120 mm at the rear",
+   "notes": [
+    "Over 325 mm of graphics card, the power supply can be up to 160 mm long.",
+    "The drive cage on the floor (two 3.5\" drives) comes out to make room for fans there and at the front; the preview leaves it out.",
+    "Thermaltake sells a 6\" screen that takes the place of the plate at the top of the front."
+   ],
+   "src": [
+    "Thermaltake TR300 TG manual",
+    "https://file.thermaltake.com/file/qig/TR300TG_Manual.PDF"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-tr300-ws",
+  "name": "TR300 WS Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11M-00M1WN-WS",
+  "makerUrl": "https://www.thermaltake.com/tr300-ws-mid-tower-chassis.html",
+  "specs": {
+   "D": 467,
+   "W": 205,
+   "H": 419,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "front, standing behind the front panel (four heights)",
+    "at": "front-up",
+    "dn": 1,
+    "y": 53,
+    "x1": 432
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19.1,
+    "y": 76.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front (bottom)",
+     "ax": "v",
+     "x": 409.3,
+     "y": 250.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 105
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 50,
+     "y": 20,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 102.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 15,
+     "y": 89,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 36,
+     "y": 356.6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 102.5
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "rx": 13.5,
+   "tz": 17,
+   "ft": 25,
+   "inc": "1 × 120 mm at the rear",
+   "notes": [
+    "Over 325 mm of graphics card, the power supply can be up to 160 mm long.",
+    "The drive cage on the floor (two 3.5\" drives) comes out to make room for fans there and at the front; the preview leaves it out.",
+    "Thermaltake sells a 6\" screen that takes the place of the plate at the top of the front."
+   ],
+   "src": [
+    "Thermaltake TR300 TG manual",
+    "https://file.thermaltake.com/file/qig/TR300TG_Manual.PDF"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2a2b2e",
+      "#8a4e2e"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-tr300-ws-snow",
+  "name": "TR300 WS Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11M-00M6WN-WS",
+  "makerUrl": "https://www.thermaltake.com/tr300-ws-mid-tower-chassis.html",
+  "specs": {
+   "D": 467,
+   "W": 205,
+   "H": 419,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "front, standing behind the front panel (four heights)",
+    "at": "front-up",
+    "dn": 1,
+    "y": 53,
+    "x1": 432
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19.1,
+    "y": 76.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front (bottom)",
+     "ax": "v",
+     "x": 409.3,
+     "y": 250.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 105
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 50,
+     "y": 20,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 102.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 15,
+     "y": 89,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 133
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 36,
+     "y": 356.6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 102.5
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "rx": 13.5,
+   "tz": 17,
+   "ft": 25,
+   "inc": "1 × 120 mm at the rear",
+   "notes": [
+    "Over 325 mm of graphics card, the power supply can be up to 160 mm long.",
+    "The drive cage on the floor (two 3.5\" drives) comes out to make room for fans there and at the front; the preview leaves it out.",
+    "Thermaltake sells a 6\" screen that takes the place of the plate at the top of the front."
+   ],
+   "src": [
+    "Thermaltake TR300 TG manual",
+    "https://file.thermaltake.com/file/qig/TR300TG_Manual.PDF"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee",
+      "#b5714a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
  }
 ]

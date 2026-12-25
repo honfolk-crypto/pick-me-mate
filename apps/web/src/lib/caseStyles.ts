@@ -23,7 +23,7 @@ import { NCORE_100_AIR, NCORE_100_MAX } from './caseNcore100';
 import { TOWER_100 } from './caseTower100';
 import { TOWER_200 } from './caseTower200';
 import { TOWER_250, TOWER_300, TOWER_600 } from './caseTower';
-import { VIEW_380 } from './caseView380';
+import { VIEW_380, VIEW_380_WS } from './caseView380';
 import { VIEW_390_AIR, VIEW_390_TG } from './caseView390';
 import { VISION_M, VISION_M_DIGITAL } from './caseVisionM';
 import { INF } from './caseLancool217Inf';
@@ -53,6 +53,10 @@ import { TK_5 } from './caseTk5';
 import { TK_0 } from './caseTk0';
 import { CERES_300, CERES_500 } from './caseCeres';
 import { CORE_P3 } from './caseCoreP3';
+import { TR100 } from './caseTr100';
+import { TR300, TR300_WS } from './caseTr300';
+import { S200 } from './caseS200';
+import { VIEW_380_XL, VIEW_380_XL_WS } from './caseView380Xl';
 import { PANO_100R, PANO_110R, PANO_130R, PANO_M100R, PANO_M110R } from './casePano';
 import { P20C, P20CE } from './caseP20c';
 import { PRIME_AP202 } from './caseAp202';
@@ -2734,6 +2738,12 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'ceres-300': CERES_300,
   'ceres-500': CERES_500,
   'core-p3': CORE_P3,
+  tr100: TR100,
+  s200: S200,
+  tr300: TR300,
+  'tr300-ws': TR300_WS,
+  'view-380-xl': VIEW_380_XL,
+  'view-380-xl-ws': VIEW_380_XL_WS,
   p20c: P20C,
   p20ce: P20CE,
   ap202: PRIME_AP202,
@@ -2910,6 +2920,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   // Measured on the scale drawings in Thermaltake's manual. The steel back stands 18 mm in from the end of the published
   // depth, which counts the cover over the slots' screws.
   'view-380': VIEW_380,
+  'view-380-ws': VIEW_380_WS,
   mood: MOOD,
   'tower-300': TOWER_300,
   'tower-600': TOWER_600,
