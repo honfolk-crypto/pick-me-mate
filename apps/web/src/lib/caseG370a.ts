@@ -192,7 +192,7 @@ export const G370A: CaseStyle = {
     for (const v of [65.5, 169]) line(k, 'back', box([93, v - 2.6, 102, v + 22.4]), 0, 0.8);
     for (let i = 0; i < 7; i++) line(k, 'back', [[35, 228.6 + i * 20.32], [142, 228.6 + i * 20.32]], 0, 0.8, false);
     k.text('back', 'PHANTEKS', 116, 200.6, 5.6, 0.2, { color: k.shade(o.white ? -0.1 : 0.1), weight: 700, spacing: 0.16 });
-    // The cover over the cards' screws stands 18 mm out, one of its edges cut away.
-    k.loft('back', [[144, 205], [174.6, 205], [174.6, 356], [144, 356]], [[147, 210.6], [163, 210.6], [163, 355], [147, 355]], 0, 18, m.trim);
+    // The cover over the cards' screws makes the case 465 mm deep, one of its edges cut away.
+    k.loft('back', [[144, 205], [174.6, 205], [174.6, 356], [144, 356]], [[147, 210.6], [163, 210.6], [163, 355], [147, 355]], 0, 16.4, m.trim);
     },
 };
