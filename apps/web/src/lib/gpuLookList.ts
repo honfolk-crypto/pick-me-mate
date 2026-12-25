@@ -25,6 +25,7 @@ export type GpuLookId =
   | 'sapphire-pulse-7'
   | 'sapphire-pure'
   | 'sapphire-nitro'
+  | 'sapphire-nitro-96'
   | 'sapphire-nitro-7'
   | 'sapphire-nitro-79'
   | 'gb-windforce'
@@ -204,6 +205,14 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     lights: [{ k: 'edge', x0: 0.035, x1: 0.965, v: 0.3, tall: 0.17 }],
     open: false,
     plug: { at: 0.85, hidden: 1 },
+  },
+  // Nitro+ RX 9060 XT: the same, with its own backplate and one 8-pin plug showing under an arch in the grille.
+  'sapphire-nitro-96': {
+    ring: true,
+    hub: '#9ea3ab',
+    lights: [{ k: 'edge', x0: 0.035, x1: 0.965, v: 0.3, tall: 0.17 }],
+    open: false,
+    plug: { at: 0.468 },
   },
   // Nitro+ RX 7700 XT / 7800 XT: dark grey metal, one long light along the top edge.
   'sapphire-nitro-7': {
@@ -396,6 +405,7 @@ const RULES: [RegExp, GpuLookId][] = [
   [/^Sapphire .*Pure/i, 'sapphire-pure'],
   [/^Sapphire .*Nitro.*RX 79/i, 'sapphire-nitro-79'],
   [/^Sapphire .*Nitro.*RX 7/i, 'sapphire-nitro-7'],
+  [/^Sapphire .*Nitro.*RX 9060/i, 'sapphire-nitro-96'],
   [/^Sapphire .*Nitro/i, 'sapphire-nitro'],
   [/^Gigabyte .*AORUS.*Elite/i, 'aorus-elite'],
   [/^Gigabyte .*AORUS/i, 'aorus'],
@@ -434,6 +444,7 @@ export function gpuLookFor(g: CardRef | null | undefined): GpuLookId | null {
 export function powerPlugs(g: Part<GpuSpecs>, look: GpuLookId | null): PowerPlugs {
   const chip = g.specs.chip ?? g.name;
   const w = g.specs.tdp;
+  if (look === 'sapphire-nitro-96') return '1x8';
   if (look === 'fe' || look === 'sapphire-nitro' || look === 'asrock-taichi') return '16pin';
   if (/GeForce/i.test(chip)) return w >= 240 ? '16pin' : '1x8';
   if (/Arc/i.test(chip)) return '1x8';

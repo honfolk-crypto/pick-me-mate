@@ -258,6 +258,25 @@ function sapphire9(k: Kit, line: Paint, w: number, low: Paint, seam: Paint) {
   for (const [x, y] of [[950, 110], [946, 480], [526, 486], [1066, 500], [1380, 540], [474, 544]] as const) k.pen(at([x - 14, y + 14], [x - 2, y], [x - 16, y - 14]), 1, seam.col);
   k.screw(...flat(at([1455, 560])));
 }
+
+/** Nitro+ RX 9000. */
+const NITRO_9: Shroud = {
+  body: { col: '#8a867b', fin: 'mesh' },
+  corners: [{ cut: 1.5 }, { cut: 1.5 }, { cut: 1.5 }, { cut: 1.5 }],
+  lip: { col: '#26272a', fin: 'gloss' },
+  face(k) {
+    // Perforated plate with a solid rail along the top, solid ends and a darker bar beside each gap.
+    const S: Paint = { col: '#6f716e', fin: 'coated' };
+    const t = k.yt - (k.yt - k.yb) * 0.07;
+    const box = (x0: number, x1: number, y0: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+    k.panel(box(1, k.len - 1, t, k.yt - 0.8), S);
+    k.line([[2, t - 0.6], [k.len - 2, t - 0.6]], 0.8, { col: '#4c4a42' });
+    k.panel(box(1, k.len * 0.045, k.yb + 1, t - 1.5), S, { down: 0.6 });
+    k.panel(box(k.len * 0.965, k.len - 1, k.yb + 1, t - 1.5), S, { down: 0.6 });
+    for (const x of [0.273, 0.729]) k.panel(box(k.len * x - 3.2, k.len * x + 3.2, k.yb + 1, t - 1.5), { col: '#626461', fin: 'coated' }, { down: 0.6 });
+  },
+};
+
 export const SHROUDS: Record<GpuLookId, Shroud> = {
   // Founders Edition is built apart (no plate over the fins): see gpuStyles.
   fe: { body: { col: '#5a534c', fin: 'metal' }, corners: rounded(13), face: () => {} },
@@ -607,22 +626,8 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     face: (k) => sapphire9(k, { col: '#1f2022' }, 0.6, { col: '#070708' }, { col: '#19191b' }),
   },
 
-  'sapphire-nitro': {
-    body: { col: '#87867f', fin: 'mesh' },
-    corners: [{ cut: 1.5 }, { cut: 1.5 }, { cut: 1.5 }, { cut: 1.5 }],
-    lip: { col: '#26272a', fin: 'gloss' },
-    face(k) {
-      // Perforated plate with a solid rail along the top, solid ends and a darker bar beside each gap.
-      const S: Paint = { col: '#77797b', fin: 'coated' };
-      const t = k.yt - (k.yt - k.yb) * 0.07;
-      const box = (x0: number, x1: number, y0: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
-      k.panel(box(1, k.len - 1, t, k.yt - 0.8), S);
-      k.line([[2, t - 0.6], [k.len - 2, t - 0.6]], 0.8, { col: '#4c4a42' });
-      k.panel(box(1, k.len * 0.045, k.yb + 1, t - 1.5), S, { down: 0.6 });
-      k.panel(box(k.len * 0.965, k.len - 1, k.yb + 1, t - 1.5), S, { down: 0.6 });
-      for (const x of [0.273, 0.729]) k.panel(box(k.len * x - 3.2, k.len * x + 3.2, k.yb + 1, t - 1.5), { col: '#66686a', fin: 'coated' }, { down: 0.6 });
-    },
-  },
+  'sapphire-nitro': NITRO_9,
+  'sapphire-nitro-96': NITRO_9,
 
   'sapphire-nitro-7': {
     body: { col: '#474548' },

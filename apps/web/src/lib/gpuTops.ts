@@ -20,6 +20,8 @@ export interface GpuTop {
   railDark?: 1;
   /** A lattice of triangles over the whole edge (Nitro+ RX 9000). */
   lattice?: 1;
+  /** An arch in that lattice over the power plug: [from, to, share of the thickness it reaches in from the backplate]. */
+  arch?: [from: number, to: number, deep: number];
   /** The backplate side reaching over the edge along its whole length, written like `low` but measured from the backplate. */
   under?: [x: number, cover: number][];
   /** One long light with round ends in a black surround, under clear plastic: [from, to, nearest and furthest edge as shares of the thickness from the fan side]. */
@@ -50,6 +52,15 @@ const VENTUS = '#b9bbbe';
 const STEPS: GpuTop = { low: [[0, 1], [0.012, 1], [0.03, 0.5], [0.3, 0.5], [0.325, 0.62], [0.42, 0.62], [0.44, 0.5], [0.7, 0.5], [0.73, 0.72], [0.96, 0.72], [0.98, 1], [1, 1]] };
 /** Closed at the bracket and the far end, the light above a long open side. */
 const NITRO_7: GpuTop = { low: [[0, 1], [0.022, 1], [0.03, 0.46], [0.95, 0.46], [0.958, 1], [1, 1]], bar: [0.035, 0.945, 0.12, 0.36], rail: [[0.06, 0.96, 0.09]] };
+
+/** A grille with the fox's face at the far end and RADEON at the bracket end. */
+const NITRO_9: GpuTop = {
+  low: [[0, 1], [0.012, 1], [0.016, 0.3], [0.984, 0.3], [0.988, 1], [1, 1]],
+  lattice: 1,
+  pieces: [
+    { col: '#8f8b80', fin: 'coated', up: 1.1, p: [[0.862, 0.56], [0.872, 0.46], [0.908, 0.34], [0.944, 0.46], [0.954, 0.56], [0.942, 0.74], [0.874, 0.74]] },
+  ],
+};
 
 export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   // Closed pods at both ends, each with a long opening, and a raised plate between them for the name.
@@ -124,7 +135,8 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
       ...Array.from({ length: 8 }, (_, i): Paint & { p: [number, number][]; up: number } => ({ col: '#050506', up: 0.1, p: [[0.55 + i * 0.044, 0.04], [0.572 + i * 0.044, 0.04], [0.566 + i * 0.044, 0.12], [0.55 + i * 0.044, 0.12]] })),
     ],
   },
-  'sapphire-nitro': { low: [[0, 1], [0.012, 1], [0.016, 0.3], [0.984, 0.3], [0.988, 1], [1, 1]], lattice: 1 },
+  'sapphire-nitro': NITRO_9,
+  'sapphire-nitro-96': { ...NITRO_9, arch: [0.35, 0.59, 0.5] },
   'sapphire-nitro-7': NITRO_7,
   'sapphire-nitro-79': NITRO_7,
   'sapphire-pulse': {

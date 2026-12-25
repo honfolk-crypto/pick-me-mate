@@ -750,25 +750,32 @@ export const BACKS: Record<GpuLookId, Back> = {
     },
   },
 
+  'sapphire-nitro-96': {
+    col: '#777876',
+    box: [0, 0, 1330, 495],
+    draw(b) {
+      const q = (...p: Pt[]) => p.map(([x, y]): Pt => [1335 - x, 1097 - y]);
+      const K = '#232322';
+      // Small dimples all over, and a fine etched star.
+      for (let i = 0; i < 26; i++) for (let j = 0; j < 17; j++) b.poly('#6b6c6a', ...disc(30 + i * 27, 24 + j * 27, 3, 6));
+      for (let i = 0; i < 8; i++) b.line('#6a6b69', 1.6, ...q([600 + i * 12, 900 - i * 8], [770 + i * 6, 730 + i * 16], [940 - i * 14, 960 - i * 10]));
+      amd(b, 1335 - 1168, 1097 - 952, 246, K);
+      b.window(...q([140, 672], [382, 672], [570, 855], [570, 1010], [552, 1028], [322, 1028], [126, 836], [126, 686]));
+      b.window(...q([418, 672], [510, 672], [570, 730], [570, 812]));
+      b.window(...q([126, 884], [150, 884], [272, 1006], [272, 1028], [180, 1028], [126, 980]));
+      b.line('#8d8e8c', 3, ...q([150, 658], [520, 658], [582, 718], [582, 1024], [562, 1044], [178, 1044], [112, 980], [112, 690], [150, 658]));
+      b.screws(q([845, 865], [1045, 865], [1047, 1064], [848, 1064]), K);
+      b.screws(q([957, 690], [1273, 710], [603, 788], [935, 1077], [862, 644], [604, 1076], [1240, 1072]));
+    },
+  },
   'sapphire-nitro': {
-    col: '#84878b',
+    col: '#6d706b',
     box: [682, 604, 1250, 825],
     closed: 1,
     draw(b) {
-      if (b.len < 310) {
-        // RX 9060 XT.
-        b.from(40, 32, 620, 262);
-        amd(b, 116, 90, 108, '#36383c');
-        b.screws(four(170, 45, 258, 134));
-        for (let i = 0; i < 9; i++) b.line('#75787c', 0.7, [250 + i * 8, 60 + i * 9], [300, 110 + i * 9], [350 - i * 8, 60 + i * 9]);
-        b.window([396, 64], [490, 64], [570, 142], [570, 206], [557, 220], [462, 220], [382, 143], [382, 78]);
-        b.window([506, 64], [560, 64], [570, 74], [570, 127]);
-        b.window([382, 158], [445, 220], [394, 220], [382, 208]);
-        return;
-      }
       // The cover that clips over the plate and hides the power plug: rows of holes and five wide vents.
       b.from(0, 0, 1000, 384);
-      amd(b, 168, 178, 170, '#36383c');
+      amd(b, 168, 178, 170, '#2c2d2b');
       for (let i = 0; i < 22; i++)
         for (let j = 0; j < 14; j++) {
           if (i > 0 && i < 10 && j > 3 && j < 10) continue;
@@ -780,7 +787,7 @@ export const BACKS: Record<GpuLookId, Back> = {
         b.window([706, y], [882, y], [889, y + 7], [889, y + 29], [882, y + 36], [706, y + 36], [699, y + 29], [699, y + 7]);
       }
       // Pressed edges, and the strip that holds the cover, with its two screws.
-      for (const [y, d] of [[12, 1], [372, -1]] as const) b.raise('#8b8e91', 'plastic', [674, y], [886, y], [886, y + d * 14], [878, y + d * 22], [684, y + d * 22], [674, y + d * 12]);
+      for (const [y, d] of [[12, 1], [372, -1]] as const) b.raise('#767973', 'plastic', [674, y], [886, y], [886, y + d * 14], [878, y + d * 22], [684, y + d * 22], [674, y + d * 12]);
       b.line('#3a3c3f', 2.2, [918, 4], [918, 96], [906, 116], [906, 268], [918, 288], [918, 380]);
       b.screws([[948, 60], [948, 324]]);
     },
@@ -1227,7 +1234,8 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'sapphire-pulse': [{ s: 'SAPPHIRE', x: 0.46, w: 0.155, v: 0.26, tall: 0.2, style: B7, stretch: 1.4, ink: '#d8411f' }, fam(0.875, 0.14, { v: 0.17, ink: '#e0523c', style: '800', stretch: 1.2 })],
   'sapphire-pulse-7': [{ s: 'SAPPHIRE', x: 0.3, w: 0.2, style: B7, stretch: 1.3, ink: '#b6b9be' }, fam(0.86, 0.2, { ink: '#d3262f', style: '800', stretch: 1.2 })],
   'sapphire-pure': [{ s: 'SAPPHIRE', x: 0.45, w: 0.12, v: 0.27, tall: 0.18, style: B7, stretch: 1.4, ink: '#3a3c42' }, fam(0.875, 0.14, { v: 0.17, ink: '#a3a6ac', style: '800', stretch: 1.2 })],
-  'sapphire-nitro': [{ s: 'RADEON', x: 0.1, w: 0.12, v: 0.72, style: '800', stretch: 1.2, ink: '#c9c5bd', plate: 1.2 }],
+  'sapphire-nitro': [{ s: 'RADEON', x: 0.135, w: 0.12, v: 0.5, style: '800', stretch: 1.2, ink: '#262521', plate: 1.2 }, { d: fox, x: 0.908, w: 0.075, v: 0.56, tall: 0.34, ink: '#262521' }],
+  'sapphire-nitro-96': [{ s: 'RADEON', x: 0.13, w: 0.12, v: 0.52, style: '800', stretch: 1.2, ink: '#262521', plate: 1.2 }, { d: fox, x: 0.908, w: 0.075, v: 0.56, tall: 0.34, ink: '#262521' }],
   'sapphire-nitro-7': NITRO_BAR,
   'sapphire-nitro-79': NITRO_BAR,
   'gb-low': [{ s: 'GIGABYTE', x: 0.24, w: 0.26, v: 0.2, tall: 0.2, style: '800', ink: '#b9bcc1' }, fam(0.69, 0.38, { v: 0.2, tall: 0.2, ink: '#b9bcc1' })],

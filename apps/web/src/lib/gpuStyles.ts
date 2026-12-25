@@ -132,23 +132,47 @@ const rod = (r: number, l: number, seg = 14) => new THREE.CylinderGeometry(r, r,
 const upright = (p: Pt[], y0: number, y1: number, slots?: Pt[][], bevel = 0.4) => solid({ outer: p, holes: [] }, 0, y1 - y0, { slots, bevel }).rotateX(Math.PI / 2).translate(0, y1, 0);
 /** A solid drawn in (y, z) running along the card from x0 to x1. */
 const alongX = (p: Pt[], x0: number, x1: number) => solid({ outer: p, holes: [] }, 0, x1 - x0, { bevel: 0.2 }).applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0))).translate(x0, 0, 0);
-/** A framed grille of slanted and level bars, facing up at height y. */
-function lattice(x0: number, x1: number, z0: number, z1: number, y: number): THREE.BufferGeometry[] {
+/** A framed grille of slanted and level bars, facing up at height y. `arch` leaves room for the power plug: from, to and how far in. */
+function lattice(x0: number, x1: number, z0: number, z1: number, y: number, arch?: [from: number, to: number, deep: number]): THREE.BufferGeometry[] {
   const rows = 4;
   const a = (z1 - z0) / rows;
   const n = Math.round((x1 - x0) / (a * 1.15));
   const p = (x1 - x0) / n;
   const bar = (ax: number, az: number, bx: number, bz: number, w: number) =>
-    new THREE.BoxGeometry(Math.hypot(bx - ax, bz - az), 0.9, w).rotateY(-Math.atan2(bz - az, bx - ax)).translate((ax + bx) / 2, y - 0.45, (az + bz) / 2);
+    new THREE.BoxGeometry(Math.hypot(bx - ax, bz - az), 0.9, Math.max(w, 0.1)).rotateY(-Math.atan2(bz - az, bx - ax)).translate((ax + bx) / 2, y - 0.45, (az + bz) / 2);
   const out: THREE.BufferGeometry[] = [];
-  for (let j = 0; j <= rows; j++) out.push(bar(x0 - 1, z0 + j * a, x1 + 1, z0 + j * a, j % rows ? 1.1 : 2.4));
-  for (const x of [x0, x1]) out.push(bar(x, z0 - 1.2, x, z1 + 1.2, 2.4));
+  // How far along a level line the arch's slanted sides stand at depth z.
+  const side = (z: number): Pt | null => {
+    if (!arch || z >= z0 + arch[2]) return null;
+    const lean = (1 - (z - z0) / arch[2]) * arch[2] * 0.8;
+    return [arch[0] + arch[2] * 0.8 - lean, arch[1] - arch[2] * 0.8 + lean];
+  };
+  for (let j = 0; j <= rows; j++) {
+    const z = z0 + j * a;
+    const w = j % rows ? 1.1 : 5;
+    const gap = side(z);
+    if (gap) out.push(bar(x0 - 1, z, gap[0], z, w), bar(gap[1], z, x1 + 1, z, w));
+    else out.push(bar(x0 - 1, z, x1 + 1, z, w));
+  }
+  for (const x of [x0, x1]) out.push(bar(x, z0 - 2.5, x, z1 + 2.5, 5));
+  if (arch) {
+    const [[l0, r0], [l1, r1], top] = [[arch[0], arch[1]], [arch[0] + arch[2] * 0.8, arch[1] - arch[2] * 0.8], z0 + arch[2]];
+    out.push(bar(l0, z0 - 0.8, l1, top, 4), bar(l1 - 1.5, top, r1 + 1.5, top, 4), bar(r1, top, r0, z0 - 0.8, 4));
+  }
   // Zigzags, mirrored from row to row.
   for (let j = 0; j < rows; j++) {
     const [foot, tip] = j % 2 ? [z0 + (j + 1) * a, z0 + j * a] : [z0 + j * a, z0 + (j + 1) * a];
     for (let i = 0; i < n; i++) {
       const [l, m, r] = [x0 + i * p, x0 + (i + 0.5) * p, x0 + (i + 1) * p];
-      out.push(bar(l, foot, m, tip, 1.2), bar(m, tip, r, foot, 1.2));
+      for (const [ax, az, bx, bz] of [[l, foot, m, tip], [m, tip, r, foot]] as const) {
+        // Bars that would cross the arch are left out.
+        const cut = [0.15, 0.5, 0.85].some((t) => {
+          const gap = side(az + (bz - az) * t);
+          const x = ax + (bx - ax) * t;
+          return gap && x > gap[0] && x < gap[1];
+        });
+        if (!cut) out.push(bar(ax, az, bx, bz, 1.4));
+      }
     }
   }
   return out;
@@ -422,9 +446,11 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       for (let i = 0; i < n; i++) pile.add(body, upright([[x0 + i * w, z0], [x0 + (i + 1) * w - 1, z0], [x0 + (i + 1) * w - 1, z1 - 2], [x0 + (i + 1) * w + 1, z1], [x0 + i * w + 2, z1], [x0 + i * w, z1 - 2]], h - 0.4, h + 0.9, undefined, 0.4));
     }
     if (T?.lattice) {
-      const [x0, x1, z0, z1] = [2.5, len - 2.5, BACK + 1, zBody - 1.5];
+      const [x0, x1, z0, z1] = [2.6, len - 2.6, 2.6, zBody - 1.5];
+      const arch = T.arch && ([T.arch[0] * len, T.arch[1] * len, (z1 - z0) * T.arch[2]] as [number, number, number]);
       pile.add(dark, upright(quad(x0, x1, zHigh - 1, z1), h - 0.4, h + 0.05));
-      pile.add(skin, ...lattice(x0, x1, z0, z1, h + 0.75));
+      pile.add(skin, ...lattice(x0, x1, z0, z1, h + 0.75, arch));
+      for (const f of [0.13, 0.5, 0.87]) for (const z of [z0, z1]) if (!arch || z > z0 || f * len < arch[0] || f * len > arch[1]) pile.add(steel, ...screw(1.7).map((g) => g.translate(f * len, h + 0.75, z)));
     }
     // Vent slots in the far end.
     if (h > 90 && !c.fe) for (let i = 0; i < 6; i++) pile.add(dark, cube(len - 0.3, len + 0.15, fy - 32 + i * 11, fy - 24.5 + i * 11, BACK + 4, Math.max(BACK + 7, sinkTop - 2)));

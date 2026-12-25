@@ -44,6 +44,7 @@ export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   'sapphire-pulse': { ...BROAD, hub: 0.32, counter: 1 },
   'sapphire-pulse-7': { ...NARROW, n: 9, hub: 0.33, counter: 1 },
   'sapphire-pure': { ...BROAD, hub: 0.32, counter: 1 },
+  'sapphire-nitro-96': { ...BROAD, hub: 0.32, counter: 1 },
   'sapphire-nitro': { ...BROAD, hub: 0.32, counter: 1 },
   'sapphire-nitro-7': NITRO,
   'sapphire-nitro-79': NITRO,
