@@ -12,7 +12,7 @@ import * as THREE from 'three';
 import { shaded, shadeGrid } from './occlude3d';
 import type { PcModel } from './scene3d';
 
-type Batchable = Pick<PcModel, 'group' | 'rotors' | 'rainbow' | 'arrows' | 'dispose'>;
+type Batchable = Pick<PcModel, 'group' | 'rotors' | 'rainbow' | 'dispose'>;
 type Mat = THREE.MeshStandardMaterial;
 
 /** Settings that make no difference to the look, or that the joined mesh carries another way. */
@@ -147,7 +147,7 @@ function join(pieces: Piece[], { uv, colour, finish }: { uv: boolean; colour: bo
 
 /**
  * Join a finished model's pieces, in place. Turning rotors stay apart (each is joined within itself), and so do guides
- * such as the airflow arrows. The model's own `dispose` also frees what is made here.
+ * such as the moving air. The model's own `dispose` also frees what is made here.
  */
 export function batchModel<T extends Batchable>(model: T): T {
   const { group } = model;

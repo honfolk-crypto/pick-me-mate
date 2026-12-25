@@ -1223,7 +1223,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // Kept a little wider than the frame: the turned blades' boxes, as the fit tests measure the fan, reach about
     // 3.5 mm past it each way.
     const e = size / 2 + 4;
-    const f = ft / 2;
+    // Screw rims, pads and light strips stand up to 0.6 mm proud of the frame.
+    const f = ft / 2 + 0.6;
     if (z.ax === 'v') return [cx - f, cx + f, cy - e, cy + e, cz - e, cz + e];
     if (z.ax === 'h') return [cx - e, cx + e, cy - f, cy + f, cz - e, cz + e];
     return [cx - e, cx + e, cy - e, cy + e, cz - f, cz + f];
