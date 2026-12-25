@@ -856,7 +856,7 @@ export const BACKS: Record<GpuLookId, Back> = {
       b.line(D, 1, [250, 480], [290, 440], [290, 380], [330, 334]);
       b.line(D, 1, [150, 532], [180, 500]);
       b.mark(icon(ROG, 1.9), 273, 426, 17, '#a9acb1');
-      b.text('A S T R A L', 348, 426, 104, '#8a8d92', { style: '400' });
+      b.text('A   S   T   R   A   L', 348, 426, 104, '#8a8d92', { style: '400' });
       b.spring(175, 362, 260, 488);
       b.fan(523, 437, 93);
       b.window([582, 334], [600, 334], [600, 372]);
@@ -1493,7 +1493,7 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'asus-prime': [fam(0.255, 0.35, { wrap: 1 }), { s: 'PRIME', x: 0.71, w: 0.5, style: '900', stretch: 2, ink: '#0b0c0e', wrap: 1 }, { s: 'ASUS', x: 0.812, w: 0.125, v: 0.855, tall: 0.2, style: IT, stretch: 1.4 }],
   'asus-dual': [fam(0.24, 0.39, { v: 0.27, tall: 0.34 }), { s: 'ASUS', x: 0.77, w: 0.28, v: 0.27, tall: 0.34, style: IT, stretch: 1.4, ink: '#2b2c2f' }],
   'asus-dual-silver': [fam(0.225, 0.35), { s: 'ASUS', x: 0.565, w: 0.177, style: IT, stretch: 1.4, chip: '!5070' }, { s: 'ASUS', x: 0.845, w: 0.16, style: IT, stretch: 1.4, chip: '5070' }],
-  'rog-astral': [{ d: icon(ROG, 2), x: 0.08, w: 0.055, v: 0.125, tall: 0.2, ink: '#c9c7c2' }, fam(0.235, 0.265, { v: 0.125, tall: 0.18, ink: '#c9c7c2' }), { s: 'REPUBLIC  OF  GAMERS', x: 0.755, w: 0.4, v: 0.22, tall: 0.08, style: B7, stretch: 1.9, ink: '#2b2d31' }],
+  'rog-astral': [{ d: icon(ROG, 2), x: 0.08, w: 0.055, v: 0.125, tall: 0.2, ink: '#c9c7c2' }, fam(0.235, 0.265, { v: 0.125, tall: 0.18, ink: '#c9c7c2' }), { s: 'R E P U B L I C    O F    G A M E R S', x: 0.765, w: 0.41, v: 0.22, tall: 0.07, style: B7, stretch: 1.6, ink: '#2b2d31' }],
   'msi-gaming': [
     { d: dragonMark, x: 0.31, w: 0.07, v: 0.17, lit: 1, fans: 3 },
     { s: 'msi', x: 0.435, w: 0.125, v: 0.17, tall: 0.36, style: IT, stretch: 1.35, lit: 1, fans: 3 },

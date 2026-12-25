@@ -936,6 +936,30 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     group.add(g);
     stator(bx, FAN_D / 2 + 0.6, br, -1, back.fan.y);
     pile.add(steel, turned([[br + 0.4, 6], [br + 0.4, 0], [br + 1.4, -0.3], [br + 2.4, 0], [br + 2.4, 1]], 72).translate(bx, back.fan.y, 0));
+    if (c.look === 'rog-astral') {
+      // Bright round the far side only, with the letters of its name spread along it.
+      const [a0, a1] = [(-57 * Math.PI) / 180, (150 * Math.PI) / 180];
+      const arc = new THREE.RingGeometry(br - 2, br + 2.4, 72, 1, Math.PI - a1, a1 - a0);
+      const at = (g: THREE.BufferGeometry, z: number) => g.rotateY(Math.PI).translate(bx, back.fan!.y, z);
+      pile.add(reg.mat({ color: '#dfe0e2', metalness: 0.55, roughness: 0.3 }), at(arc, -0.35));
+      const side = 2 * br + 6;
+      const t = picture(side, side, 8, (g) => {
+        g.translate(side / 2, side / 2);
+        const name = 'REPUBLIC OF GAMERS';
+        for (const [i, ch] of [...name].entries()) {
+          g.save();
+          g.rotate((a0 + ((i + 1) / (name.length + 1)) * (a1 - a0)) + Math.PI);
+          g.translate(br + 0.2, 0);
+          g.rotate(-Math.PI / 2);
+          words(g, ch, 0, 0, 2, '#2b2d31', { style: '700', stretch: 1.3 }, 2.4);
+          g.restore();
+        }
+      }, reg);
+      if (t) {
+        const m = new THREE.Mesh(at(reg.geo(new THREE.PlaneGeometry(side, side)), -0.45), reg.mat(ink(t)));
+        group.add(m);
+      }
+    }
   }
 
   // ----- lights and lettering on the top edge -----
