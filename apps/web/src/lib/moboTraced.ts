@@ -245,7 +245,7 @@ function shape(c: TracedInput): Shapes {
     return g;
   };
   /** Split a shape into what a camera above it sees, which wears the photo, and its sides in their own colour. */
-  const dress = (g0: THREE.BufferGeometry, col: string, solo: boolean, rows?: Rows) => {
+  const dress = (g0: THREE.BufferGeometry, col: string, solo: boolean, rows?: Rows, sides = mat(col, 0.35, 0.5)) => {
     const g = g0.index ? g0.toNonIndexed() : g0;
     if (g !== g0) g0.dispose();
     const pos = g.attributes.position!.array;
@@ -258,7 +258,7 @@ function shape(c: TracedInput): Shapes {
       for (let j = i; j < i + 9; j++) (t.p.push(pos[j]!), t.n.push(nor[j]!));
     }
     g.dispose();
-    for (const [t, m] of [[part.top, skin(col)], [part.side, mat(col, 0.35, 0.5)]] as const) {
+    for (const [t, m] of [[part.top, skin(col)], [part.side, sides]] as const) {
       if (!t.p.length) continue;
       const q = new THREE.BufferGeometry();
       q.setAttribute('position', new THREE.Float32BufferAttribute(t.p, 3));
@@ -269,7 +269,7 @@ function shape(c: TracedInput): Shapes {
     }
   };
   /** An upright shape from an outline, z0 to z1, with its top edge taken off. */
-  const block = (p: Pt[], z0: number, z1: number, col: string, solo = z1 > 8, edge = 0.7) => {
+  const block = (p: Pt[], z0: number, z1: number, col: string, solo = z1 > 8, edge = 0.7, sides?: Skin) => {
     const q = bbox(p);
     const bev = Math.min(edge, (z1 - z0) * 0.3, Math.min(q.x1 - q.x0, q.y1 - q.y0) * 0.12);
     const shape = new THREE.Shape(p.map(([x, y]) => new THREE.Vector2(x, -y)));
@@ -279,7 +279,7 @@ function shape(c: TracedInput): Shapes {
     for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.max(0, pos.getZ(i)) + z0);
     const rows = solo ? rowsOf(p) : undefined;
     if (z1 > 8) for (const [x0, x1, y0, y1] of rows ?? rowsOf(p)) tall.push({ x0, x1, y0, y1, z: z1 });
-    dress(g, col, solo, rows);
+    dress(g, col, solo, rows, sides);
   };
   const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, col: string, own?: Skin) => {
     const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
@@ -441,7 +441,7 @@ function shape(c: TracedInput): Shapes {
       const foot = paddle[0]![0];
       box(x1 + 0.3, x1 + foot, s.y - 2.8, s.y + 2.8, 0, 6, col);
       const side = (k: number) => paddle.map(([u, v]): Pt => [x1 + u, Math.min(h, s.y + v * k)]);
-      block([...side(-1), ...side(1).reverse(), [x1 + foot, s.y + 1], [x1 + 13.6, s.y + 1], [x1 + 13.6, s.y - 1], [x1 + foot, s.y - 1]], 0, 8, col);
+      block([...side(-1), ...side(1).reverse(), [x1 + foot, s.y + 1], [x1 + 13.6, s.y + 1], [x1 + 13.6, s.y - 1], [x1 + foot, s.y - 1]], 0, 8, col, false, 0.7, mat(col, 0, 0.9));
     }
   }
 
