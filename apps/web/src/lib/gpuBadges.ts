@@ -196,17 +196,27 @@ export const steelLegend: Draw = (g, ink) => {
   fill(g, ink, d(0.6));
   stroke(g, '#eceef1', 0.13, [[0.24, -0.16], [0, -0.32], [-0.2, -0.13], [0.2, 0.13], [0, 0.32], [-0.24, 0.16]]);
 };
+/** A drawing shrunk about its middle. */
+const scaled = (d: Draw, k: number): Draw => (g, ink) => {
+  g.save();
+  g.scale(k, k);
+  d(g, ink);
+  g.restore();
+};
 /** The bright rim and barbed cross behind the names on ASRock's Challenger hubs. */
 const cross: Draw = (g) => {
-  circle(g, '#d5d7da', 0.05, 0.95, 0.45, Math.PI - 0.2);
-  circle(g, '#d5d7da', 0.05, 0.95, Math.PI + 0.2, Math.PI * 2 - 0.2);
-  circle(g, 'rgba(255,255,255,0.35)', 0.02, 0.33);
+  const grey = '#777b80';
+  circle(g, '#dfe4e8', 0.075, 0.93, 0.27, Math.PI - 0.27);
+  circle(g, '#dfe4e8', 0.075, 0.93, Math.PI + 0.27, Math.PI * 2 - 0.27);
+  circle(g, grey, 0.03, 0.27, 0.6, Math.PI - 0.6);
+  circle(g, grey, 0.03, 0.27, Math.PI + 0.6, Math.PI * 2 - 0.6);
   for (let i = 0; i < 4; i++) {
-    const a = Math.PI / 4 + (i * Math.PI) / 2;
+    const a = (i < 2 ? 0 : Math.PI) + (i % 2 ? -0.75 : 0.75);
     const [c, s] = [Math.cos(a), Math.sin(a)];
-    stroke(g, 'rgba(255,255,255,0.45)', 0.025, [[c * 0.42, s * 0.42], [c * 0.78, s * 0.78]], ...[0.5, 0.58].map((r): P[] => [[c * r - s * 0.07, s * r + c * 0.07], [c * r + s * 0.07, s * r - c * 0.07]]));
+    stroke(g, grey, 0.07, [[c * 0.56, s * 0.56], [c * 0.8, s * 0.8]]);
+    stroke(g, grey, 0.03, [[c * 0.36, s * 0.36], [c * 0.56, s * 0.56]], ...[0.4, 0.46, 0.52].map((r): P[] => [[c * r - s * 0.07, s * r + c * 0.07], [c * r + s * 0.07, s * r - c * 0.07]]));
   }
-  fill(g, '#d5d7da', [[-0.86, -0.1], [-0.74, 0], [-0.86, 0.1]], [[0.86, -0.1], [0.74, 0], [0.86, 0.1]]);
+  fill(g, grey, [[-0.93, -0.12], [-0.78, 0], [-0.93, 0.12]], [[0.93, -0.12], [0.78, 0], [0.93, 0.12]]);
 };
 const G_CUTS: P[][] = [
   [[-0.56, -0.39], [-0.42, -0.51], [-0.35, -0.43], [0.64, -0.40], [0.64, -0.35], [0.54, -0.25], [-0.29, -0.25], [0.19, 0.26], [0.30, 0.26], [0.51, 0.52], [0.14, 0.53], [-0.55, -0.23]],
@@ -394,8 +404,8 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
     { draw: word('ASRock', 1.4), ink: '#3a3d43', disc: '#b4b8be' },
   ],
   'asrock-challenger': [
-    { draw: all(cross, word('ASRock', 1.45)), ink: PALE },
-    { draw: all(cross, word('CHALLENGER', 1.6, 0, '800')), ink: PALE },
+    { draw: all(cross, word('ASRock', 1.4)), ink: '#8d9196' },
+    { draw: all(cross, scaled(challenger, 0.72)), ink: '#8d9196' },
   ],
   'asrock-taichi': [
     { draw: all(dashRing(6, 0.12), taichi), ink: '#d0ad5c', disc: '#101114' },
