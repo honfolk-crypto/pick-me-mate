@@ -97,7 +97,8 @@ function problems(p: Part<any>): string[] {
         'lcd (pump screen, AIOs only)',
       );
       // A head with its screen on a stand or bracket can be up to 190 mm wide (Thermalright Trofeo Vision) or 135 mm tall (Corsair TITAN II LCD).
-      need(s.pump === undefined || (p.type === 'AIO' && ['round', 'square'].includes(s.pump.sh) && num(s.pump.w, 40, 190) && optNum(s.pump.d, 40, 140) && optNum(s.pump.h, 25, 110) && [undefined, 1].includes(s.pump.est)), 'pump (block, AIOs only)');
+      // It can stand up to 125 mm off the CPU: TRYX publishes that as the CPU cooler clearance its HOLO and Panorama SE need.
+      need(s.pump === undefined || (p.type === 'AIO' && ['round', 'square'].includes(s.pump.sh) && num(s.pump.w, 40, 190) && optNum(s.pump.d, 40, 140) && optNum(s.pump.h, 25, 125) && [undefined, 1].includes(s.pump.est)), 'pump (block, AIOs only)');
       if (s.lcd && s.pump) {
         const [w, h] = screenFaceMm(s.lcd);
         need(w <= s.pump.w && h <= (s.pump.d ?? s.pump.w), 'lcd fits on the pump');
