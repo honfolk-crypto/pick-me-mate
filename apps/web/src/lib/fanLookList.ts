@@ -20,6 +20,9 @@ export type MeasuredLookId =
   | 'tl-h12'
   | 'tr-arc'
   | 'galahad-rgb'
+  | 'swafan-ex'
+  | 'toughfan-ex'
+  | 'tt-uni'
   | 'tl-m12q'
   | 'p14'
   | 'p12-max'
@@ -165,9 +168,6 @@ export type FanLookId =
   | 'fobr'
   | 'air-fusion-3'
   // Fans that come with an AIO (see AIO_FAN_LOOKS):
-  | 'swafan-ex'
-  | 'toughfan-ex'
-  | 'tt-uni'
   | 'f360p';
 
 interface LookInfo {

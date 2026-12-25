@@ -12,7 +12,7 @@ import type { FanSlot } from '@pcbuilder/shared';
 
 import { RAD, arcPts, band, block, dome, edgePath, hueStrip, hueWheel, octagon, plate, ribbon, shapeOf, sideLine, smooth, spun, turnPts, turned, whiteDisc, withHole, type P } from './fanKit';
 import { LOOK_INFO, type FanLookId, type MeasuredLookId } from './fanLookList';
-import { crossedScythes, arctic, beQuiet, beQuietOrange, both, coolerMaster, corsair, corsairDisc, deepcool, dot, iconMark, label, lianLi, lianLiDisc, notchedRing, printTexture, rainbowRing, thermalright, thermalrightBlocks, thinRing, tufMark, word, type Draw } from './fanMarks';
+import { crossedScythes, arctic, beQuiet, beQuietOrange, both, coolerMaster, corsair, corsairDisc, deepcool, dot, iconMark, label, lianLi, lianLiDisc, notchedRing, printTexture, rainbowRing, thermalright, thermalrightBlocks, thermaltake, thinRing, tufMark, word, type Draw } from './fanMarks';
 import { ASUS, DRAGON, ROG } from './gpuBadges';
 import { merge, roundedSquare } from './fanModel';
 import type { Registry, StyledFan } from './fanStyles';
@@ -339,6 +339,9 @@ const FK120: Blades = { n: 9, r: [21, 30, 39, 48, 55], sweep: [0, 9, 18, 26, 32]
 const F120Q: Blades = { n: 9, r: [17, 20, 25, 30, 40, 50, 55], sweep: [0, 4, 12, 19, 29, 36, 39], gap: [11, 12, 13, 14, 15, 17, 19], point: 0.15 };
 /** NZXT RGB Core: broad blades, from NZXT's picture of the F360 RGB taken apart. */
 const CORE: Blades = { n: 9, r: [17, 20, 25, 30, 40, 50, 55], sweep: [0, 5, 14, 22, 34, 43, 47], gap: [9, 8, 7, 7, 8, 9, 11], point: 0.15 };
+/** Thermaltake TOUGHFAN EX and SWAFAN EX, straight-on; the blades of the one-piece fans are drawn as the SWAFAN's. */
+const TOUGH: Blades = { n: 9, r: [25.5, 30, 35, 40, 45, 50, 53], sweep: [0, 6.5, 14.5, 23, 30.5, 37.5, 42], gap: [6, 7, 7, 8, 7, 9, 10], point: 0.1 };
+const SWAFAN: Blades = { n: 9, r: [19.6, 25, 30, 35, 40, 45, 51], sweep: [0, 1, 3, 5.5, 9, 14.5, 20], gap: [8, 9, 10, 11, 12, 14, 17], point: 0.05 };
 /** Cooler Master SickleFlow Edge: crescents that narrow to a point. */
 const SICKLE: Blades = { n: 7, r: [20, 28, 36, 44, 50, 55], sweep: [0, 13, 25, 35, 42, 47], gap: [10, 11, 14, 19, 26, 36], point: 0.5 };
 /** Cooler Master Mobius 120P, its tips joined by a ring. */
@@ -938,6 +941,79 @@ function nzxtBody(k: Kit, window: boolean) {
   else k.sideWord('NZXT', 13, 0, h - 0.1, k.white ? '#c9ccd1' : '#17181a', 2);
   const c = h - 13.5;
   if (!window) k.print(`nzxt corner ${k.white}`, 18, 6, word('NZXT', 16, 0, k.white ? '#c9ccd1' : '#17181a', '700'), new THREE.Matrix4().makeRotationZ(Math.PI / 4).premultiply(new THREE.Matrix4().makeTranslation(c, -c, f + 0.3)));
+}
+
+/** TOUGHFAN EX: the whole front face is one lit plate with cut corners, dark pads in its corners, on a black frame. */
+function toughBody(k: Kit) {
+  const { h, f, b, open } = k;
+  const t = h - 0.4;
+  k.duct(1.4, 1.2);
+  k.put('frame', block(withHole(octagon(t - 0.4, 4), open + 1.2), b, f - 3, 48, 0.4));
+  // Lit from round the opening out to the edge, the colour turning with the angle.
+  const rim = (deg: number) => {
+    const [c, s] = [Math.abs(Math.cos(deg * RAD)), Math.abs(Math.sin(deg * RAD))];
+    return Math.min(t / Math.max(c, s), (2 * t - 4) / (c + s));
+  };
+  const [pos, uv, idx]: [number[], number[], number[]] = [[], [], []];
+  const n = 144;
+  for (let i = 0; i <= n; i++) {
+    const a = (i / n) * 360;
+    const [c, s] = [Math.cos(a * RAD), Math.sin(a * RAD)];
+    for (const [r, z] of [[open + 0.8, f], [rim(a), f], [rim(a), f - 3]] as const) {
+      pos.push(r * c, r * s, z);
+      uv.push(k.phase + i / n, 0.5);
+    }
+    if (i) for (const q of [0, 1]) idx.push(i * 3 - 3 + q, i * 3 - 2 + q, i * 3 + q, i * 3 - 2 + q, i * 3 + 1 + q, i * 3 + q);
+  }
+  const face = new THREE.BufferGeometry();
+  face.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  face.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  face.setIndex(idx);
+  face.computeVertexNormals();
+  k.light(face, 0.85);
+  const s = k.size / 120;
+  const arc = arcPts(open + 5 * s, 57, 33, 6).map(([x, y]) => [h - x, h - y] as P);
+  const pad = k.corner([[11.6 * s, 4.6 * s], [32 * s, 4.6 * s], ...arc, [4.6 * s, 32 * s], [4.6 * s, 11.6 * s], [9.6 * s, 11.6 * s], [11.6 * s, 9.6 * s]]);
+  k.put('pad', ...k.four(plate(pad, f - 1, f + 0.25, 0.1)));
+  k.blind(7.5, 2.2, 0.2);
+}
+/** SWAFAN EX: a wide lit ring stands round the opening on both faces, between four faceted corner blocks. */
+function swafanBody(k: Kit) {
+  const { h, f, b, open } = k;
+  const s = k.size / 120;
+  const R = 59.4 * s;
+  k.put('frame', k.turned([[R - 1.2, b + 2], [R - 1.2, f - 2], [open, f - 2], [open, b + 2], [R - 1.2, b + 2]], 96));
+  for (const [z, q] of [[f, 1], [b, -1]] as const) {
+    k.put('hub', k.turned([[open, z - q * 3], [open, z - q * 0.6], [R - 0.6, z - q * 0.6], [R, z - q * 1.2], [R, z - q * 5], [R - 1.2, z - q * 5]], 96));
+    const mid = (open + R) / 2;
+    k.light(ribbon(arcPts(mid, 0, 360, 96), R - open - 1, z - q * 0.5, k.phase, 1 / (2 * Math.PI * mid), true), 0.9);
+  }
+  const block4 = k.corner([[2, 0.4], [25 * s, 0.4], [25 * s, 11.8 * s], [18 * s, 18 * s], [11.8 * s, 25 * s], [6.8 * s, 32 * s], [0.4, 32 * s], [0.4, 2]]);
+  k.put('frame', ...k.four(plate(block4, b + 0.3, f - 1, 0.3)));
+  // The raised facet on each block.
+  k.piece('pad', k.corner([[3, 1.4], [15 * s, 1.4], [15 * s, 15 * s], [1.4, 15 * s], [1.4, 3]]), f - 1.4, f - 0.1, 0.5);
+  k.blind(7.5, 2.3, 0.2);
+  k.screws(7.5, 2.3, 3.6, 'pad', 0.1);
+}
+/** Thermaltake's three-fan frame: plain and flat, with grooved strokes that cross between the fans. */
+function ttUniBody(k: Kit) {
+  const { h, f, b, open } = k;
+  const [first, last] = [k.seg.i === 0, k.seg.i === k.seg.n - 1];
+  const t = h - 0.7;
+  k.duct(1.4, 1.2);
+  const [l, r] = [first ? -t : -h, last ? t : h];
+  k.put('frame', block(withHole(shapeOf([[r, -t], [r, t], [l, t], [l, -t]]), open + 1.2), b, f, 48, first || last ? 0.05 : 0));
+  for (const [x, y] of k.holes(7.5)) {
+    const [sx, sy] = [Math.sign(x), Math.sign(y)];
+    const stroke = (pts: P[]) => {
+      const p = pts.map(([a, q]) => [sx * (h - a), sy * (h - q)] as P);
+      k.put('pad', plate(band(p, 2.6), f, f + 0.3, 0));
+    };
+    if (sx < 0 ? first : last) {
+      stroke([[4, 21], [21, 4]]);
+      k.put('dark', new THREE.CircleGeometry(2.3, 20).translate(x, y, f + 0.05));
+    } else stroke([[0.6, 13.5], [12.5, 3]]), stroke([[0.6, 13.5], [4.6, 23]]);
+  }
 }
 
 /**
@@ -2488,6 +2564,25 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     print: () => both(dot(12.2, '#8f9297'), ...[10.4, 8.6, 6.8, 5].map((r) => thinRing(r, 0.5, '#75787d')), dot(3, '#6b6e73'), dot(0.8, '#2a2b2e'), thinRing(12.4, 0.8, '#e6e8eb')),
     body: (k) => closedBody(k, false),
   },
+  // Thermaltake: straight-on pictures of the TOUGHFAN EX and SWAFAN EX, angled ones of the one-piece fans.
+  'toughfan-ex': {
+    blades: TOUGH, hub: 25.5, cap: 22.4, open: 54.8, back: 22, struts: { n: 7, w: 3.6, a: 20, bend: -30 },
+    frame: ['#1c1d1f', '#e6e8eb'], blade: ['#2c2d2f', '#eceef0'], capCol: ['#2a2b2d', '#eef0f2'],
+    print: (w) => thermaltake(23.7, w ? '#2a2b2e' : '#f2f3f5'),
+    body: toughBody,
+  },
+  'swafan-ex': {
+    blades: SWAFAN, hub: 19.6, cap: 17.4, open: 51.8, back: 19, struts: { n: 7, w: 5, a: 45, bend: 10 },
+    frame: ['#3a3b3e', '#e6e8eb'], blade: ['#e9ebee', '#eef0f2'], hubCol: ['#e4e6e9', '#eef0f2'], milky: 1, capCol: ['#f4f5f7', '#f4f5f7'],
+    print: () => both(thinRing(16.2, 0.5, '#2a2b2e'), thermaltake(19.7, '#1d1e20')),
+    body: swafanBody,
+  },
+  'tt-uni': {
+    blades: { ...SWAFAN, r: [19, 25, 31, 37, 43, 49, 56.5] }, hub: 20.6, cap: 17, open: 57.8, back: 20, struts: { n: 4, w: 4.5, a: 45, bend: 30 },
+    frame: ['#2b2c2f', '#e6e8eb'], blade: ['#e9ebee', '#eef0f2'], hubCol: ['#f1f3f5', '#f1f3f5'], milky: 1, capCol: ['#eceef0', '#f4f5f7'],
+    print: () => thermaltake(20, '#1d1e20'),
+    body: ttUniBody,
+  },
   // ID-COOLING AF-125-K (FROZN coolers), measured from their straight-on picture.
   'id-af125': {
     blades: ID12, hub: 20.8, cap: 17.6, open: 57, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
@@ -2901,6 +2996,8 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     'f240-rgb-core': ['#1c1d1f', '#dcdee2'],
     'f360-rgb-core': ['#1c1d1f', '#dcdee2'],
     'f360-rgb': ['#1c1d1f', '#dcdee2'],
+    'tt-uni': ['#141517', '#cfd2d6'],
+    'swafan-ex': ['#4a4b4f', '#eef0f2'],
   };
   const make: Record<Mat, () => THREE.Material> = {
     frame: () => frameM,

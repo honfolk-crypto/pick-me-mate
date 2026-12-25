@@ -84,13 +84,6 @@ const SPECS: Record<Exclude<FanLookId, MeasuredLookId>, Spec> = {
   'air-fusion-3': { frame: 'uni-squircle', blades: 9, hub: 'spun-dark', cap: 0.135, hubRing: true, struts: 3 },
   // Phanteks D30-120: 30 mm thick, 7 blades, a lighting ring in the frame seen from every side ("HALOS" ring at the
   // front and back, a band round the sides). Phanteks' text gives no strip layout, so the band is a best guess.
-  // Thermaltake SWAFAN EX (MAGFloe): corner pads, translucent blades, two lit rings (round the duct and round the hub),
-  // TT logo cap.
-  'swafan-ex': { frame: 'pads', blades: 9, milky: true, hub: 'white', cap: 0.13, ductRing: true, hubRing: true, struts: 4 },
-  // Thermaltake TOUGHFAN EX ARGB (MAGCurve): solid black blades, a lit outline round the frame face with cut corners.
-  'toughfan-ex': { frame: 'octagon', chamfer: 0.1, blades: 9, hub: 'black', cap: 0.14, faceOutline: true, struts: 4 },
-  // Thermaltake TH360 V3 / LB360 Ultra: one frame for three fans, milky blades lit in rainbow, white TT caps.
-  'tt-uni': { frame: 'uni-square', blades: 9, milky: true, hub: 'white', cap: 0.12, disc: true, struts: 4 },
   // NZXT F360P and F420P (Kraken Core without lights): one plain black frame, nothing on the hubs.
   f360p: { frame: 'uni-square', blades: 7, hub: 'plain', cap: 0.145, bladeCol: ['#232427', '#232427'], struts: 4 },
 };

@@ -277,6 +277,23 @@ export const rainbowRing = (r: number, w: number): Draw => (g) => {
 };
 export const both = (...d: Draw[]): Draw => (g) => d.forEach((f) => f(g));
 
+/** Thermaltake's two joined Ts, `w` mm wide, with the name under them. */
+export const thermaltake = (w: number, ink: string): Draw => (g) => {
+  g.save();
+  g.scale(w / 565, w / 565);
+  g.translate(-337, -249);
+  g.fillStyle = ink;
+  for (const x of [0, 225]) {
+    g.beginPath();
+    for (const [px, py] of [[55, 70], [177, 70], [283, 148], [285, 350], [170, 350], [170, 155], [55, 155]] as const) g.lineTo(px + x, py);
+    g.fill();
+  }
+  g.fillRect(506, 70, 114, 85);
+  g.translate(340, 485);
+  word('thermaltake', 465, 0, ink, '400')(g);
+  g.restore();
+};
+
 /** Thermalright's symbol alone, `w` mm wide: one wide bar over two squares. */
 export const thermalrightBlocks = (w: number, ink: string): Draw => (g) => {
   g.fillStyle = ink;
