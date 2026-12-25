@@ -53,6 +53,10 @@ export interface RamDesign {
    * light standing between them. The number is the height, in the picture, of their lowest top edge.
    */
   twist?: number;
+  /** The plates are twins but the light runs through both: the far face reads the same way as the near one. */
+  twin?: true;
+  /** How strongly the light falls on the metal beside it; 1 when left out. */
+  spill?: number;
   /** Small lit windows on the face with the names only. */
   lamps?: Pt[][];
   /** Black parts through the whole thickness, such as fins above the light. */
@@ -65,6 +69,8 @@ export interface RamDesign {
   art: (p: Pen, ink: string) => void;
   /** What the far side shows, where it was seen: usually the same plate with the maker's sticker on it. */
   back?: (p: Pen, ink: string) => void;
+  /** The maker's sticker on the far side where it bridges raised parts: left, top, right and bottom. */
+  sticker?: { box: [number, number, number, number]; art: (p: Pen) => void };
   /** Grooves and patterns pressed into the plate: greys darker than #808080 are cut in, lighter ones stand out. */
   relief?: (p: Pen) => void;
   /** Print on the top edge: x in picture pixels, y in mm from the back (0) to the front (7). */
@@ -86,11 +92,10 @@ const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 const RED = '#e01b22';
 
-/** The T-Force wings, about 62 wide. */
-const wings = (p: Pen, x: number, y: number, k: number, col: string) => {
-  const s = (pts: Pt[]): Pt[] => pts.map(([a, b]) => [x + a * k, y + b * k]);
-  const l: Pt[] = [[-31, -15], [-8, -12], [-1, -4], [-1, 3], [-10, -4], [-22, -6]];
-  p.poly(col, s(l), s(l.map(([a, b]) => [-a, b])), s([[-6, 2], [0, 7], [6, 2], [2, 15], [-2, 15]]));
+/** T-Force's wings, `w` wide, with their middle at x, y. */
+const wings = (p: Pen, x: number, y: number, w: number, col: string) => {
+  const at = (pts: Pt[]): Pt[] => pts.map(([a, b]) => [x + ((a - 945) * w) / 223, y + ((b - 311) * w) / 223]);
+  p.poly(col, at([[833, 258], [910, 279], [945, 284], [967, 280], [944, 305], [944, 364], [919, 310], [868, 291]]), at([[950, 362], [950, 309], [976, 277], [1056, 257], [1044, 273], [990, 290], [985, 297], [1031, 283], [1013, 307], [969, 322]]));
 };
 const FURY = '#c3c5c9';
 /** KINGSTON above FURY, which is `w` wide with its middle at x, y. */
@@ -177,15 +182,8 @@ const gskillSticker = (p: Pen, x: number, y: number, w: number) => p.group(x, ()
   p.word('CE', ...at(98, -6), 20 * k, '#1a1b1e', { weight: 600 });
 });
 
-const lowSkill = (name: string, big: string, line: boolean): DesignFor => () => ({
-  frame: [35, 888, 684, 471],
-  body: [[56, 474], [167, 471], [169, 477], [174, 477], [176, 471], [240, 471], [242, 477], [247, 477], [249, 471], [674, 471], [676, 477], [681, 477], [683, 471], [749, 471], [751, 477], [756, 477], [758, 471], [866, 474], [866, 657], [56, 657]],
-  relief: (p) => {
-    p.dots(DARK, 4.8, holes((y) => (y < 505 ? 545 : 545 - (y - 505) * 0.93), 850, 494, 648, 14.5));
-    p.line(DARK, 2, [[56, 479], [866, 479]]);
-  },
-  top: (p) => p.tech('G.SKILL', 461, 3.5, 96, '#f2f3f5', { ...GSKILL, h: 14 }),
-  art: (p) => {
+const lowSkill = (name: string, big: string, line: boolean): DesignFor => () => {
+  const face = (p: Pen) => {
     p.dots('#07080a', 4.6, holes((y) => (y < 505 ? 545 : 545 - (y - 505) * 0.93), 850, 494, 648, 14.5));
     p.group(176, () => {
       const w = name.length > 5 ? 118 : 112;
@@ -199,36 +197,89 @@ const lowSkill = (name: string, big: string, line: boolean): DesignFor => () => 
     });
     p.tech('G.SKILL', 724, 611, 142, '#f2f3f5', { ...GSKILL, h: 21 });
     if (line) p.poly('#f2f3f5', rect(56, 650, 866, 655));
-  },
-});
+  };
+  return {
+    frame: [35, 888, 684, 471],
+    key: 0.489,
+    twin: true,
+    body: [[56, 474], [167, 471], [169, 477], [174, 477], [176, 471], [240, 471], [242, 477], [247, 477], [249, 471], [674, 471], [676, 477], [681, 477], [683, 471], [749, 471], [751, 477], [756, 477], [758, 471], [866, 474], [866, 657], [56, 657]],
+    relief: (p) => {
+      p.dots(DARK, 4.8, holes((y) => (y < 505 ? 545 : 545 - (y - 505) * 0.93), 850, 494, 648, 14.5));
+      p.line(DARK, 2, [[56, 479], [866, 479]]);
+    },
+    top: (p) => p.tech('G.SKILL', 461, 3.5, 96, '#f2f3f5', { ...GSKILL, h: 14 }),
+  art: face,
+    back: (p) => {
+      face(p);
+      gskillSticker(p, 200, 594, 262);
+    },
+  };
+};
 
-/** The Lancer's ribs, falling to the right and ending along the slanting edge of the plain plate. */
-const ribs = (): Raised[] =>
-  range(17).flatMap((k) => {
-    const at = (x: number): Pt => [x, 908 + (x - 806 + k * 28) * 0.52];
-    const a = Math.max(682, 812 - k * 28);
-    const b = Math.min(1012, 806 - k * 28 + 196);
-    if (b - a < 12) return [];
-    const [p, q] = [at(a), at(b)];
-    return [{ pts: [p, q, [Math.min(1022, q[0] + 9), q[1] - 5], [p[0] + 9, Math.max(908, p[1] - 6)]], up: 0.65, slope: 0.35 }];
+/** XPG with its swoosh, `w` wide, middle at x, y: read off KitGuru's photo. */
+const xpg = (p: Pen, x: number, y: number, w: number, col: string) => {
+  const at = (pts: Pt[]): Pt[] => pts.map(([a, b]) => [x + ((a - 1593) * w) / 327, y + ((b - 253) * w) / 327]);
+  p.poly(
+    col,
+    at([[1446, 221], [1488, 221], [1546, 296], [1503, 296]]),
+    at([[1430, 296], [1474, 296], [1536, 240], [1590, 220], [1756, 214], [1757, 209], [1590, 211], [1540, 220], [1502, 242]]),
+    at([[1572, 231], [1654, 231], [1662, 240], [1650, 270], [1642, 275], [1592, 275], [1583, 296], [1552, 296], [1566, 262], [1624, 262], [1630, 246], [1567, 246]]),
+    at([[1682, 231], [1746, 231], [1741, 246], [1696, 246], [1682, 282], [1700, 282], [1704, 271], [1690, 271], [1695, 258], [1737, 258], [1722, 296], [1652, 296], [1650, 286], [1672, 237]]),
+  );
+};
+// Pixels of KitGuru's square-on photos of both sides.
+const lancer = (rgb: boolean): DesignFor => () => {
+  const SLOPE = 0.495;
+  const ribs = range(9).flatMap((k): Pt[][] => {
+    // Each rib falls to the right and ends at the foot of the plate; the ones over it start at its top edge.
+    const end = 248 + (k - 1) * 158;
+    const y = (x: number) => 487 - SLOPE * (end - x);
+    const a = Math.max(56, end - (487 - 108) / SLOPE);
+    const b = Math.min(end, 1236);
+    return b - a < 40 ? [] : [[[a, y(a)], [b, y(b)], [Math.min(1240, b + 14), y(b) - 14], [a + 50, Math.max(104, y(a) - 16)], [a, Math.max(104, y(a) - 40)]]];
   });
-
-const lancer = (rgb: boolean): DesignFor => () => ({
-  frame: [663, 1235, 1040, rgb ? 869 : 896],
-  body: rect(678, 897, 1219, 1018),
-  raised: [
-    { pts: rect(678, 897, 1219, 906), up: 0.7 },
-    { pts: [[838, 909], [1217, 909], [1217, 1004], [1062, 1004]], up: 0.6, col: '#2b2d32', finish: 'brushed', slope: 0.5 },
-    ...ribs(),
-  ],
-  light: rgb ? [rect(678, 869, 1219, 897)] : undefined,
-  art: (p) => {
-    p.line('#4b4e56', 2, [[826, 908], [1060, 1008], [1219, 1008]]);
-    p.tech('XPG', 1143, 946, 82, '#f2f3f5', { h: 24, slant: 0.4, weight: 0.24, gap: 0.12 });
-    p.poly('#f2f3f5', [[1112, 934], [1140, 927], [1196, 925], [1192, 929], [1144, 931]]);
-    p.tech('DDR5', 1143, 976, 52, '#f2f3f5', { h: 15, weight: 0.17 });
-  },
-});
+  const plate = (p: Pen) => {
+    p.line('rgba(255,255,255,0.14)', 2.4, [[62, 71], [1838, 71]], [[62, 92], [1838, 92]]);
+    p.line('rgba(0,0,0,0.85)', 3, [[62, 81], [1838, 81]], [[52, 99], [1848, 99]]);
+    // The sheen along the lower edge of the brushed panel.
+    p.fade([1500, 145, 'rgba(255,255,255,0.07)'], [1500, 425, 'rgba(255,255,255,0)'], [[720, 145], [1846, 145], [1846, 425], [1326, 425]]);
+    xpg(p, 1593, 253, 327, '#f0f1f3');
+    p.word('DDR5', 1592, 356, 178, '#f0f1f3', { weight: 600, tall: 1.12 });
+  };
+  return {
+    frame: [15, 1880, 558, rgb ? 2 : 66],
+    key: 0.485,
+    twin: true,
+    body: [[62, 66], [1838, 66], [1838, 90], [1848, 98], [1848, 490], [52, 490], [52, 98], [62, 90]],
+    raised: [
+      { pts: [[720, 146], [1847, 146], [1847, 426], [1328, 426]], up: 0.2, col: '#1c1d20', finish: 'brushed', slope: 0.2 },
+      { pts: [[560, 103], [1847, 103], [1847, 142], [716, 142]], up: 0.5, slope: 0.9 },
+      { pts: [[600, 112], [722, 150], [1324, 430], [1847, 430], [1847, 488], [1262, 488]], up: 0.5, slope: 0.9 },
+      ...ribs.map((pts): Raised => ({ pts, up: 0.75, slope: 0.7 })),
+    ],
+    light: rgb ? [[[28, 10], [44, 2], [1851, 2], [1867, 10], [1863, 166], [1846, 166], [1842, 66], [58, 66], [52, 164], [32, 164]]] : undefined,
+    top: rgb ? (p) => xpg(p, 1615, 3.5, 170, '#3a3e46') : undefined,
+    sticker: {
+      box: [58, 205, 786, 393],
+      art: (p) => {
+        p.poly('#eceded', rect(58, 205, 786, 393));
+        p.poly('#c9232b', rect(76, 364, 294, 382));
+        xpg(p, 116, 233, 84, '#c9232b');
+        smallPrint(p, 78, 416, [262, 294, 322], 17, '#2a2c30');
+        code(p, 490, 220, 730, 262, '#1a1b1e');
+        p.word('CE', 566, 333, 112, '#1a1b1e', { weight: 500 });
+        p.word('UK', 668, 314, 66, '#1a1b1e', { weight: 800 });
+        p.word('CA', 668, 350, 66, '#1a1b1e', { weight: 800 });
+        p.line('#1a1b1e', 4, [[722, 284], [730, 344], [754, 344], [762, 284], [718, 284]], [[714, 278], [770, 348]], [[770, 278], [714, 348]]);
+        p.poly('#1a1b1e', rect(716, 356, 768, 372));
+      },
+    },
+    art: (p) => {
+      plate(p);
+      if (rgb) p.poly('rgba(96,104,124,0.42)', ...[193, 803, 1417].map((x) => rect(x, 50, x + 284, 66)));
+    },
+  };
+};
 
 const shift = (pts: Pt[], dx: number, dy: number): Pt[] => pts.map(([x, y]) => [x + dx, y + dy]);
 /** The ten-toothed heads of the FURY Beast RGB's screws. */
@@ -349,22 +400,33 @@ const corsairLabel = (p: Pen, y: number) => p.group(667, () => {
   p.poly(ink, rect(628, y + 38, 876, y + 84));
   code(p, 638, y + 48, 866, y + 75, '#16171a');
 });
+const ripjawsM5 = (p: Pen, ink: string, pale: boolean) => {
+  p.line(pale ? '#9a9ea6' : '#07080a', 2, [[968, 633], [1780, 633]], [[968, 646], [1780, 646]], [[968, 659], [1780, 659]]);
+  p.group(1622, () => {
+    p.poly(ink, [[1511, 503], [1530, 510], [1527, 515]]);
+    p.tech('R', 1532, 520, 24, ink, { h: 26, slant: 0.2, weight: 0.24 });
+    p.tech('IPJAWS', 1599, 523, 102, ink, { h: 19, slant: 0.2, weight: 0.25, gap: 0.2 });
+    p.tech('M', 1682, 519, 38, RED, { h: 27, slant: 0.25, weight: 0.24 });
+    p.tech('5', 1716, 523, 24, ink, { h: 19, slant: 0.2, weight: 0.24 });
+    p.tech('RGB', 1708, 546, 34, ink, { h: 11, slant: 0.3, weight: 0.22 });
+  });
+};
+
 export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
   z5: tridentZ5(false),
   'z5-neo': tridentZ5(true),
   'z-neo-ddr4': () => ({
     frame: [856, 1412, 1102, 920],
     ddr4: true,
-    body: [[874, 964], [1143, 964], [1160, 938], [1398, 938], [1398, 1078], [874, 1078]],
+    twist: 964,
+    body: [[874, 964], [1143, 964], [1174, 921], [1257, 921], [1242, 953], [1245, 962], [1255, 962], [1275, 921], [1314, 921], [1299, 953], [1302, 962], [1312, 962], [1332, 921], [1398, 921], [1398, 1078], [874, 1078]],
     raised: [
       { pts: [[875, 966], [1140, 966], [1069, 1077], [875, 1077]], up: 0.7, col: '#d3d6db', finish: 'satin', slope: 0.4 },
       { pts: [[1174, 921], [1257, 921], [1242, 953], [1245, 962], [1255, 962], [1275, 921], [1314, 921], [1299, 953], [1302, 962], [1312, 962], [1332, 921], [1397, 921], [1397, 1077], [1074, 1077]], up: 0.95, col: '#111215', finish: 'brushed', slope: 0.25 },
     ],
-    light: [[[874, 936], [1161, 936], [1143, 964], [874, 964]], [[1168, 925], [1397, 925], [1397, 964], [1143, 964]]],
-    fins: [[[875, 920], [937, 920], [946, 935], [875, 935]], [[954, 920], [992, 920], [1001, 935], [963, 935]], [[1008, 920], [1100, 920], [1109, 935], [1017, 935]]],
+    light: [[[874, 934], [1163, 934], [1143, 964], [874, 964]]],
     top: (p) => p.tech('G.SKILL', 1140, 3.5, 40, '#0c0d10', { ...GSKILL, h: 8 }),
     art: (p) => {
-      for (const y of [925, 930]) p.line('#5b606a', 1.4, [[875, y], [1106, y]]);
       p.line('#c9ccd2', 1.6, [[1174, 922], [1256, 922]], [[1276, 922], [1313, 922]], [[1333, 922], [1397, 922]]);
       p.tech('G.SKILL', 941, 950, 94, '#101114', { ...GSKILL, h: 13 });
       p.group(1268, () => {
@@ -403,38 +465,37 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
   }),
   'ripjaws-m5': (pale) => ({
     frame: [946, 1800, 700, 445],
+    twist: 470,
     body: [[970, 470], [1350, 469], [1392, 463], [1425, 454], [1460, 446], [1780, 447], [1780, 673], [968, 673]],
-    light: [[[973, 446], [1298, 446], [1330, 454], [1425, 454], [1392, 463], [1350, 469], [973, 470]]],
-    raised: [633, 646, 659].map((y) => ({ pts: rect(970, y + 1.5, 1779, y + 11.5), up: 0.45, slope: 0.35 })),
-    top: (p) => p.tech('G.SKILL', 1380, 3.5, 62, '#0c0d10', { ...GSKILL, h: 11 }),
-    art: (p, ink) => {
-      p.line(pale ? '#9a9ea6' : '#07080a', 2, [[968, 633], [1780, 633]], [[968, 646], [1780, 646]], [[968, 659], [1780, 659]]);
-      p.group(1622, () => {
-        p.poly(ink, [[1511, 503], [1530, 510], [1527, 515]]);
-        p.tech('R', 1532, 520, 24, ink, { h: 26, slant: 0.2, weight: 0.24 });
-        p.tech('IPJAWS', 1599, 523, 102, ink, { h: 19, slant: 0.2, weight: 0.25, gap: 0.2 });
-        p.tech('M', 1682, 519, 38, RED, { h: 27, slant: 0.25, weight: 0.24 });
-        p.tech('5', 1716, 523, 24, ink, { h: 19, slant: 0.2, weight: 0.24 });
-        p.tech('RGB', 1708, 546, 34, ink, { h: 11, slant: 0.3, weight: 0.22 });
-      });
+    light: [[[973, 446], [1298, 446], [1330, 454], [1425, 454], [1392, 463], [1350, 469], [973, 470]], [[1778, 450], [1786, 456], [1786, 520], [1778, 520]]],
+    back: (p, ink) => {
+      ripjawsM5(p, ink, pale);
+      gskillSticker(p, 1645, 588, 258);
     },
+    art: (p, ink) => ripjawsM5(p, ink, pale),
+    raised: [633, 646, 659].map((y) => ({ pts: rect(970, y + 1.5, 1779, y + 11.5), up: 0.45, slope: 0.35 })),
+    top: (p) => p.tech('G.SKILL', 1373, 3.5, 62, '#0c0d10', { ...GSKILL, h: 11 }),
   }),
   'dominator-platinum': () => ({
     frame: [0, 400, 168, 0],
-    body: [[2, 36], [24, 5], [376, 5], [398, 36], [398, 112], [388, 122], [388, 155], [12, 155], [12, 122], [2, 112]],
+    body: [[2, 36], [27, 1.4], [373, 1.4], [398, 36], [398, 112], [388, 122], [388, 155], [12, 155], [12, 122], [2, 112]],
     raised: [{ pts: [[40, 36], [360, 36], [374, 48], [374, 150], [26, 150], [26, 48]], up: 0.8, col: '#2a2c30', slope: 0.9 }],
     screws: [[13, 62, 2.3], [13, 88, 2.3], [387, 62, 2.3], [387, 88, 2.3]],
     relief: (p) => p.line(DARK, 1.5, ...both([[2, 36], [26, 48], [26, 112], [12, 122]])),
     top: (p) => p.tech('DOMINATOR', 200, 3.5, 84, '#d9dce1', { h: 7, weight: 0.15, gap: 0.6 }),
     light: [
-      ...range(46).map((i) => rect(40 + i * 7, 14, 44.4 + i * 7, 31)),
-      ...[36, 64, 92, 120, 268, 296, 324, 352].map((x) => rect(x, 0, x + 13, 5.2)),
+      ...range(38).map((i) => rect(29.6 + i * 9.1, 15, 34 + i * 9.1, 30.5)),
+      ...[30, 57, 84, 111, 138, 251, 278, 305, 332, 359].map((x) => rect(x, 0, x + 12, 3)),
     ],
-    fins: [rect(26, 2, 374, 6)],
+    spill: 0.05,
+    twin: true,
     art: (p) => {
-      p.mark(200, 70, corsair(24, '#e8eaed'));
-      p.tech('DOMINaTOR', 200, 92, 88, '#e8eaed', { h: 7.4, weight: 0.15, gap: 0.55 });
-      p.tech('PLaTINUM RGB', 200, 103, 60, '#a9adb5', { h: 4.4, weight: 0.15, gap: 0.55 });
+      // The slot the light shows through, and the black end blocks.
+      p.poly('#0b0c0e', rect(27, 13.6, 373, 15), rect(27, 30.5, 373, 32), ...range(39).map((i) => rect(24.9 + i * 9.1, 14, 29.6 + i * 9.1, 31)));
+      p.line('rgba(0,0,0,0.9)', 1.2, ...both([[24, 32], [4, 52], [22, 66], [22, 100], [4, 114]]));
+      p.mark(200, 63, corsair(24, '#e8eaed'));
+      p.word('DOMINATOR', 200, 83, 88, '#e8eaed', { weight: 500, gap: 0.32 });
+      p.word('PLATINUM RGB', 200, 95, 58, '#a9adb5', { weight: 400, gap: 0.3 });
       upright(p, 'DDR5//DHX', 366, 78, 40, '#6d717a');
     },
   }),
@@ -442,15 +503,17 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
     frame: [543, 952, 376, 205],
     body: [[544, 205], [951, 205], [951, 300], [945, 312], [945, 364], [549, 364], [549, 312], [544, 300]],
     raised: [{ pts: rect(544, 205, 951, 215), up: 0.6 }, { pts: rect(544, 224, 951, 233), up: 0.6 }, { pts: rect(544, 241, 951, 247), up: 0.6 }],
-    light: [rect(547, 216, 948, 223), rect(547, 234, 948, 240)],
+    light: [rect(547, 216.8, 948, 222), rect(547, 234, 948, 239.2)],
+    spill: 0.15,
+    twin: true,
     screws: [[576, 271, 2.1], [919, 271, 2.1]],
     relief: (p) => p.line(DARK, 2, [[544, 249], [951, 249]]),
     art: (p) => {
       p.line('#000', 1.6, [[544, 249], [951, 249]]);
       p.mark(748, 274, corsair(18, '#e8eaed'));
-      p.tech('DOMINaTOR', 748, 294, 96, '#e8eaed', { h: 7.6, weight: 0.15, gap: 0.6 });
-      p.tech('TITaNIUM', 748, 306, 50, '#9a9ea6', { h: 4.4, weight: 0.15, gap: 0.8 });
-      p.tech('DDR5', 748, 338, 24, '#a9adb5', { h: 9, weight: 0.17 });
+      p.word('DOMINATOR', 748, 294, 98, '#e8eaed', { weight: 500, gap: 0.38 });
+      p.word('TITANIUM', 748, 306, 50, '#9a9ea6', { weight: 400, gap: 0.5 });
+      p.word('DDR5', 748, 338, 24, '#a9adb5', { weight: 600, tall: 1.5 });
       upright(p, '//DHX', 921, 297, 26, '#6d717a');
     },
   }),
@@ -458,6 +521,7 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
   'vengeance-rgb': (pale) => ({
     frame: [0, 1334, 385, -55],
     key: 0.489,
+    twin: true,
     body: [[0, 10], [268, -12], [1066, -12], [1334, 10], [1334, 48], [1292, 106], [1292, 324], [1283, 333], [51, 333], [42, 324], [42, 106], [0, 48]],
     raised: [
       { pts: [[0, 11], [268, -11], [1066, -11], [1334, 11], [1334, 46], [1300, 92], [992, 92], [922, 226], [900, 246], [434, 246], [412, 226], [342, 92], [34, 92], [0, 46]], up: 0.6, slope: 1.9 },
@@ -477,6 +541,7 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
   }),
   vengeance: () => ({
     frame: [0, 1334, 350, 0],
+    twin: true,
     body: [[0, 52], [30, 40], [250, 0], [1084, 0], [1304, 40], [1334, 52], [1334, 92], [1296, 140], [1296, 296], [1287, 304], [47, 304], [38, 296], [38, 140], [0, 92]],
     raised: [
       { pts: [[0, 53], [30, 41], [250, 1], [1084, 1], [1304, 41], [1334, 53], [1334, 90], [1304, 128], [985, 128], [930, 222], [905, 240], [429, 240], [404, 222], [349, 128], [30, 128], [0, 90]], up: 0.6, slope: 1.9 },
@@ -493,37 +558,56 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
       vengeance(p, 667, 122, 390, '#f4f5f6');
     },
   }),
-  'vengeance-rgb-pro': () => ({
-    frame: [0, 400, 153, 0],
-    ddr4: true,
-    key: 0.53,
-    body: [[14, 36], [36, 10], [66, 10], [72, 18], [148, 18], [163, 28], [237, 28], [252, 18], [328, 18], [334, 10], [364, 10], [386, 36], [386, 60], [396, 64], [396, 100], [388, 139], [12, 139], [4, 100], [4, 64], [14, 60]],
-    raised: [
-      { pts: [[40, 66], [90, 66], [116, 50], [284, 50], [310, 66], [360, 66], [360, 86], [310, 122], [90, 122], [40, 86]], up: 0.6, slope: 1.3 },
-      { pts: [[108, 66], [292, 66], [276, 92], [124, 92]], up: 0.85, col: '#08090b', finish: 'gloss' },
-    ],
-    light: [
-      [[66, 0], [334, 0], [328, 18], [252, 18], [237, 28], [163, 28], [148, 18], [72, 18]],
-      ...both([[4, 32], [28, 4], [36, 10], [14, 36], [14, 60], [4, 64]]),
-    ],
-    art: (p) => {
-      p.group(200, () => {
-        p.mark(166, 41, corsair(14, '#a9adb5'));
-        p.word('CORSAIR', 206, 42, 54, '#a9adb5', { weight: 500 });
+  // Pixels of OC3D's square-on photo, the light from Corsair's own picture.
+  'vengeance-rgb-pro': (pale) => {
+    const W = 1424;
+    const top: Pt[] = [[58, 690], [112, 624], [140, 624], [150, 654], [240, 654], [268, 682]];
+    const holes: Pt[] = [[147, 680], [105, 701], [180, 702], [225, 701], [183, 722], [263, 723], [304, 701], [344, 723], [386, 701], [384, 722], [424, 723], [465, 700], [502, 722]];
+    const name = (p: Pen) => {
+      const dim = pale ? '#6d717a' : '#a9adb5';
+      p.group(712, () => {
+        p.mark(648, 711, corsair(44, dim));
+        p.word('CORSAIR', 736, 714, 126, dim, { weight: 500 });
       });
-      p.group(200, () => {
-        p.tech('VENGEANCE', 178, 79, 92, '#d9dce1', { h: 11, slant: 0.15, weight: 0.23, gap: 0.12 });
-        p.line('#d6448f', 1, [[228, 74], [245, 74], [245, 84], [228, 84], [228, 73.5]]);
-        p.tech('RGB', 236.5, 79, 13, '#f2f3f5', { h: 4.6, weight: 0.2 });
-        p.tech('PRO', 262, 79, 26, '#d9dce1', { h: 11, weight: 0.11, gap: 0.24 });
-      });
-      for (const s of both([[0, 0]])) {
-        const m = s[0]![0] ? -1 : 1;
-        const o = m < 0 ? 400 : 0;
-        for (const [x, y] of [[36, 28], [52, 28], [68, 32], [44, 38], [60, 38], [84, 34], [100, 38], [76, 44]] as Pt[]) p.poly('#050506', [[o + m * x, y], [o + m * (x + 8), y], [o + m * (x + 10), y + 5], [o + m * (x + 2), y + 5]]);
-      }
-    },
-  }),
+      p.poly('#060708', ...both(holes, W).flat().map(([x, y]): Pt[] => {
+        const m = x > W / 2 ? -1 : 1;
+        return [[x - 15 * m, y - 7], [x + 6 * m, y - 7], [x + 15 * m, y + 7], [x - 6 * m, y + 7]];
+      }));
+    };
+    return {
+      frame: [30, 1394, 1105, 583],
+      ddr4: true,
+      twin: true,
+      spill: 0.7,
+      body: mirrored([[82, 1050], [68, 1036], [82, 815], [34, 780], [34, 742], [54, 736], ...top], W),
+      raised: [
+        { pts: mirrored([[318, 958], [102, 740], [56, 736], ...top], W), up: 0.75, slope: 2.4 },
+        { pts: mirrored([[420, 853], [366, 795]], W), up: 0.8, col: '#08090b', finish: 'gloss', slope: 0.15, back: { col: pale ? '#dcdcd4' : '#17181b', finish: 'satin' } },
+      ],
+      light: [
+        [[150, 654], [165, 590], [176, 584], [512, 584], [534, 610], [890, 610], [912, 584], [1248, 584], [1259, 590], [1274, 654], [1184, 654], [1156, 682], [268, 682], [240, 654]],
+        ...both([[34, 742], [34, 688], [92, 616], [112, 624], [58, 690], [54, 736]], W),
+      ],
+      back: (p) => {
+        name(p);
+        const ink = pale ? '#1d1e21' : '#b9bcc2';
+        smallPrint(p, 428, 690, [806], 20, ink);
+        smallPrint(p, 446, 930, [834], 12, ink);
+        code(p, 700, 803, 920, 828, ink);
+        p.word('CE', 975, 832, 44, ink, { weight: 600 });
+      },
+      art: (p) => {
+        name(p);
+        p.group(712, () => {
+          p.tech('VENGEANCE', 666, 824, 296, '#e4e6e9', { h: 38, slant: 0.12, weight: 0.34, gap: 0.1, hollow: '#08090b' });
+          const box: Pt[] = [[822, 804], [884, 804], [884, 844], [822, 844]];
+          for (const [i, col] of ['#e0409a', '#4a7de0', '#35c98c', '#d9c033'].entries()) p.line(col, 4, [box[i]!, box[(i + 1) % 4]!]);
+          p.word('RGB', 853, 824, 48, '#f2f3f5', { weight: 700 });
+          p.word('PRO', 934, 824, 84, '#e4e6e9', { weight: 300 });
+        });
+      },
+    };
+  },
   'vengeance-lpx': () => {
     const teeth = (x0: number, n: number): Pt[] => range(n).flatMap((i): Pt[] => [[x0 + i * 40, 975], [x0 + 4 + i * 40, 962], [x0 + 18 + i * 40, 962], [x0 + 22 + i * 40, 975]]);
     return {
@@ -732,8 +816,7 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
       p.line('rgba(255,255,255,0.34)', 3, ...both([[290, 350], [348, 271], [742, 267]], W));
       p.line('rgba(255,255,255,0.2)', 3, ...both([[286, 357], [762, 291], [828, 206]], W));
     };
-    /** `tag` is where the DDR5 tag sits: at the lower left whichever face is seen. */
-    const print = (p: Pen, tag: number) => {
+    const print = (p: Pen) => {
       recess(p);
       // The step down to the narrow blocks at both ends.
       p.line('rgba(0,0,0,0.75)', 4, ...both([[150, 326], [152, 462], [276, 466], [284, 508]], W));
@@ -746,10 +829,9 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
         p.dots('#dfe3e6', 8.5, [[1005, 294], [967, 338]]);
         p.dots('#111215', 3, [[977, 308], [995, 326]]);
       });
-      p.group(tag, () => {
-        const x = tag - 406;
-        p.poly('#b9c1c7', [[x + 314, 436], [x + 509, 436], [x + 499, 486], [x + 304, 486]]);
-        p.tech('DDR5', tag, 461, 156, '#15171b', { h: 32, slant: 0.25, weight: 0.17, gap: 0.3 });
+      p.group(406, () => {
+        p.poly('#b9c1c7', [[314, 436], [509, 436], [499, 486], [304, 486]]);
+        p.tech('DDR5', 406, 461, 156, '#15171b', { h: 32, slant: 0.25, weight: 0.17, gap: 0.3 });
       });
       p.group(978, () => {
         p.tech('Λ', 916, 77, 52, '#8ff0ea', { h: 38, weight: 0.17 });
@@ -759,24 +841,24 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
     return {
       frame: [55, 1901, 585, 27],
       key: 0.489,
+      twin: true,
       body: mirrored([[282, 512], [274, 466], [152, 480], [150, 325], [80, 290], [60, 195], [55, 140], [72, 129], [188, 83], [214, 98], [790, 96], [850, 131]], W),
       raised: [{ pts: mirrored([[380, 77], [770, 43]], W).concat([[1166, 82], [1106, 117], [850, 117], [790, 82]]), up: 0.45, col: '#0c0d0f', finish: 'satin', slope: 0.1 }],
       light: [mirrored([[850, 131], [790, 96], [214, 98], [188, 83], [72, 129], [55, 140], [60, 110], [262, 27]], W)],
       back: (p) => {
-        print(p, W - 406);
-        // Turned over, the sticker is still on its right.
-        p.group(541, () => {
-          p.poly('#08090a', rect(266, 325, 816, 483));
-          p.poly('#e9eaec', rect(278, 336, 601, 476));
-          smallPrint(p, 296, 584, [350, 372, 394], 13, '#4a4c50');
-          code(p, 296, 417, 471, 452, '#1a1b1e');
-          p.word('CE', 660, 422, 96, '#e9eaec', { weight: 500 });
-          p.line('#e9eaec', 4, [[740, 372], [752, 430], [782, 430], [794, 372], [736, 372]], [[728, 362], [806, 432]], [[806, 362], [728, 432]]);
-          smallPrint(p, 616, 806, [463], 11, '#e9eaec');
-          p.dots('#e9eaec', 12, [[640, 358], [680, 358], [720, 358]]);
+        print(p);
+        p.group(1415, () => {
+          p.poly('#08090a', rect(1140, 325, 1690, 483));
+          p.poly('#e9eaec', rect(1152, 336, 1475, 476));
+          smallPrint(p, 1170, 1458, [350, 372, 394], 13, '#4a4c50');
+          code(p, 1170, 417, 1345, 452, '#1a1b1e');
+          p.word('CE', 1534, 422, 96, '#e9eaec', { weight: 500 });
+          p.line('#e9eaec', 4, [[1614, 372], [1626, 430], [1656, 430], [1668, 372], [1610, 372]], [[1602, 362], [1680, 432]], [[1680, 362], [1602, 432]]);
+          smallPrint(p, 1490, 1680, [463], 11, '#e9eaec');
+          p.dots('#e9eaec', 12, [[1514, 358], [1554, 358], [1594, 358]]);
         });
       },
-      art: (p) => print(p, 406),
+      art: print,
     };
   },
   'viper-venom': () => ({
@@ -817,6 +899,7 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
     return {
       frame: [18, 1895, 690, 82],
       key: 0.489,
+      twin: true,
       body: [[52, 212], [335, 147], [540, 238], [650, 197], [945, 247], [1240, 194], [1360, 234], [1562, 140], [1860, 205], [1842, 338], [1810, 366], [1748, 612], [1176, 612], [1188, 588], [950, 624], [716, 588], [732, 612], [165, 612], [108, 372], [84, 352]],
       emboss: vents,
       light: [
@@ -843,8 +926,7 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
       art: (p) => {
         plate(p);
         p.poly(ink, [[106, 254], [248, 296], [244, 304], [108, 263]], [[545, 390], [660, 418], [656, 423], [552, 393]], [[1235, 418], [1248, 409], [1292, 404], [1280, 412]], [[1572, 321], [1580, 312], [1790, 248], [1788, 257]]);
-        // T-Force's wings and name.
-        p.poly(ink, [[833, 258], [910, 279], [945, 284], [967, 280], [944, 305], [944, 364], [919, 310], [868, 291]], [[950, 362], [950, 309], [976, 277], [1056, 257], [1044, 273], [990, 290], [985, 297], [1031, 283], [1013, 307], [969, 322]]);
+        wings(p, 945, 311, 223, ink);
         p.tech('T-FORCE', 946, 396, 288, ink, { h: 38, slant: -0.12, weight: 0.27, gap: 0.12 });
         p.poly(ink, [[292, 290], [412, 327], [395, 362], [274, 325]]);
         p.line(ink, 4, [[405, 327], [518, 361], [502, 391], [392, 359]]);
@@ -854,30 +936,31 @@ export const RAM_DESIGNS: Record<RamLookId, DesignFor | null> = {
       },
     };
   },
+  // Pixels of the maker's own picture, square-on, at twice its size.
   'vulcan-z': () => {
-    const c = 361;
-    const m = (pts: Pt[]): Pt[] => pts.map(([x, y]) => [2 * c - x, y]).reverse() as Pt[];
-    const top: Pt[] = [[30, 812], [225, 812], [238, 850], [251, 850], [241, 812], [268, 812], [281, 850], [298, 850], [288, 812]];
-    const foot: Pt[] = [[c, 936], [312, 925], [302, 943], [75, 943], [62, 880], [30, 838]];
+    const W = 944;
+    const face = (p: Pen) => {
+      p.line('rgba(0,0,0,0.42)', 2.4, [[25, 95], [130, 95], [150, 130], [472, 221], [806, 130], [838, 95], [919, 95]]);
+      p.line('rgba(255,255,255,0.34)', 1.8, [[25, 98], [129, 98], [149, 133], [472, 224], [807, 133], [839, 98], [919, 98]]);
+      p.line('rgba(255,255,255,0.3)', 2, [[24, 68], [300, 68]], [[320, 68], [350, 68]], [[374, 68], [568, 68]], [[592, 68], [623, 68]], [[646, 68], [919, 68]]);
+    };
+    const slots: Pt[][] = both([[302, 78], [317, 78], [331, 113], [326, 118], [317, 116], [312, 110]], W);
+    const deep: Pt[][] = both([[354, 78], [372, 78], [395, 132], [390, 138], [380, 136], [374, 129]], W);
     return {
-      frame: [27, 694, 966, 810],
+      frame: [22, 922, 264, 63],
       ddr4: true,
-      body: [...top, ...m(top), ...m(foot).slice(0, -1), ...foot],
-      raised: [
-        // The big chevron the two halves of the face step down from, and the three small windows.
-        { pts: [[32, 839], [92, 839], [106, 861], [314, 921], [301, 942], [76, 942], [63, 880]], up: 0.6, slope: 0.4 },
-        { pts: [[690, 837], [634, 837], [600, 869], [408, 921], [421, 942], [646, 942], [659, 880]], up: 0.6, slope: 0.4 },
-        ...[105, 138, 171].map((x): Raised => {
-          const y = (x - 105) * 0.15;
-          return { pts: [[x, 822 + y], [x + 14, 822 + y], [x + 22, 842 + y], [x + 8, 842 + y]], up: 0.5, slope: 0.3 };
-        }),
-      ],
+      body: mirrored([[413, 238], [92, 238], [75, 150], [37, 132], [25, 97], [22, 64], [298, 64], [303, 79], [320, 79], [315, 64], [348, 64], [354, 79], [375, 79], [369, 64]], W).concat([[531, 238], [546, 211], [472, 232], [398, 211]]),
+      dents: [...slots, ...deep],
+      emboss: range(3).map((i) => shift([[134, 97], [152, 97], [160, 116], [156, 120], [144, 119]], i * 42, i * 10)),
+      twin: true,
       art: (p, ink) => {
-        wings(p, c, 856, 1.08, ink);
-        p.tech('T-FORCE', c, 885, 88, ink, { h: 12, weight: 0.24, gap: 0.14 });
-        p.group(585, () => {
-          p.tech('VULCAn', 570, 918, 78, ink, { h: 13, slant: 0.35, weight: 0.2 });
-          p.tech('Z', 624, 917, 26, ink, { h: 17, slant: 0.35, weight: 0.24 });
+        face(p);
+        wings(p, 472, 125, 91, ink);
+        p.tech('T-FORCE', 472, 160, 114, ink, { h: 16, slant: -0.12, weight: 0.27, gap: 0.12 });
+        p.group(768, () => {
+          p.tech('V', 709, 205, 30, ink, { h: 25, slant: 0.3, weight: 0.2 });
+          p.tech('ULCAn', 762, 208, 86, ink, { h: 17, slant: 0.3, weight: 0.24, gap: 0.16 });
+          p.tech('Z', 824, 205, 34, ink, { h: 24, slant: 0.3, weight: 0.2 });
         });
       },
     };
@@ -895,21 +978,4 @@ function crucial(p: Pen, x: number, y: number, w: number, ink: string) {
   p.word('crucial', x, y, w, ink, { weight: 600 });
   p.word('by Micron', x, y + w * 0.24, w * 0.36, ink, { weight: 500 });
   p.line(ink, 0.8, [[x - w * 0.4, y + w * 0.24], [x - w * 0.22, y + w * 0.24]], [[x + w * 0.22, y + w * 0.24], [x + w * 0.4, y + w * 0.24]]);
-}
-/**
- * The Vengeance's field of small triangles: it fills the plate under the ridge round the name, largest beside the ridge and
- * thinning out towards the ends. `y0` is the ridge's height at the ends, `drop` how far it falls beside the name.
- */
-function triangles(p: Pen, col: string, y0: number, y1: number, drop: number) {
-  const step = 6.4;
-  const slope = [y0 === 60 ? 48 : 70, y0 === 60 ? 114 : 110] as const;
-  for (let r = 0, y = y0 + 4; y < y1; r++, y += step * 0.87) {
-    for (let x = 18 + (r % 2) * (step / 2); x < 176; x += step) {
-      const ridge = y0 + drop * Math.min(1, Math.max(0, (x - slope[0]) / (slope[1] - slope[0])));
-      if (y < ridge + 5) continue;
-      const near = x < 100 ? (x - 18) / 82 : 1 - (x - 100) / 95;
-      const s = 0.9 + near * 1.9;
-      for (const q of both([[x, y - s], [x + s, y + s * 0.8], [x - s, y + s * 0.8]])) p.poly(col, q);
-    }
-  }
 }

@@ -59,6 +59,8 @@ export interface Tech {
   gap?: number;
   turn?: number;
   accent?: string;
+  /** Letters drawn as an outline, filled with this colour. */
+  hollow?: string;
   /** How round its corners are, as a share of the height; sharp when left out. */
   round?: number;
 }
@@ -80,6 +82,7 @@ export function techWord(g: CanvasRenderingContext2D, text: string, w: number, c
   g.lineWidth = weight;
   g.lineJoin = 'miter';
   g.lineCap = 'butt';
+  if (o.hollow) g.miterLimit = 2;
   const tall = 1 - weight;
   let at = -w / h / 2;
   const run = (s: Stroke, wide: number, c: string) => {
@@ -100,7 +103,7 @@ export function techWord(g: CanvasRenderingContext2D, text: string, w: number, c
     }
     g.stroke();
   };
-  glyphs.forEach(([q, strokes], i) => {
+  const letters = () => glyphs.forEach(([q, strokes], i) => {
     // Strokes running up and down end level with the top and bottom.
     for (const s of strokes) {
       const e = weight / 2;
@@ -110,11 +113,19 @@ export function techWord(g: CanvasRenderingContext2D, text: string, w: number, c
         if (p[1] === r[1]) ends[a]![0] += (Math.sign(p[0] - r[0]) * e) / Math.max(0.2, q * sx);
         else if (p[1] === 0 || p[1] === 1) ends[a]![1] += (Math.sign(p[1] - r[1]) * e) / tall;
       }
-      run(ends, q * sx, col);
+      run(ends, q * sx, ink);
     }
     if (text[i] === 'e') run([[0, 0.5], [1, 0.5]], q * sx, o.accent ?? col);
     at += q * sx + weight + gap;
   });
+  let ink = col;
+  letters();
+  if (o.hollow) {
+    ink = o.hollow;
+    at = -w / h / 2;
+    g.lineWidth = weight * 0.42;
+    letters();
+  }
   g.restore();
 }
 

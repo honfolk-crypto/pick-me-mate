@@ -174,9 +174,9 @@ function pen(g: CanvasRenderingContext2D, across: (x: number) => number, Y: (y: 
  * Paint the edges of parts pressed out of the plate (`up`) or into it, as light from above shows them: an edge facing the
  * light is bright and one facing away is dark. The steps themselves are too shallow to build.
  */
-function pressed(p: Pen, shapes: Pt[][], up: boolean, pale: boolean, w: number) {
+function pressed(p: Pen, shapes: Pt[][], up: boolean, pale: boolean, dim: boolean, w: number) {
   for (const s of shapes) {
-    if (!up) p.poly(pale ? 'rgba(40,46,58,0.08)' : 'rgba(0,0,0,0.3)', s);
+    if (!up) p.poly(pale ? 'rgba(40,46,58,0.08)' : `rgba(0,0,0,${dim ? 0.3 : 0.12})`, s);
     const turn = Math.sign(s.reduce((a, [x, y], i) => a + x * s[(i + 1) % s.length]![1] - s[(i + 1) % s.length]![0] * y, 0));
     s.forEach((a, i) => {
       const b = s[(i + 1) % s.length]!;
@@ -248,7 +248,10 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
   const [b0, b1] = [mid - PCB / 2, mid + PCB / 2];
 
   const bare = c.look === 'crucial-bare';
-  const pale = new THREE.Color(c.colour).getHSL({ h: 0, s: 0, l: 0 }).l > 0.6;
+  const { l: light, s: strong } = new THREE.Color(c.colour).getHSL({ h: 0, s: 0, l: 0 });
+  const pale = light > 0.6;
+  /** Black and grey kits: a coloured one's grooves are shaded less. */
+  const dim = !pale && strong < 0.35;
   const D = (c.look && RAM_DESIGNS[c.look]?.(pale)) || PLAIN;
 
   // ----- circuit board and its gold contacts, 144 a side, either side of the key notch -----
@@ -353,16 +356,17 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
   const bump = relief ? { bumpMap: relief, bumpScale: 1.6 } : {};
   const fronts: THREE.BufferGeometry[] = [];
   /** Give parts millimetre picture coordinates and remember them for the print. */
-  const mapped = (q: THREE.BufferGeometry) => {
+  const mapped = (q: THREE.BufferGeometry, turned = false) => {
     const at = q.getAttribute('position');
     const uv = q.getAttribute('uv');
-    for (let i = 0; i < at.count; i++) uv.setXY(i, at.getX(i), at.getY(i));
+    for (let i = 0; i < at.count; i++) uv.setXY(i, turned ? len - at.getX(i) : at.getX(i), at.getY(i));
     fronts.push(q);
     return q;
   };
+  const twin = !!D.twin || D.twist !== undefined;
   /** The same outline for the far plate: turned about where the plates are twins, or else simply behind the near one. */
-  const far = (pts: Pt[]): Pt[] => (D.twist === undefined ? pts : pts.map(([x, y]): Pt => [fx0 + fx1 - x, y]).reverse());
-  const same = [mapped(block(D.body, f1 - PLATE, f1, 0.35, true)), mapped(block(far(D.body), f0, f0 + PLATE, 0.35, true))];
+  const far = (pts: Pt[]): Pt[] => (!twin ? pts : pts.map(([x, y]): Pt => [fx0 + fx1 - x, y]).reverse());
+  const same = [mapped(block(D.body, f1 - PLATE, f1, 0.35, true)), mapped(block(far(D.body), f0, f0 + PLATE, 0.35, true), twin)];
   // The closed top, a little lower than the plates so the seam between them shows.
   const line = Math.min(top + 0.4, h - 1.6);
   const low = D.twist === undefined ? h : Y(D.twist);
@@ -372,7 +376,7 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
   for (const r of D.raised ?? []) {
     const d = INSET * r.up * 0.95;
     for (const back of [false, true]) {
-      const q = mapped(back ? rise(far(r.pts), f0, d, r.slope ?? 0.2) : rise(r.pts, f1, d, r.slope ?? 0.2));
+      const q = mapped(back ? rise(far(r.pts), f0, d, r.slope ?? 0.2) : rise(r.pts, f1, d, r.slope ?? 0.2), back && twin);
       const col = (back && r.back?.col) || r.col;
       const finish = (back && r.back?.finish) || r.finish || 'paint';
       if (!col && finish === 'paint') same.push(q);
@@ -449,7 +453,7 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
     });
     const hues = (light as THREE.MeshStandardMaterial).emissiveMap;
     const over = { color: '#000000', emissive: '#ffffff', transparent: true, depthWrite: false, roughness: 1, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 } as const;
-    const skins = (from: THREE.BufferGeometry[]) => ([1, -1] as const).flatMap((sign) => decal(from, 'z', sign, len, H, D.twist === undefined) ?? []);
+    const skins = (from: THREE.BufferGeometry[]) => ([1, -1] as const).flatMap((sign) => decal(from, 'z', sign, len, H, !twin) ?? []);
     if (lamps) add(skins(bars), reg.mat({ ...over, emissiveMap: lamps }), false);
     if (!spill || !hues) return;
     // The shape of the glow on one set of picture coordinates, the drifting colours on the other.
@@ -461,7 +465,7 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
       q.setAttribute('uv1', uv.clone());
       for (let i = 0; i < uv.count; i++) uv.setXY(i, (at.getX(i) / len) * 0.8, 0.5);
     }
-    add(on, reg.mat({ ...over, emissiveMap: hues, alphaMap: spill, emissiveIntensity: 0.55 }), false);
+    add(on, reg.mat({ ...over, emissiveMap: hues, alphaMap: spill, emissiveIntensity: 0.55 * (D.spill ?? 1) }), false);
   };
 
   // ----- light bar: frosted plastic with the colours running along it -----
@@ -505,10 +509,22 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
     const w = 0.3 / mm;
     for (const back of [false, true])
       print(face(back ? 'back' : 'print', (p) => {
-        pressed(p, D.dents ?? [], false, pale, w);
-        pressed(p, D.emboss ?? [], true, pale, w);
+        pressed(p, D.dents ?? [], false, pale, dim, w);
+        pressed(p, D.emboss ?? [], true, pale, dim, w);
         (back && D.back ? D.back : D.art)(p, ink);
-      }, back && D.twist === undefined), 'z', back ? -1 : 1);
+      }, back && !twin), 'z', back ? -1 : 1);
+    if (D.sticker) {
+      const [x0, y0, x1, y1] = D.sticker.box;
+      const [wide, tall] = [(x1 - x0) * mm, ((y1 - y0) / (fy0 - fy1)) * H];
+      const t = printTexture(`ram|sticker|${c.look}|${H}|${len}`, wide, tall, (g2) => {
+        g2.translate(-wide / 2, -tall / 2);
+        D.sticker!.art(pen(g2, (x) => (x - x0) * mm, (y) => ((y - y0) / (y1 - y0)) * tall, mm, false));
+      }, 768);
+      // Flat across the highest parts it covers.
+      const proud = Math.max(0, ...(D.raised ?? []).map((q) => q.up)) * INSET * 0.95 + 0.04;
+      const centre = ((x0 + x1) / 2 - fx0) * mm;
+      if (t) add([new THREE.PlaneGeometry(wide, tall).rotateY(Math.PI).translate(twin ? len - centre : centre, Y((y0 + y1) / 2), f0 - proud)], reg.mat({ map: t, roughness: 0.45, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -16 }), false);
+    }
     if (D.top) {
       const t = printTexture(`ram|top|${c.look}|${pale}|${len}`, len, STICK_T, (g2) => {
         g2.translate(-len / 2, -STICK_T / 2);
