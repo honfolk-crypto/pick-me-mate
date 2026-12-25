@@ -2265,9 +2265,66 @@ const edge = (w: number, platinum: boolean): PsuSpec => {
   };
 };
 
+/** ROG's squared capitals, 10 high, traced from the unit: their strokes' middles, with the slanted cuts. */
+const ROG_CAPS: Record<string, [width: number, ...strokes: Pt[][]]> = {
+  R: [9, [[1, 10], [1, 1], [8, 1], [8, 5.6], [3, 5.6]], [[4, 5.4], [8.4, 9.6]]],
+  E: [8, [[8.4, 1], [1, 1], [1, 9], [7.8, 9]], [[1, 5], [7.2, 5]]],
+  P: [8.6, [[1, 10], [1, 1], [7.6, 1], [7.6, 6.2], [2, 6.2]]],
+  U: [8.6, [[1, 0], [1, 9], [7.6, 9], [7.6, 0]]],
+  B: [8.8, [[1, 1], [6.6, 1], [6.6, 5], [1, 5]], [[6, 5], [7.8, 5], [7.8, 9], [1, 9], [1, 0]]],
+  L: [7.4, [[1, 0], [1, 9], [7.4, 9]]],
+  I: [2, [[1, 0], [1, 10]]],
+  C: [8, [[8.6, 1], [1, 1], [1, 9], [8, 9]]],
+  O: [8.6, [[3, 9], [1, 7.4], [1, 1], [7.6, 1], [7.6, 9], [2.4, 9]]],
+  F: [8, [[1, 10], [1, 1], [8.6, 1]], [[1, 5.2], [7.4, 5.2]]],
+  G: [8.8, [[8.8, 1], [1, 1], [1, 9], [7.8, 9], [7.8, 4.8], [4.8, 4.8]]],
+  A: [8.6, [[1, 10], [1, 1], [7.6, 1], [7.6, 10]], [[1, 6.6], [7.6, 6.6]]],
+  M: [10, [[1, 10], [1, 1.4], [5, 6], [9, 1.4], [9, 10]]],
+  S: [8.4, [[8.6, 1], [1, 1], [1, 5], [7.4, 5], [7.4, 9], [0, 9]]],
+};
+const rogCaps = (text: string, [a, b, c, d]: Rect, ink: string): Draw => (g) => {
+  let wide = -1.6;
+  for (const ch of text) wide += (ROG_CAPS[ch]?.[0] ?? 3) + 1.6;
+  g.save();
+  g.translate(a, b);
+  g.scale((c - a) / wide, (d - b) / 10);
+  g.lineJoin = 'miter';
+  for (const ch of text) {
+    const [w, ...strokes] = ROG_CAPS[ch] ?? [3];
+    line(g, ink, 2, ...strokes);
+    g.translate(w + 1.6, 0);
+  }
+  g.restore();
+};
+/** The model's name in dots, seven rows of them, as printed. */
+const DOTS: Record<string, string> = {
+  S: '.#######/##....../##....../########/......##/......##/.######.', T: '########/...##.../...##.../...##.../...##.../...##.../...##...',
+  R: '########/##....##/##....##/##.#####/##..##../##...##./##....##', I: '##/##/##/##/##/##/##', X: '##....##/.##..##./..####../..####../..####../.##..##./##....##',
+  W: '##....##/##....##/##....##/##.##.##/########/##....##/#......#', 0: '######/##..##/##..##/##..##/##..##/##..##/######', 1: '###/.##/.##/.##/.##/.##/.##',
+  2: '######/....##/....##/######/##..../##..../######', 5: '######/##..../##..../######/....##/....##/######', 7: '######/....##/....##/...##./..##../..##../..##..',
+  8: '######/##..##/##..##/######/##..##/##..##/######',
+};
+const dotted = (text: string, [a, b, c, d]: Rect, ink: string): Draw => (g) => {
+  const chars = [...text].map((ch) => (DOTS[ch] ?? '....').split('/'));
+  const gap = 1.9;
+  const wide = chars.reduce((q, ch) => q + ch[0]!.length + gap, -gap - 1);
+  const [px, py] = [(c - a) / wide, (d - b) / 6];
+  g.fillStyle = ink;
+  g.beginPath();
+  let x = a;
+  for (const rows of chars) {
+    rows.forEach((row, j) => [...row].forEach((q, i) => {
+      if (q !== '#') return;
+      g.moveTo(x + i * px + 0.3, b + j * py);
+      g.arc(x + i * px, b + j * py, 0.3, 0, 7);
+    }));
+    x += (rows[0]!.length + gap) * px;
+  }
+  g.fill();
+};
 /** The lit eye shines through a hexagon mesh that covers the fan side and runs down both long sides. */
 const rogAura = (w: number): PsuSpec => {
-  const mesh = hexes(5.2, 0.95);
+  const mesh = hexes(5.2, 0.8);
   const side = (fan: FanEdge, u: number, v: number, line0: number, line1: number, text: Pt): Side => {
     const up = fan === 'fan-up';
     const past = (x: number, y: number) => (up ? 1 : -1) * (line0 + ((line1 - line0) * x) / 180 - y);
@@ -2278,20 +2335,19 @@ const rogAura = (w: number): PsuSpec => {
         line(g, '#0a0b0c', 1.4, [[0, line0], [180, line1]]);
         line(g, '#4a4d52', 0.4, [[0, line0 + (up ? 1 : -1)], [180, line1 + (up ? 1 : -1)]]);
         const [x, y] = text;
-        words(g, 'REPUBLIC OF GAMERS', [x, y, x + 62, y + 3.4], WHITE, '800');
-        words(g, `STRIX${w}W`, [x, y + 5.3, x + 62, y + 10.8], '#c3c6ca', '700', COND);
-        // The line's name is printed in dots.
-        for (let i = 0; i < 70; i++) line(g, '#26282b', 0.26, [[x + i * 0.9, y + 5], [x + i * 0.9, y + 11]]);
-        for (let i = 0; i < 7; i++) line(g, '#26282b', 0.26, [[x, y + 5.2 + i * 0.9], [x + 62, y + 5.2 + i * 0.9]]);
+        rogCaps('REPUBLIC OF GAMERS', [x, y, x + 62, y + 3.4], WHITE)(g);
+        dotted(`STRIX${w}W`, [x + 0.3, y + 5.7, x + 61.7, y + 11], '#d3d6da')(g);
       },
       more: (k, f) => k.lit(`${fan}-eye`, f, [180, 86], (g) => {
+        // Behind the holes is a plain dark wall, lit a little round the eye.
+        block(g, '#141619', [0, 0, 180, 86]);
         const c = g.createLinearGradient(-0.1, 0, 24, 0);
         for (const [o, q] of [[0, '#8a2be8'], [0.3, '#b04cff'], [0.55, '#ff5fd0'], [1, '#ff9adf']] as [number, string][]) c.addColorStop(o, q);
         g.shadowColor = '#c04cff';
         g.shadowBlur = 14;
         rog(u, v, 71, c)(g);
         g.shadowBlur = 0;
-      }, -1.2),
+      }, -1.12),
     };
   };
   const [near, far] = [side('fan-down', 135.5, 53.5, 71.5, 11.5, [10, 11.3]), side('fan-up', 140, 31.5, 13.5, 73, [20, 64.3])];
@@ -2299,7 +2355,7 @@ const rogAura = (w: number): PsuSpec => {
     steel: '#26282b',
     fan: {
       ac: 'left', at: [90, 75, 66, 7, '#17181a', 19],
-      holes: (s) => hexes(4, 0.8)(s, but(inRects([6, 4, 176, 146]), [8, 7, 18, 17], [162, 7, 172, 17], [8, 133, 18, 143], [162, 133, 172, 143])),
+      holes: (s) => hexes(4.4, 0.7)(s, but(inRects([6, 4, 176, 146]), [8, 7, 18, 17], [162, 7, 172, 17], [8, 133, 18, 143], [162, 133, 172, 143])),
       more: (k, f) => {
         cornerScrews([13, 12], [167, 12], [13, 138], [167, 138])(k, f);
         k.print('hub', f, [180, 150], (g) => {
@@ -2323,8 +2379,8 @@ const rogAura = (w: number): PsuSpec => {
         outline(g, WHITE, 0.4, [96, 57, 139.5, 64.3], 0.8);
         rog(107, 61, 9.5, WHITE)(g);
         line(g, WHITE, 0.3, [[114, 58], [114, 62.8]]);
-        words(g, 'REPUBLIC OF', [117, 58.2, 134, 60], WHITE, '700');
-        words(g, 'GAMERS', [117, 61, 128, 62.8], WHITE, '700');
+        rogCaps('REPUBLIC OF', [117, 58.2, 135, 60], WHITE)(g);
+        rogCaps('GAMERS', [117, 61, 128, 62.8], WHITE)(g);
         words(g, '0 dB Fan', [75.5, 44.5, 87, 46.2], WHITE, '600');
         label(g, 'ON', 91, 35.3, 1.9, WHITE);
         label(g, 'OFF', 91, 41.3, 1.9, WHITE);
@@ -2342,8 +2398,8 @@ const rogAura = (w: number): PsuSpec => {
       rows: [six([34, 45], 't', [6, 14, 28.7], [6, 29, 43.3], [6, 43.7, 58], [8, 58.5, 77.7], [8, 78, 97], [V12, 97.5, 117]), six([56, 67], 't', [18, 14, 54], [10, 54.5, 77.5], [8, 78, 97], [8, 97.5, 117], [2, 129, 136])],
       ink: (g) => {
         rog(61.5, 11.2, 13, WHITE)(g);
-        words(g, 'REPUBLIC OF', [69.5, 8.6, 94, 10.8], WHITE, '800');
-        words(g, 'GAMERS', [69.5, 11.8, 85.5, 13.9], WHITE, '800');
+        rogCaps('REPUBLIC OF', [69.5, 8.6, 94, 10.8], WHITE)(g);
+        rogCaps('GAMERS', [69.5, 11.8, 85.5, 13.9], WHITE)(g);
         line(g, WHITE, 0.4, [[13.6, 25], [13.6, 22], [16.5, 22]], [[55.5, 22], [79.5, 22]], [[58.7, 22], [58.7, 25]], [[94.5, 22], [116.8, 22], [116.8, 25]]);
         label(g, 'Peripheral / SATA / Molex', 36, 22, 2, WHITE);
         label(g, 'CPU / PCI-E', 87, 22, 1.8, WHITE);

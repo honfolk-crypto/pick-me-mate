@@ -413,7 +413,7 @@ export class PsuKit extends CaseKit {
     const t = this.r.tex(new THREE.CanvasTexture(c));
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
-    this.sheet(f, size, d, this.r.own(new THREE.MeshStandardMaterial({ color: '#000000', map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 1.25, transparent: true, depthWrite: false })));
+    this.sheet(f, size, d, this.r.own(new THREE.MeshStandardMaterial({ color: '#000000', map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 1.25 })));
   }
   /** A side of sheet metal with holes painted black on white. */
   holed(name: string, f: THREE.Matrix4, size: Pt, draw: Draw, d = 0, base = this.p.steel) {
