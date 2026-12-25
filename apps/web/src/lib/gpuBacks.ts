@@ -113,22 +113,23 @@ const hornLines: Draw = (g, ink) => {
     g.stroke();
   }
 };
-/** A toothed wheel with a hub and three spokes. */
-const gear = (teeth: number): Draw => (g, ink) => {
+/** A toothed wheel in outline from angle a0 to a1 (degrees, clockwise from the right), with a shaft hole or three-way spokes. */
+const gear = (teeth: number, a0 = 0, a1 = 360, spokes = false): Draw => (g, ink) => {
   g.strokeStyle = ink;
-  g.lineWidth = 0.05;
-  g.beginPath();
-  for (let i = 0; i < teeth * 4; i++) {
-    const a = ((i + 0.5) / (teeth * 4)) * Math.PI * 2;
-    const r = i % 4 < 2 ? 0.97 : 0.82;
-    g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-  }
-  g.closePath();
-  g.stroke();
-  for (const r of [0.6, 0.24]) {
+  g.lineWidth = spokes ? 0.045 : 0.075;
+  g.lineJoin = 'round';
+  const path = (p: Pt[], close: boolean) => {
     g.beginPath();
-    g.arc(0, 0, r, 0, Math.PI * 2);
+    for (const [a, r] of p) g.lineTo(Math.cos(a * TURN) * r, Math.sin(a * TURN) * r);
+    if (close) g.closePath();
     g.stroke();
+  };
+  const n = teeth * 4;
+  path(Array.from({ length: n }, (_, i): Pt => [((i + 0.5) / n) * 360, i % 4 < 2 ? 0.96 : 0.8]).filter(([a]) => a >= a0 && a <= a1), a1 - a0 === 360);
+  if (!spokes) return path(Array.from({ length: 25 }, (_, i): Pt => [a0 + ((a1 - a0) * i) / 24, 0.4]), a1 - a0 === 360);
+  for (const mid of [150, 270, 30]) {
+    const side = (r: number, half: number) => Array.from({ length: 9 }, (_, i): Pt => [mid - half + (half * i) / 4, r]);
+    path([...side(0.72, 48), ...side(0.36, 38).reverse()], true);
   }
 };
 
@@ -1111,25 +1112,38 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'asrock-taichi': {
-    col: '#1b1c1f',
-    box: [37, 326, 621, 548],
+    col: '#121316',
+    gap: [0.535, 0.66, 0.15],
+    box: [0, 0, 1200, 456],
     draw(b) {
-      const G = '#c79a55';
-      const S = '#2c2d31';
-      b.poly(S, [37, 372], [80, 372], [150, 440], [250, 440], [262, 452], [140, 452], [70, 384], [37, 384]);
-      b.poly(S, [621, 340], [621, 400], [470, 548], [432, 548]);
-      for (const [x, y, r, n] of [[79, 384, 40, 12], [268, 365, 42, 12], [321, 416, 96, 26], [200, 487, 66, 18], [396, 412, 30, 10]] as const) b.mark(gear(n), x, y, r, G);
-      amd(b, 90, 438, 92, G);
-      b.text('TAICHI', 362, 341, 64, G, { style: '700', stretch: 1.3 });
-      b.line(G, 1.8, [486, 330], [402, 410], [390, 428], [346, 428], [226, 545], [88, 545]);
-      b.spring(143, 332, 252, 440, '#37322e');
-      b.window([420, 347], [470, 347], [415, 402]);
-      b.window([490, 347], [512, 347], [415, 452], [415, 420]);
-      b.window([532, 347], [578, 347], [588, 358], [588, 368], [444, 526], [420, 512], [420, 470]);
-      b.window([588, 394], [588, 448], [508, 531], [464, 531]);
-      b.window([588, 470], [588, 520], [578, 531], [528, 531]);
-      for (const q of hatch([[80, 500], [330, 500], [330, 530], [80, 530]], 128, 32, 12)) b.slot(...q);
-      b.screws([[321, 416], [432, 515], [85, 484], [248, 489]]);
+      const G = '#d9a046';
+      const S = '#1e1f23';
+      // Slightly raised bands along the slot edge and across the plate.
+      b.poly(S, [0, 60], [45, 60], [118, 150], [230, 150], [230, 166], [104, 166], [36, 78], [0, 78]);
+      b.poly(S, [440, 0], [530, 0], [576, 60], [760, 60], [800, 0], [1140, 0], [1140, 14], [812, 14], [776, 72], [560, 72]);
+      b.line(G, 3.5, [15, 38], [80, 123], [235, 123]);
+      b.mark(gear(16, 0, 180), 88, 125, 90, G);
+      b.mark(gear(16), 480, 82, 90, G);
+      b.mark(gear(30, 112, 345, true), 592, 197, 200, G);
+      b.mark(gear(16, 165, 320), 742, 203, 84, G);
+      b.mark(gear(20, 188, 352), 343, 360, 150, G);
+      b.line(G, 5, [925, 0], [705, 222], [645, 225], [428, 456]);
+      b.line(G, 3, [598, 274], [735, 274], [820, 365], [792, 398]);
+      b.line(G, 3.5, [0, 290], [22, 315], [250, 315], [293, 360], [415, 360]);
+      b.line(G, 3, [530, 0], [578, 48], [742, 48]);
+      amd(b, 110, 243, 190, G);
+      b.text('TAICHI', 677, 27, 126, G, { style: '800', stretch: 1.3 });
+      b.text('LED', 668, 356, 26, G, { style: '700' });
+      b.spring(226, 14, 444, 250, '#3b2a26');
+      // The far fan blows out between slanted struts.
+      b.window([800, 45], [868, 45], [788, 126], [788, 58]);
+      b.window([905, 48], [1100, 48], [1100, 62], [836, 338], [788, 288], [788, 168]);
+      b.window([1064, 146], [1064, 334], [958, 444], [840, 444], [840, 376]);
+      b.window([1090, 122], [1122, 90], [1122, 192], [1090, 226]);
+      b.window([1122, 240], [1122, 420], [1100, 444], [992, 444], [1090, 344], [1090, 272]);
+      for (const x of [100, 205, 310, 425, 530]) b.slot([x + 44, 380], [Math.min(x + 138, 600), 380], [Math.min(x + 94, 600), 440], [x, 440]);
+      b.screws([[23, 362], [100, 350], [433, 360], [621, 358], [762, 282], [813, 408]], '#a8813f');
+      b.screws([[592, 199], [592, 19], [764, 57]]);
     },
   },
 
