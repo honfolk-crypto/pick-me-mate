@@ -5,7 +5,7 @@ Height and width are the ATX (86 × 150 mm) and SFX (64 × 125 mm) standard size
 
 ## Measured units
 
-All sixty-two units, 33 designs, are drawn side by side from pictures measured in mm: the fan side with its real hole pattern and
+All sixty-two units, 34 designs, are drawn side by side from pictures measured in mm: the fan side with its real hole pattern and
 the fan behind it, the AC end, the cable sockets where they sit, and the print on the long sides.
 
 - `psuLookList.ts` says which catalogue entry gets which design.
