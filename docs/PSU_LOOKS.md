@@ -116,6 +116,5 @@ Two shapes to know about:
   print, black screws and unchanged sockets are assumed.
 - In a small case where the unit stands beside the board (NR200P), its AC end is drawn at the top. In a chamber behind the
   tray, its fan is drawn facing the panel behind the tray.
-- Units standing across the front of a small case, above the graphics card, are still plain boxes.
 - The ROG strip's position and the EDGE step's depth (about 32 mm) are read from what the sources say, not measured.
 - The insides of the SHIFT Crystal are typical parts, not that unit's layout.
