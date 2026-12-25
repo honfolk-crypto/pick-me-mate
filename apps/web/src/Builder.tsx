@@ -457,7 +457,7 @@ export function Builder() {
           />
         </div>
       </main>
-      <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures come from the makers, via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> or the makers' own product pages, and belong to them. CPU photos are free-licence photos from Wikimedia Commons, credited on each part page.{AMAZON_AU_TAG && ` ${AMAZON_DISCLOSURE}`}</p><nav className="legal-links" aria-label="Site rules"><Link to="/terms">Terms of Service</Link><Link to="/conduct">Code of Conduct</Link><Link to="/privacy">Privacy Policy</Link></nav></footer>
+      <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures come from the makers, via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> or the makers' own product pages, and belong to them.{AMAZON_AU_TAG && ` ${AMAZON_DISCLOSURE}`}</p><nav className="legal-links" aria-label="Site rules"><Link to="/terms">Terms of Service</Link><Link to="/conduct">Code of Conduct</Link><Link to="/privacy">Privacy Policy</Link></nav></footer>
       {dialog?.kind === 'pick' && (
         <Picker
           cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} gpuMount={state.gpuMount} onPick={pick} onClose={() => setDialog(null)} onDetails={openDetails}

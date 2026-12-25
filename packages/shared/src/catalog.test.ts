@@ -285,6 +285,10 @@ describe('part pictures', () => {
     expect(parts.filter((p) => p.image && !existsSync(new URL(`../../../apps/web/public${p.image}`, import.meta.url))).map((p) => p.slug)).toEqual([]);
   });
 
+  it("only uses the makers' pictures (no Wikipedia or Wikimedia photos)", () => {
+    expect(parts.filter((p) => p.image && !/^\/parts\/(icecat|maker)\//.test(p.image)).map((p) => `${p.slug} <- ${p.image}`)).toEqual([]);
+  });
+
   it("never borrows a case, cooler or fan picture from another colour or radiator size", () => {
     const wrong = parts.filter((p) => {
       const from = p.image?.match(/^\/parts\/maker\/((?:case|cool|fan)-.+)\.\w+$/)?.[1];

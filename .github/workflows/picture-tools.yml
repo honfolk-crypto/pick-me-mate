@@ -1,6 +1,6 @@
 # Runs one picture script from tools/pictures/ on GitHub's servers (which can reach the photo sites) and commits what
 # it saved. Starts when tools/pictures/request.txt changes on a claude/* branch. Its first line is
-# "<script> <mode>", for example "commons.mjs apply" or "cpu-boxes.mjs preview".
+# "<script> <mode>", for example "part-picks.mjs fetch" or "cpu-boxes.mjs preview".
 name: Picture tools
 
 on:
