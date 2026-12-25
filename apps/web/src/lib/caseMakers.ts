@@ -5,6 +5,7 @@
 import type * as THREE from 'three';
 import type { CaseLookId } from './caseLookList';
 import type { CaseKit, Face, Hole, Pattern, Rect } from './caseKit';
+import { line, screw } from './casePa602';
 import { frame, glassPanel, ports } from './caseParts';
 import { bar, onBack, plus, sails, sideFans, sideFrame, type CaseStyle } from './caseStyle';
 
@@ -17,22 +18,21 @@ const BRICK: Pattern = { k: 'brick', p: 12, q: 12.8 };
 
 
 /** The floor with its opening under the power supply, and the framed dust filter over it, `cols` x `rows` cells. */
-export function floorFilter(k: CaseKit, [d0, d1]: [number, number], f: Rect, [cols, rows]: [number, number], under: Pattern) {
+export function floorFilter(k: CaseKit, [d0, d1]: [number, number], f: Rect, [cols, rows]: [number, number], under: Pattern, net = k.m.dark) {
   const { W, m } = k;
   k.plate('bottom', [d0, 0, d1, W], -2, 0, m.shell, [{ r: f, rad: 3 }]);
   k.mesh('bottom', f, -1, under);
-  cells(k, f, [cols, rows]);
+  cells(k, f, [cols, rows], net);
 }
 /** A filter's frame, split into cells of fine mesh. */
-export function cells(k: CaseKit, f: Rect, [cols, rows]: [number, number]) {
-  const { m } = k;
+export function cells(k: CaseKit, f: Rect, [cols, rows]: [number, number], net = k.m.dark) {
   const [w, h] = [(f[2] - f[0]) / cols, (f[3] - f[1]) / rows];
   const win = Array.from({ length: cols * rows }, (_, i): Rect => {
     const [c, r] = [i % cols, Math.floor(i / cols)];
     return [f[0] + c * w + 3, f[1] + r * h + 3, f[0] + (c + 1) * w - 3, f[1] + (r + 1) * h - 3];
   });
-  k.plate('bottom', [f[0] - 6, f[1] - 6, f[2] + 6, f[3] + 6], 0, 2.4, m.dark, win.map((r) => ({ r, rad: 2 })), 3);
-  k.mesh('bottom', f, 1.2, DUST, [], 0, m.dark);
+  k.plate('bottom', [f[0] - 6, f[1] - 6, f[2] + 6, f[3] + 6], 0, 2.4, net, win.map((r) => ({ r, rad: 2 })), 3);
+  k.mesh('bottom', f, 1.2, DUST, [], 0, net);
 }
 /** Four feet: [from, to] of the rear and front pairs, `wide` across, sloping in by `slope` towards the middle of the case. */
 export function blocks(k: CaseKit, rear: [number, number], front: [number, number], wide: number, slope: number, m: THREE.Material = k.m.shell, inset = 0) {
@@ -911,16 +911,18 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       slots: 7,
       slotW: 100,
       vent: { k: 'hex', p: 8.4, open: 0.7 },
-      ventPts: plus(230, [15, 55, 140, 210], 16),
+      // AIR 903: the corners are cut deep for the slots the fan slides up and down in.
+      ventPts: [[110, 55], [195, 55], [195, 86], [213, 86], [213, 173], [195, 173], [195, 207], [110, 207], [110, 173], [92, 173], [92, 86], [110, 86]],
+      cuts: [88, 98, 203, 213].flatMap((z): Hole[] => [[56, 82], [178, 205]].map(([y0, y1]) => ({ r: [z - 2.2, y0!, z + 2.2, y1!], rad: 2.2 }))),
+      ventScrews: [[88, 76], [213, 76], [88, 200], [213, 200]],
       covers: { k: 'hex', p: 6, open: 0.6 },
       areas: [{ r: onBack(230, [18, 222, 48, 360]), p: { k: 'hex', p: 8.4, open: 0.7 }, rad: 2 }],
-      screws: [44, 416],
-      screwLen: 8,
+      screws: [],
     },
     tray: {},
     shroud: { top: [{ r: [28, 58, 288, 190], p: { k: 'hex', p: 8.4, open: 0.65 } }, { r: [30, 31, 88, 46] }, { r: [138, 31, 200, 46] }, { r: [250, 31, 312, 46] }, { r: [296, 170, 338, 188] }], side: [] },
     shroudTo: [345, 440],
-    front(k) {
+    front(k, _L, o) {
       const { W, D, m } = k;
       const face: Pt[] = [[14, 3], [W - 14, 3], [W - 3, 16], [W, 60], [W, 410], [W - 3, 456], [W - 14, 470], [14, 470], [3, 456], [0, 410], [0, 60], [3, 16]];
       const r: Rect = [8, 12, 222, 462];
@@ -940,8 +942,11 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
           if (i < n - 1) holes.push({ pts: ([[b - 3, v + p / 2 + 5], [b - 3, v + p * 1.5 - 5], [a + 5, v + p]] as Pt[]).map(([d, h]) => [u(d), h]) });
         }
         k.plate(f, ([[442, 0], [472, 0], [472, 472], [442, 472]] as Pt[]).map(([d, h]) => [u(d), h]), -6, -0.5, m.shell, holes);
-        k.box(f, f === 'side' ? [442, 8, 472, 464] : [D - 472, 8, D - 442, 464], -12, -11, m.dark);
+        k.mesh(f, f === 'side' ? [444, 12, 470, 462] : [D - 470, 12, D - 444, 462], -5, { k: 'round', p: 3, open: 0.4 }, [], 0, m.shell);
       }
+      // The tab the mesh is pulled off by, with the name on it.
+      k.plate('front', [[93, 470], [97, 461], [133, 461], [137, 470]], -1, 0.6, m.trim);
+      k.text('front', 'MONTECH', 115, 465.6, 3.4, 0.7, { weight: 600, spacing: 0.08, color: k.shade(o.white ? -0.25 : 0.12) });
       k.box('front', [6, 0, W - 6, 3], -36, -6, m.shell);
       k.box('front', [6, 470, W - 6, 473], -36, -6, m.shell);
       k.plate('front', [12, 4, W - 12, 468], 446 - D, 447.5 - D, m.inner, [95, 237, 380].map((v) => ({ c: [117, v] as Pt, rad: 66 })));
@@ -958,16 +963,51 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       for (const [s, d] of [['USB3.0', 405], ['USB3.0', 380], ['TYPE-C', 360], ['Reset', 311], ['LED', 295]] as const) k.text('top', s, d, at - 9, 2.2, 0.1, { weight: 600, turn: Math.PI, color: k.shade(-0.6) });
     },
     bottom(k) {
-      const { W } = k;
-      floorFilter(k, [0, 444], [20, W - 188, 190, W - 44], [4, 2], { k: 'hex', p: 8.4, open: 0.65 });
+      const { W, m } = k;
+      floorFilter(k, [0, 444], [20, W - 188, 190, W - 44], [4, 2], { k: 'hex', p: 8.4, open: 0.65 }, m.shell);
       blocks(k, [0, 95], [360, 455], 42, 36);
+      // Where the drive cage hangs under the floor's front: four rows of screws and keyholes, so it can move 30 mm.
+      line(k, 'bottom', [[230, 46], [432, 46], [432, 184], [230, 184]], 0.05, 1.2);
+      for (const x of [262, 292, 371, 401]) {
+        const on = x === 292 || x === 401;
+        for (const z of [68, 164]) {
+          k.plate('bottom', [x - 2.4, z, x + 2.4, z + 9], 0.05, 0.25, m.dark, [], 2.4);
+          k.disc('bottom', x, z + 1, 4.4, 0.05, 0.25, m.dark);
+          if (on) k.disc('bottom', x, z + 6, 4.6, 0.25, 2.2, m.metal, 4.2);
+        }
+        if (on) k.disc('bottom', x, 116, 4.6, 0.05, 2, m.metal, 4.2);
+        else k.disc('bottom', x, 116, 1.6, 0.05, 0.25, m.dark);
+        for (const [a, b] of [[82, 109], [123, 158]] as const) line(k, 'bottom', [[x - 2, a], [x + 2, a], [x + 2, b], [x - 2, b]], 0.05, 0.5);
+      }
     },
-    sides(k) {
+    sides(k, _L, o) {
       const { D, m } = k;
       sideFrame(k, 440, [18, 20, 428, 456]);
       glassPanel(k, 'side', [0, 1, 441, 469], -4, 0, [12, 14, 12, 12]);
       k.plate('far', [D - 441, 1, D, 470], -2.5, 0, m.shell, [], 1);
-      k.text('back', 'MADE IN CHINA', 156, 22, 4, 0.15, { weight: 600, spacing: 0.15, color: k.shade(-0.3) });
+      k.text('back', 'MADE IN CHINA', 53, 21, 4.6, 0.15, { weight: 500, spacing: 0.15, color: k.shade(o.white ? -0.18 : 0.12) });
+      // Long knurled thumbscrews, bare steel on the white case; a grip pressed in both edges to pull the panels by; rivets.
+      for (const [z, y] of [[14, 43], [216, 41], [14, 430], [216, 430]] as const) {
+        const cap = o.white ? m.metal : m.dark;
+        k.disc('back', z, y, 4, 0, 1.2, cap);
+        k.disc('back', z, y, 4.6, 1.2, 9, cap, 4.3);
+        k.box('back', [z - 3, y - 0.5, z + 3, y + 0.5], 9, 9.1, k.paint(k.shade(-0.5)));
+        k.box('back', [z - 0.5, y - 3, z + 0.5, y + 3], 9, 9.1, k.paint(k.shade(-0.5)));
+      }
+      for (const [a, b] of [[5.5, 16.5], [224.5, 213.5]] as const) {
+        k.plate('back', [[a, 189], [b, 182], [b, 288], [a, 281]], 0, 2.6, m.shell);
+      }
+      for (const [z, y] of [[44, 4], [109, 4], [176, 4], [22, 29], [24, 54], [79, 54], [23, 190], [25, 206], [80, 199], [146, 213], [23, 359], [148, 360], [42, 373], [177, 373], [206, 387], [206, 454]] as const) screw(k, 'back', z, y, 0.05, 1.9);
+    },
+    inside(k, L, o) {
+      const { m } = k;
+      // The tray's pressed bosses, its strip with four tabs under the board, and the name pressed in the shroud.
+      for (const [x, y, r] of [[313, 91, 3.8], [387, 91, 3.8], [313, 152.4, 3.8], [387, 152.4, 3.8], [312, 261.3, 3.8], [386, 261.3, 3.8], [312, 322.5, 3.8], [386, 322.5, 3.8], [333, 220.3, 6.6], [333, 265.3, 6.6]] as const) {
+        k.disc('tray', x, y, r, 0, 1.4, m.inner, r - 1);
+        k.disc('tray', x, y, 1.6, 1.4, 1.5, m.dark);
+      }
+      if (!L.shroud) return;
+      k.text('side', 'MONTECH', 366, 392, 11, -4.8, { weight: 500, spacing: 0.06, color: k.shade(o.white ? -0.14 : 0.1) });
     },
   },
   'king-95': king(true),

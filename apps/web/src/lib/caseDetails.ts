@@ -66,6 +66,12 @@ import { AX500_TRAY } from './caseAx500';
 import { V350_TRAY } from './caseV350';
 import { DIVIDER_170_TRAY } from './caseDivider170';
 import { DIVIDER_370_TRAY } from './caseDivider370';
+import { G370A_TRAY } from './caseG370a';
+import { NV9_TRAY } from './caseNv9';
+import { G300A_TRAY } from './caseG300a';
+import { X5M_TRAY, X5_TRAY } from './caseX5';
+import { KING_45_TRAY } from './caseKing45';
+import { HS02_TRAY } from './caseHs02';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -366,6 +372,13 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'v350': V350_TRAY,
   'divider-170': DIVIDER_170_TRAY,
   'divider-370': DIVIDER_370_TRAY,
+  'g370a': G370A_TRAY,
+  'nv9': NV9_TRAY,
+  'g300a': G300A_TRAY,
+  'x5': X5_TRAY,
+  'x5m': X5M_TRAY,
+  'king-45': KING_45_TRAY,
+  'hs02': HS02_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,
@@ -881,10 +894,11 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
       { r: [244.4, 105.4, 285.1, 181.7], rim: 5.7, slit: 'cross', white: 1 },
       { r: [246.5, 229.1, 285.1, 303.7], rim: 5.7, slit: 'cross', white: 1 },
     ],
-    tiesU: [[131, 38.4, 12], [274.3, 39, 12], [111.5, 342.4, 12], [214.5, 343.5, 12]],
+    tiesU: [[271, 13.6, 8], [377, 14.8, 8], [131, 38.4, 12], [274.3, 39, 12], [111.5, 342.4, 12], [214.5, 343.5, 12]],
     tiesV: [[247.5, 80.9, 12], [281, 80.9, 12], [247.5, 205.1, 12], [281, 205.1, 12], [247.5, 328.3, 12], [281, 328.3, 12]],
     screws: [[67.1, 229.1], [154.2, 229.1], [37.8, 359.3], [148, 360.4], [263, 362], [378.9, 363.1]],
-    taps: [[24.9, 63.5], [24.9, 78.2], [163, 64], [193.4, 64], [205.2, 64.6], [267.6, 65.1], [336.1, 65.7], [315, 92.9], [391.3, 92.9], [315, 153.9], [391.3, 154.5], [336.1, 222], [315, 263.4], [391.3, 264], [336.1, 267.8], [315, 325], [391.3, 325.5], [336.1, 351.7], [201.6, 266.7], [37.8, 343], [267.6, 345.7]],
+    taps: [[24.9, 63.5], [24.9, 78.2], [163, 64], [193.4, 64], [205.2, 64.6], [267.6, 65.1], [336.1, 65.7], [336.1, 351.7], [201.6, 266.7], [37.8, 343], [267.6, 345.7]],
+    press: [[285.3, 68.3, 409, 344.5], [29, 320.7, 232.7, 334.5], [36, 326, 47, 333], [87.5, 326, 98.5, 333], [122.5, 326, 133.5, 333], [174.5, 326, 185.5, 333]],
   },
   '6500x': {
     open: [
