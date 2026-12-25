@@ -110,6 +110,14 @@ import { FARA_H1M } from './caseFaraH1m';
 import { FARA_R1_V2 } from './caseFaraR1';
 import { FARA_515XR } from './caseFara515xr';
 import { FARA_313, FARA_314 } from './caseFara313';
+import { SETA_D1 } from './caseSetaD1';
+import { SETA_A2 } from './caseSetaA2';
+import { SETA_A1 } from './caseSetaA1';
+import { N515 } from './caseInwinN515';
+import { I127 } from './caseInwin127';
+import { A1_PRIME } from './caseA1Prime';
+import { CM721 } from './caseCm721';
+import { C301 } from './caseC301';
 import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
 import { FLUX_REAR } from './caseFluxRear';
 import { SUGO_16 } from './caseSugo16';
@@ -129,7 +137,7 @@ import { PROART_PA602, PROART_PA602_WOOD } from './casePa602';
 import { ANTEC_FLUX } from './caseFlux';
 import { DEEPCOOL_CH360_DIGITAL } from './caseCh360';
 import { DEEPCOOL_CG530 } from './caseCg530';
-import { DEEPCOOL_CG580, DEEPCOOL_CG580_MESH } from './caseCg580';
+import { DEEPCOOL_CG580, DEEPCOOL_CG580_MESH, DEEPCOOL_CG580_PLAIN } from './caseCg580';
 import { DEEPCOOL_CH160, DEEPCOOL_CH160_MESH, DEEPCOOL_CH160_PLUS } from './caseCh160';
 import { CORSAIR_7000D } from './case7000d';
 import { CORSAIR_9000D } from './case9000d';
@@ -603,6 +611,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'ch270-digital': DEEPCOOL_CH270_DIGITAL,
   'ch360-digital': DEEPCOOL_CH360_DIGITAL,
   cg580: DEEPCOOL_CG580,
+  'cg580-plain': DEEPCOOL_CG580_PLAIN,
   'cg580-mesh': DEEPCOOL_CG580_MESH,
   ch160: DEEPCOOL_CH160,
   'ch160-mesh': DEEPCOOL_CH160_MESH,
@@ -2784,6 +2793,14 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'fara-515xr': FARA_515XR,
   'fara-313': FARA_313,
   'fara-314': FARA_314,
+  'seta-d1': SETA_D1,
+  'seta-a2': SETA_A2,
+  'seta-a1': SETA_A1,
+  'n515': N515,
+  'i127': I127,
+  'a1-prime': A1_PRIME,
+  'cm721': CM721,
+  'c301': C301,
   'shadow-800': SHADOW_800,
   'shadow-800-dx': SHADOW_800_DX,
   'shadow-800-fx': SHADOW_800_FX,

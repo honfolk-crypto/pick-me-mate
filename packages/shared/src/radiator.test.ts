@@ -88,7 +88,8 @@ describe('fan positions match the real cases', () => {
   });
   it('puts side-panel positions behind the tray, beside the board, or on a mesh panel only', () => {
     // Measured from Lian Li's own CAD file: the A3-mATX hangs its side fans on a bracket just inside the open side.
-    const inside = ['case-lian-li-a3-matx:side', 'case-lian-li-a3-matx-white:side'];
+    // InWin's straight-on picture: the N515's side fans are behind the sheet of mesh over its upper storey, above the glass.
+    const inside = ['case-lian-li-a3-matx:side', 'case-lian-li-a3-matx-white:side', 'case-inwin-n515:side'];
     const bad = cases
       // Nor where the only panel there is mesh (2000D).
       .filter((c) => c.specs.lay !== 'itx' && !c.specs.look?.sd.every((q) => q === 'mesh'))

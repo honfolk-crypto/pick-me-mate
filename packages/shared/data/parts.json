@@ -138088,5 +138088,3720 @@
     "ref": "maker's straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-seta-d1",
+  "name": "SETA D1 Black",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-SED1-B",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_d1/",
+  "specs": {
+   "D": 492.7,
+   "W": 232,
+   "H": 493.9,
+   "rx": 14,
+   "slotsIn": 5,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 394,
+   "cc": 182,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 117,
+    "len": 250,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 23.5,
+    "y": 64.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 417,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       79,
+       199,
+       319
+      ],
+      "140": [
+       30,
+       170,
+       310
+      ]
+     },
+     "cz": 116.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 52,
+     "y": 12,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "160": 2
+     },
+     "at": {
+      "120": [
+       52,
+       172,
+       292
+      ],
+      "140": [
+       86,
+       226
+      ],
+      "160": [
+       66,
+       226
+      ]
+     },
+     "cz": 138,
+     "own": {
+      "140": {
+       "cz": 128
+      },
+      "160": {
+       "cz": 128
+      }
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       76
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 152.7
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "tz": 30.5,
+   "ft": 13,
+   "sh": 373,
+   "sx": 352,
+   "inc": "3 × 140 mm fans (2 front, 1 rear)",
+   "notes": [
+    "Four 5.25-inch bays open to the front and up to eight 3.5-inch drives. A front radiator needs the drive trays and bays behind the front taken out; a card longer than 288 mm needs the trays beside it out.",
+    "Both side panels are steel, without a window."
+   ],
+   "src": [
+    "SilverStone SETA D1 (Scan)",
+    "https://www.scan.co.uk/products/silverstone-sed1-b-seta-d1-mid-tower-chassis-black-2x-usb-30-1x-usb-type-c-3x-140mm-fans-ssi-ceb-e-a"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2c2f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-inwin-n515",
+  "name": "N515 Black",
+  "brand": "InWin",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "IW-CS-N515BLK-3AL120",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/n515",
+  "specs": {
+   "D": 515,
+   "W": 225,
+   "H": 502,
+   "slotsIn": 12,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 385,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "top rear, on its side behind the fan bracket",
+    "at": "side",
+    "y": 12
+   },
+   "lay": "std",
+   "bd": {
+    "x": 21,
+    "y": 168
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 449,
+     "y": 200,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       200.5,
+       323.8
+      ]
+     },
+     "cz": 112.5
+    },
+    {
+     "id": "side",
+     "label": "Upper left side",
+     "ax": "fh",
+     "x": 65,
+     "y": 21.2,
+     "from": "l",
+     "cz": 202,
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 445,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 191.3,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 148
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 33,
+   "ft": 20.5,
+   "inc": "3 × Luna AL120 ARGB, 120 mm (2 front, 1 rear)",
+   "notes": [
+    "InWin also sells a version with one fan.",
+    "A radiator at the bottom has to be a slim one, with the graphics card holder taken out.",
+    "Two 3.5-inch drives fit behind the motherboard tray and two 2.5-inch drives on it."
+   ],
+   "src": [
+    "InWin N515 product page",
+    "https://www.in-win.com/en/gaming-chassis/n515"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-inwin-127",
+  "name": "127 Black",
+  "brand": "InWin",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "IW-CS-127BLK",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/127",
+  "specs": {
+   "D": 476,
+   "W": 210,
+   "H": 445,
+   "slotsIn": 31,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 345,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 14,
+    "z": 109
+   },
+   "lay": "std",
+   "bd": {
+    "x": 40,
+    "y": 110
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 427,
+     "y": 146,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       146,
+       266
+      ]
+     },
+     "cz": 107
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 36,
+     "y": 391,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 122
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 127,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 141
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 22,
+   "ft": 22,
+   "inc": "No fans included",
+   "notes": [
+    "Some shops sell it with two InWin fans added.",
+    "InWin gives 345 to 370 mm for the graphics card. The shorter one is used here.",
+    "A radiator at the bottom needs the graphics card holder taken out.",
+    "Two 3.5-inch drives fit beside the power supply and two 2.5-inch drives behind the motherboard."
+   ],
+   "src": [
+    "InWin 127 product page",
+    "https://www.in-win.com/en/gaming-chassis/127"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-seta-a1",
+  "name": "SETA A1 Silver",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-SEA1SB-G",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/SETA_A1/",
+  "specs": {
+   "D": 432,
+   "W": 225,
+   "H": 470,
+   "slotsIn": 14,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 350,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 113.6,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19,
+    "y": 34
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 382.4,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       67,
+       187,
+       307
+      ],
+      "140": [
+       76,
+       232
+      ],
+      "200": [
+       33,
+       236
+      ]
+     },
+     "cz": 112.5,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 26,
+     "y": 7,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       46,
+       166
+      ],
+      "140": [
+       26,
+       166
+      ]
+     },
+     "cz": 130
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       44
+      ],
+      "140": [
+       34
+      ]
+     },
+     "cz": 148.2
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.7,
+   "ft": 14,
+   "sh": 344,
+   "sx": 325,
+   "inc": "3 fans (2 × 200 mm front, 1 × 120 mm rear)",
+   "notes": [
+    "A power supply up to 210 mm fits with the drive cage moved to its forward position."
+   ],
+   "src": [
+    "SilverStone SETA A1 (Tom's Hardware)",
+    "https://www.tomshardware.com/reviews/silverstone-seta-a1"
+   ],
+   "look": {
+    "col": [
+     [
+      "Silver",
+      "#2a2b2e"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewers' photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-seta-a1-titanium",
+  "name": "SETA A1 Titanium",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-SEA1TB-G",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/SETA_A1/",
+  "specs": {
+   "D": 432,
+   "W": 225,
+   "H": 470,
+   "slotsIn": 14,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 350,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 113.6,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19,
+    "y": 34
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 382.4,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       67,
+       187,
+       307
+      ],
+      "140": [
+       76,
+       232
+      ],
+      "200": [
+       33,
+       236
+      ]
+     },
+     "cz": 112.5,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 26,
+     "y": 7,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       46,
+       166
+      ],
+      "140": [
+       26,
+       166
+      ]
+     },
+     "cz": 130
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       44
+      ],
+      "140": [
+       34
+      ]
+     },
+     "cz": 148.2
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.7,
+   "ft": 14,
+   "sh": 344,
+   "sx": 325,
+   "inc": "3 fans (2 × 200 mm front, 1 × 120 mm rear)",
+   "notes": [
+    "A power supply up to 210 mm fits with the drive cage moved to its forward position."
+   ],
+   "src": [
+    "SilverStone SETA A1 (Tom's Hardware)",
+    "https://www.tomshardware.com/reviews/silverstone-seta-a1"
+   ],
+   "look": {
+    "col": [
+     [
+      "Titanium",
+      "#2a2b2e"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewers' photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-seta-a1-rose-gold",
+  "name": "SETA A1 White and Rose Gold",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-SEA1GW-G",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/SETA_A1/",
+  "specs": {
+   "D": 432,
+   "W": 225,
+   "H": 470,
+   "slotsIn": 14,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 350,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 113.6,
+    "len": 180,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19,
+    "y": 34
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 382.4,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       67,
+       187,
+       307
+      ],
+      "140": [
+       76,
+       232
+      ],
+      "200": [
+       33,
+       236
+      ]
+     },
+     "cz": 112.5,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 26,
+     "y": 7,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       46,
+       166
+      ],
+      "140": [
+       26,
+       166
+      ]
+     },
+     "cz": 130
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       44
+      ],
+      "140": [
+       34
+      ]
+     },
+     "cz": 148.2
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     200
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.7,
+   "ft": 14,
+   "sh": 344,
+   "sx": 325,
+   "inc": "3 fans (2 × 200 mm front, 1 × 120 mm rear)",
+   "notes": [
+    "A power supply up to 210 mm fits with the drive cage moved to its forward position."
+   ],
+   "src": [
+    "SilverStone SETA A1 (Tom's Hardware)",
+    "https://www.tomshardware.com/reviews/silverstone-seta-a1"
+   ],
+   "look": {
+    "col": [
+     [
+      "Rose Gold",
+      "#eef0f2"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "reviewers' photos"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-seta-a2",
+  "name": "SETA A2 Black",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-SEA2Y-BG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_a2/",
+  "specs": {
+   "D": 538.5,
+   "W": 244.7,
+   "H": 521.4,
+   "rx": 10,
+   "slotsIn": 14,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 438,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 126,
+    "len": 240,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.9,
+    "y": 71.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 474.4,
+     "y": 46,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       76,
+       196,
+       316
+      ],
+      "140": [
+       46,
+       186,
+       326
+      ]
+     },
+     "cz": 122.4,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 14.4,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       70,
+       190,
+       310
+      ],
+      "140": [
+       46,
+       186,
+       326
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 315.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       60,
+       180,
+       300
+      ],
+      "140": [
+       42,
+       182,
+       322
+      ]
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 316,
+     "y": 474,
+     "w": 140,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       326
+      ],
+      "140": [
+       316
+      ]
+     },
+     "cz": 122.4
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 163.9
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "tz": 38,
+   "ft": 20.6,
+   "sh": 398,
+   "sx": 298,
+   "inc": "4 × 140 mm fans (3 front, 1 rear)",
+   "notes": [
+    "Eight drives fit in four cages behind the front. Fans on the side bracket or a front radiator need the cages out, and a card longer than 330 mm needs one of them out.",
+    "SilverStone lists a 420 mm radiator for the top too, but one reviewer found it too long for the case, so it isn't offered there.",
+    "Two more 120 mm fans fit on the power supply cover. They are not shown."
+   ],
+   "src": [
+    "SilverStone SETA A2 (APH Networks)",
+    "https://aphnetworks.com/index.php/reviews/silverstone-seta-a2"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2a2b2e"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-seta-a2-rose-gold",
+  "name": "SETA A2 White and Rose Gold",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-SEA2Y-GWG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_a2/",
+  "specs": {
+   "D": 538.5,
+   "W": 244.7,
+   "H": 521.4,
+   "rx": 10,
+   "slotsIn": 14,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 438,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 126,
+    "len": 240,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.9,
+    "y": 71.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 474.4,
+     "y": 46,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       76,
+       196,
+       316
+      ],
+      "140": [
+       46,
+       186,
+       326
+      ]
+     },
+     "cz": 122.4,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 14.4,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       70,
+       190,
+       310
+      ],
+      "140": [
+       46,
+       186,
+       326
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 315.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       60,
+       180,
+       300
+      ],
+      "140": [
+       42,
+       182,
+       322
+      ]
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 316,
+     "y": 474,
+     "w": 140,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       326
+      ],
+      "140": [
+       316
+      ]
+     },
+     "cz": 122.4
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 163.9
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "tz": 38,
+   "ft": 20.6,
+   "sh": 398,
+   "sx": 298,
+   "inc": "4 × 140 mm fans (3 front, 1 rear)",
+   "notes": [
+    "Eight drives fit in four cages behind the front. Fans on the side bracket or a front radiator need the cages out, and a card longer than 330 mm needs one of them out.",
+    "SilverStone lists a 420 mm radiator for the top too, but one reviewer found it too long for the case, so it isn't offered there.",
+    "Two more 120 mm fans fit on the power supply cover. They are not shown."
+   ],
+   "src": [
+    "SilverStone SETA A2 (APH Networks)",
+    "https://aphnetworks.com/index.php/reviews/silverstone-seta-a2"
+   ],
+   "look": {
+    "col": [
+     [
+      "Rose Gold",
+      "#eef0f2"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-inwin-a1-prime",
+  "name": "A1 Prime Black",
+  "brand": "InWin",
+  "type": "Mini-ITX",
+  "samplePriceCents": null,
+  "mpn": "IW-A1PRIME-BLACK",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/a1-prime",
+  "specs": {
+   "D": 343,
+   "W": 210,
+   "H": 273,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 320,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 140,
+    "pos": "top front, across the case",
+    "at": "cross",
+    "x1": 327,
+    "y": 12,
+    "z": 34
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 5,
+    "y": 15
+   },
+   "zones": [
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 28.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 132.5
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 198.7,
+     "y": 102,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom, under the floor",
+     "ax": "h",
+     "x": 52,
+     "y": 229,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 100,
+     "outer": 1
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ],
+    [
+     "side",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 18,
+   "ft": 42,
+   "inc": "2 × InWin 120 mm ARGB fans (1 rear, 1 side), and InWin's own 750 W Gold power supply",
+   "notes": [
+    "It comes with a 750 W 80 PLUS Gold power supply fitted, so you may not need to buy one.",
+    "The graphics card can be up to 55 mm thick."
+   ],
+   "src": [
+    "InWin A1 Prime product page",
+    "https://www.in-win.com/en/gaming-chassis/a1-prime"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-inwin-a1-prime-white",
+  "name": "A1 Prime White",
+  "brand": "InWin",
+  "type": "Mini-ITX",
+  "samplePriceCents": null,
+  "mpn": "IW-A1PRIME-WHITE",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/a1-prime",
+  "specs": {
+   "D": 343,
+   "W": 210,
+   "H": 273,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 320,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 140,
+    "pos": "top front, across the case",
+    "at": "cross",
+    "x1": 327,
+    "y": 12,
+    "z": 34
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 5,
+    "y": 15
+   },
+   "zones": [
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 28.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 132.5
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 198.7,
+     "y": 102,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom, under the floor",
+     "ax": "h",
+     "x": 52,
+     "y": 229,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 100,
+     "outer": 1
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ],
+    [
+     "side",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 18,
+   "ft": 42,
+   "inc": "2 × InWin 120 mm ARGB fans (1 rear, 1 side), and InWin's own 750 W Gold power supply",
+   "notes": [
+    "It comes with a 750 W 80 PLUS Gold power supply fitted, so you may not need to buy one.",
+    "The graphics card can be up to 55 mm thick."
+   ],
+   "src": [
+    "InWin A1 Prime product page",
+    "https://www.in-win.com/en/gaming-chassis/a1-prime"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eceef0"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-inwin-a1-prime-pink",
+  "name": "A1 Prime Pink",
+  "brand": "InWin",
+  "type": "Mini-ITX",
+  "samplePriceCents": null,
+  "mpn": "IW-A1PRIME-PINK",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/a1-prime",
+  "specs": {
+   "D": 343,
+   "W": 210,
+   "H": 273,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 320,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 140,
+    "pos": "top front, across the case",
+    "at": "cross",
+    "x1": 327,
+    "y": 12,
+    "z": 34
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 5,
+    "y": 15
+   },
+   "zones": [
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 28.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 132.5
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 198.7,
+     "y": 102,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom, under the floor",
+     "ax": "h",
+     "x": 52,
+     "y": 229,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 100,
+     "outer": 1
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ],
+    [
+     "side",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 18,
+   "ft": 42,
+   "inc": "2 × InWin 120 mm ARGB fans (1 rear, 1 side), and InWin's own 750 W Gold power supply",
+   "notes": [
+    "It comes with a 750 W 80 PLUS Gold power supply fitted, so you may not need to buy one.",
+    "The graphics card can be up to 55 mm thick."
+   ],
+   "src": [
+    "InWin A1 Prime product page",
+    "https://www.in-win.com/en/gaming-chassis/a1-prime"
+   ],
+   "look": {
+    "col": [
+     [
+      "Pink",
+      "#efb4c0"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-inwin-cm721",
+  "name": "CM721 Black",
+  "brand": "InWin",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "IW-CM721",
+  "makerUrl": "https://www.in-win.com/en/computer-chassis/cm-series/APAC",
+  "specs": {
+   "D": 435,
+   "W": 205,
+   "H": 411,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 155,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 38.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371.4,
+     "y": 88.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       88.6,
+       208.6
+      ]
+     },
+     "cz": 103
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 35,
+     "y": 10.6,
+     "w": 260,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       42,
+       164
+      ],
+      "140": [
+       38
+      ]
+     },
+     "cz": 104
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 57,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.6
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "tz": 26.5,
+   "ft": 21,
+   "sh": 287.6,
+   "sx": 331,
+   "dr": [
+    219,
+    321,
+    329,
+    355,
+    28,
+    175
+   ],
+   "inc": "No fans included",
+   "notes": [
+    "The glass side panel is an optional extra. The standard one is steel.",
+    "InWin gives 330 mm for the graphics card with fans or a radiator at the front, 360 mm without.",
+    "Takes one slim disc drive (9.5 mm), two 3.5-inch drives under the power supply cover and two 2.5-inch drives behind the motherboard."
+   ],
+   "src": [
+    "InWin CM series product page",
+    "https://www.in-win.com/en/computer-chassis/cm-series/APAC"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "solid",
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-gigabyte-c301-glass",
+  "name": "C301 GLASS Black",
+  "brand": "Gigabyte",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "GB-C301G",
+  "makerUrl": "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C",
+  "specs": {
+   "D": 458,
+   "W": 220,
+   "H": 486,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 56.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 410.4,
+     "y": 54,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       54,
+       174,
+       294
+      ],
+      "140": [
+       23,
+       164,
+       305
+      ]
+     },
+     "cz": 110,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 24,
+     "y": 4.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       24,
+       144,
+       264
+      ],
+      "140": [
+       64,
+       204
+      ]
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 78.1,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 146.5
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 27,
+   "ft": 21,
+   "sh": 364,
+   "sx": 330,
+   "dr": [
+    230,
+    330,
+    390,
+    416,
+    40,
+    140
+   ],
+   "inc": "4 × 120 mm ARGB (3 front, 1 rear)",
+   "notes": [
+    "Takes two 3.5-inch drives under the power supply cover and two 2.5-inch drives behind the motherboard.",
+    "Gigabyte gives 473 mm for its depth, the side panels' screws at the back included.",
+    "A holder for an upright graphics card is in the box. The riser cable is not."
+   ],
+   "src": [
+    "Gigabyte C301 GLASS product page",
+    "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232427"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-gigabyte-c301-glass-white",
+  "name": "C301 GLASS White",
+  "brand": "Gigabyte",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "GB-C301GW",
+  "makerUrl": "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C",
+  "specs": {
+   "D": 458,
+   "W": 220,
+   "H": 486,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 56.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 410.4,
+     "y": 54,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       54,
+       174,
+       294
+      ],
+      "140": [
+       23,
+       164,
+       305
+      ]
+     },
+     "cz": 110,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 24,
+     "y": 4.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       24,
+       144,
+       264
+      ],
+      "140": [
+       64,
+       204
+      ]
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 78.1,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 146.5
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 27,
+   "ft": 21,
+   "sh": 364,
+   "sx": 330,
+   "dr": [
+    230,
+    330,
+    390,
+    416,
+    40,
+    140
+   ],
+   "inc": "4 × 120 mm ARGB (3 front, 1 rear)",
+   "notes": [
+    "Takes two 3.5-inch drives under the power supply cover and two 2.5-inch drives behind the motherboard.",
+    "Gigabyte gives 473 mm for its depth, the side panels' screws at the back included.",
+    "A holder for an upright graphics card is in the box. The riser cable is not."
+   ],
+   "src": [
+    "Gigabyte C301 GLASS product page",
+    "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-gigabyte-c301-glass-v2",
+  "name": "C301 GLASS V2 Black",
+  "brand": "Gigabyte",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "GB-C301G V2",
+  "makerUrl": "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C-V2",
+  "specs": {
+   "D": 458,
+   "W": 220,
+   "H": 486,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 56.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 410.4,
+     "y": 54,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       54,
+       174,
+       294
+      ],
+      "140": [
+       23,
+       164,
+       305
+      ]
+     },
+     "cz": 110,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 24,
+     "y": 4.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       24,
+       144,
+       264
+      ],
+      "140": [
+       64,
+       204
+      ]
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 78.1,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 146.5
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 27,
+   "ft": 21,
+   "sh": 364,
+   "sx": 330,
+   "dr": [
+    230,
+    330,
+    390,
+    416,
+    40,
+    140
+   ],
+   "inc": "4 × 120 mm ARGB (3 front, 1 rear)",
+   "notes": [
+    "Takes two 3.5-inch drives under the power supply cover and two 2.5-inch drives behind the motherboard.",
+    "Gigabyte gives 473 mm for its depth, the side panels' screws at the back included.",
+    "A holder for an upright graphics card is in the box. The riser cable is not."
+   ],
+   "src": [
+    "Gigabyte C301 GLASS V2 product page",
+    "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C-V2"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232427"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-gigabyte-c301-glass-v2-white",
+  "name": "C301 GLASS V2 White",
+  "brand": "Gigabyte",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "GB-C301GW V2",
+  "makerUrl": "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C-V2",
+  "specs": {
+   "D": 458,
+   "W": 220,
+   "H": 486,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 56.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 410.4,
+     "y": 54,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       54,
+       174,
+       294
+      ],
+      "140": [
+       23,
+       164,
+       305
+      ]
+     },
+     "cz": 110,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 24,
+     "y": 4.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       24,
+       144,
+       264
+      ],
+      "140": [
+       64,
+       204
+      ]
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 78.1,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 146.5
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 27,
+   "ft": 21,
+   "sh": 364,
+   "sx": 330,
+   "dr": [
+    230,
+    330,
+    390,
+    416,
+    40,
+    140
+   ],
+   "inc": "4 × 120 mm ARGB (3 front, 1 rear)",
+   "notes": [
+    "Takes two 3.5-inch drives under the power supply cover and two 2.5-inch drives behind the motherboard.",
+    "Gigabyte gives 473 mm for its depth, the side panels' screws at the back included.",
+    "A holder for an upright graphics card is in the box. The riser cable is not."
+   ],
+   "src": [
+    "Gigabyte C301 GLASS V2 product page",
+    "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C-V2"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-cg580-4f",
+  "name": "CG580 4F Black",
+  "brand": "DeepCool",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "R-CG580-BKADA4-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CG580-4F-Panoramic-Tempered-Glass-Panels-Single-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19761.shtml",
+  "specs": {
+   "D": 437,
+   "W": 235,
+   "H": 501,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 176,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.2,
+    "y": 66.4
+   },
+   "slotsIn": 10.9,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 297,
+     "y": 78.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 49,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 147.2,
+     "cz140": 137.2
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 9,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       67.7
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 157.9
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 29,
+     "y": 353,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 150
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 302,
+     "y": 450,
+     "w": 121,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 117
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 7,
+   "tz": 35,
+   "ft": 23,
+   "sh": 379,
+   "sx": 291.4,
+   "inc": "4 × 120 mm ARGB PWM (three at the side, with reversed blades, and one at the rear)",
+   "notes": [
+    "Takes rear-connector ATX and mATX motherboards.",
+    "The place on the floor takes a fan or a 3.5 inch drive.",
+    "The slot block turns for a card standing upright on a riser cable (sold separately)."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CG580-4F-Panoramic-Tempered-Glass-Panels-Single-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19761.shtml"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot block turns"
+    }
+   ],
+   "look": {
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures",
+    "col": [
+     [
+      "Black",
+      "#1c1d20"
+     ]
+    ]
+   },
+   "rs": [
+    "side"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-cg580",
+  "name": "CG580 Black",
+  "brand": "DeepCool",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "R-CG580-BKNDA0-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CG580-Panoramic-ATX-Case/2024/18933.shtml",
+  "specs": {
+   "D": 437,
+   "W": 235,
+   "H": 501,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 176,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.2,
+    "y": 66.4
+   },
+   "slotsIn": 10.9,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 297,
+     "y": 78.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 49,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 147.2,
+     "cz140": 137.2
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 9,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       67.7
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 157.9
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 29,
+     "y": 353,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 150
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 302,
+     "y": 450,
+     "w": 121,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 117
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "rx": 7,
+   "tz": 35,
+   "ft": 23,
+   "sh": 379,
+   "sx": 291.4,
+   "inc": "No fans included",
+   "notes": [
+    "No USB-C port at the front: two USB 3.0 ports and one for sound.",
+    "Takes rear-connector ATX and mATX motherboards.",
+    "The place on the floor takes a fan or a 3.5 inch drive.",
+    "The slot block turns for a card standing upright on a riser cable (sold separately)."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CG580-Panoramic-ATX-Case/2024/18933.shtml"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot block turns"
+    }
+   ],
+   "look": {
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures",
+    "col": [
+     [
+      "Black",
+      "#1c1d20"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-cg580-4f-white",
+  "name": "CG580 4F White",
+  "brand": "DeepCool",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "R-CG580-WHADA4-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CG580-4F-WH-Panoramic-Tempered-Glass-Panels-Single-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19762.shtml",
+  "specs": {
+   "D": 437,
+   "W": 235,
+   "H": 501,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 176,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.2,
+    "y": 66.4
+   },
+   "slotsIn": 10.9,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 297,
+     "y": 78.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 49,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 147.2,
+     "cz140": 137.2
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 9,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       67.7
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 157.9
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 29,
+     "y": 353,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 150
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 302,
+     "y": 450,
+     "w": 121,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 117
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 7,
+   "tz": 35,
+   "ft": 23,
+   "sh": 379,
+   "sx": 291.4,
+   "inc": "4 × 120 mm ARGB PWM (three at the side, with reversed blades, and one at the rear)",
+   "notes": [
+    "Takes rear-connector ATX and mATX motherboards.",
+    "The place on the floor takes a fan or a 3.5 inch drive.",
+    "The slot block turns for a card standing upright on a riser cable (sold separately)."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CG580-4F-Panoramic-Tempered-Glass-Panels-Single-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19761.shtml"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot block turns"
+    }
+   ],
+   "look": {
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures",
+    "col": [
+     [
+      "White",
+      "#eceef0"
+     ]
+    ],
+    "fans": "White"
+   },
+   "rs": [
+    "side"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-cg580-white",
+  "name": "CG580 White",
+  "brand": "DeepCool",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "R-CG580-WHNDA0-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/CG580-WH-Panoramic-ATX-Case/2024/18934.shtml",
+  "specs": {
+   "D": 437,
+   "W": 235,
+   "H": 501,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 176,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 24.2,
+    "y": 66.4
+   },
+   "slotsIn": 10.9,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 297,
+     "y": 78.5,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "on": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 49,
+     "y": 8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 147.2,
+     "cz140": 137.2
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 9,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       67.7
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 157.9
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 29,
+     "y": 353,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 150
+    },
+    {
+     "id": "floor",
+     "label": "Floor (in front of the PSU)",
+     "ax": "h",
+     "x": 302,
+     "y": 450,
+     "w": 121,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 117
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "rx": 7,
+   "tz": 35,
+   "ft": 23,
+   "sh": 379,
+   "sx": 291.4,
+   "inc": "No fans included",
+   "notes": [
+    "No USB-C port at the front: two USB 3.0 ports and one for sound.",
+    "Takes rear-connector ATX and mATX motherboards.",
+    "The place on the floor takes a fan or a 3.5 inch drive.",
+    "The slot block turns for a card standing upright on a riser cable (sold separately)."
+   ],
+   "src": [
+    "DeepCool product page and manual",
+    "https://www.deepcool.com/products/Cases/CG580-Panoramic-ATX-Case/2024/18933.shtml"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "Riser cable (sold separately); the slot block turns"
+    }
+   ],
+   "look": {
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "drawings in the maker's manual and its straight-on pictures",
+    "col": [
+     [
+      "White",
+      "#eceef0"
+     ]
+    ],
+    "fans": "White"
+   }
+  }
  }
 ]
