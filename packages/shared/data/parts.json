@@ -137258,5 +137258,375 @@
     "ref": "maker's straight-on pictures of every side"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-515xr",
+  "name": "FARA 515XR Black",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FA515XR-BG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_515xr/",
+  "specs": {
+   "D": 402.5,
+   "W": 204.8,
+   "H": 484.5,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 350,
+   "cc": 159,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5,
+    "y": 65.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 355.6,
+     "y": 70,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       70,
+       190,
+       310
+      ],
+      "140": [
+       110,
+       250
+      ]
+     },
+     "cz": 102.4,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 5.2,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       27,
+       147,
+       267
+      ],
+      "140": [
+       22,
+       162
+      ]
+     },
+     "cz": 115.5,
+     "own": {
+      "120": {
+       "cz": 125
+      }
+     },
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 82.4,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       82.4
+      ]
+     },
+     "cz": 135.1
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 24,
+   "ft": 15,
+   "sh": 373,
+   "sx": 340,
+   "inc": "4 × 120 mm rainbow fans (3 front, 1 rear)",
+   "notes": [
+    "The fans' rainbow colours are fixed: they can't be set.",
+    "Two more 120 mm fans fit on the shroud. They are not shown."
+   ],
+   "src": [
+    "SilverStone FARA 515XR (Umart)",
+    "https://www.umart.com.au/product/silverstone-fara-515x-tg-atx-case-black-sst-fa515xr-bg-79181"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232427"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-515xr-white",
+  "name": "FARA 515XR White",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FA515XR-WG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_515xr/",
+  "specs": {
+   "D": 402.5,
+   "W": 204.8,
+   "H": 484.5,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 350,
+   "cc": 159,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5,
+    "y": 65.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 355.6,
+     "y": 70,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       70,
+       190,
+       310
+      ],
+      "140": [
+       110,
+       250
+      ]
+     },
+     "cz": 102.4,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 5.2,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       27,
+       147,
+       267
+      ],
+      "140": [
+       22,
+       162
+      ]
+     },
+     "cz": 115.5,
+     "own": {
+      "120": {
+       "cz": 125
+      }
+     },
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 82.4,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       82.4
+      ]
+     },
+     "cz": 135.1
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 24,
+   "ft": 15,
+   "sh": 373,
+   "sx": 340,
+   "inc": "4 × 120 mm rainbow fans (3 front, 1 rear)",
+   "notes": [
+    "The fans' rainbow colours are fixed: they can't be set.",
+    "Two more 120 mm fans fit on the shroud. They are not shown."
+   ],
+   "src": [
+    "SilverStone FARA 515XR (Umart)",
+    "https://www.umart.com.au/product/silverstone-fara-515x-tg-atx-case-black-sst-fa515xr-bg-79181"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eef0f2"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
  }
 ]
