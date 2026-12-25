@@ -113,6 +113,8 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'fan-thermalright-tl-h12-x28-r9': { c: ['Black', 'White'], size: 120 },
   'fan-thermalright-tl-k12-x28-r9': { c: ['Black', 'White'], size: 120 },
   'fan-thermalright-tl-c12c-x28': { c: ['Black', 'White'], size: 120 },
+  'fan-thermalright-tl-uc36': { c: ['Black', 'White'], size: 120 },
+  'fan-thermalright-tl-ub36': { c: ['Black', 'White'], size: 120 },
   'fan-thermalright-tl-m12q-x3': { c: ['Black', 'White'], size: 120 },
   'fan-thermalright-tl-m12qr-x3': { c: ['Black', 'White'], size: 120 },
   'fan-tryx-rota-sl-argb-120': { c: ['Black', 'White'], size: 120 },

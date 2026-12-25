@@ -78,6 +78,8 @@ export type MeasuredLookId =
   | 'mf120-halo2'
   | 'id-a620'
   | 'id-af125'
+  | 'tl-uc36'
+  | 'tl-ub36'
   | 'wonder-tornado'
   | 'id-214'
   | 'cg-t12'
@@ -230,6 +232,8 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'mobius-120': { sizes: [120], unlit: 1 },
   'mf120-halo2': { sizes: [120] },
   'id-a620': { sizes: [120], unlit: 1 },
+  'tl-uc36': { sizes: [120], uni: 3 },
+  'tl-ub36': { sizes: [120], uni: 3 },
   'id-af125': { sizes: [120], unlit: 1 },
   'wonder-tornado': { sizes: [120], unlit: 1 },
   'id-214': { sizes: [120], unlit: 1 },
@@ -349,6 +353,8 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-thermalright-tl-c12c-x28': 'tl-c12c-x28',
   'fan-thermalright-tl-m12q-x3': 'tl-m12q',
   'fan-thermalright-tl-m12qr-x3': 'tl-m12q',
+  'fan-thermalright-tl-uc36': 'tl-uc36',
+  'fan-thermalright-tl-ub36': 'tl-ub36',
 };
 
 /**

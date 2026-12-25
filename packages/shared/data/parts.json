@@ -45033,6 +45033,94 @@
  },
  {
   "category": "fan",
+  "slug": "fan-thermalright-tl-uc36",
+  "name": "TL-UC36 Black",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-uc36/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 78.56,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-uc36-white",
+  "name": "TL-UC36 White",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-uc36w/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 78.56,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-ub36",
+  "name": "TL-UB36 Black",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-ub36/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "t": 25,
+   "rpm": 2150,
+   "cfm": 69,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-ub36-white",
+  "name": "TL-UB36 White",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-ub36w/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "t": 25,
+   "rpm": 2150,
+   "cfm": 69,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-noctua-nf-a14-industrialppc-3000-pwm",
   "name": "NF-A14 industrialPPC-3000 PWM",
   "brand": "Noctua",

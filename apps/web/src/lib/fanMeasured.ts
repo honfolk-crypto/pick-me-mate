@@ -344,6 +344,8 @@ const R9: Blades = { n: 9, r: [21, 30, 38, 46, 55], sweep: [0, 17, 31, 43, 54], 
 const H12: Blades = { n: 7, r: [21, 30, 38, 46, 55], sweep: [0, 13, 25, 35, 44], gap: [16, 14, 13, 13, 15], point: 0.3 };
 const H15: Blades = { n: 11, r: [21.5, 30, 38, 46, 55.5], sweep: [0, 6, 14, 24, 37], gap: [17, 17, 17, 17, 19], point: 0.2 };
 const WT12: Blades = { n: 9, r: [25, 30, 35, 40, 45, 50, 55.5], sweep: [0, -6, -13, -22, -31, -40, -47], gap: [11, 11, 12, 12, 13, 15, 21], point: 0.45 };
+const UC12: Blades = { n: 9, r: [19.5, 25, 30, 35, 40, 45, 50, 53], sweep: [0, 13, 22, 30.5, 38.5, 45, 50.5, 52], gap: [4, 6, 7, 8, 8, 8, 8, 8] };
+const UB12: Blades = { ...K12, r: [25.6, 32, 40, 48, 56.5] };
 const ID12: Blades = { n: 7, r: [20.5, 30, 40, 50, 56], sweep: [0, 15, 30, 42, 49], gap: [12, 15.5, 14, 13, 12], point: 0.2 };
 const M12Q: Blades = { n: 7, r: [20.5, 30, 40, 50, 53.2], sweep: [0, 9, 20, 32, 39], gap: [13, 15, 18, 22, 26] };
 const E12: Blades = { n: 7, r: [21, 28, 36, 45, 55], sweep: [0, 4, 9, 15, 21], gap: [22, 20, 18, 18, 24], point: 0.3 };
@@ -708,6 +710,49 @@ function proIoBody(k: Kit) {
     k.put('dark', new THREE.CircleGeometry(2.5, 20).rotateY(Math.PI).translate(x, y, b - 0.05));
   }
 }
+/**
+ * Thermalright's three-fan frames. TL-UC36: a lit ring round each opening and a tunnel of thin mirrored lines in every
+ * side. TL-UB36: a lit arc beside each corner pad, one line round the middle of the sides and two rows of small holes.
+ */
+function threeFanBody(k: Kit, tunnel: boolean) {
+  const { h, f, b, open } = k;
+  const [first, last] = [k.seg.i === 0, k.seg.i === k.seg.n - 1];
+  const t = h - 0.5;
+  const [l, r] = [first ? -t : -h, last ? t : h];
+  const c = tunnel ? 0.6 : 3;
+  k.duct(1.6, 2);
+  const out: P[] = [...(last ? ([[r, -t + c], [r, t - c], [r - c, t]] as P[]) : ([[r, -t], [r, t]] as P[])), ...(first ? ([[l + c, t], [l, t - c], [l, -t + c], [l + c, -t]] as P[]) : ([[l, t], [l, -t]] as P[])), ...(last ? ([[r - c, -t]] as P[]) : [])];
+  k.put('frame', block(withHole(shapeOf(out), open + 1.4), b, f, 48, 0.05));
+  // The rainbow runs once along the three fans.
+  const kk = 1 / (k.size * 3);
+  const u0 = k.seg.i / k.seg.n;
+  for (const [x, y] of k.holes(7.5)) {
+    const [sx, sy] = [Math.sign(x), Math.sign(y)];
+    const at = (pts: P[]): P[] => pts.map(([a, q]) => [sx * (h - a), sy * (h - q)]);
+    // TL-UC36: the pads of two fans side by side meet in one triangle.
+    const end = sx < 0 ? first : last;
+    k.put('pad', plate(at(tunnel ? [[end ? 0.8 : 0, 0.8], [23, 0.8], [15, 7], [7, 15], [end ? 0.8 : 0, 23]] : [[3, 3], [23, 3], [15.5, 8.6], [8.6, 15.5], [3, 23]]), f, f + 0.4, 0.15));
+    k.put('pad', k.turned([[2.3, f], [2.3, f + 0.5], [3.4, f + 0.5], [3.6, f]], 24).translate(x, y, 0));
+    k.put('dark', new THREE.CircleGeometry(2.3, 20).translate(x, y, f + 0.42), new THREE.CircleGeometry(2.3, 20).rotateY(Math.PI).translate(x, y, b - 0.05));
+    if (!tunnel) {
+      const mid = (Math.atan2(y, x) / RAD + 360) % 360;
+      k.light(ribbon(arcPts(open + 3.2, mid - 14, mid + 14, 12), 1, f + 0.14, u0 + (x + h) * kk, kk));
+    }
+  }
+  if (tunnel) k.light(ribbon(arcPts(open + 1.2, 0, 360, 72), 1.2, f + 0.14, u0, 1 / (2 * Math.PI * open), true));
+  for (const s of [1, -1] as const) {
+    const rows: [z: number, w: number, dim: number][] = tunnel ? [[6.2, 0.9, 1], [-6.2, 0.9, 1], ...[-4, -2.7, -1.4, 0, 1.4, 2.7, 4].map((z): [number, number, number] => [z, 0.35, 0.6])] : [[0, 1.2, 1]];
+    if (tunnel) k.put('dark', new THREE.PlaneGeometry(r - l - (first || last ? 6 : 0), 14).rotateX((-s * Math.PI) / 2).translate((l + r) / 2 + (first ? 3 : last ? -3 : 0), s * (t + 0.1), 0));
+    const [a, e] = tunnel ? [first ? l + 6.4 : l, last ? r - 6.4 : r] : [first ? l + c : l, last ? r - c : r];
+    for (const [z, w, dim] of rows) k.light(sideLine(s, t + 0.16, a, e, z, w, u0 + (a + h) * kk, kk), dim);
+    if (!tunnel) for (let x = -h + 5; x < h; x += 10) for (const z of [5.5, -5.5]) k.put('dark', new THREE.PlaneGeometry(1.6, 1.6).rotateX((-s * Math.PI) / 2).translate(x, s * (t + 0.1), z));
+    if (!(s > 0 ? last : first)) continue;
+    const turn = (g: THREE.BufferGeometry) => g.rotateZ(-Math.PI / 2);
+    const w0 = tunnel ? 6.4 : c;
+    if (tunnel) k.put('dark', turn(new THREE.PlaneGeometry(t * 2 - 6, 14).rotateX((-s * Math.PI) / 2).translate(0, s * (t + 0.1), 0)));
+    for (const [z, w, dim] of rows) k.light(turn(sideLine(s, t + 0.16, -t + w0, t - w0, z, w, s > 0 ? 0 : 0.7, kk)), dim);
+  }
+}
 /** Just the round duct and its front edge: the rest is part of the cooler the fan sits in. */
 function rimOnly(k: Kit) {
   k.duct(1.6, 1.8);
@@ -827,6 +872,18 @@ function idBody(k: Kit) {
 }
 const cornerArcs = (k: Kit) => {
   for (let i = 0; i < 4; i++) k.light(ribbon(arcPts(k.open + 2.6, 31 + i * 90, 59 + i * 90, 14), 1.3, k.f + 0.14, k.phase + i * 0.25, 1 / 260));
+};
+/** Thermalright's nine short slots round a brass-coloured centre, no name. */
+const slots = (w: boolean): Draw => (g) => {
+  g.strokeStyle = w ? '#a9adb4' : '#0b0c0d';
+  g.lineWidth = 2;
+  for (let i = 0; i < 9; i++) {
+    g.beginPath();
+    g.arc(0, 0, 15, (i / 9) * Math.PI * 2, ((i + 0.45) / 9) * Math.PI * 2);
+    g.stroke();
+  }
+  dot(3.6, '#b8935a')(g);
+  thinRing(8.2, 0.4, w ? '#a9adb4' : '#111214')(g);
 };
 /** The TL-M12Q's hub: Thermalright's four-piece mark in outline with eight thin curved lines turning round it. */
 const swirl = (ink: string): Draw => (g) => {
@@ -1531,18 +1588,7 @@ const LOOKS: Record<MeasuredLookId, Look> = {
   'tl-k12': {
     blades: K12, hub: 22, cap: 20, open: 56, back: 21, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
     frame: ['#2b2c30', '#e6e8eb'], blade: ['#303136', '#e9ebee'], capCol: ['#26272b', '#e3e5e8'],
-    // Nine short slots round a brass-coloured centre, no name.
-    print: (w) => (g) => {
-      g.strokeStyle = w ? '#a9adb4' : '#0b0c0d';
-      g.lineWidth = 2;
-      for (let i = 0; i < 9; i++) {
-        g.beginPath();
-        g.arc(0, 0, 15, (i / 9) * Math.PI * 2, ((i + 0.45) / 9) * Math.PI * 2);
-        g.stroke();
-      }
-      dot(3.6, '#b8935a')(g);
-      thinRing(8.2, 0.4, w ? '#a9adb4' : '#111214')(g);
-    },
+    print: slots,
     body: (k) => {
       closedBody(k, true);
       cornerArcs(k);
@@ -1647,6 +1693,20 @@ const LOOKS: Record<MeasuredLookId, Look> = {
       for (const z of [f + 0.15, b - 0.15]) k.light(ribbon(arcPts(k.open + 2, 0, 360, 72), 2.6, z, k.phase, 1 / (2 * Math.PI * (k.open + 2)), true));
       k.put('frame', k.turned([[h - 1, f - 4], [h - 1, b + 4]]));
     },
+  },
+  'tl-uc36': {
+    blades: UC12, hub: 19.6, cap: 17.6, open: 54.6, back: 20, struts: { n: 4, w: 4, a: 60, bend: 40 }, ringed: 1,
+    frame: ['#26272a', '#e6e8eb'], blade: ['#2f3135', '#e9ebee'], capCol: ['#5a5d64', '#c9ccd1'],
+    body: (k) => {
+      threeFanBody(k, true);
+      k.light(ribbon(arcPts(18.3, 0, 360, 60), 1, k.f + 0.05, k.phase, 1 / 115, true));
+    },
+  },
+  'tl-ub36': {
+    blades: UB12, hub: 25.8, cap: 22, open: 57.2, back: 22, struts: { n: 4, w: 4.5, a: 60, bend: 30 },
+    frame: ['#26272a', '#e6e8eb'], blade: ['#2a2b2f', '#e9ebee'], capCol: ['#222326', '#dfe1e4'],
+    print: slots,
+    body: (k) => threeFanBody(k, false),
   },
   // ID-COOLING AF-125-K (FROZN coolers), measured from their straight-on picture.
   'id-af125': {
@@ -1908,7 +1968,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
   }
   const mid = seg.i === (look === 'asus-prime-2' ? 0 : 1);
   if (l.print) print(`${look} hub ${size} ${white} ${mid}`, l.cap * 2, l.cap * 2, l.print(white, mid), new THREE.Matrix4().makeTranslation(0, 0, zf + 0.06), rotor);
-  const metalCap = look === 'tl-wireless' || look === 'sl-wireless' || look === 'tl-k12-r9' || look === 'tl-h12-r9' || look === 'tl-n12-r9' || look === 'cl-wireless' || look.startsWith('asus-');
+  const metalCap = look === 'tl-wireless' || look === 'sl-wireless' || look === 'tl-k12-r9' || look === 'tl-h12-r9' || look === 'tl-n12-r9' || look === 'tl-uc36' || look === 'cl-wireless' || look.startsWith('asus-');
   if (metalCap) {
     const g = new THREE.CircleGeometry(l.cap - 0.2, 56).translate(0, 0, zf + 0.03);
     mesh(g, std({ map: spun(look !== 'sl-wireless' && !look.startsWith('asus-prime') && !white ? 'dark' : 'light'), metalness: 0.6, roughness: 0.32 }), rotor);
