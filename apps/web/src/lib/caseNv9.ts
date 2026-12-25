@@ -43,7 +43,7 @@ export const NV9_TRAY: TrayDetails = {
 
 /** The rear fans' opening, and the slots their screws go in beside it. */
 const REAR: Rect = [116.8, 28, 248.5, 317];
-const REAR_SLOTS = [118.5, 129, 231, 241.5].flatMap((z) => [0, 1, 2, 3].map((i) => pill([z - 2.4, 36 + i * 68, z + 2.4, 92 + i * 68])));
+const REAR_SLOTS = [119.7, 129, 231, 241.5].flatMap((z) => [0, 1, 2, 3].map((i) => pill([z - 2.4, 36 + i * 68, z + 2.4, 92 + i * 68])));
 /** The perforated part beside the card slots, with the round hole for a cable or a tube. */
 const LOWER: Rect = [183.5, 335, 256.5, 545];
 
@@ -60,8 +60,8 @@ export const NV9: CaseStyle = {
     ventOpen: 1,
     covers: BRICK,
     tilt: TILT,
-    cuts: [{ r: REAR, rad: 3 }, { r: LOWER, rad: 1 }, { r: [8, 22, 48, 522], rad: 3 }],
-    sunk: { d: 55, pts: [[57, 187], [111.5, 187], [111.5, 352], [176, 352], [176, 526], [57, 526]] },
+    cuts: [{ r: REAR, rad: 3 }, { r: LOWER, rad: 1 }, { r: [8, 172, 48, 522], rad: 3 }],
+    sunk: { d: 55, pts: [[57, 187], [111.5, 187], [111.5, 347], [176, 347], [176, 526], [57, 526]] },
   },
   tray: { bottom: 523 },
   front(k) {
@@ -205,6 +205,6 @@ export const NV9: CaseStyle = {
     k.mesh('back', mesh, out - 0.8, ROUND, [], 1);
     for (let u = 18; u < 244; u += 13.1) k.loft('back', [[u, y(u) - 17.4], [u + 4, y(u + 4) - 17.4], [u + 4, y(u + 4) - 2], [u, y(u) - 2]], [[u, y(u) - 17.4], [u + 4, y(u + 4) - 17.4], [u + 4, y(u + 4) - 5], [u, y(u) - 5]], 2, out - 1, m.shell);
     k.plate('back', [[16, y(16) - 18], [246, y(246) - 18], [246, y(246) - 1], [16, y(16) - 1]], 1, 2, m.dark);
-    frame(k, 'back', [8, 22, 48, 522], 1.4, 0, 1, m.shell);
+    frame(k, 'back', [8, 172, 48, 522], 1.4, 0, 1, m.shell);
   },
 };

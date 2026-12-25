@@ -244,7 +244,7 @@ export const HS02: CaseStyle = {
     for (let x = 114; x < 214; x += 14) k.box('far', [at(x) - 5, 64, at(x) + 5, 72], -tz - 2.4, -tz + 3, m.dark);
     // The rear fans' plate, with their screws, behind the pressed-in part of the back.
     const f = k.corner([31, W], [31, 0]);
-    k.plate(f, [89, 19, W - 6, 252], -1.4, 0, inner, [[155, 68], [155, 190]].map((c): Hole => ({ c: c as Pt, rad: 57.5 })));
+    k.plate(f, [89, 8, W - 6, 252], -1.4, 0, inner, [[155, 68], [155, 190]].map((c): Hole => ({ c: c as Pt, rad: 57.5 })));
     const g = k.corner([k.rx + DEEP, W], [k.rx + DEEP, 0]);
     // The lead's socket, on end, a rubber-edged hole beside it, and rivets.
     k.plate(g, [31, 34, 57, 84], 0, 2, m.shell, [], 8);

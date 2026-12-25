@@ -171,7 +171,7 @@ function style(s: Size): CaseStyle {
       const pads = [68, 88, 192].flatMap((z) => [0, 1, 2, 3].map((i): Rect => [r[0] - 2 + i * step, z - 5, r[0] + 79 + i * step, z + 5]));
       k.plate('top', [0, 0, seam, W], -2.4, 0, m.shell, [{ r: rim, rad: 5 }], 1);
       k.plate('top', rim, -4, -2.4, m.shell, [{ r }], 5);
-      k.mesh('top', r, -3.2, HEX, pads.map((p): Hole => ({ r: p, rad: 5 })), 0, m.shell);
+      k.mesh('top', r, -3.2, HEX, pads.map((p): Hole => ({ r: [Math.max(p[0], r[0] + 0.3), Math.max(p[1], r[1] + 0.3), Math.min(p[2], r[2] - 0.3), Math.min(p[3], r[3] - 0.3)], rad: 4 })), 0, m.shell);
       for (const p of pads) k.plate('top', p, -4.4, -2.8, m.shell, [pill([p[0] + 5, p[1] + 2.8, p[2] - 5, p[3] - 2.8])], 5);
       // The filter over it holds on by the magnets in its rim.
       const f: Rect = [rim[0] + 1, rim[1] + 1, rim[2] - 1, rim[3] - 1];

@@ -125,7 +125,7 @@ export const G300A: CaseStyle = {
       { r: [312, 106, 326, 125], rad: 2 },
       ...([[94, 196, 2.6], [210, 173, 1.8], [210, 64, 1.8], [301.6, 72.4, 2.6], [347, 64, 1.5]] as const).map(([x, y, r]): Hole => ({ c: [x, y], rad: r })),
     ]);
-    k.mesh('bottom', vent, d - 0.8, round, pads.map((c): Hole => ({ c, rad: 13 })), 0, m.shell);
+    k.mesh('bottom', vent, d - 0.8, round, pads.filter(([x]) => x > 60).map((c): Hole => ({ c, rad: 13 })), 0, m.shell);
     for (const [x, y] of pads) (k.disc('bottom', x, y, 13.4, d - 1.4, d - 0.4, m.shell, 12), k.ring('bottom', x, y, 7, 0.8, d - 0.3, m.inner));
     for (const [x, y] of cage) (k.ring('bottom', x, y, 11.4, 0.8, d, m.inner), k.ring('bottom', x, y, 5, 1.6, d + 0.1, m.dark));
     line(k, 'bottom', [[166, 144.6], [187, 144.6], [190.4, 141], [190.4, 76]], d, 3.4, false);

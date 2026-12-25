@@ -115,7 +115,8 @@ export const G370A: CaseStyle = {
     const c = 122.5;
     const wells = [0, 1, 2].flatMap((i) => [24, 129].flatMap((x) => [c - 52.5, c + 52.5].map((v): Pt => [x + 7.5 + i * 120, v])));
     const field: Rect = [22, 48, 384, 197];
-    const holes = wells.map(([x, v]) => pill([x - 9, v - 3.6, x + 9, v + 3.6]));
+    // Where one fan's well meets the next, the two are one long slot.
+    const holes = [c - 52.5, c + 52.5].flatMap((v) => [[22.5, 40.5], [127.5, 160.5], [247.5, 280.5], [367.5, 383.5]].map(([a, b]) => pill([a!, v - 3.6, b!, v + 3.6])));
     k.plate('top', [2, 3, SEAM - 2, W - 3], -9.6, -8.4, m.inner, [{ r: field }]);
     k.mesh('top', field, -8.6, BRICK, holes, 0, m.inner);
     for (const q of k.rails) if (q.zone === 'top') q.cut = 1;

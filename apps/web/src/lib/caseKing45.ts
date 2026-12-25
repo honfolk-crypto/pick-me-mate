@@ -65,7 +65,7 @@ export const KING_45: CaseStyle = {
     outline: [[2, 9], [W - 2, 9], [W - 2, 413], [2, 413]],
     screws: [],
   },
-  tray: { outline: [[8, 72], [WALL_X + 2, 72], [WALL_X + 2, 107], [237, 107], [237, 249.5], [WALL_X + 2, 249.5], [WALL_X + 2, SHELF], [FRONT, SHELF], [FRONT, 411], [8, 411]] },
+  tray: { outline: [[8, 72], [WALL_X + 2, 72], [WALL_X + 2, 114.6], [237, 114.6], [237, 249.5], [WALL_X + 2, 249.5], [WALL_X + 2, SHELF], [FRONT, SHELF], [FRONT, 411], [8, 411]] },
   front(k, _L, o) {
     const { m } = k;
     const R = 16;
@@ -228,7 +228,7 @@ export const KING_45: CaseStyle = {
     k.text('back', 'MADE   IN   CHINA', 92, 407, 6, 0.05, { weight: 400, spacing: 0.06, color: k.shade(-0.1) });
     k.box('back', [147.4, 252, 157, 413], 0, 9, m.shell);
     k.plate('back', [155, 247, 189.4, 413], 0, 1.8, m.shell, [{ r: [163, 258, 184, 409] }], 2);
-    k.mesh('back', [163, 258, 184, 409], 1, SQ, [{ c: [180.4, 332], rad: 7 }], 0, m.shell);
+    k.mesh('back', [163, 258, 184, 409], 1, SQ, [{ pts: [[183.6, 325.8], [180.4, 325], [176.9, 325.9], [174.3, 328.5], [173.4, 332], [174.3, 335.5], [176.9, 338.1], [180.4, 339], [183.6, 338.2]] }], 0, m.shell);
     k.disc('back', 180.4, 332, 7.4, 0.6, 1.9, m.shell);
     thumb(k, 'back', 180.4, 332, 13);
     // The plinth's back, with a low notch between its feet.
