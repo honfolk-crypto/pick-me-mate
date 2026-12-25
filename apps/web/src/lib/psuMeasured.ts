@@ -13,7 +13,7 @@ import {
 } from './psuKit';
 import { psuInside } from './psuInside';
 import {
-  acUp, badge80, corsairSmall, corsairSquare, corsairWide, deepcoolLabel, gigabyteLabel, lianLiLabel, marks, msiLabel, nzxtLabel, rated, seasonicLabel, small, thermaltakeLabel, type Ratings,
+  acUp, badge80, corsairSmall, corsairSquare, corsairWide, deepcoolLabel, edgeLabel, gigabyteLabel, lianLiLabel, marks, msiLabel, nzxtLabel, rated, seasonicLabel, small, thermaltakeLabel, type Ratings,
 } from './psuLabels';
 import type { MeasuredPsuId } from './psuLookList';
 
@@ -2416,7 +2416,7 @@ const shiftCrystal = (w: number): PsuSpec => {
 /** Lian Li's L-shaped EDGE: the sockets are on a ledge facing the same way as the fan. The Platinum has a hub on the step. */
 const edge = (w: number, platinum: boolean): PsuSpec => {
   const model = `EG${String(w).padStart(4, '0')}${platinum ? 'P' : 'G'}`;
-  const hole = turned(hexes(4, 0.85));
+  const hole = turned(hexes(platinum ? 4 : 3.9, 1));
   const black = '#17181b';
   return {
     steel: '#26282c',
@@ -2467,8 +2467,8 @@ const edge = (w: number, platinum: boolean): PsuSpec => {
       holes: (s) => hole(s, but(inRects([3, 5, 147, 82]), [platinum ? 78 : 91, 24.5, 143, 56], [0, 0, 11, 10], [139, 0, 150, 20], [26, 0, 34, 9], [0, 65, 10, 86], [139, 76, 150, 86], [115, 76, 125, 86])),
       ink: platinum ? (g) => words(g, 'START / STOP', [79, 27, 96, 29], WHITE, '500') : undefined,
       more: platinum ? (k, f) => {
-        k.plate(f, [80, 31, 94, 45], 0, 0.9, k.p.plastic, [], 0.6);
-        k.box(f, [82.6, 33, 91.6, 42.5], 0.9, 1.4, k.p.black);
+        k.button(f, [80.5, 31, 94, 45]);
+        k.print('seal', f, [150, 86], (g) => { block(g, '#0b0b0c', [1.2, 48, 12, 58]); ['WARRANTY', 'VOID IF', 'STICKER', 'BROKEN'].forEach((t, i) => words(g, t, [1.7, 49 + i * 2.2, 1.7 + t.length * 1.15, 50.3 + i * 2.2], WHITE, '700')); }, 0.5);
       } : undefined,
     },
     cables: {
@@ -2498,7 +2498,7 @@ const edge = (w: number, platinum: boolean): PsuSpec => {
           k.box(f, [a + 1.3, 24.8, a + 15.2, 30.7], 5, 5.3, i < 4 ? k.p.dark : white);
           for (let j = 0; j < 10; j++) k.box(f, [a + 3 + (j % 5) * 2.5, 26 + Math.floor(j / 5) * 2.6, a + 3.6 + (j % 5) * 2.5, 26.6 + Math.floor(j / 5) * 2.6], 5.3, 7, pin);
         }
-        k.print('hub', f, [150, 86], uprightWord('LIAN LI', 12, 11, 36, 3.6, '#060607', -1, 'italic 800'), 5.1);
+        k.print('hub', f, [150, 86], all(uprightWord('LIAN LI', 12, 11, 36, 3.6, '#060607', -1, 'italic 800'), (g) => { for (const v of [20.3, 34.6]) words(g, 'MB Signal', [99, v - 1, 115.5, v + 1], '#060607', '700'); }), 5.1);
       } : (k, f) => {
         // The cover over the hub's place: its ribbed slider, two round marks and a knob.
         k.box(f, [7, 11, 14, 35], 0, 0.8, k.p.plastic);
@@ -2521,20 +2521,10 @@ const edge = (w: number, platinum: boolean): PsuSpec => {
       fan: 'fan-up',
       ink: (g) => {
         block(g, black, [0.5, 0.5, 133.5, 85.5]);
-        at(g, 9.5, 8.5, lianLi(5, WHITE));
-        words(g, model, [23, 5, 54, 9.3], WHITE, 'italic 700');
-        words(g, platinum ? 'EDGE PLATINUM PSU' : 'EDGE GOLD PSU', [23, 11, 52, 13], WHITE, '600');
-        eighty([109, 4, 117, 14.5], platinum ? '#b9bdc4' : '#d9a441')(g);
-        line(g, WHITE, 0.35, [[1, 16.5], [133, 16.5]]);
-        outline(g, SILVER, 0.25, [4, 19, 62, 51]);
-        for (const v of [22.5, 30, 35.5, 41, 46]) line(g, SILVER, 0.25, [[4, v], [62, v]]);
-        line(g, SILVER, 0.25, [[24, 19], [24, 51]]);
-        for (const u of [31.5, 39, 47, 54.5]) line(g, SILVER, 0.25, [[u, 30], [u, 46]]);
-        for (let i = 0; i < 24; i++) line(g, SILVER, 0.55, [[65, 20 + i * 2.55], [65 + 38 + ((i * 17) % 26), 20 + i * 2.55]]);
-        for (let i = 0; i < 6; i++) outline(g, WHITE, 0.5, [6 + i * 9.5, 54, 12 + i * 9.5, 59], i % 2 ? 2.5 : 0.4);
-        block(g, '#e6e8ea', [3, 70, 62, 83.5]);
-        for (let i = 0; i < 44; i++) block(g, '#17181a', [8 + i * 1.1, 72, 8.3 + i * 1.1 + ((i * 7) % 4) * 0.15, 78]);
-        words(g, `G9P${model}`, [16, 79.7, 48, 82], '#17181a', '600');
+        edgeLabel([0.5, 3, 133.5, 84.5], model, w, platinum, lianLi(56, WHITE),
+          ([a, b, c, d]) => (q) => { words(q, model, [a, b, platinum ? c - 66 : c, d], WHITE, 'italic 700'); if (platinum) words(q, 'V2', [c - 50, b + 26, c, d], WHITE, 'italic 700'); },
+          (box) => (q) => words(q, platinum ? 'EDGE PLATINUM PSU' : 'EDGE GOLD PSU', box, WHITE, 'italic 600'),
+          w === 1000 ? rated('100-240Vac 12-6A 50-60Hz', '20 20 83 0.3 3', platinum ? '100 996 3.6 15' : '120 996 3.6 15') : undefined)(g);
       },
     },
     top: (g) => outline(g, '#1c1d20', 0.6, [3, 3, 131, 147], 2),

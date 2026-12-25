@@ -634,3 +634,55 @@ export const lianLiLabel = (to: Rect, w: number, logo: Draw, r?: Ratings): Draw 
     small(g, SOFT, 792, 586, 178, 4, 18, 12);
     small(g, SOFT, 986, 586, 292, 4, 18, 12);
   });
+
+/** Lian Li's EDGE label: a black panel over the whole long side, after the 1000 W Gold's. `model` and `line2` are drawn by the caller. */
+export const edgeLabel = (to: Rect, model: string, w: number, platinum: boolean, logo: Draw, name: (box: Rect) => Draw, line2: (box: Rect) => Draw, r?: Ratings): Draw =>
+  inPhoto([35, 0, 1465, 844], to, (g) => {
+    const WHITE = '#e4e5e8';
+    at(g, 143, 63, logo);
+    name([222, 14, 668, 78])(g);
+    line2([222, 92, 584, 115])(g);
+    if (platinum) badge80(g, [1140, 8, 1225, 122], '#c9cdd3', 'PLATINUM');
+    else {
+      // Cybenetics' six-sided badge, which the Gold carries in place of the 80 PLUS one.
+      const six = (q: number): Pt[] => [[1179, 64 - 56 * q], [1179 + 50 * q, 64 - 29 * q], [1179 + 50 * q, 64 + 29 * q], [1179, 64 + 56 * q], [1179 - 50 * q, 64 + 29 * q], [1179 - 50 * q, 64 - 29 * q]];
+      area(g, '#c9a24a', six(1));
+      area(g, WHITE, six(0.93));
+      area(g, '#a8812f', six(0.87));
+      area(g, WHITE, [[1142, 57], [1216, 57], [1216, 86], [1179, 107], [1142, 86]]);
+      text(g, 'CYBENETICS', 1179, 47, 9, WHITE, '700', 'c');
+      text(g, 'GOLD', 1179, 73, 10, '#8a6a26', '800', 'c');
+    }
+    line(g, WHITE, 3, [[35, 151], [1465, 151]]);
+    outline(g, WHITE, 2, [78, 177, 698, 499]);
+    for (const y of [223, 288, 341, 394, 446]) line(g, WHITE, 2, [[78, y], [698, y]]);
+    line(g, WHITE, 2, [[294, 177], [294, 499]], [[375, 288], [375, 394]], [[456, 288], [456, 446]], [[536, 288], [536, 446]], [[617, 288], [617, 446]]);
+    for (const [t, y] of [['Model No.', 189], ['AC Input', 246], ['Rated Output Voltage', 303], ['Rated Output Current', 356], ['Rated Combined Wattage', 410], ['Total Output Wattage', 462]] as const) { text(g, t, 86, y, 12, WHITE, '500'); small(g, WHITE, 86, y + 15, 150, 1, 1, 10); }
+    text(g, model, 496, 201, 13, WHITE, '500', 'c');
+    if (r) text(g, r.ac, 490, 239, 12, WHITE, '500', 'c');
+    else small(g, WHITE, 392, 233, 200, 1, 1, 11);
+    small(g, WHITE, 300, 252, 390, 1, 1, 10);
+    small(g, WHITE, 332, 270, 330, 1, 1, 10);
+    const cell = (v: string | undefined, x: number, y: number) => (v ? text(g, v, x, y, 13, WHITE, '600', 'c') : block(g, '#5d6066', [x - 17, y - 5, x + 17, y + 5], 2));
+    ['+3.3V', '+5V', '+12V', '-12V', '+5Vsb'].forEach((t, i) => { cell(t, 334 + i * 80.8, 314); cell(r && `${r.amps[i]}A`, 334 + i * 80.8, 367); });
+    [375, 496, 577, 657].forEach((x, i) => cell(r && `${r.watts[i]}W`, x, 420));
+    cell(`${w}W`, 496, 473);
+    marks(g, WHITE, 552, 54, ['CCC', 112], ['RCM', 208], ['FC', 310], ['CE', 412], ['EAC', 508], ['UKCA', 588], ['ROHS', 666]);
+    marks(g, WHITE, 635, 76, ['TUVBOX', 157], ['TUV', 335], ['BIN', 445]);
+    marks(g, WHITE, 628, 48, ['KC', 583]);
+    small(g, WHITE, 78, 685, 196, 1, 1, 12);
+    small(g, WHITE, 512, 658, 146, 2, 20, 11);
+    block(g, '#eceaea', [67, 699, 709, 842], 18);
+    barCode(g, [124, 720, 652, 784], 3.2);
+    small(g, '#17181a', 168, 798, 438, 1, 1, 22);
+    marks(g, WHITE, 177, 25, ['VOLT', 1350], ['WARN', 1384]);
+    let y = 184;
+    for (const [title, n, long] of [['CAUTION!', 2, 670], ['VORSICHT!', 2, 630], ['Prudence!', 3, 715], ['\u00a1PRECAUCI\u00d3N!', 2, 690], ['\u041e\u0421\u0422\u041e\u0420\u041e\u0416\u041d\u041e!', 2, 720]] as const) {
+      text(g, title, 720, y, 13, WHITE, '700');
+      small(g, WHITE, 720, y + 14, long, n, 20.5, 13);
+      y += 26 + n * 20.7;
+    }
+    small(g, WHITE, 720, 541, 560, 1, 1, 13);
+    [310, 410, 125, 165, 398, 88, 133, 508, 220].forEach((long, i) => small(g, WHITE, 720, 569 + i * 20.6, long, 1, 1, 12));
+    [478, 314, 456, 268].forEach((long, i) => small(g, WHITE, 720, 761 + i * 20, long, 1, 1, 13));
+  });
