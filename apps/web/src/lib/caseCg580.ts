@@ -1,5 +1,5 @@
 /**
- * DeepCool's CG580 4F V2 (glass front) and CG580 MESH 2F: one frame with two fronts. Read off the drawings in DeepCool's
+ * DeepCool's CG580, CG580 4F and 4F V2 (glass front) and CG580 MESH 2F: one frame with two fronts. Read off the drawings in DeepCool's
  * manuals (their motherboard holes are at the standard spacing) and its straight-on pictures; sources and guesses in
  * docs/CASE_LOOKS.md. All sizes in mm. Lengths here are from the frame's back edge, which stands `x0` in from the
  * outermost point of the back.
@@ -62,7 +62,8 @@ const screw = (k: CaseKit, f: FaceId, u: number, v: number, d: number, m = k.m.d
 const window3 = (x0: number, [a, b]: Pt, [c, d]: Pt): Pt[] =>
   ([[307.5, a], [393, a], [393, c], [407.5, c], [407.5, d], [393, d], [393, b], [307.5, b], [307.5, d], [293, d], [293, c], [307.5, c]] as Pt[]).map(by(x0));
 
-function cg580(kind: 'glass' | 'mesh'): CaseStyle {
+/** `plain`: the CG580 sold without fans, which has no USB-C port, and a reset button in the light button's place. */
+function cg580(kind: 'glass' | 'mesh', plain = false): CaseStyle {
   const x0 = X0[kind];
   const mesh = kind === 'mesh';
   const r = byR(x0);
@@ -159,13 +160,13 @@ function cg580(kind: 'glass' | 'mesh'): CaseStyle {
       for (const h of holes) if ('r' in h) k.plate('top', [h.r[0] - 2.4, h.r[1] - 2.4, h.r[2] + 2.4, h.r[3] + 2.4], -7.5, -5.9, m.inner, [h], 4.8);
       // The ports, along the far side.
       const at = 18.5;
-      ports(k, 'top', 'u', at, [['c', 295.7 + x0], ['usbY', 315.7 + x0], ['usbY', 336 + x0], ['jack', 356.2 + x0], ['led', 371 + x0]], 0);
+      ports(k, 'top', 'u', at, [...(plain ? [] : [['c', 295.7 + x0] as ['c', number]]), ['usbY', 315.7 + x0], ['usbY', 336 + x0], ['jack', 356.2 + x0], ['led', 371 + x0]], 0);
       const steel = k.paint(k.shade(-0.1, m.trim), { metalness: 0.6, roughness: 0.4 });
       k.disc('top', 383.8 + x0, at, 6, 0, 0.2, m.dark);
       k.disc('top', 383.8 + x0, at, 5, 0.2, 1, steel);
       k.plate('top', r([395.7, at - 7.6, 415.7, at + 7.6]), 0, 0.2, m.dark, [], 7.5);
       k.plate('top', r([396.7, at - 6.6, 414.7, at + 6.6]), 0.2, 1.2, steel, [], 6.5);
-      for (const [x, t] of [[287.6, 'TYPE-C'], [305.7, 'USB'], [326, 'USB'], [348, 'MIC/AUDIO'], [375.6, 'LED'], [391.9, 'POWER']] as const) k.text('top', t, x + x0, at, 2, 0.1, { turn: -Math.PI / 2, weight: 500, ...(o.white ? { color: '#6d7075' } : {}) });
+      for (const [x, t] of [[287.6, plain ? '' : 'TYPE-C'], [305.7, 'USB'], [326, 'USB'], [348, 'MIC/AUDIO'], [375.6, plain ? 'RESET' : 'LED'], [391.9, 'POWER']] as const) if (t) k.text('top', t, x + x0, at, 2, 0.1, { turn: -Math.PI / 2, weight: 500, ...(o.white ? { color: '#6d7075' } : {}) });
       if (mesh) {
         // The front panel's top leans down towards its edge.
         k.plate('top', [end + 0.4, 0, D - 10, W], -1.6, -1.2, m.shell);
@@ -253,4 +254,5 @@ function cg580(kind: 'glass' | 'mesh'): CaseStyle {
   };
 }
 export const DEEPCOOL_CG580 = cg580('glass');
+export const DEEPCOOL_CG580_PLAIN = cg580('glass', true);
 export const DEEPCOOL_CG580_MESH = cg580('mesh');

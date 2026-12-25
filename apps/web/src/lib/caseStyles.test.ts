@@ -29,7 +29,7 @@ function bare(c: Part<CaseSpecs>) {
 describe('cases drawn in their own look', () => {
   it('covers more than eighty cases, each with all its colours', () => {
     // The Vector V100 Mini and V100R Mini share one look: the same case without and with fans.
-    expect(new Set(styled.map((c) => caseLookFor(c.slug))).size).toBe(252);
+    expect(new Set(styled.map((c) => caseLookFor(c.slug))).size).toBe(261);
     for (const c of cases) expect(caseLookFor(c.slug), c.slug).toBe(caseLookFor(colourBase(c.slug)));
   });
 
@@ -56,10 +56,11 @@ describe('cases drawn in their own look', () => {
         ['height', box.min.y, box.max.y, H / 2],
         ['width', box.min.z, box.max.z, W / 2],
       ] as const) {
-        // HYTE's height for the X50 leaves out its feet, 25 mm. SilverStone's depth for the FLP02 leaves out the 15 mm cover on its back, Lian Li's for the O11 Vision-M and Thermaltake's for the V350 the slot screws' cover and its thumbscrew. Phanteks's 465 mm for the Eclipse G370A is with that cover; the body is 450 mm (read off its pictures). be quiet!'s width for the Silent Base 802 (245 mm) leaves out its feet, 281 mm across.
+        // HYTE's height for the X50 leaves out its feet, 25 mm. SilverStone's depth for the FLP02 leaves out the 15 mm cover on its back, Lian Li's for the O11 Vision-M and Thermaltake's for the V350 the slot screws' cover and its thumbscrew. Phanteks's 465 mm for the Eclipse G370A is with that cover; the body is 450 mm (read off its pictures). be quiet!'s width for the Silent Base 802 (245 mm) leaves out its feet, 281 mm across. InWin's 210 mm for the A1 Prime leaves out the panels' knobs, 224 mm with them.
         const feet = name === 'width' && c.slug.startsWith('case-be-quiet-silent-base-802');
-        expect(-half - lo, `${c.slug} ${name}`).toBeLessThan(feet ? 18.5 : name === 'height' && c.slug.startsWith('case-hyte-x50') ? 28 : name === 'depth' && c.slug === 'case-silverstone-flp02' ? 15.5 : name === 'depth' && c.slug.startsWith('case-lian-li-o11-vision-m') ? 16.5 : name === 'depth' && c.slug.startsWith('case-thermaltake-v350') ? 16.5 : name === 'depth' && c.slug.startsWith('case-phanteks-eclipse-g370a') ? 15.5 : 13);
-        expect(hi - half, `${c.slug} ${name}`).toBeLessThan(feet ? 18.5 : 5);
+        const knobs = name === 'width' && c.slug.startsWith('case-inwin-a1-prime') ? 7.5 : 5;
+        expect(-half - lo, `${c.slug} ${name}`).toBeLessThan(feet ? 18.5 : name === 'height' && c.slug.startsWith('case-hyte-x50') ? 28 : name === 'depth' && c.slug === 'case-silverstone-flp02' ? 15.5 : name === 'depth' && c.slug.startsWith('case-lian-li-o11-vision-m') ? 16.5 : name === 'depth' && c.slug.startsWith('case-thermaltake-v350') ? 16.5 : name === 'depth' && c.slug.startsWith('case-phanteks-eclipse-g370a') ? 15.5 : knobs > 5 ? knobs : 13);
+        expect(hi - half, `${c.slug} ${name}`).toBeLessThan(feet ? 18.5 : knobs);
         expect(lo + half, `${c.slug} ${name}`).toBeLessThan(5);
         expect(half - hi, `${c.slug} ${name}`).toBeLessThan(5);
       }

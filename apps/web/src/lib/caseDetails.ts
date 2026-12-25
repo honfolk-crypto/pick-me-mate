@@ -84,6 +84,14 @@ import { FARA_H1M_TRAY } from './caseFaraH1m';
 import { FARA_R1_V2_TRAY } from './caseFaraR1';
 import { FARA_515XR_TRAY } from './caseFara515xr';
 import { FARA_313_TRAY, FARA_314_TRAY } from './caseFara313';
+import { SETA_D1_TRAY } from './caseSetaD1';
+import { SETA_A2_TRAY } from './caseSetaA2';
+import { SETA_A1_TRAY } from './caseSetaA1';
+import { N515_TRAY } from './caseInwinN515';
+import { I127_TRAY } from './caseInwin127';
+import { A1P_TRAY } from './caseA1Prime';
+import { CM721_TRAY } from './caseCm721';
+import { C301_TRAY } from './caseC301';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -405,6 +413,14 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'fara-515xr': FARA_515XR_TRAY,
   'fara-313': FARA_313_TRAY,
   'fara-314': FARA_314_TRAY,
+  'seta-d1': SETA_D1_TRAY,
+  'seta-a2': SETA_A2_TRAY,
+  'seta-a1': SETA_A1_TRAY,
+  'n515': N515_TRAY,
+  'i127': I127_TRAY,
+  'a1-prime': A1P_TRAY,
+  'cm721': CM721_TRAY,
+  'c301': C301_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,
@@ -1484,6 +1500,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'ch270-digital': CH270_TRAY,
   'ch360-digital': CH360_TRAY,
   cg580: CG580_TRAY,
+  'cg580-plain': CG580_TRAY,
   'cg580-mesh': CG580_MESH_TRAY,
   ch160: CH160_TRAY,
   'ch160-mesh': CH160_TRAY,
