@@ -876,8 +876,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const layout = moboLayoutFor(M);
     const reg = { geo: <T extends THREE.BufferGeometry>(g: T) => (geos.add(g), g), mat: (q: THREE.MeshStandardMaterialParameters) => mat(q), tex: <T extends THREE.Texture>(t: T) => (textures.add(t), t), light: () => boardLight };
     const bs = boardSlots(M);
+    const screwHoles = boardHoles(M.specs.ff).filter(([x, y]) => x < bw - 4 && y < bh - 4);
     const board = layout
-      ? tracedMobo({ layout, photo: boardPhoto(M), w: b.w, h: b.h, sk: M.specs.sk, ssd: !!s.stor?.specs.m, cpu: !!s.cpu }, reg)
+      ? tracedMobo({ layout, photo: boardPhoto(M), w: b.w, h: b.h, sk: M.specs.sk, ssd: !!s.stor?.specs.m, cpu: !!s.cpu, holes: screwHoles }, reg)
       : styledMobo(
           {
             look: moboLookFor(M),
@@ -904,7 +905,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     }
     // Screwed to the case's standoffs (caseParts.ts); a board on its own has none.
     if (cp.slug !== 'bench') {
-      const heads = boardHoles(M.specs.ff).filter(([x, y]) => x < bw - 4 && y < bh - 4).map(([x, y]) => {
+      const heads = screwHoles.map(([x, y]) => {
         const g = new THREE.CylinderGeometry(2.5, 3.1, 1.6, 14).rotateX(Math.PI / 2);
         const v = P(bx + x, by + y, boardZ + 0.8);
         return g.translate(v.x, v.y, v.z);
