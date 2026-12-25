@@ -17,8 +17,12 @@ export interface Badge {
   ink: string;
   /** Colour of the disc behind it where it differs from the look's hub. */
   disc?: string;
+  /** The same on the white version of the card. */
+  white?: string;
   /** Only the hub's metal finish: the real one has no name or logo. */
   plain?: 1;
+  /** This colour on white cards too. */
+  keep?: 1;
 }
 
 export const ASUS = 'M23.904 10.788V9.522h-4.656c-.972 0-1.41.6-1.482 1.182v.018-1.2h-1.368v1.266h1.362zm-6.144.456l-1.368-.078v1.458c0 .456-.228.594-1.02.594H14.28c-.654 0-.93-.186-.93-.594v-1.596l-1.386-.102v1.812h-.03c-.078-.528-.276-1.14-1.596-1.23L6 11.22c0 .666.474 1.062 1.218 1.14l3.024.306c.24.018.414.09.414.288 0 .216-.18.24-.456.24H5.946V11.22l-1.386-.09v3.348h5.646c1.26 0 1.662-.654 1.722-1.2h.03c.156.864.912 1.2 2.19 1.2h1.41c1.494 0 2.202-.456 2.202-1.524zm4.398.258l-4.338-.258c0 .666.438 1.11 1.182 1.17l3.09.24c.24.018.384.078.384.276 0 .186-.168.258-.516.258h-4.212v1.29h4.302c1.356 0 1.95-.474 1.95-1.554 0-.972-.534-1.338-1.842-1.422zm-10.194-1.98h1.386v1.266h-1.386zM3.798 11.07l-1.506-.15L0 14.478h1.686zm7.914-1.548h-4.23c-.984 0-1.416.612-1.518 1.2v-1.2H3.618c-.33 0-.486.102-.642.33l-.648.936h9.384Z';
@@ -89,9 +93,13 @@ export const tuf: Draw = (g, ink) => {
     at([[475, 334], [496, 326], [496, 347], [475, 357]]),
   );
 };
-/** The notched metal ring TUF hubs have round the edge. */
+/** The fine ring with ticks round the edge of TUF hubs. */
 const notches: Draw = (g, ink) => {
-  for (let i = 0; i < 12; i++) circle(g, ink, 0.1, 0.92, (i / 12) * Math.PI * 2 + 0.05, ((i + 1) / 12) * Math.PI * 2 - 0.05);
+  for (let i = 0; i < 4; i++) circle(g, ink, 0.035, 0.84, (i / 4) * Math.PI * 2 + 0.1, ((i + 1) / 4) * Math.PI * 2 - 0.1);
+  for (let i = 0; i < 12; i++) {
+    const [c, s] = [Math.cos((i / 12) * Math.PI * 2), Math.sin((i / 12) * Math.PI * 2)];
+    stroke(g, ink, 0.03, [[c * 0.86, s * 0.86], [c * 0.95, s * 0.95]]);
+  }
 };
 const dashRing = (n: number, gap: number, w = 0.05): Draw => (g, ink) => {
   for (let i = 0; i < n; i++) circle(g, ink, w, 0.9, (i / n) * Math.PI * 2 + gap, ((i + 1) / n) * Math.PI * 2 - gap);
@@ -100,38 +108,91 @@ export const pnyMark: Draw = (g, ink) =>
   stroke(
     g,
     ink,
-    0.1,
-    [[-0.76, -0.21], [-0.36, -0.21], [-0.28, -0.14], [-0.28, 0], [-0.36, 0.07], [-0.66, 0.07], [-0.71, 0.12], [-0.71, 0.26]],
-    [[-0.15, 0.26], [-0.15, -0.18], [0.17, 0.2], [0.17, -0.26]],
-    [[0.28, -0.26], [0.5, 0.04], [0.74, -0.26]],
-    [[0.5, 0], [0.5, 0.26]],
+    0.08,
+    [[-0.78, -0.15], [-0.35, -0.15], [-0.3, -0.1], [-0.3, -0.01], [-0.35, 0.04], [-0.69, 0.04], [-0.74, 0.08], [-0.74, 0.19]],
+    [[-0.19, 0.19], [-0.19, -0.14], [0.17, 0.14], [0.17, -0.19]],
+    [[0.25, -0.17], [0.51, 0.05], [0.77, -0.17]],
+    [[0.51, 0.03], [0.51, 0.19]],
   );
-const xfx: Draw = (g, ink) => stroke(g, ink, 0.08, [[-0.24, -0.18], [0.24, 0.18]], [[0.24, -0.18], [-0.24, 0.18]]);
-const eagle: Draw = (g, ink) => {
-  stroke(g, ink, 0.075, [[0.56, -0.62], [0.02, -0.22], [0, -0.42], [-0.44, 0.36], [-0.3, 0.66], [0.42, 0.24], [0.22, 0.12], [-0.12, 0.34], [-0.14, 0.2], [0.24, -0.16], [0.56, -0.62], [0.5, -0.56]]);
+/** XFX's small X, off to one side of the hub. */
+const xfx: Draw = (g, ink) => {
+  const at = (...p: P[]): P[] => p.map(([x, y]) => [0.46 + x * 0.2, y * 0.2]);
+  fill(g, ink, at([-1, -0.62], [-0.45, -0.62], [0.2, 0], [-0.45, 0.62], [-1, 0.62], [-0.3, 0]), at([0.5, -0.62], [1, -0.62], [0.42, -0.1], [0.15, -0.32]), at([0.42, 0.1], [1, 0.62], [0.5, 0.62], [0.15, 0.32]));
 };
-const globe: Draw = (g, ink) => {
-  const lw = 0.045;
-  circle(g, ink, lw, 0.52);
-  g.strokeStyle = ink;
-  g.lineWidth = lw;
-  for (const rx of [0.18, 0.38]) {
-    g.beginPath();
-    g.ellipse(0, 0, rx, 0.52, 0.3, 0, Math.PI * 2);
-    g.stroke();
+/** XFX's name as it is moulded on the edge: the arrow-like X at both ends, a leaning stroke and two bars between. */
+export const xfxWord: Draw = (g, ink) => {
+  const mark = (c: number) => (...p: P[]): P[] => p.map(([x, y]) => [c + (x - 200) * 0.00225, (y - 200) * 0.0026]);
+  for (const c of [-0.7, 0.7]) {
+    const at = mark(c);
+    fill(g, ink, at([70, 133], [135, 133], [232, 201], [135, 268], [70, 268], [166, 201]), at([213, 169], [265, 133], [330, 133], [246, 191]), at([246, 210], [330, 268], [265, 268], [213, 233]));
   }
-  stroke(g, ink, lw, [[-0.5, -0.1], [0.5, -0.1]], [[-0.44, -0.29], [0.44, -0.29]], [[-0.47, 0.2], [0.47, 0.2]]);
+  fill(g, ink, [[-0.34, 0.175], [-0.1, -0.175], [0.02, -0.175], [-0.22, 0.175]], [[0.09, -0.12], [0.36, -0.12], [0.32, -0.045], [0.04, -0.045]], [[0, 0.03], [0.28, 0.03], [0.24, 0.105], [-0.05, 0.105]]);
 };
-const orbit: Draw = (g, ink) => {
-  g.strokeStyle = ink;
-  g.lineWidth = 0.09;
-  g.beginPath();
-  g.ellipse(0, 0, 0.78, 0.26, -0.6, -0.5, Math.PI + 0.5);
-  g.stroke();
+/** CHALLENGER in its tall square letters, cut through like a stencil. Drawn 2 wide. */
+export const challenger: Draw = (g, ink) => {
+  const L: Record<string, P[][]> = {
+    C: [[[1, 0.28], [1, 0], [0, 0], [0, 1], [1, 1], [1, 0.72]]],
+    H: [[[0, 0], [0, 1]], [[1, 0], [1, 1]], [[0.3, 0.5], [1, 0.5]]],
+    A: [[[0, 1], [0, 0], [1, 0], [1, 1]], [[0.3, 0.6], [1, 0.6]]],
+    L: [[[0, 0], [0, 1], [1, 1]]],
+    E: [[[1, 0], [0, 0], [0, 1], [1, 1]], [[0.3, 0.5], [0.85, 0.5]]],
+    N: [[[0, 1], [0, 0], [1, 1], [1, 0]]],
+    G: [[[1, 0.25], [1, 0], [0, 0], [0, 1], [1, 1], [1, 0.52], [0.6, 0.52]]],
+    R: [[[0, 1], [0, 0], [1, 0], [1, 0.52], [0.3, 0.52]], [[0.6, 0.52], [1, 1]]],
+  };
+  g.save();
+  g.lineCap = 'square';
+  g.miterLimit = 1.5;
+  [...'CHALLENGER'].forEach((c, i) => {
+    const x = -0.965 + i * 0.2;
+    stroke(g, ink, 0.05, ...L[c]!.map((l) => l.map(([a, b]): P => [x + a * 0.115, -0.125 + b * 0.25])));
+  });
+  g.restore();
 };
-const taichi: Draw = (g, ink) => {
-  const half: P[] = [[0.12, -0.4], [-0.26, -0.4], [-0.5, 0], [-0.26, 0.4], [-0.16, 0.4], [0.06, -0.18]];
-  stroke(g, ink, 0.09, half, turn(half));
+/** The AORUS Master's hub: a bright rim round a fine ring, TUFO between them, and a faint globe or rays in the middle. */
+const master = (mark: Draw, rays: boolean): Draw => (g, ink) => {
+  circle(g, '#b9b6ae', 0.045, 0.965);
+  circle(g, '#8d8b86', 0.018, 0.8);
+  for (let i = 0; i < 9; i++) {
+    g.save();
+    g.rotate((i / 9) * Math.PI * 2);
+    word('TUFO', 0.2, -0.875, '700')(g, '#8d8b86');
+    g.restore();
+  }
+  if (rays)
+    for (let i = 0; i < 90; i++) {
+      const [c, s] = [Math.cos((i / 90) * Math.PI * 2), Math.sin((i / 90) * Math.PI * 2)];
+      stroke(g, '#46525f', 0.018, [[c * 0.6, s * 0.6], [c * 0.77, s * 0.77]]);
+    }
+  else {
+    circle(g, '#34363b', 0.02, 0.5);
+    g.lineWidth = 0.02;
+    for (const [rx, a] of [[0.18, 0.3], [0.36, 0.3], [0.18, 1.9], [0.36, 1.9]] as const) {
+      g.beginPath();
+      g.ellipse(0, 0, rx, 0.5, a, 0, Math.PI * 2);
+      g.stroke();
+    }
+  }
+  mark(g, ink);
+};
+const eagle: Draw = (g, ink) => {
+  g.save();
+  g.scale(0.85, 0.85);
+  stroke(g, ink, 0.1, [[0.56, -0.62], [0.02, -0.22], [0, -0.42], [-0.44, 0.36], [-0.3, 0.66], [0.42, 0.24], [0.22, 0.12], [-0.12, 0.34], [-0.14, 0.2], [0.24, -0.16], [0.56, -0.62], [0.5, -0.56]]);
+  g.restore();
+};
+export const taichi: Draw = (g, ink) => {
+  // A tall hexagon in two halves, each closing on a bar down the middle.
+  const half: P[] = [[0.08, -0.64], [-0.44, -0.34], [-0.44, 0.3], [-0.12, 0.48], [-0.12, -0.2], [-0.24, -0.13]];
+  stroke(g, ink, 0.1, half, turn(half));
+};
+/** Steel Legend's mark as printed on the backplate: an outlined diamond with the S cut out of it. */
+export const diamondS: Draw = (g, ink) => {
+  const d = (r: number): P[] => [[0, -r], [r * 0.9, 0], [0, r], [-r * 0.9, 0]];
+  fill(g, ink, d(1));
+  fill(g, '#d3d6dc', d(0.88));
+  fill(g, ink, d(0.78));
+  stroke(g, '#d3d6dc', 0.13, [[0.4, -0.2], [-0.16, -0.2], [-0.34, -0.02], [0.34, 0.02], [0.16, 0.2], [-0.4, 0.2]]);
 };
 export const steelLegend: Draw = (g, ink) => {
   g.save();
@@ -146,12 +207,37 @@ export const steelLegend: Draw = (g, ink) => {
   fill(g, ink, d(0.6));
   stroke(g, '#eceef1', 0.13, [[0.24, -0.16], [0, -0.32], [-0.2, -0.13], [0.2, 0.13], [0, 0.32], [-0.24, 0.16]]);
 };
-/** Two thin crossing lines through ASRock's round badges. */
-const cross: Draw = (g) => {
-  fill(g, 'rgba(255,255,255,0.13)', [[0, 0], [-0.72, -0.62], [0.72, -0.62]], [[0, 0], [-0.72, 0.62], [0.72, 0.62]]);
-  stroke(g, 'rgba(255,255,255,0.45)', 0.02, [[-0.72, -0.62], [-0.3, -0.26]], [[0.72, -0.62], [0.3, -0.26]], [[-0.72, 0.62], [-0.3, 0.26]], [[0.72, 0.62], [0.3, 0.26]]);
+/** A drawing shrunk about its middle. */
+const scaled = (d: Draw, k: number): Draw => (g, ink) => {
+  g.save();
+  g.scale(k, k);
+  d(g, ink);
+  g.restore();
 };
-const gigabyteG: Draw = (g, ink) => stroke(g, ink, 0.21, [[0.52, -0.36], [-0.12, -0.36], [-0.44, 0.34], [0.2, 0.34], [0.36, -0.02], [0.02, -0.02]]);
+/** The bright rim and barbed cross behind the names on ASRock's Challenger hubs. */
+const cross: Draw = (g) => {
+  const grey = '#777b80';
+  circle(g, '#dfe4e8', 0.075, 0.93, 0.27, Math.PI - 0.27);
+  circle(g, '#dfe4e8', 0.075, 0.93, Math.PI + 0.27, Math.PI * 2 - 0.27);
+  circle(g, grey, 0.03, 0.27, 0.6, Math.PI - 0.6);
+  circle(g, grey, 0.03, 0.27, Math.PI + 0.6, Math.PI * 2 - 0.6);
+  for (let i = 0; i < 4; i++) {
+    const a = (i < 2 ? 0 : Math.PI) + (i % 2 ? -0.75 : 0.75);
+    const [c, s] = [Math.cos(a), Math.sin(a)];
+    stroke(g, grey, 0.07, [[c * 0.56, s * 0.56], [c * 0.8, s * 0.8]]);
+    stroke(g, grey, 0.03, [[c * 0.36, s * 0.36], [c * 0.56, s * 0.56]], ...[0.4, 0.46, 0.52].map((r): P[] => [[c * r - s * 0.07, s * r + c * 0.07], [c * r + s * 0.07, s * r - c * 0.07]]));
+  }
+  fill(g, grey, [[-0.93, -0.12], [-0.78, 0], [-0.93, 0.12]], [[0.93, -0.12], [0.78, 0], [0.93, 0.12]]);
+};
+const G_CUTS: P[][] = [
+  [[-0.56, -0.39], [-0.42, -0.51], [-0.35, -0.43], [0.64, -0.40], [0.64, -0.35], [0.54, -0.25], [-0.29, -0.25], [0.19, 0.26], [0.30, 0.26], [0.51, 0.52], [0.14, 0.53], [-0.55, -0.23]],
+  [[-0.39, -0.52], [0.64, -0.51], [0.64, -0.42], [-0.32, -0.44]],
+  [[-0.63, -0.35], [-0.58, -0.37], [-0.56, -0.21], [0.10, 0.49], [0.09, 0.53], [0.03, 0.52], [-0.64, -0.18], [-0.65, -0.30]],
+  [[-0.63, 0.04], [-0.18, 0.51], [-0.48, 0.51], [-0.64, 0.37]],
+  [[0.31, 0.06], [0.63, 0.05], [0.64, 0.38], [0.53, 0.49], [0.32, 0.25]],
+];
+/** The Gaming cards' G, cut from five slanted pieces. */
+export const gigabyteG: Draw = (g, ink) => fill(g, ink, ...G_CUTS);
 const msiTicks: Draw = (g) => {
   for (const a of [0.9, 2.2, 4.4]) circle(g, '#e0662f', 0.06, 0.86, a, a + 0.12);
 };
@@ -165,7 +251,57 @@ const spun = (dark: string, light: string): Draw => (g) => {
   g.arc(0, 0, 0.99, 0, Math.PI * 2);
   g.fill();
 };
+/** Words stretched sideways to `w`, at the height of plain ones about two thirds as wide. */
+const wide = (text: string, w: number): Draw => (g, ink) => {
+  g.save();
+  g.scale(1.7, 1);
+  word(text, w / 1.7, 0, '700')(g, ink);
+  g.restore();
+};
+/** The dark turned disc on Prime hubs, with two bright arcs and rows of dashes. */
+const PRIME_DISC: Draw = (g, ink) => {
+  spun('#121315', '#3d4044')(g, ink);
+  for (const a of [0, Math.PI]) {
+    circle(g, ink, 0.05, 0.86, a - 1.3, a - 0.35);
+    circle(g, ink, 0.025, 0.86, a + 0.75, a + 1.7);
+    for (let i = 0; i < 4; i++) circle(g, ink, 0.09, 0.84, a + 0.2 + i * 0.11, a + 0.25 + i * 0.11);
+  }
+};
+/** A dark metal disc turned with fine rings. */
+const grooved = (dark: string, light: string, ring: string): Draw => (g, ink) => {
+  spun(dark, light)(g, ink);
+  for (let i = 0; i < 9; i++) circle(g, ring, 0.02, 0.18 + i * 0.09);
+};
 const silver = spun('#74787e', '#cdd0d4');
+/** The Eagle's silver discs: EAGLE on a dark band over fine rings and dots, GIGABYTE in black inside two dial rings. */
+const eagleDisc: Draw = (g, ink) => {
+  spun('#74776f', '#b9bcb4')(g, ink);
+  for (let i = 0; i < 12; i++) circle(g, '#5b5e59', 0.02, 0.14 + i * 0.07);
+  g.fillStyle = '#34363a';
+  for (let r = 0.21; r < 0.93; r += 0.09) {
+    const n = Math.round(r * 40);
+    // The dots cover all but the right hand side, where the rings show alone.
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      if (Math.cos(a) > 0.55) continue;
+      g.beginPath();
+      g.arc(Math.cos(a) * r, Math.sin(a) * r, 0.026, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  circle(g, '#d0d2cc', 0.02, 0.66);
+  g.fillStyle = '#26282a';
+  g.fillRect(-0.98, -0.2, 1.96, 0.4);
+  circle(g, '#3a3c3e', 0.07, 0.96);
+  word('EAGLE', 1.6, 0, '700')(g, ink);
+};
+const eagleMaker: Draw = (g, ink) => {
+  spun('#7b7e80', '#b4b7b9')(g, ink);
+  circle(g, '#a9b0b8', 0.12, 0.83);
+  circle(g, '#cfd2d4', 0.02, 0.6);
+  circle(g, '#3a3c3e', 0.07, 0.96);
+  word('GIGABYTE', 1.72, 0, '900')(g, ink);
+};
 const shift = (x: number, d: Draw): Draw => (g, ink) => {
   g.save();
   g.translate(x, 0);
@@ -173,13 +309,23 @@ const shift = (x: number, d: Draw): Draw => (g, ink) => {
   g.restore();
 };
 /** Sapphire's PULSE, a heartbeat for its L, in a red ring. */
-const pulse: Draw = (g, ink) => {
-  circle(g, '#d9202c', 0.07, 0.9);
-  shift(-0.42, word('PU', 0.66, 0, '900'))(g, ink);
-  shift(0.49, word('SE', 0.6, 0, '900'))(g, ink);
-  stroke(g, '#d9202c', 0.09, [[-0.1, 0.13], [-0.02, 0.13], [0.03, -0.06], [0.09, 0.26], [0.13, 0.13], [0.2, 0.13]]);
-  shift(-0.46, word('SAPPHIRE', 0.5, -0.28, '700'))(g, ink);
+/** PULSE in its own square letters, the L a red heartbeat, one unit to each side of the middle. */
+const pulseLetters = (size: number): Draw => (g, ink) => {
+  g.save();
+  g.scale(size, size);
+  for (const p of [
+    [[-0.96, 0.115], [-0.96, -0.08], [-0.72, -0.08], [-0.72, 0.02], [-0.9, 0.02]],
+    [[-0.6, -0.115], [-0.6, 0.08], [-0.31, 0.08], [-0.31, -0.115]],
+    [[0.66, -0.08], [0.31, -0.08], [0.31, 0], [0.62, 0], [0.62, 0.08], [0.27, 0.08]],
+    [[1, -0.08], [0.73, -0.08], [0.73, 0.08], [1, 0.08]],
+    [[0.73, 0], [0.98, 0]],
+  ] as P[][]) stroke(g, ink, 0.072, p);
+  stroke(g, '#dc3626', 0.07, [[-0.2, -0.115], [-0.2, 0.08], [-0.05, 0.08], [0.02, -0.1], [0.08, 0.24], [0.14, 0.09], [0.25, 0.09]]);
+  shift(-0.6, word('SAPPHIRE', 0.72, -0.21, '600'))(g, ink);
+  g.restore();
 };
+export const pulseWord = pulseLetters(1);
+const pulse = all((g) => circle(g, '#e0461f', 0.07, 0.95), pulseLetters(0.82));
 const pure: Draw = (g, ink) => {
   circle(g, '#8d9299', 0.05, 0.8);
   word('PURE', 1.05, 0.02, '900')(g, ink);
@@ -200,7 +346,7 @@ export const fox: Draw = (g, ink) => {
   stroke(g, '#b9bcc0', 0.035, [[-0.28, 0.46], [0, 0.6], [0.28, 0.46]]);
 };
 /** ZOTAC GAMING's horns. */
-const horns: Draw = (g, ink) =>
+export const hornMark: Draw = (g, ink) =>
   fill(
     g,
     ink,
@@ -211,11 +357,41 @@ export const falcon: Draw = (g, ink) => fill(g, ink, [[0.56, -0.62], [0.02, -0.2
 
 /** Marks printed on backplates and edges, about 2 wide. */
 export const dragonMark = icon(DRAGON, 2);
-export const pulseWord: Draw = (g, ink) => {
-  shift(-0.6, word('PU', 0.74, 0, '900'))(g, ink);
-  shift(0.62, word('SE', 0.72, 0, '900'))(g, ink);
-  stroke(g, '#d9202c', 0.11, [[-0.21, 0.17], [-0.1, 0.17], [-0.03, -0.04], [0.05, 0.36], [0.12, 0.17], [0.24, 0.17]]);
-  shift(-0.6, word('SAPPHIRE', 0.72, -0.34, '700'))(g, ink);
+/** The same in shiny foil, going from pink through yellow to green. */
+export const dragonFoil: Draw = (g) => {
+  const foil = g.createLinearGradient(0, 0, 0, 24);
+  for (const [t, col] of [[0.05, '#ee86b6'], [0.35, '#f6bf9c'], [0.65, '#e6eea0'], [0.95, '#8fe3cf']] as const) foil.addColorStop(t, col);
+  g.save();
+  g.scale(1 / 12, 1 / 12);
+  g.translate(-12, -12);
+  g.fillStyle = foil;
+  g.fill(new Path2D(DRAGON));
+  g.restore();
+};
+/** Suprim's middle hub: its six-sided gem, scored on the silver. */
+const gemHub: Draw = (g, ink) => {
+  silver(g, ink);
+  stroke(g, ink, 0.04, [[0, -0.72], [0.55, -0.38], [0.55, 0.38], [0, 0.72], [-0.55, 0.38], [-0.55, -0.38], [0, -0.72], [0, 0.72]], [[-0.55, -0.38], [0.55, 0.38]], [[0.55, -0.38], [-0.55, 0.38]], [[-0.55, 0], [0.55, 0]]);
+};
+/** Vanguard hubs: a gold dragon running off the disc, a thin gold ring and a red arc on it. */
+const vanguard: Draw = (g, ink) => {
+  g.save();
+  g.beginPath();
+  g.arc(0, 0, 0.96, 0, Math.PI * 2);
+  g.clip();
+  g.translate(0.02, 0.42);
+  icon(DRAGON, 2.15)(g, ink);
+  g.restore();
+  circle(g, ink, 0.1, 0.92);
+  circle(g, '#a8443a', 0.035, 0.92, -2.4, -0.5);
+};
+/** MSI's dragon in its shield. */
+export const dragonShield: Draw = (g, ink) => {
+  stroke(g, ink, 0.05, [[0, -1], [0.82, -0.68], [0.8, -0.2], [0.64, 0.3], [0.36, 0.7], [0, 0.98], [-0.36, 0.7], [-0.64, 0.3], [-0.8, -0.2], [-0.82, -0.68], [0, -1], [0.82, -0.68]]);
+  g.save();
+  g.translate(0, -0.12);
+  icon(DRAGON, 1.22)(g, ink);
+  g.restore();
 };
 /** The arrow in AMD's name. */
 export const amdArrow: Draw = (g, ink) => fill(g, ink, [[-1, -1], [1, -1], [1, 1], [0.42, 0.42], [0.42, -0.42], [-0.42, -0.42]], [[-0.42, -0.2], [-0.42, 0.42], [0.2, 0.42], [-0.36, 1], [-1, 1], [-1, 0.38]]);
@@ -224,64 +400,70 @@ const PALE = '#e4e7eb';
 const INK = '#1b1d22';
 const asus: Badge = { draw: icon(ASUS, 1.3), ink: PALE };
 const msi: Badge = { draw: word('msi', 1), ink: PALE };
-const dragon = (ink: string, disc?: string): Badge => ({ draw: icon(DRAGON, 1.45), ink, disc });
-const gigabyte: Badge = { draw: word('GIGABYTE', 1.55, 0, '900'), ink: PALE };
+const dragon = (ink: string, disc?: string): Badge => ({ draw: all(icon(DRAGON, 1.4), (g, col) => circle(g, col, 0.03, 0.88)), ink, disc });
+const gigabyte: Badge = { draw: all(spun('#17181a', '#45474b'), word('GIGABYTE', 1.55, 0, '900')), ink: PALE };
 const plainHub: Badge = { draw: silver, ink: INK, plain: 1 };
 
 /** Badges fan by fan from the bracket; a shorter list repeats. Lines left out have plain hubs. */
 export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   fe: [{ draw: spun('#17181b', '#4c4f55'), ink: PALE, plain: 1 }],
   'asus-tuf': [{ draw: all(notches, tuf), ink: '#c3c7cd' }, { draw: all(notches, icon(ASUS, 1.2)), ink: '#c3c7cd' }],
-  'asus-prime': [{ draw: all(dashRing(3, 0.12, 0.03), word('PRIME', 1.15, 0, '800')), ink: '#b9bdc4' }, { draw: all(dashRing(3, 0.12, 0.03), icon(ASUS, 1.15)), ink: '#b9bdc4' }],
+  'asus-prime': [{ draw: all(PRIME_DISC, wide('PRIME', 1.35)), ink: '#c3c6cb' }, { draw: all(PRIME_DISC, icon(ASUS, 1.15)), ink: '#c3c6cb' }],
   'asus-dual': [{ ...asus, ink: '#8d929a' }],
   'asus-dual-silver': [{ draw: all(spun('#1c1d20', '#54575d'), dashRing(4, 0.3, 0.06), icon(ASUS, 1.15)), ink: '#b9bdc4' }],
-  'rog-astral': [{ draw: icon(ROG, 1.55), ink: '#d5d8dd' }],
-  'msi-gaming': [dragon('#7fc6d6'), dragon(INK, '#c9ccd1'), dragon('#7fc6d6')],
-  'msi-ventus': [{ ...msi, ink: INK, disc: '#b9bcc1' }],
+  'rog-astral': [{ draw: icon(ROG, 1.6), ink: '#c9c4bd' }],
+  'msi-gaming': [dragon('#d9e9df'), dragon(INK, '#dfe1e4'), dragon('#d9e9df')],
+  'msi-ventus': [{ draw: all((g) => circle(g, '#5b5d62', 0.025, 0.86, 2.3, Math.PI * 2 + 0.85), (g) => stroke(g, '#5b5d62', 0.025, [[-0.5, 0.86], [-0.42, 0.52], [0.42, 0.52], [0.5, 0.86]]), word('msi', 1.15)), ink: INK, disc: '#d6d8da' }],
   'msi-shadow': [{ ...msi, draw: all(msiTicks, word('msi', 1)) }],
-  'msi-suprim': [plainHub],
-  'msi-vanguard': [dragon('#d5d8dd')],
-  'sapphire-pulse': [{ draw: all(silver, pulse), ink: INK }],
+  'msi-suprim': [plainHub, { draw: gemHub, ink: '#77756f', plain: 1 }, plainHub],
+  'msi-vanguard': [{ draw: vanguard, ink: '#938b7d', disc: '#141314' }],
+  'sapphire-pulse': [{ draw: all(spun('#b4b7ba', '#f0f1f2'), pulse), ink: INK }],
   'sapphire-pulse-7': [{ draw: pulse, ink: PALE, disc: '#1d1b1c' }],
   'sapphire-pure': [{ draw: pure, ink: INK, disc: '#e4e6e9' }],
-  'sapphire-nitro': [plainHub, { draw: all(silver, fox), ink: '#565b66' }, plainHub],
+  'sapphire-nitro': [plainHub, { draw: all(silver, fox), ink: '#5b7787' }, plainHub],
+  'sapphire-nitro-96': [plainHub, { draw: all(silver, fox), ink: '#5b7787' }, plainHub],
   'sapphire-nitro-7': [plainHub, { draw: all(silver, fox), ink: '#565b66' }, plainHub],
   'sapphire-nitro-79': [plainHub, { draw: all(silver, fox), ink: '#565b66' }, plainHub],
   'gb-windforce': [gigabyte],
-  'gb-eagle': [{ draw: all(dashRing(4, 0.3), word('EAGLE', 1.3, 0, '900')), ink: INK, disc: '#a4a8af' }, { ...gigabyte, ink: INK, disc: '#a4a8af' }],
-  'gb-gaming': [gigabyte, { draw: gigabyteG, ink: '#f2f4f6' }],
+  'gb-low': [{ draw: word('GIGABYTE', 1.7, 0, '900'), ink: PALE, disc: '#434448' }],
+  'gb-eagle': [{ draw: eagleDisc, ink: '#4fc4e4', keep: 1 }, { draw: eagleMaker, ink: '#141517', keep: 1 }],
+  'gb-gaming': [{ draw: word('GIGABYTE', 1.6, 0, '900'), ink: '#c3c7cd', disc: '#20242a' }, { draw: gigabyteG, ink: '#c3c7cd', disc: '#20242a' }],
   aorus: [
-    { draw: all(dashRing(2, 0.2, 0.04), globe, word('AORUS', 1.25, 0, 'italic 900')), ink: PALE },
-    { draw: all(dashRing(2, 0.2, 0.04), eagle), ink: PALE },
-    { draw: all(dashRing(2, 0.2, 0.04), globe, orbit), ink: PALE },
+    { draw: master(word('AORUS', 1.66, 0, 'italic 900'), false), ink: '#c9c4ba', disc: '#101114' },
+    { draw: master(eagle, true), ink: '#a9a598', disc: '#101114' },
+    { draw: master(word('AORUS', 1.66, 0, 'italic 900'), false), ink: '#c9c4ba', disc: '#101114' },
   ],
-  'zotac-solid': [{ draw: horns, ink: '#ffffff' }],
-  'zotac-amp': [{ draw: horns, ink: '#ffffff' }],
-  'zotac-twin': [{ draw: horns, ink: '#e6e8eb' }],
-  'aorus-elite': [{ draw: word('AORUS', 1.45, 0, 'italic 900'), ink: PALE }, { draw: falcon, ink: PALE }, { draw: word('AORUS', 1.45, 0, 'italic 900'), ink: PALE }],
-  'intel-le': [{ draw: spun('#3a3c40', '#6d7076'), ink: PALE, plain: 1 }],
+  'zotac-solid': [{ draw: all(spun('#9c8656', '#dfcd98'), hornMark), ink: '#ffffff' }],
+  'zotac-amp': [{ draw: all(spun('#a07c55', '#e0bd95'), hornMark), ink: '#ffffff' }],
+  'zotac-twin': [{ draw: hornMark, ink: '#ffffff', disc: '#8d9096', white: '#d3b95c' }],
+  'aorus-elite': [{ draw: all(grooved('#2f3035', '#4d4f55', '#6a6c72'), word('AORUS', 1.45, 0, 'italic 900')), ink: PALE }, { draw: all(grooved('#2f3035', '#4d4f55', '#6a6c72'), falcon), ink: PALE }],
+  'intel-le': [{ draw: spun('#1f2023', '#4a4c50'), ink: PALE, plain: 1 }],
   pny: [{ draw: pnyMark, ink: PALE }],
   'pny-slim': [{ draw: pnyMark, ink: '#0e0f12', disc: '#4a4d53' }],
   'pny-argb': [{ draw: pnyMark, ink: PALE }],
-  'xfx-swift': [{ draw: xfx, ink: '#8b9097' }],
-  'xfx-quicksilver': [{ draw: xfx, ink: '#8b9097' }],
-  'xfx-mercury': [{ draw: xfx, ink: '#8b9097' }],
+  'xfx-swift': [{ draw: xfx, ink: '#a4a7ab', disc: '#3b3c40', white: '#d3d5d9' }],
+  'xfx-quicksilver': [{ draw: xfx, ink: '#a4a7ab', disc: '#3b3c40', white: '#d3d5d9' }],
+  'xfx-mercury': [{ draw: xfx, ink: '#a4a7ab', disc: '#3b3c40', white: '#d3d5d9' }],
   'asrock-steel-legend': [
     { draw: steelLegend, ink: '#4a4e55', disc: '#d7dade' },
     { draw: word('ASRock', 1.4), ink: '#3a3d43', disc: '#b4b8be' },
   ],
   'asrock-challenger': [
-    { draw: all(cross, word('ASRock', 1.45)), ink: PALE },
-    { draw: all(cross, word('CHALLENGER', 1.6, 0, '800')), ink: PALE },
+    { draw: all(cross, word('ASRock', 1.4)), ink: '#8d9196' },
+    { draw: all(cross, scaled(challenger, 0.72)), ink: '#8d9196' },
   ],
   'asrock-taichi': [
-    { draw: all(dashRing(6, 0.12), taichi), ink: '#d0ad5c', disc: '#101114' },
-    { draw: word('TAICHI', 1.2, 0, '700'), ink: '#d0ad5c', disc: '#101114' },
+    { draw: all(dashRing(4, 0.32, 0.06), taichi), ink: '#d0a468', disc: '#101114' },
+    { draw: all(dashRing(1, 0, 0.02), word('TAICHI', 1.3, 0, '700')), ink: '#d0a468', disc: '#101114' },
   ],
 };
 
 /** The badge on fan `i` of a card. */
-export const badgeFor = (look: GpuLookId | null, i: number): Badge | null => {
+export const badgeFor = (look: GpuLookId | null, i: number, fans = 0): Badge | null => {
+  // PNY's three fan cards have grey centres, the one fan card dark grey, the two fan ones black.
+  if (look === 'pny' && fans !== 2) return { draw: pnyMark, ink: '#ffffff', disc: fans > 2 ? '#4b4d51' : '#303134' };
+  // The white middle dragon is on MSI's three fan cards only.
+  if (look === 'msi-gaming' && fans < 3) i = 0;
   const list = look && BADGES[look];
   return list ? list[i % list.length]! : null;
 };

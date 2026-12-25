@@ -1,7 +1,7 @@
 /** Measured motherboards: every layout belongs to a catalogue board, agrees with its specs, and is drawn inside its size. */
 import { existsSync, readFileSync } from 'node:fs';
 import * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { boardSize, type MoboSpecs, type Part } from '@pcbuilder/shared';
 import { boardHoles } from './boardHoles';
 import { boardPlace } from './boardPlace';
@@ -71,6 +71,35 @@ describe('measured motherboards', () => {
       expect(b.max.y, tag(m)).toBeLessThanOrEqual(0.01);
       expect(b.min.y, tag(m)).toBeGreaterThanOrEqual(-h - 0.01);
       expect(b.max.z, tag(m)).toBeLessThanOrEqual(44);
+    }
+  });
+
+  it('put each picture in graphics memory once, whatever wears it', () => {
+    const canvas = () => ({ width: 0, height: 0, getContext: () => null });
+    vi.stubGlobal('HTMLImageElement', class {});
+    vi.stubGlobal('document', { createElement: canvas });
+    try {
+      const m = boards.find((x) => {
+        const L = moboLayoutFor(x)!;
+        return !L.lit && !L.covers.some((v) => v.light);
+      })!;
+      const [w, h] = boardSize(m);
+      const photo = Object.assign(new HTMLImageElement(), { naturalWidth: 100, naturalHeight: 100 });
+      const seen: unknown[] = [];
+      const worn: THREE.Texture[] = [];
+      tracedMobo(
+        { layout: moboLayoutFor(m)!, photo, w, h, sk: m.specs.sk, cpu: true, ssd: true, holes: [] },
+        {
+          geo: (x) => x,
+          mat: (p) => (p.map === undefined || worn.push(p.map as THREE.Texture), new THREE.MeshStandardMaterial(p)),
+          tex: (t) => (seen.push(t.image), t),
+          light: () => new THREE.MeshStandardMaterial(),
+        },
+      );
+      expect(worn.filter((t) => t.image === photo).length, tag(m)).toBeGreaterThan(1);
+      expect(new Set(seen).size, tag(m)).toBe(seen.length);
+    } finally {
+      vi.unstubAllGlobals();
     }
   });
 

@@ -142,8 +142,13 @@ export function tracedMobo(c: TracedInput, reg: MoboRegistry) {
   known.set(key, s);
 
   const group = new THREE.Group();
-  const picture = (src: TexImageSource & (HTMLImageElement | HTMLCanvasElement)) => {
+  /** One texture for each picture, however many skins wear it: a board photo takes some 25 MB of graphics memory. */
+  const pictures = new Map<HTMLImageElement | HTMLCanvasElement, THREE.Texture>();
+  const picture = (src: HTMLImageElement | HTMLCanvasElement) => {
+    const had = pictures.get(src);
+    if (had) return had;
     const t = reg.tex(new THREE.Texture(src));
+    pictures.set(src, t);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
     t.needsUpdate = true;

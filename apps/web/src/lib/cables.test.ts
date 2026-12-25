@@ -50,6 +50,7 @@ describe('power cables', () => {
     expect(all.length).toBeGreaterThan(50);
     const have = { board: 0, cpu: 0, gpu: 0 };
     const bad: string[] = [];
+    let fromBelow = 0;
     const v = new THREE.Vector3();
     for (const s of all) {
       const m = buildPcModel(s, { airflow: false });
@@ -57,6 +58,10 @@ describe('power cables', () => {
       const pieces = m.group.children.filter((o) => o.userData.cables);
       const names = (pieces[0]?.userData.cables ?? []) as (keyof typeof have)[];
       for (const k of Object.keys(have) as (keyof typeof have)[]) if (names.includes(k)) have[k]++;
+      // The card's cable ends below the card, at a hole in the tray or the power supply's cover.
+      const way = pieces[0]?.userData.ways?.[names.indexOf('gpu')] as THREE.Curve<THREE.Vector3> | undefined;
+      const card = m.group.children.find((o) => o.userData.plug);
+      if (way && card && way.getPoint(1).y < new THREE.Box3().setFromObject(card).min.y) fromBelow++;
       // The wires themselves, point by point, against everything they could run into.
       const boxes: [string, THREE.Box3][] = [];
       for (const o of m.group.children)
@@ -65,11 +70,13 @@ describe('power cables', () => {
       const c = s.case!.specs;
       const pos = pieces.length ? (pieces[0] as THREE.Mesh).geometry.attributes.position! : null;
       const hit = new Set<string>();
+      const hole = way?.getPoint(1);
       for (let i = 0; pos && i < pos.count; i += 3) {
         v.fromBufferAttribute(pos as THREE.BufferAttribute, i);
         if (v.z > c.W / 2 - 1) hit.add('glass');
         // Within the plug's own reach of the card is where it is meant to be.
-        for (const [k, b] of boxes) if (b.containsPoint(v)) hit.add(k);
+        // So is the hole it goes down in the power supply's cover, whose rim stands a little proud.
+        for (const [k, b] of boxes) if (b.containsPoint(v) && !(k === 'shroud' && hole && Math.abs(v.y - hole.y) < 6 && v.distanceTo(hole) < 30)) hit.add(k);
       }
       for (const k of hit) bad.push(`${s.case!.slug} with ${boardSize(s.mobo!).join('×')}: ${k}`);
       m.dispose();
@@ -79,6 +86,8 @@ describe('power cables', () => {
     expect(have.board / all.length).toBeGreaterThan(0.8);
     expect(have.cpu / all.length).toBeGreaterThan(0.9);
     expect(have.gpu / all.length).toBeGreaterThan(0.7);
+    // Every fan place is filled here; with fewer fans even more have the room.
+    expect(fromBelow / all.length).toBeGreaterThan(0.8);
   }, 120_000);
 
   it('only show once a power supply is picked', () => {
