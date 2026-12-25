@@ -807,17 +807,89 @@ const D15: Omit<TowerSpec, 'kind'> = {
   h: 160, w: 150, towers: tw(52, 31, [62, 20]), fins: [42, 155, 45], edge: 'saw', folds: NOC_FOLD, pipes: { n: 6, sp: 20, tip: 5 }, base: NOC_BASE, cover: noctuaTop(),
   fans: [{ at: 'mid', size: 140, bot: 19, look: 'noctua' }, { at: 'front', size: 140, bot: 28, look: 'noctua' }],
 };
+/** The rounded square pressed into the top fin of DeepCool's AG coolers, `half` mm to each side, the logo reading from the side. */
+const agBadge = (half = 12.6, size = 14) =>
+  eachTop((c, t) => c.art(`ag badge ${half} ${c.finish}`, half * 2 + 4, half * 2 + 4, c.top + 0.62, mid(t), (g) => {
+    const [bed, edge, ink] = c.white ? ['#d5d8dc', '#b9bdc3', '#a3a8ae'] : c.finish === 'silver' ? ['#878d95', '#62676e', '#2e3135'] : ['#141518', '#0a0b0c', '#5d6167'];
+    const s = soft(half, -half, half, 4.4);
+    fill(g, s, bed);
+    line(g, [...s, s[0]!], 0.6, edge);
+    moved(0, 0, deepcool(size, ink), 90)(g);
+  }));
+/** The Digital AG coolers' cap: a solid block with fields of small holes at both ends and a little screen, front tower only. */
+const agScreen = eachTop((c, t, i) => {
+  const x = c.w / 2 + 1.4;
+  const [z0, z1] = [t.z[0] - 0.8, t.z[1] + 0.8];
+  const notch = (s: 1 | -1, z: number): P[] => [[-x + 4, z], [-x + 27, z], [-x + 28.5, z - s * 1.6], [x - 28.5, z - s * 1.6], [x - 27, z], [x - 4, z]];
+  c.k.put(`cover${i}`, 'cover', level([...notch(1, z1), [x - 1.2, z1 - 1.2], [x, z1 - 4], [x, z0 + 4], [x - 1.2, z0 + 1.2], ...notch(-1, z0).reverse(), [-x + 1.2, z0 + 1.2], [-x, z0 + 4], [-x, z1 - 4], [-x + 1.2, z1 - 1.2]], c.top - 0.6, c.h, 0.8));
+  // The raised lip over the fan.
+  c.k.put(`cover${i}`, 'cover', bar(-24, 24, c.h - 2.4, c.h + 0.1, z1 - 3.6, z1 - 0.2));
+  c.k.put(`cover${i}`, 'glass', level(soft(13, mid(t) - 14, mid(t) + 12, 4), c.h - 0.6, c.h + 0.3, 0.2));
+  const d = z1 - z0 - 4;
+  c.art(`ag holes ${Math.round(d)} ${c.white}`, x * 2 - 4, d, c.h + 0.05, mid(t), (g) => {
+    g.fillStyle = c.white ? '#b4b8be' : '#0b0c0d';
+    // Bigger and closer towards the ends.
+    for (let a = 0; a < 19; a++)
+      for (let b = 0; b * 1.9 < d - 6; b++) {
+        const q = 1.25 - a * 0.045 - ((a * 7 + b * 5) % 4) * 0.05;
+        if (a > 11 && (a * 3 + b * 7) % (a - 9) > 1) continue;
+        for (const s of [1, -1]) g.fillRect(s * (x - 6 - a * 1.9) - q / 2, -d / 2 + 3.6 + b * 1.9 - q / 2, q, q);
+      }
+  });
+  c.art(`ag screen ${i}`, 24, 24, c.h + 0.36, mid(t) - 1, (g) => {
+    if (i > 0) return moved(0, 0, deepcool(12, '#25c9c4'), 90)(g);
+    moved(1.4, -1, both(digits('58', -6, -5.4, 10.8, '#25c9c4'), moved(9.4, 3.6, word('°C', 3.4, 0, '#25c9c4', '600'))), 90)(g);
+  }, true);
+});
+/** The AK G2 coolers' cap: a silver tray with a sheet of wood grain in it and the logo in metal, `at` mm along it. */
+const woodTop = (at: number) =>
+  eachTop((c, t, i) => {
+    const x = c.w / 2 + 0.6;
+    const [z0, z1] = [t.z[0] - 0.4, t.z[1] + 0.4];
+    // Shallow steps in the long edges, between the ends.
+    const step = (z: number, s: 1 | -1, e: number): P[] => [[-e + 2, z], [-e * 0.62, z], [-e * 0.6, z - s * 1.6], [e * 0.6, z - s * 1.6], [e * 0.62, z], [e - 2, z]];
+    const ring = (e: number, a: number, b: number): P[] => [...step(b, 1, e), [e, b - 2], [e, a + 2], ...step(a, -1, e).reverse(), [-e, a + 2], [-e, b - 2]];
+    c.k.put(`cover${i}`, 'rim', level(ring(x, z0, z1), c.top + 0.7, c.h - 0.3, 0.8));
+    const d = z1 - z0 - 3;
+    c.art(`ak g2 wood ${Math.round(d)} ${at}`, x * 2 - 3, d, c.h - 0.24, mid(t), (g) => {
+      const e = x - 1.5;
+      const p = ring(e, -d / 2, d / 2);
+      g.save();
+      g.beginPath();
+      p.forEach(([a, b], j) => (j ? g.lineTo(a, b) : g.moveTo(a, b)));
+      g.closePath();
+      g.clip();
+      g.fillStyle = '#6b533b';
+      g.fillRect(-e, -d / 2, e * 2, d);
+      // Long wavy grain with short dark pores.
+      for (let j = 0; j < d * 2.6; j++) {
+        const b = -d / 2 + j / 2.6;
+        const v = (j * 37) % 11;
+        g.strokeStyle = v < 4 ? 'rgba(64,42,22,.34)' : v < 8 ? 'rgba(200,166,122,.28)' : 'rgba(96,68,40,.3)';
+        g.lineWidth = 0.14 + (v % 4) * 0.08;
+        g.beginPath();
+        for (let a = -e; a <= e; a += 4) g.lineTo(a, b + Math.sin(a / 23 + j * 0.05) * 1.1 + Math.sin(a / 9 + j) * 0.12);
+        g.stroke();
+      }
+      g.fillStyle = 'rgba(46,28,13,.42)';
+      for (let j = 0; j < d * 12; j++) g.fillRect(-e + ((j * 73.7) % (e * 2)), -d / 2 + ((j * 29.3) % d), 1.4 + (j % 5) * 0.7, 0.12);
+      g.restore();
+      moved(at, 0, deepcool(8.4, '#e2e4e7'), 90)(g);
+    });
+  });
 const AK_FAN = (at: FanSpec['at'], bot: number): FanSpec => ({ at, size: 120, bot, look: 'fk120' });
 const AG400: Omit<TowerSpec, 'kind'> = {
-  h: 150, w: 120, towers: one(-34.5, 10.5), fins: [37, 142.5, 51], edge: 'wave', folds: DC_FOLD, pipes: { n: 4, pins: [[46, -21], [30, -27], [46, -3], [30, 3]], tip: 7 }, base: { w: 40, d: 35, h: 15 },
-  cover: (c) => c.art('ag400', 40, 34, c.top + 0.62, mid(c.towers[0]!), (g) => {
-    const s = soft(14, -13, 13, 4);
-    fill(g, s, '#aab0b7');
-    line(g, [...s, s[0]!], 0.6, '#80868e');
-    deepcool(16, '#7b8189')(g);
-  }),
+  h: 150, w: 120, towers: one(-34.5, 10.5), fins: [37, 142.5, 51], edge: 'wave', folds: DC_FOLD, pipes: { n: 4, pins: [[47.3, -17.2], [30, -23.8], [47.3, -3.3], [30, -9.8]], pins2: [[47.3, -23.8], [30, -17.2], [47.3, -9.8], [30, -3.3]], tip: 7 }, base: { w: 35, d: 40, h: 15 },
+  cover: agBadge(),
   fans: [AK_FAN('front', 30)],
 };
+const AG500: Omit<TowerSpec, 'kind'> = {
+  h: 155, w: 120, towers: one(-35, 21.9), fins: [41, 148.3, 50], edge: 'check', folds: [[0.1, 0.24], [0.28, 0.72], [0.78, 0.9]],
+  pipes: { n: 5, pins: [[45.3, -26.2], [27, -1.2], [45.3, -11.3], [27, 12.3], [45.3, 5.5]], pins2: [[27, -26.2], [45.3, -1.2], [27, -11.3], [45.3, 12.3], [27, 5.5]], tip: 7 }, base: { w: 35, d: 40, h: 15 },
+  cover: agBadge(),
+  fans: [AK_FAN('front', 35)],
+};
+const G2_FAN = (at: FanSpec['at'], bot: number): FanSpec => ({ at, size: 120, d: 28, bot, look: 'ak-g2' });
 const HYPER: Omit<TowerSpec, 'kind'> = {
   h: 152, w: 122, towers: one(-23.5, 23.5), fins: [29, 142, 50], edge: 'wave', folds: [[0.3, 0.7]], pipes: { n: 4, pins: [[46, -13], [28, -6], [28, 6], [46, 13]] }, base: { w: 42, d: 40, h: 14 },
   // A folded channel over the pipe ends, open at both ends.
@@ -1148,14 +1220,38 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     fans: [AK_FAN('mid', 39.5), AK_FAN('front', 39.5)],
   }),
   ag400: T(AG400),
+  'ag400-argb': T({ ...AG400, fans: [{ ...AK_FAN('front', 30), look: 'fk120-argb' }] }),
+  'ag400-digital-argb': T({ ...AG400, h: 152.7, cover: agScreen, fans: [{ ...AK_FAN('front', 30), look: 'fk120-argb' }] }),
+  ag500: T(AG500),
+  'ag500-argb': T({ ...AG500, fans: [{ ...AK_FAN('front', 35), look: 'fk120-argb' }] }),
+  'ag500-digital-argb': T({ ...AG500, h: 158, cover: agScreen, fans: [{ ...AK_FAN('front', 35), look: 'fk120-argb' }] }),
+  // The small one: three pipes and a 92 mm fan (scale drawing on the maker's page).
+  ag300: T({
+    h: 129, w: 91, towers: one(-21.4, 21.4), fins: [32, 122.3, 40], edge: 'wave', folds: [[0.14, 0.26], [0.36, 0.62], [0.74, 0.86]], pipes: { n: 3, pins: [[29, -11.4], [35.5, 0], [29, 11.8]], tip: 6.4 }, base: { w: 35, d: 35, h: 11 }, cover: agBadge(12.2, 13),
+    fans: [{ at: 'front', size: 92, bot: 32.6, look: 'ag300' }],
+  }),
+  // The G2 coolers, measured from the maker's straight-on side pictures.
+  'ak400-g2': T({
+    h: 156, w: 126, towers: one(-34.4, 10.7), fins: [37.5, 146, 54], edge: 'check', folds: DC_FOLD, pipes: { n: 4, pins: [[46, -17], [30, -24], [46, -3], [30, -10]] }, base: { w: 40, d: 40, h: 15 }, cover: woodTop(-42),
+    fans: [G2_FAN('front', 35)],
+  }),
+  'ak500-g2': T({
+    h: 159, w: 126, towers: one(-69.8, 20.7), fins: [40, 148.8, 50], edge: 'check', folds: [[0.06, 0.13], [0.19, 0.8], [0.87, 0.94]], pipes: { n: 5, pins: [[46, -48], [28, -36], [46, -24], [28, -12], [46, 0]] }, base: { w: 40, d: 40, h: 15 }, cover: woodTop(-42),
+    fans: [G2_FAN('front', 37)],
+  }),
+  'ak620-g2': T({
+    h: 159, w: 125, towers: [{ z: [15.4, 55.4], cut: [68, 8] }, { z: [-61.6, -21.1], cut: [68, 0] }], fins: [37.5, 148.8, 50], edge: 'check', folds: DC_FOLD, pipes: { n: 6, sp: 17 }, base: { w: 42, d: 40, h: 15 }, cover: woodTop(0),
+    fans: [G2_FAN('mid', 37), G2_FAN('front', 37)],
+  }),
   // Measured from DeepCool's straight-on pictures: its front tower stands further out than the back one.
   ag620: T({
-    h: 157, w: 122, towers: [{ z: [15, 55], cut: [50, 12.5] }, { z: [-54, -15], cut: [50, 12] }], fins: [38, 150, 50], edge: 'wave', folds: [[0.28, 0.66], [0.72, 0.94]], pipes: { n: 6, sp: 17, zig: 8, tip: 6, cap: 1 }, base: { w: 42, d: 40, h: 15 },
-    cover: eachTop((c, t) => c.art(`ag620 ${c.white}`, 40, 26, c.top + 0.62, mid(t), (g) => {
-      const s = soft(12, -10, 10, 4);
-      fill(g, s, c.white ? '#d5d8dc' : '#141518');
-      deepcool(13, c.white ? '#8f949b' : '#d9dce0')(g);
-    })),
+    h: 157, w: 122, towers: [{ z: [15, 55], cut: [50, 12.5] }, { z: [-54, -15], cut: [50, 12] }], fins: [38, 150, 50], edge: 'check', folds: [[0.28, 0.66], [0.72, 0.94]], pipes: { n: 6, sp: 17, zig: 8, tip: 6, cap: 1 }, base: { w: 42, d: 40, h: 15 },
+    cover: agBadge(11.2, 13),
+    fans: [{ at: 'mid', size: 120, bot: 34, look: 'fk120-argb' }, { at: 'front', size: 120, bot: 34, look: 'fk120-argb' }],
+  }),
+  'ag620-digital-argb': T({
+    h: 161, w: 122, towers: [{ z: [15, 55], cut: [50, 12.5] }, { z: [-54, -15], cut: [50, 12] }], fins: [38, 150, 50], edge: 'check', folds: [[0.28, 0.66], [0.72, 0.94]], pipes: { n: 6, sp: 17, zig: 8, tip: 6, cap: 1 }, base: { w: 42, d: 40, h: 15 },
+    cover: agScreen,
     fans: [{ at: 'mid', size: 120, bot: 34, look: 'fk120-argb' }, { at: 'front', size: 120, bot: 34, look: 'fk120-argb' }],
   }),
   'ag400-plus': T({ ...AG400, fans: [AK_FAN('front', 30), AK_FAN('back', 30)] }),

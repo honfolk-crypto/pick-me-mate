@@ -354,6 +354,9 @@ const WT12: Blades = { n: 9, r: [25, 30, 35, 40, 45, 50, 55.5], sweep: [0, -6, -
 const UC12: Blades = { n: 9, r: [19.5, 25, 30, 35, 40, 45, 50, 53], sweep: [0, 13, 22, 30.5, 38.5, 45, 50.5, 52], gap: [4, 6, 7, 8, 8, 8, 8, 8] };
 const UB12: Blades = { ...K12, r: [25.6, 32, 40, 48, 56.5] };
 const ID12: Blades = { n: 7, r: [20.5, 30, 40, 50, 56], sweep: [0, 15, 30, 42, 49], gap: [12, 15.5, 14, 13, 12], point: 0.2 };
+/** DeepCool's AK G2 fan, straight on, and the AG300's 92 mm one from an angled picture, in its own size. */
+const G2: Blades = { n: 7, r: [20, 21.5, 25, 30, 35, 40, 45, 50, 56.5], sweep: [0, 3, 14, 29.5, 37, 44, 50, 56, 64], gap: [6, 7, 9, 10.5, 12, 12, 12, 12, 12], point: 0.15 };
+const AG92: Blades = { n: 7, r: [16, 24, 32, 38, 42.4], sweep: [0, 15, 28, 36, 41], gap: [14, 14, 14, 15, 17], point: 0.3 };
 const TF12: Blades = { n: 9, r: [20, 30, 40, 50, 56], sweep: [0, 8.5, 16.5, 23.5, 25], gap: [13, 13, 11, 13, 15], point: 0.2 };
 const IS67: Blades = { n: 11, r: [19.5, 28, 38, 48, 56], sweep: [0, 10, 20, 30, 34], gap: [13, 14, 14, 14, 16], point: 0.2 };
 const AF127: Blades = { n: 7, r: [20.5, 30, 40, 50, 55], sweep: [0, 11, 24, 39, 42.5], gap: [13, 14, 15, 14, 15], point: 0.2 };
@@ -2038,6 +2041,39 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     body: idBody,
   },
   // The FX liquid coolers' fan, and its lit twin with a plain dark hub.
+  // Thick rubber corners, slotted sides and a chrome ring round the hub.
+  'ak-g2': {
+    blades: G2, hub: 20, cap: 18.2, open: 57.6, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#34363a', '#e4e6e9'], blade: ['#2c2d30', '#e9ebee'], capCol: ['#1b1c1e', '#eef0f2'], hubCol: ['#85888e', '#c9ccd1'],
+    print: (w) => deepcool(13, w ? '#aeb2b8' : '#d9dbdf'),
+    body: (k) => {
+      const { h, f, b } = k;
+      const fl = 4;
+      k.duct(1.4, 1.8);
+      for (const [lo, hi] of [[f - fl, f - 1], [b + 1, b + fl]] as const) k.put('frame', block(withHole(roundedSquare(h - 0.8, 3), k.open + 1.2), lo, hi, 48, 0.4));
+      // Slim ribs either side of each corner on the faces.
+      for (const [lo, hi] of [[f - 1.2, f - 0.4], [b + 0.4, b + 1.2]] as const) {
+        k.piece('frame', k.corner([[17, 1.4], [40, 1.4], [38, 2.4], [18, 2.4]]), lo, hi, 0.1);
+        k.piece('frame', k.corner([[1.4, 40], [1.4, 17], [2.4, 18], [2.4, 38]]), lo, hi, 0.1);
+      }
+      const pad = k.corner([[3, 0.1], [15.5, 0.1], [15.5, 13.6], [13.6, 15.5], [0.1, 15.5], [0.1, 3], [1.2, 1.2]]);
+      k.piece('pad', pad, b, f, 0.5);
+      k.blind(7.2, 2, 0.08);
+      k.screws(7.2, 2, 4, 'dark', 0.2);
+      // The sides: two long bars and a plain middle over the duct.
+      const side = (g: THREE.BufferGeometry, i: number) => g.rotateX(-Math.PI / 2).translate(0, h - 2.2, 0).rotateZ((i * Math.PI) / 2);
+      for (let i = 0; i < 4; i++) {
+        for (const z of [-4.2, 4.2]) k.put('frame', side(plate([[-(h - 15), z - 0.7], [h - 15, z - 0.7], [h - 15, z + 0.7], [-(h - 15), z + 0.7]], 0, 1.6, 0.2), i));
+        k.put('frame', side(plate([[-6, b + 3], [6, b + 3], [6, f - 3], [-6, f - 3]], 0, 1.6, 0.2), i));
+      }
+    },
+  },
+  ag300: {
+    blades: AG92, hub: 15.6, cap: 14.2, open: 43.6, back: 17, struts: { n: 4, w: 3.6, a: 60, bend: -40 },
+    frame: DARK, blade: BLADE, capCol: ['#161719', '#eceef0'],
+    print: () => deepcool(14, '#1fb5b0'),
+    body: deepcoolBody,
+  },
   'id-tf12': {
     blades: TF12, hub: 20, cap: 17.8, open: 57, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
     frame: ['#26272a', '#e4e6e9'], blade: ['#2b2c30', '#eceef0'], capCol: ['#222326', '#e9ebee'],

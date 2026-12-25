@@ -29715,6 +29715,405 @@
  },
  {
   "category": "cool",
+  "slug": "cool-deepcool-ag300",
+  "name": "AG300",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG300-Single-Tower-CPU-Cooler-1851-1700-AM5/2022/16202.shtml",
+  "specs": {
+   "h": 129,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     92
+    ],
+    "col": "alu",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag400-bk-argb",
+  "name": "AG400 BK ARGB",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG400-BK-ARGB-120mm-CPU-Cooler-1851-1700-AM5/2022/16085.shtml",
+  "specs": {
+   "h": 150,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag400-wh-argb",
+  "name": "AG400 WH ARGB",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG400-WH-ARGB-120mm-CPU-Cooler-1851-1700-AM5/2022/16086.shtml",
+  "specs": {
+   "h": 150,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag400-digital-bk-argb",
+  "name": "AG400 Digital BK ARGB",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG400-DIGITAL-BK-ARGB-Temperature-Display-Cooler-1851-1700-AM5/2023/17682.shtml",
+  "specs": {
+   "h": 152.7,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black",
+    "scr": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag400-digital-wh-argb",
+  "name": "AG400 Digital WH ARGB",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG400-DIGITAL-WH-ARGB-Temperature-Display-Cooler-1851-1700-AM5/2023/17683.shtml",
+  "specs": {
+   "h": 152.7,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white",
+    "scr": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag500",
+  "name": "AG500",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG500-Performance-CPU-Cooler-1851-1700-AM5/2022/16250.shtml",
+  "specs": {
+   "h": 155,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag500-bk-argb",
+  "name": "AG500 BK ARGB",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG500-BK-ARGB-Performance-CPU-Cooler-1851-1700-AM5/2022/16252.shtml",
+  "specs": {
+   "h": 155,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag500-wh-argb",
+  "name": "AG500 WH ARGB",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG500-WH-ARGB-Performance-CPU-Cooler-1851-1700-AM5/2022/16253.shtml",
+  "specs": {
+   "h": 155,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag500-digital-bk-argb",
+  "name": "AG500 Digital BK ARGB",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG500-DIGITAL-BK-ARGB-Temperature-Display-Cooler-1851-1700-AM5/2023/17719.shtml",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black",
+    "scr": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag500-digital-wh-argb",
+  "name": "AG500 Digital WH ARGB",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG500-DIGITAL-WH-ARGB-Temperature-Display-Cooler-1851-1700-AM5/2023/17789.shtml",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white",
+    "scr": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag620-digital-bk-argb",
+  "name": "AG620 Digital BK ARGB",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG620-DIGITAL-BK-ARGB-Temperature-Display-Cooler-1851-1700-AM5/2023/17595.shtml",
+  "specs": {
+   "h": 161,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black",
+    "scr": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag620-digital-wh-argb",
+  "name": "AG620 Digital WH ARGB",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG620-DIGITAL-WH-ARGB-Temperature-Display-Cooler-1851-1700-AM5/2023/17666.shtml",
+  "specs": {
+   "h": 161,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "white",
+    "fc": "white",
+    "scr": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak400-g2",
+  "name": "AK400 G2",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK400-G2-Wood-Grain-Top-Cover-CPU-Cooler/2025/21908.shtml",
+  "specs": {
+   "h": 156,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak500-g2",
+  "name": "AK500 G2",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK500-G2-Wood-Grain-Top-Cover-CPU-Cooler/2025/21986.shtml",
+  "specs": {
+   "h": 159,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak620-g2",
+  "name": "AK620 G2",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK620-G2-Wood-Grain-Top-Cover-CPU-Cooler/2025/21864.shtml",
+  "specs": {
+   "h": 159,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-deepcool-ag620-argb",
   "name": "AG620 ARGB Black",
   "brand": "DeepCool",

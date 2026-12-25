@@ -39,6 +39,16 @@ export type CoolerLookId =
   | 'ak620-digital'
   | 'ag400'
   | 'ag400-plus'
+  | 'ag400-argb'
+  | 'ag400-digital-argb'
+  | 'ag500'
+  | 'ag500-argb'
+  | 'ag500-digital-argb'
+  | 'ag620-digital-argb'
+  | 'ag300'
+  | 'ak400-g2'
+  | 'ak500-g2'
+  | 'ak620-g2'
   | 'ag620'
   | 'pure-rock-2'
   | 'pure-rock-3'
@@ -153,6 +163,21 @@ export const COOLER_LOOKS: Record<string, Entry> = {
   'cool-deepcool-ag620-argb': ['ag620', 'black'],
   'cool-deepcool-ag620-argb-white': ['ag620', 'white'],
   'cool-deepcool-ag400-plus': ['ag400-plus', 'silver'],
+  'cool-deepcool-ag300': ['ag300', 'silver'],
+  'cool-deepcool-ag400-bk-argb': ['ag400-argb', 'black'],
+  'cool-deepcool-ag400-wh-argb': ['ag400-argb', 'white'],
+  'cool-deepcool-ag500': ['ag500', 'silver'],
+  'cool-deepcool-ag500-bk-argb': ['ag500-argb', 'black'],
+  'cool-deepcool-ag500-wh-argb': ['ag500-argb', 'white'],
+  'cool-deepcool-ag400-digital-bk-argb': ['ag400-digital-argb', 'black'],
+  'cool-deepcool-ag400-digital-wh-argb': ['ag400-digital-argb', 'white'],
+  'cool-deepcool-ag500-digital-bk-argb': ['ag500-digital-argb', 'black'],
+  'cool-deepcool-ag500-digital-wh-argb': ['ag500-digital-argb', 'white'],
+  'cool-deepcool-ag620-digital-bk-argb': ['ag620-digital-argb', 'black'],
+  'cool-deepcool-ag620-digital-wh-argb': ['ag620-digital-argb', 'white'],
+  'cool-deepcool-ak400-g2': ['ak400-g2', 'black'],
+  'cool-deepcool-ak500-g2': ['ak500-g2', 'black'],
+  'cool-deepcool-ak620-g2': ['ak620-g2', 'black'],
   'cool-be-quiet-pure-rock-2': ['pure-rock-2', 'silver'],
   'cool-be-quiet-pure-rock-3': ['pure-rock-3', 'black'],
   'cool-be-quiet-pure-rock-3-lx': ['pure-rock-3-lx', 'black'],
