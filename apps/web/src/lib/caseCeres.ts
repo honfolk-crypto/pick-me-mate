@@ -1,8 +1,9 @@
 /**
- * Thermaltake's Ceres 300 and Ceres 500: a front panel of round holes, some of them left closed, whose foot leans back
+ * Thermaltake's Ceres 300, 330, 350 MX and 500: a front panel of round holes, some of them left closed, whose foot leans back
  * behind a grey chin that leans forward. Read off the scaled drawings in the two manuals (every closed hole of the front
  * and the sides included) and reviewers' photos; sources and guesses in docs/CASE_LOOKS.md. All sizes in mm.
  */
+import type * as THREE from 'three';
 import type { TrayDetails } from './caseDetails';
 import type { CaseKit, Face, FaceId, Hole, Pattern, Rect } from './caseKit';
 import { box, line, screw } from './casePa602';
@@ -41,6 +42,8 @@ interface Ceres {
   /** Where the side of the power supply cover is parted. */
   seam: number;
   feet: [Pt, Pt];
+  /** The chin in the case's own colour, with its badge in this one (null: the 25 years badge). */
+  plain?: (o: { white: boolean; colour?: string }) => string | null;
 }
 
 /** The front panel's edges, from the glass side, and its field of holes. */
@@ -65,10 +68,43 @@ const vent = (k: CaseKit, f: 'side' | 'far', v: Vent): Rect => {
   return r;
 };
 
+/** The badge of the blue ones: a white disc for the maker's 25 years. */
+const anniversary = (k: CaseKit, f: Face, u: number, v: number) => {
+  k.disc(f, u, v, 6.6, 0, 0.3, k.paint('#e4e6ea', { roughness: 0.4 }));
+  k.text(f, '25', u, v, 7, 0.35, { weight: 700, color: '#1b1c1f' });
+};
+
+/** What every one of them has round its front: the panel's folded edges, the case's own front behind it and the chin. */
+function casing(k: CaseKit, S: Ceres, grey: THREE.Material, ink: string | null) {
+  const { D, W, m } = k;
+  const lean = (y: number): number => D - (y - S.bend) * 0.468;
+  // Its top and sides, folded back to the case.
+  const lip = k.slope([S.body + 1, 0], [D - 8, 3]);
+  k.plate(lip, [EDGE[0], 0, EDGE[1], Math.hypot(D - 9 - S.body, 3)], -2, 0, m.shell);
+  const turn = Array.from({ length: 7 }, (_, i): Pt => [D - 8 + 8 * Math.sin((i * Math.PI) / 12), 11 - 8 * Math.cos((i * Math.PI) / 12)]);
+  turn.slice(1).forEach((p, i) => {
+    const a = turn[i]!;
+    k.plate(k.slope(a, p), [EDGE[0], 0, EDGE[1], Math.hypot(p[0] - a[0], p[1] - a[1]) + 0.1], -1.6, 0, m.shell);
+  });
+  const profile: Pt[] = [[S.body + 1, 0], [D - 8, 3], ...turn.slice(1), [D, S.bend], [lean(S.foot), S.foot], [S.body + 1, S.foot]];
+  for (const d of [-EDGE[0], EDGE[0] - W + 2]) k.plate('side', profile, d - 2, d, m.shell);
+  // The case's own front in grey behind it, and the chin that grows out of it.
+  k.plate('front', [0.5, 0.5, W - 0.5, S.floor - 1], S.body - D, S.body - D + 2.5, grey, [{ r: [44, 14, W - 44, S.floor - 22], rad: 3 }]);
+  const [a, b, c, e] = S.chin;
+  const face = k.slope(a, b);
+  const h = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  k.plate(face, [0, 0, W, h], -1.6, 0, grey, [{ r: [FIELD[0], 6, FIELD[1], h * 0.52], rad: 2 }]);
+  k.plate(k.slope(b, c), [0, 0, W, Math.hypot(c[0] - b[0], c[1] - b[1])], -1.6, 0, grey);
+  k.plate(k.slope(c, e), [0, 0, W, Math.hypot(e[0] - c[0], e[1] - c[1])], -1.6, 0, grey);
+  for (const d of [-1.2, 2 - W]) k.plate('side', [a, b, c, e], d - 0.8, d, m.dark);
+  if (ink) badge(k, face, W / 2 - 1, h * 0.72, 0.1, ink);
+  else anniversary(k, face, W / 2, h * 0.74);
+}
+
 const ceres = (S: Ceres): Pick<CaseStyle, 'front' | 'bottom' | 'sides'> => ({
   front(k, _L, o) {
     const { D, W, m } = k;
-    const grey = k.paint('#5b5d61', { roughness: 0.55, metalness: 0.25 });
+    const grey = S.plain ? m.shell : k.paint('#5b5d61', { roughness: 0.55, metalness: 0.25 });
     const lean = (y: number): number => D - (y - S.bend) * 0.468;
     // The panel: flat down to the bend, then leaning back to its foot.
     const flat: Rect = [EDGE[0], 10, EDGE[1], S.bend];
@@ -93,28 +129,9 @@ const ceres = (S: Ceres): Pick<CaseStyle, 'front' | 'bottom' | 'sides'> => ({
     shut(k, low, cover.filter(([, v]) => v >= S.bend - 4).map(([u, v]): Pt => [u, v - S.bend]), 8.2, -0.95);
     // The filter behind it.
     k.mesh('front', [EDGE[0] + 8, 16, EDGE[1] - 8, S.bend], -7, { k: 'square', p: 1.7, open: 0.55 }, [], 0, m.dark);
-    // Its top and sides, folded back to the case.
-    const lip = k.slope([S.body + 1, 0], [D - 8, 3]);
-    k.plate(lip, [EDGE[0], 0, EDGE[1], Math.hypot(D - 9 - S.body, 3)], -2, 0, m.shell);
-    const turn = Array.from({ length: 7 }, (_, i): Pt => [D - 8 + 8 * Math.sin((i * Math.PI) / 12), 11 - 8 * Math.cos((i * Math.PI) / 12)]);
-    turn.slice(1).forEach((p, i) => {
-      const a = turn[i]!;
-      k.plate(k.slope(a, p), [EDGE[0], 0, EDGE[1], Math.hypot(p[0] - a[0], p[1] - a[1]) + 0.1], -1.6, 0, m.shell);
-    });
-    const profile: Pt[] = [[S.body + 1, 0], [D - 8, 3], ...turn.slice(1), [D, S.bend], [lean(S.foot), S.foot], [S.body + 1, S.foot]];
-    for (const d of [-EDGE[0], EDGE[0] - W + 2]) k.plate('side', profile, d - 2, d, m.shell);
-    // The case's own front in grey behind it, and the chin that grows out of it.
-    k.plate('front', [0.5, 0.5, W - 0.5, S.floor - 1], S.body - D, S.body - D + 2.5, grey, [{ r: [44, 14, W - 44, S.floor - 22], rad: 3 }]);
-    const [a, b, c, e] = S.chin;
-    const face = k.slope(a, b);
-    const h = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    k.plate(face, [0, 0, W, h], -1.6, 0, grey, [{ r: [FIELD[0], 6, FIELD[1], h * 0.52], rad: 2 }]);
-    k.plate(k.slope(b, c), [0, 0, W, Math.hypot(c[0] - b[0], c[1] - b[1])], -1.6, 0, grey);
-    k.plate(k.slope(c, e), [0, 0, W, Math.hypot(e[0] - c[0], e[1] - c[1])], -1.6, 0, grey);
-    for (const d of [-1.2, 2 - W]) k.plate('side', [a, b, c, e], d - 0.8, d, m.dark);
-    badge(k, face, W / 2 - 1, h * 0.72, 0.1, o.white ? '#c9cbce' : '#a5a8ad');
+    casing(k, S, grey, S.plain ? S.plain(o) : o.white ? '#c9cbce' : '#a5a8ad');
   },
-  bottom(k) {
+  bottom(k, _L, o) {
     const { W, m } = k;
     const d = S.floor - k.floor;
     const r: Rect = [k.rx + 14, 42, S.body - 12, W - 42];
@@ -129,7 +146,7 @@ const ceres = (S: Ceres): Pick<CaseStyle, 'front' | 'bottom' | 'sides'> => ({
     k.box('bottom', [r[2] + 8, W / 2 - 18, S.body + 0.5, W / 2 + 18], d, d + 4.5, m.dark);
     const tall = k.H - S.floor;
     for (const [x0, x1] of S.feet) for (const [z0, z1] of [[11, 40], [W - 40, W - 11]] as Pt[]) {
-      k.taper('bottom', [x0, z0, x1, z1], [x0 + 4, z0 + 2.5, x1 - 4, z1 - 2.5], d, d + tall - 2, m.shell);
+      k.taper('bottom', [x0, z0, x1, z1], [x0 + 4, z0 + 2.5, x1 - 4, z1 - 2.5], d, d + tall - 2, o.colour === 'Matcha Green' ? m.inner : m.shell);
       k.box('bottom', [x0 + 6, z0 + 4, x1 - 6, z1 - 4], d + tall - 2, d + tall, m.rubber);
     }
   },
@@ -184,7 +201,15 @@ export const CERES_300_TRAY: TrayDetails = {
   screws: [[193, 266.5], [181, 252], [181, 281]],
 };
 
-export const CERES_300: CaseStyle = {
+/** The Ceres 300's outline, which the 330 and the 350 MX keep. */
+const SMALL: Ceres = {
+  body: 399, top: 0, lid: 351, floor: 453, first: 35.4, skip: 6, bend: 365, foot: 406.6, chin: [[401, 354], [447, 437], [446, 449], [399, 452.6]],
+  side: { at: [13.6, 367.3], p: 5.106, cols: 31, shut: rows('59qt 1amp 8jt 3e 5cnr 09 eh 7kp 4h 6bntu 6lq 18cf lor 3ju -') },
+  far: { at: [279.2, 367.3], p: 5.106, cols: 31, shut: rows('02kp br 369 fimt 49o 17jou dq 5an dg lu 37ip gr bm 0158kt -') },
+  seam: 184, feet: [[45.5, 94], [326, 374]],
+};
+
+const BASE_300: CaseStyle = {
   front1: 399,
   trayEnd: 394,
   rubber: 'black',
@@ -203,12 +228,7 @@ export const CERES_300: CaseStyle = {
   tray: { bottom: 346 },
   shroudTo: [312, 312],
   shroud: { top: [{ r: [18, 52, 176, 226], p: { k: 'round', p: 9, open: 0.4 }, rad: 2 }, { r: [190, 40, 250, 62], rad: 4 }, { r: [320, 38, 352, 100], rad: 4 }], side: [], open: 1 },
-  ...ceres({
-    body: 399, top: 0, lid: 351, floor: 453, first: 35.4, skip: 6, bend: 365, foot: 406.6, chin: [[401, 354], [447, 437], [446, 449], [399, 452.6]],
-    side: { at: [13.6, 367.3], p: 5.106, cols: 31, shut: rows('59qt 1amp 8jt 3e 5cnr 09 eh 7kp 4h 6bntu 6lq 18cf lor 3ju -') },
-    far: { at: [279.2, 367.3], p: 5.106, cols: 31, shut: rows('02kp br 369 fimt 49o 17jou dq 5an dg lu 37ip gr bm 0158kt -') },
-    seam: 184, feet: [[45.5, 94], [326, 374]],
-  }),
+  ...ceres(SMALL),
   top(k, _L, o) {
     const { W, m } = k;
     // One steel roof, its field pressed a little lower: round holes, some closed, and two pairs of slot rows for the fans.
@@ -243,10 +263,111 @@ export const CERES_300: CaseStyle = {
   },
 };
 
+/** The tray of the 330 and the 350 MX, with long openings for boards whose plugs are at the back. */
+export const CERES_330_TRAY: TrayDetails = {
+  open: [{ r: [263.3, 64.9, 291.3, 161.6], rad: 9, rim: 5.6, slit: 'chevron' }, { r: [263.3, 205.1, 291.3, 301.7], rad: 9, rim: 5.6, slit: 'chevron' }],
+  cuts: [
+    { r: [229.7, 51.9, 255.5, 194.8], rad: 3 },
+    { r: [229.7, 210.0, 255.5, 312.6], rad: 3 },
+    { r: [175.3, 33.0, 226.0, 53.8], rad: 3 },
+    { r: [376.2, 129.4, 391.1, 179.1], rad: 3 },
+    { r: [376.2, 264.4, 391.1, 314.1], rad: 3 },
+    { r: [359.7, 12.5, 390, 57.7], rad: 4 },
+    { r: [38.8, 13.7, 169.5, 28.2], rad: 4 },
+    { pts: [[165.0, 36.5], [161.5, 33.0], [47.3, 33.0], [43.8, 36.5], [43.8, 190.1], [47.3, 193.6], [192.9, 193.6], [196.4, 190.1], [196.4, 61.4], [192.9, 57.9], [168.5, 57.9], [165.0, 54.4]] },
+    { pts: [[237.6, 324.5], [234.1, 321.0], [179.0, 321.0], [175.5, 324.5], [175.5, 342.9], [179.0, 346.4], [246.1, 346.4], [249.6, 342.9], [249.6, 336.1], [246.1, 332.6], [241.1, 332.6], [237.6, 329.1]] },
+    { r: [20.2, 321.0, 166.0, 346.4], rad: 3 },
+  ],
+  tiesU: [[341.2, 25.8, 16], [191.2, 25.8, 16]],
+  tiesV: [[296.5, 41.8, 21], [296.5, 184.9, 21], [296.5, 326.9, 21], [262.5, 41.8, 21], [262.5, 184.9, 21], [262.5, 326.9, 21], [379.7, 77.3, 16], [379.7, 202.4, 16], [379.7, 327.3, 16], [204.6, 74.8, 16], [204.6, 184.9, 16], [204.6, 294.9, 16], [23.7, 44.1, 16], [23.7, 176.3, 16], [23.7, 308.2, 16]],
+  taps: [[327.8, 45.8], [327.8, 203.2], [327.8, 332.8], [207.2, 203.2]],
+  press: [[22.7, 206.9, 196.4, 297.7], [[187.1, 204.6], [183.6, 201.1], [49.8, 201.1], [46.3, 204.6], [46.3, 213.2], [43.6, 218.9], [29.9, 230.1], [27.2, 235.8], [27.2, 268.5], [29.9, 274.2], [43.6, 285.4], [46.3, 291.1], [46.3, 299.9], [49.8, 303.4], [183.6, 303.4], [187.1, 299.9]]],
+  screws: [[179.5, 221.3], [179.5, 283.1], [103.1, 221.3], [103.1, 283.1], [170.5, 248.9], [170.5, 269.3]],
+};
+
+/** The two plates for drives behind the tray, beside the board. */
+const drivePlates = (k: CaseKit) => {
+  const { m } = k;
+  for (const y of [61.6, 216.6]) {
+    k.plate('tray', [[310.1, y], [363.7, y], [348.0, y - 11], [326.2, y - 11]], -5.2, -4, m.shell);
+    k.plate('tray', [299.0, y, 375.4, y + 106.4], -5.2, -4, m.shell, [{ c: [368.0, y + 11], rad: 2.1 }, { c: [368.0, y + 92.7], rad: 2.1 }, { c: [306.2, y + 11], rad: 2.1 }, { c: [306.2, y + 92.7], rad: 2.1 }]);
+    k.text('tray', 'SSD', 336.3, y + 50.6, 7.6, -5.3, { weight: 600, color: k.shade(-0.4) });
+    k.disc('tray', 337.1, y - 6.6, 4.7, -7.4, -5.2, m.dark);
+  }
+};
+
+const PLAIN: Ceres = { ...SMALL, plain: (o) => (o.colour === 'Hydrangea Blue' ? null : o.white || o.colour === 'Matcha Green' ? '#26282c' : '#e4e6ea') };
+/** A coloured one: the steel box in a colour of its own, and `folds`, where the panels fold round the back's edges. */
+const boxed = (s: CaseStyle, inner: string, folds: Rect[]): CaseStyle => ({
+  ...s,
+  inner,
+  back: { ...s.back, mat: 'inner', coverMat: 'inner' },
+  shroud: { ...s.shroud!, mat: 'inner' },
+  inside(k, L, o) {
+    s.inside?.(k, L, o);
+    for (const r of folds) k.box('back', r, 0.02, 0.6, k.m.shell);
+  },
+});
+const BLACK = '#2c2d31';
+export const CERES_300: CaseStyle = { ...BASE_300, versions: { 'Matcha Green': boxed(BASE_300, BLACK, [[0.5, 352, 15.5, 452], [229.5, 352, 244.5, 452], [0.5, 0.5, 6, 352]]) } };
+
+/** On these the roof and both side panels fold over, all the way down. */
+const FOLDS: Rect[] = [[0.5, 0.5, 15.5, 452], [229.5, 0.5, 244.5, 452], [15.5, 0.5, 229.5, 10]];
+const inks = (s: CaseStyle): CaseStyle => ({
+  ...s,
+  versions: { Snow: { ...s, back: { ...s.back, coverMat: 'shell' } }, 'Hydrangea Blue': boxed(s, '#e9eaed', FOLDS), 'Matcha Green': boxed(s, BLACK, FOLDS) },
+});
+
+const BASE_330: CaseStyle = {
+  ...BASE_300,
+  ...ceres(PLAIN),
+  inside(k, L, o) {
+    BASE_300.inside?.(k, L, o);
+    drivePlates(k);
+  },
+};
+export const CERES_330: CaseStyle = inks(BASE_330);
+
+/** The 350 MX: a deep frame round a sheet of glass that stands clear of it, air going in on both sides. */
+export const CERES_350: CaseStyle = inks({
+  ...BASE_330,
+  front(k, _L, o) {
+    const { D, m } = k;
+    const S = PLAIN;
+    const [u0, u1, v0] = [31.4, 213.9, 26.2];
+    const [a0, a1, b0] = [40.3, 204.7, 35.3];
+    const deep = 9;
+    const end = 379.6;
+    const foot = Math.hypot(S.foot - S.bend, (S.foot - S.bend) * 0.468);
+    const at = (y: number) => (y - S.bend) * 1.104;
+    k.plate('front', [EDGE[0], 10, EDGE[1], S.bend], -2, 0, m.shell, [{ r: [u0, v0, u1, S.bend - 0.01] }]);
+    const low = k.slope([D, S.bend], [D - (S.foot - S.bend) * 0.468, S.foot]);
+    const mouth: Rect = [61, at(384.4), 184, at(404)];
+    k.plate(low, [EDGE[0], 0, EDGE[1], foot], -2, 0, m.shell, [{ r: [u0, 0.01, u1, at(end)] }, { r: mouth, rad: 2 }]);
+    k.mesh(low, [mouth[0] - 1, mouth[1] - 1, mouth[2] + 1, mouth[3] + 1], -3, { k: 'square', p: 1.7, open: 0.55 }, [], 0, m.dark);
+    // The bevel round the opening, and the walls behind it.
+    const w = Math.hypot(deep, a0 - u0);
+    const side: Pt[] = [[0, v0], [w, b0], [w, end], [0, S.bend]];
+    k.plate(k.corner([D, u0], [D - deep, a0]), side, -1, 0, m.shell);
+    k.plate(k.corner([D - deep, a1], [D, u1]), side.map(([u, v]): Pt => [w - u, v]).reverse(), -1, 0, m.shell);
+    k.plate(k.slope([D - deep, b0], [D, v0]), [[a0, 0], [a1, 0], [u1, Math.hypot(deep, b0 - v0)], [u0, Math.hypot(deep, b0 - v0)]], -1, 0, m.shell);
+    const back = S.body + 3 - D;
+    for (const u of [a0 - 1.4, a1]) k.box('front', [u, b0, u + 1.4, end], back, -deep, m.shell);
+    k.box('front', [a0, b0 - 1.4, a1, b0], back, -deep, m.shell);
+    k.box('front', [a0, end, a1, end + 1.4], back, -deep, m.shell);
+    // The glass, 4 mm, on a bar at its top and one at its foot.
+    const [g0, g1, top, bottom] = [53.3, 191.7, 31.7, 351];
+    glassPanel(k, 'front', [g0, top + 14, g1, bottom - 13.4], -5, -1, [1, 1, 1, 1], 0.5, m.frit);
+    k.plate('front', [g0, top, g1, top + 14], -22, -1, m.shell, [], 1);
+    k.plate('front', [g0, bottom - 13.4, g1, bottom], -22, -1, m.shell, [], 1);
+    casing(k, S, m.shell, S.plain!(o));
+  },
+});
+
 /** The back's screws and pressed lines, and the rail that holds the turning slot block. */
 function backMarks(k: CaseKit, z: number, y0: number, y1: number) {
   const { m } = k;
-  k.plate('back', [z - 34, y0 + 4, z - 26, y1 - 4], 0, 6, m.shell, [], 1);
+  k.plate('back', [z - 34, y0 + 4, z - 26, y1 - 4], 0, 6, m.inner, [], 1);
   line(k, 'back', box([z - 14, y0 + 8, z - 5, y1 - 14]), 0, 0.9);
   for (const [a, b] of [[z - 20, y0 + 4], [z - 20, y1 - 4], [30, y0 + 10], [30, y1 - 6], [14, y0 - 60], [14, y0 + 40], [k.W - 14, y0 - 60], [k.W - 14, y0 + 40]] as Pt[]) screw(k, 'back', a, b, 0, 2);
   // The holder that stands beside the slots on the far side.

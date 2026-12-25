@@ -28,7 +28,7 @@ import { TK3_TRAY } from './caseTk3';
 import { TK4_TRAY } from './caseTk4';
 import { TK5_TRAY } from './caseTk5';
 import { TK0_TRAY } from './caseTk0';
-import { CERES_300_TRAY, CERES_500_TRAY } from './caseCeres';
+import { CERES_300_TRAY, CERES_330_TRAY, CERES_500_TRAY } from './caseCeres';
 import { CORE_P3_TRAY } from './caseCoreP3';
 import { TR100_TRAY } from './caseTr100';
 import { VIEW_600_TRAY } from './caseView600';
@@ -57,6 +57,7 @@ import { ARCUS_280_TRAY, ARCUS_380_TRAY } from './caseArcus';
 import { VISION_330_TRAY } from './caseVision330';
 import { S370_WS_TRAY } from './caseS370';
 import { S380_TRAY } from './caseS380';
+import { T500_TRAY } from './caseT500';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -311,6 +312,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'tk-5': TK5_TRAY,
   'tk-0': TK0_TRAY,
   'ceres-300': CERES_300_TRAY,
+  'ceres-330': CERES_330_TRAY,
+  'ceres-350': CERES_330_TRAY,
   'ceres-500': CERES_500_TRAY,
   'core-p3': CORE_P3_TRAY,
   tr100: TR100_TRAY,
@@ -341,6 +344,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'vision-330': VISION_330_TRAY,
   's370-ws': S370_WS_TRAY,
   's380': S380_TRAY,
+  't500-air': T500_TRAY,
+  't500-tg': T500_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,

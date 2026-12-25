@@ -52,7 +52,7 @@ import { TK_3 } from './caseTk3';
 import { TK_4, TK_4_WOOD } from './caseTk4';
 import { TK_5 } from './caseTk5';
 import { TK_0 } from './caseTk0';
-import { CERES_300, CERES_500 } from './caseCeres';
+import { CERES_300, CERES_330, CERES_350, CERES_500 } from './caseCeres';
 import { CORE_P3 } from './caseCoreP3';
 import { TR100 } from './caseTr100';
 import { VIEW_600 } from './caseView600';
@@ -83,6 +83,7 @@ import { ARCUS_280, ARCUS_380 } from './caseArcus';
 import { VISION_330 } from './caseVision330';
 import { S370_WS } from './caseS370';
 import { S380 } from './caseS380';
+import { T500_AIR, T500_TG } from './caseT500';
 import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
 import { FLUX_REAR } from './caseFluxRear';
 import { SUGO_16 } from './caseSugo16';
@@ -2693,6 +2694,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'tk-5': TK_5,
   'tk-0': TK_0,
   'ceres-300': CERES_300,
+  'ceres-330': CERES_330,
+  'ceres-350': CERES_350,
   'ceres-500': CERES_500,
   'core-p3': CORE_P3,
   tr100: TR100,
@@ -2723,6 +2726,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'vision-330': VISION_330,
   's370-ws': S370_WS,
   's380': S380,
+  't500-air': T500_AIR,
+  't500-tg': T500_TG,
   'shadow-800': SHADOW_800,
   'shadow-800-dx': SHADOW_800_DX,
   'shadow-800-fx': SHADOW_800_FX,

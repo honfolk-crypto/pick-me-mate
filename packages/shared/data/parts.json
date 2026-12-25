@@ -88400,162 +88400,6 @@
  },
  {
   "category": "case",
-  "slug": "case-thermaltake-ceres-300-matcha-green",
-  "name": "Ceres 300 TG ARGB Matcha Green",
-  "brand": "Thermaltake",
-  "type": "Mid tower",
-  "samplePriceCents": null,
-  "mpn": "CA-1Y2-00MEWN-00",
-  "makerUrl": "https://www.thermaltake.com/ceres-300-tg-argb-matcha-green-mid-tower-chassis.html",
-  "specs": {
-   "D": 447,
-   "W": 245,
-   "H": 475,
-   "ff": [
-    "EATX",
-    "ATX",
-    "mATX",
-    "ITX"
-   ],
-   "gp": 370,
-   "cc": 185,
-   "psu": {
-    "t": [
-     "ATX"
-    ],
-    "len": 220,
-    "pos": "bottom rear, under the power supply cover",
-    "z": 124
-   },
-   "lay": "std",
-   "bd": {
-    "x": 5.4,
-    "y": 38.8
-   },
-   "gm": null,
-   "zones": [
-    {
-     "id": "front",
-     "label": "Front",
-     "ax": "v",
-     "x": 371,
-     "y": 60,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      -1,
-      0
-     ],
-     "dir": "in",
-     "rad": [
-      120,
-      140,
-      240,
-      280,
-      360
-     ],
-     "opts": {
-      "120": 3,
-      "140": 2
-     },
-     "cz": 122.5
-    },
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 22,
-     "y": 6,
-     "w": 360,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      140,
-      240,
-      280
-     ],
-     "opts": {
-      "120": 3,
-      "140": 2
-     },
-     "cz": 160
-    },
-    {
-     "id": "rear",
-     "label": "Rear",
-     "ax": "v",
-     "x": 1.4,
-     "y": 27,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      1,
-      0
-     ],
-     "dir": "out",
-     "rad": [
-      120
-     ],
-     "opts": {
-      "120": 1,
-      "140": 1
-     },
-     "cz": 165
-    }
-   ],
-   "stock": [
-    [
-     "front",
-     2,
-     140,
-     "rgb"
-    ],
-    [
-     "rear",
-     1,
-     140
-    ]
-   ],
-   "sv": 1,
-   "rx": 0,
-   "tz": 34,
-   "ft": 22,
-   "sh": 351,
-   "sx": 356,
-   "inc": "3 fans: 2 × 140 mm ARGB at the front and 1 × 140 mm at the rear",
-   "notes": [
-    "A graphics card can be up to 340 mm long with a radiator at the front.",
-    "The slot block turns, so a card can stand upright (riser cable sold separately)."
-   ],
-   "src": [
-    "Thermaltake Ceres 300 manual",
-    "https://file.thermaltake.com/file/qig/Ceres_300_TG_ARGB_Manual.pdf"
-   ],
-   "look": {
-    "col": [
-     [
-      "Matcha Green",
-      "#c3cbb2"
-     ]
-    ],
-    "fr": "mesh",
-    "sd": [
-     "glass"
-    ],
-    "tp": "mesh",
-    "ref": "maker's scaled drawings",
-    "fans": "White"
-   }
-  }
- },
- {
-  "category": "case",
   "slug": "case-thermaltake-ceres-500",
   "name": "Ceres 500 TG ARGB Black",
   "brand": "Thermaltake",
@@ -109351,6 +109195,2077 @@
     ],
     "tp": "mesh",
     "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-330",
+  "name": "Ceres 330 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y2-00M1WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/ceres-330-tg-argb-mid-tower-chassis-ca-1y2-00m1wn-01",
+  "specs": {
+   "D": 447,
+   "W": 245,
+   "H": 475,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 370,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.4,
+    "y": 38.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.4,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 34,
+   "ft": 22,
+   "sh": 351,
+   "sx": 356,
+   "inc": "3 fans: 2 × 140 mm ARGB at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "A graphics card can be up to 340 mm long with a radiator at the front.",
+    "Takes boards with the connectors on the back.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 330 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/Ceres_330_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#33353a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-330-snow",
+  "name": "Ceres 330 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y2-00M6WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/ceres-330-tg-argb-snow-mid-tower-chassis-ca-1y2-00m6wn-01",
+  "specs": {
+   "D": 447,
+   "W": 245,
+   "H": 475,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 370,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.4,
+    "y": 38.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.4,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 34,
+   "ft": 22,
+   "sh": 351,
+   "sx": 356,
+   "inc": "3 fans: 2 × 140 mm ARGB at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "A graphics card can be up to 340 mm long with a radiator at the front.",
+    "Takes boards with the connectors on the back.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 330 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/Ceres_330_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-330-hydrangea-blue",
+  "name": "Ceres 330 TG ARGB Hydrangea Blue",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y2-00MFWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/ceres-330-tg-argb-hydrangea-blue-mid-tower-chassis-ca-1y2-00mfwn-00",
+  "specs": {
+   "D": 447,
+   "W": 245,
+   "H": 475,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 370,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.4,
+    "y": 38.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.4,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 34,
+   "ft": 22,
+   "sh": 351,
+   "sx": 356,
+   "inc": "3 fans: 2 × 140 mm ARGB at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "A graphics card can be up to 340 mm long with a radiator at the front.",
+    "Takes boards with the connectors on the back.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 330 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/Ceres_330_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Hydrangea Blue",
+      "#a6c0ea"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-350-mx",
+  "name": "Ceres 350 MX Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z3-00M1WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/ceres-350-mx-mid-tower-chassis-ca-1z3-00m1wn-00",
+  "specs": {
+   "D": 447,
+   "W": 245,
+   "H": 475,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.4,
+    "y": 38.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.4,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 34,
+   "ft": 22,
+   "sh": 351,
+   "sx": 356,
+   "inc": "3 fans: 2 × 140 mm ARGB at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "Comes with two fronts, glass and mesh; the glass one is shown.",
+    "Takes boards with the connectors on the back.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 350 MX manual",
+    "https://file.thermaltake.com/file/qig/Ceres_350_MX_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#33353a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-350-mx-snow",
+  "name": "Ceres 350 MX Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z3-00M6WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/ceres-350-mx-snow-mid-tower-chassis-ca-1z3-00m6wn-00",
+  "specs": {
+   "D": 447,
+   "W": 245,
+   "H": 475,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.4,
+    "y": 38.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.4,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 34,
+   "ft": 22,
+   "sh": 351,
+   "sx": 356,
+   "inc": "3 fans: 2 × 140 mm ARGB at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "Comes with two fronts, glass and mesh; the glass one is shown.",
+    "Takes boards with the connectors on the back.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 350 MX manual",
+    "https://file.thermaltake.com/file/qig/Ceres_350_MX_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-350-mx-matcha-green",
+  "name": "Ceres 350 MX Matcha Green",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z3-00MEWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/ceres-350-mx-matcha-green-mid-tower-chassis-ca-1z3-00mewn-00",
+  "specs": {
+   "D": 447,
+   "W": 245,
+   "H": 475,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.4,
+    "y": 38.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.4,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 34,
+   "ft": 22,
+   "sh": 351,
+   "sx": 356,
+   "inc": "3 fans: 2 × 140 mm ARGB at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "Comes with two fronts, glass and mesh; the glass one is shown.",
+    "Takes boards with the connectors on the back.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 350 MX manual",
+    "https://file.thermaltake.com/file/qig/Ceres_350_MX_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Matcha Green",
+      "#c3cbb2"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-350-mx-hydrangea-blue",
+  "name": "Ceres 350 MX Hydrangea Blue",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z3-00MFWN-00",
+  "makerUrl": "https://thermaltake.com.au/products/ceres-350-mx-hydrangea-blue-mid-tower-chassis-ca-1z3-00mfwn-00",
+  "specs": {
+   "D": 447,
+   "W": 245,
+   "H": 475,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.4,
+    "y": 38.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.4,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 34,
+   "ft": 22,
+   "sh": 351,
+   "sx": 356,
+   "inc": "3 fans: 2 × 140 mm ARGB at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "Comes with two fronts, glass and mesh; the glass one is shown.",
+    "Takes boards with the connectors on the back.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 350 MX manual",
+    "https://file.thermaltake.com/file/qig/Ceres_350_MX_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Hydrangea Blue",
+      "#a6c0ea"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-300-matcha-green",
+  "name": "Ceres 300 TG ARGB Matcha Green",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y2-00MEWN-00",
+  "makerUrl": "https://www.thermaltake.com/ceres-300-tg-argb-matcha-green-mid-tower-chassis.html",
+  "specs": {
+   "D": 447,
+   "W": 245,
+   "H": 475,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 370,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.4,
+    "y": 38.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.4,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 34,
+   "ft": 22,
+   "sh": 351,
+   "sx": 356,
+   "inc": "3 fans: 2 × 140 mm ARGB at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "A graphics card can be up to 340 mm long with a radiator at the front.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 300 manual",
+    "https://file.thermaltake.com/file/qig/Ceres_300_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Matcha Green",
+      "#c3cbb2"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-t500-air",
+  "name": "CTE T500 Air Black",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X8-00F1WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/cte-t500-air-full-tower-chassis-ca-1x8-00f1wn-00",
+  "specs": {
+   "D": 615,
+   "W": 275,
+   "H": 503,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 385,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 195,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under a cover",
+    "at": "foot",
+    "x1": 566,
+    "y": 492,
+    "z": 64
+   },
+   "lay": "std",
+   "bd": {
+    "x": 86.2,
+    "y": 111
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 132,
+     "y": 31,
+     "w": 360,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       132,
+       252,
+       372
+      ],
+      "140": [
+       104,
+       244,
+       384
+      ]
+     },
+     "outer": 1,
+     "cz": 139
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 75,
+     "y": 458,
+     "w": 360,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       75,
+       195,
+       315
+      ],
+      "140": [
+       50,
+       190,
+       330
+      ]
+     },
+     "outer": 1,
+     "cz": 139
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 36,
+     "y": 100,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       110,
+       250
+      ],
+      "140": [
+       100,
+       240
+      ]
+     },
+     "cz": 138
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ],
+    [
+     "top",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × CT140, 140 mm (front, rear and top)",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down between the front and the rear fans.",
+    "A front radiator with a 140 mm wide core has to be an all-in-one; up to 54 mm thick at the front and 41 mm at the rear, fans outside.",
+    "One more 120 or 140 mm fan fits behind the motherboard, on the power supply cover and on the floor each; they are not shown."
+   ],
+   "src": [
+    "Thermaltake CTE T500 Air manual",
+    "https://file.thermaltake.com/file/qig/CTE_T500_Air_Manual.pdf"
+   ],
+   "tz": 56,
+   "ft": 32,
+   "rx": 83.4,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2d31"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-t500-air-snow",
+  "name": "CTE T500 Air Snow",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X8-00F6WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/cte-t500-air-snow-full-tower-chassis-ca-1x8-00f6wn-00",
+  "specs": {
+   "D": 615,
+   "W": 275,
+   "H": 503,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 385,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 195,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under a cover",
+    "at": "foot",
+    "x1": 566,
+    "y": 492,
+    "z": 64
+   },
+   "lay": "std",
+   "bd": {
+    "x": 86.2,
+    "y": 111
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 132,
+     "y": 31,
+     "w": 360,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       132,
+       252,
+       372
+      ],
+      "140": [
+       104,
+       244,
+       384
+      ]
+     },
+     "outer": 1,
+     "cz": 139
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 75,
+     "y": 458,
+     "w": 360,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       75,
+       195,
+       315
+      ],
+      "140": [
+       50,
+       190,
+       330
+      ]
+     },
+     "outer": 1,
+     "cz": 139
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 36,
+     "y": 100,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       110,
+       250
+      ],
+      "140": [
+       100,
+       240
+      ]
+     },
+     "cz": 138
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ],
+    [
+     "top",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × CT140, 140 mm (front, rear and top)",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down between the front and the rear fans.",
+    "A front radiator with a 140 mm wide core has to be an all-in-one; up to 54 mm thick at the front and 41 mm at the rear, fans outside.",
+    "One more 120 or 140 mm fan fits behind the motherboard, on the power supply cover and on the floor each; they are not shown."
+   ],
+   "src": [
+    "Thermaltake CTE T500 Air manual",
+    "https://file.thermaltake.com/file/qig/CTE_T500_Air_Manual.pdf"
+   ],
+   "tz": 56,
+   "ft": 32,
+   "rx": 83.4,
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-t500-tg-argb",
+  "name": "CTE T500 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X8-00F1WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/cte-t500-tg-argb-full-tower-chassis-ca-1x8-00f1wn-01",
+  "specs": {
+   "D": 615,
+   "W": 275,
+   "H": 503,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 385,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 195,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under a cover",
+    "at": "foot",
+    "x1": 566,
+    "y": 492,
+    "z": 64
+   },
+   "lay": "std",
+   "bd": {
+    "x": 86.2,
+    "y": 111
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 132,
+     "y": 31,
+     "w": 360,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       132,
+       252,
+       372
+      ],
+      "140": [
+       104,
+       244,
+       384
+      ]
+     },
+     "outer": 1,
+     "cz": 139
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 75,
+     "y": 458,
+     "w": 360,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       75,
+       195,
+       315
+      ],
+      "140": [
+       50,
+       190,
+       330
+      ]
+     },
+     "outer": 1,
+     "cz": 139
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 36,
+     "y": 100,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       110,
+       250
+      ],
+      "140": [
+       100,
+       240
+      ]
+     },
+     "cz": 138
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ],
+    [
+     "top",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × CT140 ARGB Sync, 140 mm (front, rear and top)",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down between the front and the rear fans.",
+    "A front radiator with a 140 mm wide core has to be an all-in-one; up to 54 mm thick at the front and 41 mm at the rear, fans outside.",
+    "One more 120 or 140 mm fan fits behind the motherboard, on the power supply cover and on the floor each; they are not shown."
+   ],
+   "src": [
+    "Thermaltake CTE T500 Air manual",
+    "https://file.thermaltake.com/file/qig/CTE_T500_Air_Manual.pdf"
+   ],
+   "tz": 56,
+   "ft": 32,
+   "rx": 83.4,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2d31"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-cte-t500-tg-argb-snow",
+  "name": "CTE T500 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X8-00F6WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/cte-t500-tg-argb-snow-full-tower-chassis-ca-1x8-00f6wn-01",
+  "specs": {
+   "D": 615,
+   "W": 275,
+   "H": 503,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 385,
+   "stand": {
+    "io": "top",
+    "up": "front"
+   },
+   "cc": 195,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under a cover",
+    "at": "foot",
+    "x1": 566,
+    "y": 492,
+    "z": 64
+   },
+   "lay": "std",
+   "bd": {
+    "x": 86.2,
+    "y": 111
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "h",
+     "x": 132,
+     "y": 31,
+     "w": 360,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       132,
+       252,
+       372
+      ],
+      "140": [
+       104,
+       244,
+       384
+      ]
+     },
+     "outer": 1,
+     "cz": 139
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "h",
+     "x": 75,
+     "y": 458,
+     "w": 360,
+     "h": 25,
+     "from": "l",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       75,
+       195,
+       315
+      ],
+      "140": [
+       50,
+       190,
+       330
+      ]
+     },
+     "outer": 1,
+     "cz": 139
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "v",
+     "x": 36,
+     "y": 100,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       110,
+       250
+      ],
+      "140": [
+       100,
+       240
+      ]
+     },
+     "cz": 138
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ],
+    [
+     "top",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × CT140 ARGB Sync, 140 mm (front, rear and top)",
+   "notes": [
+    "The motherboard is turned a quarter: its ports are under the roof and the graphics card hangs down between the front and the rear fans.",
+    "A front radiator with a 140 mm wide core has to be an all-in-one; up to 54 mm thick at the front and 41 mm at the rear, fans outside.",
+    "One more 120 or 140 mm fan fits behind the motherboard, on the power supply cover and on the floor each; they are not shown."
+   ],
+   "src": [
+    "Thermaltake CTE T500 Air manual",
+    "https://file.thermaltake.com/file/qig/CTE_T500_Air_Manual.pdf"
+   ],
+   "tz": 56,
+   "ft": 32,
+   "rx": 83.4,
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings and pictures",
     "fans": "White"
    }
   }

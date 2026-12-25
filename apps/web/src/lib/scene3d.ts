@@ -705,6 +705,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     } else if (C.psu.at === 'end') {
       // At the far end from the board's ports, its length running out from behind the tray (Tower 300).
       placePsu([0, 0, 1], [-1, 0, 0], P(C.psu.x1 ?? D - 9, C.psu.y ?? 60, C.psu.z ?? 10));
+    } else if (C.psu.at === 'foot') {
+      // On the real case's floor, its socket at the back and its fan down (CTE T500).
+      placePsu([0, 1, 0], [-1, 0, 0], P(C.psu.x1 ?? D - 9, C.psu.y ?? B - 9, C.psu.z ?? 10));
     } else if (C.psu.at === 'cross') {
       // On the floor across the case, its fan down and its socket at the far side panel (Flux Rear).
       placePsu([0, 0, 1], [0, 1, 0], P(C.psu.x1 ?? D - 9, B - 9, C.psu.z ?? 8));
