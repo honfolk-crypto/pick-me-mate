@@ -3,6 +3,7 @@
  * the rainbow and spun-metal textures, light strips, turned shapes and slabs.
  */
 import * as THREE from 'three';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 import { merge } from './fanModel';
 
@@ -288,3 +289,33 @@ export const band = (path: P[], w: number): P[] => {
 };
 /** Points round part of a circle, degrees. */
 export const arcPts = (r: number, a0: number, a1: number, n = 12): P[] => Array.from({ length: n + 1 }, (_, i) => [r * Math.cos((a0 + ((a1 - a0) * i) / n) * RAD), r * Math.sin((a0 + ((a1 - a0) * i) / n) * RAD)]);
+/** The front of a fan cover: from a round edge `open` mm out, at height f, down to this outline, `drop` mm further back. */
+export function dome(open: number, front: P[], f: number, drop: number): THREE.BufferGeometry {
+  const rim = Array.from({ length: 96 }, (_, i) => (i / 96) * Math.PI * 2);
+  const edge = (a: number): P => {
+    const [c, s] = [Math.cos(a), Math.sin(a)];
+    let t = Infinity;
+    front.forEach((p, i) => {
+      const q = front[(i + 1) % front.length]!;
+      const det = c * (p[1] - q[1]) - s * (p[0] - q[0]);
+      if (Math.abs(det) < 1e-9) return;
+      const r = (p[0] * (p[1] - q[1]) - p[1] * (p[0] - q[0])) / det;
+      const m = (c * p[1] - s * p[0]) / det;
+      if (r > 0 && m >= -1e-6 && m <= 1 + 1e-6) t = Math.min(t, r);
+    });
+    return [t * c, t * s];
+  };
+  const pos: number[] = [];
+  rim.forEach((a, i) => {
+    const e = rim[(i + 1) % rim.length]!;
+    const o: P = [open * Math.cos(a), open * Math.sin(a)];
+    const q: P = [open * Math.cos(e), open * Math.sin(e)];
+    const [oa, qa] = [edge(a), edge(e)];
+    pos.push(...o, f, ...oa, f - drop, ...qa, f - drop, ...o, f, ...qa, f - drop, ...q, f);
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  const joined = mergeVertices(g, 1e-3);
+  joined.computeVertexNormals();
+  return joined;
+}

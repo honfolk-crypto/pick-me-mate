@@ -17,22 +17,35 @@ export type CoolerLookId =
   | 'rp130-digital'
   | 'ax120-se'
   | 'as120-evo'
+  | 'pa140-se'
+  | 'ps140'
+  | 'frost-tower-140'
+  | 'royal-knight-120'
   | 'true-spirit'
   | 'ak400'
+  | 'ak400-digital'
   | 'ak500'
   | 'ak500-digital'
   | 'ak620'
+  | 'ak620-digital'
   | 'ag400'
   | 'ag400-plus'
+  | 'ag620'
   | 'pure-rock-2'
   | 'pure-rock-3'
+  | 'pure-rock-3-lx'
   | 'pure-rock-pro-3'
+  | 'pure-rock-pro-3-lx'
   | 'dark-rock-5'
   | 'dark-rock-pro-5'
   | 'dark-rock-elite'
+  | 'dark-rock-6'
+  | 'dark-rock-pro-6'
   | 'freezer-36'
+  | 'freezer-36-argb'
   | 'hyper-212'
   | 'hyper-212-halo'
+  | 'hyper-212-3dhp'
   | 'frozn-a620'
   | 'se-214'
   | 'fuma-3'
@@ -64,6 +77,13 @@ export const COOLER_LOOKS: Record<string, Entry> = {
   'cool-thermalright-peerless-assassin-120-digital-black': ['pa120-digital', 'black'],
   'cool-thermalright-peerless-assassin-120-digital-white': ['pa120-digital', 'white'],
   'cool-thermalright-peerless-assassin-140': ['pa140', 'black'],
+  'cool-thermalright-peerless-assassin-140-se': ['pa140-se', 'silver'],
+  'cool-thermalright-phantom-spirit-140-black': ['ps140', 'black'],
+  'cool-thermalright-phantom-spirit-140-white': ['ps140', 'white'],
+  'cool-thermalright-frost-tower-140-black': ['frost-tower-140', 'black'],
+  'cool-thermalright-frost-tower-140-white': ['frost-tower-140', 'white'],
+  'cool-thermalright-royal-knight-120-black': ['royal-knight-120', 'black'],
+  'cool-thermalright-royal-knight-120-white': ['royal-knight-120', 'white'],
   'cool-thermalright-phantom-spirit-120-se': ['ps120-se', 'silver'],
   'cool-thermalright-phantom-spirit-120': ['ps120', 'silver'],
   'cool-thermalright-phantom-spirit-120-evo': ['ps120-evo', 'black'],
@@ -80,17 +100,38 @@ export const COOLER_LOOKS: Record<string, Entry> = {
   'cool-deepcool-ak500': ['ak500', 'silver'],
   'cool-deepcool-ak500-digital': ['ak500-digital', 'black'],
   'cool-deepcool-ak620': ['ak620', 'silver'],
+  'cool-deepcool-ak400-zero-dark': ['ak400', 'black'],
+  'cool-deepcool-ak400-white': ['ak400', 'white'],
+  'cool-deepcool-ak500-zero-dark': ['ak500', 'black'],
+  'cool-deepcool-ak500-white': ['ak500', 'white'],
+  'cool-deepcool-ak620-zero-dark': ['ak620', 'black'],
+  'cool-deepcool-ak620-white': ['ak620', 'white'],
+  'cool-deepcool-ak400-digital': ['ak400-digital', 'black'],
+  'cool-deepcool-ak620-digital': ['ak620-digital', 'black'],
+  'cool-deepcool-ak400-digital-white': ['ak400-digital', 'white'],
+  'cool-deepcool-ak500-digital-white': ['ak500-digital', 'white'],
+  'cool-deepcool-ak620-digital-white': ['ak620-digital', 'white'],
   'cool-deepcool-ag400': ['ag400', 'silver'],
+  'cool-deepcool-ag620-argb': ['ag620', 'black'],
+  'cool-deepcool-ag620-argb-white': ['ag620', 'white'],
   'cool-deepcool-ag400-plus': ['ag400-plus', 'silver'],
   'cool-be-quiet-pure-rock-2': ['pure-rock-2', 'silver'],
-  'cool-be-quiet-pure-rock-3': ['pure-rock-3', 'silver'],
-  'cool-be-quiet-pure-rock-pro-3': ['pure-rock-pro-3', 'silver'],
+  'cool-be-quiet-pure-rock-3': ['pure-rock-3', 'black'],
+  'cool-be-quiet-pure-rock-3-lx': ['pure-rock-3-lx', 'black'],
+  'cool-be-quiet-pure-rock-pro-3': ['pure-rock-pro-3', 'black'],
+  'cool-be-quiet-pure-rock-pro-3-lx': ['pure-rock-pro-3-lx', 'black'],
   'cool-be-quiet-dark-rock-5': ['dark-rock-5', 'black'],
   'cool-be-quiet-dark-rock-pro-5': ['dark-rock-pro-5', 'black'],
   'cool-be-quiet-dark-rock-elite': ['dark-rock-elite', 'black'],
+  'cool-be-quiet-dark-rock-6': ['dark-rock-6', 'black'],
+  'cool-be-quiet-dark-rock-pro-6': ['dark-rock-pro-6', 'black'],
   'cool-arctic-freezer-36': ['freezer-36', 'silver'],
+  'cool-arctic-freezer-36-black': ['freezer-36', 'black'],
+  // ARCTIC sells the white one with lights only.
+  'cool-arctic-freezer-36-white': ['freezer-36-argb', 'white'],
   'cool-cooler-master-hyper-212-black': ['hyper-212', 'black'],
   'cool-cooler-master-hyper-212-halo-black': ['hyper-212-halo', 'black'],
+  'cool-cooler-master-hyper-212-3dhp-black': ['hyper-212-3dhp', 'black'],
   'cool-id-cooling-frozn-a620-pro-se': ['frozn-a620', 'silver'],
   'cool-id-cooling-se-214-xt': ['se-214', 'silver'],
   'cool-scythe-fuma-3': ['fuma-3', 'silver'],

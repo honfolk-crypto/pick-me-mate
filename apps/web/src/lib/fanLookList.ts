@@ -8,8 +8,11 @@ import { colourBase } from '@pcbuilder/shared';
 
 /** Fans built from measurements of the maker's straight-on pictures (fanMeasured.ts). */
 export type MeasuredLookId =
+  | 'tl-m12q'
   | 'p14'
   | 'p12-max'
+  | 'p12-max-argb'
+  | 'p12-slim'
   | 'p12-pro'
   | 'p12-pro-argb'
   | 'p12-pro-rev'
@@ -21,15 +24,39 @@ export type MeasuredLookId =
   | 'tl-lcd-wireless'
   | 'sl-wireless'
   | 'sl-wireless-lcd'
+  | 'cl-wireless'
   | 't30'
   | 'rs120'
   | 'rs140-max'
+  | 'rx120'
+  | 'rx360-ii'
+  | 'sickleflow-edge-2'
+  | 'sickleflow-edge-3'
+  | 'core-nex-fan'
+  | 'asus-prime-2'
+  | 'asus-prime-3'
+  | 'asus-tuf-2'
+  | 'asus-tuf-3'
+  | 'rog-strix-af12s'
+  | 'f120q'
+  | 'f120-rgb'
+  | 'sickleflow-edge'
+  | 'mobius-120p'
+  | 'mobius-120'
+  | 'm25-rgb'
+  | 'm25'
+  | 'qx120'
+  | 'lx120'
   | 'tl-c12c'
   | 'tl-c12c-s'
   | 'tl-c12-pro'
   // Fans that come with an AIO (see AIO_FAN_LOOKS):
   | 'fk120'
+  | 'fk120-argb'
   | 'fc120'
+  | 'fd12'
+  | 'fd12-argb'
+  | 'fl12-se'
   | 'f120p'
   | 'light-wings-lx'
   | 'tl-c12b-s'
@@ -44,6 +71,8 @@ export type MeasuredLookId =
   | 'tl-k12-r9'
   | 'tl-h12-x28'
   | 'tl-h12-r9'
+  | 'tl-n12-r9'
+  | 'tl-h12-15'
   | 'tl-e12b-v2'
   | 'hyper-212'
   | 'mf120-halo2'
@@ -52,7 +81,11 @@ export type MeasuredLookId =
   | 'cg-t12'
   | 'pure-wings-2'
   | 'kaze-flex'
-  | 'silent-wings-elite';
+  | 'silent-wings-elite'
+  | 'dark-rock-6'
+  | 'dark-rock-pro-6'
+  | 'light-wings-pro-io'
+  | 'light-wings-pro-io-3';
 
 export type FanLookId =
   | MeasuredLookId
@@ -66,7 +99,6 @@ export type FanLookId =
   | 'light-wings'
   | 'fobr'
   | 'air-fusion-3'
-  | 'rx120'
   | 'd30'
   | 'p12-argb'
   // Fans that come with an AIO (see AIO_FAN_LOOKS):
@@ -77,8 +109,12 @@ export type FanLookId =
   | 'tl-h12'
   | 'tr-arc'
   | 'tr-uni'
-  | 'tl-m12q'
   | 'f240-core'
+  | 'f360-core'
+  // The same frames sold as case fans, 1 mm thinner.
+  | 'f240-rgb-core'
+  | 'f360-rgb-core'
+  | 'f360p'
   | 'galahad-rgb';
 
 interface LookInfo {
@@ -108,6 +144,19 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   fobr: { sizes: [120], uni: 3 },
   'air-fusion-3': { sizes: [120], depth: { 120: 28 }, uni: 3 },
   rx120: { sizes: [120, 140] },
+  qx120: { sizes: [120, 140] },
+  lx120: { sizes: [120, 140] },
+  'rx360-ii': { sizes: [120], depth: { 120: 26 }, uni: 3 },
+  // Cooler Master SickleFlow Edge: one frame for the radiator's two or three fans, 26.5 mm thick.
+  'sickleflow-edge-2': { sizes: [120], depth: { 120: 26.5 }, uni: 2 },
+  'sickleflow-edge-3': { sizes: [120], depth: { 120: 26.5 }, uni: 3 },
+  'core-nex-fan': { sizes: [120] },
+  // The one-piece fans on ASUS's Prime LC and TUF Gaming LC III.
+  'asus-prime-2': { sizes: [120], uni: 2 },
+  'asus-prime-3': { sizes: [120], uni: 3 },
+  'asus-tuf-2': { sizes: [120], depth: { 120: 26.6 }, uni: 2 },
+  'asus-tuf-3': { sizes: [120], depth: { 120: 26.6 }, uni: 3 },
+  'rog-strix-af12s': { sizes: [120] },
   d30: { sizes: [120], depth: { 120: 30 } },
   'p12-argb': { sizes: [120, 140], depth: { 140: 27 } },
   'swafan-ex': { sizes: [120, 140] },
@@ -119,11 +168,25 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'tr-uni': { sizes: [120], uni: 3 },
   'tl-m12q': { sizes: [120] },
   'galahad-rgb': { sizes: [120, 140] },
-  'f240-core': { sizes: [120], uni: 2 },
+  'f240-core': { sizes: [120, 140], depth: { 120: 26, 140: 26 }, uni: 2 },
+  'f360-core': { sizes: [120, 140], depth: { 120: 26, 140: 26 }, uni: 3 },
+  'f240-rgb-core': { sizes: [120, 140], uni: 2 },
+  'f360-rgb-core': { sizes: [120, 140], uni: 3 },
+  f360p: { sizes: [120, 140], uni: 3, unlit: 1 },
   fk120: { sizes: [120], unlit: 1 },
+  'fk120-argb': { sizes: [120] },
   fc120: { sizes: [120] },
-  f120p: { sizes: [120], unlit: 1 },
-  'light-wings-lx': { sizes: [120] },
+  fd12: { sizes: [120], unlit: 1 },
+  'fd12-argb': { sizes: [120, 140] },
+  'fl12-se': { sizes: [120] },
+  f120p: { sizes: [120, 140], unlit: 1 },
+  f120q: { sizes: [120, 140], unlit: 1 },
+  'f120-rgb': { sizes: [120] },
+  'sickleflow-edge': { sizes: [120] },
+  'mobius-120p': { sizes: [120] },
+  'm25-rgb': { sizes: [120, 140] },
+  m25: { sizes: [120, 140], unlit: 1 },
+  'light-wings-lx': { sizes: [120, 140] },
   'tl-c12b-s': { sizes: [120] },
   'tl-e12b-s': { sizes: [120] },
   'msi-argb': { sizes: [120] },
@@ -131,19 +194,22 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'galahad-p28': { sizes: [120], depth: { 120: 28 }, unlit: 1 },
   // The P12 PWM PST is the P14 PWM PST's smaller sister.
   p14: { sizes: [120, 140], depth: { 140: 27 }, unlit: 1 },
-  'p12-max': { sizes: [120], unlit: 1 },
-  'p12-pro': { sizes: [120], unlit: 1 },
+  'p12-max': { sizes: [120, 140], depth: { 140: 27 }, unlit: 1 },
+  'p12-max-argb': { sizes: [120] },
+  'p12-slim': { sizes: [120], depth: { 120: 15 }, unlit: 1 },
+  'p12-pro': { sizes: [120, 140], depth: { 140: 27 }, unlit: 1 },
   'p12-pro-argb': { sizes: [120, 140], depth: { 140: 27 } },
   'p12-pro-rev': { sizes: [120], depth: { 120: 27 }, unlit: 1 },
   'silent-wings-4': { sizes: [120, 140], unlit: 1 },
-  'silent-wings-pro-4': { sizes: [120], unlit: 1 },
+  'silent-wings-pro-4': { sizes: [120, 140], unlit: 1 },
   'pure-wings-3': { sizes: [120, 140], unlit: 1 },
   p28: { sizes: [120], depth: { 120: 28 }, unlit: 1 },
   'tl-wireless': { sizes: [120], depth: { 120: 28 } },
   'tl-lcd-wireless': { sizes: [120], depth: { 120: 28 } },
   'sl-wireless': { sizes: [120], depth: { 120: 28 } },
   'sl-wireless-lcd': { sizes: [120], depth: { 120: 28 } },
-  t30: { sizes: [120], depth: { 120: 30 }, unlit: 1 },
+  'cl-wireless': { sizes: [120], depth: { 120: 28 } },
+  t30: { sizes: [120, 140], depth: { 120: 30, 140: 30 }, unlit: 1 },
   rs120: { sizes: [120] },
   'rs140-max': { sizes: [140], depth: { 140: 30 }, unlit: 1 },
   'tl-c12c': { sizes: [120], unlit: 1 },
@@ -155,8 +221,11 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'tl-k12-r9': { sizes: [120], depth: { 120: 28 } },
   'tl-h12-x28': { sizes: [120, 130], depth: { 120: 28, 130: 28 }, unlit: 1 },
   'tl-h12-r9': { sizes: [120], depth: { 120: 28 }, unlit: 1 },
+  'tl-n12-r9': { sizes: [120], unlit: 1 },
+  'tl-h12-15': { sizes: [120], depth: { 120: 15 }, unlit: 1 },
   'tl-e12b-v2': { sizes: [120], unlit: 1 },
   'hyper-212': { sizes: [120], unlit: 1 },
+  'mobius-120': { sizes: [120], unlit: 1 },
   'mf120-halo2': { sizes: [120] },
   'id-a620': { sizes: [120], unlit: 1 },
   'id-214': { sizes: [120], unlit: 1 },
@@ -164,6 +233,10 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'pure-wings-2': { sizes: [120], unlit: 1 },
   'kaze-flex': { sizes: [120], unlit: 1 },
   'silent-wings-elite': { sizes: [135], unlit: 1 },
+  'dark-rock-6': { sizes: [135], unlit: 1 },
+  'light-wings-pro-io': { sizes: [120, 140], depth: { 120: 28, 140: 28 } },
+  'light-wings-pro-io-3': { sizes: [120, 140], depth: { 120: 28, 140: 28 }, uni: 3 },
+  'dark-rock-pro-6': { sizes: [120], unlit: 1 },
 };
 
 /**
@@ -197,12 +270,25 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-arctic-p14-pwm-pst': 'p14',
   'fan-arctic-p12-max': 'p12-max',
   'fan-arctic-p12-max-5-pack': 'p12-max',
+  'fan-arctic-p14-max': 'p12-max',
+  'fan-arctic-p12-pwm-pst': 'p14',
+  'fan-arctic-p12-slim-pwm-pst': 'p12-slim',
   'fan-arctic-p12-pro': 'p12-pro',
   'fan-arctic-p12-pro-a-rgb-ln': 'p12-pro-argb',
   'fan-arctic-p12-pro-reverse': 'p12-pro-rev',
   'fan-arctic-p12-pro-reverse-3-pack': 'p12-pro-rev',
   'fan-be-quiet-silent-wings-4-140mm-pwm-high-speed': 'silent-wings-4',
+  'fan-be-quiet-silent-wings-4-120mm-pwm-high-speed': 'silent-wings-4',
   'fan-be-quiet-silent-wings-pro-4-120mm-pwm': 'silent-wings-pro-4',
+  'fan-be-quiet-light-wings-lx-120mm-pwm-high-speed': 'light-wings-lx',
+  'fan-be-quiet-light-wings-lx-140mm-pwm-high-speed': 'light-wings-lx',
+  'fan-be-quiet-light-wings-pro-io-120mm': 'light-wings-pro-io',
+  'fan-be-quiet-light-wings-pro-io-140mm': 'light-wings-pro-io',
+  'fan-be-quiet-light-wings-pro-io-360mm': 'light-wings-pro-io-3',
+  'fan-be-quiet-light-wings-pro-io-420mm': 'light-wings-pro-io-3',
+  'fan-be-quiet-light-wings-pro-io-360mm-reverse': 'light-wings-pro-io-3',
+  'fan-be-quiet-light-wings-pro-io-420mm-reverse': 'light-wings-pro-io-3',
+  'fan-be-quiet-silent-wings-pro-4-140mm-pwm': 'silent-wings-pro-4',
   'fan-be-quiet-pure-wings-3-120mm-pwm': 'pure-wings-3',
   'fan-be-quiet-pure-wings-3-140mm-pwm': 'pure-wings-3',
   'fan-be-quiet-pure-wings-3-140mm-pwm-high-speed': 'pure-wings-3',
@@ -212,19 +298,54 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-lian-li-uni-fan-tl120-lcd-wireless-3-pack': 'tl-lcd-wireless',
   'fan-lian-li-uni-fan-sl-wireless-120-3-pack': 'sl-wireless',
   'fan-lian-li-uni-fan-sl-wireless-lcd-120-3-pack': 'sl-wireless-lcd',
+  'fan-lian-li-uni-fan-cl-wireless-120-3-pack': 'cl-wireless',
   'fan-phanteks-t30-120': 't30',
   'fan-phanteks-t30-120-3-pack': 't30',
+  'fan-phanteks-t30-140': 't30',
   'fan-corsair-rs120-argb-3-pack': 'rs120',
   'fan-corsair-rs140-max-2-pack': 'rs140-max',
+  'fan-corsair-icue-link-rx120-rgb-3-pack': 'rx120',
+  'fan-corsair-icue-link-rx140-rgb-2-pack': 'rx120',
+  'fan-corsair-icue-link-rx120-ii-rgb': 'rx120',
+  'fan-corsair-icue-link-lx120-rgb-3-pack': 'lx120',
+  'fan-corsair-icue-link-qx120-rgb-3-pack': 'qx120',
   'fan-thermalright-tl-c12c-x3-3-pack': 'tl-c12c',
+  'fan-nzxt-f120p': 'f120p',
+  'fan-nzxt-f140p': 'f120p',
+  'fan-nzxt-f120q': 'f120q',
+  'fan-nzxt-f140q': 'f120q',
+  'fan-nzxt-f120-rgb': 'f120-rgb',
+  'fan-nzxt-f240-rgb-core': 'f240-rgb-core',
+  'fan-nzxt-f280-rgb-core': 'f240-rgb-core',
+  'fan-nzxt-f360-rgb-core': 'f360-rgb-core',
+  'fan-nzxt-f420-rgb-core': 'f360-rgb-core',
+  'fan-deepcool-fc120-3-in-1': 'fc120',
+  'fan-deepcool-fd12-3-in-1': 'fd12',
+  'fan-deepcool-fd12-argb-3-in-1': 'fd12-argb',
+  'fan-deepcool-fd14-argb': 'fd12-argb',
+  'fan-deepcool-fl12-se-3-in-1': 'fl12-se',
+  'fan-deepcool-fk120-3-in-1': 'fk120',
+  'fan-phanteks-m25-120-gen2': 'm25',
+  'fan-phanteks-m25-140-gen2': 'm25',
+  'fan-phanteks-m25-120-gen2-d-rgb': 'm25-rgb',
+  'fan-phanteks-m25-140-gen2-d-rgb': 'm25-rgb',
+  'fan-cooler-master-sickleflow-edge-120-argb': 'sickleflow-edge',
+  'fan-cooler-master-mobius-120p-argb': 'mobius-120p',
+  'fan-thermaltake-swafan-ex12-argb-3-pack': 'swafan-ex',
   'fan-thermalright-tl-c12c-s': 'tl-c12c-s',
   'fan-thermalright-tl-c12-pro': 'tl-c12-pro',
+  'fan-thermalright-tl-h12-x28': 'tl-h12-x28',
+  'fan-thermalright-tl-h12-x28-r9': 'tl-h12-r9',
+  'fan-thermalright-tl-k12-x28-r9': 'tl-k12-r9',
+  'fan-thermalright-tl-c12c-x28': 'tl-c12c-x28',
+  'fan-thermalright-tl-m12q-x3': 'tl-m12q',
+  'fan-thermalright-tl-m12qr-x3': 'tl-m12q',
 };
 
 /**
  * The fans an AIO comes with, by cooler slug, drawn on its radiator in their own look (from the maker's spec and
- * product photos in the AIO looks sheet, see docs/AIO_LOOKS.md). A fan model picked for that position still wins.
- * Coolers left out (PANORAMA SE, HydroShift II CL) come with fans nobody has sheeted, so they keep the plain fan.
+ * product photos in the AIO looks sheet, see docs/AIO_LOOKS.md). A colour that comes with other fans is listed too. A fan model picked for that position still wins.
+ * Coolers left out (PANORAMA SE) come with fans nobody has sheeted, so they keep the plain fan.
  */
 export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-tryx-holo-argb-360': 'fobr',
@@ -253,22 +374,73 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-lian-li-galahad-ii-lcd-360-sl-inf': 'sl-inf',
   'cool-lian-li-hydroshift-ii-lcd-c-360tl': 'tl',
   'cool-lian-li-hydroshift-ii-lcd-s-360tl': 'tl',
+  'cool-lian-li-hydroshift-ii-lcd-c-360cl': 'cl-wireless',
+  'cool-lian-li-hydroshift-ii-lcd-s-360cl': 'cl-wireless',
   'cool-lian-li-hydroshift-ii-oled-curved-360tl': 'tl',
+  'cool-corsair-icue-link-titan-240-rx-rgb': 'rx120',
+  'cool-corsair-icue-link-titan-280-rx-rgb': 'rx120',
   'cool-corsair-icue-link-titan-360-rx-rgb': 'rx120',
+  'cool-corsair-icue-link-titan-240-rx-lcd': 'rx120',
+  'cool-corsair-icue-link-titan-360-rx-lcd': 'rx120',
+  'cool-corsair-icue-link-titan-ii-360-rx-rgb': 'rx360-ii',
   'cool-arctic-liquid-freezer-iii-240': 'p14',
   'cool-arctic-liquid-freezer-iii-280': 'p14',
   'cool-arctic-liquid-freezer-iii-360': 'p14',
   'cool-arctic-liquid-freezer-iii-420': 'p14',
+  'cool-arctic-liquid-freezer-iii-pro-240': 'p12-pro',
+  'cool-arctic-liquid-freezer-iii-pro-280': 'p12-pro',
   'cool-arctic-liquid-freezer-iii-pro-360': 'p12-pro',
+  'cool-arctic-liquid-freezer-iii-pro-240-white': 'p12-pro-argb',
+  'cool-arctic-liquid-freezer-iii-pro-280-white': 'p12-pro-argb',
+  'cool-arctic-liquid-freezer-iii-pro-360-white': 'p12-pro-argb',
+  'cool-arctic-liquid-freezer-iii-240-white': 'p12-argb',
+  'cool-arctic-liquid-freezer-iii-280-white': 'p12-argb',
+  'cool-arctic-liquid-freezer-iii-360-white': 'p12-argb',
+  'cool-arctic-liquid-freezer-iii-420-white': 'p12-argb',
   'cool-arctic-liquid-freezer-iii-pro-420-a-rgb': 'p12-pro-argb',
+  'cool-cooler-master-masterliquid-240-atmos-ii': 'sickleflow-edge-2',
+  'cool-cooler-master-masterliquid-360-atmos-ii': 'sickleflow-edge-3',
+  'cool-cooler-master-masterliquid-240-atmos-ii-lcd': 'sickleflow-edge-2',
+  'cool-cooler-master-masterliquid-360-atmos-ii-lcd': 'sickleflow-edge-3',
+  'cool-cooler-master-masterliquid-240-core-nex': 'core-nex-fan',
+  'cool-cooler-master-masterliquid-360-core-nex': 'core-nex-fan',
+  'cool-cooler-master-masterliquid-240-core-nex-digital': 'core-nex-fan',
+  'cool-cooler-master-masterliquid-360-core-nex-digital': 'core-nex-fan',
+  'cool-asus-prime-lc-240-argb': 'asus-prime-2',
+  'cool-asus-prime-lc-360-argb': 'asus-prime-3',
+  'cool-asus-tuf-gaming-lc-iii-240-argb': 'asus-tuf-2',
+  'cool-asus-tuf-gaming-lc-iii-360-argb': 'asus-tuf-3',
+  'cool-asus-rog-strix-lc-iii-240-argb': 'rog-strix-af12s',
+  'cool-asus-rog-strix-lc-iii-360-argb': 'rog-strix-af12s',
+  'cool-asus-rog-strix-lc-iii-360-argb-lcd': 'rog-strix-af12s',
+  'cool-be-quiet-silent-loop-3-240mm': 'silent-wings-4',
   'cool-be-quiet-silent-loop-3-360mm': 'silent-wings-4',
+  'cool-be-quiet-silent-loop-3-420mm': 'silent-wings-4',
+  'cool-be-quiet-pure-loop-3-240mm': 'pure-wings-3',
+  'cool-be-quiet-pure-loop-3-280mm': 'pure-wings-3',
   'cool-be-quiet-pure-loop-3-360mm': 'pure-wings-3',
+  'cool-be-quiet-pure-loop-3-lx-240mm': 'light-wings-lx',
   'cool-be-quiet-pure-loop-3-lx-360mm': 'light-wings-lx',
+  'cool-be-quiet-light-loop-240mm': 'light-wings-lx',
   'cool-be-quiet-light-loop-360mm': 'light-wings-lx',
   'cool-corsair-nautilus-240-rs': 'rs120-black',
   'cool-corsair-nautilus-360-rs': 'rs120-black',
+  'cool-corsair-nautilus-240-rs-white': 'rs120',
+  'cool-corsair-nautilus-360-rs-white': 'rs120',
+  'cool-corsair-nautilus-240-rs-lcd': 'rs120-black',
+  'cool-corsair-nautilus-360-rs-lcd': 'rs120-black',
   'cool-deepcool-lt520': 'fk120',
   'cool-deepcool-lt720': 'fk120',
+  'cool-deepcool-lp240': 'fd12-argb',
+  'cool-deepcool-lq240': 'fd12-argb',
+  'cool-deepcool-lt240-argb': 'fd12-argb',
+  'cool-deepcool-mystique-240': 'fd12',
+  'cool-deepcool-lm240': 'fl12-se',
+  'cool-deepcool-lp360': 'fd12-argb',
+  'cool-deepcool-lq360': 'fd12-argb',
+  'cool-deepcool-lt360-argb': 'fd12-argb',
+  'cool-deepcool-mystique-360': 'fd12',
+  'cool-deepcool-lm360': 'fl12-se',
   'cool-deepcool-ls520': 'fc120',
   'cool-deepcool-ls720': 'fc120',
   'cool-deepcool-ls520-se-white': 'fc120',
@@ -279,12 +451,24 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-lian-li-galahad-ii-trinity-240-sl-inf': 'sl-inf',
   'cool-lian-li-galahad-ii-trinity-360-sl-inf': 'sl-inf',
   'cool-lian-li-galahad-ii-trinity-performance-360': 'galahad-p28',
+  'cool-msi-mag-coreliquid-a13-240': 'msi-argb',
   'cool-msi-mag-coreliquid-a13-360': 'msi-argb',
   'cool-nzxt-kraken-360': 'f120p',
   'cool-nzxt-kraken-plus-240': 'f120p',
   'cool-nzxt-kraken-elite-240': 'f120p',
   'cool-nzxt-kraken-elite-360': 'f120p',
+  'cool-nzxt-kraken-plus-360': 'f120p',
   'cool-nzxt-kraken-core-240-rgb': 'f240-core',
+  'cool-nzxt-kraken-core-360-rgb': 'f360-core',
+  'cool-nzxt-kraken-core-360': 'f360p',
+  'cool-nzxt-kraken-core-420': 'f360p',
+  'cool-phanteks-glacier-one-360m25g2': 'm25-rgb',
+  'cool-nzxt-kraken-plus-240-rgb': 'f240-core',
+  'cool-nzxt-kraken-plus-360-rgb': 'f360-core',
+  'cool-nzxt-kraken-elite-240-rgb': 'f240-core',
+  'cool-nzxt-kraken-elite-280-rgb': 'f240-core',
+  'cool-nzxt-kraken-elite-360-rgb': 'f360-core',
+  'cool-nzxt-kraken-elite-420-rgb': 'f360-core',
   'cool-thermalright-aqua-elite-240-v3': 'tl-c12b-s',
   'cool-thermalright-aqua-elite-360-v3': 'tl-c12b-s',
   'cool-thermalright-frozen-notte-240-black-argb': 'tl-e12b-s',
@@ -293,7 +477,7 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
 
 /** The look of the fans this AIO comes with, at the radiator's fan size, or null. */
 export function aioFanLookFor(coolerSlug: string | null | undefined, size: number): FanLookId | null {
-  const look = coolerSlug ? AIO_FAN_LOOKS[colourBase(coolerSlug)] : undefined;
+  const look = coolerSlug ? (AIO_FAN_LOOKS[coolerSlug] ?? AIO_FAN_LOOKS[colourBase(coolerSlug)]) : undefined;
   return look && LOOK_INFO[look].sizes.includes(size) ? look : null;
 }
 

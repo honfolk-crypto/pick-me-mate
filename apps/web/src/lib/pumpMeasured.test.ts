@@ -29,13 +29,13 @@ const reg: PumpRegistry = { geo: (g) => g, mat: (x) => x, tex: (t) => t };
 const aios = parts.filter((p) => p.category === 'cool' && p.specs.r);
 const screenless = aios.filter((p) => !p.specs.lcd);
 /** Heads with no lights on the real ones. */
-const UNLIT: MeasuredPumpId[] = ['nautilus', 'pure-loop-3', 'liquid-freezer-iii', 'liquid-freezer-iii-pro'];
+const UNLIT: MeasuredPumpId[] = ['nautilus', 'pure-loop-3', 'liquid-freezer-iii', 'liquid-freezer-iii-pro', 'kraken-core-plain'];
 /** Screw tabs and clamp plates that stick out past the head's catalogue size, along y (mm in all). */
 const TABS: Partial<Record<MeasuredPumpId, number>> = { 'silent-loop-3': 11, 'aqua-elite-v3': 33 };
 /** The Aqua Elite's metal foot plate is wider than its body (mm in all). */
 const PLATE: Partial<Record<MeasuredPumpId, number>> = { 'aqua-elite-v3': 4 };
 /** Coolers whose own fans aren't drawn yet (docs/AIO_LOOKS.md), so the general fan stands in. */
-const GENERAL_FANS = ['cool-lian-li-hydroshift-ii-lcd-c-360cl', 'cool-lian-li-hydroshift-ii-lcd-s-360cl', 'cool-tryx-panorama-se-360'];
+const GENERAL_FANS = ['cool-tryx-panorama-se-360'];
 
 describe('measured pump heads', () => {
   it('cover every AIO without a screen in the catalogue, each with a measured size', () => {

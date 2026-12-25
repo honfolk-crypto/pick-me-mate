@@ -47,7 +47,7 @@ interface Spec {
   milky?: boolean;
   /** Blade colour on black and white frames when not milky (defaults to the frame's). */
   bladeCol?: [string, string];
-  hub: 'brushed' | 'infinity' | 'tl' | 'lcd' | 'spun' | 'spun-dark' | 'sticker' | 'plain' | 'white' | 'black' | 'gold';
+  hub: 'brushed' | 'infinity' | 'tl' | 'lcd' | 'spun' | 'spun-dark' | 'sticker' | 'plain' | 'white' | 'black' | 'gold' | 'frost';
   /** Hub cap radius as a share of the size. */
   cap: number;
   /** Lit edges: the two row (joining) edges at ±y, or the two at ±x. */
@@ -66,14 +66,14 @@ interface Spec {
   trim?: boolean;
   /** TRYX FOBR's lights: a ring round each opening and a long bar down each long side. */
   fobr?: boolean;
+  /** A thin light line along all four outer sides of a one-piece frame, short of the corners (NZXT RGB Core). */
+  edgeLine?: boolean;
   /** One lit ring round the duct on the front (Thermaltake SWAFAN EX's outer ring). */
   ductRing?: boolean;
   /** A lit outline round the whole front face, its corners cut at 45° (Thermaltake TOUGHFAN EX). */
   faceOutline?: boolean;
   /** Short lit arcs in each corner of the front, round the duct (Thermalright Hyper Vision, Trofeo, Wonder Vision fans). */
   cornerArcs?: boolean;
-  /** Dashed light lines along the two joining edges of the front (Thermalright TL-M12Q). */
-  dashed?: boolean;
   /** A lit band round all four side faces (Phanteks D30's lighting ring, seen from every side). */
   sideBand?: boolean;
 }
@@ -99,9 +99,6 @@ const SPECS: Record<Exclude<FanLookId, MeasuredLookId>, Spec> = {
   'air-fusion-3': { frame: 'uni-squircle', blades: 9, hub: 'spun-dark', cap: 0.135, hubRing: true, struts: 3 },
   // be quiet! Light Wings: a bright front ring and a softer back ring round the duct.
   'light-wings': { frame: 'open', blades: 9, hub: 'plain', cap: 0.15, rings: true, struts: 4 },
-  // Corsair iCUE LINK RX120 RGB: 7 frosted blades lit by 8 hub LEDs, black textured logo cap, no frame lights, 9 curved
-  // stator vanes at the back (drawn straight).
-  rx120: { frame: 'open', blades: 7, milky: true, hub: 'black', cap: 0.13, disc: true, struts: 9 },
   // Phanteks D30-120: 30 mm thick, 7 blades, a lighting ring in the frame seen from every side ("HALOS" ring at the
   // front and back, a band round the sides). Phanteks' text gives no strip layout, so the band is a best guess.
   d30: { frame: 'open', blades: 7, hub: 'plain', cap: 0.14, rings: true, sideBand: true, struts: 4 },
@@ -123,11 +120,13 @@ const SPECS: Record<Exclude<FanLookId, MeasuredLookId>, Spec> = {
   'tr-arc': { frame: 'open', blades: 9, hub: 'plain', cap: 0.14, cornerArcs: true, struts: 4 },
   // Thermalright TL-UB36 and the Wonder Vision unibody: one frame for three fans, black blades, short lit corner strips.
   'tr-uni': { frame: 'uni-square', blades: 9, hub: 'plain', cap: 0.13, cornerArcs: true, struts: 4 },
-  // Thermalright TL-M12Q (Core Matrix Vision): dashed light lines along the frame edges. The extra 4 mm light bar is left
-  // out so it sits in a 120 mm slot.
-  'tl-m12q': { frame: 'open', blades: 9, hub: 'plain', cap: 0.14, dashed: true, struts: 4 },
-  // NZXT F240 RGB Core (Kraken Core): one frame for two fans, milky blades, a bright ring round each hub.
-  'f240-core': { frame: 'uni-square', blades: 7, milky: true, hub: 'white', cap: 0.14, disc: true, hubRing: true, struts: 4 },
+  // NZXT F240 and F360 RGB Core (Kraken RGB): one frame for two or three fans, milky blades, a bright ring round each hub.
+  'f240-core': { frame: 'uni-square', blades: 7, milky: true, hub: 'frost', cap: 0.14, disc: true, struts: 4, edgeLine: true },
+  'f360-core': { frame: 'uni-square', blades: 7, milky: true, hub: 'frost', cap: 0.14, disc: true, struts: 4, edgeLine: true },
+  'f240-rgb-core': { frame: 'uni-square', blades: 7, milky: true, hub: 'frost', cap: 0.14, disc: true, struts: 4, edgeLine: true },
+  // NZXT F360P and F420P (Kraken Core without lights): one plain black frame, nothing on the hubs.
+  f360p: { frame: 'uni-square', blades: 7, hub: 'plain', cap: 0.145, bladeCol: ['#232427', '#232427'], struts: 4 },
+  'f360-rgb-core': { frame: 'uni-square', blades: 7, milky: true, hub: 'frost', cap: 0.14, disc: true, struts: 4, edgeLine: true },
   // Lian Li Galahad II LCD's RGB fans: lit translucent blades in a colour wheel, metal hub cap.
   'galahad-rgb': { frame: 'open', blades: 9, milky: true, hub: 'brushed', cap: 0.13, disc: true, struts: 4 },
 };
@@ -175,7 +174,7 @@ function arc(cx: number, cy: number, r: number, a0: number, a1: number, n = 8): 
  * local +x), for the looks that are one. `rev` asks for reverse blades; only measured fans draw them themselves.
  */
 export function styledFan(look: FanLookId, size: number, depth: number, slot: FanSlot, phase: number, reg: Registry, seg: { i: number; n: number } = { i: 0, n: 1 }, rev = false): StyledFan {
-  if (isMeasured(look)) return measuredFan(look, size, depth, slot, phase, reg, rev);
+  if (isMeasured(look)) return measuredFan(look, size, depth, slot, phase, reg, rev, seg);
   const sp = SPECS[look];
   const h = size / 2;
   const d = depth;
@@ -404,6 +403,19 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
       // Thermaltake's white "TT" caps and ARCTIC's hub, white on both frame colours.
       capAt(hubR - 0.5, std({ color: '#e9ebef', roughness: 0.4 }));
       break;
+    case 'frost': {
+      // NZXT's plain frosted cap, lit like the blades round it, in a bright ring.
+      if (!lit) {
+        capAt(hubR - 0.5, std({ color: '#dfe2e7', roughness: 0.4 }));
+        break;
+      }
+      const map = rainbow ? hueWheel() : null;
+      if (map && !hueMaps.includes(map)) hueMaps.push(map);
+      const g = new THREE.CircleGeometry(hubR - 0.5, 64);
+      add(g.rotateY(Math.PI).translate(0, 0, hubFront - 1), reg.mat(new THREE.MeshBasicMaterial({ map, color: map ? '#dcdce4' : glowCol, toneMapped: false })));
+      ringAt(hubR - 0.3, 1, reg.mat(new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false })), hubFront - 1, group);
+      break;
+    }
     case 'black':
       capAt(hubR - 0.5, std({ color: '#17191d', roughness: 0.7 }));
       break;
@@ -507,10 +519,6 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
       add(ribbon(arc(0, 0, Math.min(r, h - 3), a - 0.22, a + 0.22, 6), 1.6, z0 + 0.1, phase + q * 0.07, k), stripM());
     }
   }
-  if (sp.dashed) {
-    for (const sgn of [1, -1] as const)
-      for (let x = -h + 10; x + 8 <= h - 8; x += 13) add(ribbon([[x, sgn * (h - 2.4)], [x + 8, sgn * (h - 2.4)]], 1.6, z0 + 0.1, phase + (x + h) * k, k), stripM());
-  }
   if (sp.sideBand) {
     for (const turn of [0, Math.PI / 2])
       for (const sgn of [1, -1] as const) {
@@ -542,6 +550,12 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
       const runs: [number, number][] = mid ? [[x0, -5], [5, x1]] : [[x0, x1]];
       for (const [a, b] of runs) add(sideLine(sgn, h + 0.15, a, b, 0, d * 0.22, phase + (a + h) * k, k), stripM());
     }
+  }
+  if (sp.edgeLine) {
+    const inset = size * 0.13;
+    const zl = z0 + d * 0.3;
+    for (const sgn of [1, -1] as const) add(sideLine(sgn, h + 0.12, leftEnd ? -h + inset : -h, rightEnd ? h - inset : h, zl, 1.1, phase, k), stripM());
+    for (const [end, sgn, u] of [[leftEnd, 1, 0], [rightEnd, -1, size]] as const) if (end) add(sideLine(sgn, h + 0.12, -h + inset, h - inset, zl, 1.1, phase + u * k, 0).rotateZ(Math.PI / 2), stripM());
   }
   if (sp.frame === 'uni-squircle') {
     // Air Fusion 3: one outline round all the fans on the front, and three stacked lines in a dark slot along the long

@@ -27211,6 +27211,124 @@
  },
  {
   "category": "cool",
+  "slug": "cool-deepcool-ak620-zero-dark",
+  "name": "AK620 Zero Dark",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AK620-BKNNMT-G-1",
+  "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK620-ZERO-DARK-High-Performance-CPU-Cooler-1851-1700-AM5/2024/16124.shtml",
+  "specs": {
+   "h": 160,
+   "tdp": 260,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "rc": 43,
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak620-white",
+  "name": "AK620 White",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AK620-WHNNMT-G-1",
+  "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK620-WH-High-Performance-CPU-Cooler-1851-1700-AM5/2024/15496.shtml",
+  "specs": {
+   "h": 160,
+   "tdp": 260,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "rc": 43,
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak620-digital",
+  "name": "AK620 Digital",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AK620-BKADMN-G",
+  "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK620-Digital-Performance-CPU-Cooler-With-Status-Display-1851-1700-AM5/2024/17202.shtml",
+  "specs": {
+   "h": 162,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black",
+    "scr": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak620-digital-white",
+  "name": "AK620 Digital White",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AK620-WHADMN-G",
+  "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK620-Digital-WH-Performance-CPU-Cooler-With-Status-Display-1851-1700-AM5/2024/17263.shtml",
+  "specs": {
+   "h": 162,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "white",
+    "fc": "white",
+    "scr": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-noctua-nh-d15-g2",
   "name": "NH-D15 G2",
   "brand": "Noctua",
@@ -27268,6 +27386,33 @@
  },
  {
   "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-240-white",
+  "name": "Liquid Freezer III 240 A-RGB White",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00150A",
+  "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-240-A-RGB-White/ACFRE00150A",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 38,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-arctic-liquid-freezer-iii-280",
   "name": "Liquid Freezer III 280",
   "brand": "Arctic",
@@ -27293,6 +27438,34 @@
    }
   },
   "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-280.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-280-white",
+  "name": "Liquid Freezer III 280 A-RGB White",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00151A",
+  "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-280-A-RGB-White/ACFRE00151A",
+  "specs": {
+   "r": 280,
+   "rl": 317,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 38,
+   "ft": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
+  }
  },
  {
   "category": "cool",
@@ -27323,6 +27496,33 @@
    }
   },
   "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-360.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-360-white",
+  "name": "Liquid Freezer III 360 A-RGB White",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00152A",
+  "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-360-A-RGB-White/ACFRE00152A",
+  "specs": {
+   "r": 360,
+   "rl": 398,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 38,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
+  }
  },
  {
   "category": "cool",
@@ -27358,6 +27558,40 @@
    }
   },
   "image": "/parts/maker/cool-nzxt-kraken-360.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-plus-360",
+  "name": "Kraken Plus 360",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KN360-B2",
+  "makerUrl": "https://nzxt.com/products/kraken-plus-360",
+  "specs": {
+   "r": 360,
+   "rl": 401,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 1.54,
+    "px": [
+     240,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 73,
+    "h": 56
+   }
+  }
  },
  {
   "category": "cool",
@@ -27426,7 +27660,7 @@
   "type": "Air",
   "samplePriceCents": null,
   "mpn": "BK039",
-  "makerUrl": "https://www.bequiet.com/en/cpucooler/5591",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-rock-3-black",
   "specs": {
    "h": 154,
    "tdp": 190,
@@ -27441,11 +27675,39 @@
     "fans": [
      120
     ],
-    "col": "alu-black",
+    "col": "black",
     "fc": "black"
    }
   },
   "image": "/parts/maker/cool-be-quiet-pure-rock-3.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-pure-rock-3-lx",
+  "name": "Pure Rock 3 LX",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK040",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-rock-3-lx",
+  "specs": {
+   "h": 154,
+   "tdp": 190,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
  },
  {
   "category": "cool",
@@ -27455,7 +27717,7 @@
   "type": "Air",
   "samplePriceCents": null,
   "mpn": "BK042",
-  "makerUrl": "https://www.bequiet.com/en/cpucooler/5600",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-rock-pro-3-black",
   "specs": {
    "h": 155,
    "tdp": 250,
@@ -27471,11 +27733,40 @@
      120,
      120
     ],
-    "col": "alu-black",
+    "col": "black",
     "fc": "black"
    }
   },
   "image": "/parts/icecat/cool-be-quiet-pure-rock-pro-3.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-pure-rock-pro-3-lx",
+  "name": "Pure Rock Pro 3 LX",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK043",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-rock-pro-3-lx",
+  "specs": {
+   "h": 155,
+   "tdp": 250,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
  },
  {
   "category": "cool",
@@ -27492,7 +27783,8 @@
    "sk": [
     "AM4",
     "AM5",
-    "LGA1700"
+    "LGA1700",
+    "LGA1851"
    ],
    "air": {
     "tw": 1,
@@ -27504,6 +27796,118 @@
    }
   },
   "image": "/parts/maker/cool-deepcool-ak400.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak400-zero-dark",
+  "name": "AK400 Zero Dark",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AK400-BKNNMN-G-2",
+  "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK400-ZERO-DARK-Performance-CPU-Cooler-1851-1700-AM5/2022/16140.shtml",
+  "specs": {
+   "h": 155,
+   "tdp": 220,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak400-white",
+  "name": "AK400 White",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AK400-WHNNMN-G-1",
+  "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK400-WH-Performance-CPU-Cooler-White-1851-1700-AM5/2024/15223.shtml",
+  "specs": {
+   "h": 155,
+   "tdp": 220,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak400-digital",
+  "name": "AK400 Digital",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AK400-BKADMN-G",
+  "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK400-Digital-CPU-Cooler-With-A-Status-Display-1851-1700-AM5/2024/17203.shtml",
+  "specs": {
+   "h": 156,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black",
+    "scr": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak400-digital-white",
+  "name": "AK400 Digital White",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AK400-WHADMN-G",
+  "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK400-Digital-WH-CPU-Cooler-With-A-Status-Display-1851-1700-AM5/2024/17273.shtml",
+  "specs": {
+   "h": 156,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white",
+    "scr": 1
+   }
+  }
  },
  {
   "category": "cool",
@@ -27558,12 +27962,68 @@
     ],
     "col": "alu-black",
     "fc": "black"
-   },
-   "notes": [
-    "Also sold as Freezer 36 A-RGB White (same size and specs; colour, lighting or factory overclock differs)."
-   ]
+   }
   },
   "image": "/parts/icecat/cool-arctic-freezer-36.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-freezer-36-black",
+  "name": "Freezer 36 Black",
+  "brand": "Arctic",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00123A",
+  "makerUrl": "https://www.arctic.de/us/Freezer-36-Black/ACFRE00123A",
+  "specs": {
+   "h": 159,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   },
+   "notes": [
+    "Also sold as Freezer 36 A-RGB Black (same size and specs; colour, lighting or factory overclock differs)."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-freezer-36-white",
+  "name": "Freezer 36 A-RGB White",
+  "brand": "Arctic",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00125A",
+  "makerUrl": "https://www.arctic.de/us/Freezer-36-A-RGB-White/ACFRE00125A",
+  "specs": {
+   "h": 159,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
  },
  {
   "category": "cool",
@@ -27739,6 +28199,146 @@
    }
   },
   "image": "/parts/maker/cool-nzxt-kraken-elite-360.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-elite-360-rgb",
+  "name": "Kraken Elite 360 RGB",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR36E-B2",
+  "makerUrl": "https://nzxt.com/products/kraken-360-elite-rgb-1",
+  "specs": {
+   "r": 360,
+   "rl": 401,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "round",
+    "in": 2.72,
+    "px": [
+     640,
+     640
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 93.5,
+    "h": 65
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-elite-360-rgb-white",
+  "name": "Kraken Elite 360 RGB White",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR36E-W2",
+  "makerUrl": "https://nzxt.com/products/kraken-360-elite-rgb-1",
+  "specs": {
+   "r": 360,
+   "rl": 401,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "round",
+    "in": 2.72,
+    "px": [
+     640,
+     640
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 93.5,
+    "h": 65
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-elite-420-rgb",
+  "name": "Kraken Elite 420 RGB",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR42E-B2",
+  "makerUrl": "https://nzxt.com/products/kraken-elite-420-rgb",
+  "specs": {
+   "r": 420,
+   "rl": 457,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "round",
+    "in": 2.72,
+    "px": [
+     640,
+     640
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 93.5,
+    "h": 65
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-elite-420-rgb-white",
+  "name": "Kraken Elite 420 RGB White",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR42E-W2",
+  "makerUrl": "https://nzxt.com/products/kraken-elite-420-rgb",
+  "specs": {
+   "r": 420,
+   "rl": 457,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "round",
+    "in": 2.72,
+    "px": [
+     640,
+     640
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 93.5,
+    "h": 65
+   }
+  }
  },
  {
   "category": "cool",
@@ -27979,7 +28579,8 @@
    "sk": [
     "AM4",
     "AM5",
-    "LGA1700"
+    "LGA1700",
+    "LGA1851"
    ],
    "air": {
     "tw": 1,
@@ -28023,6 +28624,90 @@
  },
  {
   "category": "cool",
+  "slug": "cool-deepcool-ak500-digital-white",
+  "name": "AK500 Digital White",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AK500-WHADMN-G",
+  "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK500-DIGITAL-WH-CPU-Cooler-With-Status-Display-1851-1700-AM5/2023/17314.shtml",
+  "specs": {
+   "h": 160,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white",
+    "scr": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak500-zero-dark",
+  "name": "AK500 Zero Dark",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AK500-BKNNMT-G-1",
+  "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK500-ZERO-DARK-High-Performance-CPU-Cooler-1851-1700-AM5/2022/16396.shtml",
+  "specs": {
+   "h": 158,
+   "tdp": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak500-white",
+  "name": "AK500 White",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AK500-WHNNMT-G",
+  "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK500-WH-High-Performance-CPU-Cooler-1851-1700-AM5/2022/16432.shtml",
+  "specs": {
+   "h": 158,
+   "tdp": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-arctic-liquid-freezer-iii-420",
   "name": "Liquid Freezer III 420",
   "brand": "Arctic",
@@ -28051,6 +28736,34 @@
  },
  {
   "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-420-white",
+  "name": "Liquid Freezer III 420 A-RGB White",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00153A",
+  "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-420-A-RGB-White/ACFRE00153A",
+  "specs": {
+   "r": 420,
+   "rl": 458,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 38,
+   "ft": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-arctic-liquid-freezer-iii-pro-420-a-rgb",
   "name": "Liquid Freezer III Pro 420 A-RGB",
   "brand": "Arctic",
@@ -28073,9 +28786,40 @@
     "sh": "round",
     "w": 91,
     "h": 68.5
-   }
+   },
+   "notes": [
+    "Also sold as Liquid Freezer III Pro 420 (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   },
   "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-pro-420-a-rgb.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-pro-420-a-rgb-white",
+  "name": "Liquid Freezer III Pro 420 A-RGB White",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00189A",
+  "makerUrl": "https://support.arctic.de/products/liquid-freezer-iii-pro-420-a-rgb/techdocs/LF3%20Pro%20420%20ARGB%202D%20Drawing.pdf",
+  "specs": {
+   "r": 420,
+   "rl": 458,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 38,
+   "ft": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
+  }
  },
  {
   "category": "cool",
@@ -28134,6 +28878,198 @@
  },
  {
   "category": "cool",
+  "slug": "cool-thermalright-peerless-assassin-140-se",
+  "name": "Peerless Assassin 140 SE",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/peerless-assassin-140-se/",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
+  },
+  "notes": [
+   "Also sold as Peerless Assassin 140 SE ARGB (same size and specs; colour, lighting or factory overclock differs)."
+  ]
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-phantom-spirit-140-black",
+  "name": "Phantom Spirit 140 Black",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/phantom-spirit-140-black/",
+  "specs": {
+   "h": 157,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-phantom-spirit-140-white",
+  "name": "Phantom Spirit 140 White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/phantom-spirit-140-white/",
+  "specs": {
+   "h": 157,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frost-tower-140-black",
+  "name": "Frost Tower 140 Black",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frost-tower-140-black/",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frost-tower-140-white",
+  "name": "Frost Tower 140 White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frost-tower-140-white/",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-royal-knight-120-black",
+  "name": "Royal Knight 120 Black",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/royal-knight-120-black/",
+  "specs": {
+   "h": 156,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-royal-knight-120-white",
+  "name": "Royal Knight 120 White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/royal-knight-120-white/",
+  "specs": {
+   "h": 156,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-thermalright-frozen-notte-360-black",
   "name": "Frozen Notte 360 Black",
   "brand": "Thermalright",
@@ -28188,6 +29124,89 @@
  },
  {
   "category": "cool",
+  "slug": "cool-be-quiet-light-loop-360mm-white",
+  "name": "Light Loop 360mm White",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW023",
+  "makerUrl": "https://www.bequiet.com/en-uk/products/light-loop-360mm-white",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 68,
+    "d": 94,
+    "h": 82
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-light-loop-240mm",
+  "name": "Light Loop 240mm",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW020",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-loop-240mm",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 68,
+    "d": 94,
+    "h": 82
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-light-loop-240mm-white",
+  "name": "Light Loop 240mm White",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW021",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-loop-240mm-white",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 68,
+    "d": 94,
+    "h": 82
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-be-quiet-silent-loop-3-360mm",
   "name": "Silent Loop 3 360mm",
   "brand": "be quiet!",
@@ -28213,6 +29232,60 @@
    }
   },
   "image": "/parts/icecat/cool-be-quiet-silent-loop-3-360mm.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-silent-loop-3-240mm",
+  "name": "Silent Loop 3 240mm",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW024",
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-loop-3-240mm",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 93.5,
+    "h": 56
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-silent-loop-3-420mm",
+  "name": "Silent Loop 3 420mm",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW026",
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-loop-3-420mm",
+  "specs": {
+   "r": 420,
+   "rl": 457,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 93.5,
+    "h": 56
+   }
+  }
  },
  {
   "category": "cool",
@@ -28245,12 +29318,149 @@
     "sh": "round",
     "w": 73,
     "h": 56
-   },
-   "notes": [
-    "Also sold as Kraken Plus 240 RGB (same size and specs; colour, lighting or factory overclock differs)."
-   ]
+   }
   },
   "image": "/parts/maker/cool-nzxt-kraken-plus-240.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-plus-240-rgb",
+  "name": "Kraken Plus 240 RGB",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR240-B2",
+  "makerUrl": "https://nzxt.com/products/kraken-plus-240-rgb",
+  "specs": {
+   "r": 240,
+   "rl": 281,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "round",
+    "in": 1.54,
+    "px": [
+     240,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 73,
+    "h": 56
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-plus-240-rgb-white",
+  "name": "Kraken Plus 240 RGB White",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR240-W2",
+  "makerUrl": "https://nzxt.com/products/kraken-plus-240-rgb",
+  "specs": {
+   "r": 240,
+   "rl": 281,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "round",
+    "in": 1.54,
+    "px": [
+     240,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 73,
+    "h": 56
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-plus-360-rgb",
+  "name": "Kraken Plus 360 RGB",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR360-B2",
+  "makerUrl": "https://nzxt.com/products/kraken-plus-360-rgb-2024",
+  "specs": {
+   "r": 360,
+   "rl": 401,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "round",
+    "in": 1.54,
+    "px": [
+     240,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 73,
+    "h": 56
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-plus-360-rgb-white",
+  "name": "Kraken Plus 360 RGB White",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR360-W2",
+  "makerUrl": "https://nzxt.com/products/kraken-plus-360-rgb-2024",
+  "specs": {
+   "r": 360,
+   "rl": 401,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "round",
+    "in": 1.54,
+    "px": [
+     240,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 73,
+    "h": 56
+   }
+  }
  },
  {
   "category": "cool",
@@ -28313,6 +29523,62 @@
  },
  {
   "category": "cool",
+  "slug": "cool-deepcool-ag620-argb",
+  "name": "AG620 ARGB Black",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AG620-BKANMN-G-2",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG620-BK-ARGB-Dual-Tower-CPU-Cooler-1851-1700-AM5/2022/16082.shtml",
+  "specs": {
+   "h": 157,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag620-argb-white",
+  "name": "AG620 ARGB White",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AG620-WHANMN-G-2",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG620-BK-ARGB-Dual-Tower-CPU-Cooler-1851-1700-AM5/2022/16082.shtml",
+  "specs": {
+   "h": 157,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-corsair-nautilus-240-rs",
   "name": "Nautilus 240 RS",
   "brand": "Corsair",
@@ -28340,6 +29606,34 @@
    }
   },
   "image": "/parts/maker/cool-corsair-nautilus-240-rs.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-nautilus-240-rs-white",
+  "name": "Nautilus 240 RS ARGB White",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9060094-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-nautilus-rs-and-rs-argb-aios-everything-you-need-to-know/",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 69
+   }
+  }
  },
  {
   "category": "cool",
@@ -28371,6 +29665,177 @@
    }
   },
   "image": "/parts/maker/cool-corsair-nautilus-360-rs.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-nautilus-360-rs-white",
+  "name": "Nautilus 360 RS ARGB White",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9060095-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-nautilus-rs-and-rs-argb-aios-everything-you-need-to-know/",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 69
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-nautilus-240-rs-lcd",
+  "name": "Nautilus 240 RS LCD",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.corsair.com/ww/en/p/cpu-coolers/cw-9061032-ww/nautilus-240-rs-lcd-liquid-cpu-cooler-white-cw-9061032-ww",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 69,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-nautilus-240-rs-lcd-white",
+  "name": "Nautilus 240 RS LCD White",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061032-WW",
+  "makerUrl": "https://www.corsair.com/ww/en/p/cpu-coolers/cw-9061032-ww/nautilus-240-rs-lcd-liquid-cpu-cooler-white-cw-9061032-ww",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 69,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-nautilus-360-rs-lcd",
+  "name": "Nautilus 360 RS LCD",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061033-WW",
+  "makerUrl": "https://www.corsair.com/ww/en/p/cpu-coolers/cw-9061033-ww/nautilus-360-rs-lcd-liquid-cpu-cooler-cw-9061033-ww",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 69,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-nautilus-360-rs-lcd-white",
+  "name": "Nautilus 360 RS LCD White",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061034-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061034-ww/nautilus-360-rs-lcd-liquid-cpu-cooler-white-cw-9061034-ww",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 69,
+    "est": 1
+   }
+  }
  },
  {
   "category": "cool",
@@ -28457,6 +29922,511 @@
    }
   },
   "image": "/parts/maker/cool-cooler-master-hyper-212-halo-black.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-hyper-212-3dhp-black",
+  "name": "Hyper 212 3DHP Black",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "MAY-T2HP-217PK-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/hyper-212-3dhp-black/",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-360-atmos-ii",
+  "name": "MasterLiquid 360 Atmos II",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D36M-A25SZ-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-atmos-ii-series.html",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26.5,
+   "pump": {
+    "sh": "square",
+    "w": 87,
+    "d": 92.5,
+    "h": 39
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-360-atmos-ii-white",
+  "name": "MasterLiquid 360 Atmos II White",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D36M-A25SZ-RW",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-atmos-ii-series.html",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "ft": 26.5,
+   "pump": {
+    "sh": "square",
+    "w": 87,
+    "d": 92.5,
+    "h": 39
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-240-atmos-ii",
+  "name": "MasterLiquid 240 Atmos II",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D24M-A25SZ-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-atmos-ii-series.html",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26.5,
+   "pump": {
+    "sh": "square",
+    "w": 87,
+    "d": 92.5,
+    "h": 39
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-240-atmos-ii-white",
+  "name": "MasterLiquid 240 Atmos II White",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D24M-A25SZ-RW",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-atmos-ii-series.html",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "ft": 26.5,
+   "pump": {
+    "sh": "square",
+    "w": 87,
+    "d": 92.5,
+    "h": 39
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-360-atmos-ii-lcd",
+  "name": "MasterLiquid 360 Atmos II LCD",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D36M-A25SZ-L1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-atmos-ii-lcd/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "ft": 26.5,
+   "pump": {
+    "sh": "square",
+    "w": 87,
+    "d": 92.5,
+    "h": 38.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-360-atmos-ii-lcd-white",
+  "name": "MasterLiquid 360 Atmos II LCD White",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D36M-A25SZ-LW",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-atmos-ii-lcd/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "ft": 26.5,
+   "pump": {
+    "sh": "square",
+    "w": 87,
+    "d": 92.5,
+    "h": 38.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-240-atmos-ii-lcd",
+  "name": "MasterLiquid 240 Atmos II LCD",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D24M-A25SZ-L1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-atmos-ii-lcd/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "ft": 26.5,
+   "pump": {
+    "sh": "square",
+    "w": 87,
+    "d": 92.5,
+    "h": 38.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-240-atmos-ii-lcd-white",
+  "name": "MasterLiquid 240 Atmos II LCD White",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D24M-A25SZ-LW",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-atmos-ii-lcd/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "ft": 26.5,
+   "pump": {
+    "sh": "square",
+    "w": 87,
+    "d": 92.5,
+    "h": 38.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-360-core-nex",
+  "name": "MasterLiquid 360 Core Nex",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D36M-A18PA-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-core-nex-series/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78.5,
+    "d": 83.6,
+    "h": 62.9
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-360-core-nex-white",
+  "name": "MasterLiquid 360 Core Nex White",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D36M-A18PA-RW",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-core-nex-series/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78.5,
+    "d": 83.6,
+    "h": 62.9
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-240-core-nex",
+  "name": "MasterLiquid 240 Core Nex",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D24M-A18PA-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-core-nex-series/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78.5,
+    "d": 83.6,
+    "h": 62.9
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-240-core-nex-white",
+  "name": "MasterLiquid 240 Core Nex White",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D24M-A18PA-RW",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-core-nex-series/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78.5,
+    "d": 83.6,
+    "h": 62.9
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-360-core-nex-digital",
+  "name": "MasterLiquid 360 Core Nex Digital",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D36M-A18PA-RD",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-core-nex-digital-series/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78.5,
+    "d": 83.6,
+    "h": 68.6
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-360-core-nex-digital-white",
+  "name": "MasterLiquid 360 Core Nex Digital White",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D36M-A18PW-RD",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-core-nex-digital-series/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78.5,
+    "d": 83.6,
+    "h": 68.6
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-240-core-nex-digital",
+  "name": "MasterLiquid 240 Core Nex Digital",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D24M-A18PA-RD",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-core-nex-digital-series/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78.5,
+    "d": 83.6,
+    "h": 68.6
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-240-core-nex-digital-white",
+  "name": "MasterLiquid 240 Core Nex Digital White",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D24M-A18PW-RD",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-core-nex-digital-series/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78.5,
+    "d": 83.6,
+    "h": 68.6
+   }
+  }
  },
  {
   "category": "cool",
@@ -28692,7 +30662,7 @@
    ],
    "t": 38,
    "notes": [
-    "Also sold as Liquid Freezer III Pro 360 A-RGB and Liquid Freezer III Pro 360 A-RGB White (same size and specs; colour, lighting or factory overclock differs)."
+    "Also sold as Liquid Freezer III Pro 360 A-RGB (same size and specs; colour, lighting or factory overclock differs)."
    ],
    "pump": {
     "sh": "round",
@@ -28701,6 +30671,141 @@
    }
   },
   "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-pro-360.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-pro-360-white",
+  "name": "Liquid Freezer III Pro 360 A-RGB White",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00188A",
+  "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-Pro-360-ARGB-White/ACFRE00188A",
+  "specs": {
+   "r": 360,
+   "rl": 398,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 38,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-pro-240",
+  "name": "Liquid Freezer III Pro 240",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00178A",
+  "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-Pro-240/ACFRE00178A",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 38,
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-pro-240-white",
+  "name": "Liquid Freezer III Pro 240 A-RGB White",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00186A",
+  "makerUrl": "https://support.arctic.de/products/liquid-freezer-iii-pro-240/techdocs/LF3%20Pro%20240%202D%20Drawing.pdf",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 38,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-pro-280",
+  "name": "Liquid Freezer III Pro 280",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00179A",
+  "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-Pro-280/ACFRE00179A",
+  "specs": {
+   "r": 280,
+   "rl": 316,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 38,
+   "ft": 27,
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-pro-280-white",
+  "name": "Liquid Freezer III Pro 280 A-RGB White",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00187A",
+  "makerUrl": "https://support.arctic.de/products/liquid-freezer-iii-pro-280-a-rgb/techdocs/LF3%20Pro%20280%20ARGB%202D%20Drawing.pdf",
+  "specs": {
+   "r": 280,
+   "rl": 316,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 38,
+   "ft": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 91,
+    "h": 68.5
+   }
+  }
  },
  {
   "category": "cool",
@@ -28988,6 +31093,63 @@
  },
  {
   "category": "cool",
+  "slug": "cool-be-quiet-dark-rock-pro-6",
+  "name": "Dark Rock Pro 6",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK048",
+  "makerUrl": "https://www.bequiet.com/en-us/products/dark-rock-pro-6",
+  "specs": {
+   "h": 169,
+   "tdp": 300,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     135,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-dark-rock-6",
+  "name": "Dark Rock 6",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK046",
+  "makerUrl": "https://www.bequiet.com/en-us/products/dark-rock-6",
+  "specs": {
+   "h": 162,
+   "tdp": 220,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     135
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-be-quiet-pure-loop-3-360mm",
   "name": "Pure Loop 3 360mm",
   "brand": "be quiet!",
@@ -29016,6 +31178,60 @@
  },
  {
   "category": "cool",
+  "slug": "cool-be-quiet-pure-loop-3-240mm",
+  "name": "Pure Loop 3 240mm",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW027EU",
+  "makerUrl": "https://www.bequiet.com/en-uk/products/pure-loop-3-240mm",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 68.5,
+    "d": 93.4,
+    "h": 44.9
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-pure-loop-3-280mm",
+  "name": "Pure Loop 3 280mm",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW028EU",
+  "makerUrl": "https://www.bequiet.com/en-uk/products/pure-loop-3-280mm",
+  "specs": {
+   "r": 280,
+   "rl": 317,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 68.5,
+    "d": 93.4,
+    "h": 44.9
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-be-quiet-pure-loop-3-lx-360mm",
   "name": "Pure Loop 3 LX 360mm",
   "brand": "be quiet!",
@@ -29041,6 +31257,33 @@
    }
   },
   "image": "/parts/icecat/cool-be-quiet-pure-loop-3-lx-360mm.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-pure-loop-3-lx-240mm",
+  "name": "Pure Loop 3 LX 240mm",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW030EU",
+  "makerUrl": "https://www.bequiet.com/en-row/products/pure-loop-3-lx-240mm",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 68.5,
+    "d": 93.4,
+    "h": 48.7
+   }
+  }
  },
  {
   "category": "cool",
@@ -29203,6 +31446,7 @@
     "LGA1851"
    ],
    "t": 27,
+   "ft": 26,
    "pump": {
     "sh": "round",
     "w": 70.6,
@@ -29210,6 +31454,142 @@
    }
   },
   "image": "/parts/maker/cool-nzxt-kraken-core-240-rgb.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-core-360-rgb",
+  "name": "Kraken Core 360 RGB",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR36C-B1",
+  "makerUrl": "https://nzxt.com/products/kraken-core-360-rgb",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "pump": {
+    "sh": "round",
+    "w": 70.6,
+    "h": 64.2
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-core-360",
+  "name": "Kraken Core 360",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KC236-BN",
+  "makerUrl": "https://nzxt.com/products/kraken-core-360",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 70.6,
+    "h": 66.7,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-core-420",
+  "name": "Kraken Core 420",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KC242-BN",
+  "makerUrl": "https://nzxt.com/products/kraken-core-420",
+  "specs": {
+   "r": 420,
+   "rl": 454,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "pump": {
+    "sh": "round",
+    "w": 70.6,
+    "h": 66.7,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-phanteks-glacier-one-360m25g2",
+  "name": "Glacier One 360M25G2",
+  "brand": "Phanteks",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "PH-GO360M25G2_DBK02",
+  "makerUrl": "https://phanteks.com/product/glacier-one-360m25g2-black/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 80.9,
+    "d": 85.5,
+    "h": 69.2
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-phanteks-glacier-one-360m25g2-white",
+  "name": "Glacier One 360M25G2 White",
+  "brand": "Phanteks",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "PH-GO360M25G2_DWT02",
+  "makerUrl": "https://phanteks.com/product/glacier-one-360m25g2-white/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 80.9,
+    "d": 85.5,
+    "h": 69.2
+   },
+   "fin": "white"
+  }
  },
  {
   "category": "cool",
@@ -29242,12 +31622,149 @@
     "sh": "round",
     "w": 93.5,
     "h": 65
-   },
-   "notes": [
-    "Also sold as Kraken Elite 240 RGB (same size and specs; colour, lighting or factory overclock differs)."
-   ]
+   }
   },
   "image": "/parts/maker/cool-nzxt-kraken-elite-240.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-elite-240-rgb",
+  "name": "Kraken Elite 240 RGB",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR24E-B2",
+  "makerUrl": "https://nzxt.com/products/kraken-240-elite-rgb",
+  "specs": {
+   "r": 240,
+   "rl": 281,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "round",
+    "in": 2.72,
+    "px": [
+     640,
+     640
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 93.5,
+    "h": 65
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-elite-240-rgb-white",
+  "name": "Kraken Elite 240 RGB White",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR24E-W2",
+  "makerUrl": "https://nzxt.com/products/kraken-240-elite-rgb",
+  "specs": {
+   "r": 240,
+   "rl": 281,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "round",
+    "in": 2.72,
+    "px": [
+     640,
+     640
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 93.5,
+    "h": 65
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-elite-280-rgb",
+  "name": "Kraken Elite 280 RGB",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR28E-B2",
+  "makerUrl": "https://nzxt.com/products/kraken-280-elite-rgb",
+  "specs": {
+   "r": 280,
+   "rl": 321,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "round",
+    "in": 2.72,
+    "px": [
+     640,
+     640
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 93.5,
+    "h": 65
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-elite-280-rgb-white",
+  "name": "Kraken Elite 280 RGB White",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR28E-W2",
+  "makerUrl": "https://nzxt.com/products/kraken-280-elite-rgb",
+  "specs": {
+   "r": 280,
+   "rl": 321,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "round",
+    "in": 2.72,
+    "px": [
+     640,
+     640
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 93.5,
+    "h": 65
+   }
+  }
  },
  {
   "category": "cool",
@@ -30520,9 +33037,10 @@
   "brand": "Corsair",
   "type": "AIO",
   "samplePriceCents": null,
-  "makerUrl": null,
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/",
   "specs": {
    "r": 360,
+   "rl": 396,
    "sk": [
     "AM4",
     "AM5",
@@ -30530,7 +33048,6 @@
     "LGA1851"
    ],
    "t": 27,
-   "rl": 396,
    "pump": {
     "sh": "square",
     "w": 78,
@@ -30540,6 +33057,323 @@
    }
   },
   "image": "/parts/maker/cool-corsair-icue-link-titan-360-rx-rgb.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-360-rx-rgb-white",
+  "name": "iCUE LINK TITAN 360 RX RGB White",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061021-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-240-rx-rgb",
+  "name": "iCUE LINK TITAN 240 RX RGB",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061016-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-240-rx-rgb-white",
+  "name": "iCUE LINK TITAN 240 RX RGB White",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061020-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-280-rx-rgb",
+  "name": "iCUE LINK TITAN 280 RX RGB",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061017-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/",
+  "specs": {
+   "r": 280,
+   "rl": 317,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-240-rx-lcd",
+  "name": "iCUE LINK TITAN 240 RX LCD",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061022-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-240-rx-lcd-white",
+  "name": "iCUE LINK TITAN 240 RX LCD White",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061025-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/",
+  "specs": {
+   "r": 240,
+   "rl": 276,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-360-rx-lcd",
+  "name": "iCUE LINK TITAN 360 RX LCD",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061023-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-360-rx-lcd-white",
+  "name": "iCUE LINK TITAN 360 RX LCD White",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061026-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061026-ww/icue-link-titan-360-rx-lcd-liquid-cpu-cooler-white-cw-9061026-ww",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-ii-360-rx-rgb",
+  "name": "iCUE LINK TITAN II 360 RX RGB",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061037-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/icue-link-titan-ii-360-rx-rgb-aio-everything-you-need-to-know/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-ii-360-rx-rgb-white",
+  "name": "iCUE LINK TITAN II 360 RX RGB White",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061038-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/icue-link-titan-ii-360-rx-rgb-aio-everything-you-need-to-know/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   }
+  }
  },
  {
   "category": "cool",
@@ -30571,6 +33405,616 @@
  },
  {
   "category": "cool",
+  "slug": "cool-deepcool-lp360",
+  "name": "LP360",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LP360-BKMSNC-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP360-360mm-Matrix-Display-Liquid-Cooler-1851-1700-AM5/2024/19490.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 63
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lp360-white",
+  "name": "LP360 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LP360-WHMSMC-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP360-360mm-Matrix-Display-Liquid-Cooler-1851-1700-AM5/2024/19490.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 63
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lq360",
+  "name": "LQ360",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LQ360-BKLSMW-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LQ360-360mm-Dashboard-Display-Liquid-Cooler-1851-1700-AM5/2024/19631.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 76,
+    "h": 64
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lq360-white",
+  "name": "LQ360 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LQ360-WHDSMC-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LQ360-360mm-Dashboard-Display-Liquid-Cooler-1851-1700-AM5/2024/19631.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 76,
+    "h": 64
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lt360-argb",
+  "name": "LT360 ARGB",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LT360-BKAMNC-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LT360-ARGB-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/18684.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 68
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lt360-argb-white",
+  "name": "LT360 ARGB White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LT360-WHAMNC-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LT360-ARGB-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/18684.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 68
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-mystique-360",
+  "name": "MYSTIQUE 360",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LX750-BKDSNMP-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/MYSTIQUE-360-5th-Gen-Liquid-Cooler-with-LCD-1851-1700-AM5/2024/18059.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2.83,
+    "px": [
+     480,
+     640
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 77,
+    "d": 77,
+    "h": 66
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-mystique-360-white",
+  "name": "MYSTIQUE 360 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LX360-WHDSNMP-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/MYSTIQUE-360-5th-Gen-Liquid-Cooler-with-LCD-1851-1700-AM5/2024/18059.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2.83,
+    "px": [
+     480,
+     640
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 77,
+    "d": 77,
+    "h": 66
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lm360",
+  "name": "LM360",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LM360-BKDMMC-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LM360-6th-Gen-ARGB-Liquid-Cooler-with-mini-LCD-Screen/2025/21346.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2.4,
+    "px": [
+     320,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 77,
+    "h": 63
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lm360-white",
+  "name": "LM360 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LM360-WHDMMC-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LM360-6th-Gen-ARGB-Liquid-Cooler-with-mini-LCD-Screen/2025/21346.shtml",
+  "specs": {
+   "r": 360,
+   "rl": 402,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2.4,
+    "px": [
+     320,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 77,
+    "h": 63
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lp240",
+  "name": "LP240",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LP240-BKMSNC-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP240-240mm-Matrix-Display-Liquid-Cooler-1851-1700-AM5/2024/19489.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 63
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lp240-white",
+  "name": "LP240 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LP240-WHMSMC-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP240-240mm-Matrix-Display-Liquid-Cooler-1851-1700-AM5/2024/19489.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 63
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lq240",
+  "name": "LQ240",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LQ240-BKLSMW-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LQ240-240mm-Dashboard-Display-Liquid-Cooler-1851-1700-AM5/2024/19630.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 76,
+    "h": 64
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lq240-white",
+  "name": "LQ240 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LQ240-WHDSMC-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LQ240-240mm-Dashboard-Display-Liquid-Cooler-1851-1700-AM5/2024/19630.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 76,
+    "h": 64
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lt240-argb",
+  "name": "LT240 ARGB",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LT240-BKAMNC-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LT240-ARGB-240mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/18682.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 68
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lt240-argb-white",
+  "name": "LT240 ARGB White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LT240-WHAMNC-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LT240-ARGB-240mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/18682.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 68
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-mystique-240",
+  "name": "MYSTIQUE 240",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LX550-BKDSNC-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/MYSTIQUE-240-5th-Gen-Liquid-Cooler-with-LCD-1851-1700-AM5/2024/18058.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2.83,
+    "px": [
+     480,
+     640
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 77,
+    "d": 77,
+    "h": 66
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-mystique-240-white",
+  "name": "MYSTIQUE 240 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LX240-WHDSNMP-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/MYSTIQUE-240-5th-Gen-Liquid-Cooler-with-LCD-1851-1700-AM5/2024/18058.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2.83,
+    "px": [
+     480,
+     640
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 77,
+    "d": 77,
+    "h": 66
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lm240",
+  "name": "LM240",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LM240-BKDMMC-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LM240-6th-Gen-ARGB-Liquid-Cooler-with-mini-LCD-Screen/2025/21342.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2.4,
+    "px": [
+     320,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 77,
+    "h": 63
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lm240-white",
+  "name": "LM240 White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LM240-WHDMMC-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LM240-6th-Gen-ARGB-Liquid-Cooler-with-mini-LCD-Screen/2025/21342.shtml",
+  "specs": {
+   "r": 240,
+   "rl": 282,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2.4,
+    "px": [
+     320,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 77,
+    "h": 63
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-msi-mag-coreliquid-a13-360",
   "name": "MAG CoreLiquid A13 360",
   "brand": "MSI",
@@ -30596,6 +34040,88 @@
    }
   },
   "image": "/parts/icecat/cool-msi-mag-coreliquid-a13-360.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-msi-mag-coreliquid-a13-360-white",
+  "name": "MAG CoreLiquid A13 360 White",
+  "brand": "MSI",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CLA13360WT",
+  "makerUrl": "https://us-store.msi.com/PC-Components/MAG%20CORELIQUID-A13-360-WHITE",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 70.9,
+    "d": 69.3,
+    "h": 57
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-msi-mag-coreliquid-a13-240",
+  "name": "MAG CoreLiquid A13 240",
+  "brand": "MSI",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-240/Specification",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 70.9,
+    "d": 69.3,
+    "h": 57
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-msi-mag-coreliquid-a13-240-white",
+  "name": "MAG CoreLiquid A13 240 White",
+  "brand": "MSI",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CLA13240WT",
+  "makerUrl": "https://us-store.msi.com/Liquid-Cooler/MAG-CORELIQUID-A13-240-WHITE",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 70.9,
+    "d": 69.3,
+    "h": 57
+   }
+  }
  },
  {
   "category": "cool",
@@ -31952,6 +35478,369 @@
    }
   },
   "image": "/parts/maker/cool-lian-li-hydroshift-ii-oled-curved-360tl-white.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-prime-lc-360-argb",
+  "name": "Prime LC 360 ARGB",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/prime/prime-lc-360-argb/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 60.6,
+    "d": 65.1,
+    "h": 68.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-prime-lc-360-argb-white",
+  "name": "Prime LC 360 ARGB White",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/prime/prime-lc-360-argb-white-edition/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 60.6,
+    "d": 65.1,
+    "h": 68.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-prime-lc-240-argb",
+  "name": "Prime LC 240 ARGB",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/prime/prime-lc-240-argb/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 60.6,
+    "d": 65.1,
+    "h": 68.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-tuf-gaming-lc-iii-360-argb",
+  "name": "TUF Gaming LC III 360 ARGB",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/tuf-gaming/tuf-gaming-lc-iii-360-argb/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26.6,
+   "pump": {
+    "sh": "square",
+    "w": 77,
+    "d": 80.9,
+    "h": 67.1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-tuf-gaming-lc-iii-360-argb-white",
+  "name": "TUF Gaming LC III 360 ARGB White",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/tuf-gaming/tuf-gaming-lc-iii-360-argb-white-edition/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "ft": 26.6,
+   "pump": {
+    "sh": "square",
+    "w": 77,
+    "d": 80.9,
+    "h": 67.1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-tuf-gaming-lc-iii-240-argb",
+  "name": "TUF Gaming LC III 240 ARGB",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/tuf-gaming/tuf-gaming-lc-iii-240-argb/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26.6,
+   "pump": {
+    "sh": "square",
+    "w": 77,
+    "d": 80.9,
+    "h": 67.1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-tuf-gaming-lc-iii-240-argb-white",
+  "name": "TUF Gaming LC III 240 ARGB White",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/tuf-gaming/tuf-gaming-lc-iii-240-argb-white-edition/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "ft": 26.6,
+   "pump": {
+    "sh": "square",
+    "w": 77,
+    "d": 80.9,
+    "h": 67.1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-rog-strix-lc-iii-360-argb",
+  "name": "ROG Strix LC III 360 ARGB",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/cooling/cpu-liquid-coolers/rog-strix-lc/rog-strix-lc-iii-360-argb/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "d": 72,
+    "h": 61
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-rog-strix-lc-iii-360-argb-white",
+  "name": "ROG Strix LC III 360 ARGB White",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/cooling/cpu-liquid-coolers/rog-strix-lc/rog-strix-lc-iii-360-argb-white-edition/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "d": 72,
+    "h": 61
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-rog-strix-lc-iii-240-argb",
+  "name": "ROG Strix LC III 240 ARGB",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/cooling/cpu-liquid-coolers/rog-strix-lc/rog-strix-lc-iii-240-argb/",
+  "specs": {
+   "r": 240,
+   "rl": 272,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "d": 72,
+    "h": 61
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-rog-strix-lc-iii-240-argb-white",
+  "name": "ROG Strix LC III 240 ARGB White",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/cooling/cpu-liquid-coolers/rog-strix-lc/rog-strix-lc-iii-240-argb-white-edition/",
+  "specs": {
+   "r": 240,
+   "rl": 272,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "d": 72,
+    "h": 61
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-rog-strix-lc-iii-360-argb-lcd",
+  "name": "ROG Strix LC III 360 ARGB LCD",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/cooling/cpu-liquid-coolers/rog-strix-lc/rog-strix-lc-iii-360-argb-lcd/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "d": 72,
+    "h": 63
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-rog-strix-lc-iii-360-argb-lcd-white",
+  "name": "ROG Strix LC III 360 ARGB LCD White",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/cooling/cpu-liquid-coolers/rog-strix-lc/rog-strix-lc-iii-360-argb-lcd-white-edition/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 72,
+    "d": 72,
+    "h": 63
+   }
+  }
  },
  {
   "category": "ram",
@@ -38080,6 +41969,27 @@
  },
  {
   "category": "fan",
+  "slug": "fan-phanteks-t30-140",
+  "name": "T30-140",
+  "brand": "Phanteks",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "PH-F140T30_BG",
+  "makerUrl": "https://phanteks.com/product/t30-140/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 30,
+   "rpm": 2500,
+   "cfm": 139.6,
+   "conn": "4-pin PWM",
+   "col": [
+    "Grey"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-phanteks-d30-120",
   "name": "D30-120 D-RGB Black",
   "brand": "Phanteks",
@@ -38166,6 +42076,204 @@
    ]
   },
   "image": "/parts/maker/fan-corsair-rs120-argb-3-pack-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-rx120-rgb-3-pack",
+  "name": "iCUE LINK RX120 RGB Black (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051018-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9051018-ww/icue-link-rx120-rgb-120mm-pwm-fan-triple-starter-kit-co-9051018-ww",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 73.5,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (included)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-rx120-rgb-3-pack-white",
+  "name": "iCUE LINK RX120 RGB White (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051022-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9051018-ww/icue-link-rx120-rgb-120mm-pwm-fan-triple-starter-kit-co-9051018-ww",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 73.5,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (included)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-rx140-rgb-2-pack",
+  "name": "iCUE LINK RX140 RGB Black (2 pack)",
+  "brand": "Corsair",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051020-WW",
+  "makerUrl": "https://www.corsair.com/ca/en/p/case-fans/co-9051020-ww/icue-link-rx140-rgb-140mm-pwm-fan-twin-starter-kit-co-9051020-ww",
+  "specs": {
+   "size": 140,
+   "n": 2,
+   "t": 25,
+   "rpm": 1700,
+   "cfm": 94.7,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (included)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-rx120-ii-rgb",
+  "name": "iCUE LINK RX120 II RGB Black",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051057-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/fans/corsair-icue-link-rx-ii-rgb-fans-everything-you-need-to-know/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 64.7,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-rx120-ii-rgb-white",
+  "name": "iCUE LINK RX120 II RGB White",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051058-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/fans/corsair-icue-link-rx-ii-rgb-fans-everything-you-need-to-know/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 64.7,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (sold separately)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-lx120-rgb-3-pack",
+  "name": "iCUE LINK LX120 RGB Black (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051026-WW",
+  "makerUrl": "https://www.corsair.com/eu/en/p/case-fans/co-9051026-ww/icue-link-lx120-rgb-120mm-pwm-fans-starter-kit-co-9051026-ww",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 69.9,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (included)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-lx120-rgb-3-pack-white",
+  "name": "iCUE LINK LX120 RGB White (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051030-WW",
+  "makerUrl": "https://www.corsair.com/eu/en/p/case-fans/co-9051026-ww/icue-link-lx120-rgb-120mm-pwm-fans-starter-kit-co-9051026-ww",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 69.9,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (included)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-qx120-rgb-3-pack",
+  "name": "iCUE LINK QX120 RGB Black (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051002-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9051002-ww/icue-link-qx120-rgb-120mm-pwm-pc-fans-starter-kit-with-icue-link-system-hub-co-9051002-ww",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 63.1,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (included)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-icue-link-qx120-rgb-3-pack-white",
+  "name": "iCUE LINK QX120 RGB White (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9051006-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/case-fans/co-9051002-ww/icue-link-qx120-rgb-120mm-pwm-pc-fans-starter-kit-with-icue-link-system-hub-co-9051002-ww",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 63.1,
+   "led": "ARGB",
+   "conn": "iCUE LINK hub (included)",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -38511,6 +42619,326 @@
  },
  {
   "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-120mm-pwm-high-speed",
+  "name": "Light Wings LX 120mm PWM high-speed Black",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL123",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-120mm-pwm-high-speed",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 61.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-lx-140mm-pwm-high-speed",
+  "name": "Light Wings LX 140mm PWM high-speed Black",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL129",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-lx-140mm-pwm-high-speed",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 75.3,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-pro-io-360mm",
+  "name": "Light Wings Pro IO 360mm Black",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL146",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-pro-io-360mm",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "t": 28,
+   "rpm": 2500,
+   "cfm": 62.03,
+   "led": "ARGB",
+   "conn": "be quiet! IO cable and IO controller",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-pro-io-360mm-white",
+  "name": "Light Wings Pro IO 360mm White",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL147",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-pro-io-360mm",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "t": 28,
+   "rpm": 2500,
+   "cfm": 62.03,
+   "led": "ARGB",
+   "conn": "be quiet! IO cable and IO controller",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-pro-io-420mm",
+  "name": "Light Wings Pro IO 420mm Black",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL150",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-pro-io-420mm",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "uni": 3,
+   "t": 28,
+   "rpm": 2000,
+   "cfm": 82.91,
+   "led": "ARGB",
+   "conn": "be quiet! IO cable and IO controller",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-pro-io-420mm-white",
+  "name": "Light Wings Pro IO 420mm White",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL151",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-pro-io-420mm",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "uni": 3,
+   "t": 28,
+   "rpm": 2000,
+   "cfm": 82.91,
+   "led": "ARGB",
+   "conn": "be quiet! IO cable and IO controller",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-pro-io-360mm-reverse",
+  "name": "Light Wings Pro IO 360mm Reverse Black",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL148",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-pro-io-360mm-reverse",
+  "specs": {
+   "rev": 1,
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "t": 28,
+   "rpm": 2000,
+   "cfm": 44.69,
+   "led": "ARGB",
+   "conn": "be quiet! IO cable and IO controller",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-pro-io-360mm-reverse-white",
+  "name": "Light Wings Pro IO 360mm Reverse White",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL149",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-pro-io-360mm-reverse",
+  "specs": {
+   "rev": 1,
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "t": 28,
+   "rpm": 2000,
+   "cfm": 44.69,
+   "led": "ARGB",
+   "conn": "be quiet! IO cable and IO controller",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-pro-io-420mm-reverse",
+  "name": "Light Wings Pro IO 420mm Reverse Black",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL152",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-pro-io-420mm-reverse",
+  "specs": {
+   "rev": 1,
+   "size": 140,
+   "n": 3,
+   "uni": 3,
+   "t": 28,
+   "rpm": 1700,
+   "cfm": 67.74,
+   "led": "ARGB",
+   "conn": "be quiet! IO cable and IO controller",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-pro-io-420mm-reverse-white",
+  "name": "Light Wings Pro IO 420mm Reverse White",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL153",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-pro-io-420mm-reverse",
+  "specs": {
+   "rev": 1,
+   "size": 140,
+   "n": 3,
+   "uni": 3,
+   "t": 28,
+   "rpm": 1700,
+   "cfm": 67.74,
+   "led": "ARGB",
+   "conn": "be quiet! IO cable and IO controller",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-pro-io-120mm",
+  "name": "Light Wings Pro IO 120mm Expansion Black",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL142",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-pro-io-120mm-expansion",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2500,
+   "cfm": 62.03,
+   "led": "ARGB",
+   "conn": "be quiet! IO cable (needs a 360 or 420 set's controller)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-pro-io-120mm-white",
+  "name": "Light Wings Pro IO 120mm Expansion White",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL143",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-pro-io-120mm-expansion",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2500,
+   "cfm": 62.03,
+   "led": "ARGB",
+   "conn": "be quiet! IO cable (needs a 360 or 420 set's controller)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-pro-io-140mm",
+  "name": "Light Wings Pro IO 140mm Expansion Black",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL144",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-pro-io-140mm-expansion",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 28,
+   "rpm": 2000,
+   "cfm": 82.91,
+   "led": "ARGB",
+   "conn": "be quiet! IO cable (needs a 360 or 420 set's controller)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-pro-io-140mm-white",
+  "name": "Light Wings Pro IO 140mm Expansion White",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL145",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-wings-pro-io-140mm-expansion",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 28,
+   "rpm": 2000,
+   "cfm": 82.91,
+   "led": "ARGB",
+   "conn": "be quiet! IO cable (needs a 360 or 420 set's controller)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-noctua-nf-a14-pwm",
   "name": "NF-A14 PWM",
   "brand": "Noctua",
@@ -38590,6 +43018,90 @@
    ]
   },
   "image": "/parts/maker/fan-be-quiet-silent-wings-pro-4-120mm-pwm-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-silent-wings-4-120mm-pwm-high-speed",
+  "name": "Silent Wings 4 120mm PWM high-speed Black",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL094",
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-wings-4-120mm-pwm-hs",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2500,
+   "cfm": 76.7,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-silent-wings-4-120mm-pwm-high-speed-white",
+  "name": "Silent Wings 4 120mm PWM high-speed White",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL115",
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-wings-4-120mm-pwm-hs",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2500,
+   "cfm": 76.7,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-silent-wings-pro-4-140mm-pwm",
+  "name": "Silent Wings Pro 4 140mm PWM Black",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL099",
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-wings-pro-4-140mm-pwm",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 97.4,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-silent-wings-pro-4-140mm-pwm-white",
+  "name": "Silent Wings Pro 4 140mm PWM White",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL119",
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-wings-pro-4-140mm-pwm",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 97.4,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -38695,6 +43207,69 @@
    ]
   },
   "image": "/parts/icecat/fan-arctic-p12-max-5-pack.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p14-max",
+  "name": "P14 Max Black",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00287A",
+  "makerUrl": "https://www.arctic.de/us/P14-Max-Black/ACFAN00287A",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 27,
+   "rpm": 2800,
+   "cfm": 95,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p12-pwm-pst",
+  "name": "P12 PWM PST Black",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00120A",
+  "makerUrl": "https://www.arctic.de/us/P12-PWM-PST/ACFAN00120A",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 56.3,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p12-slim-pwm-pst",
+  "name": "P12 Slim PWM PST Black",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00187A",
+  "makerUrl": "https://www.arctic.de/us/P12-Slim-PWM-PST/ACFAN00187A",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 15,
+   "rpm": 2100,
+   "cfm": 34.51,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -39631,6 +44206,50 @@
  },
  {
   "category": "fan",
+  "slug": "fan-lian-li-uni-fan-cl-wireless-120-3-pack",
+  "name": "UNI FAN CL Wireless 120 Black (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12CL1W3B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-cl-wireless/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2600,
+   "cfm": 72,
+   "led": "ARGB",
+   "conn": "Wireless controller (included)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-cl-wireless-120-3-pack-white",
+  "name": "UNI FAN CL Wireless 120 White (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12CL1W3W",
+  "makerUrl": "https://lian-li.com/product/uni-fan-cl-wireless/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2600,
+   "cfm": 72,
+   "led": "ARGB",
+   "conn": "Wireless controller (included)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-tl-120",
   "name": "UNI FAN TL 120 Black",
   "brand": "Lian Li",
@@ -39850,6 +44469,254 @@
    ]
   },
   "image": "/parts/maker/fan-thermalright-tl-c12-pro-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-h12-x28",
+  "name": "TL-H12-X28 Black",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-h12-x28/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2150,
+   "cfm": 80.45,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-h12-x28-white",
+  "name": "TL-H12-X28 White",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-h12w-x28/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2150,
+   "cfm": 80.45,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-h12-x28-r9",
+  "name": "TL-H12-X28-R9 Black",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-h12-x28-r9/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2400,
+   "cfm": 98.2,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-h12-x28-r9-white",
+  "name": "TL-H12-X28-R9 White",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-h12w-x28-r9/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2400,
+   "cfm": 98.2,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-k12-x28-r9",
+  "name": "TL-K12-X28-R9 Black",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-k12-x28-r9/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2400,
+   "cfm": 96.3,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-k12-x28-r9-white",
+  "name": "TL-K12-X28-R9 White",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-k12w-x28-r9/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2400,
+   "cfm": 96.3,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-c12c-x28",
+  "name": "TL-C12C-X28 Black",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-c12c-x28/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 1550,
+   "cfm": 73.3,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-c12c-x28-white",
+  "name": "TL-C12C-X28 White",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-c12cw-x28/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 1550,
+   "cfm": 73.3,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-m12q-x3",
+  "name": "TL-M12Q X3 Black (3 pack)",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-m12q-x3/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 68.9,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-m12q-x3-white",
+  "name": "TL-M12Q X3 White (3 pack)",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-m12qw-x3/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 68.9,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-m12qr-x3",
+  "name": "TL-M12QR X3 Reverse Black (3 pack)",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-m12qr-x3/",
+  "specs": {
+   "rev": 1,
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 47.6,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-m12qr-x3-white",
+  "name": "TL-M12QR X3 Reverse White (3 pack)",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-m12qrw-x3/",
+  "specs": {
+   "rev": 1,
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 47.6,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -40259,6 +45126,880 @@
    ]
   },
   "image": "/parts/maker/fan-formula-v-line-air-fusion-3-reverse-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f120p",
+  "name": "F120P Black",
+  "brand": "NZXT",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-P12SF-B2",
+  "makerUrl": "https://nzxt.com/products/f120p",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 73.47,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f120p-white",
+  "name": "F120P White",
+  "brand": "NZXT",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-P12SF-W2",
+  "makerUrl": "https://nzxt.com/products/f120p",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 73.47,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f140p",
+  "name": "F140P Black",
+  "brand": "NZXT",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-P14SF-B2",
+  "makerUrl": "https://nzxt.com/products/f140p",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1700,
+   "cfm": 93.2,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f140p-white",
+  "name": "F140P White",
+  "brand": "NZXT",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-P14SF-W2",
+  "makerUrl": "https://nzxt.com/products/f140p",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1700,
+   "cfm": 93.2,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f120q",
+  "name": "F120Q Black",
+  "brand": "NZXT",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-Q12SF-B2",
+  "makerUrl": "https://nzxt.com/products/f120q",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1700,
+   "cfm": 74.26,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f120q-white",
+  "name": "F120Q White",
+  "brand": "NZXT",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-Q12SF-W2",
+  "makerUrl": "https://nzxt.com/products/f120q",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1700,
+   "cfm": 74.26,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f140q",
+  "name": "F140Q Black",
+  "brand": "NZXT",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-Q14SF-B2",
+  "makerUrl": "https://nzxt.com/products/f140q",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 102.9,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f140q-white",
+  "name": "F140Q White",
+  "brand": "NZXT",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-Q14SF-W2",
+  "makerUrl": "https://nzxt.com/products/f140q",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 102.9,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f120-rgb",
+  "name": "F120 RGB Black",
+  "brand": "NZXT",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-R212S-BF",
+  "makerUrl": "https://nzxt.com/products/f120-rgb",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 70.67,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 4-pin NZXT RGB or 5V ARGB",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f120-rgb-white",
+  "name": "F120 RGB White",
+  "brand": "NZXT",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-R212S-WF",
+  "makerUrl": "https://nzxt.com/products/f120-rgb",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 70.67,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 4-pin NZXT RGB or 5V ARGB",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f240-rgb-core",
+  "name": "F240 RGB Core Black",
+  "brand": "NZXT",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-U24HF-B1",
+  "makerUrl": "https://nzxt.com/products/f240-rgb-core",
+  "specs": {
+   "size": 120,
+   "n": 2,
+   "uni": 2,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 75.12,
+   "led": "ARGB",
+   "conn": "NZXT controller (sold separately) or splitter cable",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f240-rgb-core-white",
+  "name": "F240 RGB Core White",
+  "brand": "NZXT",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-U24HF-W1",
+  "makerUrl": "https://nzxt.com/products/f240-rgb-core",
+  "specs": {
+   "size": 120,
+   "n": 2,
+   "uni": 2,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 75.12,
+   "led": "ARGB",
+   "conn": "NZXT controller (sold separately) or splitter cable",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f360-rgb-core",
+  "name": "F360 RGB Core Black",
+  "brand": "NZXT",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-U36HF-B1",
+  "makerUrl": "https://nzxt.com/products/f360-rgb-core",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 75.12,
+   "led": "ARGB",
+   "conn": "NZXT controller (sold separately) or splitter cable",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f360-rgb-core-white",
+  "name": "F360 RGB Core White",
+  "brand": "NZXT",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-U36HF-W1",
+  "makerUrl": "https://nzxt.com/products/f360-rgb-core",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 75.12,
+   "led": "ARGB",
+   "conn": "NZXT controller (sold separately) or splitter cable",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f280-rgb-core",
+  "name": "F280 RGB Core Black",
+  "brand": "NZXT",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-U28HF-B1",
+  "makerUrl": "https://nzxt.com/products/f280-rgb-core",
+  "specs": {
+   "size": 140,
+   "n": 2,
+   "uni": 2,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 98.61,
+   "led": "ARGB",
+   "conn": "NZXT controller (sold separately) or splitter cable",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f280-rgb-core-white",
+  "name": "F280 RGB Core White",
+  "brand": "NZXT",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-U28HF-W1",
+  "makerUrl": "https://nzxt.com/products/f280-rgb-core",
+  "specs": {
+   "size": 140,
+   "n": 2,
+   "uni": 2,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 98.61,
+   "led": "ARGB",
+   "conn": "NZXT controller (sold separately) or splitter cable",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f420-rgb-core",
+  "name": "F420 RGB Core Black",
+  "brand": "NZXT",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-U42HF-B1",
+  "makerUrl": "https://nzxt.com/products/f420-rgb-core",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "uni": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 98.61,
+   "led": "ARGB",
+   "conn": "NZXT controller (sold separately) or splitter cable",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-nzxt-f420-rgb-core-white",
+  "name": "F420 RGB Core White",
+  "brand": "NZXT",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "RF-U42HF-W1",
+  "makerUrl": "https://nzxt.com/products/f420-rgb-core",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "uni": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 98.61,
+   "led": "ARGB",
+   "conn": "NZXT controller (sold separately) or splitter cable",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-deepcool-fc120-3-in-1",
+  "name": "FC120 Black (3 pack)",
+  "brand": "DeepCool",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "R-FC120-BKAMN3-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/fans/FC120-3-IN-1-Daisy-Chain-Performance-ARGB-Fan/2021/13582.shtml",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 61.91,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-deepcool-fc120-3-in-1-white",
+  "name": "FC120 White (3 pack)",
+  "brand": "DeepCool",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "R-FC120-WHAMN3-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/fans/FC120-3-IN-1-Daisy-Chain-Performance-ARGB-Fan/2021/13582.shtml",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 61.91,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-deepcool-fk120-3-in-1",
+  "mpn": "R-FK120-BKNPF3-G-1",
+  "name": "FK120 (3 pack)",
+  "brand": "DeepCool",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/fans/FK120-3in1-Performance-Fan/2022/15426.shtml",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1850,
+   "cfm": 68.99,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-deepcool-fd12-3-in-1",
+  "name": "FD12 Black (3 pack)",
+  "brand": "DeepCool",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "R-FD12-BKNPN3-G",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/fans/FD12-120mm-Fans-3in1/2024/19212.shtml",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2050,
+   "cfm": 64.2,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-deepcool-fd12-3-in-1-white",
+  "name": "FD12 White (3 pack)",
+  "brand": "DeepCool",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "R-FD12-WHNPN3-G",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/fans/FD12-120mm-Fans-3in1/2024/19212.shtml",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2050,
+   "cfm": 64.2,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-deepcool-fd12-argb-3-in-1",
+  "name": "FD12 ARGB Black (3 pack)",
+  "brand": "DeepCool",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "R-FD12-BKAPN3-G",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/fans/FD12-ARGB-120mm-Fans-3in1/2024/19216.shtml",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2050,
+   "cfm": 63.6,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-deepcool-fd12-argb-3-in-1-white",
+  "name": "FD12 ARGB White (3 pack)",
+  "brand": "DeepCool",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "R-FD12-WHAPN3-G",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/fans/FD12-ARGB-120mm-Fans-3in1/2024/19216.shtml",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2050,
+   "cfm": 63.6,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-deepcool-fd14-argb",
+  "name": "FD14 ARGB Black",
+  "brand": "DeepCool",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "R-FD14-BKAPN1-G",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/fans/FD14-ARGB-140mm-Fan/2024/19222.shtml",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1650,
+   "cfm": 82.53,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-deepcool-fd14-argb-white",
+  "name": "FD14 ARGB White",
+  "brand": "DeepCool",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "R-FD14-WHAPN1-G",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/fans/FD14-ARGB-140mm-Fan/2024/19222.shtml",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1650,
+   "cfm": 82.53,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-deepcool-fl12-se-3-in-1",
+  "name": "FL12 SE Black (3 pack)",
+  "brand": "DeepCool",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "R-FL12SE-BKAPN3-G",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/fans/FL12-SE-3IN1-120mm-Performance-ARGB-Fans/2025/21403.shtml",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1900,
+   "cfm": 50.74,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-deepcool-fl12-se-3-in-1-white",
+  "name": "FL12 SE White (3 pack)",
+  "brand": "DeepCool",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "R-FL12SE-WHAPN3-G",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/fans/FL12-SE-3IN1-120mm-Performance-ARGB-Fans/2025/21403.shtml",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 1900,
+   "cfm": 50.74,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-phanteks-m25-120-gen2",
+  "name": "M25-120 Gen2",
+  "brand": "Phanteks",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "PH-F120M25_G2_BBK01",
+  "makerUrl": "https://phanteks.com/product/m25g2-120-black/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 72.72,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-phanteks-m25-140-gen2",
+  "name": "M25-140 Gen2",
+  "brand": "Phanteks",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "PH-F140M25_G2_BBK01",
+  "makerUrl": "https://phanteks.com/product/m25g2-140-black/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 101.78,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-phanteks-m25-120-gen2-d-rgb",
+  "name": "M25-120 Gen2 D-RGB Black",
+  "brand": "Phanteks",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "PH-F120M25_G2_DBK01",
+  "makerUrl": "https://phanteks.com/product/m25g2-120-black-d-rgb/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 72.72,
+   "led": "ARGB",
+   "conn": "Phanteks Linq6",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-phanteks-m25-120-gen2-d-rgb-white",
+  "name": "M25-120 Gen2 D-RGB White",
+  "brand": "Phanteks",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "PH-F120M25_G2_DWT01",
+  "makerUrl": "https://phanteks.com/product/m25g2-120-black-d-rgb/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 72.72,
+   "led": "ARGB",
+   "conn": "Phanteks Linq6",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-phanteks-m25-140-gen2-d-rgb",
+  "name": "M25-140 Gen2 D-RGB Black",
+  "brand": "Phanteks",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "PH-F140M25_G2_DBK01",
+  "makerUrl": "https://phanteks.com/product/m25g2-140-black-d-rgb/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 101.78,
+   "led": "ARGB",
+   "conn": "Phanteks Linq6",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-phanteks-m25-140-gen2-d-rgb-white",
+  "name": "M25-140 Gen2 D-RGB White",
+  "brand": "Phanteks",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "PH-F140M25_G2_DWT01",
+  "makerUrl": "https://phanteks.com/product/m25g2-140-black-d-rgb/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1800,
+   "cfm": 101.78,
+   "led": "ARGB",
+   "conn": "Phanteks Linq6",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-cooler-master-sickleflow-edge-120-argb",
+  "name": "SickleFlow Edge 120 ARGB Black",
+  "brand": "Cooler Master",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "MFX-B2DN-25NP2-R2",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/sickleflow-edge-120-argb.html",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2500,
+   "cfm": 70.7,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-cooler-master-sickleflow-edge-120-argb-white",
+  "name": "SickleFlow Edge 120 ARGB White",
+  "brand": "Cooler Master",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "MFX-B2DW-25NP2-R2",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/sickleflow-edge-120-argb.html",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2500,
+   "cfm": 70.7,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-cooler-master-mobius-120p-argb",
+  "name": "Mobius 120P ARGB Black",
+  "brand": "Cooler Master",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "MFZ-M2DN-24NP2-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/mobius-120p-argb.html",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 75.2,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-cooler-master-mobius-120p-argb-white",
+  "name": "Mobius 120P ARGB White",
+  "brand": "Cooler Master",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.coolermaster.com/en-global/products/mobius-120p-argb.html",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 75.2,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-swafan-ex12-argb-3-pack",
+  "name": "SWAFAN EX12 ARGB Sync (3 pack)",
+  "brand": "Thermaltake",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F167-PL12SW-A",
+  "makerUrl": "https://thermaltakeusa.com/swafan-ex12-argb-sync-pc-cooling-fan-tt-premium-edition-3-fan-pack.html",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 57.11,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "Black"
+   ]
+  }
  },
  {
   "category": "os",

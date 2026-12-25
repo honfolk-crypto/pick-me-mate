@@ -10,10 +10,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-import { RAD, arcPts, hueStrip, plate, type P } from './fanKit';
+import { RAD, arcPts, block, dome, hueStrip, plate, shapeOf, withHole, type P } from './fanKit';
 import type { FanLookId } from './fanLookList';
 import type { CoolerFinish, CoolerLookId } from './coolerLookList';
-import { arctic, beQuiet, both, deepcool, printTexture, thermalrightBlocks, word, type Draw } from './fanMarks';
+import { arctic, beQuiet, both, coolerMaster, deepcool, printTexture, thermalrightBlocks, word, type Draw } from './fanMarks';
 import { merge } from './fanModel';
 import type { Registry } from './fanStyles';
 
@@ -45,6 +45,8 @@ interface Pipes {
   n: number;
   /** Two towers: distance between pipes where they pass through the fins. */
   sp?: number;
+  /** Two towers: every other pipe stands this far to the other side of the tower's middle. */
+  zig?: number;
   /** One tower: where each pipe comes up on one side, [x, z]. The other side mirrors it. */
   pins?: P[];
   /** Ends above the top fin: how high, and their shape. */
@@ -68,6 +70,8 @@ interface TowerSpec {
   /** The heatsink sits this far to one side of the base (up in the case, away from the graphics card). */
   lean?: number;
   cover?: (c: Ctx) => void;
+  /** The part of the cover round the front fan: its size, how much its corners are cut (across, up), and the opening's radius. */
+  shroud?: { w: number; h: number; top: P; bottom: P; open: number };
   fans: FanSpec[];
   /** The metal is always this colour; the finish only colours the cover and fans. */
   metal?: CoolerFinish;
@@ -233,6 +237,7 @@ interface Ctx {
   finish: CoolerFinish;
   white: boolean;
   lean: number;
+  ram: CoolerRoom['ram'];
   /** Something drawn flat on top at height y: x right, y towards the front, in mm from the middle of the cover. */
   art: (key: string, w: number, d: number, y: number, z: number, draw: Draw, lit?: boolean) => void;
 }
@@ -343,41 +348,59 @@ const slab = (key: string, o: { over?: number; corner?: number; bevel?: number; 
     c.art(`${key} ${c.white} ${Math.round(d)}`, x * 2 - 2, d - 2, c.h + 0.06, mid(t), o.draw(c.white, d));
   });
 
-/** DeepCool's glossy black top with a fine grid of dots, in a silver rim. */
+/** DeepCool's glossy top with a fine grid of dots, in a silver rim. */
 const deepcoolTop = eachTop((c, t, i) => {
   const x = c.w / 2 + 0.6;
   const [z0, z1] = [t.z[0] - 0.4, t.z[1] + 0.4];
   c.k.put(`cover${i}`, 'rim', level(soft(x, z0, z1, 4), c.top + 0.5, c.h - 0.9, 0.3));
   c.k.put(`cover${i}`, 'cover', level(soft(x - 1.1, z0 + 1.1, z1 - 1.1, 3.4), c.h - 1.2, c.h, 0.4));
   const d = z1 - z0 - 5;
-  c.art(`deepcool ${Math.round(d)}`, x * 2 - 5, d, c.h + 0.06, mid(t), (g) => {
-    g.fillStyle = '#34373d';
+  c.art(`deepcool ${Math.round(d)} ${c.white}`, x * 2 - 5, d, c.h + 0.06, mid(t), (g) => {
+    g.fillStyle = c.white ? '#c9ccd1' : '#34373d';
     for (let a = -x + 5; a < x - 4; a += 1.5) for (let b = -d / 2 + 1; b < d / 2 - 0.5; b += 1.5) g.fillRect(a, b, 0.62, 0.62);
-    g.fillStyle = '#17181b';
+    g.fillStyle = c.white ? '#eef0f2' : '#17181b';
     g.fillRect(-x + 4, d / 2 - 9, 9, 8);
     moved(-x + 8.5, d / 2 - 5, deepcool(6, '#1fb5b0'))(g);
   });
 });
-/** AK500 Digital: a flat glossy top with the reading in it and a lit edge along each side. */
+/**
+ * DeepCool's Digital top: one sheet of gloss over the whole heatsink (both towers and the fan between them) with the
+ * reading in it. Each side is a dark grille under a lit bracket: a line along the top edge, wider at both ends.
+ */
 const deepcoolScreen = (c: Ctx) => {
-  const t = c.towers[0]!;
+  const z0 = Math.min(...c.towers.map((t) => t.z[0])) - 0.4;
+  const z1 = Math.max(...c.towers.map((t) => t.z[1])) + 0.4;
   const x = c.w / 2 + 0.6;
-  c.k.put('cover0', 'cover', level(soft(x - 0.7, t.z[0], t.z[1], 3), c.top + 0.5, c.h - 1.6, 0.3));
-  c.k.put('cover0', 'glass', level(soft(x, t.z[0] - 0.4, t.z[1] + 0.4, 3), c.h - 1.8, c.h, 0.4));
+  const m = (z0 + z1) / 2;
+  c.k.put('cover0', 'cover', level(soft(x - 0.7, z0 + 0.4, z1 - 0.4, 3), c.top + 0.5, c.h - 1.6, 0.3));
+  c.k.put('cover0', 'glass', level(soft(x, z0, z1, 3), c.h - 1.8, c.h, 0.4));
+  const low = c.top + 0.9;
+  const high = c.h - 1.9;
+  /** A lit piece of a side from z = a to b and y = p to q, its colour running along the side. */
+  const lit = (s: number, a: number, b: number, p: number, q: number) => {
+    const g = new THREE.PlaneGeometry(b - a, q - p);
+    const uv = g.getAttribute('uv') as THREE.BufferAttribute;
+    const at = g.getAttribute('position') as THREE.BufferAttribute;
+    for (let i = 0; i < uv.count; i++) uv.setX(i, ((at.getX(i) + (a + b) / 2 - z0) / (z1 - z0)) * 0.9);
+    g.rotateY(-Math.PI / 2);
+    c.k.lights.push(g.translate(s * (x - 0.35), (p + q) / 2, (a + b) / 2));
+  };
   for (const s of [1, -1]) {
-    const g = new THREE.PlaneGeometry(deep(t) - 4, 4.6);
-    g.rotateY((s * Math.PI) / 2);
-    g.translate(s * (x - 0.35), c.h - 4.4, mid(t));
-    c.k.lights.push(g);
+    lit(s, z0 + 3, z1 - 3, high - 1.6, high);
+    lit(s, z0 + 3, z0 + 6.4, low, high - 1.6);
+    lit(s, z1 - 6.4, z1 - 3, low, high - 1.6);
+    const [a, b] = [z0 + 7.4, z1 - 7.4];
+    const n = Math.round((b - a) / 1.7);
+    const holes = [0, 1, 2].flatMap((row) => Array.from({ length: n }, (_, i) => new THREE.PlaneGeometry(1, 1).rotateY((s * Math.PI) / 2).translate(s * (x - 0.6), low + 0.9 + row * 1.7, a + ((i + 0.5) * (b - a)) / n)));
+    c.k.put('cover0', 'core', ...holes.filter((_, i) => low + 1.6 + Math.floor(i / n) * 1.7 < high - 1.8));
   }
-  c.art('ak500 digital', 60, 60, c.h + 0.06, mid(t), (g) => {
-    moved(0, -15, word('°C', 5, 0, '#e8f6f6', '600'))(g);
-    g.fillStyle = '#e8f6f6';
-    for (let i = 0; i < 10; i++) {
-      g.fillStyle = i < 4 ? '#25c9c4' : '#23343a';
-      g.fillRect(-11 + i * 2.2, -10, 1.6, 2);
-    }
-    digits('56', -8.4, -4, 13, '#f2fbfb')(g);
+  c.art(`deepcool digital ${c.white}`, 60, 60, c.h + 0.06, m, (g) => {
+    const ink = c.white ? '#a9aeb5' : '#f2fbfb';
+    moved(0, -15.5, word('TEMP.', 6.5, 0, ink, '700'))(g);
+    g.fillStyle = '#25c9c4';
+    for (let i = 0; i < 6; i++) g.fillRect(-7.6 + i * 2.6, -11.5, 2, 2.2);
+    digits('58', -8.4, -5, 13, ink)(g);
+    moved(10.5, -3.5, word('°C', 3, 0, ink, '600'))(g);
     moved(-22, 22, deepcool(7, '#1fb5b0'))(g);
   }, true);
 };
@@ -410,6 +433,78 @@ const darkRock = (name: string, top: (c: Ctx, z0: number, z1: number) => void) =
   }
   top(c, z0, z1);
 };
+/** Flat four-sided (or three-sided) faces between these points. */
+const facets = (...faces: V3[][]): THREE.BufferGeometry => {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(faces.flatMap(([a, b, c, d]) => [...a!, ...b!, ...c!, ...(d ? [...a!, ...c!, ...d] : [])]), 3));
+  g.computeVertexNormals();
+  return g;
+};
+/**
+ * The Dark Rock 6's cover: bevelled round the edge, a sunken brushed channel with the name running in from the back,
+ * and a panel on each side that wraps round the back corner. The front fan carries the front of it (fanMeasured.ts).
+ */
+const darkRock6 = (o: { z: P; plate: [half: number, end: number]; rim: [half: number, end: number]; panel: P[]; tab: P; name: [text: string, w: number, z: number, y: number][] }) => (c: Ctx) => {
+  const X = 70;
+  const [z0, z1] = o.z;
+  const [h, e, dip] = [c.h, 6, 4];
+  const [pw, pz] = o.plate;
+  const [bw, bz] = o.rim;
+  c.k.put('cover0', 'cover', level([[X - e, z0], [X, z0 + e], [X, z1], [-X, z1], [-X, z0 + e], [-X + e, z0]], c.top + 0.4, h - 5, 0));
+  c.k.put('cover0', 'cover', facets(
+    [[-bw, h, bz], [-bw, h, z1], [bw, h, z1], [bw, h, bz]],
+    [[-bw, h, bz], [bw, h, bz], [pw, h - dip, pz], [-pw, h - dip, pz]],
+    [[-pw, h - dip, z0 + 1], [-pw, h - dip, pz], [pw, h - dip, pz], [pw, h - dip, z0 + 1]],
+    [[-bw, h - 5, z0], [-pw, h - dip, z0 + 1], [pw, h - dip, z0 + 1], [bw, h - 5, z0]],
+    ...[1, -1].flatMap((s): V3[][] => [
+      [[s * bw, h, z0 + e], [s * (X - e), h, z0 + e], [s * (X - e), h, z1], [s * bw, h, z1]],
+      [[s * (X - e), h, z0 + e], [s * X, h - 5, z0 + e], [s * X, h - 5, z1], [s * (X - e), h, z1]],
+      [[s * bw, h, z0 + e], [s * (X - e), h, z0 + e], [s * (X - e), h - 5, z0], [s * bw, h - 5, z0]],
+      [[s * (X - e), h, z0 + e], [s * X, h - 5, z0 + e], [s * (X - e), h - 5, z0]],
+      [[s * bw, h, z0 + e], [s * bw, h, bz], [s * pw, h - dip, pz], [s * pw, h - dip, z0 + 1]],
+      [[s * bw, h, z0 + e], [s * pw, h - dip, z0 + 1], [s * bw, h - 5, z0]],
+    ]),
+  ));
+  const long = pz - z0 - 1.6;
+  c.art(`dark rock 6 ${Math.round(long)}`, pw * 2 - 0.4, long, h - dip + 0.06, (pz + z0 + 1) / 2, (g) => {
+    fill(g, rect(pw, -long / 2, long / 2, 0), '#3b3d42');
+    // Brushed front to back.
+    for (let i = 0; i < 160; i++) line(g, [[-pw + ((i * 61) % 160) * (pw / 80), -long / 2], [-pw + ((i * 61) % 160) * (pw / 80), long / 2]], 0.12, i % 2 ? '#46494e' : '#313338');
+    g.rotate(Math.PI / 2);
+    beQuiet(o.name.length > 1 ? 40 : 27, '#f2f3f5')(g);
+  });
+  // The side panels stop short of memory that would reach them.
+  const reach = Math.max(...o.panel.map((p) => p[0]));
+  const low = c.ram && reach > c.ram.z ? c.ram.top + 2 : 0;
+  const pts = o.panel.map(([z, y]) => [z, Math.max(y, low)] as P);
+  const [t0, t1] = [Math.max(o.tab[0], low), o.tab[1]];
+  const back = o.panel[0]![0];
+  for (const s of [1, -1]) {
+    c.k.put(`panel${s}`, 'cover', plate(pts, 0, 1.4, 0.2).rotateY(-Math.PI / 2).translate(s > 0 ? X : -X + 1.4, 0, 0));
+    c.k.put(`panel${s}`, 'cover', facets([[s * X, t0, back], [s * X, t1, back], [s * (X - 5), t1, z0], [s * (X - 5), t0, z0]], [[s * (X - 5), t0, z0], [s * (X - 5), t1, z0], [s * (X - 8), t1, z0], [s * (X - 8), t0, z0]]));
+    for (const [text, w, z, y] of o.name)
+      c.k.print(`dark rock 6 ${text}`, w + 4, 12, text === 'DARK ROCK' ? both(moved(-w * 0.255, 0, word('DARK', w * 0.47, 0, '#0b0c0e', '700')), moved(w * 0.26, 0, word('ROCK', w * 0.46, 0, '#0b0c0e', '400'))) : word(text, w, 0, '#0b0c0e', '400'), (g) => {
+        g.rotateY((s * Math.PI) / 2);
+        g.translate(s * (X + 0.08), y, z);
+      });
+  }
+  if (c.towers.length < 2) return;
+  // Between the towers a strip closes the sides and narrows to the base.
+  for (const s of [1, -1]) {
+    // Just inside the panels, clear of the fan between the towers.
+    const x = X - 1.6;
+    c.k.put(`strip${s}`, 'cover', level([[s * (x - 1.4), -15], [s * x, -14.4], [s * x, 14.4], [s * (x - 1.4), 15]], 47, c.top));
+    c.k.put(`strip${s}`, 'cover', new THREE.BoxGeometry(1.4, 34, 26).rotateZ(-s * 44 * RAD).translate(s * (x - 13.5), 35.5, 0));
+  }
+};
+/** The front of a cover, round the fan in it. */
+function shroud(o: NonNullable<TowerSpec['shroud']>, fan: CoolerFan): THREE.BufferGeometry[] {
+  const { w, h, top, bottom } = o;
+  const side = (i: number): P[] => [[w / 2 - bottom[0], -h / 2 + i], [w / 2 - i, -h / 2 + bottom[1]], [w / 2 - i, h / 2 - top[1]], [w / 2 - top[0], h / 2 - i]];
+  const pts = (i: number): P[] => [...side(i), ...side(i).map(([x, y]) => [-x, y] as P).reverse()];
+  const [b, f] = [-fan.d / 2, fan.d / 2];
+  return [block(withHole(shapeOf(pts(0.4)), o.open), b, f - 5, 48, 0.6), dome(o.open, pts(0), f, 5)].map((g) => g.translate(...fan.at));
+}
 const eliteTop = (c: Ctx, z0: number, z1: number) => {
   const m = (z0 + z1) / 2;
   const w = 88;
@@ -528,6 +623,62 @@ const paGrooves = (ink: string) => (white: boolean, d: number): Draw =>
     TR(64, 0, ink),
   );
 
+/** A cover pressed with grooves that mirror from the front tower to the back one, a screw in each corner. `draw` is for the front tower. */
+const mirroredSlab = (key: string, corner: number, draw: (g: CanvasRenderingContext2D, white: boolean, d: number, s: 1 | -1) => void) =>
+  eachTop((c, t, i) => {
+    const x = c.w / 2;
+    const d = deep(t) + 0.6;
+    c.k.put(`cover${i}`, 'cover', level(rect(x, mid(t) - d / 2, mid(t) + d / 2, corner), c.top + 0.5, c.h - 0.6, 0.5));
+    screws(c, `cover${i}`, [1, -1].flatMap((a) => [1, -1].map((b): P => [a * (x - 7), mid(t) + b * (d / 2 - 6)])), c.h - 0.6, 2.4, 'cover');
+    c.art(`${key} ${c.white} ${i}`, x * 2 - 2, d - 2, c.h - 0.54, mid(t), (g) => draw(g, c.white, d, i ? -1 : 1));
+  });
+/** The four blocks and the name in one line, as on the Phantom Spirit 140 and Frost Tower 140. */
+const trLine = (x: number, y: number, ink: string) => both(moved(x, y, thermalrightBlocks(5.4, ink)), moved(x + 29, y, TR(48, 0, ink)));
+const ps140Top = mirroredSlab('ps140', 3, (g, white, d, s) => {
+  // Parallel ribs run in from one end, cross the plate at a slant and carry on to the other end.
+  for (let i = 0; i < 13; i++) {
+    const a = -3 + i * 3.3;
+    const pts: P[] = i < 7 ? [[-69, a], [-34, a], [36 - i, a - 23], [69, a - 23]] : [[-34 + (i - 7) * 12, 23], [36 - i, a - 23], [69, a - 23]];
+    groove(pts.map(([x, y]) => [x, s * y] as P), white, 0.9)(g);
+  }
+  trLine(-54, s * (-d / 2 + 7), white ? '#17181b' : '#f2f3f5')(g);
+});
+const frostTop = mirroredSlab('frost tower 140', 6, (g, white, d, s) => {
+  const cutIn = (...pts: P[]) => groove(pts.map(([x, y]) => [x, -s * y] as P), white, 1.1)(g);
+  for (let i = 0; i < 12; i++) cutIn([i < 5 ? -32 + (i > 2 ? (i - 2) * 24 : 0) : 14 + (i - 5) * 3.6, -d / 2 + 2.5 + i * 2.6], [69, -d / 2 + 2.5 + i * 2.6]);
+  cutIn([12, -7.5], [38, 18.6]);
+  for (const i of [0, 1, 2]) cutIn([-50 + i * 3, -18 + i * 3.2], [-38 + i * 2, -18 + i * 3.2], [-26 + i, -5 + i * 3.2], [11 - i * 4, -5 + i * 3.2]);
+  cutIn([-69, -0.4], [-31, -0.4]);
+  cutIn([-69, 2.4], [1, 2.4]);
+  g.fillStyle = white ? '#b4b8be' : '#0b0c0e';
+  for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(4 + i * 3.4, -s * 2.4, 0.9, 0, 7); g.fill(); }
+  trLine(-46, -s * 12, white ? '#17181b' : '#f2f3f5')(g);
+});
+/** Royal Knight 120: a few slanted ridges, the name along the back edge, and a tab screwed to the fins at each end. */
+const royalKnightTop = (c: Ctx) => {
+  slab('royal knight', {
+    screw: null,
+    draw: (white, d) => (g) => {
+      const k = d / 43;
+      const cutIn = (...pts: P[]) => groove(pts.map(([x, y]) => [x, -y * k] as P), white, 1)(g);
+      fill(g, ([[-61, -20], [43, 14.6], [61, 18.7], [61, -22], [-61, -22]] as P[]).map(([x, y]) => [x, -y * k]), white ? '#e2e5e8' : '#26282c');
+      cutIn([-61, -20], [43, 14.6], [61, 18.7]);
+      cutIn([-41, -11], [-61, 18.7]);
+      cutIn([-21, -7], [-7.6, -16.7], [61, -16.7]);
+      cutIn([43, 13], [60, -16.7]);
+      cutIn([21, 7], [6, 18.7], [61, 18.7]);
+      moved(-25, -13.6 * k, TR(54, 0, white ? '#17181b' : '#f2f3f5'))(g);
+      moved(53, -9.6 * k, thermalrightBlocks(5.5, white ? '#17181b' : '#f2f3f5'))(g);
+    },
+  })(c);
+  c.towers.forEach((t, i) => {
+    for (const s of [1, -1]) {
+      c.k.put(`cover${i}`, 'cover', bar(s > 0 ? 61 : -62, s > 0 ? 62 : -61, c.h - 13, c.h - 1, mid(t) - 6.5, mid(t) + 6.5));
+      c.k.put(`cover${i}`, 'cover', new THREE.CylinderGeometry(2.6, 2.6, 0.8, 14).rotateZ(Math.PI / 2).translate(s * 62.2, c.h - 7, mid(t)));
+    }
+  });
+};
+
 /** Noctua's owl-free wordmark pressed into bare metal. */
 const pressed = (text: string, w: number, black: boolean, y = 0): Draw => both(word(text, w, y + 0.25, black ? '#3a3d43' : '#eceef0', '600'), word(text, w, y, black ? '#0d0e10' : '#8b9098', '600'));
 const noctuaTop = (text = 'noctua', w = 22) =>
@@ -599,6 +750,26 @@ const U12S: Omit<TowerSpec, 'kind'> = {
   fans: [{ at: 'front', size: 120, bot: 34, look: 'noctua' }],
 };
 
+const PURE3: Omit<TowerSpec, 'kind'> = {
+  h: 154, w: 124, towers: one(-23, 23), fins: [33, 149.5, 58], edge: 'wave', folds: [[0.34, 0.7]], pipes: { n: 4, pins: [[46, -13], [28, -6], [28, 6], [46, 13]] }, base: { w: 42, d: 36, h: 15 }, cover: pureRock,
+  fans: [{ at: 'front', size: 120, bot: 30, look: 'pure-wings-3' }],
+};
+const PUREPRO3: Omit<TowerSpec, 'kind'> = {
+  h: 155, w: 124, towers: tw(42, 30), fins: [33, 151, 49], edge: 'wave', folds: [[0.34, 0.7]], pipes: { n: 6, sp: 17 }, base: { w: 46, d: 37, h: 15 }, cover: pureRock,
+  fans: [{ at: 'mid', size: 120, bot: 31, look: 'pure-wings-3' }, { at: 'front', size: 120, bot: 31, look: 'pure-wings-3' }],
+};
+const F36: Omit<TowerSpec, 'kind'> = {
+  h: 159, w: 126, darkArms: 1, towers: one(-27, 27), fins: [46, 156, 56], edge: 'wave', folds: [[0.3, 0.7]], pipes: { n: 4, pins: [[46, -14], [30, -6], [30, 6], [46, 14]], copper: 1 }, base: { w: 42, d: 42, h: 13 },
+  cover: (c) => {
+    const y = c.h;
+    c.k.put('cover0', 'cover', level(rect(63, -27, 27, 3), c.top + 0.5, y, 0.5));
+    // Rails down both sides hold the two fans.
+    for (const s of [1, -1]) for (const q of [1, -1]) c.k.put(`rail${s}${q}`, 'cover', bar(s > 0 ? 61.5 : -63.4, s > 0 ? 63.4 : -61.5, 42, y - 1, q > 0 ? 21 : -27.4, q > 0 ? 27.4 : -21));
+    screws(c, 'cover0', [[56, 21], [-56, 21], [56, -21], [-56, -21]], y);
+    c.art('freezer 36', 120, 50, y + 0.06, 0, both(moved(0, 0, arctic(26, '#0a0b0d'), 90), groove([[-58, 0], [-24, 0]], false), groove([[24, 0], [58, 0]], false)));
+},
+  fans: [{ at: 'front', size: 120, bot: 38.5, look: 'p14', noClip: 1 }, { at: 'back', size: 120, bot: 38.5, look: 'p14', noClip: 1 }],
+};
 export const DESIGNS: Record<CoolerLookId, Spec> = {
   // ----- Thermalright -----
   'pa120-se': T({
@@ -621,6 +792,25 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     h: 158, w: 140, towers: tw(49.5, 32, [47, 16]), fins: [35, 154.5, 52], edge: 'zig', folds: TR_FOLD, pipes: { n: 6, sp: 20 }, base: { w: 46, d: 40, h: 15 },
     cover: slab('pa140', { screw: 'spring', draw: paGrooves('#f2f3f5') }),
     fans: [{ at: 'mid', size: 140, d: 27, bot: 18, look: 'tl-c12c' }, { at: 'front', size: 120, bot: 33, look: 'tl-c12c' }],
+  }),
+  // The Peerless Assassin 140's heatsink in bare metal under a black cover.
+  'pa140-se': T({
+    h: 158, w: 140, metal: 'silver', towers: tw(49.5, 32, [49, 19]), fins: [44, 154.5, 49], edge: 'zig', folds: TR_FOLD, pipes: { n: 6, sp: 20 }, base: { w: 46, d: 40, h: 15 },
+    cover: slab('pa140', { screw: 'spring', draw: paGrooves('#f2f3f5') }),
+    fans: [{ at: 'mid', size: 140, d: 27, bot: 17.5, look: 'tl-c12c-x28' }, { at: 'front', size: 120, d: 28, bot: 36, look: 'tl-c12c-x28' }],
+  }),
+  ps140: T({
+    h: 157, w: 140, towers: tw(47.5, 32, [59, 16.7]), fins: [46, 153.5, 50], edge: 'zig', folds: TR_FOLD, pipes: { n: 7, sp: 18 }, base: { w: 46, d: 40, h: 15 }, cover: ps140Top,
+    fans: [{ at: 'mid', size: 140, d: 27, bot: 17, look: 'tl-n12-r9' }, { at: 'front', size: 120, bot: 37, look: 'tl-n12-r9' }],
+  }),
+  'frost-tower-140': T({
+    h: 158, w: 140, towers: tw(43, 35, [66.5, 12.3]), fins: [47, 154.5, 50], edge: 'zig', folds: TR_FOLD, pipes: { n: 7, sp: 18 }, base: { w: 46, d: 40, h: 15 }, cover: frostTop,
+    fans: [{ at: 'mid', size: 140, d: 27, bot: 16.7, look: 'tl-n12-r9' }, { at: 'front', size: 120, bot: 37, look: 'tl-n12-r9' }],
+  }),
+  // A thin front tower right above the block and a thick one behind, so the 15 mm front fan stays off the memory.
+  'royal-knight-120': T({
+    h: 156, w: 122, towers: [{ z: [0, 32] }, { z: [-75, -31.8] }], fins: [46, 153, 55], edge: 'zig', folds: TR_FOLD, pipes: { n: 6, sp: 18 }, base: { w: 46, d: 40, h: 15 }, cover: royalKnightTop,
+    fans: [{ at: 'mid', size: 120, d: 28, bot: 29, look: 'tl-h12-x28' }, { at: 'front', size: 120, d: 15, bot: 28, look: 'tl-h12-15' }],
   }),
   'ps120-se': T({
     h: 154, w: 125, towers: tw(40, 30, [61, 10]), fins: [40, 144.5, 51], edge: 'zig', folds: TR_FOLD, pipes: { n: 7, sp: 15.6, tip: 8 }, base: { w: 48, d: 40, h: 16 },
@@ -697,6 +887,11 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     h: 155, w: 120, towers: one(-22.5, 22.5), fins: [37, 146, 54], edge: 'check', folds: DC_FOLD, pipes: { n: 4, pins: [[46, -13], [30, -6], [30, 6], [46, 13]] }, base: { w: 40, d: 35, h: 15 }, cover: deepcoolTop,
     fans: [AK_FAN('front', 35)],
   }),
+  // Measured from DeepCool's straight-on pictures.
+  'ak400-digital': T({
+    h: 156, w: 120, towers: one(-22, 22), fins: [37, 146, 54], edge: 'check', folds: DC_FOLD, pipes: { n: 4, pins: [[46, -13], [30, -6], [30, 6], [46, 13]] }, base: { w: 40, d: 35, h: 15 }, cover: deepcoolScreen,
+    fans: [AK_FAN('front', 35)],
+  }),
   ak500: T({
     h: 158, w: 120, towers: one(-69, 21), fins: [44, 148.5, 47], edge: 'check', folds: [[0.06, 0.13], [0.17, 0.83], [0.87, 0.94]], pipes: { n: 5, pins: [[46, -48], [28, -36], [46, -24], [28, -12], [46, 0]] }, base: { w: 40, d: 40, h: 15 }, cover: deepcoolTop,
     fans: [AK_FAN('front', 38)],
@@ -709,7 +904,21 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     h: 160, w: 120, towers: tw(40, 30, [54, 8]), fins: [43, 151, 50], edge: 'check', folds: DC_FOLD, pipes: { n: 6, sp: 17 }, base: { w: 42, d: 40, h: 15 }, cover: deepcoolTop,
     fans: [AK_FAN('mid', 40), AK_FAN('front', 40)],
   }),
+  'ak620-digital': T({
+    h: 162, w: 120, towers: tw(40, 30, [54, 8]), fins: [43, 151.2, 50], edge: 'check', folds: DC_FOLD, pipes: { n: 6, sp: 17 }, base: { w: 42, d: 40, h: 15 }, cover: deepcoolScreen,
+    fans: [AK_FAN('mid', 39.5), AK_FAN('front', 39.5)],
+  }),
   ag400: T(AG400),
+  // Measured from DeepCool's straight-on pictures: its front tower stands further out than the back one.
+  ag620: T({
+    h: 157, w: 122, towers: [{ z: [15, 55], cut: [50, 12.5] }, { z: [-54, -15], cut: [50, 12] }], fins: [38, 150, 50], edge: 'wave', folds: [[0.28, 0.66], [0.72, 0.94]], pipes: { n: 6, sp: 17, zig: 8, tip: 6, cap: 1 }, base: { w: 42, d: 40, h: 15 },
+    cover: eachTop((c, t) => c.art(`ag620 ${c.white}`, 40, 26, c.top + 0.62, mid(t), (g) => {
+      const s = soft(12, -10, 10, 4);
+      fill(g, s, c.white ? '#d5d8dc' : '#141518');
+      deepcool(13, c.white ? '#8f949b' : '#d9dce0')(g);
+    })),
+    fans: [{ at: 'mid', size: 120, bot: 34, look: 'fk120-argb' }, { at: 'front', size: 120, bot: 34, look: 'fk120-argb' }],
+  }),
   'ag400-plus': T({ ...AG400, fans: [AK_FAN('front', 30), AK_FAN('back', 30)] }),
 
   // ----- be quiet! -----
@@ -718,14 +927,10 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     cover: (c) => c.art('pure rock 2', 60, 14, c.top + 0.62, 0, beQuiet(28, '#17181b')),
     fans: [{ at: 'front', size: 120, bot: 34, look: 'pure-wings-2' }],
   }),
-  'pure-rock-3': T({
-    h: 154, w: 124, towers: one(-23, 23), fins: [33, 149.5, 58], edge: 'wave', folds: [[0.34, 0.7]], pipes: { n: 4, pins: [[46, -13], [28, -6], [28, 6], [46, 13]] }, base: { w: 42, d: 36, h: 15 }, cover: pureRock,
-    fans: [{ at: 'front', size: 120, bot: 30, look: 'pure-wings-3' }],
-  }),
-  'pure-rock-pro-3': T({
-    h: 155, w: 124, towers: tw(42, 30), fins: [33, 151, 49], edge: 'wave', folds: [[0.34, 0.7]], pipes: { n: 6, sp: 17 }, base: { w: 46, d: 37, h: 15 }, cover: pureRock,
-    fans: [{ at: 'mid', size: 120, bot: 31, look: 'pure-wings-3' }, { at: 'front', size: 120, bot: 31, look: 'pure-wings-3' }],
-  }),
+  'pure-rock-3': T(PURE3),
+  'pure-rock-3-lx': T({ ...PURE3, fans: [{ at: 'front', size: 120, bot: 30, look: 'light-wings-lx' }] }),
+  'pure-rock-pro-3': T(PUREPRO3),
+  'pure-rock-pro-3-lx': T({ ...PUREPRO3, fans: [{ at: 'mid', size: 120, bot: 31, look: 'light-wings-lx' }, { at: 'front', size: 120, bot: 31, look: 'light-wings-lx' }] }),
   'dark-rock-5': T({
     h: 161, w: 136, towers: one(-38, 38), fins: [37, 150, 48], edge: 'wave', folds: [[0.3, 0.42], [0.58, 0.7]], pipes: { n: 6, pins: pins(6, 48, 32, 9) }, base: { w: 44, d: 44, h: 18, finned: 1 },
     cover: darkRock('', rock5Top),
@@ -741,21 +946,40 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     cover: darkRock('DARK ROCK|ELITE', eliteTop),
     fans: [{ at: 'mid', size: 135, bot: 26, look: 'silent-wings-4', noClip: 1 }, { at: 'front', size: 135, bot: 32, look: 'silent-wings-elite', noClip: 1 }],
   }),
+  // From be quiet!'s scaled side, front and top pictures.
+  'dark-rock-6': T({
+    h: 162, w: 126, towers: one(-53.6, 16.3), fins: [36, 149.6, 46], edge: 'wave', folds: [[0.3, 0.42], [0.58, 0.7]], pipes: { n: 6, pins: pins(6, 45, 30, 9).map(([x, z]) => [x, z - 18.6]) }, base: { w: 40, d: 41, h: 18, finned: 1 },
+    cover: darkRock6({ z: [-56.4, 16.4], plate: [25.5, -3.8], rim: [31, 11.8], panel: [[-46.2, 64.4], [-46.2, 135.8], [-9.9, 135.8], [-3, 144], [16.4, 144], [16.4, 56.6], [-3.5, 56.6], [-14.5, 64.4]], tab: [64.4, 135.8], name: [['DARK ROCK', 41, -15, 99.9]] }),
+    shroud: { w: 139, h: 136.7, top: [12.5, 9.5], bottom: [31, 26], open: 65.9 },
+    fans: [{ at: 'front', size: 135, d: 28, bot: 26.5, look: 'dark-rock-6', noClip: 1 }],
+  }),
+  'dark-rock-pro-6': T({
+    h: 169, w: 126, towers: [{ z: [15.8, 60], cut: [60, 13] }, { z: [-60.8, -15.8] }], fins: [38, 157, 48], edge: 'wave', folds: [[0.12, 0.3], [0.5, 0.68]], pipes: { n: 7, sp: 15 }, base: { w: 42, d: 38, h: 20, finned: 1 },
+    cover: darkRock6({ z: [-62.7, 60], plate: [27.3, 34.4], rim: [32.7, 54], panel: [[-55.8, 72.5], [-55.8, 132.2], [-1.6, 132.2], [27.8, 152.9], [60, 152.9], [60, 60.1], [14.9, 60.1], [-0.7, 72.5]], tab: [72.5, 132.2], name: [['DARK ROCK', 64, 1.1, 108], ['PRO', 22, 1.1, 97.5]] }),
+    shroud: { w: 140, h: 122.6, top: [8, 8.5], bottom: [8, 16], open: 59.6 },
+    fans: [{ at: 'mid', size: 135, bot: 24, look: 'silent-wings-4', noClip: 1 }, { at: 'front', size: 120, bot: 47.7, look: 'dark-rock-pro-6', noClip: 1 }],
+  }),
 
   // ----- others -----
-  'freezer-36': T({
-    h: 159, w: 126, darkArms: 1, towers: one(-27, 27), fins: [46, 156, 56], edge: 'wave', folds: [[0.3, 0.7]], pipes: { n: 4, pins: [[46, -14], [30, -6], [30, 6], [46, 14]], copper: 1 }, base: { w: 42, d: 42, h: 13 },
-    cover: (c) => {
-      const y = c.h;
-      c.k.put('cover0', 'cover', level(rect(63, -27, 27, 3), c.top + 0.5, y, 0.5));
-      // Rails down both sides hold the two fans.
-      for (const s of [1, -1]) for (const q of [1, -1]) c.k.put(`rail${s}${q}`, 'cover', bar(s > 0 ? 61.5 : -63.4, s > 0 ? 63.4 : -61.5, 42, y - 1, q > 0 ? 21 : -27.4, q > 0 ? 27.4 : -21));
-      screws(c, 'cover0', [[56, 21], [-56, 21], [56, -21], [-56, -21]], y);
-      c.art('freezer 36', 120, 50, y + 0.06, 0, both(moved(0, 0, arctic(26, '#0a0b0d'), 90), groove([[-58, 0], [-24, 0]], false), groove([[24, 0], [58, 0]], false)));
-    },
-    fans: [{ at: 'front', size: 120, bot: 38.5, look: 'p14', noClip: 1 }, { at: 'back', size: 120, bot: 38.5, look: 'p14', noClip: 1 }],
-  }),
+  'freezer-36': T(F36),
+  'freezer-36-argb': T({ ...F36, fans: [{ at: 'front', size: 120, bot: 38.5, look: 'p12-max-argb', noClip: 1 }, { at: 'back', size: 120, bot: 38.5, look: 'p12-max-argb', noClip: 1 }] }),
   'hyper-212': T(HYPER),
+  // Measured from straight-on front, side and top pictures.
+  'hyper-212-3dhp': T({
+    h: 158, w: 130, towers: one(-31, 26), fins: [32.5, 150.5, 54], edge: 'wave', folds: [[0.33, 0.67]], pipes: { n: 4, pins: [[37, -13.5], [13, -4.5], [13, 4], [37, 13.7]], tip: 3 }, base: { w: 35, d: 38, h: 12 },
+    // A folded plate over the pipe ends, its four corners drawn out and cut at an angle.
+    cover: (c) => {
+      const half: P[] = [[49.6, -29.7], [49.6, -32.5], [61.5, -32.5], [66.5, -24.4], [66.5, 16], [61.5, 27.4], [52, 27.4], [49.6, 21.6]];
+      const pts: P[] = [...half, ...half.map(([x, z]) => [-x, z] as P).reverse()];
+      c.k.put('cover0', 'cover', level(pts, c.h - 1.8, c.h, 0.5));
+      for (const s of [1, -1]) c.k.put('cover0', 'cover', bar(s * 65 - 1, s * 65 + 1, c.top + 1, c.h - 1.2, -23, 15));
+      c.art('hyper 212 3dhp', 24, 24, c.h + 0.06, 0, (g) => {
+        g.rotate(Math.PI / 2);
+        coolerMaster(22, '#6d6f73')(g);
+      });
+    },
+    fans: [{ at: 'front', size: 120, bot: 33, look: 'mobius-120' }],
+  }),
   'hyper-212-halo': T({
     ...HYPER, h: 154,
     cover: (c) => {
@@ -919,7 +1143,8 @@ function tower(k: Kit, s: TowerSpec, c: Ctx, room: CoolerRoom): CoolerFan[] {
       const x = j * p.sp! + lean;
       s.towers.forEach((t, a) => {
         const dir = a === 0 ? 1 : -1;
-        const z = dir > 0 ? Math.min(mid(t), room.ram ? room.ram.z - 5 : Infinity) : mid(t);
+        const at = mid(t) + (i % 2 ? 1 : -1) * (p.zig ?? 0);
+        const z = dir > 0 ? Math.min(at, room.ram ? room.ram.z - 5 : Infinity) : at;
         k.put('pipes', 'pipe', tube([[xb, yb, 0], [xb, yb, dir * (s.base.d / 2 + 1)], [xb + (x - xb) * 0.3, yb, z], [x, Math.max(34, bot - 2), z], [x, top + 0.4, z]], PIPE_R, 10));
         tip(k, p, x, z, top + 0.4);
       });
@@ -1055,10 +1280,12 @@ export function measuredCooler(look: CoolerLookId, finish: CoolerFinish, room: C
     // where the socket sits must not push it into them.
     const lean = s.lean ? Math.max(0, Math.min(s.lean, (room.above ?? Infinity) - s.w / 2 - 1)) : 0;
     const c: Ctx = {
-      k, w: s.w, top: s.fins[1], h: s.h, towers: s.towers, finish, white, lean,
+      k, w: s.w, top: s.fins[1], h: s.h, towers: s.towers, finish, white, lean, ram: room.ram,
       art: (key, w, d, y, z, draw, lit) => k.print(`${key}`, w, d, draw, (g) => g.rotateX(-Math.PI / 2).translate(0, y, z), lit),
     };
     fans = tower(k, s, c, room);
+    const front = fans[fans.length - 1];
+    if (s.shroud && front) k.put('shroud', 'cover', ...shroud(s.shroud, front));
     // Covers are drawn over the middle of the base: move them with the fins.
     if (lean) {
       for (const [part, mats] of k.parts) if (/^(cover|strip|rail)/.test(part)) for (const geos of mats.values()) for (const g of geos) g.translate(lean, 0, 0);
@@ -1072,7 +1299,7 @@ export function measuredCooler(look: CoolerLookId, finish: CoolerFinish, room: C
   const shiny = (s.kind === 'tower' && s.metal) || finish;
   const std = (p: THREE.MeshStandardMaterialParameters) => reg.mat(new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, ...p }));
   const metalness = shiny === 'silver' ? 0.82 : shiny === 'black' ? 0.35 : 0.1;
-  const copper = s.kind === 'tower' && s.pipes.copper;
+  const copper = s.kind === 'tower' && s.pipes.copper && finish === 'silver';
   const paint = white ? '#eef0f2' : '#26282c';
   const make: Record<Mat, () => THREE.Material> = {
     fin: () => std({ color: metal.fin, metalness, roughness: 0.36 }),

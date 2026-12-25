@@ -1,6 +1,6 @@
 # Air cooler looks
 
-The 3D view draws every air cooler in the catalogue (61 entries, 48 designs) from its own measurements: the fin stacks
+The 3D view draws every air cooler in the catalogue (88 entries, 61 designs) from its own measurements: the fin stacks
 with their real count and cut-outs, heat pipes, base, top cover and print, wire clips, and the fans it is sold with.
 
 - `apps/web/src/lib/coolerLookList.ts`: which catalogue cooler uses which design, and in which finish. No three.js in
@@ -42,6 +42,22 @@ real beige and brown, or black for chromax.black. Until a model has loaded a pla
 Not Noctua's own files: the NF-A9 and NF-A9x14 are the NF-A14 and NF-A12x15 scaled down, and the round frames of the
 NH-D15 G2 and NH-D12L fans are drawn here round the square fan's blades.
 
+## Added from makers' straight-on pictures (25 Dec 2026)
+
+| Cooler | Source | Best guesses |
+| --- | --- | --- |
+| be quiet! Dark Rock 6, Dark Rock Pro 6 | [be quiet!](https://www.bequiet.com/en-us/products/dark-rock-pro-6)'s scaled side, front and top pictures | Fin count, depth of the channel in the cover, the base under the fins. The P/Q speed switch is left out |
+| Thermalright Phantom Spirit 140, Frost Tower 140, Royal Knight 120 (black and white) | Drawings and pictures: [PS140](https://www.thermalright.com/product/phantom-spirit-140-black/), [FT140](https://www.thermalright.com/product/frost-tower-140-black/), [RK120](https://www.thermalright.com/product/royal-knight-120-black/) | Fin count. The 140 mm middle fan has the front fan's blades |
+| Thermalright Peerless Assassin 140 SE | [Drawing and pictures](https://www.thermalright.com/product/peerless-assassin-140-se/) | The Peerless Assassin 140's cover, painted the same |
+| Cooler Master Hyper 212 3DHP Black | [Cooler Master](https://www.coolermaster.com/en-global/products/hyper-212-3dhp-black/)'s front, side and top pictures | Width of the fins (hidden behind the fan) |
+
+The cover round the front fan of the Dark Rock 6 pair is part of the cooler (`shroud` in `coolerMeasured.ts`) and moves with
+the fan when tall memory pushes it up. The real one can't move: be quiet! gives 49 mm of room for memory on the Pro 6.
+
+## Left out
+
+- DeepCool Assassin IV: its outer shell would run into the memory on most boards in the 3D view.
+
 ## Best guesses
 
 | Cooler | What is not confirmed |
@@ -51,7 +67,6 @@ NH-D15 G2 and NH-D12L fans are drawn here round the square fan's blades.
 | NH-D9L, NH-C14S | Tower depth, and thickness of the fin block |
 | NH-U14S, Dark Rock 5 | How far the tower sits from the middle of the base (drawn centred) |
 | Phantom Spirit 120 Vision EVO | One picture and a drawing. The picture on its screen is an example |
-| Pure Rock 3, Pure Rock Pro 3 | Drawn in silver, as the catalogue names have no "Black" |
 | Digital displays | Readings are examples, as in the makers' pictures |
 | Fuma 3, SE-214-XT | Fin count and heights by eye |
 

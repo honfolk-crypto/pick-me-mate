@@ -1433,7 +1433,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       { geo: (g) => (geos.add(g), g), mat },
     );
     const stand = new THREE.Matrix4().makeBasis(alongRow, new THREE.Vector3().crossVectors(toFans, alongRow), toFans).setPosition(middle);
-    screws.userData.part = 'fans';
+    screws.userData.part = 'screws';
     for (const o of [radiator, screws]) {
       o.applyMatrix4(stand);
       group.add(o);

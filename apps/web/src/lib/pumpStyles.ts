@@ -19,7 +19,7 @@ import { screenMm, type PumpScreen } from '@pcbuilder/shared';
 import { hueStrip, spun, turned } from './fanKit';
 import { merge } from './fanModel';
 import type { PumpLookId } from './pumpLookList';
-import { legs } from './pumpMeasured';
+import { atmosScreenHead, corsairScreenHead, legs, strixScreenHead, lmHead, mystiqueHead } from './pumpMeasured';
 
 export interface PumpRegistry {
   geo<T extends THREE.BufferGeometry>(g: T): T;
@@ -362,7 +362,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       // frosted lit ring at the edge of the glass.
       const R = W / 2;
       const elite = look === 'kraken-elite';
-      const matt = std({ color: '#232427', metalness: 0.15, roughness: 0.6 });
+      const matt = std({ color: white ? '#eceef1' : '#232427', metalness: white ? 0.05 : 0.15, roughness: 0.6 });
       const z0 = elite ? H - 45 : 3;
       if (elite) rbox(62, 62, 3, z0 + 1, 8, matt);
       cyl(R, z0, H - 0.6, matt);
@@ -375,6 +375,37 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       legs({ put: (_, ...g) => plate.push(...g) }, Math.min(R, 34));
       mesh(merge(plate), black);
       tube = { at: new THREE.Vector3(0, 0, elite ? 11 : 18), face: elite ? [31, 31] : [R, R] };
+      break;
+    }
+    // ----- Corsair -----
+    case 'titan-lcd':
+    case 'nautilus-lcd': {
+      // The round screen in the middle of Corsair's rounded square cap: frosted and lit on the TITAN, plain on the NAUTILUS.
+      const head = corsairScreenHead(look === 'titan-lcd', inp.pump, white, reg);
+      group.add(head.group);
+      hueMaps.push(...head.hueMaps);
+      disc(lw / 2, H + 0.02, screenM);
+      tube = head.tube;
+      break;
+    }
+    // ----- Cooler Master and ASUS -----
+    case 'atmos-lcd':
+    case 'strix-lcd': {
+      const head = (look === 'atmos-lcd' ? atmosScreenHead : strixScreenHead)(inp.pump, white, reg);
+      group.add(head.group);
+      hueMaps.push(...head.hueMaps);
+      disc(lw / 2, H, screenM);
+      tube = head.tube;
+      break;
+    }
+    case 'mystique':
+    case 'deepcool-lm': {
+      const head = (look === 'mystique' ? mystiqueHead : lmHead)(inp.pump, white, reg);
+      group.add(head.group);
+      hueMaps.push(...head.hueMaps);
+      // The LM's screen sits at the bottom of a sloping bezel.
+      face(lw, lh, look === 'mystique' ? H + 0.05 : H - 8.4, screenM);
+      tube = head.tube;
       break;
     }
     case 'hs2-lcd-s': {
