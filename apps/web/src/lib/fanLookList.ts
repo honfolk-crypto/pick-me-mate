@@ -104,6 +104,9 @@ export type MeasuredLookId =
   | 'ak-g2'
   | 'ag300'
   | 'cm-92'
+  | 'sickleflow-argb'
+  | 'silencio-120'
+  | 'mobius-navy'
   | 'id-tf12'
   | 'id-tf12-argb'
   | 'id-af127'
@@ -224,7 +227,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   f120q: { sizes: [120, 140], unlit: 1 },
   'f120-rgb': { sizes: [120] },
   'sickleflow-edge': { sizes: [120] },
-  'mobius-120p': { sizes: [120] },
+  'mobius-120p': { sizes: [120, 140] },
   'm25-rgb': { sizes: [120, 140] },
   m25: { sizes: [120, 140], unlit: 1 },
   'light-wings-lx': { sizes: [120, 140] },
@@ -291,6 +294,9 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'ak-g2': { sizes: [120], depth: { 120: 28 }, unlit: 1 },
   ag300: { sizes: [92], unlit: 1 },
   'cm-92': { sizes: [92], unlit: 1 },
+  'sickleflow-argb': { sizes: [120] },
+  'silencio-120': { sizes: [120], unlit: 1 },
+  'mobius-navy': { sizes: [120, 135], unlit: 1 },
   'id-tf12': { sizes: [120], unlit: 1 },
   'id-tf12-argb': { sizes: [120] },
   'id-af127': { sizes: [120], depth: { 120: 27 } },
@@ -430,6 +436,8 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-phanteks-m25-140-gen2-d-rgb': 'm25-rgb',
   'fan-cooler-master-sickleflow-edge-120-argb': 'sickleflow-edge',
   'fan-cooler-master-mobius-120p-argb': 'mobius-120p',
+  'fan-cooler-master-mobius-140p-argb': 'mobius-120p',
+  'fan-cooler-master-mobius-120-black-edition': 'mobius-120',
   'fan-thermaltake-swafan-ex12-argb-3-pack': 'swafan-ex',
   'fan-thermalright-tl-c12c-s': 'tl-c12c-s',
   'fan-thermalright-tl-c12-pro': 'tl-c12-pro',
@@ -510,6 +518,14 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-cooler-master-masterliquid-360-atmos-ii': 'sickleflow-edge-3',
   'cool-cooler-master-masterliquid-240-atmos-ii-lcd': 'sickleflow-edge-2',
   'cool-cooler-master-masterliquid-360-atmos-ii-lcd': 'sickleflow-edge-3',
+  'cool-cooler-master-masterliquid-240l-core-argb': 'sickleflow-argb',
+  'cool-cooler-master-masterliquid-240l-core-argb-white': 'sickleflow-argb',
+  'cool-cooler-master-masterliquid-360l-core-argb': 'sickleflow-argb',
+  'cool-cooler-master-masterliquid-360l-core-argb-white': 'sickleflow-argb',
+  'cool-cooler-master-masterliquid-240-atmos': 'sickleflow-edge',
+  'cool-cooler-master-masterliquid-240-atmos-white': 'sickleflow-edge',
+  'cool-cooler-master-masterliquid-360-atmos': 'sickleflow-edge',
+  'cool-cooler-master-masterliquid-360-atmos-white': 'sickleflow-edge',
   'cool-cooler-master-masterliquid-240-core-nex': 'core-nex-fan',
   'cool-cooler-master-masterliquid-360-core-nex': 'core-nex-fan',
   'cool-cooler-master-masterliquid-240-core-nex-digital': 'core-nex-fan',

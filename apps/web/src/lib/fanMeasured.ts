@@ -358,6 +358,7 @@ const ID12: Blades = { n: 7, r: [20.5, 30, 40, 50, 56], sweep: [0, 15, 30, 42, 4
 const G2: Blades = { n: 7, r: [20, 21.5, 25, 30, 35, 40, 45, 50, 56.5], sweep: [0, 3, 14, 29.5, 37, 44, 50, 56, 64], gap: [6, 7, 9, 10.5, 12, 12, 12, 12, 12], point: 0.15 };
 const AG92: Blades = { n: 7, r: [16, 24, 32, 38, 42.4], sweep: [0, 15, 28, 36, 41], gap: [14, 14, 14, 15, 17], point: 0.3 };
 /** Cooler Master's 92 mm fan on the Hyper 411, from an angled picture. */
+const SILENCIO: Blades = { n: 5, r: [22, 25, 30, 35, 40, 45, 50, 55], sweep: [0, 5, 16, 25, 35, 44, 53, 60], gap: [22, 20, 15, 10, 8, 6, 6, 8], point: 0 };
 const CM92: Blades = { n: 7, r: [15, 24, 33, 41.6], sweep: [0, 15, 28, 37], gap: [18, 18, 18, 20], point: 0.3 };
 const TF12: Blades = { n: 9, r: [20, 30, 40, 50, 56], sweep: [0, 8.5, 16.5, 23.5, 25], gap: [13, 13, 11, 13, 15], point: 0.2 };
 const IS67: Blades = { n: 11, r: [19.5, 28, 38, 48, 56], sweep: [0, 10, 20, 30, 34], gap: [13, 14, 14, 14, 16], point: 0.2 };
@@ -2002,6 +2003,32 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     },
   },
   // An open frame, its flanges webbed at the corners.
+  // The ARGB fan of the Hyper 620S, Hyper 212 Spectrum V3 and L Core coolers.
+  'sickleflow-argb': {
+    ...EDGE,
+    body: (k) => {
+      const { h, f, b } = k;
+      k.duct(1.6, 2);
+      for (const [z0, z1] of [[f - 4.6, f], [b, b + 4.6]] as const) k.flange(octagon(h - 0.4, 6), z0, z1, [7.5, 2.4]);
+      k.posts(7.5, 5);
+      k.piece('pad', k.corner([[2.6, 7], [7, 2.6], [30, 2.6], [17, 9], [9, 17], [2.6, 30]]), f - 0.2, f + 0.3);
+      k.blind(7.5, 2.4, 0.4);
+      k.screws(7.5, 2.4, 4.4, 'pad', 0.6);
+      sideWedges(k, 4.8, 14, 46, 1);
+    },
+  },
+  // The Hyper 212 Black Edition's: five wide blades and a plain cap, straight-on.
+  'silencio-120': {
+    blades: SILENCIO, hub: 22.3, cap: 20.6, open: 57.5, back: 20, struts: { n: 4, w: 4, a: 45, bend: 20 },
+    frame: ['#232427', '#232427'], blade: ['#1c1d1f', '#1c1d1f'], capCol: ['#232427', '#232427'],
+    body: (k) => plainBody(k, 4),
+  },
+  // The Mobius with a navy ring, blades and corners (MasterAir MA824 Stealth).
+  'mobius-navy': {
+    blades: MOBIUS_7, hub: 22.6, cap: 21, open: 57.2, back: 20, struts: { n: 4, w: 4, a: 45, bend: 30 }, ringed: 1,
+    frame: ['#1d1e20', '#1d1e20'], blade: ['#1f2c40', '#1f2c40'], capCol: ['#24334a', '#24334a'],
+    body: (k) => coolerMasterBody(k, true),
+  },
   'cm-92': {
     blades: CM92, hub: 15, cap: 13.4, open: 43, back: 17, struts: { n: 4, w: 3.6, a: 45, bend: 0 },
     frame: ['#2a2b2e', '#2a2b2e'], blade: ['#2f3034', '#2f3034'], capCol: ['#36373b', '#36373b'],
@@ -2428,6 +2455,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     'p12-max': ['#5a5d62', '#b9bdc3'],
     'p12-max-argb': ['#76797e', '#d6d9dd'],
     t30: ['#7b7e83', '#7b7e83'],
+    'mobius-navy': ['#24334a', '#24334a'],
     'id-214': ['#85888e', '#85888e'],
     'tl-c12c-v1': ['#565c66', '#565c66'],
     'tl-9015-grey': ['#5d646c', '#5d646c'],

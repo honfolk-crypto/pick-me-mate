@@ -124,6 +124,8 @@ Lights drift through the rainbow, as the makers show them.
 | `titan-rx-ii` | Corsair iCUE LINK TITAN II 360 RX RGB | The newer TITAN cap | |
 | `atmos-ii` | Cooler Master MasterLiquid 240 / 360 Atmos II | Hexagonal block with a lit hexagonal mirror | |
 | `core-nex`, `-digital` | Cooler Master MasterLiquid 240 / 360 Core Nex, Digital | Rounded hexagon round a deep hole; the Digital shows a temperature in it | The temperature is an example |
+| `l-core` | Cooler Master MasterLiquid 240L / 360L Core ARGB (black and white) | Drum with slants cut in its face and a lit hexagon, off the maker's straight-on picture | The bracket is drawn 4 mm shorter each way than it is, to stay inside the size given |
+| `atmos` | Cooler Master MasterLiquid 240 / 360 Atmos (black and white) | Clear lit hexagon over a silver tray of slanted ribs | Rib spacing; the clear cap is drawn as light, not glass |
 | `asus-prime` | ASUS Prime LC 240 / 360 ARGB | Round lit cap, name on the side | |
 | `asus-tuf` | ASUS TUF Gaming LC III 240 / 360 ARGB | Cut-corner block, lit TUF mark, prints on the sides | |
 | `asus-proart` | ASUS ProArt LC 360 / 420 | Plain metal block, ribbed on the right of a white light bar with six gold marks, on a bracket with an eye at each corner | The bracket's eyes sit a little closer in than on the real one, to clear the board. The gold mark and lines on the radiator's sides aren't drawn |

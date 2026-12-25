@@ -182,6 +182,8 @@ export type MeasuredPumpId =
   | 'asus-proart'
   | 'noctua-lc1'
   | 'rog-strix'
+  | 'l-core'
+  | 'atmos'
   | 'core-nex'
   | 'core-nex-digital'
   | 'a13'
@@ -241,6 +243,14 @@ export const MEASURED_PUMPS: Record<string, MeasuredPumpId> = {
   'cool-corsair-icue-link-titan-ii-360-rx-rgb': 'titan-rx-ii',
   'cool-cooler-master-masterliquid-240-atmos-ii': 'atmos-ii',
   'cool-cooler-master-masterliquid-360-atmos-ii': 'atmos-ii',
+  'cool-cooler-master-masterliquid-240l-core-argb': 'l-core',
+  'cool-cooler-master-masterliquid-240l-core-argb-white': 'l-core',
+  'cool-cooler-master-masterliquid-360l-core-argb': 'l-core',
+  'cool-cooler-master-masterliquid-360l-core-argb-white': 'l-core',
+  'cool-cooler-master-masterliquid-240-atmos': 'atmos',
+  'cool-cooler-master-masterliquid-240-atmos-white': 'atmos',
+  'cool-cooler-master-masterliquid-360-atmos': 'atmos',
+  'cool-cooler-master-masterliquid-360-atmos-white': 'atmos',
   'cool-cooler-master-masterliquid-240-core-nex': 'core-nex',
   'cool-cooler-master-masterliquid-360-core-nex': 'core-nex',
   'cool-cooler-master-masterliquid-240-core-nex-digital': 'core-nex-digital',

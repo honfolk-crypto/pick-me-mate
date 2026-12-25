@@ -66,6 +66,11 @@ export type CoolerLookId =
   | 'hyper-212-halo'
   | 'hyper-622-halo'
   | 'hyper-411'
+  | 'hyper-620s'
+  | 'hyper-212-spectrum'
+  | 'hyper-212-be'
+  | 'hyper-612-apex'
+  | 'ma824'
   | 'hyper-212-3dhp'
   | 'frozn-a620'
   | 'frozn-a410'
@@ -199,6 +204,12 @@ export const COOLER_LOOKS: Record<string, Entry> = {
   'cool-cooler-master-hyper-212-halo-white': ['hyper-212-halo', 'white'],
   'cool-cooler-master-hyper-622-halo-black': ['hyper-622-halo', 'black'],
   'cool-cooler-master-hyper-622-halo-white': ['hyper-622-halo', 'white'],
+  'cool-cooler-master-hyper-620s': ['hyper-620s', 'silver'],
+  'cool-cooler-master-hyper-212-spectrum-v3': ['hyper-212-spectrum', 'silver'],
+  'cool-cooler-master-hyper-212-black-edition': ['hyper-212-be', 'black'],
+  'cool-cooler-master-hyper-612-apex': ['hyper-612-apex', 'black'],
+  'cool-cooler-master-hyper-612-apex-white': ['hyper-612-apex', 'white'],
+  'cool-cooler-master-masterair-ma824-stealth': ['ma824', 'black'],
   'cool-cooler-master-hyper-411-nano': ['hyper-411', 'black'],
   'cool-cooler-master-hyper-212-3dhp-black': ['hyper-212-3dhp', 'black'],
   'cool-id-cooling-frozn-a410-black': ['frozn-a410', 'black'],

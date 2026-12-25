@@ -449,6 +449,105 @@ function atmosHead(k: Head, screen: boolean) {
   k.paint.rib = { color: '#4d49b4', roughness: 0.95 };
   k.put('rib', tag);
 }
+/** The MasterLiquid L Core's sunken slants and stripes, off the maker's straight-on picture (y down). */
+const L_CORE: P[][] = [
+  [[-12.0, -24.1], [-8.8, -24.1], [-16.8, -16.2], [-20.0, -16.2]],
+  [[-7.6, -22.1], [22.1, -22.1], [21.7, -21.5], [-1.0, -21.5], [-13.9, -8.9], [-24.1, -8.9], [-23.8, -9.3], [-20.3, -9.3]],
+  [[13.6, -20.3], [20.2, -20.3], [18.6, -18.6], [12.0, -18.6]],
+  [[16.8, -6.3], [20.7, -6.3], [14.1, 0.4], [14.1, -3.4]],
+  [[-17.5, 6.5], [-15.9, 6.5], [-20.2, 10.9], [-22.1, 10.9]],
+  [[-15.7, 9.2], [-9.9, 9.2], [-10.2, 9.7], [-12.8, 9.7], [-23.0, 20.0], [-23.0, 16.6]],
+  [[-1.0, 11.5], [3.2, 11.2], [-5.8, 20.3], [-5.8, 16.5]],
+  [[-5.8, 27.2], [36.6, -15.2], [40.6, -15.2], [-5.8, 31.2]],
+  [[-2.1, 34.6], [42.4, -9.9], [46.9, -9.9], [2.4, 34.6]],
+  [[9.0, 34.6], [47.1, -3.6], [47.1, 2.6], [15.2, 34.6]],
+];
+/** MasterLiquid L Core: a drum with slants cut into its face and a lit hexagon, on a black four-cornered bracket. */
+function lCore(k: Head) {
+  const { h } = k;
+  const R = k.w / 2;
+  coldPlate(k, 54, 7);
+  const quarter: P[] = [[33.4, 30.2], [25.6, 38], [14.1, 38], [12.6, 36.5]];
+  const right = [...quarter.map(([x, y]) => [x, -y] as P).reverse(), ...quarter];
+  const bracket = shapeOf([...right, ...right.map(([x, y]) => [-x, -y] as P)]);
+  for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) {
+    const p = new THREE.Path();
+    p.absarc(x * 29.6, y * 30, 1.9, 0, Math.PI * 2, true);
+    bracket.holes.push(p);
+  }
+  k.put('foot', block(bracket, 7, 9.6, 6, 0.3), turned([[34.5, 7], [34.5, 23], [R - 1.4, 23], [R - 1.4, 25]]));
+  k.paint.foot = { color: '#1b1c1e', roughness: 0.6, metalness: 0.1 };
+  k.put('body', turned([[34, 25], [R, 25], [R, h - 3.6], [R - 1.2, h - 1.6], [34.8, h], [0.01, h]], 72));
+  const ink = k.white ? '#9a9ea4' : '#0a0b0c';
+  k.print(`l core ${k.white}`, 70, 70, (g) => {
+    g.save();
+    g.beginPath();
+    g.arc(0, 0, 34.3, 0, Math.PI * 2);
+    g.clip();
+    for (const p of L_CORE) {
+      const c = g.createLinearGradient(-10, 20, 25, -20);
+      c.addColorStop(0, k.white ? '#b4b8be' : '#0d0e0f');
+      c.addColorStop(1, k.white ? '#dfe1e5' : '#4a4c50');
+      g.fillStyle = c;
+      g.beginPath();
+      for (const [x, y] of p) g.lineTo(x, y);
+      g.closePath();
+      g.fill();
+    }
+    g.restore();
+    for (const [text, y] of [['MASTER', -2.2], ['LIQUID', 2.4]] as const) {
+      g.save();
+      g.translate(-22.8, 0);
+      word(text, 15.5, y, ink, '700', 1.15)(g);
+      g.restore();
+    }
+  }, 0, 0, h + 0.05);
+  const hex = (r: number): P[] => [[-12 + r, 5.2 - r * 0.4], [-12 + r, -5.2 + r * 0.4], [0, -9.4 + r], [12 - r, -5.2 + r * 0.4], [12 - r, 5.2 - r * 0.4], [0, 9.4 - r]].reverse().map(([x, y]) => [x!, y!] as P);
+  k.light(loft(hex(0), h + 0.1, hex(2), h + 0.1), wheel, 1);
+  k.tube = { z: 18, face: [35, 35] };
+}
+/** The first MasterLiquid Atmos: a clear hexagon over a silver tray of slanted ribs, lit from under its edge. */
+function atmosFirst(k: Head) {
+  const { h } = k;
+  const o = hexagon(k.w, k.d);
+  coldPlate(k, 54, 7);
+  k.put('foot', turned([[37, 7], [37, 12], [36, 14]]));
+  k.put('body', ...solid([o(4), 9], [o(2), 14], [o(0.4), 17], [o(0.4), h - 19]));
+  // The clear cap, brightest at its foot where the light comes in.
+  k.light(loft(o(0.2), h - 19, o(0), h - 14), wheel, 0.95);
+  k.light(loft(o(0), h - 14, o(0), h - 8), wheel, 0.42, true);
+  k.light(loft(o(0), h - 8, o(1.4), h - 1), wheel, 0.18, true);
+  k.light(loft(o(1.4), h - 1, o(2.4), h), wheel, 0.5, true);
+  k.light(loft(o(2.4), h, o(4.4), h - 6), wheel, 0.3, true);
+  k.light(loft(o(4.4), h - 6, o(6), h - 6), wheel, 1);
+  k.put('silver', loft(o(6), h - 6, o(6.6), h - 5), loft(o(6.6), h - 5, o(12.6), h - 5), loft(o(12.6), h - 5, o(14), h - 13));
+  k.paint.silver = { color: '#b4b7bb', roughness: 0.5, metalness: 0.45 };
+  k.light(face(o(14), h - 13), wheel, 0.55, true);
+  // Slanted ribs across the tray; the lower ones turn down at a corner on the left.
+  const inside = (p: P): boolean => o(13.4).every((a, i, all) => { const b = all[(i + 1) % all.length]!; return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= 0; });
+  const run = (from: P, dir: P): P => { let t = 0; while (t < 80 && inside([from[0] + dir[0] * (t + 0.5), from[1] + dir[1] * (t + 0.5)])) t += 0.5; return [from[0] + dir[0] * t, from[1] + dir[1] * t]; };
+  const rib = (pts: P[]) => k.put('silver', plate(band(pts, 1.7), h - 12, h - 6.2, 0.2));
+  const [cx, cy] = [Math.cos(28 * RAD), Math.sin(28 * RAD)];
+  for (let i = 0; i < 8; i++) {
+    const m: P = [cy * (i * 5.4 - 9), -cx * -1 * (i * 5.4 - 9)];
+    const at: P = [-m[0], m[1]];
+    if (inside(at)) rib([run(at, [-cx, -cy]), run(at, [cx, cy])]);
+  }
+  for (let i = 0; i < 4; i++) {
+    const at: P = [-14 + i * 7.4, -9 - i * 2];
+    if (inside(at)) rib([run(at, [0, -1]), at, run(at, [cx, cy])]);
+  }
+  const mid = (r: number): P[] => hexagon(23 - 2 * r, 20 - 2 * r)(0);
+  k.light(loft(mid(0), h - 12, mid(0), h - 5), wheel, 0.9, true);
+  k.light(loft(mid(0), h - 5, mid(0.7), h - 4.4), wheel, 1, true);
+  k.put('plate', face(mid(0.7), h - 4.4));
+  k.paint.plate = { color: '#9a9da1', roughness: 0.6, metalness: 0.4 };
+  k.print('atmos', 5, 22, (g) => {
+    g.rotate(Math.PI / 2);
+    word('ATMOS', 18, 0, '#2b2c2f', '800', 0.9)(g);
+  }, -k.w / 2 + 9.6, 0, h - 4.9);
+  k.tube = { z: 17, face: [k.w / 2 - 1, k.w / 2 - 1] };
+}
 /** MasterLiquid Core Nex: a deep hexagon cap with a lit line round it, over a round black pump. */
 function coreNex(k: Head, digital: boolean) {
   const { h } = k;
@@ -1336,6 +1435,8 @@ const DESIGNS: Record<MeasuredPumpId, (k: Head) => void> = {
   'rog-strix': (k) => strixHead(k, false),
   'asus-proart': proartHead,
   'noctua-lc1': noctuaHead,
+  'l-core': lCore,
+  atmos: atmosFirst,
   'core-nex': (k) => coreNex(k, false),
   'core-nex-digital': (k) => coreNex(k, true),
   nautilus: (k) => corsairHead(k, 'rs'),

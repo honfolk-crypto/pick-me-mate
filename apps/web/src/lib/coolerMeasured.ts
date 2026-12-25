@@ -13,7 +13,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { RAD, arcPts, block, dome, hueStrip, plate, shapeOf, withHole, type P } from './fanKit';
 import type { FanLookId } from './fanLookList';
 import type { CoolerFinish, CoolerLookId } from './coolerLookList';
-import { arctic, beQuiet, both, coolerMaster, crossedScythes, deepcool, digits, printTexture, thermalrightBlocks, word, type Draw } from './fanMarks';
+import { arctic, beQuiet, both, coolerMaster, crossedScythes, deepcool, digits, dot, printTexture, thermalrightBlocks, word, type Draw } from './fanMarks';
 import { merge } from './fanModel';
 import type { Registry } from './fanStyles';
 
@@ -54,6 +54,8 @@ interface Pipes {
   /** Ends above the top fin: how high, and their shape. */
   tip?: number;
   cap?: 1;
+  /** Those caps are dark. */
+  dark?: 1;
   copper?: 1;
 }
 interface TowerSpec {
@@ -1328,6 +1330,98 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     h: 157, w: 125, towers: [{ z: [15.3, 57.6], cut: [57.6, 10.4] }, { z: [-57, -14.9], cut: [57.6, 10.4] }], fins: [34.6, 148.3, 50], edge: 'wave', folds: [[0.4, 0.54]], pipes: { n: 6, sp: 17 }, base: { w: 42, d: 36, h: 14 }, cover: haloTop(20.6),
     fans: [{ at: 'mid', size: 120, bot: 28.8, look: 'mf120-halo2' }, { at: 'front', size: 120, bot: 28.8, look: 'mf120-halo2' }],
   }),
+  // Bare fins with the pipe ends standing out; measured from the maker's straight-on side pictures.
+  'hyper-620s': T({
+    h: 154.9, w: 123, towers: [{ z: [14, 56.4], cut: [59, 11] }, { z: [-59, -15.5], cut: [59, 11] }], fins: [35.5, 150, 51], edge: 'check', folds: [[0.42, 0.62]], pipes: { n: 6, sp: 16, tip: 4.5 }, base: { w: 42, d: 36, h: 14 },
+    fans: [{ at: 'mid', size: 120, bot: 28, look: 'sickleflow-argb' }, { at: 'front', size: 120, bot: 28, look: 'sickleflow-argb' }],
+  }),
+  'hyper-212-spectrum': T({
+    ...HYPER, w: 120, towers: one(-24.4, 23.4), fins: [33, 145, 47], folds: [[0.35, 0.67]], pipes: { n: 4, pins: [[46, -12.7], [28, -4], [28, 4], [46, 11.6]], tip: 6.6 },
+    cover: (c) => c.art('hyper spectrum', 24, 24, c.top + 0.56, 0, hexagon(20, '#8a8f95', 0.7)),
+    fans: [{ at: 'front', size: 120, bot: 30, look: 'sickleflow-argb' }],
+  }),
+  // A brushed plate, each pipe end in a black well under a metal cap.
+  'hyper-212-be': T({
+    h: 158.8, w: 116.5, towers: one(-25.5, 25.5), fins: [36, 151.6, 57], edge: 'flat', folds: [[0.3, 0.7]], base: { w: 38, d: 38, h: 14 },
+    pipes: { n: 4, pins: [[34.3, -12.5], [46.9, -4.2], [34.3, 4.2], [46.9, 12.5]], pins2: [[46.7, -12.5], [34.4, -4.2], [46.7, 4.2], [34.4, 12.5]], tip: 6.6, cap: 1, dark: 1 },
+    cover: (c) => {
+      c.k.put('cover0', 'cover', level(rect(58.4, -25.6, 25.6, 0.8), c.top + 0.6, 154.5, 0.3));
+      c.art('hyper black edition', 116, 50.6, 154.56, 0, (g) => {
+        g.fillStyle = '#3b3836';
+        g.fillRect(-57.6, -25, 115.2, 50);
+        for (let i = 0; i < 100; i++) {
+          g.fillStyle = i % 3 ? '#454240' : '#322f2e';
+          g.fillRect(-57.6 + ((i * 37) % 60), -25 + i * 0.5, 40 + ((i * 53) % 55), 0.16);
+        }
+        for (const [x, z] of [[34.3, -12.5], [46.9, -4.2], [34.3, 4.2], [46.9, 12.5], [-46.7, -12.5], [-34.4, -4.2], [-46.7, 4.2], [-34.4, 12.5]] as P[]) moved(x, z, dot(6.1, '#0a0a0b'))(g);
+        for (const [x, z] of [[-46.7, 17], [46.5, -17]] as P[]) moved(x, z, both(dot(4.2, '#0a0a0b'), dot(2.8, '#2c2b2b')))(g);
+        moved(0, 0, both(hexagon(26, '#0e0e0f', 3), coolerMaster(27.5, '#aeaba7')), 90)(g);
+      });
+    },
+    fans: [{ at: 'front', size: 120, bot: 30, look: 'silencio-120' }],
+  }),
+  // Closed in: a lid from front to back, a frame round the fan at each end and a rail up each corner.
+  'hyper-612-apex': T({
+    h: 159, w: 120, towers: one(-21.5, 21.5), fins: [35, 148, 52], edge: 'flat', folds: [[0.42, 0.58]], pipes: { n: 6, pins: [[52, -15], [38, -9], [24, -3], [24, 3], [38, 9], [52, 15]], tip: 2 }, base: { w: 42, d: 40, h: 14 },
+    cover: (c) => {
+      const [x, z] = [63.5, 57];
+      const lid = (y0: number, y1: number, z0: number, z1: number) => c.k.put('cover0', 'cover', level(z0 < 0 && z1 < 0 ? [[-x + 4, z0], [x - 4, z0], [x, z0 + 4], [x, z1], [-x, z1], [-x, z0 + 4]] : [[-x, z0], [x, z0], [x, z1 - 4], [x - 4, z1], [-x + 4, z1], [-x, z1 - 4]], y0, y1, 0.9));
+      lid(151, c.h, -z, -27.4);
+      lid(151, c.h, -26.8, z);
+      // Over tall memory the front frame and its posts stop short, their opening cut through at the bottom.
+      const R = 58.6;
+      const frame = (low: number) => {
+        const open = low > 90 - R;
+        const a = Math.asin(Math.min(1, (90 - low) / R));
+        const arc = Array.from({ length: 41 }, (_, i) => { const t = -a + ((Math.PI + 2 * a) * i) / 40; return [R * Math.cos(t), 90 + R * Math.sin(t)] as P; });
+        const f = shapeOf([[-x + 0.6, low + 4], [-x + 5, low], ...(open ? arc.reverse() : []), [x - 5, low], [x - 0.6, low + 4], [x - 0.6, 150.6], [22, 150.6], [18, 155], [-18, 155], [-22, 150.6], [-x + 0.6, 150.6]]);
+        if (!open) {
+          const hole = new THREE.Path();
+          hole.absarc(0, 90, R, 0, Math.PI * 2, true);
+          f.holes.push(hole);
+        }
+        return block(f, 48.4, 56.6, 48, 0.8);
+      };
+      const low = c.ram && c.ram.z < z ? Math.max(28, c.ram.top + 2.5) : 28;
+      c.k.put('cover1', 'rim', frame(low));
+      c.k.put('cover2', 'rim', frame(28).rotateY(Math.PI));
+      for (const s of [1, -1]) {
+        const rail = (part: string, y0: number, y1: number, z0: number, z1: number) => c.k.put(part, 'cover', bar(s * 62 - 1.4, s * 62 + 1.4, y0, y1, z0, z1));
+        rail('cover1', low + 2, 151, 44, 48.6);
+        rail('cover2', 30, 151, -48.6, -44);
+        rail('cover2', 30, 34, -48.4, Math.min(48.4, c.ram ? c.ram.z - 1 : 99));
+        rail('cover2', 34, 151, -30, -26);
+      }
+      c.art(`hyper 612 ${c.white}`, 120, 24, c.h + 0.06, 42, moved(-46, 0, hexagon(19, c.white ? '#a9adb3' : '#6c6f74', 0.7), 90));
+    },
+    fans: [{ at: 'back', size: 120, bot: 30, look: 'mobius-120', noClip: 1 }, { at: 'front', size: 120, bot: 30, look: 'mobius-120', noClip: 1 }],
+  }),
+  // Two brushed plates bent down along their edges and a lower bridge with the badge between them.
+  ma824: T({
+    h: 165.6, w: 148, towers: [{ z: [7.7, 57.8], cut: [65.8, 20] }, { z: [-73.5, -27.3] }], fins: [44, 156, 56], edge: 'flat', folds: [[0.16, 0.28], [0.72, 0.84]], pipes: { n: 8, sp: 17, zig: 5.8, tip: 6 }, base: { w: 54, d: 42, h: 14 }, darkArms: 1,
+    cover: (c) => {
+      const bent = (pts: P[], half: number) => c.k.put('cover0', 'cover', plate([...pts, ...pts.map(([z, y]) => [z, y - 1.6] as P).reverse()], -half, half, 0.2).rotateY(-Math.PI / 2));
+      bent([[-77.4, 160], [-71.8, 165.4], [-29.8, 165.4], [-20.3, 158.8]], 75);
+      bent([[5.3, 158.8], [14, 165.4], [52.5, 165.4], [57.8, 160]], 75);
+      bent([[-22, 158.7], [7, 158.7]], 46);
+      for (const [z0, z1] of [[-71.8, -29.8], [14, 52.5]] as const) {
+        const m = (z0 + z1) / 2;
+        c.art(`ma824 brushed ${m}`, 148, z1 - z0, 165.46, m, (g) => {
+          for (let i = 0; i < 80; i++) {
+            g.fillStyle = i % 2 ? '#2f3033' : '#1c1d1f';
+            g.fillRect(-74 + ((i * 41) % 70), (z0 - z1) / 2 + ((z1 - z0) * i) / 80, 60 + ((i * 29) % 50), 0.18);
+          }
+        });
+        c.k.put('cover0', 'rim', new THREE.CylinderGeometry(4.6, 5, 1.2, 28).translate(0, 165.4, m));
+        c.art(`ma824 screw ${m}`, 10, 10, 166.04, m, (g) => {
+          line(g, [[-3, 0], [3, 0]], 1.5, '#17181a');
+          line(g, [[0, -3], [0, 3]], 1.5, '#17181a');
+        });
+      }
+      c.art('ma824', 30, 30, 158.8, -7.5, moved(0, 0, both(hexagon(25, '#0d0e0f', 3), coolerMaster(25, '#b9bcc0')), 90));
+    },
+    fans: [{ at: 'mid', size: 135, d: 26, bot: 21, look: 'mobius-navy', noClip: 1 }, { at: 'front', size: 120, bot: 37.5, look: 'mobius-navy' }],
+  }),
   // The small one with a 92 mm fan on a plate, two bent arms holding it round the fins.
   'hyper-411': T({
     h: 136, w: 86, towers: one(-36.5, 20.4), fins: [31.4, 124.6, 39], edge: 'flat', folds: [], pipes: { n: 4, pins: [[30, -26.4], [30, -14.3], [30, -2.1], [30, 10]], tip: 11 }, base: { w: 40, d: 36, h: 12 },
@@ -1461,7 +1555,7 @@ function base(k: Kit, b: TowerSpec['base'], along: 'x' | 'z', dark = false) {
 function tip(k: Kit, p: Pipes, x: number, z: number, top: number) {
   const h = p.tip;
   if (!h) return;
-  if (p.cap) k.put('pipes', 'screw', new THREE.CylinderGeometry(4.2, 4.2, h, 18).translate(x, top + h / 2, z));
+  if (p.cap) k.put('pipes', p.dark ? 'cover2' : 'screw', new THREE.CylinderGeometry(4.2, 4.2, h, 18).translate(x, top + h / 2, z));
   else k.put('pipes', 'pipe', new THREE.LatheGeometry([[3.1, 0], [3.1, h * 0.38], [2.5, h * 0.62], [1.3, h * 0.94], [0.01, h]].map(([r, y]) => new THREE.Vector2(r, y)), 14).translate(x, top, z));
 }
 
@@ -1783,7 +1877,7 @@ export function measuredCooler(look: CoolerLookId, finish: CoolerFinish, room: C
     cover: () => std({ color: paint, metalness: 0.15, roughness: 0.6 }),
     slate: () => std({ color: '#3d4047', metalness: 0.2, roughness: 0.55 }),
     cover2: () => std({ color: '#4d5056', metalness: 0.4, roughness: 0.5 }),
-    rim: () => std({ color: '#c3c7cc', metalness: 0.85, roughness: 0.3 }),
+    rim: () => std(look === 'hyper-612-apex' ? (white ? { color: '#eef0f2', metalness: 0.1, roughness: 0.5 } : { color: '#858b92', metalness: 0.5, roughness: 0.45 }) : { color: '#c3c7cc', metalness: 0.85, roughness: 0.3 }),
     screw: () => std({ color: '#c9ccd1', metalness: 0.85, roughness: 0.3 }),
     spring: () => std({ color: '#1a1b1e', metalness: 0.5, roughness: 0.4 }),
     clip: () => std(shiny === 'black' || look === 'pure-rock-3' ? { color: '#17181b', metalness: 0.5, roughness: 0.4 } : { color: '#b9bdc3', metalness: 0.85, roughness: 0.3 }),

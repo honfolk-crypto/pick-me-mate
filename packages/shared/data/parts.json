@@ -30702,6 +30702,60 @@
  },
  {
   "category": "cool",
+  "slug": "cool-cooler-master-hyper-212-spectrum-v3",
+  "name": "Hyper 212 Spectrum V3",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "RR-S4NA-17PA-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/hyper-212-spectrum-v3/",
+  "specs": {
+   "h": 152,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu",
+    "fc": "argb"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-hyper-212-black-edition",
+  "name": "Hyper 212 Black Edition",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "RR-212S-20PK-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/hyper-212-black-edition/",
+  "specs": {
+   "h": 158.8,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-cooler-master-hyper-212-3dhp-black",
   "name": "Hyper 212 3DHP Black",
   "brand": "Cooler Master",
@@ -30750,6 +30804,34 @@
     ],
     "col": "black",
     "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-hyper-620s",
+  "name": "Hyper 620S",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "RR-D6NA-17PA-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/hyper-620s/",
+  "specs": {
+   "h": 154.9,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu",
+    "fc": "argb"
    }
   }
  },
@@ -30804,6 +30886,89 @@
     ],
     "col": "white",
     "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-hyper-612-apex",
+  "name": "Hyper 612 APEX Black",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "MAP-T6PN-225PK-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/hyper-612-apex/",
+  "specs": {
+   "h": 159,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-hyper-612-apex-white",
+  "name": "Hyper 612 APEX White",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.coolermaster.com/en-global/products/hyper-612-apex/",
+  "specs": {
+   "h": 159,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterair-ma824-stealth",
+  "name": "MasterAir MA824 Stealth",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "MAM-D8PN-318PK-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterair-ma824-stealth/",
+  "specs": {
+   "h": 165.6,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     135,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
    }
   }
  },
@@ -30954,6 +31119,115 @@
     "w": 87,
     "d": 92.5,
     "h": 38.5
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-240-atmos",
+  "name": "MasterLiquid 240 Atmos",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D24M-A25PZ-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-240-atmos/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 81,
+    "d": 84.9,
+    "h": 53.2
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-240-atmos-white",
+  "name": "MasterLiquid 240 Atmos White",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D24M-A25PZ-RW",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-240-atmos-white/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 81,
+    "d": 84.9,
+    "h": 53.2
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-360-atmos",
+  "name": "MasterLiquid 360 Atmos",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-240-atmos/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 81,
+    "d": 84.9,
+    "h": 53.2
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-360-atmos-white",
+  "name": "MasterLiquid 360 Atmos White",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLX-D36M-A25PZ-RW",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-360-atmos-white/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 81,
+    "d": 84.9,
+    "h": 53.2
    }
   }
  },
@@ -31199,6 +31473,116 @@
     "w": 78.5,
     "d": 83.6,
     "h": 68.6
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-240l-core-argb",
+  "name": "MasterLiquid 240L Core ARGB",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLW-D24M-A18PZ-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-240l-core-argb/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 76,
+    "h": 47
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-240l-core-argb-white",
+  "name": "MasterLiquid 240L Core ARGB White",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLW-D24M-A18PZ-RW",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-240l-core-argb-white/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 76,
+    "h": 47
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-360l-core-argb",
+  "name": "MasterLiquid 360L Core ARGB",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLW-D36M-A18PZ-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-360l-core-argb/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 76,
+    "h": 47
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-masterliquid-360l-core-argb-white",
+  "name": "MasterLiquid 360L Core ARGB White",
+  "brand": "Cooler Master",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MLW-D36M-A18PZ-RW",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/masterliquid-360l-core-argb-white/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 76,
+    "h": 47
    }
   }
  },
@@ -50419,6 +50803,49 @@
    "cfm": 75.2,
    "led": "ARGB",
    "conn": "4-pin PWM + 3-pin ARGB",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-cooler-master-mobius-140p-argb",
+  "name": "Mobius 140P ARGB Black",
+  "brand": "Cooler Master",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "MFZ-M4DN-19NP2-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/mobius-140p-argb/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1900,
+   "cfm": 76.5,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-cooler-master-mobius-120-black-edition",
+  "name": "Mobius 120 Black Edition",
+  "brand": "Cooler Master",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "MFZ-M2NK-21NPK-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/mobius-120-black-edition/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2050,
+   "cfm": 63.1,
+   "conn": "4-pin PWM",
    "col": [
     "Black"
    ]
