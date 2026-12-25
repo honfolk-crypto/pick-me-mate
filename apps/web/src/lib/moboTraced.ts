@@ -456,8 +456,10 @@ function shape(c: TracedInput): Shapes {
     const span: Rows[number] = [0, PORT_OUT, Math.max(0, Math.min(...ports.map((p) => p.y)) - 1), Math.min(h, Math.max(...ports.map((p) => p.y + p.h)) + 1)];
     putTall(rearPorts(ports.map((p) => ({ ...p, y: Math.max(0.2, p.y) })), !!c.rear), top, span);
     // Ports standing in the open need a body behind their mouth, where the layout has none: one for each stack.
+    // It ends where a cover over the ports begins.
+    const coverFrom = (y0: number, y1: number) => Math.min(...L.covers.filter((v) => v.h > 25).flatMap((v) => rowsOf(v.p).flatMap(([x, , a, b]) => (b > y0 && a < y1 ? [x] : []))), Infinity);
     const backed = (y0: number, y1: number) =>
-      L.covers.some((v) => v.h > 25 && rowsOf(v.p).some(([x, , a, b]) => x < 14 && b > y0 && a < y1)) ||
+      coverFrom(y0, y1) < 5 ||
       L.boxes.some(([x, y, , b, z]) => z > 9 && x < 12 && y < y1 && y + b > y0);
     const stacks: { y0: number; y1: number; z: number; audio: boolean }[] = [];
     for (const p of [...ports].sort((a, b) => a.y - b.y)) {
@@ -466,7 +468,7 @@ function shape(c: TracedInput): Shapes {
       if (last && p.y < last.y1 - 1) Object.assign(last, { y1: Math.max(last.y1, p.y + p.h), z: Math.max(last.z, p.z1), audio: last.audio && audio });
       else stacks.push({ y0: p.y, y1: p.y + p.h, z: p.z1, audio });
     }
-    for (const q of stacks) if (!backed(q.y0, q.y1)) box(PORT_OUT, q.audio ? 13 : 18, Math.max(0, q.y0 - 0.3), Math.min(h, q.y1 + 0.3), 0, q.z + 0.5, black, mat(q.audio ? '#1d1d20' : '#b4b8be', q.audio ? 0.05 : 0.8, q.audio ? 0.55 : 0.36));
+    for (const q of stacks) if (!backed(q.y0, q.y1)) box(PORT_OUT, Math.min(q.audio ? 13 : 18, coverFrom(q.y0, q.y1)), Math.max(0, q.y0 - 0.3), Math.min(h, q.y1 + 0.3), 0, q.z + 0.5, black, mat(q.audio ? '#1d1d20' : '#b4b8be', q.audio ? 0.05 : 0.8, q.audio ? 0.55 : 0.36));
     if (c.rear) {
       // The maker's picture of the plate, or on the fronts of the bare ports, facing the rear.
       const V = REAR_VIEW;
