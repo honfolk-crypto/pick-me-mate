@@ -61,8 +61,11 @@ no layout yet, so a new catalogue board still gets drawn.
 
 ## Best guesses (flagged)
 
-- **Heights.** Makers don't publish how tall heatsinks and covers are. They were judged from side photos and from how far
-  each part leans in its picture. Nothing is drawn over 43.8 mm, the height of the case's I/O opening.
+- **Heights.** Makers don't publish how tall heatsinks and covers are. The flat covers (M.2, chipset) were measured on
+  about 70 boards by matching the maker's angled photos to the straight one; the same way the card slot comes out at
+  10.5 mm, and is 11. Thin M.2 covers that could not be measured have the maker's usual height (12.5 to 14 mm). The rear
+  port cover and the heatsinks round the processor were judged from side photos and from how far they lean in the picture.
+  Nothing is drawn over 43.8 mm, the height of the case's I/O opening.
 - **Blurry up close:** the 18 ASRock boards, and others whose maker has no larger picture on Icecat.
 - **ASRock boards (18)** have no straight-on photo. Theirs are angled product photos flattened by the mounting holes, with plugs
   and headers from the layout drawing in each manual: allow 2 to 4 mm.
