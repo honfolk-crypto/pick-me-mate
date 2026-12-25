@@ -208,9 +208,15 @@ const cross: Draw = (g) => {
   }
   fill(g, '#d5d7da', [[-0.86, -0.1], [-0.74, 0], [-0.86, 0.1]], [[0.86, -0.1], [0.74, 0], [0.86, 0.1]]);
 };
-/** The blue grey of Gigabyte's Gaming cards. */
-export const SLATE = '#66788a';
-export const gigabyteG: Draw = (g, ink) => stroke(g, ink, 0.21, [[0.52, -0.36], [-0.12, -0.36], [-0.44, 0.34], [0.2, 0.34], [0.36, -0.02], [0.02, -0.02]]);
+const G_CUTS: P[][] = [
+  [[-0.56, -0.39], [-0.42, -0.51], [-0.35, -0.43], [0.64, -0.40], [0.64, -0.35], [0.54, -0.25], [-0.29, -0.25], [0.19, 0.26], [0.30, 0.26], [0.51, 0.52], [0.14, 0.53], [-0.55, -0.23]],
+  [[-0.39, -0.52], [0.64, -0.51], [0.64, -0.42], [-0.32, -0.44]],
+  [[-0.63, -0.35], [-0.58, -0.37], [-0.56, -0.21], [0.10, 0.49], [0.09, 0.53], [0.03, 0.52], [-0.64, -0.18], [-0.65, -0.30]],
+  [[-0.63, 0.04], [-0.18, 0.51], [-0.48, 0.51], [-0.64, 0.37]],
+  [[0.31, 0.06], [0.63, 0.05], [0.64, 0.38], [0.53, 0.49], [0.32, 0.25]],
+];
+/** The Gaming cards' G, cut from five slanted pieces. */
+export const gigabyteG: Draw = (g, ink) => fill(g, ink, ...G_CUTS);
 const msiTicks: Draw = (g) => {
   for (const a of [0.9, 2.2, 4.4]) circle(g, '#e0662f', 0.06, 0.86, a, a + 0.12);
 };
@@ -366,7 +372,7 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'gb-windforce': [gigabyte],
   'gb-low': [{ draw: word('GIGABYTE', 1.7, 0, '900'), ink: PALE, disc: '#434448' }],
   'gb-eagle': [{ draw: all(silver, word('EAGLE', 1.45, 0, '700')), ink: '#1f93c4', keep: 1 }, { draw: all(silver, word('GIGABYTE', 1.55, 0, '900')), ink: INK }],
-  'gb-gaming': [{ draw: word('GIGABYTE', 1.6, 0, '900'), ink: '#ffffff', disc: SLATE }, { draw: gigabyteG, ink: '#ffffff', disc: SLATE }],
+  'gb-gaming': [{ draw: word('GIGABYTE', 1.6, 0, '900'), ink: '#ffffff', disc: '#46525f' }, { draw: gigabyteG, ink: '#ffffff', disc: '#46525f' }],
   aorus: [
     { draw: all(dashRing(2, 0.2, 0.04), globe, word('AORUS', 1.25, 0, 'italic 900')), ink: PALE },
     { draw: all(dashRing(2, 0.2, 0.04), eagle), ink: PALE },

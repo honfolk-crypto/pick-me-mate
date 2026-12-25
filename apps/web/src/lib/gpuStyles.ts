@@ -1101,7 +1101,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     };
     B.draw(pen);
     // A gap in the edge where the power plug sits, unless the plate covers it.
-    const notch: [number, number, number] | null = B.closed || c.fe || L.plug.hidden || h < 90 ? null : B.gap ? [B.gap[0] * len, B.gap[1] * len, B.gap[2] * (yt - yb)] : [plugX - plugW / 2 - 4, plugX + plugW / 2 + 4, 13];
+    const gap = typeof B.gap === 'function' ? B.gap(c.chip ?? '') : B.gap;
+    const notch: [number, number, number] | null = B.closed || c.fe || L.plug.hidden || h < 90 ? null : gap ? [gap[0] * len, gap[1] * len, gap[2] * (yt - yb)] : [plugX - plugW / 2 - 4, plugX + plugW / 2 + 4, 13];
     const clear = (p: Pt[]) => !notch || p.every(([x, y]) => x < notch[0] - 1 || x > notch[1] + 1 || y < yt - notch[2] - 1.5);
     return { windows, slots: slots.filter(clear), screws: screws.filter((q) => clear([[q.x - 3, q.y + 3], [q.x + 3, q.y + 3]])), springs, raised, prints, over, notch, words: printed, fan: fan as { x: number; y: number; r: number } | null };
   }

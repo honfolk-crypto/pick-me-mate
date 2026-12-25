@@ -6,7 +6,7 @@
  * sit so one drawing suits the two and three fan cards of a line. Panels are cut round the fan openings by the kit.
  */
 import type { TextOpts } from './gpuBacks';
-import { challenger, icon, pnyMark, ROG, type Draw } from './gpuBadges';
+import { challenger, gigabyteG, icon, pnyMark, ROG, type Draw } from './gpuBadges';
 import type { GpuLookId } from './gpuLookList';
 import { plate, ribbon, type Pt } from './gpuShapes';
 
@@ -741,31 +741,43 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     corners: [{ cut: 12 }, { cut: 12 }, { cut: 5 }, { cut: 5 }],
     lip: { col: '#2e2f32' },
     face(k) {
-      const P: Paint = { col: '#2f3033' };
+      const P: Paint = { col: '#393c3d' };
       const D: Paint = { col: '#131416' };
       const B: Paint = { col: '#515e6b' };
       const { len: L, yb, yt, fy } = k;
       const [first, last] = [k.xs[0]!, k.xs.at(-1)!];
-      const c = Math.min(27, yt - yb - 20);
+      const c = Math.min(20, yt - yb - 20);
       // The dark plate between two blue grey corners, a bright edge along each cut.
-      k.panel([[12, yb + 1.5], [L - 12, yb + 1.5], [L - 2, yb + 12], [L - 2, yt - c], [L - c, yt - 2], [c, yt - 2], [2, yt - c], [2, yb + 12]], P, { down: 0.2 });
-      k.panel([[0.8, yt - c - 6], [0.8, yt - 6], [6, yt - 0.8], [c + 6, yt - 0.8]], B, { bevel: 1 });
-      k.panel([[L - 0.8, yt - c - 6], [L - 0.8, yt - 6], [L - 6, yt - 0.8], [L - c - 6, yt - 0.8]], B, { bevel: 1 });
+      k.panel([[12, yb + 1.5], [L - 12, yb + 1.5], [L - 2, yb + 12], [L - 2, yt - c], [L - c, yt - 2], [c, yt - 2], [2, yt - c], [2, yb + 12]], P, { down: 0.6 });
+      k.panel([[0.8, yt - c - 3], [0.8, yt - 6], [6, yt - 0.8], [c + 3, yt - 0.8]], B, { bevel: 1 });
+      k.panel([[L - 0.8, yt - c - 3], [L - 0.8, yt - 6], [L - 6, yt - 0.8], [L - c - 3, yt - 0.8]], B, { bevel: 1 });
       const edge = (s: 1 | -1, a: number, b: number) => {
         const x = (q: number) => (s > 0 ? q : L - q);
-        k.line([[x(2.5 + a), yt - c - 7 + a], [x(2.5 + b), yt - c - 7 + b]], 2.2, { col: '#a3a5a7', fin: 'metal' });
+        k.line([[x(2.5 + a), yt - c - 4.5 + a], [x(2.5 + b), yt - c - 4.5 + b]], 1.3, { col: '#7d8084', fin: 'metal' });
       };
-      edge(1, 0, 15);
-      edge(1, 17, 27);
-      edge(-1, 0, 14);
-      k.pen([[4.5, yt - 13], [10, yt - 13], [9, yt - 7], [4.5, yt - 13]], 0.7, '#8391a0');
-      k.text('G', L - 9.5, yt - 11, 10, '#ffffff', { rot: 90, style: 'italic 900', stretch: 1.2, high: 1 });
+      edge(1, 0, 6);
+      edge(1, 8, 20);
+      k.line([[L - 4, yt - c - 9], [L - 20, yt - 9 + 3]], 1.6, D);
+      k.pen([[4.5, yt - 9.5], [8.5, yt - 9.5], [8, yt - 5.5], [4.5, yt - 9.5]], 0.6, '#8391a0');
+      k.mark((g, ink) => {
+        g.rotate(Math.PI / 4);
+        gigabyteG(g, ink);
+      }, L - 7.6, yt - 7.8, 10, '#ffffff');
       // Ribs along the top from the first fan on, a dark slot through them, then a finely woven panel down to a step.
       const mid = k.gaps.at(-1)!;
-      k.panel([[first + k.r * 0.9, yt - 13], [mid + 8, yt - 13], [mid - 8, fy + 27], [k.gaps[0]! - 3, fy + 27]], { col: '#26272a', fin: 'mesh' }, { down: 0.5 });
-      for (let x = first + 6; x < first + 72; x += 5) k.line([[x, yt - 13], [x + 5, yt - 4]], 2.2, { col: '#25262a' });
+      k.panel([[4, fy + 27], [4, yt - c - 5], [c + 5, yt - 4], [mid + 21, yt - 4], [mid - 6, fy + 27]], { col: '#232426' }, { down: 0.35 });
+      k.panel([[first + k.r * 0.9, yt - 13], [mid + 13, yt - 13], [mid - 6, fy + 27], [k.gaps[0]! - 3, fy + 27]], { col: '#1f2022', fin: 'mesh' }, { down: 0.12 });
+      // Speckled plastic below it.
+      for (let i = 0; i < 260; i++) {
+        const [x, y] = [5 + ((i * 0.618034) % 1) * (L - 10), yb + 4 + ((i * 0.754878) % 1) * (yt - yb - 12)];
+        if (y > fy + 25 && x < mid + 24) continue;
+        if (k.xs.some((q) => Math.hypot(x - q, y - fy) < k.r + 2.5)) continue;
+        k.pen([[x, y], [x + 0.5 + (i % 3) * 0.3, y + 0.4]], 0.6 + (i % 4) * 0.2, '#17181a');
+      }
+      for (let x = first + 6; x < first + 72; x += 5) k.line([[x, yt - 13], [x + 5, yt - 4]], 2.2, { col: '#34363a' });
       k.line([[first + 32, yt - 8], [mid + 6, yt - 8]], 2, D);
-      k.text('GAMING', mid - 6, yt - 15.5, 22, '#17181a', { style: 'italic 900', stretch: 1.5, high: 1 });
+      k.text('GAMING', mid - 6, yt - 15.5, 22, '#3a3c3f', { style: 'italic 900', stretch: 1.5, high: 1 });
+      k.line([[mid + 21, yt - 4.5], [mid - 3, fy + 29]], 0.8, { col: '#8a8d90', fin: 'metal' });
       for (const m of k.gaps) k.line([[m - 7, fy + 25.5], [m + 7, fy + 25.5]], 0.8, D);
       // The see-through end of the plate that slides along the edge.
       k.panel([[L * 0.415, yt - 0.6], [L * 0.85, yt - 0.6], [L * 0.74, yt - 1.4], [L * 0.7, yt - 9], [L * 0.44, yt - 9], [L * 0.42, yt - 6]], { col: '#3f4043', fin: 'gloss' }, { down: -1.6 });

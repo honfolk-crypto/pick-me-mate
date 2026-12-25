@@ -51,6 +51,8 @@ export interface BackPen {
   over(): void;
 }
 
+type Gap = [x0: number, x1: number, deep: number];
+
 export interface Back {
   col: string;
   fin?: Finish;
@@ -65,7 +67,7 @@ export interface Back {
   /** No gap in the edge for the power plug. */
   closed?: 1;
   /** Or a wider, deeper gap there: [start, end, depth] as shares of the length and height. */
-  gap?: [x0: number, x1: number, deep: number];
+  gap?: Gap | ((chip: string) => Gap | undefined);
   draw(b: BackPen): void;
 }
 
@@ -490,6 +492,70 @@ function gamingRtx(b: BackPen) {
   b.screws(q([60, 978], [60, 1268], [1193, 945], [1273, 1335]));
 }
 
+/** Small squares that grow towards the middle of a slanted patch. */
+const squares = (b: BackPen, x: number, y: number, nx: number, ny: number, lean: number, col: string) => {
+  for (let i = 0; i < nx; i++)
+    for (let j = 0; j < ny; j++) {
+      const r = 1.2 + 2.6 * Math.sin(((i + 1) / (nx + 1)) * Math.PI) * Math.sin(((j + 1) / (ny + 1)) * Math.PI);
+      const [cx, cy] = [x + i * 13 + j * lean, y + j * 13];
+      b.poly(col, [cx - r, cy - r], [cx + r, cy - r], [cx + r, cy + r], [cx - r, cy + r]);
+    }
+};
+const BRASS = '#8a7a60';
+
+/** Radeon RX 9070 GAMING: a ribbed band that bends down to the edge, the AMD box, a small round cornered window. */
+function gaming9070(b: BackPen) {
+  const D = '#1d1c1d';
+  const L = '#5b5958';
+  b.poly(D, [285, 302], [945, 302], [985, 322], [1290, 690], [1192, 690], [935, 378], [900, 362], [285, 362], [275, 350], [275, 312]);
+  for (let i = 1; i < 8; i++) b.line('#343233', 1.8, [285, 302 + i * 7.5], [938 - i * 4, 302 + i * 7.5], [980 - i * 5, 322 + i * 7], [1290 - i * 12, 690]);
+  b.text('GAMING', 467, 332, 275, '#0f0f10', { style: 'italic 900', stretch: 1.5 });
+  b.text('GIGABYTE', 488, 405, 315, '#bfbbb5', { style: '800' });
+  // Moulded outlines.
+  b.line(L, 2.4, [192, 200], [280, 293], [880, 293], [975, 200]);
+  b.line(L, 2.4, [235, 640], [235, 412], [275, 371], [890, 371], [945, 396], [1195, 690]);
+  b.line(L, 2.4, [1345, 690], [1115, 440], [1088, 405], [1088, 325], [1115, 297]);
+  b.line(L, 2.4, [1285, 675], [1370, 594], [1384, 594], [1384, 660], [1366, 677], [1285, 677]);
+  // The AMD box, in gloss black.
+  b.poly('#111112', [342, 493], [365, 493], [250, 636], [222, 650], [218, 636]);
+  b.line('#111112', 3.4, [350, 494], [518, 494], [625, 604], [625, 640], [602, 654], [232, 654]);
+  b.line('#111112', 3.4, [348, 543], [495, 543], [546, 606], [546, 628], [534, 640], [258, 640], [246, 628], [348, 543]);
+  amd(b, 400, 601, 168, '#111112');
+  b.line('#19191a', 2.6, [642, 622], [812, 622], [782, 652], [612, 652], [642, 622]);
+  for (let i = 0; i < 6; i++) b.poly('#121213', [286 + i * 12, 276], [292 + i * 12, 276], [297 + i * 12, 285], [291 + i * 12, 285]);
+  squares(b, 806, 386, 7, 9, 9, '#1b1a1b');
+  for (let i = 0; i < 8; i++) b.line('#232223', 4, [1212 + i * 11, 200], [1392, 372 - i * 11]);
+  b.window([1140, 297], [1310, 297], [1333, 320], [1333, 588], [1310, 612], [1140, 612], [1118, 590], [1118, 319]);
+  b.screws([[442, 230], [672, 230], [820, 268], [440, 463], [672, 463], [262, 548], [788, 598], [1340, 266], [1343, 647], [292, 213]], '#1a1a1b');
+  b.screws([[558, 211], [1084, 211], [1084, 495], [555, 635]], BRASS);
+}
+
+/** Radeon RX 9060 XT GAMING: the band runs straight along the plate and bends into a tall window. */
+function gaming9060(b: BackPen) {
+  b.from(115, 65, 1432, 550);
+  const D = '#1f2122';
+  const L = '#5d605e';
+  b.poly(D, [188, 186], [862, 186], [904, 204], [1018, 332], [1018, 455], [852, 276], [825, 258], [188, 258]);
+  for (let i = 1; i < 9; i++) b.line('#363938', 1.8, [188, 186 + i * 8], [860 - i * 4, 186 + i * 8], [900 - i * 5.5, 204 + i * 8], [1018, 332 + i * 13.6]);
+  b.poly('#111213', [188, 171], [938, 171], [934, 182], [188, 182]);
+  b.text('GAMING', 333, 219, 265, '#101112', { style: 'italic 900', stretch: 1.5 });
+  amd(b, 275, 308, 146, '#131415');
+  b.text('GIGABYTE', 685, 450, 352, '#c1c0b6', { style: '800' });
+  for (const [x0, x1] of [[232, 300], [306, 394], [400, 462]] as const) b.poly('#131415', [x0, 449], [x1, 449], [x1 + 12, 461], [x0 - 8, 461]);
+  for (let i = 0; i < 5; i++) b.poly('#121314', [190 + i * 11, 153], [196 + i * 11, 153], [200 + i * 11, 160], [194 + i * 11, 160]);
+  b.line(L, 2.4, [120, 72], [166, 78], [188, 122], [188, 162], [742, 162], [832, 72]);
+  b.line(L, 2.4, [188, 262], [820, 262], [850, 280], [1040, 476], [1040, 548]);
+  b.line(L, 2.4, [188, 262], [188, 488], [126, 540]);
+  b.line(L, 2.4, [200, 520], [838, 520], [850, 535]);
+  b.line(L, 2.4, [1018, 330], [966, 275], [966, 128], [988, 104], [1362, 104], [1384, 128], [1384, 400], [1340, 446]);
+  squares(b, 782, 272, 6, 11, 10, '#1b1d1d');
+  squares(b, 715, 100, 7, 4, -5, '#1b1d1d');
+  for (let i = 0; i < 7; i++) b.line(D, 4, [1290 + i * 12, 66], [1430, 212 - i * 13]);
+  b.window([1018, 139], [1340, 139], [1340, 446], [1312, 474], [1045, 474], [1018, 446]);
+  b.screws([[450, 105], [660, 103], [863, 91], [450, 316], [660, 316], [459, 397], [683, 397], [865, 396], [1375, 120], [1376, 474], [131, 138], [131, 301], [131, 446]], '#1a1b1c');
+  b.screws([[928, 91], [545, 495], [720, 495]], BRASS);
+}
+
 export const BACKS: Record<GpuLookId, Back> = {
   // Two bays of fins and the silver X are built with the frame; only the chip's name is printed.
   fe: {
@@ -896,21 +962,10 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'gb-gaming': {
-    col: '#4a4949',
-    box: [33, 603, 624, 830],
-    draw(b) {
-      if (b.family !== 'RADEON') return gamingRtx(b);
-      const D = '#4b4c51';
-      for (let i = 0; i < 8; i++) b.line(D, 1.8, [82 + i * 5, 612], [82 + i * 5, 778 - i * 3], [122 + i * 3, 820 - i * 5], [330 - i * 4, 820 - i * 5], [420 - i * 4, 730 - i * 5]);
-      b.text('GAMING', 97, 684, 118, '#3b3c40', { rot: -90, style: 'italic 900', stretch: 1.5 });
-      b.line('#8d8e94', 1.1, [276, 660], [290, 652], [438, 652]);
-      b.line('#8d8e94', 1.1, [276, 768], [420, 768], [440, 750]);
-      b.poly(D, [130, 706], [146, 700], [150, 736], [130, 752]);
-      b.text('GIGABYTE', 361, 709, 116, '#dfe0e3', { style: '800' });
-      b.text(b.family, 608, 720, 156, '#cfd0d3', { rot: -90, style: '700' });
-      b.spring(153, 640, 278, 783);
-      b.window([442, 642], [592, 642], [592, 803], [466, 803], [442, 779]);
-    },
+    col: '#37383a',
+    box: [170, 198, 1398, 690],
+    gap: (chip) => (chip.startsWith('907') ? [0.535, 0.79, 0.21] : chip.startsWith('906') ? [0.56, 0.68, 0.16] : undefined),
+    draw: (b) => (b.family !== 'RADEON' ? gamingRtx(b) : b.chip.startsWith('906') ? gaming9060(b) : gaming9070(b)),
   },
 
   aorus: {
