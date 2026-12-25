@@ -464,20 +464,25 @@ export class PsuKit extends CaseKit {
     return [[x, y], [w - x, y], [w - x, h - y], [x, h - y]];
   }
 
-  /** The fan behind the grille: its square frame, hub and blades. */
-  fan(f: THREE.Matrix4, u: number, v: number, r: number, n: number, color?: string, hub = r * 0.32) {
+  /** The fan behind the grille: its square frame, hub and blades, which be quiet! grooves along their length. */
+  fan(f: THREE.Matrix4, u: number, v: number, r: number, n: number, color?: string, hub = r * 0.32, grooved = false) {
     const m = color ? this.paint(color, { roughness: 0.75, envMapIntensity: 0.7 }) : this.paint('#15161a', { roughness: 0.58, metalness: 0, envMapIntensity: 0.75 });
     const s = Math.min(r + 2, u - 2, v - 2);
     this.plate(f, [u - s, v - s, u + s, v + s], -5, -4, this.p.duct, [{ c: [u, v], rad: Math.min(r, s - 0.6) }], 4);
     this.disc(f, u, v, hub, -24, -6, m);
     const one = bladeGeometry(hub - 1, Math.min(r, s) - 1.5, 17, n);
     const blade = one.index ? one.toNonIndexed() : one;
-    blade.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((blade.attributes.position!.count) * 2), 2));
+    const at = blade.attributes.position!;
+    const uv = new Float32Array(at.count * 2);
+    // Across the grooves, one every 3 mm out from the hub.
+    if (grooved) for (let i = 0; i < at.count; i++) uv[i * 2] = Math.hypot(at.getX(i), at.getY(i)) / 3;
+    blade.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    const skin = grooved ? this.grooves() : m;
     for (let i = 0; i < n; i++) {
       const b = blade.clone();
       b.rotateZ((i / n) * Math.PI * 2);
       b.translate(u, -v, -14);
-      this.put(f, b, m);
+      this.put(f, b, skin);
     }
     blade.dispose();
     // The arms that hold the motor, on the far side.
@@ -486,6 +491,20 @@ export class PsuKit extends CaseKit {
       const [c, e] = [Math.cos(a), Math.sin(a)];
       this.wire(f, [u + c * hub * 0.9, v + e * hub * 0.9], [u + c * (r + 1), v + e * (r + 1)], 3.4, -25.5, this.p.duct);
     }
+  }
+
+  /** Black plastic in fine ridges: light on one flank and dark on the other. */
+  private grooves(): THREE.Material {
+    const c = painted('grooves', [4, 1], (g) => ['#2e3035', '#202226', '#0c0d0f', '#1a1b1f'].forEach((ink, i) => block(g, ink, [i, 0, i + 1, 1])));
+    const m = new THREE.MeshStandardMaterial({ color: c ? '#ffffff' : '#15161a', roughness: 0.58, metalness: 0, envMapIntensity: 0.75 });
+    if (c) {
+      const t = this.r.tex(new THREE.CanvasTexture(c));
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = THREE.RepeatWrapping;
+      t.anisotropy = 8;
+      m.map = t;
+    }
+    return this.r.own(m);
   }
 
   /** A countersunk cross-head screw in its dimple. */
