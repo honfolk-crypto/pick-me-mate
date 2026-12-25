@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import type { CaseKit, Hole, Pattern, Rect } from './caseKit';
 import type { CaseLookId } from './caseLookList';
 import { frame, glassPanel, ports, thumb } from './caseParts';
-import { flap, openBracket, sideFrame, type CaseStyle } from './caseStyle';
+import { flap, openBracket, sideFrame, slotRows, type CaseStyle } from './caseStyle';
 
 const HEX: Pattern = { k: 'hex', p: 8.6, open: 0.68 };
 const HEX_SMALL: Pattern = { k: 'hex', p: 5.6, open: 0.6 };
@@ -20,7 +20,7 @@ function along(k: CaseKit, [d0, h0]: [number, number], [d1, h1]: [number, number
   return new THREE.Matrix4().makeBasis(x, new THREE.Vector3().crossVectors(z, x), z).setPosition(d0 - k.D / 2, k.H / 2 - h0, k.W / 2);
 }
 /** A floor tilted across the case, from one point [mm from the glass side, mm down] to another: u from the back, v from the first point to the second, facing down. */
-function tilted(k: CaseKit, [w0, h0]: [number, number], [w1, h1]: [number, number]): THREE.Matrix4 {
+export function tilted(k: CaseKit, [w0, h0]: [number, number], [w1, h1]: [number, number]): THREE.Matrix4 {
   const x = new THREE.Vector3(1, 0, 0);
   const y = new THREE.Vector3(0, h1 - h0, w1 - w0).normalize();
   return new THREE.Matrix4().makeBasis(x, y, new THREE.Vector3().crossVectors(x, y)).setPosition(-k.D / 2, k.H / 2 - h0, k.W / 2 - w0);
@@ -45,6 +45,8 @@ interface Vector {
   /** Fan openings beside the board: [from the back, tops]. */
   fans: [number, number[]];
   roof: Rect;
+  /** Rows of screw slots beside it, mm from the glass side. */
+  rows: number[];
   shroud: Rect;
   /** Ports on the slope, mm along it from where it starts, and how far under its edge. */
   ports: [number, number, number, number, number, number];
@@ -83,9 +85,8 @@ function vector(s: Vector): CaseStyle {
       for (const f of ['front', 'back'] as const) k.box(f, [0, 10, W, 12], -3, 0, m.shell);
       // Fine mesh under it, and the fan plate.
       k.mesh('top', r, -3, { k: 'round', p: 2.4, open: 0.45 }, [], 0, m.dark);
-      const [x0, z0, x1, z1] = s.roof;
-      const cuts: Hole[] = [{ r: s.roof, rad: 5 }];
-      for (let x = x0; x < x1 - 60; x += 64) for (const z of [z0 - 12, z1 + 6]) cuts.push({ r: [x, z, x + 48, z + 5], rad: 2.5 });
+      const [x0, , x1] = s.roof;
+      const cuts: Hole[] = [{ r: s.roof, rad: 5 }, ...slotRows(W, s.rows, Array.from({ length: Math.floor((x1 - x0 + 7) / 46.9) }, (_, i) => [x0 + i * 46.9, x0 + 40 + i * 46.9]))];
       k.plate('top', [4, 4, D - 6, W - 4], -13.5, -12, m.inner, cuts);
     },
     bottom(k) {
@@ -216,9 +217,7 @@ export const LIAN_LI: Record<Extract<CaseLookId, Looks>, CaseStyle> = {
       const win = [40, 148, 246, 354].map((d, i): Rect => [d, z(162), d + (i === 3 ? 90 : i === 2 ? 98 : 88), z(16)]);
       k.plate('bottom', [0, 0, D, W], -3, 0, m.shell, [{ r: [34, z(166), 446, z(12)], rad: 4 }], 1);
       // The fan plate over it: one long opening between rows of slots.
-      const s: Hole[] = [];
-      for (let d = 34; d < 440; d += 68) for (const w of [18, 131, 145, 156]) s.push({ r: [d, z(w + 5), d + 56, z(w)], rad: 2.5 });
-      k.plate('top', [23, z(179), 453, z(9)], -422.5, -421, m.inner, [{ r: [34, z(120), 442, z(34)], rad: 6 }, ...s]);
+      k.plate('top', [23, z(179), 453, z(9)], -422.5, -421, m.inner, [{ r: [30, z(119), 444, z(35)], rad: 6 }, ...slotRows(W, [24.4, 129.4, 139.4, 149.5], [[30, 68.5], [74, 129], [134, 189], [194, 249], [254, 309], [314, 369], [374, 444]])]);
       k.plate('bottom', [25, z(182), 453, z(2)], 0, 6, m.dark, win.map((r) => ({ r, rad: 3 })), 4);
       k.mesh('bottom', [36, z(166), 446, z(12)], 3, { k: 'square', p: 1.6, open: 0.5 }, [], 3, m.dark);
       const foot = (a: Rect, b: Rect) => {
@@ -299,9 +298,7 @@ export const LIAN_LI: Record<Extract<CaseLookId, Looks>, CaseStyle> = {
       k.mesh('top', r, -0.8, { k: 'cut', p: 28, q: 101, n: 10, side: 'v', lean: -1, open: 0.55 });
       k.mesh('top', r, -3, { k: 'round', p: 2.4, open: 0.45 }, [], 0, m.dark);
       k.box('top', [0, 0, D, z - 1], -4, 0, m.trim);
-      const s: Hole[] = [];
-      for (let d = 20; d < 380; d += 62) for (const w of [14, 141]) s.push({ r: [d, W - w - 5, d + 48, W - w], rad: 2.5 });
-      k.plate('top', [6, W - 155, 408, W - 4], -9, -7.5, m.inner, [{ r: [28, W - 134, 396, W - 32], rad: 6 }, ...s]);
+      k.plate('top', [6, W - 155, 408, W - 4], -9, -7.5, m.inner, [{ r: [28, W - 117, 396, W - 24], rad: 6 }, ...slotRows(W, [18.3, 123.3, 133.2, 143.1], [[19.5, 38], [42, 73], [77, 111], [114, 165], [168, 202], [206, 235], [239, 283], [287, 350], [360, 384]])]);
     },
     bottom(k) {
       const { W, D, H, m } = k;
@@ -357,7 +354,8 @@ export const LIAN_LI: Record<Extract<CaseLookId, Looks>, CaseStyle> = {
     vent: [96, 52, 206, 198],
     beside: [164, 214, 211, 350],
     fans: [303, [43, 163, 283]],
-    roof: [32, 104, 410, 196],
+    roof: [32, 110, 400, 198],
+    rows: [29, 134.3, 144.2, 154.2],
     shroud: [40, 106, 274, 196],
     ports: [22, 41, 60, 74, 90, 111],
     under: 20,
@@ -371,7 +369,8 @@ export const LIAN_LI: Record<Extract<CaseLookId, Looks>, CaseStyle> = {
     vent: [98, 56, 207, 207],
     beside: [160, 215, 207, 332],
     fans: [300, [32, 151, 271]],
-    roof: [30, 92, 400, 180],
+    roof: [30, 98, 398, 186],
+    rows: [27, 132.3, 142.2, 152.2],
     shroud: [36, 92, 276, 182],
     ports: [16, 35, 55, 70, 86, 105],
     under: 27,

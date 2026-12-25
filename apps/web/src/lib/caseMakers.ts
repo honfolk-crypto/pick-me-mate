@@ -227,9 +227,7 @@ function king(curved: boolean): CaseStyle {
         k.plate('top', [0, 0, D, W], -3, 0, m.shell, [{ r, rad: 2 }]);
         k.mesh('top', r, -1.2, { k: 'round', p: 3.4, open: 0.4 }, [], 2);
       }
-      const s: Hole[] = [];
-      for (let d = 34; d < 400; d += 74) for (const w of [22, 184]) s.push({ r: [d, W - w - 6, d + 62, W - w], rad: 3 });
-      k.plate('top', [4, k.trayZ, 430, W - 6], -7, -6, m.inner, [{ r: [30, W - 176, 420, W - 36], rad: 6 }, ...s]);
+      k.plate('top', [4, k.trayZ, 430, W - 6], -7, -6, m.inner, [{ r: [30, W - 176, 420, W - 36], rad: 6 }]);
     },
     bottom(k) {
       const { D, m } = k;
@@ -280,7 +278,14 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screwLen: 10,
     },
     tray: {},
-    shroud: { top: [{ r: [28, 60, 410, 190], p: BRICK }], side: [], open: 1 },
+    shroud: { top: [
+        { r: [28, 60, 183, 190], p: BRICK },
+        { r: [227, 60, 410, 190], p: BRICK },
+        { r: [186, 60, 224, 106], p: BRICK },
+        { r: [186, 140, 224, 190], p: BRICK },
+        { r: [186, 109, 224, 137] },
+        { r: [44, 34, 112, 50] },
+      ], side: [], open: 1 },
     front(k) {
       const { W, D, m } = k;
       // The bezel leans back a little: 20 mm shallower at the top than at the foot.
@@ -698,9 +703,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       const r: Rect = [6, W - 208, D - 9, W - 5];
       k.plate('top', [0, 0, D, W], -2.5, 0, m.shell, [{ r, rad: 2 }], 1);
       k.mesh('top', r, -0.8, FINE, [], 2);
-      const s: Hole[] = [];
-      for (let d = 36; d < 410; d += 72) for (const w of [24, 184]) s.push({ r: [d, W - w - 7, d + 60, W - w], rad: 3.4 });
-      k.plate('top', [4, k.trayZ, 468, W - 6], -6, -5, m.inner, [{ r: [30, W - 176, 450, W - 38], rad: 6 }, ...s]);
+      k.plate('top', [4, k.trayZ, 468, W - 6], -6, -5, m.inner, [{ r: [30, W - 176, 450, W - 38], rad: 6 }]);
       const at = W - 301;
       ports(k, 'top', 'u', at, [['jack', 316], ['usbY', 334], ['usbY', 350], ['usbY', 367], ['usbY', 384], ['c', 400], ['led', 418]], 0, true);
       k.plate('top', [432, at - 8, 448, at + 8], 0, 0.9, m.trim, [], 2);
@@ -754,7 +757,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screwLen: 9,
     },
     tray: {},
-    shroud: { top: [], side: [] },
+    shroud: { top: [{ r: [26, 30, 188, 190], pts: [[26, 30], [188, 30], [100, 190], [26, 190]], p: { k: 'diag', p: 11, open: 0.5 } }], side: [] },
     front(k, _L, o) {
       const { W, D, m } = k;
       // Diamonds pressed into the mesh: the corners of a lattice stand at different depths, so each one catches the light its own way.
@@ -915,7 +918,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screwLen: 8,
     },
     tray: {},
-    shroud: { top: [{ r: [28, 60, 328, 190], p: { k: 'hex', p: 8.4, open: 0.65 } }], side: [] },
+    shroud: { top: [{ r: [28, 58, 288, 190], p: { k: 'hex', p: 8.4, open: 0.65 } }, { r: [30, 31, 88, 46] }, { r: [138, 31, 200, 46] }, { r: [250, 31, 312, 46] }, { r: [296, 170, 338, 188] }], side: [] },
     shroudTo: [345, 440],
     front(k) {
       const { W, D, m } = k;
@@ -1003,9 +1006,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       const r: Rect = [10, 42, 416, W - 8];
       k.plate('top', [0, 0, D, W], -2.5, 0, m.shell, [{ r, rad: 2 }], 1);
       k.mesh('top', r, -0.8, { k: 'round', p: 2.8, open: 0.42 }, [], 2);
-      const s: Hole[] = [];
-      for (let d = 28; d < 370; d += 66) for (const w of [14, 134]) s.push({ r: [d, W - w - 6, d + 56, W - w], rad: 3 });
-      k.plate('top', [4, 30, 412, W - 5], -5, -4, m.inner, [{ r: [24, W - 128, 390, W - 26], rad: 6 }, ...s]);
+      k.plate('top', [4, 30, 412, W - 5], -5, -4, m.inner, [{ r: [24, W - 128, 390, W - 26], rad: 6 }]);
       const at = 18;
       k.disc('top', 387, at, 9, 0, 0.2, m.dark);
       k.disc('top', 387, at, 8.2, 0.2, 1.2, m.trim);
@@ -1126,9 +1127,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       const r: Rect = [5, W - 220, 458, W - 5];
       k.plate('top', [0, 0, D, W], -2.5, 0, m.shell, [{ r, rad: 1 }], 1);
       k.mesh('top', r, -0.8, FINE, [], 1);
-      const s: Hole[] = [];
-      for (let d = 30; d < 400; d += 72) for (const w of [32, 182]) s.push({ r: [d, W - w - 6, d + 58, W - w], rad: 3 });
-      k.plate('top', [4, k.trayZ, 454, W - 5], -6, -5, m.inner, [{ r: [28, W - 174, 440, W - 46], rad: 6 }, ...s]);
+      k.plate('top', [4, k.trayZ, 454, W - 5], -6, -5, m.inner, [{ r: [28, W - 174, 440, W - 46], rad: 6 }]);
       const at = W - 262;
       k.plate('top', [35, at - 7, 49, at + 7], 0, 0.9, m.trim, [], 1.6);
       ports(k, 'top', 'u', at, [['jack', 60], ['usb', 74], ['usb', 89], ['c', 105]], 0, true);
@@ -1154,9 +1153,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
     inside(k, _L, o) {
       const { m } = k;
       // The side fans' wall: one long opening with rails of slots each side.
-      const s: Hole[] = [];
-      for (let v = 52; v < 380; v += 66) for (const u of [296, 304, 402, 410]) s.push({ r: [u, v, u + 4, v + 56], rad: 2 });
-      k.plate('tray', [290, 20, 452, 446], -28, -26.5, m.inner, [{ r: [314, 52, 394, 418], rad: 3 }, ...s]);
+      k.plate('tray', [290, 20, 452, 446], -28, -26.5, m.inner, [{ r: [314, 52, 394, 418], rad: 3 }]);
       k.box('tray', [288.5, 20, 290, 446], -28, 0, m.inner);
       // Behind the tray the drive cage, and its plate on the back.
       k.plate('tray', [24, 280, 155, 390], -44, -42, m.inner, [], 3);
@@ -1178,7 +1175,15 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screws: [30, 420],
     },
     tray: {},
-    shroud: { open: 1, top: [{ r: [30, 40, 432, 205], p: { k: 'round', p: 7, open: 0.5 } }], side: [] },
+    shroud: { open: 1, top: [
+        { r: [36, 58, 303, 205], p: { k: 'round', p: 7, open: 0.5 } },
+        { r: [337, 58, 404, 205], p: { k: 'round', p: 7, open: 0.5 } },
+        { r: [306, 58, 334, 132], p: { k: 'round', p: 7, open: 0.5 } },
+        { r: [306, 135, 334, 192] },
+        { r: [55, 33, 162, 49] },
+        { r: [177, 33, 286, 49] },
+        { r: [303, 33, 352, 49] },
+      ], side: [] },
     front(k) {
       const { W, D, m } = k;
       k.plate('front', [0.5, 1, 190, 361], -4, 0, m.glass);
@@ -1199,9 +1204,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       const r: Rect = [15, W - 192, 430, W - 14];
       k.plate('top', [0, 0, D, W], -2.5, 0, m.shell, [{ r, rad: 2 }], 1);
       k.mesh('top', r, -0.8, FINE, [], 2);
-      const s: Hole[] = [];
-      for (let d = 34; d < 390; d += 68) for (const w of [22, 178]) s.push({ r: [d, W - w - 6, d + 58, W - w], rad: 3 });
-      k.plate('top', [4, k.trayZ, 446, W - 5], -5, -4, m.inner, [{ r: [28, W - 170, 420, W - 36], rad: 6 }, ...s]);
+      k.plate('top', [4, k.trayZ, 446, W - 5], -5, -4, m.inner, [{ r: [28, W - 170, 420, W - 36], rad: 6 }]);
     },
     bottom(k) {
       const { W, D, m } = k;
@@ -1241,7 +1244,8 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       screwLen: 10,
     },
     tray: {},
-    shroud: { open: 1, top: [{ r: [30, 40, 330, 160], p: { k: 'hex', p: 9, open: 0.6 } }], side: [] },
+    // Plain, but for a cut-out at the front beside the tray.
+    shroud: { open: 1, top: [{ r: [354, 22, 383, 110], pts: [[354, 22], [383, 22], [383, 110], [368, 110]] }], side: [] },
     front(k, _L, o) {
       const { W, D, m } = k;
       // Fine mesh all over, its long edges chamfered.

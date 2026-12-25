@@ -154,7 +154,7 @@ export function radiatorTooThick(z: Zone, cooler: Part<CoolSpecs>): boolean {
  * behind-the-tray brackets, the rear, and last the bottom.
  */
 export function radPriority(z: Zone): number {
-  if (z.ax === 'h') return z.inw[1] > 0 ? 0 : 5;
+  if (z.ax === 'h') return z.dir === 'out' ? 0 : 5;
   if (z.tray) return 1;
   if (z.ax === 'v') return z.inw[0] < 0 ? 2 : 4;
   return 3;
@@ -196,7 +196,8 @@ export function trayDepth(C: CaseSpecs): number {
 }
 
 /** The case's floor (mm below its top): its height, less the feet where the maker's height includes them. */
-export const caseFloor = (C: CaseSpecs) => C.H - (C.ft ?? 0);
+/** In a case that holds the board upside down the feet are at the other end, so nothing is taken off here. */
+export const caseFloor = (C: CaseSpecs) => C.H - (C.inv ? 0 : (C.ft ?? 0));
 
 /** Top of the power supply shroud (mm below the case top): measured, or 96 mm above the floor. */
 export const shroudTop = (C: CaseSpecs) => C.sh ?? caseFloor(C) - 96;
@@ -207,9 +208,9 @@ const PSU_ON_SIDE_MM = 90;
 /**
  * Whether the power supply sits under a shroud at the bottom of the main chamber. True for ordinary towers, and for
  * "dual-chamber" style cases whose space behind the tray is too narrow for a power supply (panoramic-glass cases such
- * as the 3500X or Sky Two put it under a shroud).
+ * as the 3500X or Sky Two put it under a shroud). A measured place in the rear chamber (psu.z) settles it.
  */
-export const hasShroud = (C: CaseSpecs) => !C.psu.at && (C.lay === 'std' || (C.lay === 'dual' && trayDepth(C) < PSU_ON_SIDE_MM));
+export const hasShroud = (C: CaseSpecs) => !C.psu.at && (C.lay === 'std' || (C.lay === 'dual' && C.psu.z === undefined && trayDepth(C) < PSU_ON_SIDE_MM));
 
 /**
  * Where a graphics card's rear end sits (mm from the rear panel's inside face). Makers measure the longest card from
@@ -339,6 +340,10 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
       bad(['case', 'gpu'], `GPU is ${G.specs.l} mm long, this case allows ${lim} mm${how}${lim < base ? ' with that radiator' : ''}`, lim < base ? `Pick a card up to ${lim} mm long, or move the radiator to another position` : `Pick a card up to ${lim} mm long, or a roomier case`);
     }
     const th = gpuMountSpec(C, mount)?.th;
+    const tall = gpuMountSpec(C, mount)?.tall;
+    if (tall && G.specs.h && G.specs.h > tall) {
+      bad(['case', 'gpu'], `GPU is ${G.specs.h} mm tall, this case allows ${tall} mm when mounted${how}`, `Pick a card up to ${tall} mm tall${gpuMounts(C).length > 1 ? ', or mount it another way' : ''}`);
+    }
     if (th && G.specs.th && G.specs.th > th) {
       bad(['case', 'gpu'], `GPU is ${G.specs.th} mm thick, this case allows ${th} mm when mounted${how}`, `Pick a card up to ${th} mm thick${gpuMounts(C).length > 1 ? ', or mount it another way' : ''}`);
     }
@@ -395,6 +400,11 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
       const raised = h > (L.specs.h ?? 0) ? ` with its front fan raised ${h - (L.specs.h ?? 0)} mm to clear the memory` : '';
       bad(raised ? ['case', 'cool', 'ram'] : ['case', 'cool'], `Cooler is ${h} mm tall${raised}, this case allows ${cc} mm${cc < C.specs.cc ? ` with the card mounted ${m === 'vertical' ? 'vertically' : 'upright'}` : ''}`, `Pick a cooler up to ${cc} mm tall${raised ? ', or lower memory' : ''}${caseRadiators(C).length ? ', or a liquid cooler' : ''}`);
     }
+  }
+  if (C && L && isAio(L) && L.specs.pump?.h) {
+    // A small case can be too shallow for a tall screen head as well (A4-H2O: 55 mm).
+    const cc = Math.min(C.specs.cc, (G ? gpuMountSpec(C, effectiveGpuMount(C, b.gpuMount))?.cc : undefined) ?? Infinity);
+    if (L.specs.pump.h > cc) bad(['case', 'cool'], `The cooler's pump head is ${L.specs.pump.h} mm tall, this case allows ${cc} mm above the processor`, `Pick a liquid cooler with a pump head up to ${cc} mm tall`);
   }
   const anyRadMount = !!C && !!L && gpuMounts(C).some((m) => radiatorOptions(C, L, m).length > 0);
   if (C && L && isAio(L) && anyRadMount && radiatorOptions(C, L, b.gpuMount).length === 0) {

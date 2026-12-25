@@ -58,7 +58,11 @@ export default function Viewer3D({ scene, below }: Props) {
   const autoSide: Scene3dOptions['side'] = meshFans && L?.sd.includes('mesh') ? 'mesh' : undefined;
   // Until a colour is picked, show the one the case's picture shows, so the picture and the model agree.
   const picColour = L?.pic ?? 0;
-  const finish: Pick<Scene3dOptions, 'colour' | 'side'> = look.slug === caseSlug ? { colour: look.colour, side: look.side ?? autoSide } : { colour: picColour, side: autoSide };
+  // A case sold without a glass side starts with its side panel off once there is something inside to see.
+  const shut = !!L && !L.sd.includes('glass');
+  const [panel, setPanel] = useState<{ slug?: string; off: boolean }>({ off: false });
+  const panelOff = shut && (panel.slug === caseSlug ? panel.off : !!(scene.mobo || scene.gpu || scene.psu || scene.cool));
+  const finish: Pick<Scene3dOptions, 'colour' | 'side' | 'panelOff'> = { ...(look.slug === caseSlug ? { colour: look.colour, side: look.side ?? autoSide } : { colour: picColour, side: autoSide }), panelOff };
   const shownSide = L && (finish.side && L.sd.includes(finish.side) ? finish.side : L.sd[0]);
   const [airflow, setAirflow] = useState(false);
   const [turn, setTurn] = useState(false);
@@ -253,6 +257,7 @@ export default function Viewer3D({ scene, below }: Props) {
     m.group.userData.redraw = () => {
       if (ctx.current) ctx.current.dirty = true;
     };
+    if (m.over) m.group.rotation.x = Math.PI;
     c.root.add(m.group);
     const [D, H, W] = m.size;
     c.ground(m.size);
@@ -265,7 +270,7 @@ export default function Viewer3D({ scene, below }: Props) {
       c.camera.position.set(v[0], v[1], v[2]).normalize().multiplyScalar(c.dist);
     }
     c.dirty = true;
-  }, [scene, finish.colour, finish.side, airflow, cadReady]);
+  }, [scene, finish.colour, finish.side, panelOff, airflow, cadReady]);
 
   useEffect(() => {
     if (!ctx.current) return;
@@ -377,6 +382,9 @@ export default function Viewer3D({ scene, below }: Props) {
               {sd === 'glass' ? 'Glass side' : sd === 'mesh' ? 'Mesh side' : 'Solid side'}
             </button>
           ))}
+        {shut && (
+          <button className={panelOff ? '' : 'on'} aria-pressed={!panelOff} onClick={() => setPanel({ slug: caseSlug, off: !panelOff })} title="Put the side panel on or take it off">Side panel</button>
+        )}
         <button className={airflow ? 'on' : ''} aria-pressed={airflow} onClick={() => setAirflow((a) => !a)}>Airflow arrows</button>
         <button onClick={savePicture}>Save picture</button>
       </div>

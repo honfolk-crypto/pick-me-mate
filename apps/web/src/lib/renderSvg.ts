@@ -1,5 +1,5 @@
 import { boardPlace } from './boardPlace';
-import { placeGpu, shroudEnd } from './gpuPlace';
+import { cardBehind, placeGpu, shroudEnd } from './gpuPlace';
 import { screenSvg } from './pumpScreen';
 import { pumpLookFor } from './pumpLookList';
 import {
@@ -245,12 +245,22 @@ export function renderScene(s: SceneInput): string {
     // Flat against the tray beside the board (NR200P).
     const y = C.psu.y ?? PSU_UP_Y;
     h += `<rect x="${C.psu.x}" y="${y}" width="125" height="${bl}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
-    if (W) h += `<rect x="${C.psu.x}" y="${y}" width="125" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${C.psu.x + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+    if (W) h += `<rect x="${C.psu.x}" y="${C.psu.turn ? y + bl - W.specs.len : y}" width="125" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${C.psu.x + 6}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
   } else if (up) {
     // Standing against the front panel, above the graphics card.
     const pw = W && W.specs.ff !== 'ATX' ? 125 : 150;
     h += `<rect x="${D - 9 - 86}" y="${C.psu.y ?? PSU_UP_Y}" width="86" height="150" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) h += `<rect x="${D - 9 - pH}" y="${C.psu.y ?? PSU_UP_Y}" width="${pH}" height="${pw}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${D - 9 - pH + 6}" y="${(C.psu.y ?? PSU_UP_Y) + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+  } else if (C.psu.at === 'edge') {
+    // On its edge at the back, under the motherboard (H2 Flow).
+    const y = C.psu.y ?? B - 134;
+    h += `<rect x="${2 + rx}" y="${y}" width="${bl}" height="125" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${2 + rx}" y="${y}" width="${W.specs.len}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${10 + rx}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
+  } else if (C.psu.at === 'top') {
+    // Flat under the roof, above the motherboard (HYTE X50).
+    const y = C.psu.y ?? 9;
+    h += `<rect x="${bx}" y="${y}" width="${bl}" height="86" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${9 + rx}" y="${y}" width="${W.specs.len}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${17 + rx}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
   } else {
     h += `<rect x="${bx}" y="${dualPsu ? (C.psu.y ?? B - 95) : B - 95}" width="${bl}" height="${dualPsu && C.psu.y !== undefined ? 150 : 86}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) {
@@ -361,10 +371,12 @@ export function renderScene(s: SceneInput): string {
   if (G) {
     const p = placeGpu(cp, G, L, rp, mount, gy);
     const over = G.specs.l > lim;
-    const op = itx && mount === 'flat' ? 0.55 : 1;
+    // A card behind the tray shows faintly, like a power supply there.
+    const op = cardBehind(C) ? 0.3 : itx && mount === 'flat' ? 0.55 : 1;
     const edge = `stroke="${over ? '#ef4444' : '#778'}" stroke-width="${over ? 3 : 1.5}"`;
     // The riser cable from the board's slot to the card, behind it.
-    if (mount !== 'flat' && slot) {
+    const lie = C.gm?.some((m) => m.lie);
+    if (mount !== 'flat' && slot && !lie) {
       const ex = mount === 'vertical' ? p.x + 40 : p.x + p.w / 2;
       const ey = mount === 'vertical' ? p.y + p.h : p.y + p.h - 10;
       const d = `M${slot.x},${slot.y} C${slot.x},${slot.y + 70} ${ex},${ey + 40} ${ex},${ey}`;
@@ -400,16 +412,18 @@ export function renderScene(s: SceneInput): string {
     }
     h += `</g>`;
     const label = `GPU ${G.specs.l} mm${mount === 'vertical' ? ' (vertical)' : mount === 'upright' ? '' : itx ? ' (separate compartment)' : ''}`;
-    h += mount === 'upright'
+    h += lie
+      ? `<text x="${p.x + 10}" y="${p.y + p.h - 8}" fill="#dde" font-size="11">${label}${cardBehind(C) ? ' (behind the motherboard)' : ''}</text>`
+      : mount === 'upright'
       ? `<text x="${p.x + p.w / 2 + 4}" y="${p.y + p.h / 2}" fill="#dde" font-size="11" text-anchor="middle" transform="rotate(-90 ${p.x + p.w / 2 + 4} ${p.y + p.h / 2})">${label}</text>`
       : `<text x="${p.x + 8}" y="${p.y + (mount === 'vertical' ? -6 : 22)}" fill="#aab" font-size="11">${label}</text>`;
   }
-  if (mount === 'upright') {
+  if (mount === 'upright' && !C.gm?.some((m) => m.lie)) {
     const p = placeGpu(cp, { slug: '', category: 'gpu', name: '', brand: '', type: null, samplePriceCents: null, specs: { l: lim, tdp: 0, c: '' } }, L, rp, mount, gy);
     const ly = p.y;
     h += `<g stroke="#f59e0b" fill="#f59e0b"><line x1="${p.x - 12}" y1="${ly}" x2="${p.x + p.w + 12}" y2="${ly}" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${p.x + p.w + 12}" y="${ly - 6}" text-anchor="end" font-size="11" stroke="none">GPU limit ${lim} mm</text></g>`;
   } else {
-    const ty = mount === 'vertical' && G ? placeGpu(cp, G, L, rp, mount, gy) : null;
+    const ty = mount !== 'flat' && G ? placeGpu(cp, G, L, rp, mount, gy) : null;
     const y0 = ty ? ty.y : gy;
     const y1 = ty ? ty.y + ty.h : gy + gt;
     h += `<g stroke="#f59e0b" fill="#f59e0b"><line x1="${gx + lim}" y1="${y0 - 12}" x2="${gx + lim}" y2="${y1 + 12}" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${gx + lim - 4}" y="${y0 - 16}" text-anchor="end" font-size="11" stroke="none">GPU limit ${lim} mm</text></g>`;

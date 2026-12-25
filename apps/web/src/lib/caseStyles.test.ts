@@ -27,9 +27,9 @@ function bare(c: Part<CaseSpecs>) {
 }
 
 describe('cases drawn in their own look', () => {
-  it('covers seventy-seven cases, each with all its colours', () => {
+  it('covers more than eighty cases, each with all its colours', () => {
     // The Vector V100 Mini and V100R Mini share one look: the same case without and with fans.
-    expect(new Set(styled.map((c) => caseLookFor(c.slug))).size).toBe(74);
+    expect(new Set(styled.map((c) => caseLookFor(c.slug))).size).toBe(106);
     for (const c of cases) expect(caseLookFor(c.slug), c.slug).toBe(caseLookFor(colourBase(c.slug)));
   });
 
@@ -56,7 +56,8 @@ describe('cases drawn in their own look', () => {
         ['height', box.min.y, box.max.y, H / 2],
         ['width', box.min.z, box.max.z, W / 2],
       ] as const) {
-        expect(-half - lo, `${c.slug} ${name}`).toBeLessThan(13);
+        // HYTE's height for the X50 leaves out its feet, 25 mm. SilverStone's depth for the FLP02 leaves out the 15 mm cover on its back, Lian Li's for the O11 Vision-M the slot screws' cover and its thumbscrew.
+        expect(-half - lo, `${c.slug} ${name}`).toBeLessThan(name === 'height' && c.slug.startsWith('case-hyte-x50') ? 28 : name === 'depth' && c.slug === 'case-silverstone-flp02' ? 15.5 : name === 'depth' && c.slug.startsWith('case-lian-li-o11-vision-m') ? 16.5 : 13);
         expect(hi - half, `${c.slug} ${name}`).toBeLessThan(5);
         expect(lo + half, `${c.slug} ${name}`).toBeLessThan(5);
         expect(half - hi, `${c.slug} ${name}`).toBeLessThan(5);

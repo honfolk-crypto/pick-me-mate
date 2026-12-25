@@ -138,6 +138,31 @@ def reader(img, d, w, h):
     return colour
 
 
+def upright_sata(b, w, h):
+    """
+    Puts right the SATA plugs that stand up, which the research gives as a corner and a count (8 x 17 mm each, height 9):
+    a row along the bottom lies along x, pairs share their 17 mm, and one that reaches past the edge faces out of it.
+    """
+    dark = int(b['pcb'][1:3], 16) < 0x90
+    plugs = [q for q in b['boxes'] if q[4] == 9 and abs(q[2] - 8) < 0.1 and q[3] in (17, 34)]
+    for q in plugs:
+        x, y = q[:2]
+        near = [o for o in plugs if o is not q and abs(o[1] - y) < 1]
+        q[3] = 17
+        if y + 17 > h or any(14 < abs(o[0] - x) < 20 for o in near):
+            q[2:4] = [17 if x + 17 <= w else r1(w - x), min(8, r1(h - y))]
+        elif any(4 < o[0] - x < 8 for o in near):
+            q[2] = r1(min(o[0] - x for o in near if o[0] > x))
+        if x + q[2] > w + 2:
+            q[2], q[3], q[4] = r1(w + 0.5 - x), 16, 7
+        elif x + q[2] > w:
+            q[2] = r1(w - x)
+    for q in b['boxes']:
+        # Read off the white behind the board.
+        if (q in plugs or q[4] == 14) and dark and min(int(q[5][i:i + 2], 16) for i in (1, 3, 5)) > 0x90:
+            q[5] = '#1b1b1e'
+
+
 def compact(d, w, h, img):
     colour = reader(img, d, w, h)
     edge = right_edge(img, d, w, h)
@@ -206,6 +231,7 @@ def compact(d, w, h, img):
     bare = next((m for m in d.get('m2') or [] if not m.get('cover') and 'x' in m), None)
     if bare and bare is d['m2'][0]:
         out['ssd'] = [r1(bare['x']), r1(bare['y'])]
+    upright_sata(out, w, h)
     return out
 
 

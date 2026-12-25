@@ -1,4 +1,4 @@
-import { caseFloor, effectiveGpuMount, GPU_REAR_X, hasShroud, gpuLimit, gpuMountSpec, gpuThickness, type CaseSpecs, type CoolSpecs, type GpuMountKind, type GpuSpecs, type Part, RISER_GAP_MM, shroudTop } from '@pcbuilder/shared';
+import { caseFloor, effectiveGpuMount, GPU_REAR_X, hasShroud, gpuLimit, gpuMountSpec, gpuThickness, type CaseSpecs, type CoolSpecs, type GpuMountKind, type GpuSpecs, type Part, RISER_GAP_MM, shroudTop, trayDepth } from '@pcbuilder/shared';
 
 /** Where the graphics card sits, in case mm (x rear to front, y top to bottom), as seen through the glass. */
 export interface GpuPlace {
@@ -18,6 +18,9 @@ export interface GpuPlace {
 
 /** Card height across the slot: the maker's figure, or typically about 125 mm, 140 mm for long cards. */
 export const gpuCardHeight = (g: Part<GpuSpecs>) => g.specs.h ?? (g.specs.l >= 300 ? 140 : 125);
+
+/** Whether the graphics card has a chamber of its own behind the motherboard tray (rather than over the board, as in the Ridge). */
+export const cardBehind = (C: CaseSpecs) => !!C.gm?.some((m) => m.far && (m.z ?? 0) <= trayDepth(C));
 
 /**
  * Place the card. flatY is the top of the card when it plugs into the board (just above the x16 slot line).
@@ -42,6 +45,12 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
     const top = spec?.cc ? C.bd.y : C.bd.y + 120;
     const y = spec?.y ?? Math.max(top, floor - RISER_GAP_MM - cardH);
     return { mount, x: gx, y, w: g.specs.l, h: cardH, th, cardH, lim };
+  }
+  if (mount === 'upright' && spec?.lie) return { mount, x: gx, y: spec.y ?? C.bd.y + 14, w: g.specs.l, h: cardH, th, cardH, lim };
+  if (mount === 'upright' && spec?.far) {
+    // Behind the tray: seen from the glass side it is as wide as the card is tall.
+    const y = (spec.y ?? C.H - 40) - g.specs.l;
+    return { mount, x: spec.x ?? gx, y, w: cardH, h: g.specs.l, th, cardH, lim };
   }
   if (mount === 'upright') {
     // Without a maker position, stand it just behind the front fans, leaving room for a radiator there.

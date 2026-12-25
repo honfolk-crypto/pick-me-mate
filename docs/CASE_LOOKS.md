@@ -1,9 +1,9 @@
 # Case looks
 
-Seventy-seven cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
+Eighty-six cases are drawn in their own look in the 3D view: front, top, bottom, both sides, back and inside, in every colour
 we list. Models are in `apps/web/src/lib/caseStyles.ts` (the Fractal cases in `caseFractal.ts`, the newer Lian Li ones in `caseLianLi.ts`, most
 Phanteks, Montech, be quiet!, Antec and others in
-`caseMakers.ts`, DeepCool in `caseDeepCool.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
+`caseMakers.ts`, DeepCool in `caseDeepCool.ts`, the retro ones in `caseRetro.ts` and `caseFlp02.ts`), built with `caseKit.ts` (plates with real cut-outs, perforated
 sheets at their real hole spacing) and `caseParts.ts` (rear panel, tray, feet, ports, glass). `caseLookList.ts` says
 which case uses which look; the test is `caseStyles.test.ts`. Every other case is still drawn from its general `look`.
 
@@ -20,16 +20,30 @@ not in this repository or on the site.
 | `north` | Fractal Design North | [Product page](https://www.fractal-design.com/products/cases/north/north/) and manuals | Underside |
 | `o11-evo` | Lian Li O11 Dynamic EVO | [Product page](https://lian-li.com/product/o11-dynamic-evo/) and Lian Li's CAD file | Hole spacing of the fine mesh |
 | `y70` | HYTE Y70 | [Store page](https://hyte.com/store/y70/cs-hyte-y70-tm) | Underside |
+| `y70-touch` | HYTE Y70 Touch Infinite | [Store page and photos](https://hyte.com/store/y70/cs-hyte-y70tti-bb); the Y70 with a 14.9" screen in the corner. Panda and Black Cherry are black inside | Underside, the riser's distance from the board; the screen shows our own example readings |
 | `nr200p` | Cooler Master NR200P | [Product page](https://www.coolermaster.com/en-global/products/masterbox-nr200p/) | Whether the stripe on the top is solid steel |
 | `lancool-207` | Lian Li Lancool 207 | [Product page](https://lian-li.com/product/lancool-207/) and Lian Li's CAD file | Hole size of the fine mesh |
+| `lancool-207-digital` | Lian Li Lancool 207 Digital | The Lancool 207 with the foot of its front, and the screen in it, from Lian Li's CAD file for it ([product page](https://lian-li.com/product/lancool-207-digital/)) | What the screen shows: our own example, not one of Lian Li's themes |
 | `xt-pro-ultra` | Phanteks XT Pro Ultra | [Product page](https://phanteks.com/product/xt-pro-ultra/) and manual | Underside, hole size of the mesh |
 | `lancool-iii` | Lian Li Lancool III | [Product page](https://lian-li.com/product/lancool-iii/), manual and Lian Li's CAD file | Hole size of the fine mesh |
 | `lancool-217` | Lian Li Lancool 217 | [Product page](https://lian-li.com/product/lancool-217/), manual and Lian Li's CAD file | Hole size of the fine mesh |
+| `lancool-217-inf` | Lian Li Lancool 217 INF | The Lancool 217 with its own front and roof, from Lian Li's CAD file for it ([product page](https://lian-li.com/product/lancool-217-inf/)) | How many reflections the mirror shows and their spacing; hole size of the fine mesh |
 | `o11-vision-compact` | Lian Li O11 Vision Compact | [Product page](https://lian-li.com/product/o11-vision-compact/), manual and Lian Li's CAD file | Hole size of the fine mesh |
 | `a3-matx` | Lian Li A3-mATX | [Product page](https://lian-li.com/product/a3-matx/), manual and Lian Li's CAD file | Hole size of the fine mesh |
 | `h9-flow` | NZXT H9 Flow (2025) | [Product page](https://nzxt.com/en-intl/products/h9-flow) and manual | Underside |
 | `h7-flow` | NZXT H7 Flow (2024) | [Product page](https://nzxt.com/en-intl/products/h7-flow) and manual | Underside |
 | `y60` | HYTE Y60 | [Product page](https://hyte.com/store/y60), manual and [Tom's Hardware review](https://www.tomshardware.com/reviews/hyte-y60) | Hole size of the fine mesh |
+| `x50`, `x50-air` | HYTE X50 and X50 Air | [Product page](https://hyte.com/store/x50) photos (both sides straight on, front, exploded view) and the drawings in the [manual](https://content.ibuypower.com/hyte/product-page-pdfs/x50-case.pdf). Both side photos put the standoffs in the same place within 1 mm | Depth of the space behind the tray (64 mm, from three readings of 60 to 73); rear panel drawn 12 mm in, it is nearly flush; where the floor fans start; hole pitch of the mesh. The photos only fit HYTE's 485 mm height if it leaves out the 25 mm feet |
+| `torrent`, `torrent-rgb` | Fractal Design Torrent (TG and Solid) and Torrent RGB | [Fractal's manual](https://www.fractal-design.com/products/cases/torrent-series/torrent/torrent-rgb-black-tg-light-tint/): the true side and front drawings on its cover (0.22 mm a pixel; the motherboard's holes fit within 0.3 mm), its pages of fan places, and the drawing of the roof with the filling ports; product photos of the back, top and far side. [Fractal's support page](https://support.fractal-design.com/support/solutions/articles/4000175288-torrent) says which versions have glass on both sides | Depths across the case: the tray (36 mm from the far side, from the 32 mm of cable space), the step beside it, the power supply's cover, the fins; how far the bottom fans sit towards the glass (from the slots of their bracket); the grid of the bottom filter. The pocket the back's ports and slots sit in (18 mm deep) is drawn flat. Left out: the graphics card support, the grey and dark tint versions |
+| `torrent-compact`, `torrent-compact-rgb` | Fractal Design Torrent Compact (TG, Solid and RGB) | [Fractal's manual](https://assets.fractal-design.com/files/uxzbxy2o/production/32cd4e8883a640107c5b7ebe92188dffd276e8f5.pdf): the vector side and front drawings on its cover (the motherboard's holes fit within 0.3 mm), its pages of fan places, the drawing of the ports, and its slanted drawings of the back and the floor, straightened by the rear fan's holes and the floor's slots (about 1 mm). [KitGuru](https://www.kitguru.net/?p=549280) and [Club386](https://www.club386.com/fractal-design-torrent-compact-chassis-review) photos of the far side, underside and drive tray | Depth of the tray (30 mm from the far side, from the room for a 174 mm cooler); the shapes in the floor's pierced strip; how high the drive tray under the roof sits; the windows in the painted ends of the base. A third 120 mm or two 180 mm fans at the bottom, which only fit without the lower front fan, are not offered |
+| `torrent-2`, `torrent-2-ambience` | Fractal Design Torrent 2 | [Product page](https://www.fractal-design.com/products/cases/torrent-series/torrent-2/torrent-2-ambience-pro-rgb-black-tg-light-tint/) photos (front, back, top, both sides, exploded view) and the true side views in the manual: 0.34 mm a pixel for the body, 0.24 for the tray, whose standoffs fit within 0.2 mm | How deep the front fins and the wall behind them sit; hole pitch of the filter; depth of the pressed field. Left out: the included 240/280 mm radiator bracket beside the glass |
+| `a4-h2o` | Lian Li A4-H2O | Everything from Lian Li's own [CAD file](https://lian-li.com/product/a4h2o/) (linked on its product page), checked against its photos and manual | The slashes in the slot covers and the lettering on the back (from a photo); how the riser's ribbon folds; the lead from the power socket to the power supply is not drawn; a two-slot card stands against the motherboard's side, not on the longer posts Lian Li's guide shows |
+| `h2-flow` | NZXT H2 Flow | The true front, glass-side and far-side drawings in NZXT's [manual](https://cdn-g.nzxt.com/dl/P05-0000048_H2_Flow_Print_Manual_260303_V6-Web.pdf) (0.27 mm a pixel; the motherboard's holes fit within 0.5 mm), its slanted drawing of the back, straightened (the power supply's screws fit within 1 mm), and [product page](https://nzxt.com/products/h2-flow) photos (front, both sides, inside, exploded view) | How deep the tray stands (82.7 mm, worked out from the back's ports opening); the shelf under the top fans; the underside; the graphics card's own power cable is not drawn |
+| `h3-flow` | NZXT H3 Flow | [Product page](https://nzxt.com/products/h3-flow) photos (front, back, both sides, top) and the side drawings in the [manual](https://cdn-g.nzxt.com/dl/H3%20Flow_Digital%20Manual_241225_V1.pdf), 0.27 mm a pixel | Holes in the top of the shroud (from a photo at an angle, about 5 mm); size of the front fans' opening and the windows in the roof; how far the strip under the glass leans in |
+| `xt-view`, `xt-view-matrix` | Phanteks XT View and XT View Matrix | Product pages ([XT View](https://phanteks.com/?p=16031), [Matrix](https://phanteks.com/product/xt-view-matrix-black/)): straight-on photos of both sides and the front, and angled ones of the back and top. Phanteks lists 588 mm for the Matrix's height; the photos give 500, the XT View's | Vents in the plate over the power supply (from a photo at an angle, about 8 mm); underside; how far the fan panel stands out; letters on the Matrix screen are only an example |
+| `frame-4500x` | Corsair FRAME 4500X | [Build guide](https://www.corsair.com/ca/en/explorer/diy-builder/cases/frame-4500x-mid-tower-case/): true drawings of both sides, and photos of the roof, front and base | How deep the roof's fans sit and where along it; the motherboard sits 45 mm in from the far side by the photo of the front, where Corsair lists 34 mm for cables; vents in the shroud and floor; the angle between the roof's ribs (from a photo at an angle, about 5 degrees) |
+| `frame-5000d` | Corsair FRAME 5000D RS and RS ARGB | [Corsair's guide](https://www.corsair.com/us/en/explorer/diy-builder/cases/corsair-frame-5000d-everything-you-need-to-know/): true drawings of both sides; the slanted ones straightened by the fans' hole spacing (roof, back, power supply cover); product photos | Underside (vent and filter shapes, places across the floor), shape of the fan openings at the front and side, depth of the covers inside (3 mm), how high the drive plates hang behind the tray. Corsair lists four 140 mm fans, though its pictures look like 120 mm ones: drawn as listed |
+| `air-5400` | Corsair AIR 5400 RS-R ARGB and LX-R RGB | [Corsair's guide](https://www.corsair.com/uk/en/explorer/diy-builder/cases/air-5400-triple-chamber-mid-tower-case/): true drawings of both sides and the underside, its photo of the front, and slanted drawings straightened by the rear fan's screws and the slots; product photos | Depth of the tray (137 mm from the far side, from the cooler and cable space Corsair lists, so 2 or 3 mm either way), shape of the clear ducts and of the clear wall round the radiator, angle of the brushes and of the pegboard behind the tray, how far down the front fans sit |
 | `north-xl` | Fractal Design North XL | [Product page](https://www.fractal-design.com/products/cases/north/north-xl/) and user guide | Underside |
 | `nv5-mkii` | Phanteks NV5 MkII | [Product page](https://phanteks.com/product/nv5-mk2-black/) and manual | Underside, hole size of the mesh |
 | `ap201` | ASUS Prime AP201 | [Product page](https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/) and TweakTown review photos | Inside of the glass version |
@@ -46,16 +60,19 @@ not in this repository or on the site.
 | `h9-2023` | NZXT H9 Flow (2023) | NZXT pictures and manual | How deep the tray sits, underside |
 | `h9-elite` | NZXT H9 Elite | The H9 Flow (2023) body, with the Elite's glass roof from NZXT pictures | Same as the H9 Flow (2023) |
 | `focus-2` | Fractal Design Focus 2 (glass side) | [Product page](https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-tg-clear-tint/) | Rear edge of the roof filter, underside |
-| `view-270` | Thermaltake View 270 TG ARGB | Thermaltake pictures and review photos | Heights (6 mm; the board is drawn 5 mm lower than measured, so tall coolers clear the roof fans), order of the ports, underside |
+| `view-270` | Thermaltake View 270 TG ARGB | Scale and exploded drawings in Thermaltake's [manual](https://file.thermaltake.com/file/qig/View_270_TG_ARGB_Manual.pdf), Thermaltake pictures | Depth of the recess the side fans stand in, places across the case (3 mm). The board is drawn 4 mm further forward and 2 mm lower than measured, so a tall cooler clears the rear and roof fans |
+| `view-380` | Thermaltake View 380 TG ARGB | [Manual](https://file.thermaltake.com/file/qig/View_380_WS_ARGB_Manual.PDF) (the WS version, same frame), [Funky Kit photos](https://www.funkykit.com/reviews/chassis/thermaltake-view-380-tg-argb-mid-tower-chassis-review/2/) | Underside and its filter, distance of the drive cage from the tray, places of the ports along the roof (read at an angle) |
+| `view-390-air`, `view-390-tg` | Thermaltake View 390 Air and View 390 TG | [Air manual](https://file.thermaltake.com/file/qig/View_390_Air_Manual.pdf), [TG manual](https://file.thermaltake.com/file/qig/View_390_TG_Manual.pdf), [Funky Kit photos](https://www.funkykit.com/reviews/thermaltake-view-390-air-mid-tower-chassis-and-6-0-lcd-screen-review/) | Underside, how far the front fan frame stands back, the ports' exact spacing, Future Dusk's shade (from photos). By the drawings a front radiator and the side fans meet in the front corner by about 15 mm, so the Air's radiator is drawn that much nearer the glass. The card holder on the floor is left out, and the Air's Butter Caramel isn't listed |
 | `pb501` | be quiet! Pure Base 501 Airflow, with a steel or a glass side | [Product page](https://www.bequiet.com/en/case/5322) and manual | Height of the front fan, where the shroud ends for a front radiator, underside |
 | `pb501-dx` | be quiet! Pure Base 501 DX | [Product page](https://www.bequiet.com/en/case/5753); same body | Where the light strips flare at the corners |
-| `gt502` | ASUS TUF Gaming GT502 | [Product page](https://www.asus.com/uk/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502/techspec/) and Overclock3D's review photos, all at an angle | Everything by 8 mm; widths on the front; underside. The cloth straps are drawn nearly flat, because ASUS's height doesn't seem to count them |
+| `gt502` | ASUS TUF Gaming GT502 | [Product page](https://www.asus.com/uk/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502/techspec/), Overclock3D's review photos, and the side drawings in the manual of the GT502 Horizon, whose frame matches the photos to 2 mm | Everything outside the tray by 8 mm; widths on the front; underside. The cloth straps are drawn nearly flat, because ASUS's height doesn't seem to count them |
 | `define-7` | Fractal Design Define 7 | [Product page](https://www.fractal-design.com/products/cases/define-series/define-7/black/) and manual | Height of the front fans, underside |
 | `define-7-compact` | Fractal Design Define 7 Compact | [Product sheet](https://assets.fractal-design.com/files/uxzbxy2o/production/9469a1a218e61563c36ec487d1401fc21f583103.pdf) and manual | Height of the front fans, underside |
 | `define-7-xl` | Fractal Design Define 7 XL | [Product sheet](https://assets.fractal-design.com/files/uxzbxy2o/production/5132765576dd5fff6c58e2e7fe06d7ff98f78ef7.pdf) and manual | Height of the front fans, underside |
 | `meshify-2` | Fractal Design Meshify 2 | [Product page](https://www.fractal-design.com/products/cases/meshify/meshify-2/black-tg-dark-tint) and manual | Exact shapes of the front folds, underside |
 | `meshify-2-compact` | Fractal Design Meshify 2 Compact | [Product page](https://www.fractal-design.com/products/cases/meshify-series/meshify-2-compact/meshify-2-compact-black-tg/) and manual | Exact shapes of the front folds, underside |
 | `meshify-3` | Fractal Design Meshify 3 RGB | [Product page](https://www.fractal-design.com/products/cases/meshify/meshify-3/black-rgb-tg-light-tint/) and manual | Exact shapes of the front folds, rear fan height, underside |
+| `meshify-3-xl` | Fractal Design Meshify 3 XL | [Product page](https://www.fractal-design.com/products/cases/meshify-series/meshify-3-xl/meshify-3-xl-black-rgb-tg-light-tint/) photos, and the true side view on page 48 of the [manual](https://assets.fractal-design.com/files/uxzbxy2o/production/b88856692511e5475fea5bf34b53a17db36f4ddd.pdf) (0.4 mm a pixel; the standoffs fit within 0.2 mm) | Folds of the front mesh are the Meshify 3's, stretched; height of the roof fans; underside |
 | `pop-air` | Fractal Design Pop Air RGB | Fractal product sheet, manual and pictures | Height of the front fans, underside |
 | `pop-mini-air` | Fractal Design Pop Mini Air RGB | [Product page](https://www.fractal-design.com/products/cases/pop/pop-mini-air/black-tg-clear-tint/) and manual | Height of the front fans, underside |
 | `pop-xl-air` | Fractal Design Pop XL Air RGB | [Product page](https://www.fractal-design.com/products/cases/pop/pop-xl-air/rgb-white-tg-clear/) and manual | Height of the front fans, underside |
@@ -77,16 +94,24 @@ not in this repository or on the site.
 | `air-100` | Montech AIR 100 ARGB | [Product page](https://www.montechpc.com/air-100-ARGB), KitGuru and Tom's Hardware reviews | Exact distances between the ports, underside, colour of the name on the white one |
 | `c8` | Antec C8 | [Product page](https://antec.com/product/case/c8), manual | Order of the ports |
 | `o11-vision` | Lian Li O11 Vision | [Product page](https://lian-li.com/product/o11-vision/), manual and Lian Li's CAD file | Outline of the mesh on the right panel |
+| `terra` | Fractal Design Terra | [Product page](https://www.fractal-design.com/products/cases/terra-series/terra/) and the scale drawings in Fractal's manual | The sliding wall is drawn in the middle one of its seven places; the shades of the three colours |
+| `era-2` | Fractal Design Era 2 | [Product page](https://www.fractal-design.com/products/cases/era-series/era-2/) and the scale drawings in Fractal's manual (every hole in the sides is read from them) | How deep the folds are between the corners; the slots under the foot; the shades of the three colours. The real shell lifts off in one piece: with the side panel off, the drawing cuts its sides away and keeps the rest. The drive bracket under the graphics card is left out, because long cards need it moved |
+| `q58` | Lian Li Q58 | [Product page](https://lian-li.com/product/q58/) with straight-on photos of the frame, front and back, and the drawings in Lian Li's manual | The holes of the roof and lower doors (their size and pattern); the exact places of the slots in the floor; the drive holder behind the front; the lead's path. The doors are drawn glass over mesh, as sold; they can be swapped. Drawn with the bracket for an SFX power supply, not the one for ATX |
+| `ridge` | Fractal Design Ridge (PCIe 4.0) | [Product page](https://www.fractal-design.com/products/cases/ridge/ridge/) with straight-on photos of every side, with and without panels, and the scale drawings in Fractal's manual | The holes under the power supply and in the frame's front; how many rows the roof has; the riser board and the lead's path. The two 2.5 inch dummies in Fractal's photos are left out, their clips are drawn. The maker's 80 mm roof fans and side radiator (only with a small graphics card) are not offered |
+| `o11-vision-m`, `o11-vision-m-digital` | Lian Li O11 Vision-M, and with a 9.2" screen | [Product page](https://lian-li.com/product/o11-vision-m/) and Lian Li's CAD files | Hole size of the fine mesh; what the screen shows is our own example |
 | `o11-mini-v2` | Lian Li O11 Dynamic Mini V2 | [Product page](https://lian-li.com/product/o11-dynamic-mini-v2/), manual and Lian Li's CAD file | Height the side fans ship at |
 | `v100` | Lian Li Vector V100R | [Product page](https://lian-li.com/product/vector-v100/), manual and Lian Li's CAD file | Exact outline of the L-shaped mesh on the right panel |
 | `v100-mini` | Lian Li Vector V100 Mini and V100R Mini | [Product page](https://lian-li.com/product/vector-v100-mini/), manual and square-on pictures | Depth behind the tray and the board's rear edge; Lian Li's page lists black only, our white ones follow the V100R's |
 | `sup-01` | Lian Li SUP01 | [Product page](https://lian-li.com/product/sup-01/), manual and Lian Li's CAD file | Which small button is reset and which is the light |
 | `cc560-v2` | DeepCool CC560 V2 | DeepCool's product page pictures | Underside, exact distances between the ports |
-| `ch510` | DeepCool CH510 | DeepCool's product page pictures, HWCooling's review of the CH510 Mesh Digital | Back and underside (from the Mesh Digital, same frame), exact place of the mark on the front |
-| `ch560` | DeepCool CH560 | DeepCool's product page pictures | Underside (from the CH510, same frame), where the door's glass meets its mesh |
+| `ch510` | DeepCool CH510 | Scale drawings in DeepCool's [manual](https://www.deepcool.com/download/pdf/CH510.pdf), product page pictures | Underside (from the Mesh Digital, same frame), exact place of the mark on the front |
+| `ch560` | DeepCool CH560 | Scale drawings in DeepCool's manual, product page pictures | Underside (from the CH510, same frame), where the door's glass meets its mesh |
 | `ch780` | DeepCool CH780 | DeepCool's product page pictures | Underside, where the upright card's bracket sits |
 | `montech-xr` | Montech XR | Maker's pictures on Micro Center's page; KitGuru and Tom's Hardware reviews of the XR Wood (same frame) for the inside | The white one (from the white XR Wood), published size, about 4 mm either way elsewhere |
-| `g360a` | Phanteks Eclipse G360A | Basic Tutorials, Tom's Hardware and Overclocking.com reviews | Size of the opening behind the CPU, heights of the front fans, which button does what |
+| `g360a` | Phanteks Eclipse G360A | Basic Tutorials, Tom's Hardware and [Overclocking.com](https://en.overclocking.com/review-phanteks-g360a/2/) reviews | Heights of the front fans, which button does what |
+| `retro-360` | Thermaltake Retro 360 TG | Side, front and slanted drawings in the [manual](https://file.thermaltake.com/file/qig/Retro360TG_Manual.pdf), 0.3 mm a pixel, and KitGuru's review photos | Heights of the front fans, depth of the bracket beside the board |
+| `retro-260` | Thermaltake Retro 260 TG | The same drawings in its own [manual](https://file.thermaltake.com/file/qig/Retro260TG_Manual.pdf) | Heights of the front fans, how far the card holder's arm reaches |
+| `flp02` | SilverStone FLP02 | Scale drawings of the front, both sides and from above in the manual, and its slanted drawing straightened for the back and roof; [APH Networks](https://aphnetworks.com/reviews/silverstone-flp02/2), [KitGuru](https://www.kitguru.net/components/cases/leo-waldock/silverstone-flp02-retro-case-review/) and [PC Gamer](https://www.pcgamer.com/hardware/pc-cases/silverstone-flp02-case-review) photos | Floor slots under the filter, height of the card holder's post, depths of the front's details |
 
 ## Motherboard tray: standoffs, screws, tie points
 
@@ -101,7 +126,7 @@ keyholes, pressed outlines and the smaller cut-outs. They are read off Lian Li's
 Lancool 207, Lancool III, Lancool 217, A3-mATX, O11 Vision Compact, O11 Dynamic EVO, EVO RGB, EVO XL, O11 Vision, O11
 Dynamic Mini V2, SUP01 and Vector V100R.
 
-61 more cases have these details, and all their cable openings and grommets (`open`), from the maker's square-on photo of
+58 more cases have these details, and all their cable openings and grommets (`open`), from the maker's square-on photo of
 the open case (a review's photo for the 6500X, Air 100, King 65 Pro, King 95 Pro, AIR 903 MAX, Sky Two, XR, Light Base 600 and G360A). The screw points of the
 motherboard can be seen in the photo and their distances are standard, so each photo is scaled and placed by them. They lie
 on the tray, like everything measured here, so the camera's perspective cancels out. The screw points then fit within
@@ -109,7 +134,7 @@ on the tray, like everything measured here, so the camera's perspective cancels 
 MAX. The 6500X photo is dark and taken from slightly above: up to 2.3 mm. This replaced openings read straight off the
 photo, which were up to 15 mm out.
 
-Photos taken at an angle (GT502, King 95 Pro, Light Base 600, G360A) are first straightened from the same screw points. These
+Photos taken at an angle (GT502's shapes, King 95 Pro, Light Base 600) are first straightened from the same screw points. These
 fit within 1 mm, the TD500 Mesh, XR and North within about 2 mm.
 
 The power supply's four screws go through the back at the places in Intel's
@@ -117,13 +142,21 @@ The power supply's four screws go through the back at the places in Intel's
 into the opening; an SFX unit's are at its own four corners. That is so in every case with the unit at the back. The tabs'
 size is a guess, and so is an SFX unit screwed straight to the back of an ATX case, where a real one needs an adapter plate.
 
-- Not measured yet: the slots for fan and radiator screws in the roof, floor and walls, and the cable holes in the power supply
-  shroud's top.
-- The CH510 is the only one of these designs with no square-on photo. It gets the CH560's screws, since it is the same frame and its
-  own photos show the same eight drive screws; its openings are measured less exactly.
-- The G360A was only found with a computer in it, seen from the back, so its two cable openings beside the board are a guess.
-- The View 270's photo suggests its board sits about 14 mm higher than drawn. It is left as it was, because the room for a
-  radiator above the board depends on it.
+- The openings for cables in the power supply shroud's top are read from photos taken at an angle, against the tie bridges and
+  hooks right above them. Along the case they fit within about 5 mm; how deep they are is judged by eye. That was possible for
+  the Lancool 216, 4000D and 3000D Airflow, FRAME 4000D and 4500X, 3500X, North, Define 7, Meshify 2, H3 Flow, H5 Flow,
+  TD500 Mesh, Montech XR and AIR 903, Eclipse G400A and XT View. The 3000D's
+  rear one is hidden in its photo, so it has the 4000D's place. The 5000D Core, Evolv X2 and NV5's openings are in the tray, just
+  above the shroud. For the other cases no photo shows them, so none are drawn rather than guessed.
+- The CH510, CH560 and View 270 are read from the scale drawings in their manuals, which show the tray, back, roof steel and
+  front frame square on (about 1 mm). Slanted drawings are straightened first; the fans' known hole spacing gives their scale.
+  Only the CH560 has the lettering and the two extra screws. Its manual shows its frame is the CH510's.
+- The G360A's tray is read from Overclocking.com's square-on photo of the empty case (0.3 mm off at the screws). It also shows the
+  shroud's top is plain and 8 mm higher than first drawn.
+- The View 270's side fans are screwed to the tray's own face (`on` in parts.json), not behind it. Their recess is drawn 8.5 mm
+  deep, because Thermaltake lists 420 mm cards and those pass in front of the fans.
+- The GT502's board sits 13 mm further back and 6 mm lower than first drawn, and its side fans 19 mm further back and 15 mm
+  lower.
 - The small mesh and ribs behind the openings of the Y40, Y60 and Y70 are drawn by eye.
 - The board's place (`bd`) in nine of the Lian Li cases was worked out again from the CAD's standoffs, by up to 6 mm. Notes made
   earlier took the first screw row as 10 mm under the board's edge; it is 6.35 mm.
@@ -135,6 +168,22 @@ size is a guess, and so is an SFX unit screwed straight to the back of an ATX ca
   corner behind a caption.
 - Guesses: the standoffs' brass colour and hexagon size, how far hooks and tie bridges stand off the tray (the CAD
   pictures are flat), and which board size's standoffs a case ships with.
+
+## Fan and radiator screw slots
+
+Every fan and radiator is screwed on at the spacing all makers share: 105 mm between holes on a 120 mm fan, 124.5 mm on a
+140 mm one. `caseRails.ts` works out from the fan positions where those screws go, and `CaseKit` cuts slots there through
+whichever steel plate lies against the fans. Where a case has none (an open roof, a perforated floor), rails with the slots
+are drawn. So the slots' places across the fan row are real; their length and the rails' shape are guesses.
+
+Measured from Lian Li's own CAD instead (`slotRows` in the style files), slot by slot: the roofs of the Lancool III, 207 and
+217, the A3-mATX, the O11 Vision Compact, Dynamic EVO RGB and Dynamic Mini V2 and the Vector V100R, and the floor of the O11
+Vision. The V100 Mini uses the V100R's. All of them share one pattern: 120 and 140 mm fans use the same row of slots on
+the glass side, with rows of their own 105, 115 and 125 mm away. A row of 140 mm fans therefore sits 10 mm further from the
+glass, which the catalogue holds as `cz140`. The measured slots also moved the fans of these cases by up to 31 mm (the Vision Compact's roof).
+
+`caseRails.test.ts` checks that fewer than 8 in 100 screws are blocked by steel. Those left are mostly behind a frame or
+between two of the maker's own slots, where a real row is slid along a little.
 
 ## Cases without a look of their own
 
@@ -154,8 +203,7 @@ A perforated top has a dust filter drawn under it (`dustFilter` in `scene3d.ts`)
 - The Lancool 207's 30 mm front fans are drawn 25 mm thick, and the mesh-side fan brackets of the North and North XL aren't drawn.
 - The NV5 MkII's depth behind the tray (`tz`) is worked out from Phanteks' own limits for the CPU cooler, side radiator and
   graphics card, because no photo shows it.
-- The A3-mATX's top fans and radiator sit 111 mm from the far side. Its roof opening is centred at 107.5 mm (CAD), with slots to
-  slide them further from the board; owners report a 38 mm thick Liquid Freezer III 360 fits there, which takes that slide.
+- The A3-mATX's top fans sit where its CAD has their slots, 107 mm from the far side.
 - The power supplies hung behind the front of the A3-mATX and AP201 have several heights to choose from. They are drawn just
   below the top fans or radiator.
 - On the Define 7 and Meshify 2 the three front fan places are drawn 15 to 25 mm higher than they look in the photos, so all
@@ -170,7 +218,24 @@ A perforated top has a dust filter drawn under it (`dustFilter` in `scene3d.ts`)
 - The SUP01's power supply is drawn about 20 mm further from the far side than measured, and the shelf under the
   upright card is left out, because it moves with the card's length.
 - The front fans of the CC560 V2, CH560 and G360A are drawn between the frame and the front panel, where the makers' pictures show them.
+- The front fans of the Retro 360, Retro 260 and FLP02 stand ahead of the steel front too (`outer`), under the front panel.
+- In the H2 Flow a front radiator hangs behind the lift-out bracket with its fans ahead of it (`radIn`); every other case
+  has the radiator against the front and its fans inside.
+- The Retro 360's side radiator has its bottom tank down inside the power supply cover, under that cover's front fan, so
+  its tubes leave at the top by default (`tubeEnd`).
+- The A3-mATX's top radiator is drawn 4 mm further from the board than its fans' slots (`czRad`): a 38 mm thick one would otherwise
+  touch the heatsink of some boards. The Retro 360's shroud stands 1.5 mm clear of the tray for the same reason.
+- The FLP02 comes only with solid sides, so the viewer has a button that takes the side panel off. Its two drive trays and the post
+  that holds up a graphics card lift out; they are drawn until a card is fitted. The port flap is drawn shut.
 - The CH780's side fans are one three-fan unit in the real case and are drawn as three fans.
+
+## Cases with the motherboard upside down
+
+In some small cases (`inv` in `parts.json`: the Terra and the Era 2) the motherboard hangs upside down and faces the other side panel. All the
+inside numbers of such a case (`bd`, `psu`, fan positions, tray and back cut-outs) are given with the case turned over on
+its long axis, so the rest of the site can treat it like any other: read them from a photo turned by 180 degrees. The
+panels of its style (`front`, `top`, `bottom`, `sides`) are drawn as the case really stands. The 3D view turns the finished
+build over.
 
 ## Measured fields
 

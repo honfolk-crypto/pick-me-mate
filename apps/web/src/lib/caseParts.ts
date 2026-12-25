@@ -88,6 +88,12 @@ export interface BackSpec {
   mat?: 'shell' | 'inner';
   /** Extra perforated areas [z0, y0, z1, y1]. */
   areas?: { r: Rect; p: Pattern; rad?: number }[];
+  /** The maker's own screw slots and holes for the fan. */
+  cuts?: Hole[];
+  /** Where the fan's bracket is screwed on [z, y], where that isn't at the fan's own corners (AIR 5400). */
+  ventScrews?: [number, number][];
+  /** Where the panel ends on the glass side (mm from the far side), where the glass turns in across the back (AIR 5400). */
+  to?: number;
   /** Thumbscrews holding the side panels: heights, on both edges. */
   screws?: number[];
   screwLen?: number;
@@ -97,6 +103,8 @@ export interface BackSpec {
   cut?: number;
   /** Where the panel starts (mm down), where a sloping roof ends above it (Meshify 3). */
   from?: number;
+  /** The panel's outline [mm from the far side, mm down], where it isn't a rectangle (Torrent). */
+  outline?: [number, number][];
   /** How much higher (mm) the lower edge is on the far side, where the case's floor slopes (NV7). */
   tilt?: number;
   /** Covers in the case's colour or black. */
@@ -117,7 +125,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   const z0 = L.boardZ + 2;
   const z1 = Math.min(W - 14, L.boardZ + (s.slotW ?? 108) + 2);
   const block: Rect = [z0, slotV(0) - 10.5, z1, slotV(s.slots - 1) + 10.5];
-  holes.push({ r: block });
+  if (s.slots) holes.push({ r: block });
   if (s.vertical) holes.push({ r: vertBlock(k, L, s, z1) });
   if (L.psu) {
     holes.push({ pts: withTabs(L.psu, L.psuScrews.at) });
@@ -143,7 +151,8 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
       holes.push({ c: [z, y], rad: r });
       k.mesh('back', sq, -0.8, s.vent, [], r);
     }
-    for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
+    if (s.ventScrews) for (const [a, b] of s.ventScrews) (k.disc('back', a, b, 4.4, -0.2, 0.4, m[s.mat ?? 'shell']), k.disc('back', a, b, 2.8, 0.4, 1.8, m.metal));
+    else for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
       const o = (size === 140 ? 124.5 : size === 92 ? 82.5 : 105) / 2;
       if (z + a * o > io[2] + 5 && z + a * o < W - 5) k.disc('back', z + a * o, y + b * o, 3.4, 0, 1.6, m.dark, 2.6);
     }
@@ -152,9 +161,10 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
     holes.push({ r: a.r, rad: a.rad ?? 2 });
     k.mesh('back', a.r, -0.8, a.p, [], a.rad ?? 2);
   }
-  k.plate('back', s.tilt ? [[0, 0], [W, 0], [W, k.floor], [0, k.floor - s.tilt]] : [0, s.from ?? s.cut ?? 0, W, k.floor - (s.cut ?? 0)], -1.5, 0, m[s.mat ?? 'shell'], holes, s.rad ?? 2);
+  holes.push(...(s.cuts ?? []));
+  k.plate('back', s.outline ?? (s.tilt ? [[0, 0], [W, 0], [W, k.floor], [0, k.floor - s.tilt]] : [0, s.from ?? s.cut ?? 0, s.to ?? W, k.floor - (s.cut ?? 0)]), -1.5, 0, m[s.mat ?? 'shell'], holes, s.outline ? 0 : (s.rad ?? 2));
   // A folded lip round the I/O and slot openings.
-  frame(k, 'back', block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
+  if (s.slots) frame(k, 'back', block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
   if (L.board) ioShield(k, io, L.boardZ, L.board);
 
   const cover = m[s.coverMat ?? 'shell'];
@@ -291,7 +301,7 @@ export function feet(k: CaseKit, s: FootSpec) {
 }
 
 /** What stands at a place on the ports strip: USB sockets lie along the strip unless `cross`. */
-export type Port = 'usb' | 'usb3' | 'usbY' | 'c' | 'jack' | 'power' | 'reset' | 'button' | 'led';
+export type Port = 'usb' | 'usb3' | 'usbY' | 'c' | 'cY' | 'jack' | 'power' | 'reset' | 'button' | 'led';
 /**
  * Front ports in a line: [what, position along the line, and size for buttons]. `at` is the fixed coordinate; `along`
  * says which way the line runs on that side.
@@ -309,10 +319,10 @@ export function ports(k: CaseKit, f: Face, along: 'u' | 'v', at: number, list: [
       k.box(f, rect(p, 13, 5.6), d, d + 0.15, m.dark);
       const [a, b, c, e] = rect(p, 11.6, 2);
       k.box(f, c - a > e - b ? [a, b - 1, c, e - 1] : [a - 1, b, c - 1, e], d + 0.15, d + 0.4, t === 'usb3' ? m.lamp : t === 'usbY' ? m.accent : m.rubber);
-    } else if (t === 'c') {
+    } else if (t === 'c' || t === 'cY') {
       k.plate(f, rect(p, 10.4, 4.6), d, d + 0.5, m.metal, [{ r: rect(p, 9, 3.2), rad: 1.6 }], 2.3);
       k.plate(f, rect(p, 9, 3.2), d, d + 0.15, m.dark, [], 1.6);
-      k.box(f, rect(p, 6.4, 0.7), d + 0.15, d + 0.35, m.metal);
+      k.box(f, rect(p, 6.4, t === 'cY' ? 1.4 : 0.7), d + 0.15, d + 0.35, t === 'cY' ? m.accent : m.metal);
     } else if (t === 'jack') {
       k.disc(f, u, v, 3.6, d, d + 0.5, m.metal);
       k.disc(f, u, v, 1.9, d + 0.5, d + 0.6, m.dark);
@@ -350,6 +360,8 @@ export interface TraySpec {
   plate?: { r: Rect; d: number; holes: Rect[] };
   /** Where the tray ends downwards, when it stops above a chamber for the power supply (H7 Flow). */
   bottom?: number;
+  /** The tray's own outline, where it leaves the power supply open from behind (Torrent). */
+  outline?: [number, number][];
   /** Its rear corners cut off, where the case's edges slope (GT502). */
   cut?: number;
   /** Outlines pressed into the tray (SSD mounts). */
@@ -365,7 +377,7 @@ export function tray(k: CaseKit, L: CaseLayout, s: TraySpec, more: TrayDetails =
   const as = (s.areas ?? []).filter(inside);
   const cuts = [...(more.open ?? []).map((o) => (o.rim ? shrink(o, o.rim) : o)), ...(more.cuts ?? [])];
   const [x0, c] = [k.rx + 3, s.cut ?? 0];
-  k.plate('tray', c ? [[x0 + c, 3], [L.trayEnd, 3], [L.trayEnd, y1], [x0 + c, y1], [x0, y1 - c], [x0, 3 + c]] : [x0, 3, L.trayEnd, y1], -2, 0, m.inner, [...hs.map((h) => ({ r: h.r, rad: h.rad ?? 4 })), ...as.map((a) => ({ r: a.r, rad: 3 })), ...cuts]);
+  k.plate('tray', s.outline ?? (c ? [[x0 + c, 3], [L.trayEnd, 3], [L.trayEnd, y1], [x0 + c, y1], [x0, y1 - c], [x0, 3 + c]] : [x0, 3, L.trayEnd, y1]), -2, 0, m.inner, [...hs.map((h) => ({ r: h.r, rad: h.rad ?? 4 })), ...as.map((a) => ({ r: a.r, rad: 3 })), ...cuts]);
   for (const a of as) k.mesh('tray', a.r, -1, a.p, [], 3, m.inner);
   for (const h of hs) {
     if (!h.grommet) continue;
@@ -453,13 +465,13 @@ function trayDetails(k: CaseKit, s: TrayDetails) {
     k.plate('tray', [x - 11, y - 2, x, y + 2], 0, 0.12, m.dark, [], 2);
   }
   if (s.press?.length) {
-    const edge = k.paint(k.shade(-0.3));
+    const edge = k.paint(k.shade(-0.3, m.inner));
     for (const r of s.press) {
       if (isRect(r)) k.plate('tray', r, 0, 0.3, edge, [{ r: inset(r, 0.7), rad: 3 }], 3.5);
       else k.plate('tray', r, 0, 0.3, edge, [{ pts: insetPts(r, 0.7) }]);
     }
   }
-  for (const [t, x, y, h] of s.etch ?? []) k.text('tray', t, x, y, h, 0.15, { color: k.shade(-0.35), weight: 500 });
+  for (const [t, x, y, h] of s.etch ?? []) k.text('tray', t, x, y, h, 0.15, { color: k.shade(-0.35, m.inner), weight: 500 });
 }
 
 /** Whether a point lies in a cut-out. */
@@ -475,16 +487,16 @@ export function within(h: Hole, x: number, y: number): boolean {
 /** A cut-out made n mm smaller all round. */
 const shrink = (h: Hole, n: number): Hole => ('r' in h ? { r: inset(h.r, n), rad: 3 } : 'c' in h ? { c: h.c, rad: h.rad - n } : { pts: insetPts(h.pts, n) });
 
-/** A rubber grommet filling a cut-out: its rim, and the flaps inside with their slits. */
-function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening['slit']>, white: boolean) {
+/** A rubber grommet filling a cut-out: its rim, and the flaps inside with their slits; on the tray, or `d` out from another face. */
+function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening['slit']>, white: boolean, f: 'tray' | 'top' = 'tray', d0 = 0) {
   if ('c' in h) return;
   const { m } = k;
   const rubber = white ? k.paint(k.shade(-0.07), { roughness: 0.9 }) : m.rubber;
   const line = white ? k.paint('#5b5f66', { roughness: 0.9 }) : m.dark;
   const inner = shrink(h, rim);
   const out = 'r' in h ? h.r : h.pts;
-  k.plate('tray', out, 0, 1.6, rubber, [inner], 9);
-  k.plate('tray', 'r' in inner ? inner.r : (inner as { pts: [number, number][] }).pts, -0.6, 0.6, rubber, [], 3);
+  k.plate(f, out, d0, d0 + 1.6, rubber, [inner], 9);
+  k.plate(f, 'r' in inner ? inner.r : (inner as { pts: [number, number][] }).pts, d0 - 0.6, d0 + 0.6, rubber, [], 3);
   const [a, b, c, d] = 'r' in inner ? inner.r : bounds((inner as { pts: [number, number][] }).pts);
   const up = d - b > c - a;
   /** A slit from one point to another, given along the grommet and across it. */
@@ -492,13 +504,16 @@ function sleeve(k: CaseKit, h: Hole, rim: number, slit: NonNullable<TrayOpening[
     const [x0, y0, x1, y1] = up ? [w0, u0, w1, u1] : [u0, w0, u1, w1];
     const l = Math.hypot(x1 - x0, y1 - y0) || 1;
     const [nx, ny] = [(-(y1 - y0) / l) * 0.45, ((x1 - x0) / l) * 0.45];
-    k.plate('tray', [[x0 + nx, y0 + ny], [x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]], 0.6, 0.75, line);
+    k.plate(f, [[x0 + nx, y0 + ny], [x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]], d0 + 0.6, d0 + 0.75, line);
   };
   const [u0, u1, w0, w1] = up ? [b, d, a, c] : [a, c, b, d];
   const mid = (w0 + w1) / 2;
   const n = Math.max(2, Math.round((u1 - u0) / (slit === 'cross' ? 28 : slit === 'slant' ? 20 : 14)));
   const at = (i: number) => u0 + ((u1 - u0) * i) / n;
-  if (slit === 'zigzag') {
+  if (slit === 'line') {
+    cutAt(u0 + 5, mid, u1 - 5, mid);
+    if (up) for (const v of [u0 + 5, u1 - 5]) k.disc(f, mid, v, 1.4, d0 + 0.6, d0 + 0.75, line);
+  } else if (slit === 'zigzag') {
     const amp = (w1 - w0) / 4;
     for (let i = 0; i < n; i++) {
       const s = i % 2 ? 1 : -1;
@@ -560,32 +575,63 @@ function grommet(k: CaseKit, r: Rect, d: number) {
 
 export interface ShroudSpec {
   /** Vents in its top [x0, z0, x1, z1]. */
-  top: { r: Rect; p?: Pattern; rad?: number }[];
+  top: { r: Rect; p?: Pattern; rad?: number; /** Its own outline [x, z], inside `r`. */ pts?: [number, number][]; /** Filled by a rubber grommet, with a rim this wide; white rubber in the white case. */ rim?: number; white?: 1 }[];
   /** Openings and vents in its side facing the glass [x0, y0, x1, y1]. */
   side: { r: Rect; p?: Pattern; rad?: number }[];
   /** No side of its own: the case's outer panel covers it (Lancool 216). */
   open?: 1;
   /** Closed at its front end. */
   end?: 1;
+  /**
+   * Its front top edge is bent to a radius: vents run over the bend [z0, z1], and on down its front [z0, y0, z1, y1]
+   * (FRAME 4500X).
+   */
+  nose?: { rad: number; p: Pattern; over: [number, number]; front: Rect };
+  /** Its edge on the glass side slopes down [how far in, how far down] to an upright strip (Retro 360). */
+  bevel?: [number, number];
+  /** How far it stands clear of the tray, where a radiator goes down beside it (Retro 360). */
+  gap?: number;
+  /** How far in from the case's edge it ends on the glass side, where that isn't the usual 5 mm (FRAME 5000D). */
+  edge?: number;
   mat?: 'shell' | 'inner';
 }
 /** The power supply shroud: a folded steel cover, open where the case's is, so the power supply shows through. */
-export function shroud(k: CaseKit, L: CaseLayout, s: ShroudSpec, into: THREE.Object3D) {
+export function shroud(k: CaseKit, L: CaseLayout, s: ShroudSpec, into: THREE.Object3D, white = false) {
   if (!L.shroud) return;
-  const { W, m, trayZ } = k;
+  const { W, m } = k;
+  const trayZ = k.trayZ + (s.gap ?? 0);
   const { x1, y: y0, side: x2 = x1 } = L.shroud;
   const y1 = k.floor - 3;
   const x0 = k.rx + 6;
-  const z1 = W - 5;
+  const zs = W - (s.edge ?? 5);
+  const z1 = zs - (s.bevel?.[0] ?? 0);
   const mt = m[s.mat ?? 'shell'];
   const fits = (r: Rect, lim: Rect) => r[0] > lim[0] && r[1] > lim[1] && r[2] < lim[2] && r[3] < lim[3];
   const tops = s.top.filter((q) => fits(q.r, [x0, trayZ, x1, z1]));
   const sides = s.side.filter((q) => fits(q.r, [x0, y0, x2 + 1, y1 + 1]));
   // Drawn on the case's outer faces' axes, set back to where the shroud is.
-  k.plate('top', [x0, trayZ, x1, z1], -y0 - 1.5, -y0, mt, tops.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
-  if (!s.open) k.plate('side', [x0, y0, x2, y1], z1 - W - 1.5, z1 - W, mt, sides.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
-  for (const q of tops) if (q.p) k.mesh('top', q.r, -y0 - 0.7, q.p, [], q.rad ?? 2, mt);
+  const bend = s.nose?.rad ?? 0;
+  const turn = Array.from({ length: bend ? 9 : 0 }, (_, i): [number, number] => [x1 - bend + bend * Math.sin((i * Math.PI) / 16), y0 + bend - bend * Math.cos((i * Math.PI) / 16)]);
+  k.plate('top', [x0, trayZ, x1 - bend, z1], -y0 - 1.5, -y0, mt, tops.map((q) => (q.pts ? { pts: q.pts } : { r: q.r, rad: q.rad ?? 2 })));
+  if (s.bevel) {
+    const [run, drop] = s.bevel;
+    k.plate(k.lean(y0, W - z1, y0 + drop, W - zs), [x0, 0, x1, Math.hypot(run, drop)], -1.5, 0, mt);
+    k.box('side', [x0, y0 + drop, x1, y1], zs - W - 1.5, zs - W, mt);
+  }
+  if (!s.open) k.plate('side', bend ? [[x0, y0], ...turn, [x2, y1], [x0, y1]] : [x0, y0, x2, y1], z1 - W - 1.5, z1 - W, mt, sides.map((q) => ({ r: q.r, rad: q.rad ?? 2 })));
+  for (const q of tops) if (q.p) k.mesh('top', q.pts ?? q.r, -y0 - 0.7, q.p, [], q.rad ?? 2, mt);
+  for (const q of tops) if (q.rim) sleeve(k, { r: q.r }, q.rim, 'zigzag', white && !!q.white, 'top', -y0);
   for (const q of sides) if (q.p) k.mesh('side', q.r, z1 - W - 0.7, q.p, [], q.rad ?? 2, mt);
   if (s.end) k.box('front', [W - z1, y0, W - trayZ, y1], x1 - k.D - 1.5, x1 - k.D, mt);
+  if (s.nose) {
+    const { p, over, front } = s.nose;
+    const r: Rect = [W - front[2], front[1], W - front[0], front[3]];
+    k.plate('front', [W - z1, y0 + bend, W - trayZ, y1], x1 - k.D - 1.5, x1 - k.D, mt, [{ r, rad: 1 }]);
+    k.mesh('front', r, x1 - k.D - 0.7, p, [], 1, mt);
+    const piece = (a: number, b: number) => turn.map(([x, y]) => [[x, y, b], [x, y, a]] as [number, number, number][]);
+    k.skin(piece(trayZ, over[0]), mt);
+    k.skin(piece(over[1], z1), mt);
+    k.skin(piece(...over), mt, { pat: p, at: turn.map((_, i) => over.map((_, j) => [W - over[1 - j]!, y0 + bend - bend * (Math.PI / 2) * (1 - i / 8)] as [number, number])) });
+  }
   k.flush(into);
 }

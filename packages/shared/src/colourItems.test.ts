@@ -31,11 +31,11 @@ describe('colour items', () => {
           if (p.specs.size !== size) bad.push(`${slug}: size ${p.specs.size}, COLOUR_ITEMS says ${size}`);
         }
         // Every colour of a line is the same product apart from the colour.
-        // Fields that only say what colour it is: fan frame (col), case panels (look.col, pic), memory and card colour
+        // Fields that only say what colour it is: fan frame (col), case panels and its own fans (look.col, pic, fans), memory and card colour
         // (c), air cooler fins and fans (air.col, air.fc), white AIO (fin) and board colours (mobo look).
         const same = (sp: any) => {
           const { col: _a, notes: _b, look, c: _c, fin: _f, air, ...rest } = sp ?? {};
-          const { col: _d, pic: _e, pcb: _g, hs: _h, ...lk } = look ?? {};
+          const { col: _d, pic: _e, pcb: _g, hs: _h, fans: _k, ...lk } = look ?? {};
           const { col: _i, fc: _j, ...ar } = air ?? {};
           return { ...rest, lk, ar };
         };

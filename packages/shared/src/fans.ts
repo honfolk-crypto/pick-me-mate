@@ -71,7 +71,7 @@ export function setZoneSize(c: CaseSpecs, state: FanState, zoneId: string, size:
  * Which way radiator fans blow by default. Front and bottom radiators take cool air in, as builders and case makers set
  * them up; everywhere else (top, rear, side brackets) they push the CPU's heat straight out of the case.
  */
-export const radiatorFanDir = (z: Zone): 'in' | 'out' => ((z.ax === 'v' && z.inw[0] < 0) || (z.ax === 'h' && z.inw[1] < 0) ? 'in' : 'out');
+export const radiatorFanDir = (z: Zone): 'in' | 'out' => ((z.ax === 'v' && z.inw[0] < 0) || (z.ax === 'h' && z.dir === 'in') ? 'in' : 'out');
 
 /**
  * Turn on and size the fans that the chosen AIO radiator needs. With setDir (when the radiator has just moved or
@@ -99,7 +99,7 @@ export function presetFanState(c: CaseSpecs, preset: FanPreset): FanState {
     for (const [id, n, size, style] of c.stock) {
       if (!state[id]) continue;
       state = setZoneSize(c, state, id, size);
-      on(id, n, style === 'rgb' ? { rgb: 'rainbow' } : {});
+      on(id, n, { ...(style === 'rgb' ? { rgb: 'rainbow' } : {}), ...(c.look?.fans ? { color: c.look.fans } : {}) });
     }
   } else if (preset === 'airflow') {
     for (const z of c.zones) {
@@ -134,12 +134,12 @@ const rowStart = (z: Zone, size: number, n: number, shift = 0.5) => z.x + railSl
 
 /** Rectangle (case mm) of fan slot i of n in a zone. Top and bottom rows slide along the rail by shift (default centred). */
 export function slotRect(z: Zone, size: number, i: number, n = 1, shift?: number): SlotRect {
-  if (z.ax === 'v') return { x: z.x, y: z.at?.[size]?.[i] ?? z.y + size * i, w: z.w ?? 25, h: size };
+  if (z.ax === 'v') return { x: z.own?.[size]?.x ?? z.x, y: z.at?.[size]?.[i] ?? z.y + size * i, w: z.own?.[size]?.t ?? z.w ?? 25, h: size };
   if (z.ax === 'h') {
     const x0 = rowStart(z, size, n, shift);
     return { x: z.from === 'f' ? x0 + size * (n - i - 1) : x0 + size * i, y: z.y, w: size, h: z.h ?? 25 };
   }
-  if (z.ax === 'fh') return { x: z.x + size * i, y: z.y, w: size, h: size };
+  if (z.ax === 'fh') return { x: z.at?.[size]?.[i] ?? z.x + size * i, y: z.own?.[size]?.y ?? z.y, w: size, h: size };
   return { x: z.x, y: z.at?.[size]?.[i] ?? z.y + size * i, w: size, h: size };
 }
 
@@ -153,6 +153,8 @@ export function slotRect(z: Zone, size: number, i: number, n = 1, shift?: number
  */
 export function tubeEnds(z: Zone): TubeEnd[] {
   if (z.ax === 'v') return ['top', 'bottom'];
+  if (z.tubeEnd === 'top') return ['top', 'bottom'];
+  if (z.tubeEnd === 'rear') return ['rear'];
   return z.ax === 'fv' ? ['bottom', 'top'] : ['front', 'rear'];
 }
 
@@ -168,6 +170,8 @@ export function radiatorRect(z: Zone, len: number, fanSize: number, n = 1, shift
   const y0 = z.at?.[fanSize]?.[0] ?? z.y;
   if (z.ax === 'fh') return { x: z.x - 5, y: z.y - 5, w: len + 10, h: fanSize + 10 };
   if (z.ax === 'fv') return { x: z.x - 5, y: y0 - 5, w: fanSize + 10, h: len + 10 };
+  // Behind the bracket's 1.5 mm steel, clear of the fans screwed to its other face.
+  if (z.ax === 'v' && z.radIn) return { x: z.x - 2 - t, y: y0, w: t, h: len };
   if (z.ax === 'v') return { x: z.inw[0] < 0 ? z.x + (z.w ?? 25) - t : z.x, y: y0, w: t, h: len };
   // Lined up with the first fans of the row, which are the ones the radiator uses.
   const x0 = rowStart(z, fanSize, n, shift);
@@ -191,6 +195,7 @@ export function radTank(cooler: Pick<Part<CoolSpecs>, 'specs'>): number {
  * the radiator takes the spot against the wall. Face-on positions keep their outline (the radiator sits behind the fans).
  */
 export function radFanOffset(z: Zone, t = 27): { dx: number; dy: number } {
+  if (z.radIn) return { dx: 0, dy: 0 };
   if (z.ax === 'v') return { dx: (z.inw[0] < 0 ? -1 : 1) * (t + 1), dy: 0 };
   if (z.ax === 'h') return { dx: 0, dy: (z.inw[1] > 0 ? 1 : -1) * (t + 1) };
   return { dx: 0, dy: 0 };
@@ -243,6 +248,11 @@ export function zoneReverse(zs: FanZoneState, caseFan: FanProduct | null | undef
   const slug = zoneFanSlug(zs, caseFan);
   const p = slug ? (slug === caseFan?.slug ? caseFan : lookup(slug)) : undefined;
   return !!p && p.specs.size === zs.size && p.specs.rev === 1;
+}
+
+/** Whether a position holds the case's own fans and those have reverse blades (CaseSpecs.rs). */
+export function stockReverse(c: CaseSpecs | null | undefined, id: string, zs: FanZoneState, caseFan?: FanProduct | null): boolean {
+  return !!c?.rs?.includes(id) && zs.model !== 'none' && !zoneFanSlug(zs, caseFan) && c.stock.some(([z, , size]) => z === id && size === zs.size);
 }
 
 /** One fan product in the build: how many of its fans are installed, and how many boxes that takes. */
