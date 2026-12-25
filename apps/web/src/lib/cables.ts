@@ -115,7 +115,10 @@ function bent(pts: THREE.Vector3[], tight: number, radius: number): THREE.CurveP
     const cut = (o: THREE.Vector3, end: boolean) => b.clone().lerp(o, Math.min(end ? 0.95 : 0.5, (i === 1 ? tight : radius) / b.distanceTo(o)));
     const [from, to] = [cut(a, i === 1), cut(c, i === n - 2)];
     path.add(new THREE.LineCurve3(last, from));
-    path.add(new THREE.QuadraticBezierCurve3(from, b, to));
+    const turn = new THREE.QuadraticBezierCurve3(from, b, to);
+    // Measured at every try, and 200 steps would be most of the work.
+    turn.arcLengthDivisions = 8;
+    path.add(turn);
     last = to;
   }
   path.add(new THREE.LineCurve3(last, pts[n - 1]!));
@@ -131,15 +134,22 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): { curve: THREE.Cu
   const thick = (plug.rows * PACK * plug.r) / 2;
   // The part the plug sits in doesn't count until the cable is clear of it. Any other part over the plug blocks it.
   const near = s.obstacles.map((b) => b.clone().expandByScalar(1.5));
+  const mine = new Set(near.filter((_, k) => s.own.has(s.obstacles[k]!)));
   const free = s.obstacles.map((b) => !s.own.has(b));
   if (near.some((b, k) => free[k] && b.containsPoint(from))) return null;
   const q = new THREE.Vector3();
   const reach = new THREE.Box3();
   // Hundreds of ways are tried, most of them blocked early on, so each is followed only as far as the first thing it hits.
-  const fits = (curve: THREE.Curve<THREE.Vector3>, within: THREE.Vector3[], exit: Exit, roll: number) => {
+  const fits = (curve: THREE.Curve<THREE.Vector3>, within: THREE.Vector3[], exit: Exit): number | null => {
     // The curve stays within the points it is drawn from, so parts away from those can't be touched.
     reach.setFromPoints(within).expandByScalar(wide + thick);
     const by = near.filter((b, k) => b.intersectsBox(reach) && !exit.into?.has(s.obstacles[k]!));
+    // Its middle line first: most ways fail there already.
+    for (const t of [0.25, 0.4, 0.55, 0.7, 0.8, 0.9]) {
+      curve.getPoint(t, q);
+      if (!s.bounds.containsPoint(q) || by.some((b) => b.containsPoint(q) && (t > 0.5 || !mine.has(b)))) return null;
+    }
+    const roll = rollFor(curve, plug.row, exit.along);
     const left = by.map((b) => !b.containsPoint(from));
     const touched = by.map(() => false);
     let i = -1;
@@ -151,37 +161,41 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): { curve: THREE.Cu
         for (const b of FACES) {
           q.copy(p).addScaledVector(u, a * out).addScaledVector(v, b * thick);
           // The last of it is in the hole, at the tray.
-          if (i < STEPS - 2 && (!s.bounds.containsPoint(q) || (exit.into && q.dot(exit.out!) < exit.at.dot(exit.out!)))) return false;
+          if (i < STEPS - 2 && (!s.bounds.containsPoint(q) || (exit.into && q.dot(exit.out!) < exit.at.dot(exit.out!)))) return null;
           for (let k = 0; k < by.length; k++) {
             if (!by[k]!.containsPoint(q)) continue;
-            if (left[k]) return false;
+            if (left[k]) return null;
             touched[k] = true;
           }
         }
       for (let k = 0; k < by.length; k++) if (!touched[k]) left[k] = true;
     }
-    return true;
+    return roll;
   };
+  // Only as far out as the glass allows.
+  const arms = [18, 26, 12, 34, 8, 5].filter((d) => s.bounds.containsPoint(q.copy(from).addScaledVector(plug.out, d + thick)));
   for (const exit of exits) {
     const to = exit.at;
     // Up from below: out over the card's edge, straight down past it, and in under it to the hole.
-    if (exit.under !== undefined)
+    if (exit.under !== undefined) {
       for (const x of [from.x, THREE.MathUtils.lerp(from.x, to.x, 0.4), to.x])
-        for (const arm of [18, 26, 12, 34, 8, 5])
+        for (const arm of arms)
           for (const radius of [60, 36, 20]) {
             const a = from.clone().addScaledVector(plug.out, arm);
             const b = a.clone().setX(x).setY(exit.out ? Math.max(exit.under, to.y + 8) : to.y);
             const pts = [from, a, b, ...(exit.out ? [to.clone().setY(b.y)] : []), to];
             const c = bent(pts, arm * 1.4, radius);
-            const roll = rollFor(c, plug.row, exit.along);
-            if (fits(c, pts, exit, roll)) return { curve: c, exit, roll };
+            const roll = fits(c, pts, exit);
+            if (roll !== null) return { curve: c, exit, roll };
           }
+      continue;
+    }
     for (const arm of [34, 26, 46, 20, 60, 12]) {
       const gap = from.distanceTo(to);
       for (const back of [0.45, 0.3, 0.65, 0.9, 1.2, 1.5]) {
         const c = new THREE.CubicBezierCurve3(from, from.clone().addScaledVector(plug.out, Math.min(arm, gap * 0.6)), to.clone().addScaledVector(exit.out ?? Z, Math.max(22, gap * back)), to);
-        const roll = rollFor(c, plug.row, exit.along);
-        if (fits(c, [c.v0, c.v1, c.v2, c.v3], exit, roll)) return { curve: c, exit, roll };
+        const roll = fits(c, [c.v0, c.v1, c.v2, c.v3], exit);
+        if (roll !== null) return { curve: c, exit, roll };
       }
     }
   }
