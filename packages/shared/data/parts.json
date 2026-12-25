@@ -133641,388 +133641,6 @@
  },
  {
   "category": "case",
-  "slug": "case-thermaltake-s300-tg",
-  "name": "S300 TG Black",
-  "brand": "Thermaltake",
-  "type": "Mid tower",
-  "samplePriceCents": null,
-  "mpn": "CA-1P5-00M1WN-00",
-  "makerUrl": "https://thermaltake.com/s300-tg-mid-tower.html",
-  "specs": {
-   "D": 493,
-   "W": 230,
-   "H": 508,
-   "rx": 13,
-   "slotsIn": 5,
-   "ff": [
-    "ATX",
-    "mATX",
-    "ITX"
-   ],
-   "gp": 360,
-   "cc": 170,
-   "psu": {
-    "t": [
-     "ATX"
-    ],
-    "z": 120,
-    "len": 200,
-    "pos": "bottom rear, under the PSU cover"
-   },
-   "lay": "std",
-   "bd": {
-    "x": 22.9,
-    "y": 54.5
-   },
-   "zones": [
-    {
-     "id": "front",
-     "label": "Front",
-     "ax": "v",
-     "x": 420.6,
-     "y": 20,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      -1,
-      0
-     ],
-     "dir": "in",
-     "rad": [
-      120,
-      140,
-      240,
-      280,
-      360
-     ],
-     "opts": {
-      "120": 3,
-      "140": 3,
-      "200": 2
-     },
-     "at": {
-      "120": [
-       50,
-       170,
-       290
-      ],
-      "140": [
-       20,
-       160,
-       300
-      ],
-      "200": [
-       46.6,
-       246.6
-      ]
-     },
-     "cz": 115.4
-    },
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 32,
-     "y": 3,
-     "w": 360,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      140,
-      240,
-      280
-     ],
-     "opts": {
-      "120": 3,
-      "140": 2,
-      "200": 1
-     },
-     "at": {
-      "120": [
-       32,
-       152,
-       272
-      ],
-      "140": [
-       60,
-       200
-      ],
-      "200": [
-       110
-      ]
-     },
-     "cz": 117.6,
-     "czRad": 146
-    },
-    {
-     "id": "rear",
-     "label": "Rear",
-     "ax": "v",
-     "x": 15,
-     "y": 43,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      1,
-      0
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      140
-     ],
-     "opts": {
-      "120": 1,
-      "140": 1
-     },
-     "at": {
-      "120": [
-       57
-      ],
-      "140": [
-       43
-      ]
-     },
-     "cz": 151
-    }
-   ],
-   "stock": [
-    [
-     "rear",
-     1,
-     120
-    ]
-   ],
-   "sv": 1,
-   "tz": 27,
-   "ft": 36,
-   "sh": 374,
-   "sx": 281,
-   "inc": "1 × 120 mm fan at the rear",
-   "notes": [
-    "Thermaltake lists it as 493 mm high and 508 mm deep, but its own drawings and pictures show those two the other way round; it is drawn that way.",
-    "Graphics cards over 280 mm need the room a reservoir would take.",
-    "Three more 120 mm fans or a 360 mm radiator fit beside the motherboard with the drive cage taken out. They are not shown."
-   ],
-   "src": [
-    "Thermaltake S300 TG manual",
-    "https://file.thermaltake.com/pub/media/productattach/c/a/ca-1p5-00m1wn-00_s300_tg_manual_191031.pdf"
-   ],
-   "look": {
-    "col": [
-     [
-      "Black",
-      "#2e2f33"
-     ]
-    ],
-    "fr": "solid",
-    "sd": [
-     "glass"
-    ],
-    "tp": "mesh",
-    "ref": "maker's line drawings"
-   }
-  }
- },
- {
-  "category": "case",
-  "slug": "case-thermaltake-s300-tg-snow",
-  "name": "S300 TG Snow",
-  "brand": "Thermaltake",
-  "type": "Mid tower",
-  "samplePriceCents": null,
-  "mpn": "CA-1P5-00M6WN-00",
-  "makerUrl": "https://thermaltake.com/s300-tg-mid-tower.html",
-  "specs": {
-   "D": 493,
-   "W": 230,
-   "H": 508,
-   "rx": 13,
-   "slotsIn": 5,
-   "ff": [
-    "ATX",
-    "mATX",
-    "ITX"
-   ],
-   "gp": 360,
-   "cc": 170,
-   "psu": {
-    "t": [
-     "ATX"
-    ],
-    "z": 120,
-    "len": 200,
-    "pos": "bottom rear, under the PSU cover"
-   },
-   "lay": "std",
-   "bd": {
-    "x": 22.9,
-    "y": 54.5
-   },
-   "zones": [
-    {
-     "id": "front",
-     "label": "Front",
-     "ax": "v",
-     "x": 420.6,
-     "y": 20,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      -1,
-      0
-     ],
-     "dir": "in",
-     "rad": [
-      120,
-      140,
-      240,
-      280,
-      360
-     ],
-     "opts": {
-      "120": 3,
-      "140": 3,
-      "200": 2
-     },
-     "at": {
-      "120": [
-       50,
-       170,
-       290
-      ],
-      "140": [
-       20,
-       160,
-       300
-      ],
-      "200": [
-       46.6,
-       246.6
-      ]
-     },
-     "cz": 115.4
-    },
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 32,
-     "y": 3,
-     "w": 360,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      140,
-      240,
-      280
-     ],
-     "opts": {
-      "120": 3,
-      "140": 2,
-      "200": 1
-     },
-     "at": {
-      "120": [
-       32,
-       152,
-       272
-      ],
-      "140": [
-       60,
-       200
-      ],
-      "200": [
-       110
-      ]
-     },
-     "cz": 117.6,
-     "czRad": 146
-    },
-    {
-     "id": "rear",
-     "label": "Rear",
-     "ax": "v",
-     "x": 15,
-     "y": 43,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      1,
-      0
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      140
-     ],
-     "opts": {
-      "120": 1,
-      "140": 1
-     },
-     "at": {
-      "120": [
-       57
-      ],
-      "140": [
-       43
-      ]
-     },
-     "cz": 151
-    }
-   ],
-   "stock": [
-    [
-     "rear",
-     1,
-     120
-    ]
-   ],
-   "sv": 1,
-   "tz": 27,
-   "ft": 36,
-   "sh": 374,
-   "sx": 281,
-   "inc": "1 × 120 mm fan at the rear",
-   "notes": [
-    "Thermaltake lists it as 493 mm high and 508 mm deep, but its own drawings and pictures show those two the other way round; it is drawn that way.",
-    "Graphics cards over 280 mm need the room a reservoir would take.",
-    "Three more 120 mm fans or a 360 mm radiator fit beside the motherboard with the drive cage taken out. They are not shown."
-   ],
-   "src": [
-    "Thermaltake S300 TG manual",
-    "https://file.thermaltake.com/pub/media/productattach/c/a/ca-1p5-00m1wn-00_s300_tg_manual_191031.pdf"
-   ],
-   "look": {
-    "col": [
-     [
-      "Snow",
-      "#ececee"
-     ]
-    ],
-    "fr": "solid",
-    "sd": [
-     "glass"
-    ],
-    "tp": "mesh",
-    "ref": "maker's line drawings"
-   }
-  }
- },
- {
-  "category": "case",
   "slug": "case-thermaltake-ax1000-tg",
   "name": "AX1000 TG Black",
   "brand": "Thermaltake",
@@ -134738,46 +134356,55 @@
  },
  {
   "category": "case",
-  "slug": "case-thermaltake-h200-tg-rgb",
-  "name": "H200 TG RGB Black",
-  "brand": "Thermaltake",
-  "type": "Mid tower",
+  "slug": "case-silverstone-seta-h2",
+  "name": "SETA H2 Black",
+  "brand": "SilverStone",
+  "type": "Full tower",
   "samplePriceCents": null,
-  "mpn": "CA-1M3-00M1WN-00",
-  "makerUrl": "https://thermaltake.com/h200-tg-rgb-1.html",
+  "mpn": "SST-SEH2-B",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_h2/",
   "specs": {
-   "D": 416,
-   "W": 210,
-   "H": 454,
-   "rx": 9,
-   "slotsIn": 15,
+   "D": 543.2,
+   "W": 244.9,
+   "H": 528.3,
+   "rx": 10.6,
+   "slotsIn": 13,
    "ff": [
+    "EATX",
     "ATX",
     "mATX",
     "ITX"
    ],
-   "gp": 320,
-   "cc": 180,
+   "gp": 483,
+   "gpRad": {
+    "front:120": 428,
+    "front:140": 428,
+    "front:240": 428,
+    "front:280": 428,
+    "front:360": 428,
+    "front:420": 428
+   },
+   "cc": 188,
    "psu": {
     "t": [
      "ATX"
     ],
-    "z": 106,
-    "len": 160,
+    "z": 120,
+    "len": 220,
     "pos": "bottom rear, under the PSU cover"
    },
    "lay": "std",
    "bd": {
-    "x": 29.6,
-    "y": 25.3
+    "x": 27.6,
+    "y": 70.4
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 356.6,
-     "y": 55,
+     "x": 484.4,
+     "y": 45,
      "w": 25,
      "from": "t",
      "inw": [
@@ -134789,32 +134416,36 @@
       120,
       140,
       240,
-      280
+      280,
+      360,
+      420
      ],
      "opts": {
       "120": 3,
-      "140": 2
+      "140": 3
      },
      "at": {
       "120": [
-       55,
-       175,
-       295
+       75,
+       195,
+       315
       ],
       "140": [
-       54.6,
-       194.6
+       45,
+       185,
+       325
       ]
      },
-     "cz": 104.8
+     "cz": 122.4,
+     "outer": 1
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 41,
-     "y": 3,
-     "w": 280,
+     "x": 56,
+     "y": 12,
+     "w": 420,
      "h": 25,
      "from": "f",
      "inw": [
@@ -134824,30 +134455,36 @@
      "dir": "out",
      "rad": [
       120,
-      240
+      140,
+      240,
+      280,
+      360,
+      420
      ],
      "opts": {
-      "120": 2,
-      "140": 2
+      "120": 3,
+      "140": 3
      },
      "at": {
       "120": [
-       61,
-       181
+       86,
+       206,
+       326
       ],
       "140": [
-       41,
-       181
+       56,
+       196,
+       336
       ]
      },
-     "cz": 128.8
+     "cz": 122.4
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 11,
-     "y": 33.6,
+     "x": 12,
+     "y": 68.4,
      "w": 25,
      "from": "t",
      "inw": [
@@ -134865,13 +134502,199 @@
      },
      "at": {
       "120": [
-       50
+       79.9
       ],
       "140": [
-       33.6
+       69.9
       ]
      },
-     "cz": 135.8
+     "cz": 160.7
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 37,
+   "ft": 19.9,
+   "sh": 387.6,
+   "sx": 452,
+   "inc": "No fans included",
+   "notes": [
+    "Up to 15 drives. A card longer than 328 mm needs some of the drive trays beside it taken out, and a front radiator needs them all out.",
+    "Two 120 mm fans fit beside the motherboard in place of the drive trays, with cards up to 330 mm; they are not shown.",
+    "Two 160 mm fans fit at the top as well.",
+    "Both side panels are steel, without a window."
+   ],
+   "src": [
+    "SilverStone SETA H2 manual",
+    "https://serverflow.ru/upload/iblock/711/v5ljgthkr05mn9wq9nng9791atftbuvc/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20SilverStone%20SETA-H2.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2c2f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scale line drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-s300-tg",
+  "name": "S300 TG Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1P5-00M1WN-00",
+  "makerUrl": "https://thermaltake.com/s300-tg-mid-tower.html",
+  "specs": {
+   "D": 493,
+   "W": 230,
+   "H": 508,
+   "rx": 13,
+   "slotsIn": 5,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 120,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.8,
+    "y": 58.9
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 420.6,
+     "y": 20,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       50,
+       170,
+       290
+      ],
+      "140": [
+       20,
+       160,
+       300
+      ],
+      "200": [
+       46.6,
+       246.6
+      ]
+     },
+     "cz": 115.4
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 32,
+     "y": 3,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 1
+     },
+     "at": {
+      "120": [
+       32,
+       152,
+       272
+      ],
+      "140": [
+       60,
+       200
+      ],
+      "200": [
+       110
+      ]
+     },
+     "cz": 117.6,
+     "czRad": 146
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 15,
+     "y": 43,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       57
+      ],
+      "140": [
+       43
+      ]
+     },
+     "cz": 151
     }
    ],
    "stock": [
@@ -134882,24 +134705,25 @@
     ]
    ],
    "sv": 1,
-   "tz": 11.6,
-   "ft": 17,
-   "sh": 334.6,
-   "sx": 309,
+   "tz": 27,
+   "ft": 36,
+   "sh": 374,
+   "sx": 281,
    "inc": "1 × 120 mm fan at the rear",
    "notes": [
-    "Power supplies up to 220 mm long fit with the drive cage on the floor taken out.",
-    "Fans in the top hang a few mm below the top edge of the motherboard. On a Mini-ITX board they hit wide coolers that reach past that edge, such as the Noctua NH-D15 G2 and NH-C14S."
+    "Thermaltake lists it as 493 mm high and 508 mm deep, but its own drawings and pictures show those two the other way round; it is drawn that way.",
+    "Graphics cards over 280 mm need the room a reservoir would take.",
+    "Three more 120 mm fans or a 360 mm radiator fit beside the motherboard with the drive cage taken out. They are not shown."
    ],
    "src": [
-    "Thermaltake H200 TG manual",
-    "https://file.thermaltake.com/file/qig/H200TG_Manual_GLOBAL.pdf"
+    "Thermaltake S300 TG manual",
+    "https://file.thermaltake.com/pub/media/productattach/c/a/ca-1p5-00m1wn-00_s300_tg_manual_191031.pdf"
    ],
    "look": {
     "col": [
      [
       "Black",
-      "#26272a"
+      "#2e2f33"
      ]
     ],
     "fr": "solid",
@@ -134913,46 +134737,46 @@
  },
  {
   "category": "case",
-  "slug": "case-thermaltake-h200-tg-rgb-snow",
-  "name": "H200 TG RGB Snow",
+  "slug": "case-thermaltake-s300-tg-snow",
+  "name": "S300 TG Snow",
   "brand": "Thermaltake",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "mpn": "CA-1M3-00M6WN-00",
-  "makerUrl": "https://thermaltake.com/h200-tg-snow-rgb-1.html",
+  "mpn": "CA-1P5-00M6WN-00",
+  "makerUrl": "https://thermaltake.com/s300-tg-mid-tower.html",
   "specs": {
-   "D": 416,
-   "W": 210,
-   "H": 454,
-   "rx": 9,
-   "slotsIn": 15,
+   "D": 493,
+   "W": 230,
+   "H": 508,
+   "rx": 13,
+   "slotsIn": 5,
    "ff": [
     "ATX",
     "mATX",
     "ITX"
    ],
-   "gp": 320,
-   "cc": 180,
+   "gp": 360,
+   "cc": 170,
    "psu": {
     "t": [
      "ATX"
     ],
-    "z": 106,
-    "len": 160,
+    "z": 120,
+    "len": 200,
     "pos": "bottom rear, under the PSU cover"
    },
    "lay": "std",
    "bd": {
-    "x": 29.6,
-    "y": 25.3
+    "x": 18.8,
+    "y": 58.9
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 356.6,
-     "y": 55,
+     "x": 420.6,
+     "y": 20,
      "w": 25,
      "from": "t",
      "inw": [
@@ -134964,32 +134788,39 @@
       120,
       140,
       240,
-      280
+      280,
+      360
      ],
      "opts": {
       "120": 3,
-      "140": 2
+      "140": 3,
+      "200": 2
      },
      "at": {
       "120": [
-       55,
-       175,
-       295
+       50,
+       170,
+       290
       ],
       "140": [
-       54.6,
-       194.6
+       20,
+       160,
+       300
+      ],
+      "200": [
+       46.6,
+       246.6
       ]
      },
-     "cz": 104.8
+     "cz": 115.4
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 41,
+     "x": 32,
      "y": 3,
-     "w": 280,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -134999,30 +134830,38 @@
      "dir": "out",
      "rad": [
       120,
-      240
+      140,
+      240,
+      280
      ],
      "opts": {
-      "120": 2,
-      "140": 2
+      "120": 3,
+      "140": 2,
+      "200": 1
      },
      "at": {
       "120": [
-       61,
-       181
+       32,
+       152,
+       272
       ],
       "140": [
-       41,
-       181
+       60,
+       200
+      ],
+      "200": [
+       110
       ]
      },
-     "cz": 128.8
+     "cz": 117.6,
+     "czRad": 146
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 11,
-     "y": 33.6,
+     "x": 15,
+     "y": 43,
      "w": 25,
      "from": "t",
      "inw": [
@@ -135040,13 +134879,13 @@
      },
      "at": {
       "120": [
-       50
+       57
       ],
       "140": [
-       33.6
+       43
       ]
      },
-     "cz": 135.8
+     "cz": 151
     }
    ],
    "stock": [
@@ -135057,24 +134896,25 @@
     ]
    ],
    "sv": 1,
-   "tz": 11.6,
-   "ft": 17,
-   "sh": 334.6,
-   "sx": 309,
+   "tz": 27,
+   "ft": 36,
+   "sh": 374,
+   "sx": 281,
    "inc": "1 × 120 mm fan at the rear",
    "notes": [
-    "Power supplies up to 220 mm long fit with the drive cage on the floor taken out.",
-    "Fans in the top hang a few mm below the top edge of the motherboard. On a Mini-ITX board they hit wide coolers that reach past that edge, such as the Noctua NH-D15 G2 and NH-C14S."
+    "Thermaltake lists it as 493 mm high and 508 mm deep, but its own drawings and pictures show those two the other way round; it is drawn that way.",
+    "Graphics cards over 280 mm need the room a reservoir would take.",
+    "Three more 120 mm fans or a 360 mm radiator fit beside the motherboard with the drive cage taken out. They are not shown."
    ],
    "src": [
-    "Thermaltake H200 TG manual",
-    "https://file.thermaltake.com/file/qig/H200TG_Manual_GLOBAL.pdf"
+    "Thermaltake S300 TG manual",
+    "https://file.thermaltake.com/pub/media/productattach/c/a/ca-1p5-00m1wn-00_s300_tg_manual_191031.pdf"
    ],
    "look": {
     "col": [
      [
       "Snow",
-      "#f0f0f1"
+      "#ececee"
      ]
     ],
     "fr": "solid",
@@ -135117,8 +134957,8 @@
    },
    "lay": "std",
    "bd": {
-    "x": 13.5,
-    "y": 55
+    "x": 9.7,
+    "y": 58.6
    },
    "zones": [
     {
@@ -135281,8 +135121,8 @@
    },
    "lay": "std",
    "bd": {
-    "x": 21.9,
-    "y": 23.6
+    "x": 19,
+    "y": 27.9
    },
    "zones": [
     {
@@ -135378,8 +135218,8 @@
    },
    "lay": "std",
    "bd": {
-    "x": 6,
-    "y": 149.5
+    "x": 2.2,
+    "y": 153.3
    },
    "zones": [
     {
@@ -135644,6 +135484,7 @@
    "ft": 60,
    "inc": "No fans included",
    "notes": [
+    "On a Mini-ITX board, a fan at the rear touches wide coolers such as the Noctua NH-D15 G2; leave that fan out.",
     "Comes as a flat pack to put together yourself. A second case, the Core WP100, can stand under it.",
     "Also takes XL-ATX boards. Graphics cards fit up to 635 mm with the drive rack taken out; the builder lifts out its middle frame for a card longer than 295 mm.",
     "Power supplies fit up to 220 mm with two fans on the floor instead of three.",
@@ -135671,55 +135512,46 @@
  },
  {
   "category": "case",
-  "slug": "case-silverstone-seta-h2",
-  "name": "SETA H2 Black",
-  "brand": "SilverStone",
-  "type": "Full tower",
+  "slug": "case-thermaltake-h200-tg-rgb",
+  "name": "H200 TG RGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
   "samplePriceCents": null,
-  "mpn": "SST-SEH2-B",
-  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_h2/",
+  "mpn": "CA-1M3-00M1WN-00",
+  "makerUrl": "https://thermaltake.com/h200-tg-rgb-1.html",
   "specs": {
-   "D": 543.2,
-   "W": 244.9,
-   "H": 528.3,
-   "rx": 10.6,
-   "slotsIn": 13,
+   "D": 416,
+   "W": 210,
+   "H": 454,
+   "rx": 9,
+   "slotsIn": 15,
    "ff": [
-    "EATX",
     "ATX",
     "mATX",
     "ITX"
    ],
-   "gp": 483,
-   "gpRad": {
-    "front:120": 428,
-    "front:140": 428,
-    "front:240": 428,
-    "front:280": 428,
-    "front:360": 428,
-    "front:420": 428
-   },
-   "cc": 188,
+   "gp": 320,
+   "cc": 180,
    "psu": {
     "t": [
      "ATX"
     ],
-    "z": 120,
-    "len": 220,
+    "z": 106,
+    "len": 160,
     "pos": "bottom rear, under the PSU cover"
    },
    "lay": "std",
    "bd": {
-    "x": 31.6,
-    "y": 66.5
+    "x": 25.8,
+    "y": 29
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 484.4,
-     "y": 45,
+     "x": 356.6,
+     "y": 55,
      "w": 25,
      "from": "t",
      "inw": [
@@ -135731,36 +135563,32 @@
       120,
       140,
       240,
-      280,
-      360,
-      420
+      280
      ],
      "opts": {
       "120": 3,
-      "140": 3
+      "140": 2
      },
      "at": {
       "120": [
-       75,
-       195,
-       315
+       55,
+       175,
+       295
       ],
       "140": [
-       45,
-       185,
-       325
+       54.6,
+       194.6
       ]
      },
-     "cz": 122.4,
-     "outer": 1
+     "cz": 104.8
     },
     {
      "id": "top",
      "label": "Top",
      "ax": "h",
-     "x": 56,
-     "y": 12,
-     "w": 420,
+     "x": 41,
+     "y": 3,
+     "w": 280,
      "h": 25,
      "from": "f",
      "inw": [
@@ -135770,36 +135598,30 @@
      "dir": "out",
      "rad": [
       120,
-      140,
-      240,
-      280,
-      360,
-      420
+      240
      ],
      "opts": {
-      "120": 3,
-      "140": 3
+      "120": 2,
+      "140": 2
      },
      "at": {
       "120": [
-       86,
-       206,
-       326
+       61,
+       181
       ],
       "140": [
-       56,
-       196,
-       336
+       41,
+       181
       ]
      },
-     "cz": 122.4
+     "cz": 128.8
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 12,
-     "y": 64.4,
+     "x": 11,
+     "y": 33.6,
      "w": 25,
      "from": "t",
      "inw": [
@@ -135817,45 +135639,224 @@
      },
      "at": {
       "120": [
-       75.9
+       50
       ],
       "140": [
-       65.9
+       33.6
       ]
      },
-     "cz": 160.7
+     "cz": 135.8
     }
    ],
-   "stock": [],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
    "sv": 1,
-   "tz": 37,
-   "ft": 19.9,
-   "sh": 387.6,
-   "sx": 452,
-   "inc": "No fans included",
+   "tz": 11.6,
+   "ft": 17,
+   "sh": 334.6,
+   "sx": 309,
+   "inc": "1 × 120 mm fan at the rear",
    "notes": [
-    "Up to 15 drives. A card longer than 328 mm needs some of the drive trays beside it taken out, and a front radiator needs them all out.",
-    "Two 120 mm fans fit beside the motherboard in place of the drive trays, with cards up to 330 mm; they are not shown.",
-    "Two 160 mm fans fit at the top as well.",
-    "Both side panels are steel, without a window."
+    "Power supplies up to 220 mm long fit with the drive cage on the floor taken out.",
+    "Fans in the top hang a few mm below the top edge of the motherboard. On a Mini-ITX board they touch wide coolers that reach past that edge, such as the Noctua NH-D15 G2."
    ],
    "src": [
-    "SilverStone SETA H2 manual",
-    "https://serverflow.ru/upload/iblock/711/v5ljgthkr05mn9wq9nng9791atftbuvc/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20SilverStone%20SETA-H2.pdf"
+    "Thermaltake H200 TG manual",
+    "https://file.thermaltake.com/file/qig/H200TG_Manual_GLOBAL.pdf"
    ],
    "look": {
     "col": [
      [
       "Black",
-      "#2b2c2f"
+      "#26272a"
      ]
     ],
-    "fr": "mesh",
+    "fr": "solid",
     "sd": [
-     "solid"
+     "glass"
     ],
     "tp": "mesh",
-    "ref": "maker's scale line drawings"
+    "ref": "maker's line drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-h200-tg-rgb-snow",
+  "name": "H200 TG RGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1M3-00M6WN-00",
+  "makerUrl": "https://thermaltake.com/h200-tg-snow-rgb-1.html",
+  "specs": {
+   "D": 416,
+   "W": 210,
+   "H": 454,
+   "rx": 9,
+   "slotsIn": 15,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 320,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 106,
+    "len": 160,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 25.8,
+    "y": 29
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 356.6,
+     "y": 55,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       55,
+       175,
+       295
+      ],
+      "140": [
+       54.6,
+       194.6
+      ]
+     },
+     "cz": 104.8
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 41,
+     "y": 3,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       61,
+       181
+      ],
+      "140": [
+       41,
+       181
+      ]
+     },
+     "cz": 128.8
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 11,
+     "y": 33.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       50
+      ],
+      "140": [
+       33.6
+      ]
+     },
+     "cz": 135.8
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 11.6,
+   "ft": 17,
+   "sh": 334.6,
+   "sx": 309,
+   "inc": "1 × 120 mm fan at the rear",
+   "notes": [
+    "Power supplies up to 220 mm long fit with the drive cage on the floor taken out.",
+    "Fans in the top hang a few mm below the top edge of the motherboard. On a Mini-ITX board they touch wide coolers that reach past that edge, such as the Noctua NH-D15 G2."
+   ],
+   "src": [
+    "Thermaltake H200 TG manual",
+    "https://file.thermaltake.com/file/qig/H200TG_Manual_GLOBAL.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#f0f0f1"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings"
    }
   }
  }
