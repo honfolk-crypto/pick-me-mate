@@ -103466,7 +103466,7 @@
    "tz": 23.3,
    "ft": 13.1,
    "sh": 349.3,
-   "sx": 314,
+   "sx": 290,
    "inc": "3 × 120 mm ARGB (front) and 1 × 120 mm ARGB (rear)",
    "notes": [
     "GPU up to 300 mm with a radiator at the front.",
@@ -103639,7 +103639,7 @@
    "tz": 23.3,
    "ft": 13.1,
    "sh": 349.3,
-   "sx": 314,
+   "sx": 290,
    "inc": "3 × 120 mm ARGB (front) and 1 × 120 mm ARGB (rear)",
    "notes": [
     "GPU up to 300 mm with a radiator at the front.",
@@ -103831,7 +103831,7 @@
    "tz": 26.5,
    "ft": 16,
    "sh": 333,
-   "sx": 375,
+   "sx": 350,
    "inc": "1 × 120 mm (front) and 1 × 120 mm (rear)",
    "notes": [
     "mATX and Mini-ITX boards only.",
@@ -104022,7 +104022,7 @@
    "tz": 26.5,
    "ft": 16,
    "sh": 333,
-   "sx": 375,
+   "sx": 350,
    "inc": "1 × 120 mm (front) and 1 × 120 mm (rear)",
    "notes": [
     "mATX and Mini-ITX boards only.",
@@ -116630,6 +116630,794 @@
  },
  {
   "category": "case",
+  "slug": "case-thermaltake-divider-170-tg-argb",
+  "name": "Divider 170 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1S4-00S1WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/thermaltake-divider-170-tg-argb-micro-chassis-ca-1s4-00s1wn-00",
+  "specs": {
+   "D": 396,
+   "W": 210,
+   "H": 426,
+   "rx": 1.4,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 350,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 103.5,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 3.4,
+    "y": 58.8
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 352,
+     "y": 20,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       38,
+       158,
+       276
+      ],
+      "140": [
+       36,
+       178
+      ]
+     },
+     "cz": 103
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 9.8,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       45,
+       170
+      ],
+      "140": [
+       30,
+       170
+      ]
+     },
+     "cz": 105
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 62,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.6
+    },
+    {
+     "id": "bottom",
+     "label": "On the power supply cover",
+     "ax": "h",
+     "x": 40,
+     "y": 281,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 112
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.3,
+   "ft": 21,
+   "sh": 306,
+   "sx": 345,
+   "inc": "2 × 120 mm ARGB at the front",
+   "notes": [
+    "408.5 mm deep with the card holder at the back."
+   ],
+   "src": [
+    "Thermaltake Divider 170 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/Divider170TGARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2d31"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-divider-170-tg-argb-snow",
+  "name": "Divider 170 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1S4-00S6WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/thermaltake-divider-170-tg-snow-argb-micro-chassis-ca-1s4-00s6wn-00",
+  "specs": {
+   "D": 396,
+   "W": 210,
+   "H": 426,
+   "rx": 1.4,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 350,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 103.5,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 3.4,
+    "y": 58.8
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 352,
+     "y": 20,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       38,
+       158,
+       276
+      ],
+      "140": [
+       36,
+       178
+      ]
+     },
+     "cz": 103
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 30,
+     "y": 9.8,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       45,
+       170
+      ],
+      "140": [
+       30,
+       170
+      ]
+     },
+     "cz": 105
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 62,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.6
+    },
+    {
+     "id": "bottom",
+     "label": "On the power supply cover",
+     "ax": "h",
+     "x": 40,
+     "y": 281,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 112
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 26.3,
+   "ft": 21,
+   "sh": 306,
+   "sx": 345,
+   "inc": "2 × 120 mm ARGB at the front",
+   "notes": [
+    "408.5 mm deep with the card holder at the back."
+   ],
+   "src": [
+    "Thermaltake Divider 170 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/Divider170TGARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-divider-370-tg-argb",
+  "name": "Divider 370 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1S4-00M1WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/thermaltake-divider-370-tg-argb-mid-tower-chassis-ca-1s4-00m1wn-00",
+  "specs": {
+   "D": 455,
+   "W": 220.3,
+   "H": 491,
+   "rx": 1.4,
+   "slotsIn": 14.6,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 110.5,
+    "len": 230,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17.8,
+    "y": 57.2
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 417,
+     "y": 20,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       34,
+       156,
+       278
+      ],
+      "140": [
+       18,
+       158,
+       298
+      ]
+     },
+     "cz": 109
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 290,
+     "y": 90,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 40.5,
+     "tray": 1,
+     "on": 15
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 28,
+     "y": 9.8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       28,
+       148,
+       268
+      ],
+      "140": [
+       60,
+       205
+      ]
+     },
+     "cz": 130
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 59.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 148.4
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 28,
+   "ft": 21,
+   "sh": 369,
+   "sx": 400,
+   "inc": "3 × 120 mm ARGB: 2 at the front, 1 at the rear",
+   "notes": [
+    "469.1 mm deep with the thumbscrews at the back.",
+    "Cards up to 340 mm with a radiator at the front."
+   ],
+   "src": [
+    "Thermaltake Divider 370 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/Divider370TGARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2d31"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-divider-370-tg-argb-snow",
+  "name": "Divider 370 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1S4-00M6WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/thermaltake-divider-370-tg-snow-argb-mid-tower-chassis-ca-1s4-00m6wn-00",
+  "specs": {
+   "D": 455,
+   "W": 220.3,
+   "H": 491,
+   "rx": 1.4,
+   "slotsIn": 14.6,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 110.5,
+    "len": 230,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17.8,
+    "y": 57.2
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 417,
+     "y": 20,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       34,
+       156,
+       278
+      ],
+      "140": [
+       18,
+       158,
+       298
+      ]
+     },
+     "cz": 109
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 290,
+     "y": 90,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 40.5,
+     "tray": 1,
+     "on": 15
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 28,
+     "y": 9.8,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       28,
+       148,
+       268
+      ],
+      "140": [
+       60,
+       205
+      ]
+     },
+     "cz": 130
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 59.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 148.4
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 28,
+   "ft": 21,
+   "sh": 369,
+   "sx": 400,
+   "inc": "3 × 120 mm ARGB: 2 at the front, 1 at the rear",
+   "notes": [
+    "469.1 mm deep with the thumbscrews at the back.",
+    "Cards up to 340 mm with a radiator at the front."
+   ],
+   "src": [
+    "Thermaltake Divider 370 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/Divider370TGARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
   "slug": "case-thermaltake-v350-tg-argb",
   "name": "V350 TG ARGB Black",
   "brand": "Thermaltake",
@@ -116667,7 +117455,7 @@
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 417,
+     "x": 402,
      "y": 20,
      "w": 25,
      "from": "t",
@@ -116719,9 +117507,9 @@
      "opts": {
       "120": 2
      },
-     "cz": 55,
+     "cz": 46,
      "tray": 1,
-     "on": 1
+     "on": 16
     },
     {
      "id": "top",
@@ -116781,10 +117569,10 @@
     ]
    ],
    "sv": 1,
-   "tz": 28,
+   "tz": 33,
    "ft": 20,
    "sh": 357,
-   "sx": 392,
+   "sx": 362,
    "rs": [
     "front"
    ],
@@ -116853,7 +117641,7 @@
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 417,
+     "x": 402,
      "y": 20,
      "w": 25,
      "from": "t",
@@ -116905,9 +117693,9 @@
      "opts": {
       "120": 2
      },
-     "cz": 55,
+     "cz": 46,
      "tray": 1,
-     "on": 1
+     "on": 16
     },
     {
      "id": "top",
@@ -116967,10 +117755,10 @@
     ]
    ],
    "sv": 1,
-   "tz": 28,
+   "tz": 33,
    "ft": 20,
    "sh": 357,
-   "sx": 392,
+   "sx": 362,
    "rs": [
     "front"
    ],

@@ -90,6 +90,8 @@ import { CTE_E550, CTE_E600, CTE_E660 } from './caseCteE';
 import { H570 } from './caseH570';
 import { AX500 } from './caseAx500';
 import { V350 } from './caseV350';
+import { DIVIDER_170 } from './caseDivider170';
+import { DIVIDER_370 } from './caseDivider370';
 import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
 import { FLUX_REAR } from './caseFluxRear';
 import { SUGO_16 } from './caseSugo16';
@@ -2744,6 +2746,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'h570': H570,
   'ax500': AX500,
   'v350': V350,
+  'divider-170': DIVIDER_170,
+  'divider-370': DIVIDER_370,
   'shadow-800': SHADOW_800,
   'shadow-800-dx': SHADOW_800_DX,
   'shadow-800-fx': SHADOW_800_FX,

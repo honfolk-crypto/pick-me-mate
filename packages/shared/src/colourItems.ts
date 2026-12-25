@@ -261,6 +261,8 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-thermaltake-h570-tg-argb': { c: ['Black', 'Snow'] },
   'case-thermaltake-ax500': { c: ['Black', 'Snow'] },
   'case-thermaltake-v350-tg-argb': { c: ['Black', 'Snow'] },
+  'case-thermaltake-divider-170-tg-argb': { c: ['Black', 'Snow'] },
+  'case-thermaltake-divider-370-tg-argb': { c: ['Black', 'Snow'] },
   'case-be-quiet-shadow-base-800-dx': { c: ['Black', 'White'] },
   'case-be-quiet-shadow-base-800-fx': { c: ['Black', 'White'] },
   'case-be-quiet-light-base-900-dx': { c: ['Black', 'White'] },

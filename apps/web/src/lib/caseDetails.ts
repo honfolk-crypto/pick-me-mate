@@ -64,6 +64,8 @@ import { E600_TRAY, E660_TRAY } from './caseCteE';
 import { H570_TRAY } from './caseH570';
 import { AX500_TRAY } from './caseAx500';
 import { V350_TRAY } from './caseV350';
+import { DIVIDER_170_TRAY } from './caseDivider170';
+import { DIVIDER_370_TRAY } from './caseDivider370';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -362,6 +364,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'h570': H570_TRAY,
   'ax500': AX500_TRAY,
   'v350': V350_TRAY,
+  'divider-170': DIVIDER_170_TRAY,
+  'divider-370': DIVIDER_370_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,
