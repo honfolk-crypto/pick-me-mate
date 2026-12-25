@@ -135085,5 +135085,167 @@
     "ref": "maker's line drawings"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-v100",
+  "name": "V100 Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1K7-00M1NN-00",
+  "makerUrl": "https://thermaltake.com/v100.html",
+  "specs": {
+   "D": 450,
+   "W": 190,
+   "H": 470,
+   "rx": 8,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 96,
+    "len": 170,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 13.5,
+    "y": 55
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 415.6,
+     "y": 68,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       68,
+       188,
+       308
+      ],
+      "140": [
+       88,
+       228
+      ]
+     },
+     "cz": 96,
+     "outer": 1,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 39.5,
+     "y": 4.4,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       59.5,
+       179.5
+      ],
+      "140": [
+       39.5,
+       179.5
+      ]
+     },
+     "cz": 95.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 9.5,
+     "y": 62.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 125
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 9,
+   "ft": 7,
+   "sh": 370,
+   "sx": 360,
+   "inc": "1 × 120 mm fan at the rear",
+   "notes": [
+    "Thermaltake gives the depth as 410 mm, which is the steel body alone. With the plastic front it measures about 450 mm in its pictures, and is drawn that way.",
+    "Two 5.25-inch drives fit at the top of the front.",
+    "Both side panels are steel, without a window."
+   ],
+   "src": [
+    "Thermaltake V100 manual",
+    "https://file.thermaltake.com/pub/media/productattach/db/support/usermanual/_546ef0aae3724204a6b9d341d00b1708.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2a2b2e"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings and straight-on pictures"
+   }
+  }
  }
 ]

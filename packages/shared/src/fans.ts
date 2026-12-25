@@ -158,6 +158,7 @@ export function slotRect(z: Zone, size: number, i: number, n = 1, shift?: number
  * into the pump, clear of the rear fan and the board's I/O cover (and, for a bottom radiator, of the graphics card).
  */
 export function tubeEnds(z: Zone): TubeEnd[] {
+  if (z.ax === 'v' && z.tubeEnd === 'top') return ['top'];
   if (z.ax === 'v' || z.ax === 'fv' || z.tubeEnd === 'top') return ['top', 'bottom'];
   if (z.tubeEnd === 'rear') return ['rear'];
   return ['front', 'rear'];
