@@ -52,8 +52,8 @@ export type GpuLookId =
 export type GpuLight =
   | { k: 'edge'; x0: number; x1: number; v?: number; tall?: number }
   | { k: 'hubs'; only?: number }
-  /** Light round each fan opening, in this many arcs; `geforce` leaves the line's Radeon cards without. */
-  | { k: 'rings'; arcs: number; geforce?: 1 }
+  /** Light round each fan opening, in this many arcs, lit over this share of the way round; `geforce` leaves the line's Radeon cards without. */
+  | { k: 'rings'; arcs: number; fill?: number; geforce?: 1 }
   /** A small screen on the top edge (AORUS Master). */
   | { k: 'screen'; x0: number; x1: number };
 
@@ -68,7 +68,7 @@ export interface GpuLook {
   open: boolean;
   /** Power plugs: where along the top edge, and whether hidden under a cover (Nitro+). Count comes from powerPlugs. */
   /** `two`: its place on the two fan cards. `dark`: black sockets on the white card too. */
-  plug: { at: number; two?: number; hidden?: 1; dark?: 1; plugs?: PowerPlugs };
+  plug: { at: number; two?: number; geforce?: number; hidden?: 1; dark?: 1; plugs?: PowerPlugs };
   /** A fourth fan on the backplate side, over the blow-through (ROG Astral). */
   backFan?: 1;
 }
@@ -259,9 +259,9 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   'gb-gaming': {
     ring: false,
     hub: '#2a2d33',
-    lights: [{ k: 'rings', arcs: 2, geforce: 1 }],
+    lights: [{ k: 'rings', arcs: 9, fill: 0.3, geforce: 1 }],
     open: true,
-    plug: { at: 0.6 },
+    plug: { at: 0.63, geforce: 0.525 },
   },
   // AORUS: black with silver trim, lit rings round the fans; the Master adds a small screen on the top edge.
   aorus: {

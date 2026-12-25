@@ -81,5 +81,7 @@ export function fanFor(look: GpuLookId | null, fans: number, chip = ''): GpuFan 
   if (look === 'pny' && fans === 2) return { n: 9, root: 0.5, tip: 0.56, sweep: 38, curl: 6, hub: 0.36, round: 1 };
   // The RX 9060 XT Gaming has eleven slim blades where the bigger cards have seven broad ones.
   if (look === 'gb-gaming' && chip.startsWith('9060')) return { ...GIGABYTE, n: 11, root: 0.74, tip: 0.72, sweep: 40, curl: 9, hub: 0.36, ribs: 4 };
+  // The biggest GeForce ones have nine.
+  if (look === 'gb-gaming' && /^50([89]0|70 Ti)/.test(chip)) return { ...GIGABYTE, root: 0.68, tip: 0.8, sweep: 38, curl: 11, hub: 0.32, ribs: 4 };
   return GPU_FANS[look];
 }

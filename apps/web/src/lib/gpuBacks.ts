@@ -527,6 +527,43 @@ const squares = (b: BackPen, x: number, y: number, nx: number, ny: number, lean:
 const BRASS = '#8a7a60';
 
 /** Radeon RX 9070 GAMING: a ribbed band that bends down to the edge, the AMD box, a small round cornered window. */
+/** The biggest GeForce Gaming cards: the name along the far end, a comb over the board and the plug's own bay. */
+function gaming5080(b: BackPen) {
+  b.from(0, 0, 1432, 533);
+  const q = (...p: Pt[]) => p.map(([x, y]): Pt => [1440 - x, 537 - y]);
+  const D = '#19191a';
+  const L = '#686766';
+  b.poly(D, ...q([1384, 537], [1384, 240], [1230, 97], [838, 97], [572, 375], [572, 440], [778, 210], [870, 150], [1210, 165], [1320, 275], [1320, 537]));
+  for (let i = 1; i < 9; i++) {
+    const t = i * 7;
+    b.line('#38383a', 2, ...q([1384 - t, 537], [1384 - t, 242 + t * 0.5], [1230 - t * 0.5, 97 + t], [838 + t * 0.4, 97 + t], [572 + t * 0.2, 375 + t]));
+  }
+  b.poly('#3a3b3d', ...q([715, 232], [885, 232], [912, 260], [912, 420], [885, 446], [572, 446], [572, 380]));
+  b.line(L, 2, ...q([715, 230], [890, 230], [920, 260], [920, 420], [890, 450], [572, 450]));
+  b.text('GAMING', 1440 - 1078, 537 - 122, 280, '#0f0f10', { style: 'italic 900', stretch: 1.5 });
+  b.text('GIGABYTE', 1440 - 735, 537 - 337, 234, '#b5b4b2', { style: '800' });
+  b.text(b.family, 1440 - 42, 537 - 258, 380, '#c2c1be', { rot: -90, style: '700' });
+  b.poly(D, ...q([1316, 112], [1363, 112], [1363, 160]));
+  // Moulded outlines, and the lamp shaped pod beside the chip.
+  b.line(L, 2.2, ...q([455, 28], [165, 28], [108, 95], [108, 455], [170, 530], [490, 530], [545, 510], [1280, 510], [1312, 480], [1312, 230], [1235, 170], [870, 170], [770, 248], [645, 248], [455, 28]));
+  b.line(D, 4, ...q([1162, 250], [1180, 250], [1203, 275], [1203, 375], [1160, 425], [1162, 250]));
+  b.line(D, 2.4, ...q([1166, 264], [1182, 264], [1182, 365], [1164, 380], [1166, 264]));
+  for (const p of hatch(q([232, 36], [440, 36], [460, 64], [252, 64]), 60, 4, 15)) b.poly(L, ...p);
+  for (const p of hatch(q([305, 516], [515, 516], [495, 484], [320, 484]), 120, 4, 15)) b.poly(L, ...p);
+  for (const p of hatch(q([1255, 440], [1304, 424], [1304, 440], [1255, 472]), 60, 5, 6)) b.poly(D, ...p);
+  squares(b, 1440 - 640, 537 - 215, 7, 9, 9, D);
+  b.slot(...q([784, 24], [975, 24], [940, 62], [784, 62]));
+  b.slot(...q([1010, 24], [1130, 24], [1098, 56], [984, 56]));
+  b.slot(...q([1190, 24], [1282, 24], [1255, 56], [1160, 56]));
+  b.slot(...q([1312, 24], [1386, 24], [1386, 56], [1284, 56]));
+  b.spring(1440 - 1150, 537 - 494, 1440 - 926, 537 - 176, '#1d1d1f');
+  b.window(...q([152, 74], [478, 74], [570, 168], [570, 430], [522, 475], [148, 475], [112, 440], [112, 112]));
+  b.screws(q([782, 84], [1057, 80], [596, 270]), '#8a8375');
+  b.screws(q([84, 78], [90, 452], [713, 232], [736, 516], [1208, 516], [1286, 111]), '#1a1a1b');
+  b.over();
+  // Fin tips behind the comb.
+  for (const [a, c] of [[788, 940], [1006, 1098], [1184, 1256], [1306, 1380]] as const) for (let x = a; x < c; x += 6) b.line('#8a857d', 1.6, ...q([x, 32], [x, 50]));
+}
 function gaming9070(b: BackPen) {
   const D = '#1d1c1d';
   const L = '#5b5958';
@@ -1005,8 +1042,8 @@ export const BACKS: Record<GpuLookId, Back> = {
   'gb-gaming': {
     col: '#37383a',
     box: [170, 198, 1398, 690],
-    gap: (chip) => (chip.startsWith('907') ? [0.535, 0.79, 0.21] : chip.startsWith('906') ? [0.56, 0.68, 0.16] : undefined),
-    draw: (b) => (b.family !== 'RADEON' ? gamingRtx(b) : b.chip.startsWith('906') ? gaming9060(b) : gaming9070(b)),
+    gap: (chip) => (/^50([89]0|70 Ti)/.test(chip) ? [0.48, 0.572, 0.27, 1.5] : chip.startsWith('907') ? [0.535, 0.79, 0.21] : chip.startsWith('906') ? [0.56, 0.68, 0.16] : undefined),
+    draw: (b) => (b.family !== 'RADEON' ? (b.chip === '5070' || b.chip.startsWith('5060') ? gamingRtx(b) : gaming5080(b)) : b.chip.startsWith('906') ? gaming9060(b) : gaming9070(b)),
   },
 
   aorus: {

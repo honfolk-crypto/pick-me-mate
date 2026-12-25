@@ -362,7 +362,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   const E = c.look ? ENDS[c.look] : undefined;
   /** The front edge's rounding where it rolls over into the top edge. */
   const roll = T?.roll ? Math.max(0, Math.min(T.roll, yt - (fy + r + 3.4), zBody - sinkTop - 2)) : 0;
-  const plugX = (c.fans < 3 && L.plug.two ? L.plug.two : L.plug.at) * len;
+  const plugX = (c.fans < 3 && L.plug.two ? L.plug.two : (/GEFORCE/i.test(c.family ?? '') && L.plug.geforce) || L.plug.at) * len;
   const plugW = c.plugs === '16pin' ? 22 : 24 * Number(c.plugs[0]) - 1;
 
   const back = readBack();
@@ -936,7 +936,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       else if (l.k === 'rings' && light && !(l.geforce && !/GEFORCE/i.test(c.family ?? '')))
         xs.forEach((x, i) => {
           // Fewer, longer arcs leave wide gaps; many short ones sit nearly end to end.
-          const each = (TAU / l.arcs) * (l.arcs > 6 ? 0.72 : 0.5);
+          const each = (TAU / l.arcs) * (l.fill ?? (l.arcs > 6 ? 0.72 : 0.5));
           for (let a = 0; a < l.arcs; a++) pile.add(light, new THREE.RingGeometry(r - 1, r + 1.3, Math.ceil(each * 12), 1, (a / l.arcs) * TAU + 0.5 + i * 0.7, each).translate(x, fy, th));
         });
     }
