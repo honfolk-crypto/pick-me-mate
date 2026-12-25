@@ -1,0 +1,76 @@
+/**
+ * The fans on each graphics card line: how many blades, their shape, the size of the hub, and which cards turn the
+ * middle fan the other way. Read off straight-on photos of the real cards, opened out flat (see docs/GPU_LOOKS.md).
+ */
+import type { GpuLookId } from './gpuLookList';
+import type { BladeShape } from './gpuShapes';
+
+export interface GpuFan extends BladeShape {
+  /** Hub radius as a share of the fan's. */
+  hub: number;
+  /** Opening on the two fan cards, as a share of the card's length (0.39 unless given). */
+  size?: number;
+  /** The middle fan of three is a mirror image and turns the other way. */
+  counter?: 1;
+  /** Fine raised ridges along each blade. */
+  ribs?: number;
+  /** Bright metal rim round the hub's cap, where the real one has it. */
+  rim?: 1;
+  /** Shiny blades. */
+  gloss?: 1;
+}
+
+const BROAD = { n: 7, root: 0.6, tip: 0.72, sweep: 32, curl: 13 };
+const NARROW = { n: 11, root: 0.72, tip: 0.8, sweep: 30, curl: 9 };
+const GIGABYTE: GpuFan = { n: 9, root: 0.7, tip: 0.86, sweep: 34, curl: 10, hub: 0.34, ribs: 3, counter: 1 };
+const ZOTAC: GpuFan = { n: 11, root: 0.62, tip: 0.6, sweep: 34, curl: 6, hub: 0.38 };
+const XFX: GpuFan = { n: 13, root: 0.8, tip: 0.72, sweep: 11, curl: 6, hub: 0.38 };
+const MSI: GpuFan = { ...BROAD, hub: 0.31, ribs: 2 };
+const NITRO: GpuFan = { ...NARROW, hub: 0.34, counter: 1 };
+
+export const GPU_FANS: Record<GpuLookId, GpuFan> = {
+  fe: { ...BROAD, sweep: 28, hub: 0.36 },
+  'asus-tuf': { ...NARROW, hub: 0.34, counter: 1, rim: 1 },
+  'asus-prime': { ...NARROW, tip: 0.84, sweep: 28, hub: 0.33, counter: 1, rim: 1 },
+  'asus-dual': { ...NARROW, n: 9, tip: 0.74, sweep: 32, hub: 0.36 },
+  'asus-dual-silver': { ...NARROW, tip: 0.84, sweep: 28, hub: 0.345 },
+  'rog-astral': { ...BROAD, root: 0.7, sweep: 28, hub: 0.33, counter: 1, rim: 1 },
+  'msi-gaming': MSI,
+  'msi-ventus': { ...NARROW, n: 9, root: 0.6, tip: 0.72, sweep: 32, hub: 0.32 },
+  'msi-shadow': { ...NARROW, n: 9, root: 0.6, tip: 0.72, sweep: 32, hub: 0.32 },
+  'msi-suprim': MSI,
+  'msi-vanguard': MSI,
+  'sapphire-pulse': { ...BROAD, hub: 0.32, counter: 1 },
+  'sapphire-pulse-7': { ...NARROW, n: 9, hub: 0.33, counter: 1 },
+  'sapphire-pure': { ...BROAD, hub: 0.32, counter: 1 },
+  'sapphire-nitro': { ...BROAD, hub: 0.32, counter: 1 },
+  'sapphire-nitro-7': NITRO,
+  'sapphire-nitro-79': NITRO,
+  'gb-windforce': { ...GIGABYTE, n: 11 },
+  'gb-eagle': GIGABYTE,
+  'gb-gaming': GIGABYTE,
+  aorus: { ...GIGABYTE, n: 7, hub: 0.36 },
+  'aorus-elite': { ...GIGABYTE, n: 7, hub: 0.36 },
+  'zotac-solid': ZOTAC,
+  'zotac-amp': ZOTAC,
+  'zotac-twin': ZOTAC,
+  pny: { ...BROAD, root: 0.7, sweep: 30, hub: 0.37 },
+  'pny-slim': { ...BROAD, n: 9, tip: 0.76, hub: 0.36, round: 1, size: 0.43 },
+  'pny-argb': { ...BROAD, n: 9, root: 0.7, tip: 0.86, sweep: 30, hub: 0.37, ribs: 2 },
+  'xfx-swift': XFX,
+  'xfx-quicksilver': XFX,
+  'xfx-mercury': XFX,
+  'asrock-steel-legend': { ...NARROW, n: 9, tip: 0.8, sweep: 34, hub: 0.33, ribs: 3, gloss: 1 },
+  'asrock-challenger': { n: 13, root: 0.62, tip: 0.86, sweep: 30, curl: 4, hub: 0.33, ribs: 2, gloss: 1, round: 1 },
+  'asrock-taichi': { n: 13, root: 0.62, tip: 0.72, sweep: 30, curl: 4, hub: 0.33, gloss: 1 },
+  'intel-le': { ...NARROW, hub: 0.36 },
+};
+const PLAIN: GpuFan = { ...NARROW, n: 9, hub: 0.34 };
+
+/** The fan on this card. A few lines fit another one on their biggest or their two-fan cards. */
+export function fanFor(look: GpuLookId | null, fans: number, chip = ''): GpuFan {
+  if (!look) return PLAIN;
+  if (look === 'asus-tuf' && /50[89]0/.test(chip)) return { ...BROAD, sweep: 27, hub: 0.34, counter: 1, rim: 1 };
+  if (look === 'pny' && fans === 2) return { n: 9, root: 0.5, tip: 0.56, sweep: 38, curl: 6, hub: 0.36, round: 1 };
+  return GPU_FANS[look];
+}

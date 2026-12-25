@@ -194,42 +194,67 @@ export function turned(pts: Pt[], seg = 64): THREE.BufferGeometry {
   return g;
 }
 
-/** All the blades of a graphics card fan: broad, swept back and twisted, almost touching, as on current cards. */
-export function gpuBlades(rh: number, rt: number, depth: number, n: number): THREE.BufferGeometry[] {
-  const U = 12;
-  const V = 6;
-  const spacing = TAU / n;
-  const one = () => {
-    const pos: number[] = [];
-    const idx: number[] = [];
-    for (const skin of [-1, 1])
-      for (let i = 0; i <= U; i++) {
-        const u = i / U;
-        const r = rh + (rt - rh) * u;
-        const chord = spacing * (0.72 + 0.2 * Math.sin(u * Math.PI * 0.6));
-        const sweep = 0.85 * u ** 1.35;
-        const pitch = depth * (0.9 - 0.42 * u);
-        for (let j = 0; j <= V; j++) {
-          const v = j / V - 0.5;
-          const thin = 0.25 + 0.55 * (1 - 4 * v * v);
-          pos.push(Math.cos(sweep + v * chord) * r, Math.sin(sweep + v * chord) * r, -v * pitch - (1 - 4 * v * v) * depth * 0.13 + skin * thin);
-        }
+/** The blades of one line's fan, measured from straight-on photos opened out flat (angle against radius). */
+export interface BladeShape {
+  /** How many. */
+  n: number;
+  /** Width of a blade as a share of the space it has (over 1 they overlap), at the hub and at the tip. */
+  root: number;
+  tip: number;
+  /** How far the tip leans ahead of the hub, in degrees. */
+  sweep: number;
+  /** How far the foot of the blade curls back along the hub, in degrees. */
+  curl?: number;
+  /** Tips end in a rounded corner (no ring joining them). */
+  round?: 1;
+  /** Raised ridges running along each blade. */
+  ribs?: number;
+}
+
+/**
+ * All the blades of a graphics card fan: broad, leaning forwards and twisted from a steep foot to a flatter tip. The
+ * inlet is at -z; `hand` 1 turns anticlockwise about z, -1 is the same fan mirrored.
+ */
+export function gpuBlades(rh: number, rt: number, depth: number, b: BladeShape, hand: 1 | -1 = 1): THREE.BufferGeometry[] {
+  const U = 13;
+  const V = b.ribs ? 10 : 7;
+  const spacing = TAU / b.n;
+  const rad = Math.PI / 180;
+  const pos: number[] = [];
+  const idx: number[] = [];
+  for (const skin of [-1, 1])
+    for (let i = 0; i <= U; i++) {
+      const u = i / U;
+      const r = rh + (rt - rh) * u;
+      const end = b.round ? Math.sqrt(1 - Math.max(0, (u - 0.8) / 0.2) ** 2 * 0.86) : 1;
+      const chord = spacing * (b.root + (b.tip - b.root) * Math.sin((u * Math.PI) / 2)) * end;
+      const lean = (b.sweep * u ** 1.5 - (b.curl ?? 0) * (1 - u) ** 4) * rad + (b.round ? spacing * (1 - end) * 0.25 : 0);
+      const pitch = depth * (0.94 - 0.3 * u);
+      for (let j = 0; j <= V; j++) {
+        const v = j / V - 0.5;
+        const thin = 0.22 + 0.6 * (1 - 4 * v * v);
+        const a = (lean + v * chord) * hand;
+        // Cupped: the front face bulges towards the inlet just behind the leading edge.
+        const bulge = (1 - 4 * v * v) * (1 + v * 0.7) * depth * 0.16 + (b.ribs && u > 0.2 && j % 3 === 2 && j / 3 < b.ribs ? 0.7 : 0);
+        pos.push(Math.cos(a) * r, Math.sin(a) * r, -v * pitch - bulge + skin * thin);
       }
-    const row = V + 1;
-    const N = (U + 1) * row;
-    for (let i = 0; i < U; i++)
-      for (let j = 0; j < V; j++) {
-        const a = i * row + j;
-        const b = a + row;
-        idx.push(a, a + 1, b, b, a + 1, b + 1);
-        idx.push(N + a, N + b, N + a + 1, N + b, N + b + 1, N + a + 1);
-      }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    g.setIndex(idx);
-    g.computeVertexNormals();
-    return g;
-  };
-  const first = one().toNonIndexed();
-  return Array.from({ length: n }, (_, i) => first.clone().rotateZ(i * spacing));
+    }
+  const row = V + 1;
+  const N = (U + 1) * row;
+  const tri = (a: number, c: number, d: number) => (hand > 0 ? idx.push(a, c, d) : idx.push(a, d, c));
+  for (let i = 0; i < U; i++)
+    for (let j = 0; j < V; j++) {
+      const a = i * row + j;
+      const c = a + row;
+      tri(a, a + 1, c);
+      tri(c, a + 1, c + 1);
+      tri(N + a, N + c, N + a + 1);
+      tri(N + c, N + c + 1, N + a + 1);
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  const first = g.toNonIndexed();
+  return Array.from({ length: b.n }, (_, i) => first.clone().rotateZ(i * spacing));
 }

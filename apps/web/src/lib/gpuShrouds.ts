@@ -6,7 +6,7 @@
  * sit so one drawing suits the two and three fan cards of a line. Panels are cut round the fan openings by the kit.
  */
 import type { TextOpts } from './gpuBacks';
-import { icon, ROG, type Draw } from './gpuBadges';
+import { icon, pnyMark, ROG, type Draw } from './gpuBadges';
 import type { GpuLookId } from './gpuLookList';
 import { plate, ribbon, type Pt } from './gpuShapes';
 
@@ -37,6 +37,8 @@ export interface Kit {
   panel(p: Pt[], paint: Paint, o?: PanelOpts): void;
   /** A thin raised line. */
   line(p: Pt[], w: number, paint: Paint): void;
+  /** A fine line printed on the front, for outlines too thin to stand up. */
+  pen(p: Pt[], w: number, colour: string): void;
   /** A light bar (a dull lens where the card has no lighting). */
   lamp(p: Pt[]): void;
   /** Words or a mark printed on the front: middle, width, colour. `deep` puts them on the body, below the raised panels. */
@@ -105,7 +107,7 @@ const strip = (k: Kit, x0: number, x1: number, h: number, top: boolean, end = 5)
 const ALU: Paint = { col: '#b3b8bf', fin: 'brushed' };
 const STEEL: Paint = { col: '#8d9198', fin: 'metal' };
 const BLACK: Paint = { col: '#17181c' };
-const GLOSS: Paint = { col: '#101115', fin: 'gloss' };
+const GLOSS: Paint = { col: '#17181b', fin: 'gloss' };
 const COAL: Paint = { col: '#2a2c32' };
 const SLATE: Paint = { col: '#454950', fin: 'metal' };
 const GOLD: Paint = { col: '#c9a54a', fin: 'metal' };
@@ -205,19 +207,26 @@ function sapphire9(k: Kit, line: Paint, w: number, low: Paint, seam: Paint) {
     k.line(at([334, 104], [462, 232]), w * 0.7, seam);
     return;
   }
-  const at = photo(k, [140, 118, 838, 380], 383, 598);
-  // The lower part steps down in darker pieces.
-  k.panel(at([143, 308], [330, 308], [392, 352], [500, 352], [500, 377], [165, 377], [143, 350]), low, { down: 0.8 });
-  k.panel(at([505, 352], [585, 352], [640, 308], [835, 308], [835, 350], [808, 377], [505, 377]), low, { down: 0.8 });
-  for (let i = 0; i < 7; i++) k.panel(at([403 + i * 25, 122], [417 + i * 25, 122], [436 + i * 25, 146], [422 + i * 25, 146]), seam, { down: 0.5 });
-  k.line(at([155, 142], [312, 142], [378, 206]), w, line);
-  k.line(at([322, 128], [388, 192]), w * 0.7, seam);
-  k.line(at([356, 161], [446, 161]), w, line);
-  k.line(at([586, 128], [632, 170]), w, line);
-  k.line(at([745, 142], [800, 142], [834, 178]), w, line);
-  k.line(at([376, 288], [392, 304], [452, 304]), w, line);
-  k.line(at([600, 304], [834, 304]), w, line);
-  for (const [x, y] of [[158, 366], [820, 366], [820, 130]] as const) k.screw(at([x, y])[0]![0], at([x, y])[0]![1]);
+  const at = photo(k, [0, 0, 1475, 587], 508, 957);
+  // The lower part steps down in darker pieces, and louvres run along the top of the middle.
+  k.panel(at([4, 420], [100, 420], [250, 560], [390, 560], [500, 420], [960, 420], [1110, 560], [1290, 560], [1440, 420], [1470, 420], [1470, 582], [4, 582]), low, { down: 0.8 });
+  k.panel(at([385, 8], [945, 8], [1000, 74], [450, 74]), low, { down: 0.6 });
+  for (let i = 0; i < 9; i++) k.panel(at([412 + i * 62, 12], [434 + i * 62, 12], [482 + i * 62, 66], [468 + i * 62, 66]), seam, { down: 0.2 });
+  k.line(at([350, 4], [440, 88], [1010, 88]), w * 0.6, seam);
+  // The coloured lines.
+  k.line(at([12, 52], [24, 52], [80, 116]), w, line);
+  k.line(at([30, 49], [406, 49], [524, 176]), w, line);
+  k.line(at([444, 96], [506, 160], [524, 160]), w * 0.7, line);
+  k.line(at([452, 82], [890, 82]), w, line);
+  k.line(at([444, 96], [536, 96]), w * 0.7, line);
+  k.line(at([484, 392], [500, 414], [548, 414]), w, line);
+  k.line(at([914, 412], [1470, 412]), w, line);
+  k.line(at([996, 43], [1406, 43], [1430, 78], [1448, 78]), w, line);
+  k.line(at([996, 43], [1034, 82]), w, line);
+  k.line(at([1420, 46], [1470, 130]), w, line);
+  // Short moulded marks.
+  for (const [x, y] of [[950, 110], [946, 480], [526, 486], [1066, 500], [1380, 540], [474, 544]] as const) k.pen(at([x - 14, y + 14], [x - 2, y], [x - 16, y - 14]), 1, seam.col);
+  k.screw(...flat(at([1455, 560])));
 }
 /** Nitro+ RX 7000: one smooth plate between bright ends. */
 function nitro7(k: Kit, ends: Paint) {
@@ -233,59 +242,63 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   fe: { body: { col: '#4b4e55', fin: 'metal' }, corners: rounded(13), face: () => {} },
 
   'asus-tuf': {
-    body: { col: '#5d565e', fin: 'metal' },
+    body: { col: '#2b2c2f' },
     outline: (l, b, t) => {
       // Small steps where the corner pieces meet the long sides.
-      const n = l * 0.17;
-      return [[7, b], [n, b], [n + 3, b + 2.5], [l - n - 3, b + 2.5], [l - n, b], [l - 7, b], [l, b + 7], [l, t - 7], [l - 7, t], [l - n, t], [l - n - 3, t - 2.5], [n + 3, t - 2.5], [n, t], [7, t], [0, t - 7], [0, b + 7]];
+      const n = l * 0.24;
+      return [[7, b], [n, b], [n + 3, b + 2], [l - n - 3, b + 2], [l - n, b], [l - 7, b], [l, b + 7], [l, t - 7], [l - 7, t], [l - n, t], [l - n - 3, t - 2], [n + 3, t - 2], [n, t], [7, t], [0, t - 7], [0, b + 7]];
     },
-    lip: { col: '#1f2023', fin: 'gloss' },
+    lip: { col: '#424346' },
     face(k) {
-      const at = photo(k, [32, 27, 614, 247], 230, 421);
-      const M: Paint = { col: '#6c646d', fin: 'metal' };
-      // Aluminium corners, plum plates between them, and a black band behind the fans.
-      for (const s of [1, -1]) {
-        const f = (...p: Pt[]) => at(...(s > 0 ? p : p.map(([x, y]): Pt => [646 - x, y])));
-        k.panel(f([46, 29], [116, 29], [116, 50], [70, 84], [34, 84], [34, 42]), ALU);
-        k.panel(f([34, 188], [70, 188], [124, 222], [124, 244], [46, 244], [34, 232]), ALU);
-        for (const y of [50, 222]) k.screw(...flat(f([57, y])));
+      const at = photo(k, [33, 2, 1598, 598], 563, 1070);
+      const mm = k.len / 1565;
+      const M: Paint = { col: '#5b5d63', fin: 'brushed' };
+      const A: Paint = { col: '#9aa4ae', fin: 'brushed' };
+      // Two long brushed plates with aluminium ends, a dark band behind the fans between them.
+      for (const f of [1, -1]) {
+        const m = (...p: Pt[]) => at(...(f > 0 ? p : p.map(([x, y]): Pt => [x, 600 - y])));
+        k.panel(m([232, 8], [1396, 8], [1396, 176], [232, 176]), M, { bevel: 1.4 });
+        k.panel(m([78, 8], [228, 8], [228, 176], [44, 176], [38, 168], [38, 40]), A, { bevel: 1.4 });
+        k.panel(m([1400, 8], [1556, 8], [1594, 48], [1594, 168], [1588, 180], [1400, 180]), A, { bevel: 1.4 });
+        for (const x of [108, 1524]) k.screw(...flat(m([x, 80])));
       }
-      k.panel(at([120, 32], [526, 32], [526, 52], [570, 84], [76, 84], [120, 52]), M, { down: 0.5 });
-      k.panel(at([76, 188], [570, 188], [520, 222], [520, 241], [126, 241], [126, 222]), M, { down: 0.5 });
-      k.panel(at([34, 87], [612, 87], [612, 185], [34, 185]), BLACK, { down: 1.4 });
-      k.text('TUF GAMING', ...flat(at([421, 50])), k.r * 0.72, '#eceef0', { style: '900', stretch: 0.85 });
-      if (k.gaps.length > 1) k.text('GET TUF \u00b7 GAME TOUGH', ...flat(at([231, 215])), k.r * 0.55, '#d5d7da', { style: '900' });
-      const [x, y] = flat(at([207, 226]));
-      slashes(x, y, y + 4.5, 7, 2.2, 1.6, 2.6, (p) => k.panel(p, { col: '#c8ccd2' }));
-      for (let i = 0; i < 5; i++) k.line([[k.len * 0.9 + i * 3.2, k.yt - 3.6], [k.len * 0.9 + i * 3.2 + 1.8, k.yt - 3.6]], 1.4, BLACK);
+      k.text('TUF GAMING', ...flat(at([1068, 72])), 184 * mm, '#a7abb0', { style: '900', stretch: 0.85 });
+      if (k.gaps.length > 1) k.text('GET TUF \u00b7 GAME TOUGH', ...flat(at([560, 505])), 130 * mm, '#a7abb0', { style: '900', stretch: 0.8 });
+      for (let i = 0; i < 7; i++) k.panel(at([500 + i * 18, 531], [510 + i * 18, 531], [521 + i * 18, 514], [511 + i * 18, 514]), { col: '#a7abb0' });
+      for (let i = 0; i < 5; i++) k.panel(at([1436 + i * 17, 28], [1445 + i * 17, 28], [1445 + i * 17, 17], [1436 + i * 17, 17]), { col: '#d8cf3a' });
     },
   },
 
   'asus-prime': {
-    body: { col: '#2c2e33', fin: 'brushed' },
-    corners: [{ round: 3 }, { round: 20 }, { round: 12 }, { round: 3 }],
+    body: { col: '#36383c' },
+    corners: [{ round: 3 }, { round: 14 }, { round: 9 }, { round: 3 }],
     lip: { col: '#1d1e22', fin: 'gloss' },
     face(k) {
-      const W: Paint = { col: '#e9ebee' };
-      const yT = k.yt - 7.5;
-      const yB = k.yb + 9;
-      k.panel([[1, k.yt - 6.6], [k.len - 5, k.yt - 6.6], [k.len - 9, k.yt - 1], [1, k.yt - 1]], STEEL);
-      k.line([[1, yT], [k.len - 3, yT]], 1.1, W);
-      const g0 = k.gaps[0] ?? k.len / 2;
-      const turn: Pt[] = Array.from({ length: 7 }, (_, i) => {
-        const a = Math.PI - (i / 6) * (Math.PI / 2);
-        return [g0 - 10 + Math.cos(a) * 9, yB - 9 + Math.sin(a) * 9 + 0.01 * i];
-      });
-      k.line([[g0 - 19, k.yb + 1], ...turn, [k.len - 4, yB]], 1.1, W);
-      for (const g of k.gaps) k.line([[g, yT], [g, g === k.gaps.at(-1) ? k.yb + 1 : yB]], 1.1, W);
-      for (let i = 0; i < 3; i++) k.line([[5, k.yb + 4 + i * 2.6], [11, k.yb + 4 + i * 2.6]], 1.1, SLATE);
-      k.text('ASUS', g0 + 4, k.yb + 4.4, 21, '#0d0e10', { style: 'italic 900', stretch: 1.4, deep: 1 });
-      k.text('PRIME', k.len * 0.84, k.yt - 6, k.len * 0.16, '#1d1e21', { style: '900', stretch: 2.2, deep: 1 });
+      const W: Paint = { col: '#e3e5e8' };
+      const at = photo(k, [65, 2, 1598, 562], 580, 1080);
+      const mm = k.len / 1533;
+      const last = k.gaps.length > 1;
+      // The top rolls over towards the edge, with the names wrapping round it.
+      k.panel(at([68, 4], [1590, 4], [1596, 70], [68, 70]), { col: '#3d3f44' }, { bevel: 1.6 });
+      const end = last ? 1512 : 1500;
+      k.panel(at([last ? 752 : 700, 4], [end, 4], [end, 62], [last ? 752 : 700, 62]), GLOSS, { bevel: 0.3, down: -0.1 });
+      k.text('GEFORCE RTX', ...flat(at([420, 6])), 490 * mm, '#e3e5e8', { style: '900', stretch: 1.1 });
+      k.text('PRIME', ...flat(at([(last ? 1132 : 1100), 22])), (last ? 730 : 700) * mm, '#5d6067', { style: '900', stretch: 2 });
+      // White lines: under the roll, down between the fans, and curling up from the bottom edge.
+      k.line(at([68, 78], [1586, 78]), 1, W);
+      const turn = Array.from({ length: 7 }, (_, i): Pt => [538 - Math.cos((i / 12) * Math.PI) * 45, 515 - Math.sin((i / 12) * Math.PI) * 44]);
+      k.line(at([493, 552], ...turn, [1588, 471]), 1, W);
+      k.line(at([580, 82], [580, 471]), 0.8, W);
+      k.line(at([580, 82], [580, 180]), 2.4, W);
+      if (last) k.line(at([1080, 82], [1080, 556]), 0.8, W);
+      k.panel(at([1036, 100], [1062, 92], [1062, 122]), BLACK);
+      for (let i = 0; i < 3; i++) k.line(at([106, 481 + i * 18], [130, 481 + i * 18]), 1.2, { col: '#0c0d0f' });
+      k.text('ASUS', ...flat(at([605, 518])), 105 * mm, '#0f1012', { style: 'italic 900', stretch: 1.5, deep: 1 });
     },
   },
 
   'asus-dual': {
-    body: { col: '#303238', fin: 'brushed' },
+    body: { col: '#393b3f', fin: 'coated' },
     corners: [{ round: 3 }, { round: 24 }, { round: 24 }, { round: 3 }],
     lip: { col: '#1d1e22', fin: 'gloss' },
     face(k) {
@@ -295,62 +308,85 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
         const p: Pt[] = [[2, k.yt - 1], [2, k.yt - 3.5], [c - 26, k.yt - 3.5], [c - 21, k.yt - 7.5], [c + 21, k.yt - 7.5], [c + 26, k.yt - 3.5], [k.len - 22, k.yt - 3.5], [k.len - 18, k.yt - 1]];
         k.panel(top ? p : mirror(k, p), GLOSS);
       }
-      k.line([[c - 30, k.yb + 9], [c - 8, k.fy - 14], [c + 8, k.fy + 14], [c + 30, k.yt - 9]], 0.8, BLACK);
+      k.pen([[c - 30, k.yb + 9], [c - 8, k.fy - 14], [c + 8, k.fy + 14], [c + 30, k.yt - 9]], 0.9, '#141517');
+      k.pen([[c + 30, k.yb + 9], [c + 12, k.fy - 22], [c + 4, k.fy - 7]], 0.9, '#141517');
       for (let i = 0; i < 3; i++) k.line([[5, k.yb + 6 + i * 3], [10, k.yb + 6 + i * 3]], 1.1, SLATE);
       slashes(k.len - 24, k.yt - 13, k.yt - 11, 3, 2, 1.6, -1.6, (p) => k.panel(p, SLATE));
     },
   },
 
   'asus-dual-silver': {
-    body: { col: '#1c1d20', fin: 'gloss' },
+    body: { col: '#191a1c', fin: 'gloss' },
     outline: (l, b, t) => {
       const h = t - b;
-      return [[3, b], [l * 0.53, b], [l * 0.55, b + 2], [l * 0.88, b + 2], [l * 0.9, b], [l - 4, b], [l, b + 5], [l, b + h * 0.72], [l - 2, b + h * 0.74], [l, b + h * 0.76], [l, t - 9], [l - 9, t], [l * 0.47, t], [l * 0.445, t - 4], [l * 0.42, t], [4, t], [0, t - 4], [0, b + 3]];
+      return [[3, b], [l * 0.15, b], [l * 0.165, b + 3], [l * 0.18, b], [l * 0.535, b], [l * 0.55, b + 2.5], [l * 0.565, b], [l * 0.855, b], [l * 0.87, b + 2.5], [l * 0.885, b], [l - 4, b], [l, b + 5], [l, b + h * 0.68], [l - 2, b + h * 0.69], [l, b + h * 0.71], [l, t - 14], [l - 14, t], [l * 0.45, t], [l * 0.44, t - 4], [l * 0.425, t], [4, t], [0, t - 4], [0, b + 3]];
     },
-    lip: { col: '#141518', fin: 'gloss' },
+    lip: { col: '#131416', fin: 'gloss' },
     face(k) {
-      const S: Paint = { col: '#c6c9cd', fin: 'metal' };
-      const L: Paint = { col: '#3a3c40' };
-      const at = photo(k, [220, 184, 762, 438], 493);
-      k.panel(at([229, 268], [345, 268], [470, 388], [430, 428], [318, 428], [229, 340]), S);
-      k.panel(at([462, 262], [524, 262], [524, 330], [612, 426], [534, 426], [462, 352]), S);
-      k.panel(at([690, 262], [752, 262], [752, 426], [718, 426], [678, 388]), S);
-      // Seams in the silver.
-      k.line(at([229, 306], [246, 306]), 0.7, L);
-      k.line(at([412, 420], [452, 388], [464, 400]), 0.7, L);
-      k.line(at([736, 262], [736, 360], [752, 360]), 0.7, L);
-      k.line(at([478, 268], [510, 268], [510, 282]), 0.7, L);
-      k.line(at([478, 368], [512, 368]), 1.4, L);
-      // The black upper half splits at a slant above the gap.
-      k.line(at([455, 190], [502, 236]), 1.6, { col: '#050506' });
-      k.line(at([236, 196], [262, 196], [262, 232], [236, 232]), 0.9, SLATE);
+      const S: Paint = { col: '#c3c5c8', fin: 'coated' };
+      const L: Paint = { col: '#26272a' };
+      const H: Paint = { col: '#2a2b2e', fin: 'gloss' };
+      const at = photo(k, [98, 2, 1600, 707], 858);
+      const mm = k.len / 1502;
+      // The glossy upper pieces overlap at a slant between the fans.
+      k.panel(at([100, 8], [742, 8], [775, 55], [912, 190], [100, 186]), H, { down: 0.2, bevel: 1.2 });
+      k.panel(at([775, 6], [1500, 6], [1594, 100], [1594, 200], [945, 196], [782, 42]), H, { bevel: 1.2 });
+      // Silver panels round the lower half of both fans.
+      k.panel(at([112, 218], [400, 218], [500, 350], [700, 548], [762, 548], [872, 668], [345, 668], [112, 432]), S);
+      k.panel(at([795, 220], [920, 220], [1000, 350], [1130, 668], [945, 668], [782, 510], [815, 490], [830, 350]), S);
+      k.panel(at([1400, 235], [1575, 235], [1575, 672], [1450, 672], [1390, 625], [1400, 400]), S);
+      // The fine printed outlines on them.
+      const pen = (...p: Pt[]) => k.pen(at(...p), 0.6, L.col);
+      pen([124, 228], [190, 228], [166, 346], [128, 346], [128, 420], [186, 480]);
+      pen([808, 230], [890, 230], [886, 242]);
+      pen([790, 507], [908, 507]);
+      pen([815, 488], [815, 496], [823, 496]);
+      pen([898, 488], [898, 496], [889, 496]);
+      pen([846, 487], [855, 471], [864, 487], [846, 487]);
+      pen([830, 520], [962, 660], [1082, 660], [1030, 610]);
+      pen([622, 660], [812, 660], [740, 586], [622, 660]);
+      pen([1524, 246], [1566, 246], [1566, 492], [1516, 492]);
+      pen([1566, 492], [1474, 570], [1566, 664]);
+      for (const [x, y] of [[132, 236], [757, 564], [1414, 624]] as const) k.panel(at([x - 8, y - 5], [x + 8, y - 5], [x, y + 8]), L);
+      k.text('DUAL', ...flat(at([868, 522])), 80 * mm, '#3a3b3e', { style: '400', stretch: 1.9 });
+      for (let i = 0; i < 7; i++) k.panel(at([1540 + (i % 3) * 10, 600 + ((i / 3) | 0) * 12], [1545 + (i % 3) * 10, 600 + ((i / 3) | 0) * 12], [1545 + (i % 3) * 10, 606 + ((i / 3) | 0) * 12], [1540 + (i % 3) * 10, 606 + ((i / 3) | 0) * 12]), L);
+      // The big D and small letters cut into the black, and the badge in the bottom corner.
+      const G = '#4b4d52';
+      const D = Array.from({ length: 9 }, (_, i): Pt => [190 + Math.sin((i / 8) * Math.PI) * 48, 95 - Math.cos((i / 8) * Math.PI) * 52]);
+      k.pen(at([138, 43], ...D, [138, 147]), 0.7, G);
+      k.text('UAL', ...flat(at([290, 55])), 100 * mm, '#4b4d52', { style: '400', stretch: 1.5 });
+      k.pen(at([126, 520], [126, 662], [255, 662], [126, 520]), 0.6, G);
+      k.pen(at([134, 652], [150, 622], [205, 622], [205, 652], [134, 652]), 0.6, G);
     },
   },
 
   'rog-astral': {
-    body: { col: '#212226' },
-    corners: chamfer(6),
-    lip: { col: '#1b1c21', fin: 'gloss' },
-    lastLip: { col: '#dfe2e7', fin: 'metal' },
+    body: { col: '#131416' },
+    corners: chamfer(8),
+    lip: { col: '#1b1c1f', fin: 'gloss' },
+    lastLip: { col: '#d9dce0', fin: 'metal' },
     face(k) {
-      const g = k.gaps.at(-1) ?? k.len * 0.66;
-      const t = k.yt - 11;
-      // The silver panel over the first fans, ending in a swept cut before the last one.
-      const silver: Paint = { col: '#a4a5ab', fin: 'brushed' };
-      k.panel([[13, k.yb + 6], [g + k.r * 0.5, k.yb + 6], [g + 3, k.fy - k.r * 0.35], [g - 2, k.fy + k.r * 0.2], [g - k.r * 0.55, t], [13, t], [7, t - 7], [7, k.yb + 13]], silver, {
-        slope: (_, y) => -Math.abs(y - k.fy) * 0.025,
+      const at = photo(k, [38, 2, 1577, 600], 545, 1040);
+      const mm = k.len / 1539;
+      const F: Paint = { col: '#4b494a', fin: 'metal' };
+      const S: Paint = { col: '#8f8e90', fin: 'metal' };
+      // A dark cast frame all the way round, split at a slant before the last fan.
+      k.panel(at([40, 40], [75, 4], [912, 4], [962, 34], [960, 62], [928, 30], [90, 30], [72, 48], [72, 552], [92, 574], [1420, 574], [1446, 598], [70, 598], [40, 562]), F);
+      k.panel(at([924, 4], [1545, 4], [1575, 34], [1575, 566], [1545, 598], [1482, 598], [1420, 520], [1444, 510], [1500, 566], [1535, 548], [1535, 36], [1016, 36], [1078, 150], [1052, 166], [950, 40]), F);
+      // The silver inner plate, dished round the first two fans.
+      k.panel(at([82, 62], [962, 62], [1062, 160], [1058, 330], [1080, 420], [1150, 534], [106, 534], [78, 508], [78, 66]), S, {
+        slope: (x, y) => Math.max(-2, ...k.xs.slice(0, -1).map((c) => (Math.hypot(x - c, y - k.fy) < k.r + 9 ? -0.4 : -1.1))),
+        bevel: 1,
       });
-      k.panel([[g - k.r * 0.4, t + 1], [g + 3, k.fy + k.r * 0.35], [g + 6, k.fy + k.r * 0.5], [g + k.r * 0.35, k.yt - 6], [g - k.r * 0.4, k.yt - 6]], GLOSS, { down: 1 });
-      slashes(g - 6, k.yt - 15, k.yt - 8, 4, 2, 2, 5, (p) => k.line([p[0]!, p[3]!], 1, STEEL));
-      k.panel([[g + k.r * 0.75, k.yb + 4], [k.len - 9, k.yb + 4], [k.len - 4, k.yb + 9], [k.len - 4, k.yb + k.r * 0.7]], GLOSS, { down: 1 });
-      k.lamp([[k.len * 0.04, k.yt - 7.5], [k.len * 0.32, k.yt - 7.5], [k.len * 0.32, k.yt - 4.5], [k.len * 0.04, k.yt - 4.5]]);
-      k.lamp([[k.len * 0.33, k.yt - 7.5], [k.len * 0.58, k.yt - 7.5], [k.len * 0.565, k.yt - 4.5], [k.len * 0.33, k.yt - 4.5]]);
-      k.screw(11, k.yb + 11);
-      // The small framed tag above the first gap.
-      const a = k.gaps[0] ?? g;
-      for (const y of [t - 12, t - 5]) k.line([[a - 14, y], [a + 14, y]], 0.6, { col: '#e6e8eb' });
-      k.mark(icon(ROG, 2), a - 8.5, t - 8.5, 6, '#e6e8eb');
-      k.text('REPUBLIC OF GAMERS', a + 4, t - 8.5, 16, '#e6e8eb', { style: '700' });
+      const L = '#4a494b';
+      k.pen(at([84, 508], [84, 86], [96, 72], [162, 72], [176, 90]), 0.6, L);
+      for (const [a, b, y] of [[526, 604, 127], [506, 606, 490], [985, 1034, 127], [958, 1036, 490]] as const) k.pen(at([a, y], [b, y]), 0.6, L);
+      k.panel(at([488, 76], [642, 76], [624, 98], [510, 98]), { col: '#b9b9bb', fin: 'metal' });
+      k.mark(icon(ROG, 2), ...flat(at([534, 87])), 30 * mm, '#1b1c1f');
+      k.text('REPUBLIC OF GAMERS', ...flat(at([590, 87])), 62 * mm, '#1b1c1f', { style: '700' });
+      // The strip light behind the upper rail, in three lengths.
+      for (const [a, b] of [[108, 304], [372, 620], [690, 944]] as const) k.lamp(at([a, 35], [b, 35], [b + 4, 49], [a, 49]));
+      for (const [a, b] of [[310, 366], [626, 684]] as const) k.panel(at([a, 33], [b, 33], [b, 50], [a, 50]), { col: '#3b3b3e', fin: 'gloss' }, { down: 0.8 });
     },
   },
 
@@ -390,8 +426,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     corners: chamfer(5),
     lip: { col: '#7e8289', fin: 'metal' },
     face(k) {
-      const S: Paint = { col: '#a6a9ae', fin: 'metal' };
-      const last = k.gaps.at(-1) ?? k.len / 2;
+      const S: Paint = { col: '#b4b7bb', fin: 'coated' };
       const g = k.gaps[0] ?? k.len / 2;
       if (k.gaps.length > 1) {
         // Silver all over, with black pieces above the gaps and one below the middle fan.
@@ -406,12 +441,14 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
         for (const x of [7, k.len - 7]) for (const y of [k.yb + 7, k.yt - 7]) k.screw(x, y);
         return;
       }
-      // Silver covers most of the front; the black body shows as a slanted piece under the middle.
-      k.panel([[4, k.yb + 1.5], [g - k.r * 0.45, k.yb + 1.5], [g, k.fy - 6], [last, k.fy + 4], [last + 3, k.yt - 1.5], [6, k.yt - 1.5], [1.5, k.yt - 6], [1.5, k.yb + 5]], S);
-      k.panel([[last + 5, k.yt - 1.5], [last + 3, k.fy - k.r * 0.3], [last + k.r * 0.55, k.yb + 1.5], [k.len - 6, k.yb + 1.5], [k.len - 1.5, k.yb + 6], [k.len - 1.5, k.yt - 6], [k.len - 6, k.yt - 1.5]], S);
-      for (const m of k.gaps) k.line([[m, k.yt - 2], [m, k.yt - 13]], 2.2, BLACK);
-      for (const x of [7, k.len - 7]) for (const y of [k.yb + 7, k.yt - 7]) k.screw(x, y);
-      gapFold(k, g, false, COAL, BLACK, 0.6);
+      // Two fans: a silver frame with bolted corner blocks, notched black at the middle of both long edges.
+      k.panel(plate(1.5, k.len - 1.5, k.yb + 1.5, k.yt - 1.5, [{ cut: 5 }, { cut: 5 }, { cut: 5 }, { cut: 5 }]), S, { down: 0.8 });
+      const r = k.r;
+      k.panel([[g - r * 1.05, k.yt], [g - r * 0.62, k.yt - 6], [g - r * 0.4, k.yt - r * 0.36], [g - 9, k.yt - r * 0.34], [g + 9, k.yt - r * 0.34], [g + r * 0.4, k.yt - r * 0.36], [g + r * 0.62, k.yt - 6], [g + r * 1.05, k.yt]], BLACK);
+      k.panel([[g - r * 0.72, k.yb], [g - r * 0.5, k.yb + r * 0.38], [g + r * 0.5, k.yb + r * 0.38], [g + r * 0.72, k.yb]], GLOSS);
+      for (const y of [k.yt - r * 0.36, k.yb + r * 0.4]) k.line([[g + 1, y - 3], [g - 1, y + 4]], 2, { col: '#060607' });
+      for (const right of [false, true]) for (const top of [true, false]) corner(k, right, top, 17, 17, 4, S, { down: -0.1 });
+      for (const x of [9, k.len - 9]) for (const y of [k.yb + 9, k.yt - 9]) k.screw(x, y);
     },
   },
 
@@ -433,8 +470,8 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     corners: [{ cut: 6 }, { cut: 6 }, { cut: 6 }, { cut: 6 }],
     lip: { col: '#15161a', fin: 'gloss' },
     face(k) {
-      const S: Paint = { col: '#b5aeab', fin: 'brushed' };
-      const B: Paint = { col: '#465064', fin: 'metal' };
+      const S: Paint = { col: '#a9a9ab', fin: 'coated' };
+      const B: Paint = { col: '#42464e', fin: 'coated' };
       const at = photo(k, [36, 20, 612, 238], 226, 420);
       // Eight-sided black surrounds, blue-grey ends and one long silver blade across the middle.
       k.panel(at([184, 22], [500, 22], [446, 62], [422, 108], [432, 158], [396, 236], [105, 236], [176, 202], [224, 150], [224, 100], [206, 58]), S, { slope: (x) => -Math.abs(x - k.len * 0.45) * 0.006 });
@@ -454,7 +491,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     corners: [{ cut: 4 }, { cut: 7 }, { cut: 7 }, { cut: 4 }],
     lip: { col: '#101115', fin: 'gloss' },
     face(k) {
-      const D: Paint = { col: '#67646a', fin: 'brushed' };
+      const D: Paint = { col: '#656568', fin: 'coated' };
       const C: Paint = { col: '#2b2d32', fin: 'carbon' };
       const at = photo(k, [668, 22, 1262, 252], 866, 1071);
       // Warm grey metal, with carbon bands crossing between the fans.
@@ -474,7 +511,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     corners: [{ cut: 10 }, { cut: 12 }, { cut: 4 }, { cut: 3 }],
     lip: { col: '#1b1c1f', fin: 'gloss' },
     ink: '#d3202f',
-    face: (k) => sapphire9(k, { col: '#d3142f', fin: 'gloss' }, 1.1, { col: '#26272b' }, { col: '#17181b' }),
+    face: (k) => sapphire9(k, { col: '#d8452c', fin: 'gloss' }, 0.9, { col: '#26272b' }, { col: '#17181b' }),
   },
 
   'sapphire-pulse-7': {
@@ -623,14 +660,14 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'zotac-solid': {
-    body: { col: '#626266', fin: 'metal' },
+    body: { col: '#5f6063', fin: 'coated' },
     corners: [{ cut: 12 }, { cut: 20 }, { cut: 20 }, { cut: 12 }],
     lip: { col: '#1b1c1f', fin: 'gloss' },
     face: (k) => zotac(k, { col: '#b9a07f', fin: 'metal' }, { col: '#7b7d83', fin: 'metal' }),
   },
 
   'zotac-amp': {
-    body: { col: '#5b5a5c', fin: 'metal' },
+    body: { col: '#585859', fin: 'coated' },
     corners: [{ cut: 18 }, { cut: 18 }, { cut: 18 }, { cut: 18 }],
     lip: { col: '#1b1c1f', fin: 'gloss' },
     face: (k) => zotac(k, { col: '#c09a72', fin: 'metal' }, { col: '#77767a', fin: 'metal' }),
@@ -638,26 +675,24 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
 
 
   'zotac-twin': {
-    body: { col: '#3b3d42' },
+    body: { col: '#505256', fin: 'coated' },
     corners: [{ cut: 18 }, { cut: 18 }, { cut: 18 }, { cut: 18 }],
     lip: { col: '#1d1e22', fin: 'gloss' },
     face: (k) => zotac(k, { col: '#b3b6bc', fin: 'metal' }, { col: '#63666d', fin: 'metal' }),
   },
 
   pny: {
-    body: { col: '#26282c' },
-    corners: [{ cut: 6 }, { cut: 7 }, { cut: 10 }, { cut: 6 }],
+    body: { col: '#232427' },
+    corners: [{ cut: 4 }, { cut: 5 }, { cut: 5 }, { cut: 4 }],
     lip: { col: '#141518', fin: 'gloss' },
     face(k) {
-      if (!k.gaps.length) return waves(k, COAL);
-      for (const m of k.gaps) {
-        gapFold(k, m, true, { col: '#3b3e44' }, { col: '#2f3136' }, 0.95, 3);
-        gapFold(k, m, false, { col: '#2f3136' }, { col: '#3b3e44' }, 0.95, 3);
+      if (!k.gaps.length) {
+        k.panel(plate(1, k.len - 1, k.yb + 8, k.yt - 8, [0, 0, 0, 0]), { col: '#36383b' }, { down: 0.8 });
+        waves(k, { col: '#202124', fin: 'gloss' });
+        k.mark(pnyMark, k.len - 13, k.fy, 21, '#1b1c1f');
+        return;
       }
-      corner(k, false, true, 32, 30, 5, { col: '#35383d' }, { slope: (x) => -(32 - x) * 0.07 });
-      corner(k, false, false, 32, 30, 5, { col: '#303237' }, { slope: (x) => -(32 - x) * 0.07 });
-      corner(k, true, true, 32, 30, 9, { col: '#35383d' }, { slope: (x) => -(x - k.len + 32) * 0.07 });
-      corner(k, true, false, 32, 30, 7, { col: '#303237' }, { slope: (x) => -(x - k.len + 32) * 0.07 });
+      pnyFront(k, { col: '#37393c' });
     },
   },
 
@@ -668,13 +703,13 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     lip: { col: '#141518', fin: 'gloss' },
     face(k) {
       const m = k.gaps[0] ?? k.len / 2;
-      k.panel([[10, k.yt - 1.5], [2, k.yt - 10], [2, k.fy + k.r * 0.5], [m - k.r * 0.4, k.fy - k.r * 0.2], [m, k.fy - 4], [m + k.r * 0.55, k.yt - 1.5]], { col: '#303237' });
+      k.panel([[10, k.yt - 1.5], [2, k.yt - 10], [2, k.fy + k.r * 0.5], [m - k.r * 0.4, k.fy - k.r * 0.2], [m, k.fy - 4], [m + k.r * 0.55, k.yt - 1.5]], { col: '#393b3e' });
       k.panel([[m - k.r * 0.7, k.yb + 1.5], [m - 1, k.fy - 7], [m + 4, k.fy - 4], [k.len - 2, k.fy - k.r * 0.6], [k.len - 2, k.yb + 9], [k.len - 9, k.yb + 1.5]], { col: '#2d2f33' });
     },
   },
 
   'pny-argb': {
-    body: { col: '#26282c' },
+    body: { col: '#232427' },
     corners: [{ cut: 5 }, { cut: 7 }, { cut: 10 }, { cut: 5 }],
     lip: { col: '#17181b', fin: 'gloss' },
     face(k) {
@@ -699,11 +734,24 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'xfx-swift': {
-    outline: (l, b, t) => [[4, b], [l - 26, b], [l - 22, b + 4], [l - 4, b + 4], [l, b + 8], [l, t - 4], [l - 4, t], [4, t], [0, t - 4], [0, b + 4]],
-    lip: { col: '#121316', fin: 'gloss' },
+    body: { col: '#222325' },
+    outline: (l, b, t) => [[1.5, b], [l - 1.5, b], [l, b + 1.5], [l, t - 1.5], [l - 1.5, t], [1.5, t], [0, t - 1.5], [0, b + 1.5]],
+    lip: { col: '#151618', fin: 'gloss' },
     face(k) {
-      k.panel(plate(2.5, k.len - 2.5, k.yb + 6, k.yt - 2.5, [{ cut: 4 }, { cut: 5 }, { cut: 4 }, { cut: 4 }]), { col: '#232529' }, { down: 0.8 });
-      for (const m of k.gaps) for (const y of [k.yt - 8, k.yb + 11]) k.screw(m, y);
+      // One flat plate; glossy pieces run along both edges from the first fan to the last, sweeping round their corners.
+      const two = k.gaps.length < 2;
+      const at = photo(k, [58, 90, 1600, 668], 577, two ? 577 : 1085);
+      const G: Paint = { col: '#2c2d30', fin: 'gloss' };
+      k.panel(plate(1, k.len - 1, k.yb + 1, k.yt - 1, [0, 0, 0, 0]), { col: '#28292c' }, { down: 1.2, bevel: 0.6 });
+      for (const f of [1, -1]) {
+        const m = (...p: Pt[]) => at(...(f > 0 ? p : p.map(([x, y]): Pt => [x, 758 - y])));
+        k.panel(m([212, 128], [262, 98], [1428, 98], [1484, 142], [1470, 146], [1405, 126], [1250, 126], [1050, 118], [620, 118], [420, 126], [282, 126], [220, 140]), G, { down: 0.5, bevel: 0.6 });
+      }
+      for (const y of [267, 490]) {
+        k.pen(at([60, y], [96, y]), 0.6, '#101113');
+        k.pen(at([1560, y], [1598, y]), 0.6, '#101113');
+        for (const g of [577, 1085]) k.pen(at([g - 18, y], [g + 18, y]), 0.6, '#101113');
+      }
     },
   },
 
@@ -739,42 +787,86 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'asrock-steel-legend': {
-    corners: [{ cut: 5 }, { cut: 12 }, { cut: 5 }, { cut: 8 }],
+    corners: [{ cut: 3 }, { cut: 6 }, { cut: 6 }, { cut: 3 }],
     lip: { col: '#5a5d63' },
     face(k) {
-      const G: Paint = { col: '#b4b8be' };
-      const m = k.gaps[0] ?? k.len / 2;
-      const s = (y: number) => m + (y - k.fy) * 0.55;
-      k.panel([[6, k.yb + 2], [s(k.yb + 2) - 2, k.yb + 2], [s(k.yt - 2) - 2, k.yt - 2], [9, k.yt - 2], [2, k.yt - 9], [2, k.yb + 6]], G, { down: 0.8 });
-      k.panel([[s(k.yb + 2) + 2, k.yb + 2], [k.len - 13, k.yb + 2], [k.len - 2, k.yb + 13], [k.len - 2, k.yt - 6], [k.len - 6, k.yt - 2], [s(k.yt - 2) + 2, k.yt - 2]], { col: '#eef0f3' });
-      const L: Paint = { col: '#6e737b' };
-      k.line([[8, k.yb + 7], [k.xs[0]! - 8, k.yb + 7]], 0.9, L);
-      k.line([[k.xs.at(-1)! + 6, k.yt - 6], [k.len - 9, k.yt - 6], [k.len - 6, k.yt - 9], [k.len - 6, k.fy + 14]], 0.9, L);
-      for (const g of k.gaps) {
-        k.line([[g - 18, k.yb + 6], [g - 5, k.yb + 6], [g + 4, k.yb + 17]], 0.9, L);
-        slashes(g + 8, k.yt - 7, k.yt - 4, 5, 1.8, 1.8, 1.5, (p) => k.panel(p, L));
+      const at = photo(k, [0, 0, 1475, 629], 507, k.gaps.length > 1 ? 989 : 507);
+      // The kit turns greys round on white cards, so these are given as their opposites.
+      const G: Paint = { col: '#b0b2b6' };
+      const W: Paint = { col: '#f4f5f7' };
+      const T: Paint = { col: '#6c7078' };
+      const S: Paint = { col: '#53575e' };
+      const two = k.gaps.length < 2;
+      // Grey over the first fan, white over the rest, split at a slant.
+      k.panel(at([6, 6], [800, 6], [745, 62], [720, 62], [640, 70], [560, 66], [508, 330], [530, 450], [420, 620], [6, 620]), G, { down: 0.6 });
+      k.panel(at([805, 6], [1440, 6], [1468, 32], [1468, 596], [1440, 622], [425, 622], [540, 450], [508, 330], [700, 66], [750, 62]), W);
+      const g = (...p: Pt[]) => k.pen(at(...p), 0.8, T.col);
+      // Moulded lines, louvres and grey inlays.
+      g([400, 100], [430, 134], [430, 200], [508, 260]);
+      g([430, 90], [600, 90]);
+      for (let i = 0; i < 8; i++) g([424 + i * 21, 108], [434 + i * 21, 98]);
+      for (const y of [0, 1, 2, 3]) {
+        k.line(at([24, 62 + y * 13], [y === 1 || y === 3 ? 48 : 92, 62 + y * 13]), 1.1, S);
+        k.line(at([24, 524 + y * 13], [y === 1 || y === 3 ? 92 : 48, 524 + y * 13]), 1.1, S);
       }
-      for (let i = 0; i < 4; i++) k.line([[5, k.yb + 12 + i * 2.6], [10, k.yb + 12 + i * 2.6]], 1, L);
-      for (const x of [8, k.len - 8]) k.screw(x, k.yt - 11);
+      for (let i = 0; i < 7; i++) k.panel(at([950 + i * 42, 34], [978 + i * 42, 34], [992 + i * 42, 10], [964 + i * 42, 10]), G, { down: 0.3 });
+      k.panel(at([820, 58], [970, 58], [985, 72], [1388, 72], [1396, 82], [975, 82], [955, 68], [820, 68]), T, { bevel: 0.1 });
+      k.panel(at([880, 96], [945, 96], [920, 134], [890, 110]), T, { bevel: 0.1 });
+      for (const x of [0, 18]) k.panel(at([922 + x, 144], [932 + x, 144], [962 + x, 96], [952 + x, 96]), T, { bevel: 0.1 });
+      g([1395, 90], [1440, 130], [1440, 480], [1410, 510], [1000, 520], [965, 540]);
+      k.panel(at([528, 495], [600, 495], [700, 556], [560, 556], [524, 518]), T, { bevel: 0.1 });
+      k.panel(at([850, 520], [938, 520], [918, 556], [820, 556]), T, { bevel: 0.1 });
+      k.panel(at([1428, 512], [1428, 528], [1395, 556], [1290, 556], [1290, 546], [1385, 546]), T, { bevel: 0.1 });
+      if (!two) for (let i = 0; i < 6; i++) g([978, 262 + i * 14], [1000, 262 + i * 14]);
+      g([720, 622], [735, 604], [1075, 604], [1086, 622]);
+      for (let i = 0; i < 4; i++) g([410 + i * 14, 622], [430 + i * 14, 598]);
+      for (let i = 0; i < 6; i++) g([1130 + i * 34, 622], [1150 + i * 34, 604]);
+      // Bare fins show through a slot along the bottom.
+      k.panel(at([58, 584], [400, 584], [382, 624], [58, 624]), { col: '#a5a19a', fin: 'metal' }, { down: 0.5 });
+      for (let i = 0; i < 4; i++) k.pen(at([60, 590 + i * 8], [396 - i * 4, 590 + i * 8]), 0.5, '#d4d5d8');
+      for (const [x, y] of [[44, 22], [740, 26], [450, 562], [36, 608]] as const) k.screw(...flat(at([x, y])));
     },
   },
 
   'asrock-challenger': {
-    body: { col: '#232529' },
-    corners: [{ cut: 4 }, { cut: 8 }, { cut: 5 }, { cut: 6 }],
-    lip: { col: '#121316', fin: 'gloss' },
+    body: { col: '#232427' },
+    corners: [{ cut: 4 }, { cut: 8 }, { cut: 5 }, { cut: 13 }],
+    lip: { col: '#17181a', fin: 'gloss' },
     face(k) {
-      const m = k.gaps[0] ?? k.len / 2;
-      const last = k.xs.at(-1)!;
-      gapTri(k, m, true, { col: '#33353a', fin: 'mesh' }, 0.6, 0.15);
-      gapTri(k, m, false, { col: '#33353a', fin: 'mesh' }, 0.6, 0.15);
-      const W: Paint = { col: '#e4e6e9' };
-      slashes(18, k.yt - 11, k.yt - 3.5, 5, 2.6, 2.2, 4, (p) => k.panel(p, W));
-      // A bright metal corner sweeping round the last fan.
-      k.panel([[last - k.r * 0.35, k.yt - 1.2], [last + k.r * 0.2, k.yt - 6], [last + k.r * 0.8, k.fy + k.r * 0.85], [k.len - 7, k.fy + 8], [k.len - 7, k.fy - k.r * 0.45], [k.len - 1.2, k.fy - k.r * 0.45], [k.len - 1.2, k.yt - 5], [k.len - 5, k.yt - 1.2]], { col: '#c3c6cb', fin: 'metal' });
-      // The name in brackets along the bottom, below the first fan.
-      k.text('[CHALLENGER]', 5 + k.r * 0.36, k.yb + 5.5, k.r * 0.72, W.col, { style: '900', deep: 1 });
-      slashes(m + 2, k.yb + 3.5, k.yb + 9.5, 4, 2.2, 2, -3, (p) => k.panel(p, W));
+      const at = photo(k, [0, 0, 1475, 787], 752);
+      const mm = k.len / 1475;
+      const P: Paint = { col: '#2d2e32' };
+      const N: Paint = { col: '#55575c', fin: 'mesh' };
+      const W = '#e4e5e7';
+      // Moulded plates round both fans.
+      k.panel(at([20, 185], [250, 120], [250, 640], [20, 640]), P, { down: 0.4 });
+      k.pen(at([48, 575], [48, 215], [62, 202], [110, 202]), 0.8, '#121315');
+      k.panel(at([95, 28], [640, 28], [600, 120], [55, 120], [38, 100]), P, { down: 0.4 });
+      k.panel(at([660, 175], [870, 160], [1000, 60], [1400, 200], [1400, 770], [890, 770], [880, 700], [720, 600], [790, 400], [735, 260]), P);
+      // Studded plates between them.
+      k.panel(at([662, 52], [905, 52], [842, 126], [606, 126]), N, { down: 0.2 });
+      k.panel(at([770, 240], [900, 240], [900, 600], [1100, 690], [1300, 690], [1318, 742], [1010, 742], [925, 662], [765, 585], [798, 400]), N, { down: -0.1 });
+      // Two outlined and four solid slashes at the top.
+      for (let i = 0; i < 6; i++) k.panel(at([70 + i * 32, 114], [90 + i * 32, 114], [(i > 1 ? 122 : 112) + i * 32, 70], [(i > 1 ? 102 : 92) + i * 32, 70]), { col: i > 1 ? '#dfe1e4' : '#08090a' });
+      // The name on a dark clear strip under the first fan.
+      k.panel(at([8, 655], [660, 655], [815, 775], [8, 775]), GLOSS, { down: 0.1 });
+      k.text('CHALLENGER', ...flat(at([335, 716])), 590 * mm, W, { style: '900', stretch: 1.05 });
+      k.pen(at([26, 668], [12, 668], [12, 690]), 0.9, W);
+      k.pen(at([26, 768], [12, 768], [12, 745]), 0.9, W);
+      k.pen(at([645, 668], [660, 668], [660, 690]), 0.9, W);
+      k.pen(at([645, 768], [660, 768], [660, 745]), 0.9, W);
+      for (let i = 0; i < 4; i++) k.panel(at([680 + i * 32, 768], [706 + i * 32, 768], [680 + i * 32, 748], [662 + i * 32, 748]), { col: '#dfe1e4' });
+      k.panel(at([728, 640], [760, 628], [868, 710], [868, 760], [840, 760], [720, 672]), GLOSS, { down: -0.1 });
+      // The glossy corner with bright arcs following the last fan.
+      k.panel(at([905, 80], [990, 14], [1468, 14], [1468, 610], [1440, 610], [1400, 560]), GLOSS, { down: -0.05 });
+      const [cx, cy] = [k.xs.at(-1)!, k.fy];
+      const arc = (R: number, a0: number, a1: number) => Array.from({ length: 21 }, (_, i): Pt => [cx + Math.cos(a0 + ((a1 - a0) * i) / 20) * R, cy + Math.sin(a0 + ((a1 - a0) * i) / 20) * R]).filter(([x, y]) => x < k.len - 1.5 && y < k.yt - 1.5);
+      k.pen(arc(k.r + 6, 0.25, 1.2), 1.3, '#c9ccd0');
+      k.pen(arc(k.r + 8.6, 0.42, 0.95), 0.7, '#c9ccd0');
+      k.pen(arc(k.r + 6, 1.85, 2.4), 1.3, '#c9ccd0');
+      for (let i = 0; i < 4; i++) k.panel(at([1366 + i * 23, 40 + i * 14], [1375 + i * 23, 40 + i * 14], [1375 + i * 23, 72 + i * 14], [1366 + i * 23, 72 + i * 14]), { col: '#c9ccd0' });
+      k.panel(at([1450, 420], [1466, 420], [1466, 606], [1440, 606], [1406, 560]), { col: '#a9a49a', fin: 'metal' }, { down: -0.1 });
+      k.screw(...flat(at([641, 160])));
     },
   },
 
@@ -813,6 +905,37 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     },
   },
 };
+
+/** PNY's OC front: smooth plates above and below each gap, crossed by an X of glossy ribbed arms, and glossy corners. */
+function pnyFront(k: Kit, satin: Paint) {
+  const at = photo(k, [95, 5, 1597, 657], 848);
+  const h = (k.yt - k.yb) / 652;
+  for (const [i, m] of k.gaps.entries()) {
+    // Around this gap, in the photo's units (the photo's gap is at 848, 331).
+    const p = (...q: Pt[]) => q.map(([x, y]): Pt => [m + (x - 848) * h, k.yt - (y - 5) * h]);
+    for (const top of [true, false]) {
+      const v = (...q: Pt[]) => p(...(top ? q : q.map(([x, y]): Pt => [1696 - x, 662 - y])));
+      k.panel(v([652, 7], [1030, 7], [1096, 62], [884, 238], [842, 240], [586, 58]), satin, { bevel: 1 });
+      // Ribbed channel beside the arm.
+      k.panel(v([846, 270], [1092, 66], [1108, 84], [905, 316], [886, 310]), GLOSS, { down: 1 });
+      for (const o of [0, 12, 24]) k.line(v([858 + o, 272 + o * 0.9], [1088 + o * 0.7, 76 + o * 0.6]), 0.7, { col: '#2c2d30', fin: 'gloss' });
+    }
+    // The arm running right through the middle, the other way on every second gap.
+    const arm: Pt[] = [[582, 66], [610, 62], [842, 262], [900, 330], [1112, 594], [1086, 600], [856, 402], [800, 338]];
+    k.panel(p(...(i % 2 ? arm.map(([x, y]): Pt => [x, 662 - y]) : arm)), { col: '#1c1d20', fin: 'gloss' }, { slope: () => 0 });
+  }
+  // Glossy corner pieces and flat satin ends.
+  const g = k.gaps.length > 1;
+  for (const f of [1, -1]) {
+    const v = (...q: Pt[]) => at(...(f > 0 ? q : q.map(([x, y]): Pt => [x, 662 - y])));
+    k.panel(v([97, 8], [g ? 600 : 640, 8], [590, 40], [300, 60], [205, 150], [97, 158]), GLOSS, { bevel: 1.5 });
+    k.panel(v([1595, 8], [g ? 1090 : 1040, 8], [1094, 40], [1380, 60], [1470, 150], [1595, 164]), GLOSS, { bevel: 1.5 });
+  }
+  k.panel(at([97, 166], [300, 166], [300, 496], [97, 496]), satin, { down: 0.4 });
+  k.panel(at([1595, 172], [1400, 172], [1400, 490], [1595, 490]), satin, { down: 0.4 });
+  k.line(at([198, 164], [170, 330], [196, 500]), 1.4, GLOSS);
+  k.line(at([1482, 164], [1508, 330], [1482, 500]), 1.4, GLOSS);
+}
 
 /** Flowing raised bands along both long sides that dip between the fans (ZOTAC, PNY's single fan card). */
 function waves(k: Kit, paint: Paint) {

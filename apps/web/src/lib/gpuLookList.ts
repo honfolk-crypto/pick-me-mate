@@ -50,15 +50,14 @@ export type GpuLookId =
 export type GpuLight =
   | { k: 'edge'; x0: number; x1: number }
   | { k: 'hubs'; only?: number }
-  | { k: 'rings' }
+  /** Light round each fan opening, in this many arcs. */
+  | { k: 'rings'; arcs: number }
   /** A small screen on the top edge (AORUS Master). */
   | { k: 'screen'; x0: number; x1: number };
 
 export interface GpuLook {
   /** Fan blades joined at the tips by an outer ring. */
   ring: boolean;
-  /** Blades per fan, where reviews give it; else 9. */
-  blades?: number;
   /** Colour of the hub sticker, and of the ring round it (Pulse red, ZOTAC gold). */
   hub: string;
   hubRing?: string;
@@ -78,7 +77,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // behind each fan, white V lights and a backlit GeForce RTX on the top edge, 12V-2x6 set into the middle at an angle.
   fe: {
     ring: true,
-    blades: 7,
     hub: '#202227',
     lights: [],
     open: false,
@@ -88,7 +86,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // round each fan, backlit TUF logo and silver stripe at the far end of the top edge, grey striped backplate.
   'asus-tuf': {
     ring: true,
-    blades: 11,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -97,7 +94,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Prime: flat plastic front with white accent lines, 11-blade fans joined by an outer ring, no lights.
   'asus-prime': {
     ring: true,
-    blades: 11,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -106,7 +102,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Dual: the two-fan Prime style, grey trim, no lights.
   'asus-dual': {
     ring: true,
-    blades: 9,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -115,7 +110,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Dual RTX 5060 / 5060 Ti / 5070: gloss black with silver panels round the lower half of the fans, no lights.
   'asus-dual-silver': {
     ring: true,
-    blades: 11,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -125,7 +119,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // bar along the top edge above the ROG logo.
   'rog-astral': {
     ring: true,
-    blades: 7,
     hub: '#33353b',
     lights: [{ k: 'edge', x0: 0.35, x1: 0.95 }],
     open: false,
@@ -136,7 +129,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // silver logo and stripes towards the far end of the top edge; dragon over the blow-through.
   'msi-gaming': {
     ring: true,
-    blades: 7,
     hub: '#25272c',
     lights: [{ k: 'edge', x0: 0.22, x1: 0.64 }],
     open: false,
@@ -145,7 +137,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Ventus: silver front over a black body, no lights.
   'msi-ventus': {
     ring: true,
-    blades: 7,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -154,7 +145,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Shadow: the all-black, unlit MSI card, one plate per fan.
   'msi-shadow': {
     ring: true,
-    blades: 9,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -163,7 +153,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Suprim: silver metal with grey highlights, RGB near the fans, lit Suprim text and corner logo.
   'msi-suprim': {
     ring: true,
-    blades: 7,
     hub: '#b9bcc1',
     lights: [{ k: 'edge', x0: 0.32, x1: 0.72 }],
     open: false,
@@ -173,7 +162,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // strip, a lit crystal logo over the third fan; brushed silver backplate.
   'msi-vanguard': {
     ring: true,
-    blades: 7,
     hub: '#25272c',
     lights: [],
     open: true,
@@ -183,7 +171,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // section in the middle of the top edge, no lights; 8-pin plugs on the top edge.
   'sapphire-pulse': {
     ring: true,
-    blades: 7,
     hub: '#b9bdc3',
     hubRing: '#1b1c1f',
     lights: [],
@@ -193,7 +180,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Pulse RX 7000: grey rails round a black panel with red marks, dark hubs with a red ring.
   'sapphire-pulse-7': {
     ring: true,
-    blades: 9,
     hub: '#1d1b1c',
     hubRing: '#1b1c1f',
     lights: [],
@@ -203,7 +189,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Pure: the Pulse cooler in white with grey trim and a white backplate.
   'sapphire-pure': {
     ring: true,
-    blades: 7,
     hub: '#c9ccd2',
     hubRing: '#c3c6cc',
     lights: [{ k: 'edge', x0: 0.37, x1: 0.55 }],
@@ -213,7 +198,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Nitro+ RX 9000: warm grey perforated metal, an RGB zone along the top edge, a metal backplate cover that hides the power plug.
   'sapphire-nitro': {
     ring: true,
-    blades: 7,
     hub: '#9ea3ab',
     lights: [{ k: 'edge', x0: 0.03, x1: 0.97 }],
     open: false,
@@ -222,7 +206,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Nitro+ RX 7700 XT / 7800 XT: dark grey metal with silver ends, lights along the top edge.
   'sapphire-nitro-7': {
     ring: true,
-    blades: 11,
     hub: '#b9bdc3',
     lights: [{ k: 'edge', x0: 0.06, x1: 0.56 }],
     open: false,
@@ -231,7 +214,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Nitro+ RX 7900: the same card in silver, lit along both long edges.
   'sapphire-nitro-79': {
     ring: true,
-    blades: 11,
     hub: '#b9bdc3',
     lights: [{ k: 'edge', x0: 0.06, x1: 0.56 }],
     open: false,
@@ -240,7 +222,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // WINDFORCE: black plastic with grey accents, no lights.
   'gb-windforce': {
     ring: false,
-    blades: 9,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -249,7 +230,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // EAGLE SFF: raised textured areas and a subtle LED strip along the top edge.
   'gb-eagle': {
     ring: false,
-    blades: 9,
     hub: '#2a2d33',
     lights: [{ k: 'edge', x0: 0.32, x1: 0.64 }],
     open: true,
@@ -259,7 +239,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // edge; 8-pin plugs set into the card.
   'gb-gaming': {
     ring: false,
-    blades: 9,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -268,18 +247,16 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // AORUS: black with silver trim, lit rings round the fans; the Master adds a small screen on the top edge.
   aorus: {
     ring: false,
-    blades: 9,
     hub: '#2a2d33',
-    lights: [{ k: 'rings' }, { k: 'screen', x0: 0.76, x1: 0.94 }],
+    lights: [{ k: 'rings', arcs: 14 }, { k: 'screen', x0: 0.76, x1: 0.94 }],
     open: false,
     plug: { at: 0.58 },
   },
   // AORUS Elite: dark grey with slanted slots under the fans, lit rings.
   'aorus-elite': {
     ring: false,
-    blades: 9,
     hub: '#2a2d33',
-    lights: [{ k: 'rings' }],
+    lights: [{ k: 'rings', arcs: 3 }],
     open: false,
     plug: { at: 0.5 },
   },
@@ -287,7 +264,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // gold accents, RGB only in the ZOTAC GAMING logo on the top edge; 12VHPWR in the middle of the card.
   'zotac-solid': {
     ring: true,
-    blades: 11,
     hub: '#b59c7d',
     lights: [],
     open: true,
@@ -296,7 +272,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // AMP: the SOLID's ribbed front on two fans, tan hubs and accents.
   'zotac-amp': {
     ring: true,
-    blades: 11,
     hub: '#b99a78',
     lights: [],
     plug: { at: 0.57 },
@@ -305,7 +280,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Twin Edge: the same card in greys, no lights; white on the White Editions.
   'zotac-twin': {
     ring: true,
-    blades: 11,
     hub: '#3a3d44',
     lights: [],
     open: true,
@@ -314,7 +288,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // PNY (OC) Triple / Dual / Slim / Single: black with grey bars, no lights.
   pny: {
     ring: false,
-    blades: 9,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -323,7 +296,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // PNY Slim: a smooth two-fan slab in two greys, no lights.
   'pny-slim': {
     ring: false,
-    blades: 9,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -332,7 +304,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // PNY ARGB EPIC-X: light bars along the front and the top edge.
   'pny-argb': {
     ring: false,
-    blades: 9,
     hub: '#2a2d33',
     lights: [{ k: 'edge', x0: 0.05, x1: 0.34 }],
     open: true,
@@ -341,7 +312,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Swift: mostly black soft-touch plastic, a lit XFX logo at the end of the top edge; white on the White Edition.
   'xfx-swift': {
     ring: false,
-    blades: 13,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -350,7 +320,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Quicksilver: black, its front falling away in long slanted facets.
   'xfx-quicksilver': {
     ring: false,
-    blades: 13,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -359,7 +328,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Mercury with RGB: a light along the whole top edge, flaring at both ends.
   'xfx-mercury': {
     ring: false,
-    blades: 13,
     hub: '#2a2d33',
     lights: [],
     open: false,
@@ -377,7 +345,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Challenger: plain black with grey trim, no lights.
   'asrock-challenger': {
     ring: false,
-    blades: 11,
     hub: '#2a2d33',
     lights: [],
     open: true,
@@ -386,7 +353,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Taichi: black with metallic trim and an RGB bar along the top edge.
   'asrock-taichi': {
     ring: true,
-    blades: 11,
     hub: '#2a2d33',
     lights: [{ k: 'hubs', only: 1 }, { k: 'edge', x0: 0.24, x1: 0.74 }],
     open: false,
@@ -395,7 +361,6 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   // Arc Limited Edition: all matte black, a white-lit Arc logo, blow-through cut-out.
   'intel-le': {
     ring: false,
-    blades: 11,
     hub: '#55585e',
     lights: [],
     open: false,
