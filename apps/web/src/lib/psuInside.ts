@@ -18,7 +18,7 @@ export function psuInside(k: PsuKit, avoid: Rect[]) {
   const yellow = dim('#78601d');
   const blue = dim('#183d66');
   const black = dim('#101113');
-  const silver = dim('#44474c', 0.3);
+  const silver = dim('#2c2e32', 0.2);
   const tape = dim('#5f532b');
 
   // The board lies `floor` mm from the fan side; parts stand on it towards the fan, which takes up the first 29 mm.
