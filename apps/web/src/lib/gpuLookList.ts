@@ -50,8 +50,8 @@ export type GpuLookId =
 export type GpuLight =
   | { k: 'edge'; x0: number; x1: number }
   | { k: 'hubs'; only?: number }
-  /** Light round each fan opening, in this many arcs. */
-  | { k: 'rings'; arcs: number }
+  /** Light round each fan opening, in this many arcs; `geforce` leaves the line's Radeon cards without. */
+  | { k: 'rings'; arcs: number; geforce?: 1 }
   /** A small screen on the top edge (AORUS Master). */
   | { k: 'screen'; x0: number; x1: number };
 
@@ -240,7 +240,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   'gb-gaming': {
     ring: false,
     hub: '#2a2d33',
-    lights: [],
+    lights: [{ k: 'rings', arcs: 2, geforce: 1 }],
     open: true,
     plug: { at: 0.6 },
   },

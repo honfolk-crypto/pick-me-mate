@@ -16,6 +16,7 @@ import { badgeCanvas, badgeFor, type Badge, type Draw } from './gpuBadges';
 import { fanFor } from './gpuFans';
 import { GPU_LOOKS, type GpuLook, type GpuLookId, type PowerPlugs } from './gpuLookList';
 import { cutRound, gpuBlades, inside, plate, ribbon, solid, turned, type Pt } from './gpuShapes';
+import { coverAt, GPU_TOPS } from './gpuTops';
 import { SHROUDS, type Kit, type Paint, type Shroud } from './gpuShrouds';
 
 export interface GpuRegistry {
@@ -129,6 +130,8 @@ const cube = (...b: Box) => cubes([b]);
 const rod = (r: number, l: number, seg = 14) => new THREE.CylinderGeometry(r, r, l, seg);
 /** A solid drawn in (x, z) standing from height y0 to y1. */
 const upright = (p: Pt[], y0: number, y1: number, slots?: Pt[][], bevel = 0.4) => solid({ outer: p, holes: [] }, 0, y1 - y0, { slots, bevel }).rotateX(Math.PI / 2).translate(0, y1, 0);
+/** A solid drawn in (y, z) running along the card from x0 to x1. */
+const alongX = (p: Pt[], x0: number, x1: number) => solid({ outer: p, holes: [] }, 0, x1 - x0, { bevel: 0.2 }).applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0))).translate(x0, 0, 0);
 const quad = (x0: number, x1: number, y0: number, y1: number): Pt[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
 const GRAINS = new Map<string, Uint8Array<ArrayBuffer>>();
@@ -267,6 +270,9 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   const wells = xs.map((x) => ({ x, y: fy, r: r + 0.9 }));
   const outline = S.outline ? S.outline(len, yb, yt) : plate(0, len, yb, yt, S.corners ?? [0, 0, 0, 0]);
   const B = c.look ? BACKS[c.look] : PLAIN_BACK;
+  const T = c.look ? GPU_TOPS[c.look] : undefined;
+  /** The front edge's rounding where it rolls over into the top edge. */
+  const roll = T?.roll ? Math.max(0, Math.min(T.roll, yt - (fy + r + 3.4), zBody - sinkTop - 2)) : 0;
   const plugX = L.plug.at * len;
   const plugW = c.plugs === '16pin' ? 22 : 24 * Number(c.plugs[0]) - 1;
 
@@ -277,15 +283,20 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   // ----- shroud body: rounded slab with the fan wells through it -----
   if (c.fe) founders();
   else {
-    for (const reg0 of cutRound(outline, wells)) pile.add(body, solid(reg0, sinkTop + 1.5, zBody, { bevel: 1.6, round: true }));
+    const face = roll ? outline.map(([x, y]): Pt => [x, Math.min(y, yt - roll)]) : outline;
+    for (const reg0 of cutRound(face, wells)) pile.add(body, solid(reg0, sinkTop + 1.5, zBody, { bevel: 1.6, round: true }));
+    if (roll) {
+      const bend: Pt[] = Array.from({ length: 13 }, (_, i) => [yt - roll + Math.sin((i / 12) * (Math.PI / 2)) * roll, zBody - roll + Math.cos((i / 12) * (Math.PI / 2)) * roll]);
+      pile.add(body, alongX([[yt - roll - 0.6, sinkTop + 1.5], [yt - roll - 0.6, zBody], ...bend, [yt, sinkTop + 1.5]], 0.6, len - 0.6));
+    }
     const lipOf = (i: number) => paint({ ...(S.lastLip && i === xs.length - 1 ? S.lastLip : (S.lip ?? bodyP)), ...(c.white && S.lip ? { col: tone(S.lip.col) } : {}) });
     xs.forEach((x, i) => {
       const thick = S.lastLip && i === xs.length - 1 ? 1.5 : 0;
       // Lip rolling over into a deep well.
-      const lip = turned([[r + 2.8, zBody - 0.4], [r + 2.8, th - 1.8], [r + 2.4, th - 0.7], [r + 1.3 - thick * 0.2, th - 0.4], [r + 0.3 - thick * 0.4, th - 1], [r - 0.5, th - 2.6], [r - 0.9, th - 5], [r - 0.9, sinkTop + 1.5]], 72);
+      const lip = turned([[r + 2.8, zBody - 0.4], [r + 2.8, th - 1.8], [r + 2.4, th - 0.7], [r + 1.3 - thick * 0.2, th - 0.4], [r + 0.3 - thick * 0.4, th - 1], [r - 0.5, th - 2.6], [r - 0.8, th - 3.6]], 72);
       pile.add(lipOf(i), lip.translate(x, fy, 0));
-      // A narrow shelf closes the gap behind the blade tips.
-      pile.add(dark, turned([[r - 0.8, sinkTop + 1.6], [r - 2.8, sinkTop + 1.2]], 72).translate(x, fy, 0));
+      // The well itself is dark, and a narrow shelf closes the gap behind the blade tips.
+      pile.add(dark, turned([[r - 0.8, th - 3.6], [r - 0.9, th - 5], [r - 0.9, sinkTop + 1.6], [r - 2.8, sinkTop + 1.2]], 72).translate(x, fy, 0));
     });
   }
 
@@ -303,6 +314,12 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const low = (x: number, y: number) => {
       const end = x < 1.5 || x > len - 1.5;
       if (end) return zLow;
+      if (T && y > fy) {
+        // The line's own edge, opened up round the power plugs.
+        const z = Math.max(zLow, Math.min(zHigh, th * (1 - coverAt(T, x / len))));
+        const near = L.plug.hidden ? 0 : Math.max(0, Math.min(1, (plugW / 2 + 5.5 - Math.abs(x - plugX)) / 3));
+        return Math.max(z, z + (Math.min(zHigh, BACK + 16) - z) * near);
+      }
       return zHigh - (zHigh - zLow) * reach(x, y > fy);
     };
     const pos: number[] = [];
@@ -310,7 +327,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       const [x1, y1] = outline[(i + 1) % outline.length]!;
       if (x0 < 0.5 && x1 < 0.5) return; // the bracket end
       const l = Math.hypot(x1 - x0, y1 - y0);
-      const n = Math.max(1, Math.ceil(l / 2.5));
+      const n = Math.max(1, Math.ceil(l / (T && y0 > fy ? 1.2 : 2.5)));
       const ax = ((y1 - y0) / l) * 0.35;
       const ay = (-(x1 - x0) / l) * 0.35;
       const at = (k: number): Pt => [x0 + ((x1 - x0) * k) / n, y0 + ((y1 - y0) * k) / n];
@@ -327,6 +344,10 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.computeVertexNormals();
     pile.add(c.fe ? body : skin, g);
+    for (const [a, b, w] of T?.struts ?? []) {
+      const [z0, z1] = [BACK + 0.4, th * (1 - coverAt(T!, a)) + 1];
+      pile.add(body, upright([[b * len - w / 2, z0], [b * len + w / 2, z0], [a * len + w / 2, z1], [a * len - w / 2, z1]], h - 1.6, h - 0.1));
+    }
     // Vent slots in the far end.
     if (h > 90 && !c.fe) for (let i = 0; i < 6; i++) pile.add(dark, cube(len - 0.3, len + 0.15, fy - 32 + i * 11, fy - 24.5 + i * 11, BACK + 4, Math.max(BACK + 7, sinkTop - 2)));
   }
@@ -336,7 +357,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const over = (p: Pt[], m: THREE.Material, z0: number, z1: number, bevel: number, slope?: (x: number, y: number) => number) => {
       for (const q of cutRound(p, wells.map((w) => ({ ...w, r: r + 2.9 })))) trim.add(m, solid(q, z0, z1, { bevel, slope }));
     };
-    const prints: Record<'panel' | 'body', ((g: CanvasRenderingContext2D) => void)[]> = { panel: [], body: [] };
+    const prints: Record<'panel' | 'body' | 'high', ((g: CanvasRenderingContext2D) => void)[]> = { panel: [], body: [], high: [] };
     /** Pieces too narrow for a full bevel. */
     const small = (p: Pt[]) => [0, 1].some((a) => Math.max(...p.map((q) => q[a]!)) - Math.min(...p.map((q) => q[a]!)) < 3.2);
     const kit: Kit = {
@@ -359,7 +380,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
           g.stroke();
         }),
       lamp: (p) => over(p, lens, th - 1.4, th + 0.6, 0.4),
-      text: (t, x, y, w, col, o) => void prints[o?.deep ? 'body' : 'panel'].push((g) => words(g, t, x, yt - y, w, tone(col), o)),
+      text: (t, x, y, w, col, o) => void prints[o?.deep ? 'body' : o?.high ? 'high' : 'panel'].push((g) => words(g, t, x, yt - y, w, tone(col), o)),
       mark: (d, x, y, size, col) =>
         void prints.panel.push((g) => {
           g.save();
@@ -381,12 +402,12 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       },
     };
     S.face(kit);
-    for (const [deep, list] of [[false, prints.panel], [true, prints.body]] as const) {
+    for (const [z, list] of [[th + 0.05, prints.panel], [zBody + 0.12, prints.body], [th + 0.68, prints.high]] as const) {
       if (!list.length) continue;
       const t = picture(len, yt - yb, 5, (g) => list.forEach((f) => f(g)), reg);
       if (!t) continue;
       const m = new THREE.Mesh(reg.geo(new THREE.PlaneGeometry(len, yt - yb)), reg.mat(ink(t)));
-      m.position.set(len / 2, fy, deep ? zBody + 0.12 : th + 0.05);
+      m.position.set(len / 2, fy, z);
       group.add(m);
     }
   }
@@ -397,7 +418,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const finM = reg.mat({ color: c.fe ? '#2b2d32' : '#6a6660', metalness: 0.75, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: 2 });
     const top = c.fe ? th - 7 : sinkTop;
     const mid = c.fe ? len / 2 : (gaps[0] ?? len * 0.7);
-    const half = c.fe ? len * 0.05 : 7;
+    const half = c.fe ? len * 0.05 : 4;
     const fins: Box[] = [];
     /** The shroud's bottom and top at x, so the fins follow cut and rounded corners. */
     const span = (x: number): Pt => {
@@ -435,14 +456,14 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       }
     }
     if (!c.fe) {
-      const pipeM = reg.mat({ color: '#94918c', metalness: 0.95, roughness: 0.25 });
+      const pipeM = reg.mat({ color: '#7d7a76', metalness: 0.9, roughness: 0.42 });
       const n = h > 90 ? 6 : 3;
       for (let i = 0; i < n; i++) {
         const y = yb + 9 + ((yt - yb - 18) * i) / (n - 1);
         pile.add(pipeM, rod(3, half * 2 + 6).rotateZ(Math.PI / 2).translate(mid, y, Math.max(BACK + 8, sinkTop - 6)));
       }
       // A nickel base plate under the stacks, over the chip.
-      pile.add(steel, cube(Math.max(20, mid - 60), Math.min(cutX - 4, mid + 40), yb + 14, yt - 14, BACK + 4.4, BACK + 6.4));
+      pile.add(reg.mat({ color: '#4d4a46', metalness: 0.7, roughness: 0.5 }), cube(Math.max(20, mid - 60), Math.min(cutX - 4, mid + 40), yb + 14, yt - 14, BACK + 4.4, BACK + 6.4));
     }
   }
 
@@ -466,7 +487,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   {
     const springs = back.springs.map((q) => ({ ...q, hole: spring(q, 1.5) }));
     const corner = B.round ? { round: B.round } : { cut: B.cut ?? 4 };
-    const whole = c.fe ? outline : plate(0, len, yb, yt, [corner, corner, corner, corner]);
+    const far = B.far ? { round: B.far } : corner;
+    const whole = c.fe ? outline : plate(0, len, yb, yt, [corner, far, far, corner]);
     const outer = back.notch ? notched(whole, ...back.notch) : whole;
     const slots = c.fe ? xs.map((_, i) => feOpening(i === 1, 6)) : [...back.windows, ...back.slots, ...springs.map((q) => q.hole)];
     pile.add(paint({ col: c.white && !B.pale ? '#cfd1d6' : B.col, fin: B.fin ?? 'plastic' }), solid({ outer, holes: back.fan ? [back.fan] : [] }, 0, BACK, { bevel: 0.5, slots }));
@@ -484,10 +506,11 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     for (const q of back.raised) pile.add(paint({ ...q.paint, col: tone(q.paint.col) }), solid({ outer: q.p, holes: [] }, -0.4, 0.6, { bevel: 0.2 }));
     // Screws at the corners too, where the plate has room for them.
     const solidAt = (x: number, y: number) => [...slots, ...back.raised.map((q) => q.p)].every((p) => [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3]].every(([a, b]) => !inside(p, x + a!, y + b!)) ) && (!back.fan || Math.hypot(x - back.fan.x, y - back.fan.y) > back.fan.r + 4) && [[4, 4], [-4, 4], [4, -4], [-4, -4]].every(([a, b]) => inside(outer, x + a!, y + b!));
-    if (!c.fe) for (const x of [7, len * 0.32, len - 7]) for (const y of [yb + 7, yt - 7]) if (solidAt(x, y)) back.screws.push({ x, y, z: 0 });
+    if (!c.fe) for (const x of [7, len * 0.32, len - 7]) for (const y of [yb + 7, yt - 7]) if (solidAt(x, y) && !back.screws.some((q) => Math.hypot(q.x - x, q.y - y) < 14)) back.screws.push({ x, y, z: 0 });
+    const blackened = reg.mat({ color: '#66696f', metalness: 0.85, roughness: 0.35 });
     for (const q of back.screws) {
       if (q.washer) pile.add(paint({ col: q.washer, fin: 'metal' }), turned([[2, 0.3], [2, -0.1], [3.9, -0.1], [4.1, 0.3]], 28).translate(q.x, q.y, q.z));
-      pile.add(steel, ...screw(2.1).map((g) => g.rotateX(-Math.PI / 2).translate(q.x, q.y, q.z + 0.1)));
+      pile.add(blackened, ...screw(2.1).map((g) => g.rotateX(-Math.PI / 2).translate(q.x, q.y, q.z + 0.1)));
     }
     // Printing: one picture under the raised pieces, cut away over the openings, and one over everything.
     const wide = yt - yb;
@@ -646,24 +669,65 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   {
     const z0 = sinkTop + 4;
     const z1 = zBody - 2.5;
+    const band = [z0, z1];
     const bar = (x0: number, x1: number, m: THREE.Material, a = z0 + 1.5, b = z1 - 1) => pile.add(m, upright([[x0 + 2, a], [x1 - 2, a], [x1, b], [x0, b]], h - 0.6, h + 0.7));
     for (const l of L.lights) {
       if (l.k === 'edge') bar(l.x0 * len, l.x1 * len, lens, (z0 + z1) / 2 - 1.6, (z0 + z1) / 2 + 1.6);
       else if (l.k === 'screen' && light) pile.add(reg.mat({ color: '#0b1020', emissive: '#28508c', emissiveIntensity: 0.45, roughness: 0.15 }), upright(quad(l.x0 * len, l.x1 * len, BACK + 3, zBody - 3), h - 0.5, h + 0.8));
-      else if (l.k === 'rings' && light)
+      else if (l.k === 'rings' && light && !(l.geforce && !/GEFORCE/i.test(c.family ?? '')))
         xs.forEach((x, i) => {
           // Fewer, longer arcs leave wide gaps; many short ones sit nearly end to end.
           const each = (TAU / l.arcs) * (l.arcs > 6 ? 0.72 : 0.5);
           for (let a = 0; a < l.arcs; a++) pile.add(light, new THREE.RingGeometry(r - 1, r + 1.3, Math.ceil(each * 12), 1, (a / l.arcs) * TAU + 0.5 + i * 0.7, each).translate(x, fy, th));
         });
     }
+    // Names wrapped round the rolled front edge, on a strip bent to follow it.
+    const wraps = roll && c.look ? EDGES[c.look].filter((e) => e.wrap) : [];
+    if (wraps.length) {
+      const arc = (roll * Math.PI) / 2;
+      const deep = arc + 7;
+      const t = picture(len, deep, 6, (g) => {
+        for (const e of wraps) {
+          const text = e.s?.replace('{family}', c.family ?? '').trim();
+          if (!text) continue;
+          const [x, w] = [e.x * len, e.w * len];
+          if (e.patch) {
+            g.fillStyle = tone(e.patch);
+            g.fillRect(x - w / 2 - 3, 1.2, w + 6, deep - 3.4);
+          }
+          words(g, text, x, deep - arc * 0.62, w, e.ink ? tone(e.ink) : c.white ? '#4a4e56' : '#e3e5e8', e, deep * 0.66);
+        }
+      }, reg);
+      if (t) {
+        const g = reg.geo(new THREE.PlaneGeometry(len, deep, 1, 16));
+        const p = g.getAttribute('position') as THREE.BufferAttribute;
+        const nor = g.getAttribute('normal') as THREE.BufferAttribute;
+        for (let i = 0; i < p.count; i++) {
+          const s = p.getY(i) + deep / 2;
+          const a = Math.min(s, arc) / roll;
+          p.setXYZ(i, p.getX(i) + len / 2, yt - roll + Math.sin(a) * (roll + 0.1), zBody - roll + Math.cos(a) * (roll + 0.1) - Math.max(0, s - arc));
+          nor.setXYZ(i, 0, Math.sin(a), Math.cos(a));
+        }
+        group.add(new THREE.Mesh(g, reg.mat(ink(t))));
+      }
+    }
     // The names and marks printed or lit on the edge.
-    const tall = z1 - z0;
     for (const e of (c.look && EDGES[c.look]) || []) {
       const text = e.s?.replace('{family}', c.family ?? '').replace('{chip}', c.chip ?? '').trim();
       if (!e.d && !text) continue;
+      if (e.wrap && roll) continue;
       const w = e.w * len;
+      // Between the shroud's lower edge under this name and the front.
+      const cover = T ? Math.min(...[-0.5, -0.25, 0, 0.25, 0.5].map((k) => coverAt(T, Math.min(1, Math.max(0, e.x + e.w * k))))) : 0;
+      const [z0, z1] = T ? (e.v ? [th * (1 - e.v) - 6, th * (1 - e.v) + 6] : [Math.min(th * (1 - cover) + 1, th - 13), th - 4]) : band;
+      const tall = z1 - z0;
       let up = 0.08;
+      if (e.glow) {
+        // A lit panel with dark lettering.
+        const m = light ?? paint({ col: '#e8eaed' });
+        pile.add(m, upright([[(e.x - 0.18) * len, z0 + 0.5], [(e.x + 0.135) * len, z0 + 0.5], [(e.x + 0.12) * len, z1], [(e.x - 0.165) * len, z1]], h - 0.6, h + 0.25));
+        up = 0.32;
+      } else if (e.d && !e.lit && e.v && EDGES[c.look!].some((q) => q.glow)) up = 0.34;
       if (e.strip) {
         pile.add(paint({ col: e.strip, fin: 'metal' }), upright([[Math.max(3, e.x * len - w / 2 - 5), z0], [e.x * len + w / 2 + 5, z0], [e.x * len + w / 2 + 5 + tall * 0.6, z1], [Math.max(3, e.x * len - w / 2 - 5), z1]], h - 0.6, h + 0.8));
         up = 0.88;
@@ -859,14 +923,18 @@ function screw(r: number): THREE.BufferGeometry[] {
   return [new THREE.CylinderGeometry(r * 0.82, r, 0.5, 20), new THREE.TorusGeometry(r * 0.42, r * 0.16, 6, 6).rotateX(Math.PI / 2).translate(0, 0.25, 0)];
 }
 
+/** The air holes in the bracket: rounded bars, PNY's field of triangles, or ASRock's slanted slots. */
+export type BracketVents = 'bars' | 'triangles' | 'slanted';
+export const ventsFor = (look: GpuLookId | null): BracketVents => (look?.startsWith('pny') ? 'triangles' : look?.startsWith('asrock') ? 'slanted' : 'bars');
+
 /**
  * The slot bracket at the rear, in the card's frame but starting at x = 0: a steel plate with vent slots, the display
  * outputs beside the board and the forked foot. `z0` to `z1` is the width of the case slots it covers.
  */
-export function gpuBracket(o: { z0: number; z1: number; y0: number; y1: number; black: boolean }, reg: GpuRegistry): THREE.Group {
+export function gpuBracket(o: { z0: number; z1: number; y0: number; y1: number; black: boolean; vents?: BracketVents }, reg: GpuRegistry): THREE.Group {
   const g = new THREE.Group();
   const pile = new Pile();
-  const steel = reg.mat({ color: o.black ? '#34363b' : '#b4b8bf', metalness: 0.85, roughness: 0.34 });
+  const steel = reg.mat({ color: o.black ? '#2b2c30' : '#aeacaa', metalness: 0.85, roughness: 0.34 });
   const dark = reg.mat({ color: '#08090b', roughness: 0.7 });
   const port = reg.mat({ color: '#8f949c', metalness: 0.9, roughness: 0.35 });
   const { z0, z1, y0, y1 } = o;
@@ -882,10 +950,37 @@ export function gpuBracket(o: { z0: number; z1: number; y0: number; y1: number; 
   const zp = z0 + 9;
   const slots: Pt[][] = outs.map((p) => quad(p.y - p.w / 2 - 0.6, p.y + p.w / 2 + 0.6, zp - 3.4, zp + 3.4));
   const v0 = zp + 8;
-  if (z1 - v0 > 8) for (let y = y0 + 9; y + 4 < y1 - 6; y += 7.2) slots.push([[y, v0], [y + 4, v0], [y + 4, z1 - 4], [y, z1 - 4]]);
+  const fixings: Pt[] = [];
+  if (z1 - v0 > 8) {
+    const v1 = z1 - 4;
+    if (o.vents === 'triangles') {
+      // Rows of small triangles, pointing up and down in turn.
+      const size = 4.4;
+      for (let v = v0, j = 0; v + size < v1 + 0.6; v += size + 1.3, j++)
+        for (let y = y0 + 9, i = 0; y + size < y1 - 6; y += size * 0.5 + 1.4, i++) {
+          const up = (i + j) % 2 === 0;
+          slots.push(up ? [[y, v], [y + size, v], [y + size / 2, v + size]] : [[y + size / 2, v], [y + size, v + size], [y, v + size]]);
+        }
+    } else if (o.vents === 'slanted') {
+      const lean = Math.min(9, (v1 - v0) * 0.5);
+      for (let y = y0 + 9; y + 5 + lean < y1 - 5; y += 9) slots.push([[y, v0], [y + 5, v0], [y + 5 + lean, v1], [y + lean, v1]]);
+    } else {
+      // Rounded bars, with a screw into the shroud where one is missed out.
+      const pitch = 9.2;
+      const count = Math.floor((y1 - y0 - 17) / pitch);
+      const c = 1;
+      for (let i = 0; i < count; i++) {
+        const a = y0 + 9 + i * pitch;
+        const b = a + 6.4;
+        if (i === 1 || i === count - 2) fixings.push([a + 3.2, (v0 + v1) / 2]);
+        else slots.push([[a + c, v0], [b - c, v0], [b, v0 + c], [b, v1 - c], [b - c, v1], [a + c, v1], [a, v1 - c], [a, v0 + c]]);
+      }
+    }
+  }
   const foot: Pt[] = [];
   for (let z = z1; z - 14 > z0 - 2; z -= 20.32) foot.push([y0 + 3, z], [y0 - 5, z - 2], [y0 - 5, z - 7], [y0 + 1, z - 8.5], [y0 - 5, z - 10], [y0 - 5, z - 15], [y0 + 3, z - 17]);
   pile.add(steel, flat([[y1, z0], [y1, z1], ...foot.filter(([, z]) => z >= z0), [y0 + 3, z0]], 0, T, slots));
+  for (const [y, z] of fixings) pile.add(dark, ...screw(2.4).map((q) => q.rotateZ(Math.PI / 2).translate(-0.1, y, z)));
   // The lip that takes the case screw.
   pile.add(steel, cube(-0.2, 3, y1 - 1.6, y1, z0, z1));
   for (const [i, p] of outs.entries()) {

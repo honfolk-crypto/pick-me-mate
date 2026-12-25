@@ -8,8 +8,10 @@ import { describe, expect, it } from 'vitest';
 import type { GpuSpecs, Part } from '@pcbuilder/shared';
 import { BACKS, EDGES, type BackPen } from './gpuBacks';
 import { badgeFor } from './gpuBadges';
+import { fanFor } from './gpuFans';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
-import { styledGpu, type GpuRegistry } from './gpuStyles';
+import { gpuBracket, styledGpu, ventsFor, type GpuRegistry } from './gpuStyles';
+import { coverAt, GPU_TOPS } from './gpuTops';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
 const gpus = parts.filter((p) => p.category === 'gpu') as Part<GpuSpecs>[];
@@ -111,6 +113,40 @@ describe('graphics card looks', () => {
         // Nitro+ has its fox on the middle fan only.
         const none = plain.has(look) || (look.startsWith('sapphire-nitro') && i !== 1);
         expect(!!b && !b.plain, `${g.brand} ${g.name} fan ${i + 1}`).toBe(!none);
+      }
+    }
+  });
+
+  it('spins the middle fan the other way only on the cards whose real middle fan is mirrored', () => {
+    for (const g of gpus) {
+      const look = gpuLookFor(g)!;
+      const r = build(g);
+      const fan = fanFor(look, r.n, '');
+      const dirs = r.spinners.slice(0, r.n).map((s) => s.userData.dir as number);
+      const mirrored = dirs.map((d) => d !== dirs[0]);
+      expect(mirrored, `${g.brand} ${g.name}`).toEqual(dirs.map((_, i) => !!fan.counter && r.n === 3 && i === 1));
+    }
+  });
+
+  it('keeps every top edge between the backplate and the front, from bracket to far end', () => {
+    for (const [look, t] of Object.entries(GPU_TOPS)) {
+      const xs = t!.low.map(([x]) => x);
+      expect([...xs].sort((a, b) => a - b), look).toEqual(xs);
+      for (let x = 0; x <= 1; x += 0.05) {
+        expect(coverAt(t!, x), look).toBeGreaterThan(0);
+        expect(coverAt(t!, x), look).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
+  it('keeps the air holes of every slot bracket inside the plate', () => {
+    const reg: GpuRegistry = { geo: (x) => x, mat: (p) => new THREE.MeshStandardMaterial(p), tex: (t) => t, light: () => new THREE.MeshStandardMaterial() };
+    for (const look of ['asus-tuf', 'pny', 'asrock-challenger'] as const) {
+      for (const z1 of [18, 37, 57]) {
+        const g = gpuBracket({ z0: -2, z1, y0: 8, y1: 115, black: false, vents: ventsFor(look) }, reg);
+        const box = new THREE.Box3().setFromObject(g);
+        expect(box.min.z, look).toBeGreaterThanOrEqual(-2.5);
+        expect(box.max.z, look).toBeLessThanOrEqual(z1 + 0.5);
       }
     }
   });

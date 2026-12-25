@@ -8,8 +8,9 @@ page. A maker's height takes in the slot contacts (checked against ASUS's straig
 the shroud itself starts about 10 mm above the bottom.
 
 - Models: `apps/web/src/lib/gpuStyles.ts` (the card and its bracket), `gpuShrouds.ts` (each line's front: outline, panels,
-  facets, lines, light bars), `gpuShapes.ts` (shape helpers), `gpuBadges.ts` (logos on the fan hubs), `gpuBacks.ts`
-  (each line's backplate, and the names and marks on its top edge). Which line each card belongs to, its fans, plugs and
+  facets, lines, light bars), `gpuShapes.ts` (shape helpers), `gpuBadges.ts` (logos on the fan hubs), `gpuFans.ts`
+  (each line's blades), `gpuBacks.ts` (each line's backplate, and the names and marks on its top edge), `gpuTops.ts` (how
+  far each line's shroud wraps down its top edge). Which line each card belongs to, its fans, plugs and
   edge lights: `gpuLookList.ts` (matched on brand and name, so a new card in a known line gets its look).
 - Test: `apps/web/src/lib/gpuStyles.test.ts` (every catalogue card has a look and its own backplate, stays inside its size, leaves its fans open
   to the front, stays under 60,000 triangles, has lights only when the catalogue says it does, and gets the right power
@@ -54,6 +55,15 @@ that describe the card in words:
 | `asrock-challenger`, `asrock-taichi` | ASRock | none found in words | | From maker pictures |
 | `intel-le` | Intel Arc Limited Edition | [KitGuru B580 LE](https://kitguru.net/components/graphic-cards/dominic-moass/intel-arc-b580-limited-edition-review/2) | All matte black, white-lit Arc logo, cut-out, one 8-pin | |
 
+## Fans and fronts
+
+`gpuFans.ts` holds each line's fan: number of blades, how far they sweep, how wide they are at the hub and tip, whether a
+ring joins the tips, the hub's size and whether the middle fan is a mirror image spinning the other way (ASUS Prime and
+TUF, Gigabyte, AORUS and others). These were counted and measured on straight-on photos. The fronts of the TUF, Prime,
+Dual, Astral, PNY, MSI Ventus, Gigabyte, AORUS, Sapphire Pulse and Pure, XFX, Challenger and Steel Legend were redrawn over
+photos of the real card (`photo()` in `gpuShrouds.ts` turns photo positions into millimetres). The photos came from the
+makers' own pages (ASUS, PNY, XFX, Gigabyte), LanOC, OC3D and ThinkComputers. As with the backs, we only looked at them.
+
 ## Power plugs
 
 Cards checked in a review use what the review says. The rest follow the usual rule: GeForce cards of 240 W or more a
@@ -78,11 +88,13 @@ is drawn from its own photo (`from`). The photos are the "The Card" pages of Tec
 product pages (PNY, Sapphire Pure, ASUS Dual, XFX, Gigabyte, MSI Shadow). We only looked at them: none is stored here, and
 nothing is copied from another site's 3D models.
 
-Best guesses, because no straight-on photo of the back was found:
+The plates of the ASUS Dual RTX 5050, ASUS Prime RTX 5070 and PNY's two fan cards are drawn from their own photos, and
+ZOTAC's pictures confirm that the Twin Edge has the AMP's plate in dark grey. One is still a guess: PNY's single fan card
+uses the two fan card's plate, because no photo of its back was found.
 
-- ZOTAC Twin Edge uses the AMP's plate in greys.
-- ASUS Dual RTX 5050 uses the RTX 5060's plate.
-- PNY's one and two fan cards use the three fan card's plate.
+The top edges were drawn from photos taken at an angle, so the names and the open part over the fins are placed to within
+a few millimetres. A look missing from `gpuTops.ts` has a plain closed edge with a gap for the plugs. The bracket's air
+holes come in three kinds (`ventsFor`): rounded bars, PNY's triangles and ASRock's slanted slots.
 
 ## Known limits
 
