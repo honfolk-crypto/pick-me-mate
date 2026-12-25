@@ -56,18 +56,18 @@ export const SETA_A2_TRAY: TrayDetails = {
   taps: [[114.3, 30.2], [204.7, 30.2], [281.5, 18.3], [39.7, 78.1], [39.4, 280.7], [194.1, 280.7], [216.9, 280.7], [48.4, 288.4], [122.1, 288.4], [194.1, 296.5], [49.1, 332.5], [122.1, 332.5], [122.1, 350.2], [122.4, 388.1], [289.9, 393.2]],
 };
 
-/** The nose's outline seen from above, from the glass side round to the far side: `deep` mm ahead of the seam. */
-const plan = (deep: number, side = 0.4): Pt[] => {
+/** A nose's outline seen from above, from the glass side round to the far side: `deep` mm ahead of the seam, its corners `bend` mm wide. */
+export const nose = (seam: number, wide: number, bend: number, deep: number, side = 0.4): Pt[] => {
   const n = 6;
-  const bend = 37;
   const near = Array.from({ length: n + 1 }, (_, i): Pt => {
     const t = (i * Math.PI) / 2 / n;
-    return [SEAM + 0.4 + deep * Math.sin(t), W - side - bend * (1 - Math.cos(t))];
+    return [seam + 0.4 + deep * Math.sin(t), wide - side - bend * (1 - Math.cos(t))];
   });
-  return [...near, ...near.map(([x, z]): Pt => [x, W - z]).reverse()];
+  return [...near, ...near.map(([x, z]): Pt => [x, wide - z]).reverse()];
 };
+const plan = (deep: number) => nose(SEAM, W, 37, deep);
 /** A line across the front, by where it is at a few distances from the glass side. */
-const across = (pts: Pt[]) => (u: number) => {
+export const across = (pts: Pt[]) => (u: number) => {
   const i = Math.max(1, pts.findIndex(([a]) => a >= u) === -1 ? pts.length - 1 : pts.findIndex(([a]) => a >= u));
   const [[a, b], [c, d]] = [pts[i - 1]!, pts[i]!];
   return b + ((u - a) / (c - a)) * (d - b);
@@ -77,14 +77,14 @@ const TOP = across([[0, 0.8], [30, 0.3], [44, 3], [212, 52], [W, 58.7]]);
 const FOOT = across([[0, 441], [25, 445], [212, 494], [W, 499]]);
 const HOLES = across([[0, 40], [37, 41.5], [212, 90], [W, 100]]);
 const REST = across([[0, 405], [37, 416], [212, 458], [W, 466]]);
-type Edge = (u: number) => number;
+export type Edge = (u: number) => number;
 /** A band round the nose between two such lines. */
-function wrap(k: CaseKit, pts: Pt[], a: Edge, b: Edge, draw: (f: THREE.Matrix4, pts: Pt[]) => void) {
+export function wrap(k: CaseKit, pts: Pt[], a: Edge, b: Edge, draw: (f: THREE.Matrix4, pts: Pt[]) => void) {
   pts.slice(1).forEach((q, i) => {
     const p = pts[i]!;
-    const [u0, u1] = [W - p[1], W - q[1]];
+    const [u0, u1] = [k.W - p[1], k.W - q[1]];
     const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    draw(k.corner([p[0], W - p[1]], [q[0], W - q[1]]), [[0, a(u0)], [len, a(u1)], [len, b(u1)], [0, b(u0)]]);
+    draw(k.corner([p[0], u0], [q[0], u1]), [[0, a(u0)], [len, a(u1)], [len, b(u1)], [0, b(u0)]]);
   });
 }
 /** One cage with two sleds for drives, open to the glass: its top, and how high it is. */
@@ -138,14 +138,14 @@ export const SETA_A2: CaseStyle = {
     wrap(k, skin, REST, FOOT, sheet);
     wrap(k, skin, HOLES, REST, (f, pts) => k.mesh(f, pts, -0.7, FINE, [], 0, alu));
     // The plastic nose behind it shows above its high corner and below its low one; the lights run along both edges.
-    const nose = plan(37);
+    const inner = plan(37);
     const shell = (f: THREE.Matrix4, pts: Pt[]) => k.plate(f, pts, -1.6, 0, m.shell);
-    wrap(k, nose, () => 1, (u) => TOP(u) + 10, shell);
-    wrap(k, nose, (u) => FOOT(u) - 10, () => 473, shell);
+    wrap(k, inner, () => 1, (u) => TOP(u) + 10, shell);
+    wrap(k, inner, (u) => FOOT(u) - 10, () => 473, shell);
     const lit = o.light();
     wrap(k, plan(39), (u) => TOP(u) + 1.4, (u) => TOP(u) + 4.4, (f, pts) => k.plate(f, pts, -0.8, 0, lit));
     wrap(k, plan(39), (u) => FOOT(u) - 4.4, (u) => FOOT(u) - 1.4, (f, pts) => k.plate(f, pts, -0.8, 0, lit));
-    k.plate('top', nose, -2.4, -1, m.shell);
+    k.plate('top', inner, -2.4, -1, m.shell);
     k.loft('bottom', plan(37), plan(33), 473 - FLOOR, 486 - FLOOR, m.shell);
     k.loft('bottom', plan(33), plan(20), 486 - FLOOR, 495 - FLOOR, m.shell);
     k.loft('bottom', plan(20), plan(6), 495 - FLOOR, 500 - FLOOR, m.shell);
