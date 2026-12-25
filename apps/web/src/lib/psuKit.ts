@@ -555,9 +555,11 @@ export class PsuKit extends CaseKit {
 
   /**
    * The AC socket: its moulded surround `r` (on a flange with a screw at either end, along or across, when it is screwed
-   * in), a sunk opening and three blades. The opening is where the end's sheet must be left open: `acOpening`.
+   * in), a sunk opening and three blades. The opening is where the end's sheet must be left open: `acOpening`. `proud` is
+   * how thick a block it stands on.
    */
-  acSocket(f: THREE.Matrix4, r: Rect, ears?: 'h' | 'v') {
+  acSocket(face: THREE.Matrix4, r: Rect, ears?: 'h' | 'v', proud = 0) {
+    const f = face.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, proud));
     const [a, b, c, e] = r;
     const o = acOpening(r);
     const upright = e - b > c - a;
@@ -571,11 +573,13 @@ export class PsuKit extends CaseKit {
         return [s * (x + q * Math.cos(t)), s * q * Math.sin(t)];
       });
       const shape: Pt[] = [[-hu + 2, -hv], [hu - 2, -hv], ...end(1), [hu - 2, hv], [-hu + 2, hv], ...end(-1)];
-      this.plate(f, shape.map(([s, t]): Pt => (ears === 'h' ? [u + s, v + t] : [u - t, v + s])), 0, 0.7, this.p.moulded, [{ pts: o }]);
-      for (const s of [-1, 1]) this.screwHead(f, ears === 'h' ? u + s * x : u, ears === 'v' ? v + s * x : v, 2.1);
+      this.plate(f, shape.map(([s, t]): Pt => (ears === 'h' ? [u + s, v + t] : [u - t, v + s])), -proud * 1.4, 0.7 - proud * 0.4, this.p.moulded, [{ pts: o }]);
+      const flange = face.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, proud * 0.6));
+      for (const s of [-1, 1]) this.screwHead(flange, ears === 'h' ? u + s * x : u, ears === 'v' ? v + s * x : v, 2.1);
     }
     const i = ears ? 1.2 : 0;
     this.bezel(f, cutRect([a + i, b + i, c - i, e - i], 0.9), 0.8, 1.4, this.p.moulded, o);
+    if (proud) this.plate(f, cutRect([a + i, b + i, c - i, e - i], 0.9), -proud, 0.85, this.p.moulded, [{ pts: o }]);
     this.box(f, [a + 2, b + 2, c - 2, e - 2], -11, -10, this.p.well);
     // Its own walls, so the coils beside it don't show through the opening.
     this.sunk(f, [a + 2, b + 2, c - 2, e - 2], -10, 0, this.p.black, [{ pts: o }], 1.5);

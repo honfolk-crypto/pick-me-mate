@@ -38,7 +38,7 @@ interface PsuSpec {
   /** Clear long sides and cable end; what is seen through them is drawn by those sides' `more`. */
   clear?: 1;
   fan: { ac: AcEdge; holes: (size: Pt) => Draw; at: [u: number, v: number, r: number, blades: number, colour?: string, hub?: number, grooved?: boolean]; ink?: Draw; more?: (k: PsuKit, f: Frame) => void };
-  ac: { fan: FanEdge; holes: (size: Pt) => Draw; socket: Rect; ears?: 'h' | 'v'; sw: Rect; swColour?: string; /** The switch's O is at its top or left end. */ oFirst?: true; ink?: Draw; more?: (k: PsuKit, f: Frame) => void };
+  ac: { fan: FanEdge; holes: (size: Pt) => Draw; socket: Rect; ears?: 'h' | 'v'; /** How far its block stands out, mm. */ proud?: number; sw: Rect; swColour?: string; /** The switch's O is at its top or left end. */ oFirst?: true; ink?: Draw; more?: (k: PsuKit, f: Frame) => void };
   cables: { fan: FanEdge; rows?: Row[]; hole?: Pt; screws?: Pt[]; ink?: Draw; more?: (k: PsuKit, f: Frame) => void };
   near?: Side;
   far?: Side;
@@ -1532,45 +1532,151 @@ const v850: PsuSpec = {
   top: spec([8, 16, 92, 108], 'V850 SFX GOLD', 850, '#1b1d20', '#b9bbbf', '#e0c23a'),
 };
 
+/** be quiet!'s own lettering, traced from the logo on its site: "be" and "quiet!", in a box of 1112 x 258. */
+const BQ_BE =
+  'M82 92H121V146H165C212 146 232 176 232 220S212 295 165 295H82ZM121 178V263H152C180 263 190 248 190 220S180 178 150 178Z' +
+  'M381 146H320C268 146 247 176 247 220S268 295 320 295H381V264H325C300 264 291 256 291 237H381V205H291C291 186 300 177 325 177H381Z';
+const BQ_QUIET =
+  'M594 146H520C466 146 445 176 445 220S466 295 520 295H555V350H594ZM555 178V263H525C496 263 485 248 485 220S496 178 525 178Z' +
+  'M628 146H667V230C667 254 676 263 700 263H726V146H765V295H690C646 295 628 272 628 230ZM801 92H842V128H801ZM801 146H842V295H801Z' +
+  'M1001 146H940C888 146 867 176 867 220S888 295 940 295H1001V264H945C920 264 911 256 911 237H1001V205H911C911 186 920 177 945 177H1001Z' +
+  'M1040 92H1080V146H1122V175H1080V235C1080 257 1088 266 1108 266H1122V295H1095C1056 295 1040 276 1040 235V175H1012V146H1040Z' +
+  'M1151 92H1194V242H1151ZM1151 259H1194V295H1151Z';
+/** The name `w` mm wide with the top left of its "b" at (x, y); `be` in another colour where it is printed in two. */
+const bqName = (x: number, y: number, w: number, ink: string, be = ink): Draw => (g) =>
+  at(g, x, y, () => {
+    g.scale(w / 1112, w / 1112);
+    g.translate(-82, -92);
+    g.fillStyle = be;
+    g.fill(new Path2D(BQ_BE), 'evenodd');
+    g.fillStyle = ink;
+    g.fill(new Path2D(BQ_QUIET), 'evenodd');
+  });
+
+const EARS: Pt[] = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+/** The fan's round opening with a drop-shaped dimple about each of the grille's four screws. */
+const bqOpening = (): Draw => (g) => {
+  circle(80, 75, 66)(g);
+  for (const [x, y] of EARS) {
+    circle(80 + x * 53.5, 75 + y * 53.5, 7.2)(g);
+    // The dimple widens into the opening.
+    area(g, '#000', [[80 + x * 48, 75 + y * 58.8], [80 + x * 58.8, 75 + y * 48], [80 + x * 53, 75 + y * 37], [80 + x * 37, 75 + y * 53]]);
+  }
+};
 const bqGrille = (ring: string) => (k: PsuKit, f: Frame) => {
   const m = k.paint('#17181a', { roughness: 0.35, metalness: 0.4 });
   for (let i = -8; i <= 8; i++) { const x = Math.sqrt(66 ** 2 - (i * 7.2) ** 2); k.wire(f, [80 - x, 75 + i * 7.2], [80 + x, 75 + i * 7.2], 2, -0.9, m); }
   const band = new THREE.RingGeometry(60, 63, 96);
   band.translate(80, -75, -2.8);
   k.put(f, band, k.paint(ring, { roughness: 0.4 }));
-  k.ring(f, 80, 75, 66.5, 0.9, -0.2, m);
-  for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as Pt[]) {
-    // Each corner of the grille ends in a flat ear, held by the fan's screw in a dimple of the casing.
+  k.ring(f, 80, 75, 64.8, 0.9, -1.4, m);
+  for (const [x, y] of EARS) {
+    // Each corner of the grille ends in a flat ear, held by the fan's screw at the bottom of its dimple.
     const [u, v] = [80 + x * 53, 75 + y * 53];
-    k.ring(f, u + x * 0.8, v + y * 0.8, 7.4, 0.3, 0, k.p.black);
-    k.disc(f, u, v, 5, 0, 0.6, m);
-    k.wire(f, [u - x * 1.5, v + y * 3], [u - x * 12.5, v - y * 3.5], 2.2, 0.2, m);
-    k.wire(f, [u + x * 3, v - y * 1.5], [u - x * 2.5, v - y * 13], 2.2, 0.2, m);
-    k.screwHead(f.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.6)), u, v, 3);
+    k.disc(f, u + x * 0.5, v + y * 0.5, 7.6, -2.2, -1.9, k.p.steel);
+    k.disc(f, u, v, 5, -1.9, -1.2, m);
+    k.wire(f, [u - x * 1.5, v + y * 3], [u - x * 12.5, v - y * 3.5], 2.2, -1.1, m);
+    k.wire(f, [u + x * 3, v - y * 1.5], [u - x * 2.5, v - y * 13], 2.2, -1.1, m);
+    k.screwHead(f.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -1.2)), u, v, 3);
     k.screwHead(f, x < 0 ? 5 : 154, y < 0 ? 18 : 132, 2);
   }
 };
-const bqAc = {
-  fan: 'fan-up' as const, socket: [110, 31, 140, 55] as Rect, sw: [93, 33, 107, 54] as Rect,
-  holes: (s: Pt) => hexes(6.2, 1.4)(s, inRects([8, 8, 141, 22], [8, 22, 81, 82])),
-  ink: (g: Ctx) => { block(g, '#2b2c2f', [110, 25, 140, 29]); at(g, 125, 27, () => { words(g, 'be quiet!', [-1, -1, 13, 1], WHITE, '700'); words(g, '100-240Vac', [-14, -0.8, -3, 0.8], WHITE, '500'); }, Math.PI); },
+/**
+ * be quiet!'s specification label, 123.5 x 65 mm, as read on a Pure Power 12 1000W. The amps are the ones its site gives
+ * for each wattage; the warnings and small print are grey lines.
+ */
+const bqLabel = ([x0, y0]: Pt, name: string, w: number, model: string, amps: string[], ac: string): Draw => (g) =>
+  at(g, x0, y0, () => {
+    const cell = (s: string, x: number, y: number, h = 1.6) => label(g, s, x, y, h, WHITE, '600');
+    block(g, '#101113', [0, 0, 123.5, 65], 1.6);
+    outline(g, '#4a4c50', 0.25, [0, 0, 123.5, 65], 1.6);
+    bqName(2.6, 3, 17.6, '#ee7f1a', WHITE)(g);
+    words(g, 'PURE', [26, 3.6, 37.6, 7.2], WHITE, '800');
+    words(g, name, [39, 3.6, 40.5 + name.length * 2.3, 7.2], WHITE, '400');
+    words(g, `Model: ${model}`, [84, 4.4, 115, 7.6], WHITE, '500');
+    words(g, 'Switching Power Supply | ATX 3.1', [84, 9.2, 111, 11], WHITE, '400');
+    // The ratings.
+    const [l, m, r, t] = [2.6, 19.2, 71.6, 13];
+    const col = (r - m) / 5;
+    const rows = [0, 4.7, 9.4, 14.1, 18.4, 22.6].map((v) => t + v);
+    outline(g, WHITE, 0.4, [l, t, 120, rows[5]!]);
+    for (const v of rows.slice(1, 4)) line(g, WHITE, 0.3, [[l, v], [r, v]]);
+    line(g, WHITE, 0.3, [[m, rows[4]!], [r, rows[4]!]], [[m, t], [m, rows[5]!]], [[r, t], [r, rows[5]!]]);
+    for (const i of [1, 2, 3, 4]) line(g, WHITE, 0.3, [[m + i * col, rows[1]!], [m + i * col, i === 1 ? rows[3]! : rows[4]!]]);
+    const mid = (l + m) / 2;
+    cell('AC Input', mid, t + 2.4);
+    cell('DC Output', mid, t + 7);
+    cell('Max. Current', mid, t + 11.8);
+    cell('Max. Combined', mid, t + 17, 1.45);
+    cell('Power', mid, t + 19.8);
+    cell(ac, (m + r) / 2, t + 2.4);
+    ['3.3V', '5V', '12V', '-12V', '5VSB'].forEach((s, i) => { cell(s, m + (i + 0.5) * col, t + 7); cell(amps[i]!, m + (i + 0.5) * col, t + 11.8); });
+    cell('120W', m + col, t + 16.2);
+    [`${w}W`, '3.6W', '15W'].forEach((s, i) => cell(s, m + (i + 2.5) * col, t + 16.2));
+    cell(`${w}W`, (m + r) / 2, t + 20.5, 2.1);
+    // The approval marks.
+    block(g, '#d9dcdf', [74, 15.4, 89.5, 23.2], 0.4);
+    block(g, '#3b78c2', [74.6, 20.6, 81, 22.8], 0.6);
+    outline(g, '#3b78c2', 0.7, [92.4, 15.4, 100, 23], 3.8);
+    area(g, '#3b78c2', [[96.2, 16.8], [98.2, 20.2], [94.2, 20.2]]);
+    eighty([103.4, 15, 109.4, 23.6])(g);
+    words(g, 'UK', [74.4, 27, 79.6, 29.4], WHITE, '800');
+    words(g, 'CA', [74.4, 30, 79.6, 32.4], WHITE, '800');
+    words(g, 'EAC', [83, 27.4, 88.4, 32.4], WHITE, '700', COND);
+    words(g, 'FC', [92, 27, 97.4, 31.6], WHITE, '800');
+    words(g, 'CE', [101.4, 27.4, 109, 32.4], WHITE, '500');
+    line(g, WHITE, 0.4, [[112, 26.6], [117, 31.6]], [[117, 26.6], [112, 31.6]], [[112.4, 27.4], [113, 31.4], [116, 31.4], [116.6, 27.4]]);
+    // Warnings in three languages, the serial number and the small print.
+    const text = (x: number, y: number, long: number, n: number, step: number, h: number) => {
+      for (let i = 0; i < n; i++) {
+        let u = x;
+        const end = x + long * (i === n - 1 ? 0.7 : 1);
+        for (let j = 0; u < end; j++) { const q = Math.min(1.2 + ((j * 7 + i * 5) % 6) * 0.75, end - u); block(g, '#85888d', [u, y + i * step, u + q, y + i * step + h], 0.2); u += q + 0.7; }
+      }
+    };
+    text(2.6, 37.4, 68, 1, 2.6, 1.1);
+    text(2.6, 40.2, 55, 3, 2.7, 1.1);
+    text(2.6, 48.6, 55, 3, 2.6, 1.1);
+    text(60.4, 38.8, 59, 4, 2.8, 1.1);
+    text(60.4, 52.4, 46, 2, 2, 0.8);
+    text(60.4, 57, 42, 4, 1.8, 0.8);
+    block(g, '#e9eaeb', [1.4, 56, 58, 64.2], 0.4);
+    for (let u = 8, i = 0; u < 52; u += 0.8 + ((i * 7) % 3) * 0.22, i++) block(g, '#17181a', [u, 57.2, u + 0.22 + ((i * 5) % 3) * 0.13, 61.6]);
+    for (const u of [105.4, 111.8]) outline(g, WHITE, 0.3, [u, 56, u + 5, 61], 2.5);
+  });
+/** The casing's halves meeting on a long side, with a square tab and a nick near each end. */
+const bqSeam = (y: number, tab: Pt, d: 1 | -1): Draw => (g) => {
+  const [a, b, q] = [tab[0], tab[1], 4.8 * d];
+  const run: Pt[] = [[0, y], [a, y], [a, y + q * 0.75], [a + 1.1, y + q], [b - 1.1, y + q], [b, y + q * 0.75], [b, y], [160, y]];
+  line(g, 'rgba(255,255,255,0.2)', 0.4, run.map(([u, v]): Pt => [u, v + 0.65]));
+  line(g, '#030304', 0.85, run);
+  for (const u of [7.5, a, b, 152.5]) block(g, '#030304', [u - 0.6, Math.min(y, y - 1.8 * d), u + 0.6, Math.max(y, y - 1.8 * d)]);
 };
-const bqPressed = (fan: FanEdge): Side => ({
-  fan,
-  ink: (g) => {
-    outline(g, '#3a3c40', 0.5, [12, 15, 149, 81], 1);
-    at(g, 80.7, 51.4, beQuiet(113, '#3c3e42'));
-    at(g, 80, 50.5, beQuiet(113, '#121314'));
-    line(g, '#383a3e', 0.5, [[0, 10], [71, 10], [73, 6], [87, 6], [89, 10], [160, 10]]);
-  },
-});
+/** The name pressed out of the sheet: only its edges catch the light. */
+const bqPressed = (x: number, y: number, frame: Rect): Draw => (g) => {
+  const [a, b, c, d] = frame;
+  outline(g, 'rgba(255,255,255,0.15)', 0.5, [a, b + 0.5, c, d + 0.5], 2);
+  outline(g, 'rgba(0,0,0,0.55)', 0.5, frame, 2);
+  bqName(x - 0.4, y - 0.4, 112.5, 'rgba(0,0,0,0.85)')(g);
+  bqName(x + 0.45, y + 0.45, 112.5, 'rgba(255,255,255,0.22)')(g);
+  g.globalCompositeOperation = 'destination-out';
+  bqName(x, y, 112.5, '#000')(g);
+  g.globalCompositeOperation = 'source-over';
+};
+/** The mains end of the Pure Power 12 as measured with the fan up; it is drawn fan down, as its socket stands. */
+const PP12_HOLES = but(inRects([12, 7, 114, 11.5], [10, 10, 114, 15], [3.6, 14, 114, 62], [10, 62, 114, 80.5]), [94.3, 25, 150, 54], [105, 24, 150, 66.5]);
 const pp13 = (w: number): PsuSpec => ({
   steel: '#191a1d',
   fan: {
-    ac: 'left', at: [80, 75, 64, 7, undefined, 20, true], holes: () => circle(80, 75, 66),
-    more: (k, f) => { bqGrille('#d9dbde')(k, f); k.print('hub', f, [160, 150], (g) => at(g, 80, 75, beQuiet(26, WHITE), -Math.PI / 2), -5.9); },
+    ac: 'left', at: [80, 75, 64, 7, undefined, 20, true], holes: bqOpening,
+    more: (k, f) => { bqGrille('#d9dbde')(k, f); k.print('hub', f, [160, 150], (g) => at(g, 80, 75, bqName(-13, -2.4, 26, WHITE), -Math.PI / 2), -5.9); },
   },
-  ac: bqAc,
+  ac: {
+    // Seen with the fan down, the way its socket and print stand.
+    fan: 'fan-down', socket: [10, 31, 40, 55], sw: [42.7, 32.4, 57, 53.4],
+    holes: (s) => hexes(5.05, 0.9)(s, inRects([9, 64.5, 142, 78.5], [70, 4.5, 142, 66])),
+    ink: (g) => { block(g, '#2b2c2f', [10.4, 56.2, 42, 60.6]); words(g, '100-240Vac', [12, 57.5, 25, 59.4], WHITE, '500'); bqName(28.4, 57.1, 11, WHITE)(g); },
+  },
   cables: { screws: [[13, 67], [138, 67], [77, 49]],
     fan: 'fan-down',
     rows: [
@@ -1581,19 +1687,29 @@ const pp13 = (w: number): PsuSpec => ({
     ],
     ink: (g) => { for (const [s, x, y] of [['MB', 19.5, 13], ['P8', 39.5, 13], ['P8', 57.5, 13], ['PCIe', 75.5, 13], ['PCIe', 93.5, 13], ['DRIVES', 109, 13], ['PCIe 5.1', 130, 13], ['MB', 39.5, 66]] as const) label(g, s, x, y, 2.6, WHITE, '500'); label(g, '600W', 128.5, 41.5, 1.8, WHITE); },
   },
-  far: bqPressed('fan-down'),
-  near: { fan: 'fan-up', ink: (g) => { spec([20, 6, 140, 68], '', w, '#0e0f10', '#b9bbbf', '#d9a441')(g); words(g, 'be quiet!', [24, 10, 40, 14], '#e87722', '800'); words(g, 'PURE POWER 13 M', [42, 10, 82, 14], WHITE, '600'); } },
+  far: { fan: 'fan-down', ink: (g) => { bqPressed(24.2, 38, [12, 15, 149, 81])(g); bqSeam(10, [72, 88.5], -1)(g); } },
+  near: { fan: 'fan-down', ink: (g) => { bqLabel([16.5, 16.5], 'POWER 13 M', w, `${w}W`, [w < 800 ? '20A' : '22A', w < 800 ? '20A' : '22A', w < 800 ? '62.5A' : w < 900 ? '70.9A' : '83.4A', '0.3A', '3A'], `100 - 240Vac   50 - 60Hz   ${w < 800 ? '10 - 5A' : '12 - 6A'}`)(g); bqSeam(10, [72, 88.5], -1)(g); } },
 });
 const pp12: PsuSpec = {
   steel: '#191a1d',
   fan: {
-    ac: 'right', at: [80, 75, 64, 7, undefined, 20, true], holes: () => circle(80, 75, 66),
-    more: (k, f) => { bqGrille('#141517')(k, f); k.print('hub', f, [160, 150], (g) => at(g, 80, 75, beQuiet(26, WHITE)), -5.9); },
+    ac: 'right', at: [80, 75, 64, 7, undefined, 20, true], holes: bqOpening,
+    more: (k, f) => { bqGrille('#141517')(k, f); k.print('hub', f, [160, 150], bqName(67, 72.6, 26, WHITE), -5.9); },
   },
-  ac: bqAc,
-  cables: { fan: 'fan-up', hole: [118, 40] },
-  far: bqPressed('fan-down'),
-  near: { fan: 'fan-up', ink: (g) => { spec([26, 6, 146, 68], '', 850, '#0e0f10', '#b9bbbf', '#d9a441')(g); words(g, 'be quiet!', [30, 10, 46, 14], '#e87722', '800'); words(g, 'PURE POWER 12', [48, 10, 84, 14], WHITE, '600'); } },
+  ac: {
+    fan: 'fan-down', socket: [11.8, 25.5, 34.2, 56.5], ears: 'v', proud: 4, sw: [38.4, 33, 52.6, 54],
+    holes: (s) => hexes(4.03, 0.95)(s, (x, y) => PP12_HOLES(150 - x, 86 - y)),
+    ink: (g) => at(g, 150, 86, () => {
+      block(g, '#33342f', [121, 13.4, 135, 17.2], 0.4);
+      words(g, '100-240Vac', [122, 14.4, 134, 16.2], WHITE, '600');
+      block(g, '#33342f', [121, 73.6, 135, 77.4], 0.4);
+      bqName(122, 74.3, 12, '#ee7f1a', WHITE)(g);
+      for (const r of [[104.4, 0, 105.4, 1.8], [123.4, 0, 124.4, 1.8], [0, 4.6, 1.4, 5.6], [0, 81.4, 1.4, 82.4], [148.4, 4.6, 150, 5.6], [148.4, 82, 150, 83]] as Rect[]) block(g, '#050506', r);
+    }, Math.PI),
+  },
+  cables: { fan: 'fan-up', hole: [22, 47] },
+  far: { fan: 'fan-up', ink: (g) => { bqPressed(24.3, 28, [12, 5, 149, 71])(g); bqSeam(76, [72, 89.5], 1)(g); }, more: cornerScrews([155.3, 40]) },
+  near: { fan: 'fan-down', ink: (g) => { bqLabel([16.5, 16.5], 'POWER 12', 850, 'L12-850W', ['22A', '22A', '70.9A', '0.3A', '3A'], '100 - 240Vac   50 - 60Hz   12 - 6A')(g); bqSeam(10, [71, 88], -1)(g); } },
 };
 
 const nzxtSide = (which: 'near' | 'far', w: number): Side => ({
@@ -2750,7 +2866,7 @@ export function measuredPsu(look: MeasuredPsuId, c: { len: number; h: number; w:
   // ----- AC end -----
   const ac = F.ac(s.ac.fan);
   k.holed('ac', ac, end, all(s.ac.holes(end), (g) => area(g, '#000', acOpening(s.ac.socket))));
-  k.acSocket(ac, s.ac.socket, s.ac.ears);
+  k.acSocket(ac, s.ac.socket, s.ac.ears, s.ac.proud);
   // The fan is out of the light behind the lowest rows of holes.
   const g0 = 1 + k.cut;
   const low: Rect = s.ac.fan === 'fan-up' ? [g0, 1, w - g0, 32] : [g0, h - 32, w - g0, h - 1];

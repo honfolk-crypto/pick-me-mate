@@ -87,19 +87,24 @@ Two shapes to know about:
 - The SHIFT Crystal's parts inside are the ones seen through its three clear sides, simplified. Its lights are drawn off.
 - The ROG Strix Aura's eye is lit in the colours of ASUS's pictures and doesn't follow the build's lighting. The side away
   from its fan wasn't seen.
-- **No picture of the AC end was found** for the CX650, MAG A1000GL PCIE5 II, MWE Gold 1050 V2 and Pure Power 12. They borrow a
-  sister model's (the first A1000GL, MWE Gold V3, Pure Power 13 M). The Smart BX1's was only seen at an angle.
+- **No picture of the AC end was found** for the MAG A1000GL PCIE5 II. It borrows the first A1000GL's. The Smart BX1's was only
+  seen at an angle. The Pure Power 12's is straightened from the large picture on
+  [be quiet!'s page](https://www.bequiet.com/en-fr/products/pure-power-12-850w), about 1 mm.
+- The MWE Gold 1050 V2's AC end and specification label come from Cooler Master's gallery, partly from the
+  [white ATX 3.0 version](https://www.coolermaster.com/en-global/products/mwe-gold-1050-v2-atx-3-0-white-version) of the
+  same casing.
 - One wattage was measured per design. The others in the line have the same sockets here, which isn't confirmed. The SF750
   has one 8-pin socket fewer than the SF850, as in its pictures.
 - Where only one long side was seen, the other has a specification label, or the same print on both sides where the
   label is known to be elsewhere. Specification labels have the usual headings
   and the unit's wattage; the current figures and small print are grey bars, except on the Leadex, whose label could be read.
-- The Pure Power 13 M's label side is taken from the Pure Power 12.
+- The Pure Power 13 M's label side is taken from the Pure Power 12's, read on a photo of the 1000W. The amps on both are the
+  ones be quiet!'s site gives for each wattage.
 - Units with fixed cables end in a collar with cut cables; the cable bundle isn't drawn. Its place is a guess on the MAG
-  BN III, Pure Power 12 and Smart BX1.
+  BN III and Smart BX1.
 - The MSI MPG and MEG slots follow the real angle, width and spacing, but not each slot's length.
-- The insides are one typical layout for every unit, after TechPowerUp's photos of an open Leadex III; the SHIFT Crystal has
-  its own. Which wells of a socket have cut corners is typical too, not each socket's real keying.
+- The insides are one of four typical layouts, after TechPowerUp's photos of an open Leadex III, not the unit's own; the SHIFT
+  Crystal has its own. Which wells of a socket have cut corners is typical too, not each socket's real keying.
 - The white Leadex is measured from the black 2019 one. Super Flower's page for the white PCIe 5.1 version is gone, so its dark
   print, black screws and unchanged sockets are assumed.
 - In a small case where the unit stands beside the board (NR200P), its AC end is drawn at the top. In a chamber behind the
