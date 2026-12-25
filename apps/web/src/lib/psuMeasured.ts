@@ -205,9 +205,17 @@ const MAG: Pt[][] = [
   [[38, -2.4], [42.8, -2.4], [54.2, 18.9], [48.8, 18.9], [46.2, 13.8], [36, 13.8], [38.4, 9.4], [43.8, 9.4]],
   [[51.6, 0], [68.4, 0], [70.4, 3.8], [55.6, 3.8], [54.8, 5.2], [60.8, 14.4], [70.8, 14.4], [71.4, 13.4], [70, 11.4], [62.6, 11.4], [60.2, 7.2], [73.2, 7.2], [77.2, 14.4], [75, 18.9], [57.8, 18.9], [49.2, 3.8]],
 ];
+/** The P of MPG, to stand between the M and the G of MAG. */
+const MPG: Pt[][] = [
+  MAG[0]!,
+  [[27.6, 18.9], [37.4, 0], [53.6, 0], [56, 3.6], [51.2, 12.6], [35.9, 12.6], [38, 8.6], [47.9, 8.6], [50.3, 4.2], [40.4, 4.2], [38, 8.6], [35.9, 12.6], [32.6, 18.9]],
+  MAG[3]!.map(([x, y]): Pt => [x + 6, y]),
+];
 /** `word` in those letters; MEG is written '^=G'. */
 const msiName = (word: string, [a, b, c, d]: Rect, ink: string, lean = (d - b) * 0.25): Draw => (g) => {
-  if (word === 'MAG') return area(g, ink, ...MAG.map((l) => l.map(([x, y]): Pt => [a + (x / 77.2) * (c - a), b + (y / 18.9) * (d - b)])));
+  const drawn = word === 'MAG' ? MAG : word === 'MPG' ? MPG : null;
+  const across = word === 'MAG' ? 77.2 : 83.2;
+  if (drawn) return area(g, ink, ...drawn.map((l) => l.map(([x, y]): Pt => [a + (x / across) * (c - a), b + (y / 18.9) * (d - b)])));
   const h = d - b;
   const t = h * 0.2;
   /** Letter widths: an I is only its stroke, a space half a letter. */
@@ -294,8 +302,12 @@ const corsairName = ([a, b, c, d]: Rect, ink = WHITE): Draw => (g) => {
   at(g, a + w * 0.125, y, corsair(w * 0.25, ink));
   // The name is a tenth as tall as the whole is wide: open, evenly spaced letters, drawn as strokes.
   const h = w * 0.092;
-  const [x0, y0] = [a + w * 0.29, y - h / 2 + w * 0.005];
-  const k = (w * 0.71) / 7.36;
+  corsairWord([a + w * 0.29, y - h / 2 + w * 0.005, c, y + h / 2 + w * 0.005], ink)(g);
+};
+/** Corsair's name alone, in its own open letters. */
+const corsairWord = ([x0, y0, x1, y1]: Rect, ink = WHITE): Draw => (g) => {
+  const h = y1 - y0;
+  const k = (x1 - x0) / 7.36;
   const r = h / 2;
   g.save();
   g.translate(x0, y0 + r);
@@ -457,8 +469,8 @@ const rme = (w: number): PsuSpec => ({
     ac: 'right', at: [66, 75, 58, 9],
     holes: (s) => Y_RME(s, (x, y) => inRound(70, 75, 66)(x, y) && x > 8 && x < 132 && y > 15 && y < 136 && !(x > 98 && Math.abs(y - 75) < 7)),
     ink: (g) => {
-      words(g, 'CORSAIR', [102, 73, 130, 77], WHITE, '500');
-      line(g, '#43464b', 0.5, [[8, 8], [12, 11], [128, 11], [132, 8]], [[8, 142], [12, 139], [128, 139], [132, 142]]);
+      corsairWord([101, 73.4, 130.5, 76.8])(g);
+      for (const y of [1, -1]) { const v = (q: number) => 75 - y * (75 - q); pressed([[[32, v(13.6)], [36, v(10.4)], [104, v(10.4)], [108, v(13.6)], [132, v(13.6)], [132, v(13.2)], [108.4, v(13.2)], [104.2, v(9.6)], [35.8, v(9.6)], [31.6, v(13.2)], [8, v(13.2)], [8, v(13.6)]]], false, 0.5)(g); }
     },
     more: cornerScrews([17, 22], [123, 22], [17, 128], [123, 128]),
   },
@@ -496,7 +508,7 @@ const rmx = (w: number): PsuSpec => ({
     ac: 'left', at: [80, 75, 67, 7, '#8f8c86', 21],
     holes: (s) => Y_SMALL(s, but(inCut([9, 6, 151, 144], 16), [8, 68, 35, 82])),
     ink: (g) => {
-      at(g, 22, 75, () => words(g, 'CORSAIR', [-11, -2, 11, 2], WHITE, '500'), Math.PI);
+      at(g, 22, 75, (c) => corsairWord([-11.5, -1.4, 11.5, 1.4])(c), Math.PI);
       at(g, 143, 138, (c) => { block(c, '#0d0d0e', [-5.5, -5.5, 5.5, 5.5], 5.5); outline(c, WHITE, 0.4, [-4.7, -4.7, 4.7, 4.7], 4.7); area(c, WHITE, [[0.6, -2.6], [-1.6, 0.5], [-0.1, 0.5], [-0.6, 2.6], [1.6, -0.5], [0.1, -0.5]]); });
     },
     more: cornerScrews([17, 12], [143, 12], [17, 138]),
@@ -536,10 +548,14 @@ const rmx = (w: number): PsuSpec => ({
 const sf = (w: number): PsuSpec => {
   const big = w > 800;
   const bits: Draw = (g) => {
-    for (let i = 0; i < 26; i++) {
-      const [x, y] = [12 + ((i * 37) % 76), 5 + ((i * 53) % 11)];
-      for (const yy of [y, 125 - y]) line(g, '#34363a', 0.4, [[x - 2.2, yy + (i % 2 ? 2 : -2)], [x + 2.2, yy + (i % 2 ? 2 : -2)], [x, yy + (i % 2 ? -2 : 2)], [x - 2.2, yy + (i % 2 ? 2 : -2)]]);
+    // Small triangles pressed in above and below the fan, some left out.
+    const marks: Pt[][] = [];
+    for (let i = 0; i < 17; i++) for (let j = 0; j < 3; j++) for (const low of [0, 1]) {
+      if ((i * 7 + j * 5 + low * 3 + ((i * j) % 4)) % 5 > 2) continue;
+      const [x, y, q] = [9 + i * 5, 6 + j * 4.4 + (i % 2) * 2.2 + low * 102, (i + j) % 2 ? 1 : -1];
+      marks.push([[x - q * 1.6, y - 2], [x + q * 1.9, y], [x - q * 1.6, y + 2]]);
     }
+    pressed(marks, false, 0.4)(g);
   };
   const poly = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i): Pt => [51 + 42.5 * Math.cos(((i + 0.5) * Math.PI) / 6), 62 + 42.5 * Math.sin(((i + 0.5) * Math.PI) / 6)]);
   return {
@@ -644,8 +660,13 @@ const agl = (w: number): PsuSpec => ({
   fan: {
     ac: 'left', at: [70.5, 75, 58, 7],
     holes: (s) => hexes(7, 1.3)(s, inCut([18, 24, 123, 126], 26)),
-    ink: (g) => line(g, '#3a3c40', 0.5, [...cutRect([10, 17, 128, 134], 14), [24, 17]]),
-    more: (k, f) => { cornerScrews([17, 22], [123, 22], [17, 128], [123, 128])(k, f); badge(70.5, 75, 18.5, '#131416')(k, f); k.print('fan-badge', f, [140, 150], (g) => { outline(g, '#85888d', 0.8, [53, 57.5, 88, 92.5], 17.5); words(g, 'msi', [57, 70.5, 84, 80], WHITE, 'italic 900'); }, 1); },
+    ink: (g) => {
+      pressed([cutRect([10, 16, 129, 134], 1.5), cutRect([18, 20.5, 124, 129.5], 15)], false, 0.8)(g);
+      // The factory seal over a corner.
+      outline(g, WHITE, 0.4, [5, 131.8, 13.4, 140.2], 4.2);
+      words(g, 'msi', [6.8, 134.6, 11.6, 136.4], WHITE, 'italic 900');
+    },
+    more: (k, f) => { cornerScrews([17, 22], [123, 22], [17, 128], [123, 128])(k, f); for (const [u, v] of [[4, 10], [135.5, 15], [135.5, 135]] as const) k.screwHead(f, u, v, 2.2); badge(70.5, 75, 18.5, '#131416')(k, f); k.print('fan-badge', f, [140, 150], (g) => { outline(g, '#85888d', 0.8, [53, 57.5, 88, 92.5], 17.5); words(g, 'msi', [57, 70.5, 84, 80], WHITE, 'italic 900'); }, 1); },
   },
   ac: { fan: 'fan-up', socket: [105, 35, 136, 58], ears: 'h', sw: [79, 36, 93, 57], oFirst: true, holes: (s) => hexes(4.9, 1.1)(s, but(inRects([10, 7, 141, 81]), [76, 32, 148, 61])) },
   cables: { screws: [[9, 36], [141, 36]],
@@ -677,7 +698,7 @@ const meg: PsuSpec = {
       msiName('^=G', [-16, -4.5, 16, 4.5], GOLD)(g);
       g.restore();
     },
-    more: (k, f) => { k.holed('strip', f, [150, 160], (g) => { area(g, '#000', flat([0, 0, 150, 124]), flat([0, 149, 150, 160]), flat([0, 124, 4, 149]), flat([146, 124, 150, 149])); triangles(9.4, 1.5)([150, 160], inRects([9, 127, 141, 147]))(g); }, 0.8, k.paint(GOLD, { metalness: 0.55, roughness: 0.42 })); cornerScrews([75, 3.6], [138, 27])(k, f); k.disc(f, 75, 154, 4, 0, 0.3, k.p.black); },
+    more: (k, f) => { k.holed('strip', f, [150, 160], (g) => { area(g, '#000', flat([0, 0, 150, 124]), flat([0, 149, 150, 160]), flat([0, 124, 4, 149]), flat([146, 124, 150, 149])); triangles(6.4, 1.2)([150, 160], inRects([8, 126, 142, 148]))(g); }, 0.8, k.paint(GOLD, { metalness: 0.55, roughness: 0.42 })); cornerScrews([75, 3.6], [138, 27])(k, f); k.disc(f, 75, 154, 4, 0, 0.3, k.p.black); },
   },
   ac: { fan: 'fan-up', socket: [110, 29, 143, 56], sw: [94, 30, 109, 52], holes: (s) => triangles(6.6, 1.1)(s, inRects([7, 4, 143, 25], [7, 25, 88, 83], [88, 58, 108, 83])) },
   cables: { screws: [[6, 9], [111, 9]],
@@ -1258,13 +1279,26 @@ const VERTEX_SLOTS: Pt[][] = [
   [[43.5, 33], [95, 14.5], [106, 13.5], [116, 19], [114.5, 21], [46.5, 44]],
   [[48, 47.5], [118, 22], [121, 23], [128, 31], [126, 33], [92, 43], [68, 51], [55, 62.5], [52.5, 60], [49, 51]],
 ];
+/** Three ribs pressed round the fan, swelling out round each corner screw. */
+const vertexFrame: Draw = (g) => {
+  for (const q of [0, 2, 3.6]) {
+    const corner = (sx: number, sy: number): Pt[] => {
+      const p = (u: number, v: number): Pt => [75.5 + sx * u, 75 + sy * v];
+      const lug = Array.from({ length: 7 }, (_, i): Pt => { const t = -0.65 + (i / 6) * 2.87; return p(60.5 + (7.4 - q) * Math.cos(t), 60 + (7.4 - q) * Math.sin(t)); });
+      const run = [p(68.5 - q, 0), p(68.5 - q, 38), p(63.5 - q * 0.6, 50), ...lug, p(50, 63.5 - q * 0.6), p(38, 68.5 - q), p(0, 68.5 - q)];
+      return sx * sy > 0 ? run : run.reverse();
+    };
+    pressed([[...corner(1, 1), ...corner(-1, 1), ...corner(-1, -1), ...corner(1, -1)]], q === 2, 0.7)(g);
+  }
+};
 const vertex = (w: number): PsuSpec => ({
   fan: {
     ac: 'left', at: [75, 75, 65, 7],
     holes: () => pinwheel(75, 75, (g) => area(g, '#000', ...VERTEX_SLOTS)),
-    ink: all((g) => { const p = cutRect([7, 6, 144, 144], 28); line(g, '#484b51', 0.7, [...p, p[0]!]); }, pinwheel(75, 75, (g) => line(g, '#484b51', 0.5, ...VERTEX_SLOTS.map((p) => [...p, p[0]!])))),
+    ink: all(vertexFrame, pinwheel(75, 75, (g) => line(g, 'rgba(255,255,255,0.2)', 0.6, ...VERTEX_SLOTS.map((p) => [...p, p[0]!])))),
     more: (k, f) => {
       cornerScrews([15, 15], [136, 15], [15, 135], [136, 135])(k, f);
+      for (const u of [4, 155.5]) for (const v of [14.5, 135.5]) k.screwHead(f, u, v, 2);
       badge(75, 75, 18.5, '#0b0c0d')(k, f);
       k.plate(f, [147, 59, 155, 91], 0, 0.6, k.p.black, [], 1.5);
       k.print('badge', f, [160, 150], all(seasonicBadge(75, 75, 18.5, false), uprightWord('VERTEX', 151, 63, 87, 3.8, WHITE, 1, 'italic 900')), 1);
@@ -1657,7 +1691,7 @@ const gls: PsuSpec = {
     rows: [six([38, 49], 't', [6, 8, 19], [6, 19.7, 30.7], [6, 31.4, 42.4], [6, 43, 54], [V12, 56, 76], [8, 80, 99], [8, 103, 122]), six([58, 69], 'b', [18, 8, 48], [10, 52, 76], [8, 80, 99], [8, 103, 122])],
     ink: (g) => {
       shield(53, 21.5, 13, WHITE)(g);
-      msiName('MSI ARSENAL GAMING', [63, 20, 105, 23], WHITE, 0)(g);
+      words(g, 'MSI ARSENAL GAMING', [63, 20, 105, 23], WHITE, '500');
       group('SATA / Peripheral', 8, 54, 53.5, -2)(g);
       group('12V-2x6', 56, 76, 53.5, -2)(g);
       group('CPU / PCIe', 80, 122, 53.5, -2)(g);
@@ -1826,7 +1860,7 @@ const shift = (w: number): PsuSpec => ({
       label(g, 'SATA/PATA', 93.5, 56.3, 2, WHITE);
       words(g, TYPE5, [22.5, 66.3, 136.5, 68.7], WHITE, '500');
       line(g, '#0c0d0e', 0.5, [[0, 72], [64, 72], [65, 72.7], [95, 72.7], [96, 72], [160, 72]]);
-      words(g, 'CORSAIR', [60, 77, 98.5, 81.8], WHITE, '500');
+      corsairWord([60, 77.2, 98.5, 81.8])(g);
     },
     more: cornerScrews([25.5, 49.5], [120, 49.5]),
   },
@@ -1875,7 +1909,7 @@ const shiftCrystal = (w: number): PsuSpec => {
     fan: {
       ac: 'top', at: [75, 100, 64, 7, '#e4e6ea', 21],
       holes: (s) => Y_RME(s, but(inCut([11, 31, 139, 171], 12), [8, 32, 17, 42], [133, 32, 142, 42], [8, 158, 17, 168], [133, 158, 142, 168])),
-      ink: (g) => words(g, 'CORSAIR', [62, 189, 91, 193], WHITE, '500'),
+      ink: (g) => corsairWord([61, 189.2, 92, 192.8])(g),
       more: cornerScrews([12, 37], [138, 37], [12, 163], [138, 163]),
     },
     ac: {

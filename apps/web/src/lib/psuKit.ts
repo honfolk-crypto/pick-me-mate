@@ -466,7 +466,7 @@ export class PsuKit extends CaseKit {
 
   /** The fan behind the grille: its square frame, hub and blades. */
   fan(f: THREE.Matrix4, u: number, v: number, r: number, n: number, color?: string, hub = r * 0.32) {
-    const m = color ? this.paint(color, { roughness: 0.75, envMapIntensity: 0.7 }) : this.paint('#111214', { roughness: 0.75, metalness: 0, envMapIntensity: 0.6 });
+    const m = color ? this.paint(color, { roughness: 0.75, envMapIntensity: 0.7 }) : this.paint('#15161a', { roughness: 0.58, metalness: 0, envMapIntensity: 0.75 });
     const s = Math.min(r + 2, u - 2, v - 2);
     this.plate(f, [u - s, v - s, u + s, v + s], -5, -4, this.p.duct, [{ c: [u, v], rad: Math.min(r, s - 0.6) }], 4);
     this.disc(f, u, v, hub, -24, -6, m);
