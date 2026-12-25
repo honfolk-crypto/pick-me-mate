@@ -21,12 +21,14 @@ export interface MoboCover {
   /** Areas that light up. */
   light?: Pt[][];
 }
-/** An expansion slot: its middle line, where it starts, its size and whether it has metal armour. */
+/** An expansion slot: its middle line, where it starts, how long it is (not how fast) and whether it has metal armour. */
 export interface MoboSlot {
   y: number;
   x: number;
   s: 16 | 4 | 1;
   a?: 1;
+  /** Full length, but without the clip at its end. */
+  open?: 1;
   /** Colour of its plastic. */
   c?: string;
 }
@@ -53,12 +55,16 @@ export interface MoboLayout {
   /** The board's right-hand edge from top to bottom, where it steps in (often at the SATA ports). */
   edge?: Pt[];
   covers: MoboCover[];
+  /** Areas of the board itself that light up, through its print. */
+  lit?: Pt[][];
   socket: Pt;
   /** Centre line of each memory slot, and where they start and end. */
   dimm: number[];
   dimmY: Pt;
   dimmC: string;
   slots: MoboSlot[];
+  /** Shape of the clip at the end of a card slot, where it isn't the usual wide one. */
+  latch?: 'square' | 'slim';
   /** Plugs, headers, ports and chips: a box and its height. */
   boxes: [...Box, z: number, colour: string][];
   /** Round parts (capacitors, the battery): centre, radius, height. */
@@ -66,9 +72,16 @@ export interface MoboLayout {
   ports?: MoboPort[];
   /** Colour of the rear I/O plate. */
   shield?: string;
+  /** Has a picture of its rear ports (boards/rear/, REAR_VIEW): of the plate they come through, or of the bare ports. */
+  rear?: 'plate' | 'bare';
+  /** That picture is put together from the same kinds of port on other boards (tools/boards/ports.py). */
+  rearSet?: 1;
   /** The first M.2 slot, when it has no cover: where a drive starts and its middle line. */
   ssd?: Pt;
 }
+
+/** What a rear picture shows, mm: along the board's edge from y0 to y1, off its face from z0 to z1 (tools/boards/photos.py). */
+export const REAR_VIEW = { y0: -1.5, y1: 158, z0: -5, z1: 43.5 } as const;
 
 const DATA = layouts as unknown as Record<string, MoboLayout>;
 const key = (m: Pick<Part, 'slug'>) => m.slug.replace(/^mobo-/, '');

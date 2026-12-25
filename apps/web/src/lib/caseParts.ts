@@ -5,9 +5,9 @@
  */
 import { boardHoles } from './boardHoles';
 import type { TrayDetails, TrayOpening } from './caseDetails';
-import type { MoboPort } from './moboLayout';
+import { REAR_VIEW, type MoboPort } from './moboLayout';
 import { SLOT1_MM, SLOT_PITCH_MM, type FormFactor } from '@pcbuilder/shared';
-import type * as THREE from 'three';
+import * as THREE from 'three';
 import type { CaseKit, Face, FaceId, Hole, Pattern, Rect } from './caseKit';
 
 /** Where the parts of this build sit in the case (case mm), so openings line up with what shows through them. */
@@ -30,8 +30,8 @@ export interface CaseLayout {
   taken: [number, number] | null;
   /** Whether the card stands on edge facing the glass. */
   vertical: boolean;
-  /** The motherboard filling the I/O opening: its ports where they have been read, and how far down the case it starts. */
-  board: { top: number; ports: MoboPort[]; shield: string } | null;
+  /** The motherboard filling the I/O opening: its ports where they have been read, their picture, and how far down the case it starts. */
+  board: { top: number; ports: MoboPort[]; shield: string; photo: HTMLImageElement | null } | null;
   /** Where the tray ends towards the front. */
   trayEnd: number;
   /** Where the shroud ends towards the front, when the case has one, and its top; `side` where its side runs on further. */
@@ -240,6 +240,7 @@ function ioShield(k: CaseKit, f: Face, [a, b, c, d]: Rect, z: number, board: Non
   const u = (a + c) / 2;
   if (board.ports.length) {
     k.plate(f, [a + 0.6, b + 0.6, c - 0.6, d - 0.6], -2.4, -1.7, k.paint(board.shield));
+    if (board.photo) rearPicture(k, f, [a + 0.6, b + 0.6, c - 0.6, d - 0.6], z, board.top, board.photo);
     for (const p of board.ports) {
       const [w, h] = [p.z1 - p.z0, p.h];
       // Moved a little where the reading puts it over the opening's edge.
@@ -247,6 +248,14 @@ function ioShield(k: CaseKit, f: Face, [a, b, c, d]: Rect, z: number, board: Non
       const v0 = Math.max(b + 1.2, Math.min(d - 1.2 - h, board.top + p.y));
       const r: Rect = [u0, v0, u0 + w, v0 + h];
       const [x, y] = [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2];
+      if (board.photo) {
+        // The picture shows what is in them: only what stands out is drawn over it.
+        const rad = Math.min(w, h) / 2;
+        if (/wifi|antenna/i.test(p.t) && Math.max(w, h) < rad * 2.4) (k.disc('back', x, y, rad * 0.86, -1.7, 5, k.paint('#b08a3c', { metalness: 0.8, roughness: 0.35 })), k.disc('back', x, y, rad * 0.5, 5, 5.1, m.rubber));
+        else if (/audio|jack|ps\/?2|button|wifi|antenna/i.test(p.t)) continue;
+        else k.plate('back', r, -1.7, -1.1, m.metal, [{ r: inset(r, 0.6), rad: /usb-?c|type-?c|thunderbolt|usb4/i.test(p.t) ? rad - 0.7 : 0.4 }], /usb-?c|type-?c|thunderbolt|usb4/i.test(p.t) ? rad - 0.1 : 0.6);
+        continue;
+      }
       const inner = p.c ? k.paint(p.c) : m.rubber;
       if (/audio|jack|wifi|antenna|ps\/?2|button/i.test(p.t)) {
         const rad = Math.min(w, h) / 2;
@@ -271,6 +280,21 @@ function ioShield(k: CaseKit, f: Face, [a, b, c, d]: Rect, z: number, board: Non
   at(86, 13, 15, m.metal, -7);
   at(87.5, 10, 12, m.rubber, -7);
   for (const v of [128, 140]) for (const du of [-11, 2]) (k.disc(f, u + du, b + v, 3.6, -1.7, -1.2, m.metal), k.disc(f, u + du, b + v, 1.8, -1.2, -1.1, m.rubber));
+}
+
+/** The maker's picture of the rear ports (REAR_VIEW) where it falls in the opening: along the board downwards, off it to the glass. */
+function rearPicture(k: CaseKit, f: Face, [a, b, c, d]: Rect, z: number, top: number, img: HTMLImageElement) {
+  const V = REAR_VIEW;
+  const [u0, v0, u1, v1] = [Math.max(a, z + V.z0), Math.max(b, top + V.y0), Math.min(c, z + V.z1), Math.min(d, top + V.y1)];
+  if (u1 - u0 < 5 || v1 - v0 < 5) return;
+  const t = k.reg.tex(new THREE.Texture(img));
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  t.needsUpdate = true;
+  const g = new THREE.PlaneGeometry(u1 - u0, v1 - v0).translate((u0 + u1) / 2, -(v0 + v1) / 2, -1.68);
+  const [pos, uv] = [g.attributes.position!, g.attributes.uv!];
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, (-pos.getY(i) - top - V.y0) / (V.y1 - V.y0), (pos.getX(i) - z - V.z0) / (V.z1 - V.z0));
+  k.put(f, g, k.paint('#ffffff', { map: t, alphaTest: 0.5, metalness: 0.25 }));
 }
 
 /** A graphics card's bracket: display sockets on the first slot, vents on the rest. */

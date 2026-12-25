@@ -17,12 +17,16 @@ export type Bit = [colour: `#${string}`, g: Geo];
 export const STEEL = '#b4b8be:0.85:0.32' as const;
 export const GOLD = '#c9a04a:0.9:0.32' as const;
 export const HOLLOW = '#08080a:0:0.9' as const;
-const PLASTIC = ':0.05:0.55';
+const PLASTIC = ':0:0.85';
 
 export const slab = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Geo =>
   new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, -(y0 + y1) / 2, (z0 + z1) / 2);
 
-const ring = (p: Pt[]) => p.map(([x, y]) => new THREE.Vector2(x, y));
+/** Always anticlockwise: three.js turns the walls of a hole inside out when the outline round it runs clockwise. */
+const ring = (p: Pt[]) => {
+  const q = p.map(([x, y]) => new THREE.Vector2(x, y));
+  return area(p) < 0 ? q.reverse() : q;
+};
 const area = (p: Pt[]) => p.reduce((s, [x, y], i) => s + x * p[(i + 1) % p.length]![1] - p[(i + 1) % p.length]![0] * y, 0) / 2;
 
 /** An outline pulled in by d on every side, or null where it is too narrow for that. */
@@ -74,14 +78,15 @@ export function fins(p: Pt[], h: number, plate: number): Geo[] | null {
 
 // ----- plugs and headers -----
 
-export type PlugKind = 'power' | 'sata' | 'sataUp' | 'shroud' | 'pins' | null;
+export type PlugKind = 'power' | 'sata' | 'sataUp' | 'shroud' | 'usbC' | 'pins' | null;
 /** What a box in the layout is, told by the size and height the importer gives each kind (tools/boards/layouts.py). */
 export function plugKind([, , a, b, z]: Plug): PlugKind {
   const [s, l] = [Math.min(a, b), Math.max(a, b)];
   if (z === 12.6 && s > 9 && s < 12) return 'power';
   if ((z === 14 && l > 13) || (z === 7 && b === 16 && a < 6.1)) return 'sata';
   if (z === 9 && s >= 5.5 && s <= 8.3 && l > 15 && l < 17.5) return 'sataUp';
-  if (z === 9 && s >= 4.5 && l > 18) return 'shroud';
+  if ((z === 9 && s >= 4.5 && l > 18) || (z === 8 && s >= 6.5 && l > 12)) return 'shroud';
+  if (z === 6.5 && s >= 4.5 && l > 11) return 'usbC';
   if (z === 7 && s >= 1.8 && s <= 8 && l >= 4.5) return 'pins';
   return null;
 }
@@ -105,7 +110,8 @@ export function pinsOf(o: Plug): Pt[] {
     case 'power':
       return grid(o, Math.max(2, Math.round((l - 1) / 4.2)), 2, 4.2);
     case 'shroud':
-      return grid(o, 10, 2, 2);
+      // USB 3 has two rows of ten; the taller-pitched ones are USB 2, audio, serial and front panel.
+      return o[4] === 9 ? grid(o, 10, 2, 2) : grid(o, l > 25 ? 10 : 5, 2, 2.54);
     case 'pins':
       // Fan and light headers have one row; USB, audio and front panel headers two.
       return grid(o, Math.max(2, Math.floor((l + 0.4) / 2.54)), s >= 5 && !(l < 10.6 && s < 6.5) ? 2 : 1, 2.54);
@@ -132,13 +138,28 @@ export function powerPlug(o: Plug): Bit[] {
   ];
 }
 
-/** A USB 3 header: a shroud with its pins standing in it. */
+/** A USB 3 or other boxed header: a shroud with its pins standing in it. */
 export function shroud(o: Plug): Bit[] {
   const z = o[4];
   return [
     [`${o[5]}${PLASTIC}` as Bit[0], upright(box4(o), 0, z, [box4(o, 1.1)])],
     [HOLLOW, slab(o[0] + 1, o[0] + o[2] - 1, o[1] + 1, o[1] + o[3] - 1, 0, 1.6)],
     ...pinsOf(o).map(([u, v]): Bit => [GOLD, slab(u - 0.3, u + 0.3, v - 0.3, v + 0.3, 1.6, z - 2)]),
+  ];
+}
+
+/** A front USB-C header: a steel shell with a tongue standing in it. The box in the layout has the board's print round it. */
+export function usbC([x, y, a, b, z]: Plug): Bit[] {
+  const flat = a >= b;
+  const [cx, cy] = [x + a / 2, y + b / 2];
+  const around = (l: number, t: number): Pt[] => {
+    const [u, v] = flat ? [l / 2, t / 2] : [t / 2, l / 2];
+    return [[cx - u, cy - v], [cx + u, cy - v], [cx + u, cy + v], [cx - u, cy + v]];
+  };
+  return [
+    [STEEL, upright(around(11.4, 4.8), 0, z, [around(10.4, 3.8)])],
+    [HOLLOW, upright(around(10.6, 4), 0, 1.4)],
+    [`#1b1b1e${PLASTIC}`, upright(around(8.4, 1), 1.4, z - 0.8)],
   ];
 }
 
@@ -210,10 +231,14 @@ const cut = ([a, b, c, d]: [number, number, number, number], r: [number, number,
   // Corners cut off, from the first one round.
   [[a + r[0], b], [c - r[1], b], [c, b + r[1]], [c, d - r[2]], [c - r[2], d], [a + r[3], d], [a, d - r[3]], [a, b + r[0]]];
 
-/** The board's rear ports as seen from behind the case: shells, their dark insides and what is in them. */
-export function rearPorts(ports: MoboPort[]): Bit[] {
+/**
+ * The board's rear ports as seen from behind the case: shells, their dark insides and what is in them. `seen`: their
+ * picture lies behind them (boards/rear/), so only the shells that stand out are drawn, and it shows what is inside.
+ */
+export function rearPorts(ports: MoboPort[], seen = false): Bit[] {
   const out: Bit[] = [];
   const add = (m: Bit[0], p: Pt[], from: number, to: number, hole?: Pt[]) => {
+    if (seen && !hole) return;
     const s = new THREE.Shape(ring(p));
     if (hole) s.holes = [new THREE.Path(ring(hole))];
     out.push([m, new THREE.ExtrudeGeometry(s, { depth: to - from, bevelEnabled: false }).applyMatrix4(REAR).translate(PORT_OUT - from, 0, 0)]);
@@ -259,6 +284,13 @@ export function rearPorts(ports: MoboPort[]): Bit[] {
       for (let i = 0; i < 8; i++) add(GOLD, square(cy + (i - 3.5) * 1.05, z1 - 3, 0.28), 0.1, 1);
       for (const [y, c] of [[y0 + 2.6, '#3f9a4a'], [y1 - 2.6, '#c08a2a']] as const) add(`${c}:0:0.4`, cut([y - 1.1, z0 + 0.4, y + 1.1, z0 + 1.6], [0.1, 0.1, 0.1, 0.1]), 0, PORT_OUT - 0.02);
     } else if (/wifi|antenna/i.test(p.t)) {
+      // The newer clip-on aerial plug is one wide socket; screw-on ones are a brass thread each.
+      if (Math.abs(w - h) > 3) {
+        const c = r * 0.9;
+        shell(...boxed([c, c, c, c], 1.1), `#1a1a1c${PLASTIC}`);
+        for (const e of [-1, 1]) add(STEEL, lying ? circle(cy + (e * w) / 4, cz, 1.1, 10) : circle(cy, cz + (e * h) / 4, 1.1, 10), 0.1, 1.2);
+        continue;
+      }
       add(GOLD, circle(cy, cz, r * 0.86, 18), 0, PORT_OUT, circle(cy, cz, r * 0.62, 18));
       add(`#e8e2d2${PLASTIC}`, circle(cy, cz, r * 0.62, 18), 0, 0.6);
       add(GOLD, circle(cy, cz, r * 0.16, 8), 0.6, 1.4);

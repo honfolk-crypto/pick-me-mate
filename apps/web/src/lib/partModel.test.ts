@@ -63,6 +63,25 @@ describe('a part on its own in 3D', () => {
     }
   });
 
+  it('power supplies with fixed cables show them leaving the unit, above the floor, and no others do', () => {
+    for (const p of of('psu')) {
+      const m = buildPartModel(p)!;
+      const fixed = /cx650|a[67]50bn|smart-bx1|mwe-bronze|pure-power-12/.test(p.slug);
+      expect(!!m.cables, p.slug).toBe(fixed);
+      if (m.cables) {
+        const b = new THREE.Box3().setFromObject(m.cables);
+        const [w, h, d] = m.size;
+        // From just inside the end to well clear of it, and within the unit's own height and depth.
+        expect(Math.min(Math.abs(b.min.x), Math.abs(b.max.x)), p.slug).toBeGreaterThan(w / 2 - 6);
+        expect(b.max.x - b.min.x, p.slug).toBeGreaterThan(70);
+        expect(b.min.y, p.slug).toBeGreaterThanOrEqual(-h / 2 - 0.1);
+        expect(b.max.y, p.slug).toBeLessThan(h / 2);
+        expect(Math.max(-b.min.z, b.max.z), p.slug).toBeLessThan(d / 2 + 8);
+      }
+      m.dispose();
+    }
+  });
+
   it('CPUs and drives have their package size', () => {
     for (const p of of('cpu')) {
       const [w, h] = size(p);

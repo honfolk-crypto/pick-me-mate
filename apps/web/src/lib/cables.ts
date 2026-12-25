@@ -51,6 +51,9 @@ export interface Cable {
 }
 
 const STEPS = 26;
+/** Where a ribbon is checked: across its width, and on both faces. */
+const ACROSS = [-1, -0.6, -0.2, 0.2, 0.6, 1];
+const FACES = [-1, 1];
 const Z = new THREE.Vector3(0, 0, 1);
 
 /** Wires lie closer together than they leave the plug: this far apart, in wire radii. */
@@ -58,21 +61,26 @@ const PACK = 2.15;
 
 const evenly = (n: number, pitch: number) => Array.from({ length: n }, (_, i) => (i - (n - 1) / 2) * pitch);
 
-/** Directions across the ribbon at each step: along its row, turned with the curve without twisting. */
-function frames(curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3) {
-  const out: { p: THREE.Vector3; u: THREE.Vector3; v: THREE.Vector3 }[] = [];
+interface Frame {
+  p: THREE.Vector3;
+  u: THREE.Vector3;
+  v: THREE.Vector3;
+}
+/** Directions across the ribbon at each step, one after the other: along its row, turned with the curve without twisting. */
+function* steps(curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3): Generator<Frame> {
   let t0 = curve.getTangent(0);
   let u = row.clone();
+  const q = new THREE.Quaternion();
   for (let i = 0; i <= STEPS; i++) {
     const p = curve.getPoint(i / STEPS);
     const t = curve.getTangent(i / STEPS);
-    u = u.clone().applyQuaternion(new THREE.Quaternion().setFromUnitVectors(t0, t));
+    u = u.clone().applyQuaternion(q.setFromUnitVectors(t0, t));
     u.addScaledVector(t, -u.dot(t)).normalize();
-    out.push({ p, u, v: new THREE.Vector3().crossVectors(t, u) });
+    yield { p, u, v: new THREE.Vector3().crossVectors(t, u) };
     t0 = t;
   }
-  return out;
 }
+const frames = (curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3) => [...steps(curve, row)];
 
 /** The clear way for a cable from its plug to one of the exits, or null when every way is blocked. */
 function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): THREE.CubicBezierCurve3 | null {
@@ -86,25 +94,31 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): THREE.CubicBezier
   const free = s.obstacles.map((b) => !s.own.has(b));
   if (near.some((b, k) => free[k] && b.containsPoint(from))) return null;
   const q = new THREE.Vector3();
-  const fits = (curve: THREE.Curve<THREE.Vector3>) => {
-    const fr = frames(curve, plug.row);
-    const left = near.map((b) => !b.containsPoint(from));
-    for (let i = 1; i <= STEPS; i++) {
-      const { p, u, v } = fr[i]!;
+  const reach = new THREE.Box3();
+  // Hundreds of ways are tried, most of them blocked early on, so each is followed only as far as the first thing it hits.
+  const fits = (curve: THREE.CubicBezierCurve3) => {
+    // The curve stays within its four points, so parts away from those can't be touched.
+    reach.setFromPoints([curve.v0, curve.v1, curve.v2, curve.v3]).expandByScalar(wide + thick);
+    const by = near.filter((b) => b.intersectsBox(reach));
+    const left = by.map((b) => !b.containsPoint(from));
+    const touched = by.map(() => false);
+    let i = -1;
+    for (const { p, u, v } of steps(curve, plug.row)) {
+      if (++i === 0) continue;
       const out = wide + (half - wide) * THREE.MathUtils.smoothstep(i / STEPS, 0, 0.35);
-      const touched = new Array<boolean>(near.length).fill(false);
-      for (const a of [-1, -0.6, -0.2, 0.2, 0.6, 1])
-        for (const b of [-1, 1]) {
+      touched.fill(false);
+      for (const a of ACROSS)
+        for (const b of FACES) {
           q.copy(p).addScaledVector(u, a * out).addScaledVector(v, b * thick);
           // The last of it is in the hole, at the tray.
           if (i < STEPS - 2 && !s.bounds.containsPoint(q)) return false;
-          for (let k = 0; k < near.length; k++) {
-            if (!near[k]!.containsPoint(q)) continue;
+          for (let k = 0; k < by.length; k++) {
+            if (!by[k]!.containsPoint(q)) continue;
             if (left[k]) return false;
             touched[k] = true;
           }
         }
-      for (let k = 0; k < near.length; k++) if (!touched[k]) left[k] = true;
+      for (let k = 0; k < by.length; k++) if (!touched[k]) left[k] = true;
     }
     return true;
   };

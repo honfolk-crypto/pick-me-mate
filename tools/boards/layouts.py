@@ -17,6 +17,7 @@ import os
 import re
 import sys
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -27,7 +28,10 @@ PHOTOS = os.path.join(ROOT, 'apps/web/public/boards')
 SIZE = {'EATX': (277, 305), 'ATX': (244, 305), 'mATX': (244, 244), 'ITX': (170, 170)}
 KIND = {'io': 'io', 'vrmTop': 'vrm', 'vrmSide': 'vrm', 'm2': 'm2', 'chipset': 'chipset', 'plate': 'plate'}
 # Heights off the board (mm) of plugs and headers, by what the research calls them; 7 for anything else.
-HEADER_Z = [('usb3', 9), ('usbc', 7), ('pcie-8pin', 12.6), ('qcode', 3), ('debug', 1), ('button', 5), ('chip', 1.5)]
+HEADER_Z = [('usb3', 9), ('usbc', 6.5), ('hdmi', 5.5), ('pcie-8pin', 12.6), ('qcode', 3), ('debug', 1), ('button', 5), ('chip', 1.5)]
+
+# The sleeve of the audio capacitors: the photo shows only their silver tops.
+GOLD = '#b08a3c'
 
 # Nothing stands taller than the opening for the rear I/O.
 TOP = 43.8
@@ -74,18 +78,23 @@ def right_edge(img, d, w, h):
     return [[r1(w - ins[i]), float(h if i == len(ins) - 1 else i)] for i in simplify(0, len(ins) - 1)]
 
 
-def fill_background(img, d, board, w, h):
-    """Paints the white behind the board in the board's colour, so no white rim shows on parts at its edge."""
+def fill_background(img, d, board, w, h, px=4):
+    """Paints the white behind the board in the board's colour, so no white rim shows on parts at its edge. `px`: pixels per mm."""
     a = np.asarray(img).copy()
     white = Image.fromarray(((a.min(axis=2) >= 248) * 255).astype('uint8'))
     k, cx, cy = camera(d, w, h)
     sx, sy = board.get('shift', (0, 0))
     draw = ImageDraw.Draw(white)
     m = margin(d)
-    for c in d['covers']:
+    dark = []
+    for c, seen in zip(d['covers'], board['covers']):
         s = 1 / (1 - k * c['h'])
-        at = [(((x - cx) * s + cx + sx * c['h'] + m) * 4, ((y - cy) * s + cy + sy * c['h'] + m) * 4) for x, y in c['poly']]
-        draw.polygon(at, fill=0, outline=0)
+        at = [(((x - cx) * s + cx + sx * c['h'] + m) * px, ((y - cy) * s + cy + sy * c['h'] + m) * px) for x, y in c['poly']]
+        # White that shows through at a dark cover's edge is behind the board too; a light cover may be that white itself.
+        if int(seen['c'][1:3], 16) < 0x80:
+            dark.append((at, seen['c']))
+        else:
+            draw.polygon(at, fill=0, outline=0)
     W, H = white.size
     # From every white spot on the picture's rim.
     for x, y in [(x, y) for x in range(0, W, 12) for y in (0, H - 1)] + [(x, y) for y in range(0, H, 12) for x in (0, W - 1)]:
@@ -99,8 +108,30 @@ def fill_background(img, d, board, w, h):
         g[:, 1:] |= bg[:, :-1]
         g[:, :-1] |= bg[:, 1:]
         bg = g
-    a[bg] = [int(board['pcb'][i:i + 2], 16) for i in (1, 3, 5)]
+    rgb = lambda c: [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+    a[bg] = rgb(board['pcb'])
+    for at, c in dark:
+        own = Image.new('1', white.size)
+        ImageDraw.Draw(own).polygon(at, fill=1, outline=1)
+        a[bg & np.asarray(own)] = rgb(c)
+    see_through(a, board, m, px)
     return Image.fromarray(a)
+
+
+def see_through(a, board, m, px):
+    """Darkens the holes through the board, which show the photo's white background."""
+    hole = np.zeros(a.shape[:2], 'uint8')
+    n, label, box, mid = cv2.connectedComponentsWithStats((a.min(axis=2) >= 247).astype('uint8'))
+    for i in range(1, n):
+        x, y, w, h, size = box[i]
+        if not (2.6 * px <= min(w, h) and max(w, h) <= 5.2 * px and abs(w - h) < 0.18 * w and 0.72 < size / (w * h) < 0.86):
+            continue
+        # The tops of capacitors can be as white.
+        if any(np.hypot((r[0] + m) * px - mid[i][0], (r[1] + m) * px - mid[i][1]) < 4 * px for r in board['rounds']):
+            continue
+        hole[y:y + h, x:x + w] |= label[y:y + h, x:x + w] == i
+    hole = cv2.dilate(hole, np.ones((3, 3), 'uint8'))
+    a[hole > 0] = (0x1b, 0x1c, 0x1f)
 
 
 def cover_colour(c, colour):
@@ -118,6 +149,11 @@ def cover_colour(c, colour):
     return '#' + ''.join(f'{int(grey + (v - grey) * 0.35):02x}' for v in (r, g, b))
 
 
+def connector(s):
+    """How long a slot really is (16, 4 or 1): many x1 slots are built into a full-length one."""
+    return s.get('connector') or (16 if 'full-length' in s.get('note', '') else s['size'])
+
+
 def outline(o):
     return o['poly'] if isinstance(o, dict) else o
 
@@ -129,11 +165,11 @@ def reader(img, d, w, h):
     sx, sy = d.get('photoShiftPerMm') or (0, 0)
     m = margin(d)
 
-    def colour(x0, y0, x1, y1, z, dark=0.8):
+    def colour(x0, y0, x1, y1, z, dark=0.8, share=50):
         at = lambda x, y: (int(((x - cx) / (1 - k * z) + cx + sx * z + m) * 4), int(((y - cy) / (1 - k * z) + cy + sy * z + m) * 4))
         (u0, v0), (u1, v1) = at(x0, y0), at(x1, y1)
         q = a[max(0, v0):max(0, v1) + 1, max(0, u0):max(0, u1) + 1].reshape(-1, 3)
-        return '#' + ''.join(f'{int(v * dark):02x}' for v in np.median(q, axis=0)) if len(q) else '#17181b'
+        return '#' + ''.join(f'{int(v * dark):02x}' for v in np.percentile(q, share, axis=0)) if len(q) else '#17181b'
 
     return colour
 
@@ -163,19 +199,34 @@ def upright_sata(b, w, h):
             q[5] = '#1b1b1e'
 
 
+def power_plugs(b, colour):
+    """All power plugs of a board are alike. The 24-pin tells: heatsinks often hang over the others in the photo."""
+    lum = lambda q: int(q[5][1:3], 16)
+    plugs = [q for q in b['boxes'] if q[4] == 12.6]
+    main = next((q for q in plugs if max(q[2:4]) > 50), None)
+    if not main:
+        return
+    if lum(main) > 0x50:
+        # White ones: more than half of what shows is their dark pin holes.
+        main[5] = colour(main[0] + 0.8, main[1] + 0.8, main[0] + main[2] - 0.8, main[1] + main[3] - 0.8, main[4], share=82)
+    for q in plugs:
+        if lum(main) > 0x50 or lum(q) > 0x40:
+            q[5] = main[5]
+
+
 def compact(d, w, h, img):
     colour = reader(img, d, w, h)
     edge = right_edge(img, d, w, h)
     edge_at = lambda y: float(np.interp(y, [p[1] for p in edge], [p[0] for p in edge])) if edge else w
     covers = []
     for c in d['covers']:
-        q = {'k': KIND.get(c['kind'], 'other'), 'p': pts(c['poly']), 'h': r1(min(c['h'], TOP)), 'c': cover_colour(c, colour)}
+        q = {'k': KIND.get(c['kind'], 'other'), 'p': pts(c['poly']), 'h': r1(min(c['h'], TOP)), 'c': c.get('side') or cover_colour(c, colour)}
         steps = [{'p': pts(s['poly']), 'h': r1(min(s['h'], TOP))} for s in c.get('steps') or []]
         if steps:
             q['steps'] = steps
         light = c.get('light')
         if light:
-            if isinstance(light, dict) or (light and isinstance(light[0][0], (int, float))):
+            if isinstance(light, dict) or isinstance(light[0], list) and isinstance(light[0][0], (int, float)):
                 light = [light]
             q['light'] = [pts(outline(p)) for p in light]
         covers.append(q)
@@ -200,8 +251,10 @@ def compact(d, w, h, img):
         boxes.append([q['x'], q['y'], q['w'], q['h'], z])
     for x, y in d.get('chokes') or []:
         boxes.append([x - 4.6, y - 4.6, 9.2, 9.2, 6])
-    under = lambda x, y: any(min(p[0] for p in c['p']) < x < max(p[0] for p in c['p']) and min(p[1] for p in c['p']) < y < max(p[1] for p in c['p']) for c in covers)
-    rounds = [[x, y, 3.2, 7.6] for x, y in (d.get('caps') or []) + (d.get('goldCaps') or [])]
+    # Behind a cover, by more than e.
+    under = lambda x, y, e=0: any(cv2.pointPolygonTest(np.float32(c['p']), (float(x), float(y)), True) > e for c in covers)
+    gold = [q[:2] for q in d.get('goldCaps') or []]
+    rounds = [[x, y, *(r or [3.2]), 7.6] for x, y, *r in (d.get('caps') or []) + (d.get('goldCaps') or [])]
     if d.get('battery') and not under(*d['battery']):
         rounds.append([*d['battery'], 10, 4.6])
     out = {
@@ -212,9 +265,9 @@ def compact(d, w, h, img):
         'dimm': [r1(v) for v in d['dimm']],
         'dimmY': [r1(v) for v in d['dimmY']],
         'dimmC': colour(min(d['dimm']), d['dimmY'][0] + 9, max(d['dimm']), d['dimmY'][1] - 9, 4),
-        'slots': [{'y': r1(s['y']), 'x': r1(s['x0']), 's': s['size'], **({'a': 1} if s.get('armour') else {'c': colour(s['x0'] + 2, s['y'] - 3, s['x0'] + 22, s['y'] + 3, 11)})} for s in d['slots']],
+        'slots': [{'y': r1(s['y']), 'x': r1(s['x0']), 's': connector(s), **({} if s.get('clip', True) else {'open': 1}), **({'a': 1} if s.get('armour') else {'c': colour(s['x0'] + 2, s['y'] - 3, s['x0'] + 22, s['y'] + 3, 11)})} for s in d['slots']],
         'boxes': [[*(r1(v) for v in b), colour(b[0] + 0.8, b[1] + 0.8, b[0] + b[2] - 0.8, b[1] + b[3] - 0.8, b[4])] for b in boxes if 1 - b[2] < b[0] < w - 1 and 1 - b[3] < b[1] < h - 1 and min(b[2:4]) > 0.5],
-        'rounds': [[*(r1(v) for v in b), colour(b[0] - 2, b[1] - 2, b[0] + 2, b[1] + 2, b[3], 0.9)] for b in rounds if not under(b[0], b[1])],
+        'rounds': [[*(r1(v) for v in b), GOLD if b[:2] in gold else colour(b[0] - 2, b[1] - 2, b[0] + 2, b[1] + 2, b[3], 0.9)] for b in rounds if not under(b[0], b[1], 1.5)],
     }
     if margin(d) != 8:
         out['m'] = margin(d)
@@ -222,6 +275,8 @@ def compact(d, w, h, img):
         out['edge'] = edge
     if d.get('photoCamera'):
         out['cam'] = [r1(v) for v in d['photoCamera'][:2]]
+    if d.get('boardLight'):
+        out['lit'] = [pts(p) for p in d['boardLight']]
     if d.get('photoShiftPerMm'):
         out['shift'] = [round(v, 4) for v in d['photoShiftPerMm']]
     if d.get('io'):
@@ -232,6 +287,7 @@ def compact(d, w, h, img):
     if bare and bare is d['m2'][0]:
         out['ssd'] = [r1(bare['x']), r1(bare['y'])]
     upright_sata(out, w, h)
+    power_plugs(out, colour)
     return out
 
 
@@ -290,7 +346,13 @@ def main(src):
             w, h = d['size']
         photo = (d.get('photo') or f'photos/{slug}/top.jpg').split('/')[1]
         img = Image.open(os.path.join(src, 'photos', photo, 'top-wide.jpg' if d.get('photoWide') else 'top.jpg')).convert('RGB')
+        kept = {k: v for k, v in old.get(slug, {}).items() if k in ('rear', 'rearSet')}
         old[slug] = compact(d, w, h, img)
+        # The clip at the end of a card slot, by maker.
+        latch = {'msi': 'square', 'asrock': 'slim'}.get(slug.split('-')[0])
+        if latch:
+            old[slug]['latch'] = latch
+        old[slug] |= kept  # From photos.py and ports.py.
         set_specs(slug, old[slug], part['specs'], [round(w), round(h)] if small else None)
         if photo != slug:
             old[slug]['photo'] = photo
