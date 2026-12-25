@@ -299,7 +299,7 @@ export interface CaseSpecs {
      * length running from the back (`z`) towards the board's face, its fan down (`x1`) and its side at `y` (Tower 300); 'foot',
      * where it stands the same way, runs from its socket at the back (`y`) to the front, its fan down (`x1`) and its far side at `z` (CTE T500), or on its side with `x` as its upper side, its fan to the far panel (CTE C750); 'floor'
      * stands in the open under the motherboard, its fan down, its top at `y` and its cable end always at `x1` (Core P3); 'cross' lies on the floor
-     * across the case, its socket at the far side panel (`z`) and its front side at `x1` (Flux Rear).
+     * across the case, its socket at the far side panel (`z`) and its front side at `x1` (Flux Rear), or with `y` lies that far below the roof (A1 Prime).
      */
     at?: 'front' | 'front-up' | 'side' | 'top' | 'edge' | 'end' | 'foot' | 'floor' | 'cross';
     /**

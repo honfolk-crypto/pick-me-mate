@@ -270,10 +270,10 @@ export function renderScene(s: SceneInput): string {
     h += `<rect x="${x1 - pH}" y="${y - bl}" width="${pH}" height="${bl}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) h += `<rect x="${x1 - pH}" y="${y - W.specs.len}" width="${pH}" height="${W.specs.len}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x1 - pH + 6}" y="${y - W.specs.len + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
   } else if (C.psu.at === 'cross') {
-    // Seen from the end it plugs its cables in, on the floor at the front (Flux Rear).
-    const x = (C.psu.x1 ?? D - 9) - 150;
-    h += `<rect x="${x}" y="${B - 95}" width="150" height="86" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
-    if (W) h += `<rect x="${x}" y="${B - 9 - pH}" width="${pH === 86 ? 150 : 125}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x + 8}" y="${B - 9 - pH + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
+    // Seen from the end it plugs its cables in, on the floor at the front (Flux Rear), or under the roof there (A1 Prime).
+    const [x, y1] = [(C.psu.x1 ?? D - 9) - 150, C.psu.y !== undefined ? C.psu.y + 86 : B - 9];
+    h += `<rect x="${x}" y="${y1 - 86}" width="150" height="86" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${x}" y="${y1 - pH}" width="${pH === 86 ? 150 : 125}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${x + 8}" y="${y1 - pH + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
   } else if (C.psu.at === 'edge') {
     // On its edge at the back, under the motherboard (H2 Flow), or behind the front panel (Sugo 16).
     const ex = (l: number) => (C.psu.x1 !== undefined ? C.psu.x1 - l : 2 + rx);

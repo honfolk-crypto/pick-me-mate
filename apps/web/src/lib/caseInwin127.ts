@@ -24,7 +24,7 @@ const COMB: Pattern = { k: 'hex', p: 29, open: 0.76 };
 const at = (xs: number[], ys: number[]): Pt[] => xs.flatMap((x) => ys.map((y): Pt => [x, y]));
 
 /** A star: arms `l` long and `w` wide (`w1` at their ends) from one point, at these angles (degrees). */
-const star = (u: number, v: number, angles: number[], l: number, w: number, w1 = w): Pt[] => {
+export const star = (u: number, v: number, angles: number[], l: number, w: number, w1 = w): Pt[] => {
   const pts: Pt[] = [];
   const rad = angles.map((a) => (a * Math.PI) / 180);
   rad.forEach((a, i) => {
@@ -137,7 +137,7 @@ export const I127: CaseStyle = {
     // The floor: large six-sided holes all along it, and a filter under them that slides out on the main side.
     const net: Rect = [34, 50, 400, 198];
     const up = FLOOR - k.floor;
-    k.plate('bottom', [1, 2, WALL, W - 2], up * -1 - 1.4, up, m.shell, [{ r: net, rad: 3 }]);
+    k.plate('bottom', [1, 2, WALL, W - 2], up - 1.4, up, m.shell, [{ r: net, rad: 3 }]);
     k.mesh('bottom', net, up - 0.7, COMB, [], 3, m.shell);
     k.plate('bottom', [0.6, 0.6, SEAM, W - 0.6], -6, 0, m.shell, [{ r: [12, 12, 459, W - 6], rad: 2 }]);
     const [x0, x1, z0, z1] = [36, 408, 46, 206];

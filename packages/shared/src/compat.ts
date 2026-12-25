@@ -440,6 +440,10 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
   if (C && L && isAio(L) && W?.specs.ff === 'ATX' && C.specs.zones.some((z) => z.id === rp && z.np)) {
     bad(['case', 'cool', 'psu'], 'An ATX power supply hangs where the end of this radiator would be', 'Pick an SFX power supply or an air cooler');
   }
+  if (C && L && W && !isAio(L) && C.specs.psu.at === 'cross' && C.specs.psu.y !== undefined && L.specs.air?.tw === 'down' && Math.max(...L.specs.air.fans) >= 140) {
+    // The power supply starts where a Mini-ITX board ends (A1 Prime), and a top-down cooler this wide reaches past the board.
+    bad(['case', 'cool', 'psu'], 'This wide top-down cooler reaches past the board, into the power supply beside it', 'Pick a tower cooler up to the height the case allows, a smaller top-down cooler, or a liquid cooler');
+  }
   if (C && L && !isAio(L)) {
     const m = G ? effectiveGpuMount(C, b.gpuMount) : 'flat';
     const vcc = gpuMountSpec(C, m)?.cc;

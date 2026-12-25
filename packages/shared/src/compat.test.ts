@@ -489,3 +489,12 @@ describe('a card against the shroud below it and the cooler above it', () => {
     expect(says({ ...b, cool: by('cool-deepcool-ak400') }, 'into the CPU cooler')).toEqual([]);
   });
 });
+
+describe('a power supply across the front, beside a Mini-ITX board', () => {
+  it('says when a wide top-down cooler reaches into it', () => {
+    const b = { case: by('case-inwin-a1-prime'), mobo: itx, cpu, psu: by('psu-corsair-rm850e') };
+    const hits = (cool: string) => checkCompat({ ...b, cool: by(cool) }).filter((i) => i.message.includes('top-down cooler'));
+    expect(hits('cool-noctua-nh-c14s').length).toBe(1);
+    expect(hits('cool-deepcool-ak400')).toEqual([]);
+  });
+});

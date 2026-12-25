@@ -138291,47 +138291,47 @@
  },
  {
   "category": "case",
-  "slug": "case-silverstone-seta-a2",
-  "name": "SETA A2 Black",
-  "brand": "SilverStone",
+  "slug": "case-inwin-n515",
+  "name": "N515 Black",
+  "brand": "InWin",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "mpn": "SST-SEA2Y-BG",
-  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_a2/",
+  "mpn": "IW-CS-N515BLK-3AL120",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/n515",
   "specs": {
-   "D": 538.5,
-   "W": 244.7,
-   "H": 521.4,
-   "rx": 10,
-   "slotsIn": 14,
+   "D": 515,
+   "W": 225,
+   "H": 502,
+   "slotsIn": 12,
    "ff": [
     "EATX",
     "ATX",
     "mATX",
     "ITX"
    ],
-   "gp": 438,
-   "cc": 190,
+   "gp": 385,
+   "cc": 160,
    "psu": {
     "t": [
      "ATX"
     ],
-    "z": 126,
-    "len": 240,
-    "pos": "bottom rear, under the PSU cover"
+    "len": 200,
+    "pos": "top rear, on its side behind the fan bracket",
+    "at": "side",
+    "y": 12
    },
    "lay": "std",
    "bd": {
-    "x": 28.9,
-    "y": 71.3
+    "x": 21,
+    "y": 168
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 474.4,
-     "y": 46,
+     "x": 449,
+     "y": 200,
      "w": 25,
      "from": "t",
      "inw": [
@@ -138341,109 +138341,48 @@
      "dir": "in",
      "rad": [
       120,
-      140,
-      240,
-      280,
-      360,
-      420
+      240
      ],
      "opts": {
-      "120": 3,
-      "140": 3
+      "120": 2
      },
      "at": {
       "120": [
-       76,
-       196,
-       316
-      ],
-      "140": [
-       46,
-       186,
-       326
+       200.5,
+       323.8
       ]
      },
-     "cz": 122.4,
-     "outer": 1,
-     "radIn": 1
-    },
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 46,
-     "y": 14.4,
-     "w": 420,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      140,
-      240,
-      280,
-      360
-     ],
-     "opts": {
-      "120": 3,
-      "140": 3
-     },
-     "at": {
-      "120": [
-       70,
-       190,
-       310
-      ],
-      "140": [
-       46,
-       186,
-       326
-      ]
-     },
-     "cz": 143
+     "cz": 112.5
     },
     {
      "id": "side",
-     "label": "Side (beside the motherboard)",
-     "ax": "fv",
-     "x": 315.5,
-     "y": 42,
-     "from": "t",
+     "label": "Upper left side",
+     "ax": "fh",
+     "x": 65,
+     "y": 21.2,
+     "from": "l",
+     "cz": 202,
      "inw": [
       0,
       0
      ],
-     "dir": "in",
-     "rad": [],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
      "opts": {
-      "120": 3,
-      "140": 3
-     },
-     "at": {
-      "120": [
-       60,
-       180,
-       300
-      ],
-      "140": [
-       42,
-       182,
-       322
-      ]
-     },
-     "tray": 1
+      "120": 3
+     }
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 316,
-     "y": 474,
-     "w": 140,
+     "x": 60,
+     "y": 445,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -138451,27 +138390,22 @@
       -1
      ],
      "dir": "in",
-     "rad": [],
+     "rad": [
+      120,
+      240,
+      360
+     ],
      "opts": {
-      "120": 1,
-      "140": 1
+      "120": 3
      },
-     "at": {
-      "120": [
-       326
-      ],
-      "140": [
-       316
-      ]
-     },
-     "cz": 122.4
+     "cz": 132
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 12,
-     "y": 80,
+     "x": 3,
+     "y": 191.3,
      "w": 25,
      "from": "t",
      "inw": [
@@ -138480,110 +138414,100 @@
      ],
      "dir": "out",
      "rad": [
-      120,
-      140
+      120
      ],
      "opts": {
-      "120": 1,
-      "140": 1
+      "120": 1
      },
-     "at": {
-      "120": [
-       90
-      ],
-      "140": [
-       80
-      ]
-     },
-     "cz": 163.9
+     "cz": 148
     }
    ],
    "stock": [
     [
      "front",
-     3,
-     140
+     2,
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     140
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "tz": 38,
-   "ft": 20.6,
-   "sh": 398,
-   "sx": 298,
-   "inc": "4 × 140 mm fans (3 front, 1 rear)",
+   "tz": 33,
+   "ft": 20.5,
+   "inc": "3 × Luna AL120 ARGB, 120 mm (2 front, 1 rear)",
    "notes": [
-    "Eight drives fit in four cages behind the front. Fans on the side bracket or a front radiator need the cages out, and a card longer than 330 mm needs one of them out.",
-    "SilverStone lists a 420 mm radiator for the top too, but one reviewer found it too long for the case, so it isn't offered there.",
-    "Two more 120 mm fans fit on the power supply cover. They are not shown."
+    "InWin also sells a version with one fan.",
+    "A radiator at the bottom has to be a slim one, with the graphics card holder taken out.",
+    "Two 3.5-inch drives fit behind the motherboard tray and two 2.5-inch drives on it."
    ],
    "src": [
-    "SilverStone SETA A2 (APH Networks)",
-    "https://aphnetworks.com/index.php/reviews/silverstone-seta-a2"
+    "InWin N515 product page",
+    "https://www.in-win.com/en/gaming-chassis/n515"
    ],
    "look": {
     "col": [
      [
       "Black",
-      "#2a2b2e"
+      "#26272a"
      ]
     ],
     "fr": "mesh",
     "sd": [
      "glass"
     ],
-    "tp": "mesh",
+    "tp": "solid",
     "ref": "maker's straight-on pictures"
    }
   }
  },
  {
   "category": "case",
-  "slug": "case-silverstone-seta-a2-rose-gold",
-  "name": "SETA A2 White and Rose Gold",
-  "brand": "SilverStone",
+  "slug": "case-inwin-127",
+  "name": "127 Black",
+  "brand": "InWin",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "mpn": "SST-SEA2Y-GWG",
-  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_a2/",
+  "mpn": "IW-CS-127BLK",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/127",
   "specs": {
-   "D": 538.5,
-   "W": 244.7,
-   "H": 521.4,
-   "rx": 10,
-   "slotsIn": 14,
+   "D": 476,
+   "W": 210,
+   "H": 445,
+   "slotsIn": 31,
    "ff": [
-    "EATX",
     "ATX",
     "mATX",
     "ITX"
    ],
-   "gp": 438,
-   "cc": 190,
+   "gp": 345,
+   "cc": 160,
    "psu": {
     "t": [
      "ATX"
     ],
-    "z": 126,
-    "len": 240,
-    "pos": "bottom rear, under the PSU cover"
+    "len": 200,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 14,
+    "z": 109
    },
    "lay": "std",
    "bd": {
-    "x": 28.9,
-    "y": 71.3
+    "x": 40,
+    "y": 110
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 474.4,
-     "y": 46,
+     "x": 427,
+     "y": 146,
      "w": 25,
      "from": "t",
      "inw": [
@@ -138593,109 +138517,26 @@
      "dir": "in",
      "rad": [
       120,
-      140,
-      240,
-      280,
-      360,
-      420
+      240
      ],
      "opts": {
-      "120": 3,
-      "140": 3
+      "120": 2
      },
      "at": {
       "120": [
-       76,
-       196,
-       316
-      ],
-      "140": [
-       46,
-       186,
-       326
+       146,
+       266
       ]
      },
-     "cz": 122.4,
-     "outer": 1,
-     "radIn": 1
-    },
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 46,
-     "y": 14.4,
-     "w": 420,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      140,
-      240,
-      280,
-      360
-     ],
-     "opts": {
-      "120": 3,
-      "140": 3
-     },
-     "at": {
-      "120": [
-       70,
-       190,
-       310
-      ],
-      "140": [
-       46,
-       186,
-       326
-      ]
-     },
-     "cz": 143
-    },
-    {
-     "id": "side",
-     "label": "Side (beside the motherboard)",
-     "ax": "fv",
-     "x": 315.5,
-     "y": 42,
-     "from": "t",
-     "inw": [
-      0,
-      0
-     ],
-     "dir": "in",
-     "rad": [],
-     "opts": {
-      "120": 3,
-      "140": 3
-     },
-     "at": {
-      "120": [
-       60,
-       180,
-       300
-      ],
-      "140": [
-       42,
-       182,
-       322
-      ]
-     },
-     "tray": 1
+     "cz": 107
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 316,
-     "y": 474,
-     "w": 140,
+     "x": 36,
+     "y": 391,
+     "w": 360,
      "h": 25,
      "from": "f",
      "inw": [
@@ -138703,27 +138544,22 @@
       -1
      ],
      "dir": "in",
-     "rad": [],
+     "rad": [
+      120,
+      240,
+      360
+     ],
      "opts": {
-      "120": 1,
-      "140": 1
+      "120": 3
      },
-     "at": {
-      "120": [
-       326
-      ],
-      "140": [
-       316
-      ]
-     },
-     "cz": 122.4
+     "cz": 122
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
-     "x": 12,
-     "y": 80,
+     "x": 3,
+     "y": 127,
      "w": 25,
      "from": "t",
      "inw": [
@@ -138732,67 +138568,41 @@
      ],
      "dir": "out",
      "rad": [
-      120,
-      140
+      120
      ],
      "opts": {
-      "120": 1,
-      "140": 1
+      "120": 1
      },
-     "at": {
-      "120": [
-       90
-      ],
-      "140": [
-       80
-      ]
-     },
-     "cz": 163.9
+     "cz": 141
     }
    ],
-   "stock": [
-    [
-     "front",
-     3,
-     140
-    ],
-    [
-     "rear",
-     1,
-     140
-    ]
-   ],
+   "stock": [],
    "sv": 1,
-   "tz": 38,
-   "ft": 20.6,
-   "sh": 398,
-   "sx": 298,
-   "inc": "4 × 140 mm fans (3 front, 1 rear)",
+   "tz": 22,
+   "ft": 22,
+   "inc": "No fans included",
    "notes": [
-    "Eight drives fit in four cages behind the front. Fans on the side bracket or a front radiator need the cages out, and a card longer than 330 mm needs one of them out.",
-    "SilverStone lists a 420 mm radiator for the top too, but one reviewer found it too long for the case, so it isn't offered there.",
-    "Two more 120 mm fans fit on the power supply cover. They are not shown."
+    "Some shops sell it with two InWin fans added.",
+    "InWin gives 345 to 370 mm for the graphics card. The shorter one is used here.",
+    "A radiator at the bottom needs the graphics card holder taken out.",
+    "Two 3.5-inch drives fit beside the power supply and two 2.5-inch drives behind the motherboard."
    ],
    "src": [
-    "SilverStone SETA A2 (APH Networks)",
-    "https://aphnetworks.com/index.php/reviews/silverstone-seta-a2"
+    "InWin 127 product page",
+    "https://www.in-win.com/en/gaming-chassis/127"
    ],
    "look": {
     "col": [
      [
-      "White",
-      "#eef0f2"
-     ],
-     [
-      "Rose gold",
-      "#cb9d80"
+      "Black",
+      "#26272a"
      ]
     ],
     "fr": "mesh",
     "sd": [
      "glass"
     ],
-    "tp": "mesh",
+    "tp": "solid",
     "ref": "maker's straight-on pictures"
    }
   }
@@ -139342,12 +139152,8 @@
    "look": {
     "col": [
      [
-      "White",
+      "Rose Gold",
       "#eef0f2"
-     ],
-     [
-      "Rose gold",
-      "#cb9d80"
      ]
     ],
     "fr": "solid",
@@ -139361,47 +139167,47 @@
  },
  {
   "category": "case",
-  "slug": "case-inwin-n515",
-  "name": "N515 Black",
-  "brand": "InWin",
+  "slug": "case-silverstone-seta-a2",
+  "name": "SETA A2 Black",
+  "brand": "SilverStone",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "mpn": "IW-CS-N515BLK-3AL120",
-  "makerUrl": "https://www.in-win.com/en/gaming-chassis/n515",
+  "mpn": "SST-SEA2Y-BG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_a2/",
   "specs": {
-   "D": 515,
-   "W": 225,
-   "H": 502,
-   "slotsIn": 12,
+   "D": 538.5,
+   "W": 244.7,
+   "H": 521.4,
+   "rx": 10,
+   "slotsIn": 14,
    "ff": [
     "EATX",
     "ATX",
     "mATX",
     "ITX"
    ],
-   "gp": 385,
-   "cc": 160,
+   "gp": 438,
+   "cc": 190,
    "psu": {
     "t": [
      "ATX"
     ],
-    "len": 200,
-    "pos": "top rear, on its side behind the fan bracket",
-    "at": "side",
-    "y": 12
+    "z": 126,
+    "len": 240,
+    "pos": "bottom rear, under the PSU cover"
    },
    "lay": "std",
    "bd": {
-    "x": 21,
-    "y": 168
+    "x": 28.9,
+    "y": 71.3
    },
    "zones": [
     {
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 449,
-     "y": 200,
+     "x": 474.4,
+     "y": 46,
      "w": 25,
      "from": "t",
      "inw": [
@@ -139411,48 +139217,109 @@
      "dir": "in",
      "rad": [
       120,
-      240
+      140,
+      240,
+      280,
+      360,
+      420
      ],
      "opts": {
-      "120": 2
+      "120": 3,
+      "140": 3
      },
      "at": {
       "120": [
-       200.5,
-       323.8
+       76,
+       196,
+       316
+      ],
+      "140": [
+       46,
+       186,
+       326
       ]
      },
-     "cz": 112.5
+     "cz": 122.4,
+     "outer": 1,
+     "radIn": 1
     },
     {
-     "id": "side",
-     "label": "Upper left side",
-     "ax": "fh",
-     "x": 65,
-     "y": 21.2,
-     "from": "l",
-     "cz": 202,
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 14.4,
+     "w": 420,
+     "h": 25,
+     "from": "f",
      "inw": [
       0,
-      0
+      1
      ],
      "dir": "out",
      "rad": [
       120,
+      140,
       240,
+      280,
       360
      ],
      "opts": {
-      "120": 3
-     }
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       70,
+       190,
+       310
+      ],
+      "140": [
+       46,
+       186,
+       326
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 315.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       60,
+       180,
+       300
+      ],
+      "140": [
+       42,
+       182,
+       322
+      ]
+     },
+     "tray": 1
     },
     {
      "id": "bottom",
      "label": "Bottom",
      "ax": "h",
-     "x": 60,
-     "y": 445,
-     "w": 360,
+     "x": 316,
+     "y": 474,
+     "w": 140,
      "h": 25,
      "from": "f",
      "inw": [
@@ -139460,22 +139327,389 @@
       -1
      ],
      "dir": "in",
-     "rad": [
-      120,
-      240,
-      360
-     ],
+     "rad": [],
      "opts": {
-      "120": 3
+      "120": 1,
+      "140": 1
      },
-     "cz": 132
+     "at": {
+      "120": [
+       326
+      ],
+      "140": [
+       316
+      ]
+     },
+     "cz": 122.4
     },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
+     "x": 12,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 163.9
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "tz": 38,
+   "ft": 20.6,
+   "sh": 398,
+   "sx": 298,
+   "inc": "4 × 140 mm fans (3 front, 1 rear)",
+   "notes": [
+    "Eight drives fit in four cages behind the front. Fans on the side bracket or a front radiator need the cages out, and a card longer than 330 mm needs one of them out.",
+    "SilverStone lists a 420 mm radiator for the top too, but one reviewer found it too long for the case, so it isn't offered there.",
+    "Two more 120 mm fans fit on the power supply cover. They are not shown."
+   ],
+   "src": [
+    "SilverStone SETA A2 (APH Networks)",
+    "https://aphnetworks.com/index.php/reviews/silverstone-seta-a2"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2a2b2e"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-seta-a2-rose-gold",
+  "name": "SETA A2 White and Rose Gold",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-SEA2Y-GWG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_a2/",
+  "specs": {
+   "D": 538.5,
+   "W": 244.7,
+   "H": 521.4,
+   "rx": 10,
+   "slotsIn": 14,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 438,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 126,
+    "len": 240,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 28.9,
+    "y": 71.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 474.4,
+     "y": 46,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       76,
+       196,
+       316
+      ],
+      "140": [
+       46,
+       186,
+       326
+      ]
+     },
+     "cz": 122.4,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 46,
+     "y": 14.4,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       70,
+       190,
+       310
+      ],
+      "140": [
+       46,
+       186,
+       326
+      ]
+     },
+     "cz": 143
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 315.5,
+     "y": 42,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       60,
+       180,
+       300
+      ],
+      "140": [
+       42,
+       182,
+       322
+      ]
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 316,
+     "y": 474,
+     "w": 140,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       326
+      ],
+      "140": [
+       316
+      ]
+     },
+     "cz": 122.4
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       90
+      ],
+      "140": [
+       80
+      ]
+     },
+     "cz": 163.9
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "tz": 38,
+   "ft": 20.6,
+   "sh": 398,
+   "sx": 298,
+   "inc": "4 × 140 mm fans (3 front, 1 rear)",
+   "notes": [
+    "Eight drives fit in four cages behind the front. Fans on the side bracket or a front radiator need the cages out, and a card longer than 330 mm needs one of them out.",
+    "SilverStone lists a 420 mm radiator for the top too, but one reviewer found it too long for the case, so it isn't offered there.",
+    "Two more 120 mm fans fit on the power supply cover. They are not shown."
+   ],
+   "src": [
+    "SilverStone SETA A2 (APH Networks)",
+    "https://aphnetworks.com/index.php/reviews/silverstone-seta-a2"
+   ],
+   "look": {
+    "col": [
+     [
+      "Rose Gold",
+      "#eef0f2"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-inwin-a1-prime",
+  "name": "A1 Prime Black",
+  "brand": "InWin",
+  "type": "Mini-ITX",
+  "samplePriceCents": null,
+  "mpn": "IW-A1PRIME-BLACK",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/a1-prime",
+  "specs": {
+   "D": 343,
+   "W": 210,
+   "H": 273,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 320,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 140,
+    "pos": "top front, across the case",
+    "at": "cross",
+    "x1": 327,
+    "y": 12,
+    "z": 34
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 5,
+    "y": 15
+   },
+   "zones": [
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
      "x": 3,
-     "y": 191.3,
+     "y": 28.5,
      "w": 25,
      "from": "t",
      "inw": [
@@ -139489,35 +139723,73 @@
      "opts": {
       "120": 1
      },
-     "cz": 148
+     "cz": 132.5
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 198.7,
+     "y": 102,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom, under the floor",
+     "ax": "h",
+     "x": 52,
+     "y": 229,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 100,
+     "outer": 1
     }
    ],
    "stock": [
     [
-     "front",
-     2,
+     "rear",
+     1,
      120,
      "rgb"
     ],
     [
-     "rear",
+     "side",
      1,
      120,
      "rgb"
     ]
    ],
    "sv": 1,
-   "tz": 33,
-   "ft": 20.5,
-   "inc": "3 × Luna AL120 ARGB, 120 mm (2 front, 1 rear)",
+   "tz": 18,
+   "ft": 42,
+   "inc": "2 × InWin 120 mm ARGB fans (1 rear, 1 side), and InWin's own 750 W Gold power supply",
    "notes": [
-    "InWin also sells a version with one fan.",
-    "A radiator at the bottom has to be a slim one, with the graphics card holder taken out.",
-    "Two 3.5-inch drives fit behind the motherboard tray and two 2.5-inch drives on it."
+    "It comes with a 750 W 80 PLUS Gold power supply fitted, so you may not need to buy one.",
+    "The graphics card can be up to 55 mm thick."
    ],
    "src": [
-    "InWin N515 product page",
-    "https://www.in-win.com/en/gaming-chassis/n515"
+    "InWin A1 Prime product page",
+    "https://www.in-win.com/en/gaming-chassis/a1-prime"
    ],
    "look": {
     "col": [
@@ -139526,7 +139798,7 @@
       "#26272a"
      ]
     ],
-    "fr": "mesh",
+    "fr": "solid",
     "sd": [
      "glass"
     ],
@@ -139537,99 +139809,45 @@
  },
  {
   "category": "case",
-  "slug": "case-inwin-127",
-  "name": "127 Black",
+  "slug": "case-inwin-a1-prime-white",
+  "name": "A1 Prime White",
   "brand": "InWin",
-  "type": "Mid tower",
+  "type": "Mini-ITX",
   "samplePriceCents": null,
-  "mpn": "IW-CS-127BLK",
-  "makerUrl": "https://www.in-win.com/en/gaming-chassis/127",
+  "mpn": "IW-A1PRIME-WHITE",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/a1-prime",
   "specs": {
-   "D": 476,
+   "D": 343,
    "W": 210,
-   "H": 445,
-   "slotsIn": 31,
+   "H": 273,
    "ff": [
-    "ATX",
-    "mATX",
     "ITX"
    ],
-   "gp": 345,
+   "gp": 320,
    "cc": 160,
    "psu": {
     "t": [
      "ATX"
     ],
-    "len": 200,
-    "pos": "top rear, above the motherboard",
-    "at": "top",
-    "y": 14,
-    "z": 109
+    "len": 140,
+    "pos": "top front, across the case",
+    "at": "cross",
+    "x1": 327,
+    "y": 12,
+    "z": 34
    },
-   "lay": "std",
+   "lay": "itx",
    "bd": {
-    "x": 40,
-    "y": 110
+    "x": 5,
+    "y": 15
    },
    "zones": [
-    {
-     "id": "front",
-     "label": "Front",
-     "ax": "v",
-     "x": 427,
-     "y": 146,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      -1,
-      0
-     ],
-     "dir": "in",
-     "rad": [
-      120,
-      240
-     ],
-     "opts": {
-      "120": 2
-     },
-     "at": {
-      "120": [
-       146,
-       266
-      ]
-     },
-     "cz": 107
-    },
-    {
-     "id": "bottom",
-     "label": "Bottom",
-     "ax": "h",
-     "x": 36,
-     "y": 391,
-     "w": 360,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      -1
-     ],
-     "dir": "in",
-     "rad": [
-      120,
-      240,
-      360
-     ],
-     "opts": {
-      "120": 3
-     },
-     "cz": 122
-    },
     {
      "id": "rear",
      "label": "Rear",
      "ax": "v",
      "x": 3,
-     "y": 127,
+     "y": 28.5,
      "w": 25,
      "from": "t",
      "inw": [
@@ -139643,32 +139861,220 @@
      "opts": {
       "120": 1
      },
-     "cz": 141
+     "cz": 132.5
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 198.7,
+     "y": 102,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom, under the floor",
+     "ax": "h",
+     "x": 52,
+     "y": 229,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 100,
+     "outer": 1
     }
    ],
-   "stock": [],
+   "stock": [
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ],
+    [
+     "side",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
    "sv": 1,
-   "tz": 22,
-   "ft": 22,
-   "inc": "No fans included",
+   "tz": 18,
+   "ft": 42,
+   "inc": "2 × InWin 120 mm ARGB fans (1 rear, 1 side), and InWin's own 750 W Gold power supply",
    "notes": [
-    "Some shops sell it with two InWin fans added.",
-    "InWin gives 345 to 370 mm for the graphics card. The shorter one is used here.",
-    "A radiator at the bottom needs the graphics card holder taken out.",
-    "Two 3.5-inch drives fit beside the power supply and two 2.5-inch drives behind the motherboard."
+    "It comes with a 750 W 80 PLUS Gold power supply fitted, so you may not need to buy one.",
+    "The graphics card can be up to 55 mm thick."
    ],
    "src": [
-    "InWin 127 product page",
-    "https://www.in-win.com/en/gaming-chassis/127"
+    "InWin A1 Prime product page",
+    "https://www.in-win.com/en/gaming-chassis/a1-prime"
    ],
    "look": {
     "col": [
      [
-      "Black",
-      "#26272a"
+      "White",
+      "#eceef0"
      ]
     ],
-    "fr": "mesh",
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-inwin-a1-prime-pink",
+  "name": "A1 Prime Pink",
+  "brand": "InWin",
+  "type": "Mini-ITX",
+  "samplePriceCents": null,
+  "mpn": "IW-A1PRIME-PINK",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/a1-prime",
+  "specs": {
+   "D": 343,
+   "W": 210,
+   "H": 273,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 320,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 140,
+    "pos": "top front, across the case",
+    "at": "cross",
+    "x1": 327,
+    "y": 12,
+    "z": 34
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 5,
+    "y": 15
+   },
+   "zones": [
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 28.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 132.5
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 198.7,
+     "y": 102,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "tray": 1
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom, under the floor",
+     "ax": "h",
+     "x": 52,
+     "y": 229,
+     "w": 240,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "cz": 100,
+     "outer": 1
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ],
+    [
+     "side",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 18,
+   "ft": 42,
+   "inc": "2 × InWin 120 mm ARGB fans (1 rear, 1 side), and InWin's own 750 W Gold power supply",
+   "notes": [
+    "It comes with a 750 W 80 PLUS Gold power supply fitted, so you may not need to buy one.",
+    "The graphics card can be up to 55 mm thick."
+   ],
+   "src": [
+    "InWin A1 Prime product page",
+    "https://www.in-win.com/en/gaming-chassis/a1-prime"
+   ],
+   "look": {
+    "col": [
+     [
+      "Pink",
+      "#efb4c0"
+     ]
+    ],
+    "fr": "solid",
     "sd": [
      "glass"
     ],

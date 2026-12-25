@@ -370,6 +370,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-silverstone-fara-515xr': { c: ['Black', 'White'] },
   'case-silverstone-seta-a2': { c: ['Black', 'Rose Gold'] },
   'case-silverstone-seta-a1': { c: ['Silver', 'Titanium', 'Rose Gold'] },
+  'case-inwin-a1-prime': { c: ['Black', 'White', 'Pink'] },
   'case-be-quiet-shadow-base-800-dx': { c: ['Black', 'White'] },
   'case-be-quiet-shadow-base-800-fx': { c: ['Black', 'White'] },
   'case-be-quiet-light-base-900-dx': { c: ['Black', 'White'] },

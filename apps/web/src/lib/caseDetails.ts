@@ -89,6 +89,7 @@ import { SETA_A2_TRAY } from './caseSetaA2';
 import { SETA_A1_TRAY } from './caseSetaA1';
 import { N515_TRAY } from './caseInwinN515';
 import { I127_TRAY } from './caseInwin127';
+import { A1P_TRAY } from './caseA1Prime';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -415,6 +416,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'seta-a1': SETA_A1_TRAY,
   'n515': N515_TRAY,
   'i127': I127_TRAY,
+  'a1-prime': A1P_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,

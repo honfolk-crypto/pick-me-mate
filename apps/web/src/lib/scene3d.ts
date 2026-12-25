@@ -709,8 +709,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       if (C.psu.x !== undefined) placePsu([0, 1, 0], [0, 0, 1], P(C.psu.x, C.psu.y ?? B - 9, C.psu.z ?? 8));
       else placePsu([0, 1, 0], [-1, 0, 0], P(C.psu.x1 ?? D - 9, C.psu.y ?? B - 9, C.psu.z ?? 10));
     } else if (C.psu.at === 'cross') {
-      // On the floor across the case, its fan down and its socket at the far side panel (Flux Rear).
-      placePsu([0, 0, 1], [0, 1, 0], P(C.psu.x1 ?? D - 9, B - 9, C.psu.z ?? 8));
+      // Across the case, its fan down and its socket at the far side panel: on the floor (Flux Rear), or under the roof (A1 Prime).
+      placePsu([0, 0, 1], [0, 1, 0], P(C.psu.x1 ?? D - 9, C.psu.y !== undefined ? C.psu.y + 86 : B - 9, C.psu.z ?? 8));
     } else if (C.psu.at === 'edge') {
       const [, y0, z1, y1] = psuEdge(atx ? 86 : 64, atx ? 150 : 125);
       if (C.psu.x1 !== undefined) placePsu([-1, 0, 0], [0, 0, -1], P(C.psu.x1, y0, z1));
