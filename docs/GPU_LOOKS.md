@@ -103,6 +103,10 @@ the band is a guess. The bracket's air
 holes come in a few kinds (`ventsFor`): rounded bars, PNY's triangles, ASRock's slanted slots, the Nitro+ RX 7000's woven
 slots, and none on the Founders Edition.
 
+## Far ends
+
+The end that faces the front glass is in `gpuEnds.ts`, one entry per line, read off reviewers' end-on photos (mostly HWCooling). PNY's three fan cards, XFX, Steel Legend and Challenger stop short there and show the heatsink. Lines without a clear photo of the end (Nitro+ 7000, AORUS Master, Taichi, PNY's slim cards, Gigabyte low profile) stay plain rather than guessed.
+
 ## Known limits
 
 - Small board parts, heat pipes and the number of fins are generic, not each card's own. Lettering is in a plain typeface

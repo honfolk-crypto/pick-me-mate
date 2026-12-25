@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import type { GpuSpecs, Part } from '@pcbuilder/shared';
 import { BACKS, EDGES, type BackPen } from './gpuBacks';
 import { badgeFor } from './gpuBadges';
+import { ENDS } from './gpuEnds';
 import { fanFor } from './gpuFans';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
 import { gpuBracket, styledGpu, ventsFor, type GpuRegistry } from './gpuStyles';
@@ -136,6 +137,18 @@ describe('graphics card looks', () => {
         expect(coverAt(t!, x), look).toBeGreaterThan(0);
         expect(coverAt(t!, x), look).toBeLessThanOrEqual(1);
       }
+    }
+  });
+
+  it('keeps everything on a far end on that end, and names a real line', () => {
+    for (const [look, end] of Object.entries(ENDS)) {
+      expect(GPU_LOOKS, look).toHaveProperty(look);
+      const spots = [...(end.pieces ?? []).flatMap((q) => q.p), ...(end.lines ?? []).flatMap((q) => q.p), ...(end.holes ?? []), ...(end.prints ?? []).map((q) => q.at)];
+      for (const at of spots) for (const n of at) {
+        expect(n, look).toBeGreaterThanOrEqual(0);
+        expect(n, look).toBeLessThanOrEqual(1);
+      }
+      for (const q of end.pieces ?? []) expect(q.up ?? 0.35, look).toBeLessThanOrEqual(0.5);
     }
   });
 

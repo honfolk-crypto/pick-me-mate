@@ -16,6 +16,7 @@ import { badgeCanvas, badgeFor, type Badge, type Draw } from './gpuBadges';
 import { fanFor } from './gpuFans';
 import { GPU_LOOKS, type GpuLook, type GpuLookId, type PowerPlugs } from './gpuLookList';
 import { cutRound, gpuBlades, inside, plate, ribbon, solid, turned, type Pt } from './gpuShapes';
+import { ENDS } from './gpuEnds';
 import { coverAt, GPU_TOPS } from './gpuTops';
 import { SHROUDS, type Kit, type Paint, type Shroud } from './gpuShrouds';
 
@@ -322,6 +323,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   const B = c.look ? BACKS[c.look] : PLAIN_BACK;
   const T0 = c.look ? GPU_TOPS[c.look] : undefined;
   const T = c.fans < 3 && T0?.two ? T0.two : T0;
+  const E = c.look ? ENDS[c.look] : undefined;
   /** The front edge's rounding where it rolls over into the top edge. */
   const roll = T?.roll ? Math.max(0, Math.min(T.roll, yt - (fy + r + 3.4), zBody - sinkTop - 2)) : 0;
   const plugX = (c.fans < 3 && L.plug.two ? L.plug.two : L.plug.at) * len;
@@ -364,7 +366,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const zHigh = sinkTop + 3;
     const low = (x: number, y: number) => {
       const end = x < 1.5 || x > len - 1.5;
-      if (end) return zLow;
+      if (end) return x > len / 2 && E?.cover ? th * (1 - E.cover) : zLow;
       if (T && y > fy) {
         // The line's own edge, opened up round the power plugs.
         const z = Math.max(zLow, Math.min(zHigh, th * (1 - coverAt(T, x / len))));
@@ -452,8 +454,44 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       pile.add(skin, ...lattice(x0, x1, z0, z1, h + 0.75, arch));
       for (const f of [0.13, 0.5, 0.87]) for (const z of [z0, z1]) if (!arch || z > z0 || f * len < arch[0] || f * len > arch[1]) pile.add(steel, ...screw(1.7).map((g) => g.translate(f * len, h + 0.75, z)));
     }
-    // Vent slots in the far end.
-    if (h > 90 && !c.fe) for (let i = 0; i < 6; i++) pile.add(dark, cube(len - 0.3, len + 0.15, fy - 32 + i * 11, fy - 24.5 + i * 11, BACK + 4, Math.max(BACK + 7, sinkTop - 2)));
+    // The far end: the line's own pieces, seams and support bracket holes.
+    if (E) {
+      const flat = outline.filter(([x]) => x > len - 0.6).map(([, y]) => y);
+      const [e0, e1] = [Math.min(...flat), Math.max(...flat)];
+      const on = ([u, v]: Pt): Pt => [e0 + 0.6 + (e1 - e0 - 1.2) * u, th * (1 - v)];
+      const strip = (p: Pt[], w: number) => alongX(ribbon(p.map(on), w), len - 0.4, len + 0.2);
+      for (const { p, up = 0.35, ...q } of E.pieces ?? []) pile.add(paint({ ...q, col: tone(q.col) }), alongX(p.map((q) => on(q)), len - 0.6, len + up));
+      for (const { p, w = 0.6, col = '#0f1012' } of E.lines ?? []) pile.add(paint({ col: c.white ? '#a9adb5' : col }), strip(p, w));
+      for (const q of E.holes ?? []) {
+        const [y, z] = on(q);
+        pile.add(steel, new THREE.CylinderGeometry(2.5, 2.7, 0.7, 24).rotateZ(-Math.PI / 2).translate(len + 0.08, y, z));
+        pile.add(dark, new THREE.CylinderGeometry(1.45, 1.45, 0.72, 18).rotateZ(-Math.PI / 2).translate(len + 0.12, y, z));
+      }
+      for (const e of E.prints ?? []) {
+        const [w, tall] = [(e1 - e0) * e.w, th * e.tall];
+        const t = picture(w, tall, 8, (g) => {
+          if (!e.d) return words(g, e.s!, w / 2, tall / 2, w * 0.98, tone(e.ink), e, tall * 0.8);
+          const k = Math.min(w, tall) / 2;
+          g.translate(w / 2, tall / 2);
+          g.scale(k, k);
+          e.d(g, tone(e.ink));
+        }, reg);
+        if (!t) continue;
+        const mesh = new THREE.Mesh(reg.geo(new THREE.PlaneGeometry(w, tall)), reg.mat(ink(t)));
+        // Facing out of the end, the backplate at the top.
+        mesh.setRotationFromMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(1, 0, 0)));
+        const [y, z] = on(e.at);
+        mesh.position.set(len + 0.48, y, z);
+        group.add(mesh);
+      }
+      if (E.cover) {
+        // The heatsink's end plate, with the ends of its pipes.
+        const nickel = reg.mat({ color: '#8a8c90', metalness: 0.8, roughness: 0.4 });
+        const [z0, z1] = [BACK + 4.5, th * (1 - E.cover) + 2];
+        pile.add(nickel, cube(len - 5, len - 4.4, yb + 9, yt - 9, z0, z1));
+        for (let i = 0; i < 5; i++) pile.add(nickel, new THREE.SphereGeometry(3, 16, 8).translate(len - 4.4, yb + (yt - yb) * (0.18 + i * 0.16), z0 + (z1 - z0) * (i % 2 ? 0.72 : 0.42)));
+      }
+    }
   }
 
   // ----- the line's own front -----
