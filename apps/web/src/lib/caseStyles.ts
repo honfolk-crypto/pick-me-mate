@@ -18,7 +18,13 @@ import { RIDGE } from './caseRidge';
 import { Q58 } from './caseQ58';
 import { bentSlots, Y70, Y70_TOUCH } from './caseY70';
 import { TERRA } from './caseTerra';
-import { VIEW_380 } from './caseView380';
+import { MOOD } from './caseMood';
+import { NCORE_100_AIR, NCORE_100_MAX } from './caseNcore100';
+import { TOWER_100 } from './caseTower100';
+import { TOWER_200 } from './caseTower200';
+import { TOWER_250, TOWER_300, TOWER_600 } from './caseTower';
+import { VIEW_270, VIEW_270_WS } from './caseView270';
+import { VIEW_380, VIEW_380_WS } from './caseView380';
 import { VIEW_390_AIR, VIEW_390_TG } from './caseView390';
 import { VISION_M, VISION_M_DIGITAL } from './caseVisionM';
 import { INF } from './caseLancool217Inf';
@@ -30,7 +36,86 @@ import { RETRO_260, RETRO_360 } from './caseRetro';
 import { XT_VIEW } from './caseXtView';
 import { FRAME_4500X } from './caseFrame4500x';
 import { AIR_5400 } from './caseAir5400';
-import { FRAME_5000D } from './caseFrame5000d';
+import { CORSAIR_2000D } from './case2000d';
+import { DEEPCOOL_CC360 } from './caseCc360';
+import { DEEPCOOL_CH270_DIGITAL } from './caseCh270';
+import { ANTEC_C3 } from './caseC3';
+import { ANTEC_C7 } from './caseC7';
+import { ASUS_A21 } from './caseA21';
+import { TUF_GT302 } from './caseGt302';
+import { ROG_HYPERION } from './caseHyperion';
+import { LIGHT_BASE_500 } from './caseLightBase';
+import { LIGHT_BASE_900 } from './caseLightBase900';
+import { D31_MESH, D31_SCREEN, D31_SOLID, D41_MESH, D41_SCREEN, D41_SOLID } from './caseD31';
+import { TK_1, TK_2 } from './caseTk';
+import { TK_3 } from './caseTk3';
+import { TK_4, TK_4_WOOD } from './caseTk4';
+import { TK_5 } from './caseTk5';
+import { TK_0 } from './caseTk0';
+import { CERES_300, CERES_330, CERES_350, CERES_500 } from './caseCeres';
+import { CORE_P3 } from './caseCoreP3';
+import { TR100 } from './caseTr100';
+import { VIEW_600 } from './caseView600';
+import { TR300, TR300_WS } from './caseTr300';
+import { S200 } from './caseS200';
+import { ELITE_301 } from './caseElite301';
+import { FLUX_PRO, FLUX_PRO_DIGITAL, FLUX_PRO_NOCTUA } from './caseFluxPro';
+import { FLUX_M } from './caseFluxM';
+import { SILENT_802 } from './caseSilent802';
+import { FARA_514X } from './caseFara514x';
+import { FARA_511Z, FARA_512Z } from './caseFara51xz';
+import { FARA_312Z } from './caseFara312z';
+import { FARA_513 } from './caseFara513';
+import { FARA_311 } from './caseFara311';
+import { A5 } from './caseInwinA5';
+import { DLITE } from './caseInwinDlite';
+import { W50 } from './caseInwinW50';
+import { FRAME_4000D, FRAME_4000D_WOOD } from './caseFrame4000d';
+import { A31 } from './caseA31';
+import { A32 } from './caseA32';
+import { ELITE_502 } from './caseElite502';
+import { C102 } from './caseC102';
+import { VIEW_170, VIEW_170_WS } from './caseView170';
+import { VIEW_200 } from './caseView200';
+import { VIEW_370 } from './caseView370';
+import { VIEW_290 } from './caseView290';
+import { ARCUS_280, ARCUS_380 } from './caseArcus';
+import { VISION_330 } from './caseVision330';
+import { S370_WS } from './caseS370';
+import { S380 } from './caseS380';
+import { T500_AIR, T500_TG } from './caseT500';
+import { C750_AIR, C750_TG } from './caseC750';
+import { C700_AIR, C700_TG } from './caseC700';
+import { CTE_E550, CTE_E600, CTE_E660 } from './caseCteE';
+import { H570 } from './caseH570';
+import { AX500 } from './caseAx500';
+import { V350 } from './caseV350';
+import { DIVIDER_170 } from './caseDivider170';
+import { DIVIDER_370 } from './caseDivider370';
+import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
+import { FLUX_REAR } from './caseFluxRear';
+import { SUGO_16 } from './caseSugo16';
+import { HAF_500 } from './caseHaf500';
+import { NR200P_V2, NR200P_V3 } from './caseNr200pV2';
+import { TD300 } from './caseTd300';
+import { MASTERFRAME_600, MASTERFRAME_600_MESH } from './caseMasterFrame600';
+import { FORGE_320 } from './caseForge320';
+import { VELOX_300 } from './caseVelox300';
+import { VIEW_380_XL, VIEW_380_XL_WS } from './caseView380Xl';
+import { PANO_100R, PANO_110R, PANO_130R, PANO_M100R, PANO_M110R } from './casePano';
+import { P20C, P20CE } from './caseP20c';
+import { PRIME_AP202 } from './caseAp202';
+import { PRIME_AP303 } from './caseAp303';
+import { PROART_PA401 } from './casePa401';
+import { PROART_PA602, PROART_PA602_WOOD } from './casePa602';
+import { ANTEC_FLUX } from './caseFlux';
+import { DEEPCOOL_CH360_DIGITAL } from './caseCh360';
+import { DEEPCOOL_CG530 } from './caseCg530';
+import { DEEPCOOL_CG580, DEEPCOOL_CG580_MESH } from './caseCg580';
+import { DEEPCOOL_CH160, DEEPCOOL_CH160_MESH, DEEPCOOL_CH160_PLUS } from './caseCh160';
+import { CORSAIR_7000D } from './case7000d';
+import { CORSAIR_9000D } from './case9000d';
+import { FRAME_5000D, FRAME_5000D_WOOD, FRAME_5000D_WORKSTATION } from './caseFrame5000d';
 import { HYTE_X50 } from './caseHyteX50';
 import { TORRENT_1, TORRENT_1_RGB } from './caseTorrent';
 import { TORRENT_COMPACT, TORRENT_COMPACT_RGB } from './caseTorrentCompact';
@@ -38,7 +123,6 @@ import { TORRENT } from './caseTorrent2';
 import { DEEPCOOL } from './caseDeepCool';
 
 /** The View 270's round holes, 3.9 mm in straight rows. */
-const DOTS: Pattern = { k: 'dots', p: 5.25, open: 0.44 };
 
 /** The long rounded edges of a roof (`low` 0) or base rail (`low` 1), R mm in radius (the North: 10), on both sides, `on` mm further than the curve. */
 function roundEdges(k: CaseKit, d0: number, d1: number, low: 0 | 1, R = 10, on = low ? 4 : 2) {
@@ -337,11 +421,11 @@ const lancool207 = (digital: boolean): CaseStyle => ({
   top(k) {
     const { W, m } = k;
     const r: Rect = [14, 9, 408, W - 9];
-    k.plate('top', [0, 0, 419.4, W], -2, 0, m.shell, [{ r, rad: 2 }, { r: [413, W - 147, 420, W - 73], rad: 1 }], 1);
+    k.plate('top', [0, 0, 419.4, W], -2, 0, m.shell, [{ r, rad: 2 }, { r: [413, W - 147, 418.4, W - 73], rad: 1 }], 1);
     k.mesh('top', r, -1, { k: 'hex', p: 3, open: 0.5 });
     // The steel under it: its opening is wider between the shorter slots of the middle row.
     const z = (w: number) => W - w;
-    const wide = [[60, 154], [163, 233], [279, 335]].map(([a, b]): [number, number][] => [[b!, z(124)], [b!, z(144)], [a!, z(144)], [a!, z(124)]]);
+    const wide = [[63, 111], [165, 233], [281, 335]].map(([a, b]): [number, number][] => [[b!, z(124)], [b!, z(144)], [a!, z(144)], [a!, z(124)]]);
     k.plate('top', [2, 6, 428, W - 6], -5, -3.8, m.inner, [
       { pts: [[388, z(36)], [388, z(124)], ...wide.reverse().flat(), [15, z(124)], [15, z(36)]] },
       ...slotRows(W, [28.2, 153.2], [[17, 101], [111, 195], [204, 288], [298, 382]]),
@@ -495,7 +579,21 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   ...MAKERS,
   ...HYTE_X50,
   ...FRAME_4500X,
+  '2000d-airflow': CORSAIR_2000D,
+  cc360: DEEPCOOL_CC360,
+  cg530: DEEPCOOL_CG530,
+  'ch270-digital': DEEPCOOL_CH270_DIGITAL,
+  'ch360-digital': DEEPCOOL_CH360_DIGITAL,
+  cg580: DEEPCOOL_CG580,
+  'cg580-mesh': DEEPCOOL_CG580_MESH,
+  ch160: DEEPCOOL_CH160,
+  'ch160-mesh': DEEPCOOL_CH160_MESH,
+  'ch160-plus': DEEPCOOL_CH160_PLUS,
+  '7000d-airflow': CORSAIR_7000D,
+  '9000d': CORSAIR_9000D,
   'frame-5000d': FRAME_5000D,
+  'frame-5000d-wood': FRAME_5000D_WOOD,
+  'frame-5000d-workstation': FRAME_5000D_WORKSTATION,
   'air-5400': AIR_5400,
   ...XT_VIEW,
   'h3-flow': H3_FLOW,
@@ -1914,7 +2012,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       vent: { k: 'square', p: 6.4, open: 0.46 },
       ventPts: [[79, 21], [182, 21], [182, 302], [147, 302], [147, 212], [79, 212]],
       covers: { k: 'square', p: 6.4, open: 0.42 },
-      areas: [{ r: [47, 21, 75, 48], p: { k: 'square', p: 6.4, open: 0.46 }, rad: 0 }, { r: [24, 304, 184, 314], p: { k: 'square', p: 6.4, open: 0.46 }, rad: 0 }],
+      areas: [{ r: [47, 21, 75, 48], p: { k: 'square', p: 6.4, open: 0.46 }, rad: 0 }, { r: [24, 310.5, 184, 316], p: { k: 'square', p: 6.4, open: 0.46 }, rad: 0 }],
       slotW: 106,
       screws: [],
     },
@@ -2125,86 +2223,8 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
       void trayZ;
     },
   },
-  'frame-4000d': {
-    front1: 448,
-    back: {
-      slots: 7,
-      vent: { k: 'y', p: 13, open: 0.3 },
-      ventPts: [[96, 40], [229, 40], [229, 190], [96, 190]],
-      covers: { k: 'y', p: 8, open: 0.3 },
-      screws: [12, 372],
-      screwLen: 9,
-    },
-    feet: { len: 28, wid: 28, h: 26, rear: 0, front: 0, side: 0, frontPair: null, cap: 'shell', rad: 2 },
-    tray: {},
-    shroud: { open: 1, top: [{ r: [36, 78, 256, 205], p: { k: 'y', p: 11, open: 0.3 } }, { r: [30, 42, 119, 68] }, { r: [141, 42, 239, 68] }], side: [], mat: 'inner' },
-    front(k) {
-      const { W, D, H, m } = k;
-      // The frame: four square edges, sloping in to a panel set back 14 mm.
-      for (const g of [0, 1]) {
-        const z = (w: number) => (g ? w : W - w);
-        k.plate('top', [[448, z(0)], [D, z(0)], [D, z(9)], [D - 14, z(27)], [448, z(27)]], -H + 4, 0, m.shell);
-        k.box('front', g ? [W - 26, H - 4, W - 1, H] : [1, H - 4, 26, H], -36, -1, m.rubber);
-      }
-      k.plate('side', [[448, 0], [D, 0], [D, 7], [D - 14, 25], [448, 25]], 27 - W, -27, m.shell);
-      k.box('top', [448, 0, D, W], -4, 0, m.shell);
-      // Large three-armed holes pressed in and out: a second layer behind gives them their depth.
-      const r: Rect = [44, 42, 197, 432];
-      const big = { k: 'y', p: 15.3, open: 0.31, at: [44, 42] } as Pattern;
-      k.plate('front', [27, 25, 212, 446], -16, -14, m.shell, [{ r, rad: 2 }]);
-      k.mesh('front', r, -14.2, big, [], 2);
-      k.mesh('front', r, -18, big, [], 2, m.trim);
-      k.mesh('front', [36, 34, 204, 440], -26, { k: 'square', p: 1.5, open: 0.55 }, [], 0, m.dark);
-      k.text('front', 'CORSAIR', 120, 439, 4.2, -13.8, { spacing: 0.22, weight: 600 });
-      // The ports strip along the bottom.
-      k.box('front', [27, 447, 212, 467], -34, -12, m.trim);
-      k.disc('front', 76, 457, 8.6, -12, -11.4, m.dark);
-      k.disc('front', 76, 457, 7.8, -11.4, -10.6, m.trim);
-      k.ring('front', 76, 457, 6, 0.6, -10.6, m.logo);
-      for (const a of [Math.PI / 2, (Math.PI * 7) / 6, (Math.PI * 11) / 6]) k.disc('front', 76 + Math.cos(a) * 4, 457 - Math.sin(a) * 4, 1, -10.6, -10.3, m.logo);
-      ports(k, 'front', 'u', 457, [['jack', 100], ['usb', 121], ['usb', 146], ['c', 167]], -12);
-      k.plate('front', [6, 6, W - 6, 456], 446.5 - D, 448 - D, m.inner, [{ r: [40, 30, W - 40, 440], rad: 6 }]);
-    },
-    top(k) {
-      const { W, m } = k;
-      const r: Rect = [14, 14, 436, W - 14];
-      k.plate('top', [0, 0, 448, W], -2, 0, m.shell, [{ r, rad: 4 }], 2);
-      k.mesh('top', r, -0.8, { k: 'hex', p: 2.8, open: 0.5 }, [], 4);
-      k.plate('top', [4, 6, 446, W - 6], -5, -3.8, m.inner, [{ r: [30, 90, 420, 204], rad: 6 }]);
-    },
-    bottom(k) {
-      const { W, D, m } = k;
-      const r: Rect = [24, 48, 190, W - 42];
-      k.plate('bottom', [0, 0, D - 36, W], -2, 0, m.shell, [{ r, rad: 3 }]);
-      k.mesh('bottom', r, -1, { k: 'y', p: 11, open: 0.3 });
-      k.plate('bottom', [0, 44, 196, W - 38], 0, 3, m.dark, [{ r: [16, 50, 100, 116], rad: 2 }, { r: [106, 50, 190, 116], rad: 2 }, { r: [16, 122, 100, W - 44], rad: 2 }, { r: [106, 122, 190, W - 44], rad: 2 }], 2);
-      k.mesh('bottom', [16, 50, 190, W - 44], 1.5, { k: 'square', p: 1.6, open: 0.5 }, [], 2, m.dark);
-      frame(k, 'bottom', [220, 50, 300, W - 40], 1.5, 0, 1, m.shell);
-      k.box('back', [96, k.floor, 126, k.floor + 4], 0, 6, m.dark);
-    },
-    sides(k) {
-      const { W, D, m } = k;
-      sideFrame(k, 448, [16, 22, 440, 352]);
-      glassPanel(k, 'side', [0, 1, 447, 359], -4, 0, [12, 24, 6, 6]);
-      k.text('side', 'CORSAIR', 228, 13, 4.2, -0.05, { spacing: 0.22, weight: 600 });
-      // The perforated skirt over the power supply.
-      const v: Rect = [20, 366, 435, 452];
-      k.plate('side', [0, 361, 447, 459], -2, 0, m.shell, [{ r: v, rad: 1 }], 1);
-      k.mesh('side', v, -1, { k: 'y', p: 7, open: 0.3 }, [], 1);
-      const f: Rect = [D - 432, 44, D - 290, 430];
-      k.plate('far', [D - 447, 1, D, 459], -2, 0, m.shell, [{ r: f, rad: 1 }], 1);
-      k.mesh('far', f, -1, { k: 'y', p: 7, open: 0.3 }, [], 1);
-    },
-    inside(k, _L, o) {
-      const { m } = k;
-      // A plain plate beside the board; fans can take its place.
-      if (o.fans('sidepanel')) return;
-      k.plate('tray', [277, 55, 392, 352], 0, 1.6, m.shell, [{ r: [308, 228, 314, 312], rad: 3 }], 2);
-      // The graphics card's support arm in its slot.
-      k.disc('tray', 311, 300, 5, 1.6, 9, m.dark);
-      k.disc('tray', 311, 300, 3, 9, 11, m.metal);
-    },
-  },
+  'frame-4000d': FRAME_4000D,
+  'frame-4000d-wood': FRAME_4000D_WOOD,
 
   '3500x': {
     front1: 452,
@@ -2656,92 +2676,107 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
     },
   },
 
-  'flux-pro': {
-    front1: 500,
-    back: {
-      slots: 8,
-      slotW: 102,
-      vent: { k: 'square', p: 8.5, open: 0.4 },
-      ventPts: [[94, 34], [232, 34], [232, 405], [158, 405], [158, 246], [94, 246]],
-      covers: { k: 'square', p: 7, open: 0.4 },
-      screws: [16, 480],
-      screwLen: 9,
-    },
-    feet: { len: 62, wid: 30, h: 22, rear: 6, front: 28, side: 4, slope: [6, 14], cap: 'shell' },
-    tray: {},
-    shroud: { open: 1, top: [{ r: [30, 60, 145, 215], p: { k: 'square', p: 8.5, open: 0.45 } }, { r: [153, 72, 272, 205], rad: 14 }, { r: [276, 72, 393, 205], rad: 14 }], side: [], mat: 'inner' },
-    front(k) {
-      const { W, D, m } = k;
-      const [h0, h1] = [2, 523];
-      // A thin dark edge, then the wooden frame, its pieces mitred and sloping in to the mesh.
-      k.plate('front', [0, h0, W, h1], 500 - D, -5, m.shell, [{ r: [7, h0 + 7, W - 7, h1 - 7], rad: 3 }], 4);
-      const [o, i]: [Rect, Rect] = [[6, 8, W - 6, 517], [24, 27, W - 24, 499]];
-      const ring = (a: Rect, b: Rect, d0: number, d1: number) => {
-        const [p, q] = [[[a[0], a[1]], [a[2], a[1]], [a[2], a[3]], [a[0], a[3]]], [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]] as [number, number][][];
-        for (let n = 0; n < 4; n++) k.plate('front', [p![n]!, p![(n + 1) % 4]!, q![(n + 1) % 4]!, q![n]!], d0, d1, m.wood);
-      };
-      ring(o, [18, 20, W - 18, 505], -16, 0);
-      ring([18, 20, W - 18, 505], i, -18, -4);
-      k.mesh('front', i, -14, { k: 'round', p: 3.4, open: 0.45 });
-      // Folds run up across the mesh from lower left to upper right.
-      for (const c of [166, 272, 378, 484, 590]) {
-        const at = (u: number) => c - 0.72 * (u - i[0]);
-        const lo = Math.max(i[0], i[0] + (c + 5 - i[3]) / 0.72);
-        const hi = Math.min(i[2], i[0] + (c - 5 - i[1]) / 0.72);
-        if (hi - lo > 12) k.plate('front', [[lo, at(lo) - 5], [hi, at(hi) - 5], [hi, at(hi) + 5], [lo, at(lo) + 5]], -14, -10, m.shell);
-      }
-      k.text('front', 'Antec', W - 12, 470, 8, 0.1, { turn: Math.PI / 2, weight: 500, spacing: 0.06, color: '#2a1c14' });
-      k.plate('front', [5, 5, W - 5, 519], 498.5 - D, 500 - D, m.inner, [162, 303, 445].map((v) => ({ c: [122, v] as [number, number], rad: 67 })));
-    },
-    top(k) {
-      const { W, m } = k;
-      const r: Rect = [10, W - 165, 494, W - 22];
-      k.plate('top', [0, 0, 502, W], -2, 0, m.shell, [{ r, rad: 2 }], 2);
-      k.mesh('top', r, -0.8, { k: 'hex', p: 5.6, open: 0.45 }, [], 2);
-      k.plate('top', [4, 6, 498, W - 6], -5, -3.8, m.inner, [{ r: [30, W - 152, 480, W - 40], rad: 5 }]);
-      const at = W - 213;
-      k.plate('top', [472, at - 7, 488, at + 7], 0, 0.9, m.trim, [], 2);
-      k.ring('top', 480, at, 3.2, 0.35, 0.9, m.logo);
-      for (const d of [458, 444]) k.plate('top', [d - 3.5, at - 3.5, d + 3.5, at + 3.5], 0, 0.8, m.trim, [], 1);
-      ports(k, 'top', 'u', at, [['usb', 424], ['usb', 404], ['c', 386], ['jack', 370]], 0);
-      k.text('top', 'FLUX PRO', 484, W - 11, 4, 0.1, { weight: 600, spacing: 0.15, turn: Math.PI });
-    },
-    bottom(k) {
-      const { W, D, m } = k;
-      const r: Rect = [24, 48, 470, W - 48];
-      k.plate('bottom', [0, 0, D - 4, W], -2, 0, m.shell, [{ r, rad: 6 }], 2);
-      k.mesh('bottom', r, -1, { k: 'slot', p: 9, q: 30, open: 0.45 }, [], 6);
-      k.plate('bottom', [18, 42, 480, W - 42], 0, 3, m.dark, [{ r, rad: 6 }], 6);
-      k.mesh('bottom', r, 1, { k: 'square', p: 1.6, open: 0.5 }, [], 6, m.dark);
-      for (let u = 40; u < 400; u += 46) k.plate('bottom', [[u, r[3]], [u + 6, r[3]], [u + 72, r[1]], [u + 66, r[1]]], 1, 3, m.dark);
-    },
-    sides(k) {
-      const { D, m } = k;
-      sideFrame(k, 500, [18, 24, 486, 400]);
-      glassPanel(k, 'side', [0, 1, 499, 404], -4, 0, [10, 24, 6, 5]);
-      const skirt = { k: 'hex', p: 4.6, open: 0.42 } as const;
-      for (const f of ['side', 'far'] as const) {
-        const u = (d: number) => (f === 'side' ? d : D - d);
-        const r = (a: number, b: number, c: number, e: number): Rect => (f === 'side' ? [a, b, c, e] : [u(c), b, u(a), e]);
-        const cut: Hole[] = [{ r: r(14, 416, 488, 512), rad: 2 }];
-        k.plate(f, r(0, 406, 499, 523), -2, 0, m.shell, cut, 1);
-        k.mesh(f, r(14, 416, 488, 512), -1, skirt, [], 2);
-      }
-      k.plate('far', [D - 499, 1, D, 404], -2, 0, m.shell, [], 1);
-      // The temperature display: CPU and graphics card, with example readings as in Antec's pictures.
-      k.plate('side', [412, 415, 486, 441], -2, 0.5, m.dark, [], 2);
-      k.plate('side', [414, 417, 484, 439], 0.5, 0.8, k.paint('#050608', { roughness: 0.15 }), [], 1.5);
-      const lcd = '#e8f2ff';
-      k.text('side', '42.8', 434, 430, 9, 1, { color: lcd, spacing: 0.02 });
-      k.text('side', '45.2', 466, 430, 9, 1, { color: lcd, spacing: 0.02 });
-      k.text('side', 'CPU', 426, 421, 2.6, 1, { color: lcd });
-      k.text('side', 'GPU', 458, 421, 2.6, 1, { color: lcd });
-    },
-    inside(k) {
-      const { m } = k;
-      k.box('tray', [337, 4, 339, 400], 0, 4, m.inner);
-    },
-  },
+  c3: ANTEC_C3,
+  c7: ANTEC_C7,
+  a21: ASUS_A21,
+  gt302: TUF_GT302,
+  hyperion: ROG_HYPERION,
+  pano130: PANO_130R,
+  pano110: PANO_110R,
+  pano100: PANO_100R,
+  panom110: PANO_M110R,
+  panom100: PANO_M100R,
+  'light-base-500': LIGHT_BASE_500,
+  'light-base-900': LIGHT_BASE_900,
+  'd31-mesh': D31_MESH,
+  'd31-std': D31_SOLID,
+  'd31-sc': D31_SCREEN,
+  'd41-mesh': D41_MESH,
+  'd41-std': D41_SOLID,
+  'd41-sc': D41_SCREEN,
+  'tk-1': TK_1,
+  'tk-2': TK_2,
+  'tk-3': TK_3,
+  'tk-4': TK_4,
+  'tk-4-wood': TK_4_WOOD,
+  'tk-5': TK_5,
+  'tk-0': TK_0,
+  'ceres-300': CERES_300,
+  'ceres-330': CERES_330,
+  'ceres-350': CERES_350,
+  'ceres-500': CERES_500,
+  'core-p3': CORE_P3,
+  tr100: TR100,
+  s200: S200,
+  'elite-301': ELITE_301,
+  'flux-m': FLUX_M,
+  'silent-802': SILENT_802,
+  'fara-514x': FARA_514X,
+  'fara-511z': FARA_511Z,
+  'fara-512z': FARA_512Z,
+  'fara-312z': FARA_312Z,
+  'fara-513': FARA_513,
+  'fara-311': FARA_311,
+  'inwin-a5': A5,
+  'dlite': DLITE,
+  'w50': W50,
+  'a31': A31,
+  'a32': A32,
+  'elite-502': ELITE_502,
+  'c102': C102,
+  'view-170': VIEW_170,
+  'view-170-ws': VIEW_170_WS,
+  'view-200': VIEW_200,
+  'view-370': VIEW_370,
+  'view-290': VIEW_290,
+  'arcus-380': ARCUS_380,
+  'arcus-280': ARCUS_280,
+  'vision-330': VISION_330,
+  's370-ws': S370_WS,
+  's380': S380,
+  't500-air': T500_AIR,
+  't500-tg': T500_TG,
+  'c750-air': C750_AIR,
+  'c750-tg': C750_TG,
+  'c700-air': C700_AIR,
+  'c700-tg': C700_TG,
+  'cte-e600': CTE_E600,
+  'cte-e660': CTE_E660,
+  'cte-e550': CTE_E550,
+  'h570': H570,
+  'ax500': AX500,
+  'v350': V350,
+  'divider-170': DIVIDER_170,
+  'divider-370': DIVIDER_370,
+  'shadow-800': SHADOW_800,
+  'shadow-800-dx': SHADOW_800_DX,
+  'shadow-800-fx': SHADOW_800_FX,
+  'flux-rear': FLUX_REAR,
+  'sugo-16': SUGO_16,
+  'haf-500': HAF_500,
+  'nr200p-v2': NR200P_V2,
+  'nr200p-v3': NR200P_V3,
+  td300: TD300,
+  'masterframe-600': MASTERFRAME_600,
+  'masterframe-600-mesh': MASTERFRAME_600_MESH,
+  'forge-320': FORGE_320,
+  'velox-300': VELOX_300,
+  'view-600': VIEW_600,
+  tr300: TR300,
+  'tr300-ws': TR300_WS,
+  'view-380-xl': VIEW_380_XL,
+  'view-380-xl-ws': VIEW_380_XL_WS,
+  p20c: P20C,
+  p20ce: P20CE,
+  ap202: PRIME_AP202,
+  ap303: PRIME_AP303,
+  pa401: PROART_PA401,
+  pa602: PROART_PA602,
+  'pa602-wood': PROART_PA602_WOOD,
+  flux: ANTEC_FLUX,
+  'flux-pro': FLUX_PRO,
+  'flux-pro-digital': FLUX_PRO_DIGITAL,
+  'flux-pro-noctua': FLUX_PRO_NOCTUA,
   'h9-2023': firstH9((k) => {
     const { W, D, m } = k;
     const r: Rect = [12, W - 214, D - 12, W - 12];
@@ -2824,125 +2859,20 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   // Measured on the scale drawings in Thermaltake's manual. The steel back stands 18 mm in from the end of the published
   // depth, which counts the cover over the slots' screws.
   'view-380': VIEW_380,
+  'view-380-ws': VIEW_380_WS,
+  mood: MOOD,
+  'tower-300': TOWER_300,
+  'tower-600': TOWER_600,
+  'tower-250': TOWER_250,
+  'tower-200': TOWER_200,
+  'tower-100': TOWER_100,
+  'ncore-100-air': NCORE_100_AIR,
+  'ncore-100-max': NCORE_100_MAX,
   'view-390-air': VIEW_390_AIR,
   'view-390-tg': VIEW_390_TG,
 
-  'view-270': {
-    front1: 448,
-    back: {
-      slots: 7,
-      slotW: 98,
-      vent: DOTS,
-      ventPts: [[85, 27], [210.3, 27], [210.3, 169], [85, 169]],
-      covers: { k: 'dots', p: 4.1, open: 0.55 },
-      areas: [{ r: [178.8, 170, 210.3, 337], p: DOTS, rad: 0 }],
-      screwLen: 9,
-    },
-    tray: {},
-    shroud: { open: 1, top: [
-        { r: [56, 77, 306, 203], p: DOTS },
-        { r: [338, 77, 402, 203], p: DOTS },
-        { r: [307, 77, 337, 147], p: DOTS },
-        { r: [310, 149.5, 334, 199], rad: 4 },
-        { r: [57, 37.5, 169, 60], rad: 4 },
-        { r: [181, 37.5, 294, 60], rad: 4 },
-        { r: [310, 37.5, 362, 60], rad: 4 },
-      ], side: [], mat: 'inner' },
-    front(k) {
-      const { W, D, m } = k;
-      const band = { k: 'dots', p: 2.4, open: 0.4 } as const;
-      k.plate('front', [0.5, 1, W, 359], -5, 0, m.glass);
-      k.plate('front', [0.5, 1, W, 359], -5.6, -5.1, m.frit, [{ r: [0.7, 20, 190, 338], rad: 1 }]);
-      // Under the glass a band of mesh, plain at its far end.
-      k.plate('front', [0, 360, W, 436], -3, 0, m.shell, [{ r: [2, 365, 190.5, 431], rad: 1 }]);
-      k.mesh('front', [2, 365, 190.5, 431], -1, band);
-      // The frame behind the glass: a post on the far side, a beam above, the shroud's edge below.
-      k.plate('front', [4, 2, W - 5, 436], 446.4 - D, 448 - D, m.inner, [{ r: [28, 17, 196, 337], rad: 5 }, { r: [4.5, 17, 27, 337] }]);
-      for (const v of [66, 166, 275]) (k.disc('front', 214, v, 3.6, 448 - D, 449 - D, m.metal), k.disc('front', 214, v, 1.7, 449 - D, 449.1 - D, m.dark));
-    },
-    top(k) {
-      const { W, D, m } = k;
-      const g = (a: number, w0: number, b: number, w1: number): Rect => [a, W - w1, b, W - w0];
-      const r = g(33, 18, 435, 190.5);
-      k.plate('top', [18, 1, D - 5, W - 3], -2, 0, m.shell, [{ r: g(30, 15, 438, 193.5), rad: 5 }], 1);
-      k.plate('top', g(30.6, 15.6, 437.4, 193), -1.4, -0.6, m.shell, [{ r, rad: 3 }], 4);
-      k.mesh('top', r, -0.9, { k: 'square', p: 2.4, open: 0.48 }, [], 3);
-      // The steel under the filter: long slots 105 and 125 mm from the outer row, round holes between.
-      const open = [g(46, 28, 435, 115), g(46, 131.6, 435, 136.8), g(46, 152.5, 435, 179.5)];
-      const spans = [[46, 132], [147, 234], [248, 335], [349, 434]] as const;
-      k.plate('top', [20, 6, 446, W - 6], -3, -2, m.inner, [
-        ...open.map((q) => ({ r: q })),
-        ...[19, 124.2, 144].flatMap((w) => spans.map(([a, b]): Hole => ({ r: g(a, w - 2.7, b, w + 2.7), rad: 2.7 }))),
-      ]);
-      for (const q of open) k.mesh('top', q, -2.5, DOTS, [], 0, m.inner);
-      ports(k, 'top', 'u', 19.5, [['power', 432, 11], ['reset', 408, 7], ['jack', 394], ['jack', 379], ['usb3', 360], ['usb3', 338], ['c', 318]], 0);
-      for (const v of [17, 22.4]) k.disc('top', 419.5, v, 0.8, 0, 0.2, m.logo);
-    },
-    bottom(k) {
-      const { W, D, m } = k;
-      const g = (a: number, w0: number, b: number, w1: number): Rect => [a, W - w1, b, W - w0];
-      const r = g(41, 46, 195, 186);
-      // Clips and thumbscrews hold the drive cage in either of two places.
-      const clips = [244, 274, 362, 392].flatMap((x) => [84, 164].map((w) => g(x + 14, w - 6.5, x + 22, w + 6.5)));
-      k.plate('bottom', [18, 0, D - 5, W], -2, 0, m.shell, [{ r, rad: 3 }, ...clips.map((q) => ({ r: q })), ...[274, 392].map((x): Hole => ({ c: [x + 18, W - 118], rad: 2.2 }))]);
-      for (const q of clips) k.box('bottom', [q[0] + 2.4, q[1] + 1, q[2] - 2.4, q[3] - 1], -1, 1, m.shell);
-      for (const x of [245, 363]) (k.disc('bottom', x + 18, W - 118, 4.4, 1, 6, m.dark, 4.1), k.disc('bottom', x + 18, W - 118, 2.6, 0, 1, m.metal));
-      k.mesh('bottom', r, -1.4, DOTS);
-      k.plate('bottom', g(37, 41, 217, 191), 0, 1.6, m.dark, [{ r, rad: 2 }], 5);
-      k.mesh('bottom', r, 0.8, { k: 'square', p: 1.6, open: 0.5 }, [], 2, m.dark);
-      // Feet with round ends, a rubber pad in each.
-      for (const x of [35, 390]) for (const w of [14, 201]) {
-        const f = g(x, w, x + 39, w + 19.5);
-        k.plate('bottom', f, 0, 19, m.trim, [], 9.7);
-        k.box('bottom', [f[0] + 9.5, f[1] + 3, f[2] - 9.5, f[3] - 3], 19, 20, m.rubber);
-      }
-    },
-    sides(k) {
-      const { D, m } = k;
-      const v: Rect = [20, 365, D - 6, 431];
-      glassPanel(k, 'side', [18, 1, D - 5, 359], -4, 0, [16, 17, 0.2, 21]);
-      sideFrame(k, 447.5, [35, 15.7, 445.5, 337]);
-      // Clips the glass snaps into along the top, and tabs with screws along the shroud's edge.
-      for (const u of [78, 390]) k.box('side', [u - 12, 4, u + 12, 11.6], -4.6, -4.2, m.rubber);
-      for (const u of [84.8, 209.6, 384.5]) {
-        k.plate('side', [u - 9.3, 343.7, u + 9.3, 359], -4.6, -4.2, m.inner, [], 3);
-        k.disc('side', u, 351.9, 4, -4.3, -4.1, m.metal);
-      }
-      k.plate('side', [18, 360, D - 0.5, 436], -2.5, 0, m.shell, [{ r: v, rad: 1 }]);
-      k.mesh('side', v, -1, { k: 'dots', p: 2.4, open: 0.4 });
-      // The maker's badge on the band.
-      k.plate('side', [361, 396, 436, 412], -0.5, 0.6, m.dark, [], 1.5);
-      k.text('side', 'thermaltake', 406, 405, 5.4, 0.8, { weight: 500, spacing: 0, color: '#e9ebee' });
-      k.box('side', [367, 400, 374, 401.4], 0.6, 0.9, m.logo);
-      for (const u of [368.6, 371.4]) k.box('side', [u, 401.4, u + 1.3, 408], 0.6, 0.9, m.logo);
-      const f: Rect = [38.5, 26.6, 143.4, 410];
-      k.plate('far', [5, 1, D - 18, 436], -2, 0, m.shell, [{ r: f, rad: 1 }], 1);
-      k.mesh('far', f, -1, DOTS, [], 1);
-    },
-    inside(k) {
-      const { m, W } = k;
-      // The recess the side fans are screwed into, with a round opening behind each fan's hub.
-      const d = -ON_TRAY_DEEP;
-      const up: [number, number][] = [[410.6, 51.2], [322.4, 51.2], [322.4, 77.3], [312.1, 77.3], [312.1, 154.7], [322.4, 154.7], [322.4, 175.9], [410.6, 175.9], [410.6, 154.7], [420.9, 154.7], [420.9, 77.3], [410.6, 77.3]];
-      const low: [number, number][] = [[410.6, 182.3], [322.4, 182.3], [322.4, 198.0], [312.1, 198.0], [312.1, 275.6], [322.4, 275.6], [322.4, 301.7], [410.6, 301.7], [410.6, 275.6], [420.9, 275.6], [420.9, 198.0], [410.6, 198.0]];
-      const hubs: Hole[] = [{ c: [366.5, 116.5], rad: 18 }, { c: [366.5, 236.4], rad: 18 }];
-      const r: Rect = [303.5, 40.1, 429.8, 312.6];
-      k.plate('tray', r, d - 1.2, d, m.inner, [{ pts: up }, { pts: low }, ...([[416.5, 56.4, 421.7, 71.7], [416.5, 161.3, 421.7, 191.6], [416.5, 281.3, 421.7, 296.5], [311.6, 56.4, 316.8, 71.7], [311.6, 161.3, 316.8, 191.6], [311.6, 281.3, 316.8, 296.5]] as Rect[]).map((q) => ({ r: q, rad: 2.6 }))], 5);
-      for (const [i, pts] of [up, low].entries()) {
-        k.mesh('tray', pts, d - 0.6, DOTS, [hubs[i]!], 0, m.inner);
-        k.ring('tray', 366.5, i ? 236.4 : 116.5, 16.9, 2.2, d - 0.1, m.inner);
-      }
-      frame(k, 'tray', [r[0] + 0.8, r[1] + 0.8, r[2] - 0.8, r[3] - 0.8], 0.8, d, 0, m.inner);
-      // The cover over the slots' screws, standing out behind the case, and the screws and rivets round it.
-      k.plate('back', [148, 179, 176, 341], 0, 1.6, m.shell, [], 3);
-      k.box('back', [140.8, 185, 142.2, 330], 0, 16.7, m.shell);
-      k.box('back', [133, 185, 142.2, 330], 15.5, 16.7, m.shell);
-      thumb(k, 'back', 158, 257, 11);
-      for (const v of [17.9, 417.7]) thumb(k, 'back', 5.6, v, 10);
-      for (const s of [87.8, 212.3]) for (const v of [46.2, 171]) k.disc('back', s, v, 2.6, 0, 0.1, m.dark);
-      for (const [u, v] of [[23, 29], [23, 180], [23, 335], [48, 343], [126.6, 342.5], [205.6, 342], [205.6, 418.5], [W - 5, 17], [W - 5, 418]] as const) k.disc('back', u, v, 1.9, 0, 0.3, m.dark);
-    },
-  },
+  'view-270': VIEW_270,
+  'view-270-ws': VIEW_270_WS,
   pb501: pureBase501(false),
   'pb501-dx': pureBase501(true),
 
@@ -3081,17 +3011,21 @@ export interface StyledCase {
   lid: THREE.Group;
   /** Where cables can come through (CaseKit). */
   cableHoles: CableHole[];
+  /** The dust filter under the lid's holes is pale. */
+  paleFilter: boolean;
 }
 
 export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof CaseKit>[0], at: CaseLayout, o: CaseOptions, mats: CaseMats, reg: CaseRegistry, rails: RailSlot[] = []): StyledCase {
   const s = STYLES[look].versions?.[o.colour ?? ''] ?? STYLES[look];
   const k = new CaseKit(size, mats, reg);
   k.rails = rails;
-  const L: CaseLayout = { ...at, trayEnd: Math.min(at.trayEnd, s.trayEnd ?? s.front1 - 2), shroud: at.shroud && { ...at.shroud, x1: Math.min(at.shroud.x1, s.front1 - 2) } };
+  const L: CaseLayout = { ...at, trayEnd: s.trayPast && s.trayEnd ? s.trayEnd : Math.min(at.trayEnd, s.trayEnd ?? s.front1 - 2), shroud: at.shroud && { ...at.shroud, x1: Math.min(at.shroud.x1, s.front1 - 2) } };
   if (s.accent) (mats.accent as THREE.MeshStandardMaterial).color.set(s.accent);
   const shellHsl = (mats.shell as THREE.MeshStandardMaterial).color.getHSL({ h: 0, s: 0, l: 0 });
   if (s.twoTone && shellHsl.s > 0.4) (mats.trim as THREE.MeshStandardMaterial).color.set('#1a1b1f');
-  if (s.inner) (mats.inner as THREE.MeshStandardMaterial).color.set(s.inner);
+  const inside = mats.inner as THREE.MeshStandardMaterial;
+  if (s.inner && s.inner !== 'shell') inside.color.set(s.inner);
+  if (s.inner === 'shell' && o.white) inside.color.copy((mats.shell as THREE.MeshStandardMaterial).color).multiplyScalar(0.94);
   const lid = new THREE.Group();
   s.top(k, L, o);
   k.flush(lid);
@@ -3107,11 +3041,11 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   k.asBuilt = true;
   back(k, L, s.back);
   k.asBuilt = false;
-  tray(k, L, s.tray, CASE_DETAILS[look], o.white);
+  tray(k, L, s.tray, CASE_DETAILS[look], s.rubber ? s.rubber === 'white' : o.white, !!s.rubber);
   if (s.feet) feet(k, s.feet);
   s.inside?.(k, L, o);
   k.asBuilt = true;
-  drawRails(k, k.rails, { x: [size.rx + 3, size.D - 3], y: [3, size.floor - 1], z: [3, size.W - 3] }, s.cut);
+  drawRails(k, k.rails, size.over && size.built ? { x: [3, size.built.D - 3], y: [3, size.built.H - 3], z: [3, size.built.W - 3] } : { x: [size.rx + 3, size.D - 3], y: [3, size.floor - 1], z: [3, size.W - 3] }, s.cut);
   k.flush();
-  return { body: k.group, shroud: cover, lid, cableHoles: k.cableHoles };
+  return { body: k.group, shroud: cover, lid, cableHoles: k.cableHoles, paleFilter: o.white && !!s.paleFilter };
 }
