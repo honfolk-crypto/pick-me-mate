@@ -347,14 +347,22 @@ const kingstonSticker = (p: Pen, x: number, y: number, w: number) => p.group(x, 
 });
 /** Small print nobody could read at this size: strokes the height and spacing of letters, broken into words. */
 const smallPrint = (p: Pen, x0: number, x1: number, ys: number[], h: number, col: string) => {
-  for (const [r, y] of ys.entries()) {
-    for (let x = x0, i = r * 5; x < x1; i++) {
-      const w = h * (0.34 + ((i * 3) % 4) * 0.08);
-      if (i % 7 === 6) x += h * 0.5;
-      else if (i % 3 === 0) p.poly(col, rect(x, y, x + h * 0.16, y + h), rect(x, y + h * 0.84, x + w, y + h));
-      else if (i % 3 === 1) p.poly(col, rect(x, y, x + h * 0.15, y + h), rect(x + w - h * 0.15, y, x + w, y + h), rect(x, y + h * 0.42, x + w, y + h * 0.56));
-      else p.poly(col, rect(x, y, x + w, y + h * 0.16), rect(x + w * 0.3, y, x + w * 0.3 + h * 0.16, y + h));
-      x += w + h * 0.2;
+  // Strokes of a few plain letters in shuffled order, as shares of a letter's width and height.
+  const [t, m] = [0.16, 0.58];
+  const left = [0, 0, t, 1];
+  const right = [1 - t, 0, 1, 1];
+  const bar = (y: number, a = 0) => [a, y, 1, y + t];
+  const glyphs = [[left, right, bar(0.42)], [left, bar(0), bar(0.42), bar(1 - t)], [left, bar(1 - t)], [bar(0), [0.42, 0, m, 1]], [left, bar(0), bar(1 - t)], [left, bar(0), bar(0.42), [1 - t, 0, 1, 0.5]], [left, right, bar(0), bar(1 - t)], [left, right, bar(1 - t)], [left, right, bar(0), bar(0.42)]];
+  for (const y of ys) {
+    let seed = Math.round(Math.abs(x0 * 31 + y * 17)) % 997 + 7;
+    const roll = (n: number) => (seed = (seed * 16807) % 2147483647) % n;
+    const w = h * 0.52;
+    for (let x = x0, left = 2 + roll(6); x + w < x1; x += w * 1.32) {
+      if (!left--) {
+        left = 2 + roll(7);
+        continue;
+      }
+      p.poly(col, ...glyphs[roll(glyphs.length)]!.map(([a, b, c, d]) => rect(x + a! * w, y + b! * h, x + c! * w, y + d! * h)));
     }
   }
 };

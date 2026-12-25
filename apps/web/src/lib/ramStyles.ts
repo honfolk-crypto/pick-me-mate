@@ -259,17 +259,22 @@ export function styledRam(c: RamInput, reg: RamRegistry): THREE.Group {
   const top = Math.min(bare ? h : h - 1.2, PCB_H - SEAT);
   const key = len * (D.key ?? (D.ddr4 ? KEY.ddr4 : KEY.ddr5));
   add([new THREE.ExtrudeGeometry(boardShape(len, top, key), { depth: PCB, bevelEnabled: false, curveSegments: 5 }).translate(0, 0, b0)], reg.mat({ color: bare ? '#15161a' : '#121418', roughness: 0.55 }));
-  const pins: THREE.BufferGeometry[] = [];
+  // Two faces a contact, not a box: nothing but its front is ever seen. All in one go, as there are 576 of them.
+  const at: number[] = [];
+  const [p0, p1] = [-SEAT + 0.35, -SEAT + 2.95];
   for (const [x0, x1] of [[3.2, key - 2.2], [key + 2.2, len - 3.2]] as const) {
     const n = Math.round((x1 - x0) / 0.85);
     const p = (x1 - x0) / n;
-    // Two faces a contact, not a box: nothing but its front is ever seen.
     for (let i = 0; i < n; i++) {
-      const x = x0 + p * (i + 0.5);
-      pins.push(new THREE.PlaneGeometry(p * 0.7, 2.6).translate(x, -SEAT + 1.65, b1 + 0.04), new THREE.PlaneGeometry(p * 0.7, 2.6).rotateY(Math.PI).translate(x, -SEAT + 1.65, b0 - 0.04));
+      const [a, b] = [x0 + p * (i + 0.15), x0 + p * (i + 0.85)];
+      for (const [u, v, z] of [[a, b, b1 + 0.04], [b, a, b0 - 0.04]] as const) at.push(u, p0, z, v, p0, z, v, p1, z, u, p0, z, v, p1, z, u, p1, z);
     }
   }
-  add(pins, reg.mat({ color: '#ecc254', metalness: 0.45, roughness: 0.34 }), false);
+  const pins = new THREE.BufferGeometry();
+  pins.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
+  pins.setAttribute('normal', new THREE.Float32BufferAttribute(at.map((_, i) => (i % 3 < 2 ? 0 : i % 36 < 18 ? 1 : -1)), 3));
+  pins.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((at.length / 3) * 2), 2));
+  add([pins], reg.mat({ color: '#ecc254', metalness: 0.45, roughness: 0.34 }), false);
 
   // ----- what sits on the board: memory chips, their small capacitors and the resistors above the contacts -----
   const chips: THREE.BufferGeometry[] = [];
