@@ -13,11 +13,18 @@ headers, chokes and capacitors sit where they are on the real board, in their re
   layout says. `plugKind` tells what a box is from the size and height the importer gives it. Things of one height and
   colour share a mesh, which keeps each one's floor space (`rows`) for the fit tests.
 - **Screw holes** go through the board at the standard places (`boardHoles.ts`).
-- **Photos:** `apps/web/public/boards/<board>.webp`, 4 px per mm with 8 mm of room round the board (`boardPhotos.ts`
-  loads one when its board is shown; until then the shapes show in plain colours).
+- **Photos:** `apps/web/public/boards/<board>.webp`, 4 to 7 px per mm (as sharp as the maker's own) with 8 mm of room
+  round the board (`boardPhotos.ts` loads one when its board is shown; until then the shapes show in plain colours).
+  The photo is its own bump map: grooves, fins, screws and printing catch the light, and the darker lies deeper.
 - **Rear ports:** `ports` in the layout, drawn on the board itself by `rearPorts`, and in the case's I/O opening by
-  `ioShield` in `caseParts.ts`.
-- **Lights:** only the areas marked `light` in the layout, which glow in the build's RGB colour.
+  `ioShield` in `caseParts.ts`. 111 boards also have the maker's picture of them, seen straight from behind, in
+  `public/boards/rear/` (`rear` in the layout: `plate` with its cover plate, `bare` without). Where there is one, only the
+  metal that sticks out is drawn over it.
+- **Lights:** the areas marked `light` in the layout (`moboLight.ts`). Makers photograph boards lit in colours of their
+  own: that colour is taken out of the photo, and what shone becomes a mask for the site's moving rainbow. An area that
+  reaches past its cover shines from under it, onto the board.
+- **Slots:** `s` is how long the slot is, not how many lanes it has: many x1 slots are full length. `open`: no clip at
+  its end.
 - **Test:** `moboTraced.test.ts` (every board has a layout and a photo, its socket sits between the I/O and the memory,
   its first x16 slot matches the catalogue's `pcie`, and nothing leaves the outline or stands over the I/O opening).
 
@@ -32,6 +39,8 @@ no layout yet, so a new catalogue board still gets drawn.
    `motherboard-research/`).
 3. Run `python3 tools/boards/layouts.py <folder>`. It writes the layout, the webp, and the board's `pcie`, `sd` and `dim` in
    `parts.json`. A webp that exists already is kept; delete it to make it again.
+4. Run `python3 tools/boards/photos.py <folder> <board>` for the sharper photo and the rear picture. It finds the maker's
+   full-size pictures on Open Icecat and lays them over yours. Look at the board afterwards, from the front and behind.
 
 ## Where the numbers come from
 
@@ -48,6 +57,7 @@ no layout yet, so a new catalogue board still gets drawn.
 
 - **Heights.** Makers don't publish how tall heatsinks and covers are. They were judged from side photos and from how far
   each part leans in its picture. Nothing is drawn over 43.8 mm, the height of the case's I/O opening.
+- **Blurry up close:** the 18 ASRock boards, and others whose maker has no larger picture on Icecat.
 - **ASRock boards (18)** have no straight-on photo. Theirs are angled product photos flattened by the mounting holes, with plugs
   and headers from the layout drawing in each manual: allow 2 to 4 mm.
 - **AORUS B860 Elite WiFi7 ICE and B860M Elite WiFi6E** are measured from angled photos too.

@@ -81,7 +81,7 @@ import { fanMount, insides, plainShroud, sheet, type FanRow, type PsuBay } from 
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
 import { boardHoles } from './boardHoles';
-import { boardPhoto } from './boardPhotos';
+import { boardPhoto, rearPhoto } from './boardPhotos';
 import { boardPlace } from './boardPlace';
 import { moboLayoutFor, type MoboLayout } from './moboLayout';
 import { styledMobo, type MoboModel } from './moboStyles';
@@ -767,7 +767,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // A card standing upright at the front leaves the slots at the back closed.
       taken: s.gpu && ((s.mobo && cardAt !== 'upright') || farCard) ? [farCard ? 0 : first, (farCard ? 0 : first) + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
       vertical: cardAt === 'vertical',
-      board: s.mobo ? { top: bd.y, ports: moboLayoutFor(s.mobo)?.ports ?? [], shield: moboLayoutFor(s.mobo)?.shield ?? '#1b1c20' } : null,
+      board: s.mobo ? { top: bd.y, ports: moboLayoutFor(s.mobo)?.ports ?? [], shield: moboLayoutFor(s.mobo)?.shield ?? '#1b1c20', photo: rearPhoto(s.mobo) } : null,
       trayEnd: Math.min(D - R, ...zones.filter((z) => z.tray && !z.on).map((z) => z.x - 4)),
       shroud: shrouded ? { x1: shroudEnd(C), y: shroudTop(C) } : null,
     };
@@ -860,7 +860,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   let ramArea: { x0: number; x1: number; y0: number; y1: number; top: number } | null = null;
   /** Highest point (z off the board) of the board's heatsinks over a footprint (case mm), for a top-down cooler. */
   let boardTop = (_x0: number, _x1: number, _y0: number, _y1: number) => 0;
-  const boardLight = glow('#ff2d95', 'rainbow');
+  // Its colours flow across the board, in step with the memory's and the graphics card's.
+  const boardLight = mat({ color: '#0c0c0e', emissive: '#ffffff', emissiveMap: hueStrip(), emissiveIntensity: 1, roughness: 0.4 });
+  if (s.mobo && (moboLayoutFor(s.mobo)?.covers.some((v) => v.light) ?? true)) hueMaps.add(hueStrip());
   if (M) {
     const [bw, bh] = boardSize(M);
     b = { x: C.bd.x, y: C.bd.y, w: bw, h: bh };
@@ -878,7 +880,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const bs = boardSlots(M);
     const screwHoles = boardHoles(M.specs.ff).filter(([x, y]) => x < bw - 4 && y < bh - 4);
     const board = layout
-      ? tracedMobo({ layout, photo: boardPhoto(M), w: b.w, h: b.h, sk: M.specs.sk, ssd: !!s.stor?.specs.m, cpu: !!s.cpu, holes: screwHoles }, reg)
+      ? tracedMobo({ layout, photo: boardPhoto(M), rear: rearPhoto(M), w: b.w, h: b.h, sk: M.specs.sk, ssd: !!s.stor?.specs.m, cpu: !!s.cpu, holes: screwHoles }, reg)
       : styledMobo(
           {
             look: moboLookFor(M),

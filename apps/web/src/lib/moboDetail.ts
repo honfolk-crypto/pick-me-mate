@@ -210,10 +210,14 @@ const cut = ([a, b, c, d]: [number, number, number, number], r: [number, number,
   // Corners cut off, from the first one round.
   [[a + r[0], b], [c - r[1], b], [c, b + r[1]], [c, d - r[2]], [c - r[2], d], [a + r[3], d], [a, d - r[3]], [a, b + r[0]]];
 
-/** The board's rear ports as seen from behind the case: shells, their dark insides and what is in them. */
-export function rearPorts(ports: MoboPort[]): Bit[] {
+/**
+ * The board's rear ports as seen from behind the case: shells, their dark insides and what is in them. `seen`: their
+ * picture lies behind them (boards/rear/), so only the shells that stand out are drawn, and it shows what is inside.
+ */
+export function rearPorts(ports: MoboPort[], seen = false): Bit[] {
   const out: Bit[] = [];
   const add = (m: Bit[0], p: Pt[], from: number, to: number, hole?: Pt[]) => {
+    if (seen && !hole) return;
     const s = new THREE.Shape(ring(p));
     if (hole) s.holes = [new THREE.Path(ring(hole))];
     out.push([m, new THREE.ExtrudeGeometry(s, { depth: to - from, bevelEnabled: false }).applyMatrix4(REAR).translate(PORT_OUT - from, 0, 0)]);
@@ -259,6 +263,13 @@ export function rearPorts(ports: MoboPort[]): Bit[] {
       for (let i = 0; i < 8; i++) add(GOLD, square(cy + (i - 3.5) * 1.05, z1 - 3, 0.28), 0.1, 1);
       for (const [y, c] of [[y0 + 2.6, '#3f9a4a'], [y1 - 2.6, '#c08a2a']] as const) add(`${c}:0:0.4`, cut([y - 1.1, z0 + 0.4, y + 1.1, z0 + 1.6], [0.1, 0.1, 0.1, 0.1]), 0, PORT_OUT - 0.02);
     } else if (/wifi|antenna/i.test(p.t)) {
+      // The newer clip-on aerial plug is one wide socket; screw-on ones are a brass thread each.
+      if (Math.abs(w - h) > 3) {
+        const c = r * 0.9;
+        shell(...boxed([c, c, c, c], 1.1), `#1a1a1c${PLASTIC}`);
+        for (const e of [-1, 1]) add(STEEL, lying ? circle(cy + (e * w) / 4, cz, 1.1, 10) : circle(cy, cz + (e * h) / 4, 1.1, 10), 0.1, 1.2);
+        continue;
+      }
       add(GOLD, circle(cy, cz, r * 0.86, 18), 0, PORT_OUT, circle(cy, cz, r * 0.62, 18));
       add(`#e8e2d2${PLASTIC}`, circle(cy, cz, r * 0.62, 18), 0, 0.6);
       add(GOLD, circle(cy, cz, r * 0.16, 8), 0.6, 1.4);

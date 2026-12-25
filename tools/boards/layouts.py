@@ -17,6 +17,7 @@ import os
 import re
 import sys
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -74,18 +75,23 @@ def right_edge(img, d, w, h):
     return [[r1(w - ins[i]), float(h if i == len(ins) - 1 else i)] for i in simplify(0, len(ins) - 1)]
 
 
-def fill_background(img, d, board, w, h):
-    """Paints the white behind the board in the board's colour, so no white rim shows on parts at its edge."""
+def fill_background(img, d, board, w, h, px=4):
+    """Paints the white behind the board in the board's colour, so no white rim shows on parts at its edge. `px`: pixels per mm."""
     a = np.asarray(img).copy()
     white = Image.fromarray(((a.min(axis=2) >= 248) * 255).astype('uint8'))
     k, cx, cy = camera(d, w, h)
     sx, sy = board.get('shift', (0, 0))
     draw = ImageDraw.Draw(white)
     m = margin(d)
-    for c in d['covers']:
+    dark = []
+    for c, seen in zip(d['covers'], board['covers']):
         s = 1 / (1 - k * c['h'])
-        at = [(((x - cx) * s + cx + sx * c['h'] + m) * 4, ((y - cy) * s + cy + sy * c['h'] + m) * 4) for x, y in c['poly']]
-        draw.polygon(at, fill=0, outline=0)
+        at = [(((x - cx) * s + cx + sx * c['h'] + m) * px, ((y - cy) * s + cy + sy * c['h'] + m) * px) for x, y in c['poly']]
+        # White that shows through at a dark cover's edge is behind the board too; a light cover may be that white itself.
+        if int(seen['c'][1:3], 16) < 0x80:
+            dark.append((at, seen['c']))
+        else:
+            draw.polygon(at, fill=0, outline=0)
     W, H = white.size
     # From every white spot on the picture's rim.
     for x, y in [(x, y) for x in range(0, W, 12) for y in (0, H - 1)] + [(x, y) for y in range(0, H, 12) for x in (0, W - 1)]:
@@ -99,8 +105,30 @@ def fill_background(img, d, board, w, h):
         g[:, 1:] |= bg[:, :-1]
         g[:, :-1] |= bg[:, 1:]
         bg = g
-    a[bg] = [int(board['pcb'][i:i + 2], 16) for i in (1, 3, 5)]
+    rgb = lambda c: [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+    a[bg] = rgb(board['pcb'])
+    for at, c in dark:
+        own = Image.new('1', white.size)
+        ImageDraw.Draw(own).polygon(at, fill=1, outline=1)
+        a[bg & np.asarray(own)] = rgb(c)
+    see_through(a, board, m, px)
     return Image.fromarray(a)
+
+
+def see_through(a, board, m, px):
+    """Darkens the holes through the board, which show the photo's white background."""
+    hole = np.zeros(a.shape[:2], 'uint8')
+    n, label, box, mid = cv2.connectedComponentsWithStats((a.min(axis=2) >= 247).astype('uint8'))
+    for i in range(1, n):
+        x, y, w, h, size = box[i]
+        if not (2.6 * px <= min(w, h) and max(w, h) <= 5.2 * px and abs(w - h) < 0.18 * w and 0.72 < size / (w * h) < 0.86):
+            continue
+        # The tops of capacitors can be as white.
+        if any(np.hypot((r[0] + m) * px - mid[i][0], (r[1] + m) * px - mid[i][1]) < 4 * px for r in board['rounds']):
+            continue
+        hole[y:y + h, x:x + w] |= label[y:y + h, x:x + w] == i
+    hole = cv2.dilate(hole, np.ones((3, 3), 'uint8'))
+    a[hole > 0] = (0x1b, 0x1c, 0x1f)
 
 
 def cover_colour(c, colour):
@@ -116,6 +144,11 @@ def cover_colour(c, colour):
     r, g, b = np.median([[int(v[i:i + 2], 16) for i in (1, 3, 5)] for v in seen], axis=0)
     grey = (r + g + b) / 3
     return '#' + ''.join(f'{int(grey + (v - grey) * 0.35):02x}' for v in (r, g, b))
+
+
+def connector(s):
+    """How long a slot really is (16, 4 or 1): many x1 slots are built into a full-length one."""
+    return s.get('connector') or (16 if 'full-length' in s.get('note', '') else s['size'])
 
 
 def outline(o):
@@ -212,7 +245,7 @@ def compact(d, w, h, img):
         'dimm': [r1(v) for v in d['dimm']],
         'dimmY': [r1(v) for v in d['dimmY']],
         'dimmC': colour(min(d['dimm']), d['dimmY'][0] + 9, max(d['dimm']), d['dimmY'][1] - 9, 4),
-        'slots': [{'y': r1(s['y']), 'x': r1(s['x0']), 's': s['size'], **({'a': 1} if s.get('armour') else {'c': colour(s['x0'] + 2, s['y'] - 3, s['x0'] + 22, s['y'] + 3, 11)})} for s in d['slots']],
+        'slots': [{'y': r1(s['y']), 'x': r1(s['x0']), 's': connector(s), **({} if s.get('clip', True) else {'open': 1}), **({'a': 1} if s.get('armour') else {'c': colour(s['x0'] + 2, s['y'] - 3, s['x0'] + 22, s['y'] + 3, 11)})} for s in d['slots']],
         'boxes': [[*(r1(v) for v in b), colour(b[0] + 0.8, b[1] + 0.8, b[0] + b[2] - 0.8, b[1] + b[3] - 0.8, b[4])] for b in boxes if 1 - b[2] < b[0] < w - 1 and 1 - b[3] < b[1] < h - 1 and min(b[2:4]) > 0.5],
         'rounds': [[*(r1(v) for v in b), colour(b[0] - 2, b[1] - 2, b[0] + 2, b[1] + 2, b[3], 0.9)] for b in rounds if not under(b[0], b[1])],
     }
@@ -290,7 +323,10 @@ def main(src):
             w, h = d['size']
         photo = (d.get('photo') or f'photos/{slug}/top.jpg').split('/')[1]
         img = Image.open(os.path.join(src, 'photos', photo, 'top-wide.jpg' if d.get('photoWide') else 'top.jpg')).convert('RGB')
+        rear = old.get(slug, {}).get('rear')
         old[slug] = compact(d, w, h, img)
+        if rear:
+            old[slug]['rear'] = rear  # From photos.py.
         set_specs(slug, old[slug], part['specs'], [round(w), round(h)] if small else None)
         if photo != slug:
             old[slug]['photo'] = photo
