@@ -2,11 +2,12 @@ import type { FanSpecs, Part } from '@pcbuilder/shared';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { batchModel } from '../lib/batch3d';
 import { loadBoardPhoto, needsBoardPhoto } from '../lib/boardPhotos';
 import { loadCadModel, needsCadLoad } from '../lib/cadModels';
 import { coolerCadFan } from '../lib/coolerLookList';
 import { buildPartModel, fansShown, type PartModel } from '../lib/partModel';
-import { createStage, driftLights, hasMovingLights, type Stage3d } from '../lib/stage3d';
+import { createPace, createStage, driftLights, hasMovingLights, type Stage3d } from '../lib/stage3d';
 
 /** Every part is scaled to this radius, so a CPU and a case both fill the picture and get the same light and shadow. */
 const RADIUS = 300;
@@ -86,7 +87,6 @@ export default function PartViewer3D({ part }: { part: Part }) {
     const camera = new THREE.PerspectiveCamera(FOV, 1, 10, 10000);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
     controls.enablePan = false;
     controls.minDistance = RADIUS * 1.15;
     controls.maxDistance = 3500;
@@ -126,18 +126,25 @@ export default function PartViewer3D({ part }: { part: Part }) {
     // As in the build view: draw only while something moves, and not at all while scrolled out of sight.
     let raf = 0;
     let last = performance.now();
+    let called = last;
     let drawn = 0;
     let onScreen = true;
+    const pace = createPace(renderer);
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     const tick = (now: number) => {
       raf = onScreen ? requestAnimationFrame(tick) : 0;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
+      // As in the build view, glides take the same time on slow and fast screens.
+      const beat = Math.min(8, Math.max(0, now - called) * 0.06);
+      called = now;
+      const share = (perBeat: number) => 1 - (1 - perBeat) ** beat;
+      controls.dampingFactor = share(0.08);
       let moving = l.dirty;
       l.dirty = false;
       if (l.goal) {
         moving = true;
-        camera.position.lerp(l.goal, 0.14);
+        camera.position.lerp(l.goal, share(0.14));
         if (camera.position.distanceTo(l.goal) < 2) l.goal = null;
       }
       const m = l.model;
@@ -149,7 +156,8 @@ export default function PartViewer3D({ part }: { part: Part }) {
         driftLights(m, now);
         moving = true;
       }
-      if (controls.update()) moving = true;
+      const turning = controls.update(beat / 60) || !!l.goal;
+      if (pace.step(now, turning) || turning) moving = true;
       if (!moving) return;
       const up = camera.position.y / camera.position.length();
       // The floor would hide a part from below.
@@ -202,8 +210,9 @@ export default function PartViewer3D({ part }: { part: Part }) {
   useEffect(() => {
     const l = live.current;
     if (!l) return;
-    const m = buildPartModel(part);
-    if (!m) return;
+    const built = buildPartModel(part);
+    if (!built) return;
+    const m = batchModel(built);
     const first = !l.model;
     if (l.model) {
       l.root.remove(l.model.group);
@@ -211,6 +220,7 @@ export default function PartViewer3D({ part }: { part: Part }) {
     }
     const k = RADIUS / (Math.hypot(...m.size) / 2);
     m.group.scale.setScalar(k);
+    if (m.cables) m.group.add(m.cables);
     l.root.add(m.group);
     l.ground([m.size[0] * k, m.size[1] * k, m.size[2] * k], 0.6);
     // Cases are lit from inside, so the fans show through the glass; other parts softly from the front.
