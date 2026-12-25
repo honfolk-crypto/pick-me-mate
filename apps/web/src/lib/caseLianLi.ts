@@ -309,7 +309,7 @@ export const LIAN_LI: Record<Extract<CaseLookId, Looks>, CaseStyle> = {
       const f = tilted(k, [6, 386], [150, 361]);
       const win = [[14, 118], [126, 270], [280, 398]].map(([a, b]): Hole => ({ r: [a!, 26, b!, 126], rad: 5 }));
       k.plate(f, [2, 0, D - 4, 146], -1.5, 0, m.shell, win);
-      k.plate(f, [16, 22, 400, 130], 0, 2, m.dark, win, 3);
+      k.plate(f, [11, 22, 401, 130], 0, 2, m.dark, win, 3);
       k.mesh(f, [16, 24, 398, 128], 1, { k: 'square', p: 1.6, open: 0.5 }, [], 3, m.dark);
       // Two bars across the full width.
       const at = (h: number) => h - k.floor;
@@ -388,7 +388,7 @@ export const LIAN_LI: Record<Extract<CaseLookId, Looks>, CaseStyle> = {
       areas: [
         { r: [108, 12, 192, 28], p: { k: 'dots', p: 7.8, open: 0.4 }, rad: 0 },
         { r: [159, 40, 192, 188], p: { k: 'dots', p: 7.8, open: 0.4 }, rad: 0 },
-        { r: [108, 344, 192, 416], p: { k: 'dots', p: 7.8, open: 0.4 }, rad: 0 },
+        { r: [108, 349.5, 192, 416], p: { k: 'dots', p: 7.8, open: 0.4 }, rad: 0 },
       ],
       screws: [438],
       screwLen: 9,

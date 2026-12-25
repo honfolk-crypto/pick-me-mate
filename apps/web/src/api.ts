@@ -63,9 +63,19 @@ export interface PriceHistoryItem extends Omit<PgridHistoryRow, 'parts'> {
   parts: { slug: string; name: string; brand: string; category: Category; image: string | null }[];
 }
 
+const PART_PAGE = 500;
+/** Every part in a category. The server hands out at most 500 at a time, and there are more cases than that. */
+async function allParts(category: string): Promise<{ items: PartDto[]; total: number }> {
+  const page = (offset: number) => request<{ items: PartDto[]; total: number }>('GET', `/api/parts?category=${category}&limit=${PART_PAGE}&offset=${offset}`);
+  const first = await page(0);
+  const more = Math.max(0, Math.ceil(first.total / PART_PAGE) - 1);
+  const rest = await Promise.all(Array.from({ length: more }, (_, i) => page((i + 1) * PART_PAGE)));
+  return { items: [first, ...rest].flatMap((r) => r.items), total: first.total };
+}
+
 export const api = {
   priceHistoryAll: () => request<{ checked: string | null; items: PriceHistoryItem[] }>('GET', '/api/price-history'),
-  parts: (category: string) => request<{ items: PartDto[]; total: number }>('GET', `/api/parts?category=${category}&limit=500`),
+  parts: (category: string) => allParts(category),
   part: (slug: string) => request<{ part: Part; offers: Offer[] }>('GET', `/api/parts/${slug}`),
   priceHistory: (slug: string, days: number) => request<{ trend: PriceTrend }>('GET', `/api/parts/${slug}/history?days=${days}`),
   reviews: (slug: string) => request<Reviews>('GET', `/api/parts/${slug}/reviews`),

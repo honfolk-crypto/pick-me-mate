@@ -141,7 +141,8 @@ export const ERA2: CaseStyle = {
     covers: null,
     mat: 'inner',
     outline: [[15, 46], [150, 46], [150, 281], [15, 281]],
-    cuts: [{ r: [30, 56.9, 80, 213.4], rad: 3 }, { r: [92.8, 72, 147.5, 203.4], rad: 3 }],
+    // The card stands behind the tray: its slots are on the other side of the ports.
+    cuts: [{ r: [17.5, 72, 72.2, 203.4], rad: 3 }],
   },
   tray: {
     outline: [

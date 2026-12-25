@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { applyRadiatorFans, buildFanState, fanBill, fanCount, fanPriceCents, fanTotalCents, fillPack, presetFanState, setZoneSize, stockReverse, zoneReverse, type CaseSpecs, type CoolSpecs, type FanProduct, type Part } from './index';
+import { applyRadiatorFans, buildFanState, fanBill, fanCount, fanPriceCents, fanTotalCents, fillPack, presetFanState, rowBlocked, setZoneSize, stockReverse, zoneReverse, type CaseSpecs, type CoolSpecs, type FanProduct, type Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
 const verified = parts.find((p) => p.category === 'case' && p.specs.sv === 1 && p.specs.stock.length > 0) as Part<CaseSpecs>;
@@ -113,5 +113,21 @@ describe("the case's own reverse-blade fans", () => {
     expect(stockReverse(flow.specs, 'side', { ...s.side!, model: 'fan-corsair-rs120' })).toBe(false);
     expect(stockReverse(flow.specs, 'top', s.top!)).toBe(false);
     for (const p of parts.filter((x) => x.specs.rs)) for (const id of p.specs.rs) expect(p.specs.stock.map((x: [string]) => x[0]), p.slug).toContain(id);
+  });
+});
+
+describe('second row of fans (Corsair 9000D)', () => {
+  const c = parts.find((p) => p.slug === 'case-corsair-9000d-rgb-airflow')!.specs as CaseSpecs;
+  const row = c.zones.find((z) => z.row2 === 'front')!;
+  it('has room only beside 120 mm fans', () => {
+    const show = presetFanState(c, 'show');
+    expect(rowBlocked(row, show)).toBe(false);
+    expect(show[row.id]!.slots.every((f) => f.on)).toBe(true);
+    expect(rowBlocked(row, setZoneSize(c, show, 'front', 140))).toBe(true);
+  });
+  it('stays empty when a quick setup puts 140 mm fans in the first row', () => {
+    const s = presetFanState(c, 'airflow');
+    expect(s.front!.size).toBe(140);
+    expect(s[row.id]!.slots.some((f) => f.on)).toBe(false);
   });
 });

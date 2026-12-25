@@ -15,6 +15,10 @@ export interface CaseOptions {
   fans: (zone: string) => boolean;
   /** Where the liquid cooler's radiator is mounted (a fan position's id). */
   rad: string | null;
+  /** Length of the graphics card fitted, for a cover that has to come out for a long one (Tower 300). */
+  card?: number;
+  /** Height of the air cooler fitted, for a fan bracket that has to come off for a tall one (2000D). */
+  cooler?: number;
   /** Built-in lighting, made only where the case has it. */
   light: () => THREE.Material;
 }
@@ -25,8 +29,12 @@ export interface CaseStyle {
   feet?: FootSpec;
   /** The maker's accent colour (USB tongues, tabs). */
   accent?: string;
-  /** Colour of the inside, where every version has the same one. */
+  /** Colour of the inside, where every version has the same one; 'shell' where a light or coloured case is painted alike inside. */
   inner?: string;
+  /** 1 where the white case's top has a pale dust filter under it, not a black one (GT302). */
+  paleFilter?: 1;
+  /** The rubber round the cable holes, where it doesn't go with the outside's colour. */
+  rubber?: 'white' | 'black';
   /** Colours that are built differently, by the colour's name (the Y70 Touch's Panda: white outside, black inside). */
   versions?: Record<string, CaseStyle>;
   /** 1 where coloured versions keep a black frame, back and inside (Y60). */
@@ -35,6 +43,8 @@ export interface CaseStyle {
   cut?: [number, number];
   /** Where the tray ends, when it stops short of the front. */
   trayEnd?: number;
+  /** 1 where the tray goes on to there behind the side fans too, with openings of its own for them. */
+  trayPast?: 1;
   tray: TraySpec;
   shroud?: ShroudSpec;
   /**

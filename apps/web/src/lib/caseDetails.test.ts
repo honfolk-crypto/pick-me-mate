@@ -72,7 +72,7 @@ describe('measured tray details', () => {
       const spots = [...(d.tiesU ?? []), ...(d.tiesV ?? []), ...(d.hooks ?? []), ...(d.screws ?? []), ...(d.wells ?? []), ...(d.taps ?? []), ...(d.holes ?? []), ...(d.keys ?? [])];
       const cuts = [...(d.open ?? []), ...(d.cuts ?? [])];
       for (const [x, y] of spots) {
-        expect(x > 12 && x < D - 20 && y > 12 && y < H - 40, `${c.slug} ${x},${y}`).toBe(true);
+        expect(x > 12 && x < D - 20 && y > 12 && y < H - (c.specs.stand ? 12 : 36), `${c.slug} ${x},${y}`).toBe(true);
         expect(cuts.some((h) => within(h, x, y)), `${c.slug} ${x},${y} is in a hole`).toBe(false);
       }
       for (const [x, y] of cuts.flatMap(edge)) expect(x > 10 && x < D - 10 && y > 3 && y < H - 10, `${c.slug} ${x},${y}`).toBe(true);

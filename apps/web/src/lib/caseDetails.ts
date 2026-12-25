@@ -12,12 +12,94 @@ import { RIDGE_TRAY } from './caseRidge';
 import { Q58_TRAY } from './caseQ58';
 import { TERRA_TRAY } from './caseTerra';
 import { AIR_5400_TRAY } from './caseAir5400';
+import { CORSAIR_2000D_TRAY } from './case2000d';
+import { CC360_TRAY } from './caseCc360';
+import { CH270_TRAY } from './caseCh270';
+import { C3_TRAY } from './caseC3';
+import { C7_TRAY } from './caseC7';
+import { A21_TRAY } from './caseA21';
+import { GT302_TRAY } from './caseGt302';
+import { HYPERION_TRAY } from './caseHyperion';
+import { LIGHT_BASE_500_TRAY } from './caseLightBase';
+import { LIGHT_BASE_900_TRAY } from './caseLightBase900';
+import { D31_TRAY, D41_TRAY } from './caseD31';
+import { TK1_TRAY, TK2_TRAY } from './caseTk';
+import { TK3_TRAY } from './caseTk3';
+import { TK4_TRAY } from './caseTk4';
+import { TK5_TRAY } from './caseTk5';
+import { TK0_TRAY } from './caseTk0';
+import { CERES_300_TRAY, CERES_330_TRAY, CERES_500_TRAY } from './caseCeres';
+import { CORE_P3_TRAY } from './caseCoreP3';
+import { TR100_TRAY } from './caseTr100';
+import { VIEW_600_TRAY } from './caseView600';
+import { TR300_TRAY } from './caseTr300';
+import { S200_TRAY } from './caseS200';
+import { ELITE_301_TRAY } from './caseElite301';
+import { FLUX_M_TRAY } from './caseFluxM';
+import { SILENT_802_TRAY } from './caseSilent802';
+import { FARA_514X_TRAY } from './caseFara514x';
+import { FARA_51XZ_TRAY } from './caseFara51xz';
+import { FARA_312Z_TRAY } from './caseFara312z';
+import { FARA_513_TRAY } from './caseFara513';
+import { FARA_311_TRAY } from './caseFara311';
+import { A5_TRAY } from './caseInwinA5';
+import { DLITE_TRAY } from './caseInwinDlite';
+import { W50_TRAY } from './caseInwinW50';
+import { A31_TRAY } from './caseA31';
+import { A32_TRAY } from './caseA32';
+import { ELITE_502_TRAY } from './caseElite502';
+import { C102_TRAY } from './caseC102';
+import { VIEW_170_TRAY } from './caseView170';
+import { VIEW_200_TRAY } from './caseView200';
+import { VIEW_370_TRAY } from './caseView370';
+import { VIEW_290_TRAY } from './caseView290';
+import { ARCUS_280_TRAY, ARCUS_380_TRAY } from './caseArcus';
+import { VISION_330_TRAY } from './caseVision330';
+import { S370_WS_TRAY } from './caseS370';
+import { S380_TRAY } from './caseS380';
+import { T500_TRAY } from './caseT500';
+import { C750_TRAY } from './caseC750';
+import { C700_TRAY } from './caseC700';
+import { E600_TRAY, E660_TRAY } from './caseCteE';
+import { H570_TRAY } from './caseH570';
+import { AX500_TRAY } from './caseAx500';
+import { V350_TRAY } from './caseV350';
+import { DIVIDER_170_TRAY } from './caseDivider170';
+import { DIVIDER_370_TRAY } from './caseDivider370';
+import { SHADOW_800_TRAY } from './caseShadow800';
+import { FLUX_REAR_TRAY } from './caseFluxRear';
+import { SUGO_16_TRAY } from './caseSugo16';
+import { HAF_500_TRAY } from './caseHaf500';
+import { NR200P_V2_TRAY } from './caseNr200pV2';
+import { TD300_TRAY } from './caseTd300';
+import { MASTERFRAME_600_TRAY } from './caseMasterFrame600';
+import { FORGE_320_TRAY } from './caseForge320';
+import { VELOX_300_TRAY } from './caseVelox300';
+import { VIEW_380_XL_TRAY } from './caseView380Xl';
+import { PANO100_TRAY, PANO110_TRAY, PANO130_TRAY, PANOM100_TRAY, PANOM110_TRAY } from './casePano';
+import { P20C_TRAY } from './caseP20c';
+import { AP202_TRAY } from './caseAp202';
+import { AP303_TRAY } from './caseAp303';
+import { PA401_TRAY } from './casePa401';
+import { PA602_TRAY } from './casePa602';
+import { FLUX_TRAY } from './caseFlux';
+import { CH360_TRAY } from './caseCh360';
+import { CG530_TRAY } from './caseCg530';
+import { CG580_MESH_TRAY, CG580_TRAY } from './caseCg580';
+import { CH160_PLUS_TRAY, CH160_TRAY } from './caseCh160';
+import { CORSAIR_7000D_TRAY } from './case7000d';
+import { CORSAIR_9000D_TRAY } from './case9000d';
 import { FRAME_5000D_TRAY } from './caseFrame5000d';
 import type { Hole, Rect } from './caseKit';
 import { H2_FLOW_TRAY } from './caseH2Flow';
 import { TORRENT_TRAY } from './caseTorrent';
 import { TORRENT_COMPACT_TRAY } from './caseTorrentCompact';
 import { VISION_M_TRAY } from './caseVisionM';
+import { MOOD_TRAY } from './caseMood';
+import { NCORE_100_AIR_TRAY, NCORE_100_MAX_TRAY } from './caseNcore100';
+import { TOWER_100_TRAY } from './caseTower100';
+import { TOWER_200_TRAY } from './caseTower200';
+import { TOWER_250_TRAY, TOWER_300_TRAY, TOWER_600_TRAY } from './caseTower';
 import { VIEW_380_TRAY } from './caseView380';
 import { VIEW_390_TRAY } from './caseView390';
 
@@ -27,7 +109,7 @@ export type TrayOpening = Hole & {
   /** Width of the grommet's rim. */
   rim?: number;
   /** How the rubber inside is slit. */
-  slit?: 'grid' | 'zigzag' | 'slant' | 'cross' | 'chevron' | 'line';
+  slit?: 'grid' | 'zigzag' | 'slant' | 'cross' | 'chevron' | 'line' | 'wave';
   /** White rubber in the white case. */
   white?: 1;
 };
@@ -81,6 +163,27 @@ const Y70_TRAY: TrayDetails = {
   tiesV: [[245.9, 150.5, 28], [245.9, 229.3, 28], [245.9, 304.2, 28], [245.9, 382.1, 28]],
   taps: [[217.9, 269.3], [101.9, 33.9], [117, 24.8], [227, 24.8], [236.8, 33.9], [112.2, 142.4], [112.2, 203]],
   press: [[23.3, 63.1, 128.1, 97.2], [146.6, 63.1, 250.6, 97.2], [277.7, 121.7, 295.7, 257.3], [277.7, 272.8, 295.7, 405.4]],
+};
+
+const FRAME_4000D_TRAY: TrayDetails = {
+  open: [
+    { r: [26.1, 13.8, 260.2, 33.8], rad: 2 },
+    { r: [48.1, 39, 169.2, 59.4], rad: 2 },
+    { r: [183.3, 39, 230.2, 59.4], rad: 2 },
+    { r: [31.8, 68, 202.8, 192.5], rad: 7 },
+    { r: [235.5, 56.8, 259.3, 200.4], rad: 2 },
+    { pts: [[232.8, 213.4], [258.4, 213.4], [258.4, 311], [233.7, 311], [233.7, 288], [181.6, 288], [181.6, 264.6], [232.8, 264.6]] },
+    { r: [26.5, 264.6, 170.1, 288], rad: 2 },
+    { r: [26.5, 239.4, 46.4, 253.7], rad: 1 },
+    { r: [26.1, 323.6, 169.6, 347], rad: 2 },
+    { r: [182.4, 328.8, 240.8, 347], rad: 2 },
+  ],
+  cuts: [{ r: [226.6, 87.6, 228.8, 99.7], rad: 1 }, { r: [226.6, 165.2, 228.8, 178.2], rad: 1 }, { r: [208.5, 230.3, 210.7, 242.9], rad: 1 }, { r: [186.9, 303.2, 189.5, 316.6], rad: 1.2 }, { r: [85.2, 240.3, 87.9, 261.1], rad: 1.2 }, { r: [148.4, 240.3, 151.1, 261.1], rad: 1.2 }, { r: [208.5, 313.1, 221.3, 315.7], rad: 1.2 }],
+  tiesU: [[219.5, 122.3, 20], [214.7, 252.8, 20]],
+  tiesV: [[64.5, 303.2, 20]],
+  screws: [[64.9, 212.1], [142.7, 212.1], [214.7, 299.7]],
+  taps: [[218.7, 75.4], [218.7, 203.4]],
+  etch: [['CORSAIR', 94.5, 226.4, 8.7]],
 };
 
 export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
@@ -191,6 +294,104 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
     holes: [[25.1, 23.9, 2.5], [276.6, 23.9, 2.5], [22.7, 435.2, 2.5], [276.6, 435.2, 2.5]],
     press: [[[203.4, 106.3], [257.6, 106.3], [257.6, 370.4], [45.1, 370.4], [45.1, 258.7], [203.4, 258.7]], [173.9, 292.3, 185.3, 323.5]],
   },
+  c3: C3_TRAY,
+  c7: C7_TRAY,
+  a21: A21_TRAY,
+  gt302: GT302_TRAY,
+  hyperion: HYPERION_TRAY,
+  pano130: PANO130_TRAY,
+  pano110: PANO110_TRAY,
+  pano100: PANO100_TRAY,
+  panom110: PANOM110_TRAY,
+  panom100: PANOM100_TRAY,
+  'light-base-500': LIGHT_BASE_500_TRAY,
+  'light-base-900': LIGHT_BASE_900_TRAY,
+  'd31-mesh': D31_TRAY,
+  'd31-std': D31_TRAY,
+  'd31-sc': D31_TRAY,
+  'd41-mesh': D41_TRAY,
+  'd41-std': D41_TRAY,
+  'd41-sc': D41_TRAY,
+  'tk-1': TK1_TRAY,
+  'tk-2': TK2_TRAY,
+  'tk-3': TK3_TRAY,
+  'tk-4': TK4_TRAY,
+  'tk-4-wood': TK4_TRAY,
+  'tk-5': TK5_TRAY,
+  'tk-0': TK0_TRAY,
+  'ceres-300': CERES_300_TRAY,
+  'ceres-330': CERES_330_TRAY,
+  'ceres-350': CERES_330_TRAY,
+  'ceres-500': CERES_500_TRAY,
+  'core-p3': CORE_P3_TRAY,
+  tr100: TR100_TRAY,
+  s200: S200_TRAY,
+  'elite-301': ELITE_301_TRAY,
+  'flux-m': FLUX_M_TRAY,
+  'silent-802': SILENT_802_TRAY,
+  'fara-514x': FARA_514X_TRAY,
+  'fara-511z': FARA_51XZ_TRAY,
+  'fara-512z': FARA_51XZ_TRAY,
+  'fara-312z': FARA_312Z_TRAY,
+  'fara-513': FARA_513_TRAY,
+  'fara-311': FARA_311_TRAY,
+  'inwin-a5': A5_TRAY,
+  'dlite': DLITE_TRAY,
+  'w50': W50_TRAY,
+  'a31': A31_TRAY,
+  'a32': A32_TRAY,
+  'elite-502': ELITE_502_TRAY,
+  'c102': C102_TRAY,
+  'view-170': VIEW_170_TRAY,
+  'view-170-ws': VIEW_170_TRAY,
+  'view-200': VIEW_200_TRAY,
+  'view-370': VIEW_370_TRAY,
+  'view-290': VIEW_290_TRAY,
+  'arcus-380': ARCUS_380_TRAY,
+  'arcus-280': ARCUS_280_TRAY,
+  'vision-330': VISION_330_TRAY,
+  's370-ws': S370_WS_TRAY,
+  's380': S380_TRAY,
+  't500-air': T500_TRAY,
+  't500-tg': T500_TRAY,
+  'c750-air': C750_TRAY,
+  'c750-tg': C750_TRAY,
+  'c700-air': C700_TRAY,
+  'c700-tg': C700_TRAY,
+  'cte-e600': E600_TRAY,
+  'cte-e660': E660_TRAY,
+  'cte-e550': E660_TRAY,
+  'h570': H570_TRAY,
+  'ax500': AX500_TRAY,
+  'v350': V350_TRAY,
+  'divider-170': DIVIDER_170_TRAY,
+  'divider-370': DIVIDER_370_TRAY,
+  'shadow-800': SHADOW_800_TRAY,
+  'shadow-800-dx': SHADOW_800_TRAY,
+  'shadow-800-fx': SHADOW_800_TRAY,
+  'flux-rear': FLUX_REAR_TRAY,
+  'sugo-16': SUGO_16_TRAY,
+  'haf-500': HAF_500_TRAY,
+  'nr200p-v2': NR200P_V2_TRAY,
+  'nr200p-v3': NR200P_V2_TRAY,
+  td300: TD300_TRAY,
+  'masterframe-600': MASTERFRAME_600_TRAY,
+  'masterframe-600-mesh': MASTERFRAME_600_TRAY,
+  'forge-320': FORGE_320_TRAY,
+  'velox-300': VELOX_300_TRAY,
+  'view-600': VIEW_600_TRAY,
+  tr300: TR300_TRAY,
+  'tr300-ws': TR300_TRAY,
+  'view-380-xl': VIEW_380_XL_TRAY,
+  'view-380-xl-ws': VIEW_380_XL_TRAY,
+  p20c: P20C_TRAY,
+  p20ce: P20C_TRAY,
+  ap202: AP202_TRAY,
+  ap303: AP303_TRAY,
+  pa401: PA401_TRAY,
+  pa602: PA602_TRAY,
+  'pa602-wood': PA602_TRAY,
+  flux: FLUX_TRAY,
   'flux-pro': {
     open: [
       { pts: [[36.4, 122.5], [55.4, 103.1], [195.1, 103.1], [195.1, 240.8], [36.4, 240.8]] },
@@ -344,26 +545,8 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
     screws: [[229.1, 131.9]],
     taps: [[335.1, 44.9], [291.6, 339], [318.5, 337.7], [351.8, 337.7]],
   },
-  'frame-4000d': {
-    open: [
-      { r: [26.1, 13.8, 260.2, 33.8], rad: 2 },
-      { r: [48.1, 39, 169.2, 59.4], rad: 2 },
-      { r: [183.3, 39, 230.2, 59.4], rad: 2 },
-      { r: [31.8, 68, 202.8, 192.5], rad: 7 },
-      { r: [235.5, 56.8, 259.3, 200.4], rad: 2 },
-      { pts: [[232.8, 213.4], [258.4, 213.4], [258.4, 311], [233.7, 311], [233.7, 288], [181.6, 288], [181.6, 264.6], [232.8, 264.6]] },
-      { r: [26.5, 264.6, 170.1, 288], rad: 2 },
-      { r: [26.5, 239.4, 46.4, 253.7], rad: 1 },
-      { r: [26.1, 323.6, 169.6, 347], rad: 2 },
-      { r: [182.4, 328.8, 240.8, 347], rad: 2 },
-    ],
-    cuts: [{ r: [226.6, 87.6, 228.8, 99.7], rad: 1 }, { r: [226.6, 165.2, 228.8, 178.2], rad: 1 }, { r: [208.5, 230.3, 210.7, 242.9], rad: 1 }, { r: [186.9, 303.2, 189.5, 316.6], rad: 1.2 }, { r: [85.2, 240.3, 87.9, 261.1], rad: 1.2 }, { r: [148.4, 240.3, 151.1, 261.1], rad: 1.2 }, { r: [208.5, 313.1, 221.3, 315.7], rad: 1.2 }],
-    tiesU: [[219.5, 122.3, 20], [214.7, 252.8, 20]],
-    tiesV: [[64.5, 303.2, 20]],
-    screws: [[64.9, 212.1], [142.7, 212.1], [214.7, 299.7]],
-    taps: [[218.7, 75.4], [218.7, 203.4]],
-    etch: [['CORSAIR', 94.5, 226.4, 8.7]],
-  },
+  'frame-4000d': FRAME_4000D_TRAY,
+  'frame-4000d-wood': FRAME_4000D_TRAY,
   'air-100': {
     open: [
       { r: [48.1, 28.6, 90.3, 44.8], rad: 2 },
@@ -1028,6 +1211,15 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   },
   // From the scale side views in Thermaltake's manual, both sides of the bare tray.
   'view-380': VIEW_380_TRAY,
+  'view-380-ws': VIEW_380_TRAY,
+  mood: MOOD_TRAY,
+  'tower-300': TOWER_300_TRAY,
+  'tower-600': TOWER_600_TRAY,
+  'tower-250': TOWER_250_TRAY,
+  'tower-200': TOWER_200_TRAY,
+  'tower-100': TOWER_100_TRAY,
+  'ncore-100-air': NCORE_100_AIR_TRAY,
+  'ncore-100-max': NCORE_100_MAX_TRAY,
   'view-390-air': VIEW_390_TRAY,
   'view-390-tg': VIEW_390_TRAY,
   'view-270': {
@@ -1246,7 +1438,21 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
     press: [[[235.6, 88.0], [221.7, 88.0], [221.7, 221.4], [219.6, 224.6], [192.2, 224.6], [192.2, 231.6], [189.6, 235.4], [176.8, 235.4], [174.5, 231.6], [174.5, 224.6], [41.1, 224.6], [39.0, 233.9], [30.6, 233.9], [30.6, 268.0], [40.5, 269.4], [40.5, 342.8], [234.8, 342.8], [235.6, 340.8]], [174.8, 266.5, 191.9, 301.2], [284.6, 39.9, 411.9, 354.8]],
   },
   // Read from the true drawing of the far side in Corsair's build guide (0.58 mm a pixel); its photo of the glass side puts the board screws within 1 mm of it.
+  '2000d-airflow': CORSAIR_2000D_TRAY,
+  cc360: CC360_TRAY,
+  cg530: CG530_TRAY,
+  'ch270-digital': CH270_TRAY,
+  'ch360-digital': CH360_TRAY,
+  cg580: CG580_TRAY,
+  'cg580-mesh': CG580_MESH_TRAY,
+  ch160: CH160_TRAY,
+  'ch160-mesh': CH160_TRAY,
+  'ch160-plus': CH160_PLUS_TRAY,
+  '7000d-airflow': CORSAIR_7000D_TRAY,
+  '9000d': CORSAIR_9000D_TRAY,
   'frame-5000d': FRAME_5000D_TRAY,
+  'frame-5000d-wood': FRAME_5000D_TRAY,
+  'frame-5000d-workstation': FRAME_5000D_TRAY,
   // Read from the true drawing of the glass side in Corsair's guide; its photo of that side agrees within 1 mm.
   'air-5400': AIR_5400_TRAY,
   // Read from the true drawings of both sides in NZXT's manual, whose board screws fit within 0.5 mm.
@@ -1290,6 +1496,9 @@ CASE_DETAILS['pb501-dx'] = CASE_DETAILS.pb501;
 CASE_DETAILS['x50-air'] = CASE_DETAILS.x50;
 CASE_DETAILS['xt-view-matrix'] = CASE_DETAILS['xt-view'];
 CASE_DETAILS['torrent-2-ambience'] = CASE_DETAILS['torrent-2'];
+CASE_DETAILS['flux-pro-digital'] = CASE_DETAILS['flux-pro'];
+CASE_DETAILS['flux-pro-noctua'] = CASE_DETAILS['flux-pro'];
 CASE_DETAILS['h9-elite'] = CASE_DETAILS['h9-2023'];
+CASE_DETAILS['view-270-ws'] = CASE_DETAILS['view-270'];
 // The CH510's manual draws its bare tray to scale: the CH560's to within 1 mm, without its two extra screws and lettering.
 CASE_DETAILS.ch510 = { ...CASE_DETAILS.ch560, screws: undefined, etch: undefined };

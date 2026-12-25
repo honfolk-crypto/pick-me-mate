@@ -74,7 +74,7 @@ export async function listParts(db: Db, f: PartFilter): Promise<{ items: PartDto
           order by o.price_cents asc, r.name asc
           limit 1) b on true
        ${whereSql}
-      order by p.category, p.brand, p.name
+      order by p.category, p.brand, p.name, p.id
       limit $${params.length - 1} offset $${params.length}`,
     params,
   );
