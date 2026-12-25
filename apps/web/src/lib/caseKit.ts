@@ -86,8 +86,19 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
       g.fill();
     }
   } else if (k === 'hex') {
-    const r = Math.sqrt((open * w * w * Math.sqrt(3)) / 2 / 2.598);
-    for (const [x, y] of spots) poly(x, y, r, 6, Math.PI / 2);
+    if (ratio < 1) {
+      // Repeating closer down than across: the hexagons have a corner at each side instead of at the top.
+      const r = Math.sqrt(open / Math.sqrt(3) / 2 / 2.598);
+      for (const [x, y] of spots) {
+        g.beginPath();
+        for (let i = 0; i < 6; i++) g.lineTo(x + Math.cos((i * Math.PI) / 3) * r * w, y + Math.sin((i * Math.PI) / 3) * r * Math.sqrt(3) * h);
+        g.closePath();
+        g.fill();
+      }
+    } else {
+      const r = Math.sqrt((open * w * w * Math.sqrt(3)) / 2 / 2.598);
+      for (const [x, y] of spots) poly(x, y, r, 6, Math.PI / 2);
+    }
   } else if (k === 'square') {
     const s = Math.sqrt(open);
     g.fillRect((w * (1 - s)) / 2, (h * (1 - s)) / 2, w * s, h * s);

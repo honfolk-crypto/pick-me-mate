@@ -53,6 +53,10 @@ import { VIEW_170_TRAY } from './caseView170';
 import { VIEW_200_TRAY } from './caseView200';
 import { VIEW_370_TRAY } from './caseView370';
 import { VIEW_290_TRAY } from './caseView290';
+import { ARCUS_280_TRAY, ARCUS_380_TRAY } from './caseArcus';
+import { VISION_330_TRAY } from './caseVision330';
+import { S370_WS_TRAY } from './caseS370';
+import { S380_TRAY } from './caseS380';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -332,6 +336,11 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'view-200': VIEW_200_TRAY,
   'view-370': VIEW_370_TRAY,
   'view-290': VIEW_290_TRAY,
+  'arcus-380': ARCUS_380_TRAY,
+  'arcus-280': ARCUS_280_TRAY,
+  'vision-330': VISION_330_TRAY,
+  's370-ws': S370_WS_TRAY,
+  's380': S380_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,

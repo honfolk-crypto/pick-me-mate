@@ -107010,5 +107010,2349 @@
     "fans": "White"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-arcus-380-tg-argb",
+  "name": "Arcus 380 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11Z-00M1WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/Arcus_380_TG_ARGB_Mid_Tower_Chassis_Manual.pdf",
+  "specs": {
+   "D": 463,
+   "W": 285,
+   "H": 469,
+   "rx": 1,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 430,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 142.7
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19,
+    "y": 120.4
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 314.2,
+     "y": 55,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 374.2,
+      "z": 78.8,
+      "a": 30.6
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 56,
+     "y": 28.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 204
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 26.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 214.7
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 48.4,
+     "y": 407.2,
+     "w": 361,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 204
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     2,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 100.5,
+   "ft": 21,
+   "inc": "3 × 120 mm ARGB beside the motherboard (reverse blades) and 2 × 120 mm ARGB at the rear",
+   "notes": [
+    "Takes boards with the connectors on the back."
+   ],
+   "src": [
+    "Thermaltake Arcus 380 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/Arcus_380_TG_ARGB_Mid_Tower_Chassis_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-arcus-380-tg-argb-snow",
+  "name": "Arcus 380 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11Z-00M6WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/Arcus_380_TG_ARGB_Mid_Tower_Chassis_Manual.pdf",
+  "specs": {
+   "D": 463,
+   "W": 285,
+   "H": 469,
+   "rx": 1,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 430,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 260,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 142.7
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19,
+    "y": 120.4
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 314.2,
+     "y": 55,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "turn": {
+      "x": 374.2,
+      "z": 78.8,
+      "a": 30.6
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 56,
+     "y": 28.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 204
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 26.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 214.7
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 48.4,
+     "y": 407.2,
+     "w": 361,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 204
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     2,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 100.5,
+   "ft": 21,
+   "inc": "3 × 120 mm ARGB beside the motherboard (reverse blades) and 2 × 120 mm ARGB at the rear",
+   "notes": [
+    "Takes boards with the connectors on the back."
+   ],
+   "src": [
+    "Thermaltake Arcus 380 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/Arcus_380_TG_ARGB_Mid_Tower_Chassis_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e8e8eb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-arcus-280-tg-argb",
+  "name": "Arcus 280 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11Y-00M1WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/Arcus_280_TG_ARGB_Micro_Tower_Chassis_Manual.pdf",
+  "specs": {
+   "D": 478,
+   "W": 285,
+   "H": 387,
+   "rx": 16,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 430,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 91
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.4,
+    "y": 75.4
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 329.2,
+     "y": 75.7,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1,
+     "turn": {
+      "x": 389.2,
+      "z": 78.8,
+      "a": 30.6
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 71,
+     "y": 28.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 204
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17,
+     "y": 74,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 214.7
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 63.4,
+     "y": 324.8,
+     "w": 361,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 204
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 100.5,
+   "ft": 21.6,
+   "inc": "2 × 120 mm ARGB beside the motherboard (reverse blades) and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Takes boards with the connectors on the back."
+   ],
+   "src": [
+    "Thermaltake Arcus 280 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/Arcus_280_TG_ARGB_Micro_Tower_Chassis_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-arcus-280-tg-argb-snow",
+  "name": "Arcus 280 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11Y-00M6WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/Arcus_280_TG_ARGB_Micro_Tower_Chassis_Manual.pdf",
+  "specs": {
+   "D": 478,
+   "W": 285,
+   "H": 387,
+   "rx": 16,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 430,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 91
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.4,
+    "y": 75.4
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 329.2,
+     "y": 75.7,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1,
+     "turn": {
+      "x": 389.2,
+      "z": 78.8,
+      "a": 30.6
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 71,
+     "y": 28.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 204
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17,
+     "y": 74,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 214.7
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 63.4,
+     "y": 324.8,
+     "w": 361,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 204
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 100.5,
+   "ft": 21.6,
+   "inc": "2 × 120 mm ARGB beside the motherboard (reverse blades) and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Takes boards with the connectors on the back."
+   ],
+   "src": [
+    "Thermaltake Arcus 280 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/Arcus_280_TG_ARGB_Micro_Tower_Chassis_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e8e8eb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-vision-330-cr-argb",
+  "name": "Vision 330 CR ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11V-00M1WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/Vision_330_CR_ARGB_Manual.pdf",
+  "specs": {
+   "D": 479.4,
+   "W": 295,
+   "H": 388,
+   "rx": 17.4,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 139.6
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.2,
+    "y": 59
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 293.5,
+     "y": 63.6,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "cz": 74.6,
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 56,
+     "y": 22.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 208
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 18,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       80
+      ],
+      "140": [
+       70
+      ]
+     },
+     "cz": 219
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 56,
+     "y": 341.6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 208
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "bottom",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 96.8,
+   "ft": 20,
+   "rs": [
+    "side"
+   ],
+   "inc": "2 × 120 mm ARGB beside the motherboard and 3 × 120 mm ARGB at the bottom (reverse blades), and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Six card slots, one fewer than most ATX cases."
+   ],
+   "src": [
+    "Thermaltake Vision 330 CR ARGB manual",
+    "https://file.thermaltake.com/file/qig/Vision_330_CR_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-vision-330-cr-argb-snow",
+  "name": "Vision 330 CR ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-11V-00M6WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/Vision_330_CR_ARGB_Manual.pdf",
+  "specs": {
+   "D": 479.4,
+   "W": 295,
+   "H": 388,
+   "rx": 17.4,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 139.6
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.2,
+    "y": 59
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 293.5,
+     "y": 63.6,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "cz": 74.6,
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 56,
+     "y": 22.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 208
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 18,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       80
+      ],
+      "140": [
+       70
+      ]
+     },
+     "cz": 219
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 56,
+     "y": 341.6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 208
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "bottom",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 96.8,
+   "ft": 20,
+   "rs": [
+    "side"
+   ],
+   "inc": "2 × 120 mm ARGB beside the motherboard and 3 × 120 mm ARGB at the bottom (reverse blades), and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "Six card slots, one fewer than most ATX cases."
+   ],
+   "src": [
+    "Thermaltake Vision 330 CR ARGB manual",
+    "https://file.thermaltake.com/file/qig/Vision_330_CR_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e8e8eb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-s370-ws",
+  "name": "S370 WS Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11J-00M1WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/S370_WS_Manual.pdf",
+  "specs": {
+   "D": 473.1,
+   "W": 236,
+   "H": 517,
+   "rx": 1.4,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 122,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.1,
+    "y": 71.4
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 413,
+     "y": 33,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       33,
+       153,
+       273
+      ],
+      "140": [
+       24,
+       164,
+       304
+      ]
+     },
+     "cz": 114
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 19.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 76,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       76
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 156.7
+    },
+    {
+     "id": "bottom",
+     "label": "On the power supply cover",
+     "ax": "h",
+     "x": 40,
+     "y": 357.6,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 138
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 33,
+   "ft": 32,
+   "sh": 383,
+   "sx": 396,
+   "rs": [
+    "front"
+   ],
+   "inc": "3 × 120 mm CT120 at the front and 1 × 120 mm CT120 at the rear, without lights",
+   "notes": [
+    "Takes ATX and Micro-ATX boards with the connectors on the back.",
+    "A radiator at the front leaves 380 mm for the graphics card."
+   ],
+   "src": [
+    "Thermaltake S370 WS manual",
+    "https://file.thermaltake.com/file/qig/S370_WS_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a",
+      "#6b3a2a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-s370-ws-snow",
+  "name": "S370 WS Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11J-00M6WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/S370_WS_Manual.pdf",
+  "specs": {
+   "D": 473.1,
+   "W": 236,
+   "H": 517,
+   "rx": 1.4,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 122,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.1,
+    "y": 71.4
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A PCIe riser cable; the card slots turn, so no bracket is needed"
+    }
+   ],
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 413,
+     "y": 33,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       33,
+       153,
+       273
+      ],
+      "140": [
+       24,
+       164,
+       304
+      ]
+     },
+     "cz": 114
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 19.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 76,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       76
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 156.7
+    },
+    {
+     "id": "bottom",
+     "label": "On the power supply cover",
+     "ax": "h",
+     "x": 40,
+     "y": 357.6,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 138
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 33,
+   "ft": 32,
+   "sh": 383,
+   "sx": 396,
+   "rs": [
+    "front"
+   ],
+   "inc": "3 × 120 mm CT120 at the front and 1 × 120 mm CT120 at the rear, without lights",
+   "notes": [
+    "Takes ATX and Micro-ATX boards with the connectors on the back.",
+    "A radiator at the front leaves 380 mm for the graphics card."
+   ],
+   "src": [
+    "Thermaltake S370 WS manual",
+    "https://file.thermaltake.com/file/qig/S370_WS_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e8e8eb",
+      "#d08a60"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-s380-tg-argb",
+  "name": "S380 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11K-00M1WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/S380_TG_ARGB_Manual.pdf",
+  "specs": {
+   "D": 473,
+   "W": 238,
+   "H": 536,
+   "rx": 1.4,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 93.4,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17.8,
+    "y": 63.2
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 437,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       66,
+       186,
+       306
+      ],
+      "140": [
+       36,
+       176,
+       316
+      ]
+     },
+     "cz": 119
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 24.6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 130
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 74.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       74.6
+      ],
+      "140": [
+       64.6
+      ]
+     },
+     "cz": 159.2
+    },
+    {
+     "id": "bottom",
+     "label": "In the power supply cover",
+     "ax": "h",
+     "x": 20,
+     "y": 380.2,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 160
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 33.4,
+   "ft": 15,
+   "sh": 405.4,
+   "sx": 400,
+   "rs": [
+    "front"
+   ],
+   "inc": "One 3 × 120 mm SF360 ARGB (reverse blades) in the power supply cover and 1 × 120 mm SF120 ARGB at the rear",
+   "notes": [
+    "Takes ATX and Micro-ATX boards with the connectors on the back.",
+    "485 mm deep with the thumbscrews at the back."
+   ],
+   "src": [
+    "Thermaltake S380 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/S380_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-s380-tg-argb-snow",
+  "name": "S380 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11K-00M6WN-00",
+  "makerUrl": "https://file.thermaltake.com/file/qig/S380_TG_ARGB_Manual.pdf",
+  "specs": {
+   "D": 473,
+   "W": 238,
+   "H": 536,
+   "rx": 1.4,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 93.4,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17.8,
+    "y": 63.2
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 437,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       66,
+       186,
+       306
+      ],
+      "140": [
+       36,
+       176,
+       316
+      ]
+     },
+     "cz": 119
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 36,
+     "y": 24.6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 130
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 74.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       74.6
+      ],
+      "140": [
+       64.6
+      ]
+     },
+     "cz": 159.2
+    },
+    {
+     "id": "bottom",
+     "label": "In the power supply cover",
+     "ax": "h",
+     "x": 20,
+     "y": 380.2,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "cz": 160
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 33.4,
+   "ft": 15,
+   "sh": 405.4,
+   "sx": 400,
+   "rs": [
+    "front"
+   ],
+   "inc": "One 3 × 120 mm SF360 ARGB (reverse blades) in the power supply cover and 1 × 120 mm SF120 ARGB at the rear",
+   "notes": [
+    "Takes ATX and Micro-ATX boards with the connectors on the back.",
+    "485 mm deep with the thumbscrews at the back."
+   ],
+   "src": [
+    "Thermaltake S380 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/S380_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#e8e8eb"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-380-ws-argb-snow",
+  "name": "View 380 WS ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CA-1Z2-00M6WN-WS",
+  "makerUrl": "https://thermaltake.com.au/products/view-380-ws-argb-snow-mid-tower-chassis-ca-1z2-00m6wn-ws",
+  "specs": {
+   "D": 447,
+   "W": 285,
+   "H": 411,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray",
+    "y": 90
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 19.1,
+    "y": 69.6
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 294.7,
+     "y": 20,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "tray": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 42,
+     "y": 20,
+     "w": 368,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 200
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 17.5,
+     "y": 80,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 213
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 48,
+     "y": 368,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 195
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "rs": [
+    "side"
+   ],
+   "sv": 1,
+   "inc": "3 × ARGB Lite 120 mm (side, reverse blades) and 1 × ARGB Lite 120 mm (rear)",
+   "notes": [
+    "Takes boards with the connectors on the back (ATX and Micro-ATX)."
+   ],
+   "src": [
+    "Thermaltake manual and Funky Kit review",
+    "https://file.thermaltake.com/file/qig/View_380_WS_ARGB_Manual.PDF"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#f1f2f3",
+      "#b8704a"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker manual and review photos",
+    "fans": "White"
+   },
+   "ft": 16,
+   "tz": 104,
+   "rx": 16
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-s200-plus-tg-argb",
+  "name": "S200 Plus TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X2-00M1WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/s200-plus-tg-argb-mid-tower-chassis-ca-1x2-00m1wn-01",
+  "specs": {
+   "D": 380.85,
+   "W": 210,
+   "H": 460,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 330,
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 190,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 105
+   },
+   "lay": "std",
+   "bd": {
+    "x": 3.1,
+    "y": 40.85
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 340.4,
+     "y": 46.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 105,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 35,
+     "y": 3,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 116
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 43,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.5
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 1.6,
+   "tz": 23,
+   "ft": 15,
+   "sh": 348.6,
+   "sx": 300,
+   "inc": "3 × 120 mm ARGB at the front and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "A graphics card can be up to 300 mm long with a radiator at the front.",
+    "Two plates behind the motherboard hold 2.5\" drives; the cage under the cover holds two 3.5\" ones."
+   ],
+   "src": [
+    "Thermaltake S200 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/S200_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#33353a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-s200-plus-tg-argb-snow",
+  "name": "S200 Plus TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X2-00M6WN-01",
+  "makerUrl": "https://thermaltake.com.au/products/s200-plus-tg-argb-snow-mid-tower-chassis-ca-1x2-00m6wn-01",
+  "specs": {
+   "D": 380.85,
+   "W": 210,
+   "H": 460,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 330,
+   "cc": 166,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 190,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 105
+   },
+   "lay": "std",
+   "bd": {
+    "x": 3.1,
+    "y": 40.85
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 340.4,
+     "y": 46.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 105,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 35,
+     "y": 3,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 116
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 43,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 138.5
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 1.6,
+   "tz": 23,
+   "ft": 15,
+   "sh": 348.6,
+   "sx": 300,
+   "inc": "3 × 120 mm ARGB at the front and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "A graphics card can be up to 300 mm long with a radiator at the front.",
+    "Two plates behind the motherboard hold 2.5\" drives; the cage under the cover holds two 3.5\" ones."
+   ],
+   "src": [
+    "Thermaltake S200 TG ARGB manual",
+    "https://file.thermaltake.com/file/qig/S200_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
  }
 ]

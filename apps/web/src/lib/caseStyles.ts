@@ -79,6 +79,10 @@ import { VIEW_170, VIEW_170_WS } from './caseView170';
 import { VIEW_200 } from './caseView200';
 import { VIEW_370 } from './caseView370';
 import { VIEW_290 } from './caseView290';
+import { ARCUS_280, ARCUS_380 } from './caseArcus';
+import { VISION_330 } from './caseVision330';
+import { S370_WS } from './caseS370';
+import { S380 } from './caseS380';
 import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
 import { FLUX_REAR } from './caseFluxRear';
 import { SUGO_16 } from './caseSugo16';
@@ -2714,6 +2718,11 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'view-200': VIEW_200,
   'view-370': VIEW_370,
   'view-290': VIEW_290,
+  'arcus-380': ARCUS_380,
+  'arcus-280': ARCUS_280,
+  'vision-330': VISION_330,
+  's370-ws': S370_WS,
+  's380': S380,
   'shadow-800': SHADOW_800,
   'shadow-800-dx': SHADOW_800_DX,
   'shadow-800-fx': SHADOW_800_FX,
