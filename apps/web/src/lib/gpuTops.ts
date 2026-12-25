@@ -36,6 +36,8 @@ export interface GpuTop {
   ribs?: [from: number, to: number, v0: number, v1: number, n: number];
   /** The two fan cards' own edge, where it differs. */
   two?: GpuTop;
+  /** Or on one chip's card, by the chip's name. */
+  chips?: Record<string, GpuTop>;
   /** Raised pieces of another colour: corners as [along the card, share of the thickness from the fan side], and how many mm they stand up. `long`: only on the three fan cards. */
   pieces?: (Paint & { p: [x: number, v: number][]; up?: number; long?: 1 })[];
   /** Screws standing on those pieces, by place along the card and share of the thickness. */
@@ -155,12 +157,20 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
     ],
   },
   'sapphire-pulse': {
+    // The RX 9070's has no steel plate, only the post.
+    chips: {
+      '9070': {
+        low: [[0, 1], [0.012, 1], [0.02, 0.33], [0.9, 0.33], [0.955, 0.93], [1, 0.95]],
+        ribs: [0.36, 0.66, 0, 0.2, 8],
+        pieces: [{ col: '#26272b', up: 0.4, p: [[0.4, 0.3], [0.47, 0.3], [0.47, 0.95], [0.4, 0.95]] }],
+      },
+    },
     low: [[0, 1], [0.012, 1], [0.02, 0.33], [0.9, 0.33], [0.955, 0.93], [1, 0.95]],
     ribs: [0.305, 0.615, 0, 0.14, 9],
     // The steel name plate, held by two screws, over a post that carries it from the backplate.
     pieces: [
       { col: '#1b1c1f', up: 0.4, long: 1, p: [[0.365, 0.4], [0.43, 0.4], [0.43, 0.95], [0.365, 0.95]] },
-      { col: '#a3a5aa', fin: 'metal', up: 0.9, p: [[0.3, 0.16], [0.62, 0.16], [0.62, 0.36], [0.5, 0.36], [0.478, 0.48], [0.36, 0.48], [0.36, 0.36], [0.3, 0.36]] },
+      { col: '#b4b5b8', fin: 'metal', up: 0.9, p: [[0.3, 0.16], [0.62, 0.16], [0.62, 0.36], [0.5, 0.36], [0.478, 0.48], [0.36, 0.48], [0.36, 0.36], [0.3, 0.36]] },
     ],
     screws: [[0.32, 0.26], [0.6, 0.26]],
   },

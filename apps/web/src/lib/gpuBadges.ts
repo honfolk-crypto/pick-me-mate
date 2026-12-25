@@ -372,7 +372,7 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'msi-shadow': [{ ...msi, draw: all(msiTicks, word('msi', 1)) }],
   'msi-suprim': [plainHub, { draw: gemHub, ink: '#77756f', plain: 1 }, plainHub],
   'msi-vanguard': [{ draw: vanguard, ink: '#c0ae90', disc: '#1b1816' }],
-  'sapphire-pulse': [{ draw: all(silver, pulse), ink: INK }],
+  'sapphire-pulse': [{ draw: all(spun('#b4b7ba', '#f0f1f2'), pulse), ink: INK }],
   'sapphire-pulse-7': [{ draw: pulse, ink: PALE, disc: '#1d1b1c' }],
   'sapphire-pure': [{ draw: pure, ink: INK, disc: '#e4e6e9' }],
   'sapphire-nitro': [plainHub, { draw: all(silver, fox), ink: '#5b7787' }, plainHub],

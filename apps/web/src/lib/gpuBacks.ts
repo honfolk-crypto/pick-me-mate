@@ -190,7 +190,8 @@ function msiGaming(b: BackPen) {
   b.mark(dragonFoil, 1423 - 365, 2325 - 1120, 400, W);
 }
 
-const PULSE_BLACK = '#232428';
+const PULSE_BLACK = '#202124';
+const PULSE_RED = '#b3272d';
 /** Sapphire Pulse, RX 7000: the heartbeat right across the plate. */
 function pulse7(b: BackPen) {
   const R = '#b3474c';
@@ -237,12 +238,33 @@ function pulse7(b: BackPen) {
 
 /** Sapphire Pulse, RX 9000. */
 function pulse9(b: BackPen) {
+  if (b.fans < 3 && b.chip === '9070') {
+    b.from(0, 0, 1258, 540);
+    const q = (...p: Pt[]) => p.map(([x, y]): Pt => [1374 - x, 556 - y]);
+    // Fine etched lines and slashes across the plate.
+    const G = '#34353a';
+    for (const p of [[[470, 470], [620, 320], [730, 210]], [[1040, 170], [1130, 95]], [[640, 500], [700, 440], [860, 440]], [[1150, 380], [1160, 340], [1250, 340]], [[1190, 540], [1310, 420], [1370, 420]], [[1090, 500], [1200, 480], [1370, 300]], [[560, 170], [640, 110]]] as Pt[][]) b.line(G, 2, ...q(...p));
+    for (const [x, y] of [[640, 160], [1340, 380], [1290, 180], [560, 460], [1110, 60 + 130]] as const) b.poly('#15161a', ...q([x, y], [x + 34, y - 34], [x + 34, y - 22], [x, y + 12]));
+    b.line(PULSE_RED, 13, ...q([1374, 92], [1282, 186], [1312, 252], [1176, 182], [1246, 308], [1204, 288], [1260, 408], [1092, 322], [1070, 384], [905, 554]));
+    b.mark(pulseWord, 1374 - 1012, 556 - 198, 252, W);
+    amd(b, 1374 - 670, 556 - 322, 206, W);
+    b.spring(1374 - 1112, 556 - 546, 1374 - 822, 556 - 256, '#5a4f49');
+    for (const p of hatch(q([200, 84], [330, 84], [418, 172], [172, 172], [172, 112]), 130, 50, 18)) b.window(...p);
+    b.window(...q([182, 198], [446, 198], [460, 212], [460, 372], [186, 372], [174, 360], [174, 330], [192, 300], [174, 270], [174, 206]));
+    for (const p of hatch(q([172, 400], [462, 400], [462, 450], [420, 490], [212, 490], [172, 450]), 130, 50, 18)) b.window(...p);
+    b.line('#3a3b40', 3, ...q(...rr(152, 66, 480, 508, 40)), ...q([328, 66]));
+    b.line('#3a3b40', 2.5, ...q([890, 38], [1312, 38], [1282, 104], [848, 104], [890, 38]));
+    for (const p of hatch(q([885, 48], [1302, 48], [1280, 96], [862, 96]), 125, 46, 14)) b.slot(...p);
+    b.screws(q([156, 58], [156, 516], [802, 64], [1360, 62], [510, 542], [1250, 541]), '#1b1c1f');
+    b.screws(q([508, 242], [964, 128]));
+    return;
+  }
   if (b.fans < 3) {
     b.from(46, 597, 621, 846);
     b.screws(four(210, 608, 318, 717));
     b.line('#3a3b40', 1, [90, 660], [120, 632], [200, 632]);
     b.line('#3a3b40', 1, [240, 800], [290, 760], [290, 700]);
-    b.line('#d93c30', 6, [503, 598], [402, 703], [336, 662], [362, 716], [345, 711], [374, 773], [309, 740], [326, 771], [272, 824]);
+    b.line(PULSE_RED, 6, [503, 598], [402, 703], [336, 662], [362, 716], [345, 711], [374, 773], [309, 740], [326, 771], [272, 824]);
     amd(b, 122, 706, 104, W);
     b.mark(pulseWord, 176, 799, 110, W);
     b.window([522, 625], [570, 625], [583, 640], [583, 682]);
@@ -253,7 +275,7 @@ function pulse9(b: BackPen) {
   }
   b.line('#3a3b40', 1, [905, 470], [985, 470], [1040, 420]);
   b.line('#3a3b40', 1, [700, 350], [760, 350], [790, 380]);
-  b.line('#d93c30', 7, [678, 515], [712, 457], [750, 480], [722, 383], [792, 419], [868, 325]);
+  b.line(PULSE_RED, 7, [678, 515], [712, 457], [750, 480], [722, 383], [792, 419], [868, 325]);
   b.spring(787, 329, 903, 444, '#3b3134');
   amd(b, 965, 420, 86, W);
   b.mark(pulseWord, 824, 471, 104, W);
@@ -804,7 +826,7 @@ export const BACKS: Record<GpuLookId, Back> = {
     },
   },
 
-  'sapphire-pulse': { col: PULSE_BLACK, box: [676, 326, 1265, 543], draw: pulse9 },
+  'sapphire-pulse': { col: PULSE_BLACK, box: [676, 326, 1265, 543], gap: (chip) => (chip === '9070' ? [0.521, 0.723, 0.25, 1.5] : chip === '9070 XT' ? [0.455, 0.63, 0.2, 1.5] : undefined), draw: pulse9 },
   'sapphire-pulse-7': { col: PULSE_BLACK, box: [670, 314, 1268, 557], draw: pulse7 },
 
   'sapphire-pure': {
@@ -1246,6 +1268,8 @@ export const BACKS: Record<GpuLookId, Back> = {
 
 /** A name, mark or light on the top edge, read with the backplate up: x runs from the bracket to the far end. */
 export interface EdgePrint {
+  /** Only on this chip's card, or with a ! in front on every other. */
+  chip?: string;
   /** Words ({family} and {chip} are filled in from the card), or a mark. */
   s?: string;
   d?: Draw;
@@ -1349,7 +1373,12 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'msi-shadow': [{ s: 'msi', x: 0.14, w: 0.13, style: IT, stretch: 1.2 }, fam(0.72, 0.3)],
   'msi-suprim': [{ s: 'SUPRIM', x: 0.265, w: 0.25, v: 0.455, tall: 0.18, style: B7, stretch: 1.5, lit: 1, plate: 1.24 }, fam(0.677, 0.255, { v: 0.915, tall: 0.17 }), { d: suprimGem, x: 0.963, w: 0.055, v: 0.56, tall: 0.4, lit: 1 }],
   'msi-vanguard': [fam(0.185, 0.27, { v: 0.9, tall: 0.18, ink: '#1d1e21' }), { d: dragonMark, x: 0.735, w: 0.05, v: 0.45, tall: 0.26, lit: 1 }, { s: 'msi', x: 0.825, w: 0.085, v: 0.45, tall: 0.26, style: IT, stretch: 1.2, lit: 1 }],
-  'sapphire-pulse': [{ s: 'SAPPHIRE', x: 0.46, w: 0.155, v: 0.26, tall: 0.2, style: B7, stretch: 1.4, ink: '#d8411f' }, fam(0.875, 0.14, { v: 0.17, ink: '#e0523c', style: '800', stretch: 1.2 })],
+  'sapphire-pulse': [
+    { s: 'SAPPHIRE', x: 0.46, w: 0.155, v: 0.26, tall: 0.2, style: B7, stretch: 1.4, ink: '#a3262c', chip: '!9070' },
+    fam(0.875, 0.14, { v: 0.17, ink: '#b8323a', style: '800', stretch: 1.2, chip: '!9070' }),
+    { s: 'SAPPHIRE', x: 0.885, w: 0.15, v: 0.17, tall: 0.2, style: B7, stretch: 1.3, ink: '#a32c33', chip: '9070' },
+    fam(0.13, 0.15, { v: 0.17, ink: '#a32c33', style: '800', stretch: 1.2, chip: '9070' }),
+  ],
   'sapphire-pulse-7': [{ s: 'SAPPHIRE', x: 0.3, w: 0.2, style: B7, stretch: 1.3, ink: '#b6b9be' }, fam(0.86, 0.2, { ink: '#d3262f', style: '800', stretch: 1.2 })],
   'sapphire-pure': [{ s: 'SAPPHIRE', x: 0.45, w: 0.12, v: 0.27, tall: 0.18, style: B7, stretch: 1.4, ink: '#3a3c42' }, fam(0.875, 0.14, { v: 0.17, ink: '#a3a6ac', style: '800', stretch: 1.2 })],
   'sapphire-nitro': [{ s: 'RADEON', x: 0.135, w: 0.12, v: 0.5, style: '800', stretch: 1.2, ink: '#262521', plate: 1.2 }, { d: fox, x: 0.908, w: 0.075, v: 0.56, tall: 0.34, ink: '#262521' }],

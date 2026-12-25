@@ -358,7 +358,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   const outline = S.outline ? S.outline(len, yb, yt) : plate(0, len, yb, yt, S.corners ?? [0, 0, 0, 0]);
   const B = c.look ? BACKS[c.look] : PLAIN_BACK;
   const T0 = c.look ? GPU_TOPS[c.look] : undefined;
-  const T = c.fans < 3 && T0?.two ? T0.two : T0;
+  const T = T0?.chips?.[c.chip ?? ''] ?? (c.fans < 3 && T0?.two ? T0.two : T0);
   const E = c.look ? ENDS[c.look] : undefined;
   /** The front edge's rounding where it rolls over into the top edge. */
   const roll = T?.roll ? Math.max(0, Math.min(T.roll, yt - (fy + r + 3.4), zBody - sinkTop - 2)) : 0;
@@ -974,7 +974,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     for (const e of (c.look && EDGES[c.look]) || []) {
       const text = e.s?.replace('{family}', c.family ?? '').replace('{chip}', c.chip ?? '').trim();
       if (!e.d && !text) continue;
-      if ((e.wrap && roll) || (e.fans && e.fans !== (c.fans < 3 ? 2 : 3))) continue;
+      if ((e.wrap && roll) || (e.fans && e.fans !== (c.fans < 3 ? 2 : 3)) || (e.chip && (e.chip[0] === '!' ? e.chip.slice(1) === c.chip : e.chip !== c.chip))) continue;
       const w = e.w * len;
       // Between the shroud's lower edge under this name and the front.
       const cover = T ? Math.min(...[-0.5, -0.25, 0, 0.25, 0.5].map((k) => coverAt(T, Math.min(1, Math.max(0, e.x + e.w * k))))) : 0;

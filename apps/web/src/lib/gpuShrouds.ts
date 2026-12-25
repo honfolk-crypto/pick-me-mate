@@ -582,7 +582,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
     corners: [{ cut: 10 }, { cut: 12 }, { cut: 4 }, { cut: 3 }],
     lip: { col: '#1b1c1f', fin: 'gloss' },
     ink: '#d3202f',
-    face: (k) => sapphire9(k, { col: '#d93a30', fin: 'gloss' }, 0.9, { col: '#1b1c1f' }, { col: '#101113' }),
+    face: (k) => sapphire9(k, { col: '#a3282d' }, 1, { col: '#1b1c1f' }, { col: '#101113' }),
   },
 
   'sapphire-pulse-7': {
