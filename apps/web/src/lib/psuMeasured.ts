@@ -626,10 +626,10 @@ const sf = (w: number): PsuSpec => {
         six([35, 46], 'b', [6, 17, 31], [6, 32, 46], [18, 47, 79], [10, 80, 102]),
       ],
       ink: (g) => {
-        line(g, WHITE, 0.3, big ? [[36, 34], [36, 20], [57, 20], [57, 5], [70, 5]] : [[36, 34], [36, 20], [81, 20], [81, 5], [84, 5]], [[big ? 92 : 101, 5], [104, 5], [104, 49], [94, 49]], [[36, 34], [104, 34]], [[46, 34], [46, 49], [68, 49]], [[15, 20], [15, 49], [46, 49]]);
+        line(g, WHITE, 0.3, big ? [[36, 34], [36, 20], [57, 20], [57, 5], [70, 5]] : [[36, 34], [36, 20], [81, 20], [81, 5], [84, 5]], [[big ? 92 : 101, 5], [104, 5], [104, 49], [87, 49]], [[36, 34], [104, 34]], [[46, 34], [46, 49], [67.5, 49]], [[15, 20], [15, 49], [46, 49]]);
         label(g, 'PCIe / CPU', big ? 81 : 92.5, 5, 1.6, WHITE);
         label(g, 'SATA / PATA', 24, 18.5, 1.6, WHITE);
-        label(g, 'MOTHERBOARD', 81, 49, 1.6, WHITE);
+        label(g, 'MOTHERBOARD', 77.5, 49, 1.6, WHITE);
         words(g, TYPE4.replace('4', '5'), [26, 51.5, 98, 53], WHITE, '500');
       },
       more: lip(6, 119, 8, false, 64, [36, 107]),
@@ -1591,7 +1591,7 @@ const v850: PsuSpec = {
   cables: { screws: [[23, 41], [119, 41]],
     fan: 'fan-down',
     rows: [six([14, 24], 't', [10, 10, 33], [8, 44, 62], [8, 63, 81], [8, 82, 100], [8, 101, 119]), six([27, 38], 'b', [18, 10, 50], [V12, 55, 75], [6, 76, 90], [6, 91, 105], [6, 106, 119])],
-    ink: (g) => { for (const [s, x, y] of [['10P M/B', 21.5, 6], ['8P PCIE/CPU', 81, 6], ['18P M/B', 30, 46], ['12VHPWR', 65, 45], ['6P HDD/SATA', 97, 45]] as const) label(g, s, x, y, 2.6, GREY, '500'); },
+    ink: (g) => { for (const [s, x, y, half] of [['10P M/B', 21.4, 5.4, 6.4], ['8P PCIE/CPU', 81, 5.4, 9.3], ['18P M/B', 30, 46.7, 6.4], ['12VHPWR', 65, 44.7, 7], ['6P HDD/SATA', 97.7, 44.7, 9.8]] as const) words(g, s, [x - half, y - 1.7, x + half, y + 1.7], '#b4bcc5', '500', COND); },
   },
   near: v850side,
   far: { ...v850side, fan: 'fan-up' },
@@ -1789,7 +1789,9 @@ const nzxtSide = (which: 'near' | 'far', w: number): Side => ({
   more: (k, f) => k.box(f, which === 'far' ? [4, 74, 17, 85.8] : [143, 74, 156, 85.8], 0, 0.6, k.paint('#77736f', { metalness: 0.6, roughness: 0.45 })),
 });
 const nzxtWarn = (y: number): Draw => (g) => {
-  line(g, GREY, 0.5, [[28, y + 2], [31, y - 2.6], [34, y + 2], [28, y + 2]]);
+  area(g, GREY, [[27.8, y + 2.2], [30.4, y - 2.5], [30.8, y - 2.5], [33.4, y + 2.2]]);
+  block(g, '#17181a', [30.35, y - 1.2, 30.85, y + 0.7]);
+  block(g, '#17181a', [30.35, y + 1.1, 30.85, y + 1.6]);
   words(g, 'DO NOT USE MODULAR CABLES FROM OTHER POWER SUPPLIES', [37, y - 0.9, 121, y + 0.9], GREY, '600');
 };
 const nzxtC = (w: number): PsuSpec => ({
@@ -1820,7 +1822,10 @@ const nzxtC = (w: number): PsuSpec => ({
       label(g, '12V-2x6', 132, 58, 1.8, GREY);
       nzxtWarn(70)(g);
     },
-    more: lip(12, 138, 8, false, 86, [20, 76]),
+    more: (k, f) => {
+      lip(12, 138, 8, false, 86, [20, 76])(k, f);
+      k.print('seal', f, [150, 86], (g) => { block(g, '#1b1c1f', [125.8, 74.9, 135.4, 84.4]); words(g, 'NZXT', [126.6, 77.3, 134.6, 79.9], WHITE, '800'); for (const y of [81.3, 82.8]) words(g, y < 82 ? 'WARRANTY VOID' : 'IF REMOVED', [y < 82 ? 126.4 : 127.6, y - 0.5, y < 82 ? 134.8 : 133.6, y + 0.5], WHITE, '600'); }, 0.85);
+    },
   },
   near: nzxtSide('near', w),
   far: nzxtSide('far', w),
