@@ -130,14 +130,15 @@ export type MeasuredLookId =
   | 'dark-rock-6'
   | 'dark-rock-pro-6'
   | 'light-wings-pro-io'
-  | 'light-wings-pro-io-3';
-
-export type FanLookId =
-  | MeasuredLookId
+  | 'light-wings-pro-io-3'
   | 'sl-v2'
   | 'sl-inf'
   | 'tl'
-  | 'tl-lcd'
+  | 'tl-r'
+  | 'tl-lcd';
+
+export type FanLookId =
+  | MeasuredLookId
   | 'rota-sl'
   | 'rota-pro'
   | 'air-fusion'
@@ -179,6 +180,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'sl-v2': { sizes: [120, 140], depth: { 120: 28, 140: 25 } },
   'sl-inf': { sizes: [120, 140] },
   tl: { sizes: [120, 140], depth: { 120: 28, 140: 28 } },
+  'tl-r': { sizes: [120, 140], depth: { 120: 28, 140: 28 } },
   'tl-lcd': { sizes: [120, 140], depth: { 120: 28, 140: 28 } },
   // TRYX sells the ROTA SL ARGB in 140 too (the PANORAMA 280 comes with them).
   'rota-sl': { sizes: [120, 140] },
@@ -342,6 +344,9 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-lian-li-uni-fan-tl-120': 'tl',
   'fan-lian-li-uni-fan-tl-120-3-pack': 'tl',
   'fan-lian-li-uni-fan-tl-140': 'tl',
+  'fan-lian-li-uni-fan-tl-120-reverse': 'tl-r',
+  'fan-lian-li-uni-fan-tl-120-reverse-3-pack': 'tl-r',
+  'fan-lian-li-uni-fan-tl-140-reverse': 'tl-r',
   'fan-lian-li-uni-fan-tl-lcd-120': 'tl-lcd',
   'fan-lian-li-uni-fan-tl-lcd-120-3-pack': 'tl-lcd',
   'fan-tryx-rota-sl-argb-120': 'rota-sl',

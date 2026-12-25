@@ -49544,6 +49544,98 @@
  },
  {
   "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-120-reverse",
+  "name": "UNI FAN TL 120 Reverse Blade Black",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12RTL1B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2300,
+   "cfm": 83.4,
+   "led": "ARGB",
+   "conn": "UNI FAN controller (sold separately)",
+   "rev": 1,
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-120-reverse-white",
+  "name": "UNI FAN TL 120 Reverse Blade White",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12RTL1W",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2300,
+   "cfm": 83.4,
+   "led": "ARGB",
+   "conn": "UNI FAN controller (sold separately)",
+   "rev": 1,
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-120-reverse-3-pack",
+  "name": "UNI FAN TL 120 Reverse Blade Black (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12RTL3B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2300,
+   "cfm": 83.4,
+   "led": "ARGB",
+   "conn": "UNI FAN controller (included)",
+   "rev": 1,
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-120-reverse-3-pack-white",
+  "name": "UNI FAN TL 120 Reverse Blade White (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12RTL3W",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2300,
+   "cfm": 83.4,
+   "led": "ARGB",
+   "conn": "UNI FAN controller (included)",
+   "rev": 1,
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-tl-140",
   "name": "UNI FAN TL 140 Black",
   "brand": "Lian Li",
@@ -49586,6 +49678,52 @@
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-tl-140-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-140-reverse",
+  "name": "UNI FAN TL 140 Reverse Blade Black",
+  "brand": "Lian Li",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "14RTL1B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 28,
+   "rpm": 1800,
+   "cfm": 101.6,
+   "led": "ARGB",
+   "conn": "UNI FAN controller (sold separately)",
+   "rev": 1,
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-140-reverse-white",
+  "name": "UNI FAN TL 140 Reverse Blade White",
+  "brand": "Lian Li",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "14RTL1W",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 28,
+   "rpm": 1800,
+   "cfm": 101.6,
+   "led": "ARGB",
+   "conn": "UNI FAN controller (sold separately)",
+   "rev": 1,
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",

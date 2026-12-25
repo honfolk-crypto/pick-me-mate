@@ -14,7 +14,7 @@
 import * as THREE from 'three';
 import { FAN_COLORS, type FanSlot } from '@pcbuilder/shared';
 
-import { edgePath, hueStrip, hueWheel, octPath, octagon, ribbon, sideLine, slab, spun, squirclePath, whiteDisc, withHole } from './fanKit';
+import { hueStrip, hueWheel, octPath, octagon, ribbon, sideLine, slab, spun, squirclePath, whiteDisc, withHole } from './fanKit';
 import { bladeGeometry, merge, roundedSquare } from './fanModel';
 import type { FanLookId, MeasuredLookId } from './fanLookList';
 import { isMeasured, measuredFan } from './fanMeasured';
@@ -47,13 +47,9 @@ interface Spec {
   milky?: boolean;
   /** Blade colour on black and white frames when not milky (defaults to the frame's). */
   bladeCol?: [string, string];
-  hub: 'brushed' | 'infinity' | 'tl' | 'lcd' | 'spun' | 'spun-dark' | 'sticker' | 'plain' | 'white' | 'black' | 'gold' | 'frost';
+  hub: 'brushed' | 'spun' | 'spun-dark' | 'sticker' | 'plain' | 'white' | 'black' | 'gold' | 'frost';
   /** Hub cap radius as a share of the size. */
   cap: number;
-  /** Lit edges: the two row (joining) edges at ±y, or the two at ±x. */
-  edges?: 'y' | 'x';
-  /** Layered infinity-mirror lines on the lit edges' side faces (count), else one wrap line. */
-  mirror?: number;
   /** Lit blade disc. */
   disc?: boolean;
   /** Thin lit ring round the hub cap. */
@@ -62,8 +58,6 @@ interface Spec {
   /** Front and back lit rings round the duct (be quiet! Light Wings). */
   rings?: boolean;
   struts: number;
-  /** Silver trim on the lit edges' side faces (SL V2). */
-  trim?: boolean;
   /** TRYX FOBR's lights: a ring round each opening and a long bar down each long side. */
   fobr?: boolean;
   /** A thin light line along all four outer sides of a one-piece frame, short of the corners (NZXT RGB Core). */
@@ -79,18 +73,11 @@ interface Spec {
 }
 
 const SPECS: Record<Exclude<FanLookId, MeasuredLookId>, Spec> = {
-  // Lian Li UNI FAN SL V2: lit top and bottom edges with 45° ends, brushed aluminium hub, dark blades.
-  'sl-v2': { frame: 'octagon', chamfer: 0.15, blades: 9, hub: 'brushed', cap: 0.135, edges: 'y', struts: 4, trim: true },
-  // SL-INF: glowing milky 7-blade disc, infinity tunnel hub, lit "< >" side edges with mirror on the side faces.
-  'sl-inf': { frame: 'octagon', chamfer: 0.15, blades: 7, milky: true, hub: 'infinity', cap: 0.15, edges: 'x', mirror: 4, disc: true, struts: 4 },
-  // TL: big chamfered corners, lit joining edges, layered infinity mirror on the 28 mm side faces.
-  tl: { frame: 'octagon', chamfer: 0.2, blades: 9, hub: 'tl', cap: 0.15, edges: 'y', mirror: 5, struts: 4 },
-  'tl-lcd': { frame: 'octagon', chamfer: 0.2, blades: 9, hub: 'lcd', cap: 0.19, edges: 'y', mirror: 5, struts: 4 },
   // TRYX ROTA SL ARGB: milky blades (on both colours) lit from 8 hub LEDs, spun aluminium cap, grey corner pads.
   'rota-sl': { frame: 'pads', blades: 9, milky: true, hub: 'spun', cap: 0.11, disc: true, struts: 4 },
   'rota-pro': { frame: 'pads', blades: 9, bladeCol: ['#2a2d33', '#8b9098'], hub: 'sticker', cap: 0.12, struts: 4 },
   // Formula V Line Air Fusion 1: rounded block, no screws, front outline light, stacked side lines, lit hub ring.
-  'air-fusion': { frame: 'squircle', blades: 9, hub: 'spun-dark', cap: 0.135, hubRing: true, outline: true, mirror: 3, struts: 3 },
+  'air-fusion': { frame: 'squircle', blades: 9, hub: 'spun-dark', cap: 0.135, hubRing: true, outline: true, struts: 3 },
   // TRYX FOBR ARGB 360: one plain frame for three fans, a thin light ring round each opening, a long light bar on each
   // long side, scimitar blades in the frame colour, small hub cap with a lit ring.
   fobr: { frame: 'uni-square', blades: 9, hub: 'plain', cap: 0.11, hubRing: true, struts: 4, fobr: true },
@@ -234,11 +221,9 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
       const tg = new THREE.ShapeGeometry(t);
       tg.translate(0, 0, z0 + 1.45);
       add(tg, padM);
-      if (look !== 'tl' && look !== 'tl-lcd') {
-        const sh = new THREE.CircleGeometry(2.2, 20);
-        sh.translate(sx * (h - c * 0.34), sy * (h - c * 0.34), z0 + 1.4);
-        add(sh, holeM);
-      }
+      const sh = new THREE.CircleGeometry(2.2, 20);
+      sh.translate(sx * (h - c * 0.34), sy * (h - c * 0.34), z0 + 1.4);
+      add(sh, holeM);
     }
   } else if (sp.frame === 'squircle') {
     // One rounded block with a smooth closed cover: no screws show.
@@ -351,41 +336,6 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
       capAt(hubR - 0.6, std({ map: spun('light'), metalness: 0.85, roughness: 0.32 }));
       ringAt(hubR - 0.5, 0.6, std({ color: '#c9ccd2', metalness: 0.9, roughness: 0.25 }), hubFront - 0.3);
       break;
-    case 'infinity': {
-      // A black tunnel ringed by a bright rim, with shrinking rings receding into the hub.
-      const tunnel = size * 0.1;
-      capAt(hubR, std({ color: white ? '#e8eaee' : '#15171b', roughness: 0.4 }));
-      const holeG = new THREE.CircleGeometry(tunnel, 48);
-      holeG.rotateY(Math.PI);
-      holeG.translate(0, 0, hubFront + 5);
-      add(holeG, std({ color: '#000000', roughness: 1 }), rotor);
-      const tube = new THREE.CylinderGeometry(tunnel, tunnel, 5, 48, 1, true);
-      tube.rotateX(Math.PI / 2);
-      tube.translate(0, 0, hubFront + 2.5);
-      add(tube, std({ color: '#050507', roughness: 0.2, metalness: 0.6, side: THREE.BackSide }), rotor);
-      ringAt(tunnel + 0.9, 0.9, stripM(), hubFront - 0.2);
-      for (let k = 1; k <= 7; k++) ringAt(tunnel * (1 - k * 0.07), 0.35, stripM(Math.max(0.15, 0.85 - k * 0.11)), hubFront + k * 0.6);
-      ringAt(hubR - 0.4, 0.5, stripM(0.8), hubFront - 0.1);
-      break;
-    }
-    case 'tl': {
-      // Light grey ring round a frosted centre, gold bearing pin in the middle.
-      capAt(hubR, std({ color: white ? '#d9dce1' : '#8d9198', roughness: 0.45 }));
-      capAt(size * 0.09, std({ color: '#e6e9ee', roughness: 0.2, transparent: true, opacity: 0.75 }), 0.05);
-      capAt(size * 0.015, std({ color: '#d4a640', metalness: 0.9, roughness: 0.3 }), 0.1);
-      break;
-    }
-    case 'lcd': {
-      // A big hub with a raised bezel and a round 1.6" screen that stays still while the blades turn.
-      capAt(hubR, std({ color: white ? '#e8eaee' : '#1a1c21', roughness: 0.4 }));
-      ringAt(hubR - 0.8, 1, std({ color: white ? '#c8ccd2' : '#3a3d44', metalness: 0.5, roughness: 0.35 }), hubFront - 0.5);
-      const tex = reg.screen?.() ?? null;
-      const sg = new THREE.CircleGeometry(size * 0.167, 64);
-      sg.rotateY(Math.PI);
-      sg.translate(0, 0, hubFront - 0.9);
-      add(sg, reg.mat(tex ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, side: THREE.DoubleSide }) : new THREE.MeshBasicMaterial({ color: '#05070a', side: THREE.DoubleSide })));
-      break;
-    }
     case 'spun': {
       // Spun aluminium cap, then the wide frosted LED diffuser ring round it.
       capAt(hubR, std({ map: spun('light'), metalness: 0.85, roughness: 0.3 }), 0.1);
@@ -457,30 +407,6 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
   }
 
   // ----- frame lights -----
-  if (sp.edges) {
-    const c = size * sp.chamfer!;
-    const turn = sp.edges === 'x' ? Math.PI / 2 : 0;
-    for (const sgn of [1, -1] as const) {
-      // Front: the edge with its two 45° turns, a little in from the outer edge.
-      const pts = edgePath(h - 0.4, c, 2.2).map(([x, y]) => [x, y * sgn] as [number, number]);
-      const g = ribbon(sgn > 0 ? pts : [...pts].reverse(), look === 'sl-v2' ? 2 : 2.4, z0 + 0.1, phase, k);
-      g.rotateZ(turn);
-      add(g, stripM());
-      // Side face: one wrap line at the front edge, or layered infinity-mirror lines fading in.
-      const n = sp.mirror ?? 1;
-      const span = (n > 1 ? d - 5 : 3) / n;
-      for (let i = 0; i < n; i++) {
-        const z = z0 + 2 + span * (i + 0.5);
-        const sl = sideLine(sgn, h + 0.15, -h + c * 0.5, h - c * 0.5, z, n > 1 ? Math.min(1.4, span * 0.55) : 2.5, phase, k);
-        sl.rotateZ(turn);
-        add(sl, stripM(n > 1 ? 1 - i * (0.7 / n) : 1));
-      }
-      if (sp.trim) {
-        const tg = sideLine(sgn, h + 0.1, -h + c * 0.6, h - c * 0.6, z1 - d * 0.3, d * 0.35, 0, 0);
-        add(tg, std({ color: '#c9ccd2', metalness: 0.9, roughness: 0.25 }));
-      }
-    }
-  }
   if (sp.outline) {
     // Air Fusion: a thin line following the rounded outline just in from the front edge, and three stacked lines in a
     // dark slot along each side face.

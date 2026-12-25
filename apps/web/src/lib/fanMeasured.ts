@@ -304,6 +304,9 @@ const PW3: Blades = { n: 7, r: [24, 30, 35, 41, 47, 53, 58, 64], sweep: [0, 5, 9
 const P28: Blades = { n: 9, r: [24, 28, 32, 36, 41, 45, 49], sweep: [0, 5, 12, 19, 26, 31, 38], gap: [3, 5, 6, 7, 7, 7, 8], point: 0.35 };
 /** The TL and SL Wireless blades only show at an angle: the P28's sweep, with the count each is sold with. */
 const SL7: Blades = { ...P28, n: 7, gap: [6, 8, 10, 11, 12, 13, 14] };
+/** UNI FAN TL and TL Reverse Blade, straight-on. */
+const TL: Blades = { n: 9, r: [21, 25.5, 30, 35, 40, 45, 50, 52.5], sweep: [0, 7, 15, 22.5, 31, 39, 48, 52], gap: [3, 4.5, 5, 6.5, 6.5, 7, 8, 8.5], point: 0.15 };
+const TL_R: Blades = { ...TL, gap: [3, 3, 2.8, 3.2, 2.6, 2.4, 3, 4] };
 /** UNI FAN CL Wireless, straight on from the front: nine wide curved blades with an even slit between them. */
 const CL: Blades = { n: 9, r: [24, 28, 33, 39, 45, 52], sweep: [0, 9, 19, 29, 39, 51], gap: [6, 6.6, 7.2, 6.4, 6.2, 6], point: 0.3 };
 /** Corsair QX120, straight on from the front; the LX's only show turning, so they are taken to be the same. */
@@ -553,6 +556,35 @@ function slSides(k: Kit) {
     k.put('frame', onSide(plate([[-34, k.b + 1], [34, k.b + 1], [30, k.f - 3], [-30, k.f - 3]], 0, 0.5, 0), s, k.h - 0.5));
     k.light(sideLine(s, k.h + 0.1, -k.h + 1, k.h - 1, k.f - 1.2, 1.2, k.phase + 0.33, 1 / (k.size * 3)));
   }
+}
+
+/** The TL's hub: a frosted window over the motor, with the brass bearing in the middle. */
+const tlHub = (w: boolean): Draw => both(thinRing(17.4, 0.4, w ? '#c3c6cb' : '#202226'), dot(12.6, w ? '#cfd2d6' : '#a4a8ae'), dot(7.9, w ? '#e6e8eb' : '#c9ccd1'), dot(4.7, '#b39a5e'), dot(2.4, '#ece6d3'), dot(1, '#8a7c52'));
+/** A spun aluminium disc: light and dark sectors, with three fine rings turned into it. */
+const spunDisc = (r: number): Draw =>
+  both(
+    (g) => {
+      const c = g.createConicGradient(0.35, 0, 0);
+      for (const [at, col] of [[0, '#f2f4f6'], [0.09, '#a9adb3'], [0.2, '#dfe2e6'], [0.31, '#8f949b'], [0.42, '#e9ebee'], [0.5, '#f4f5f7'], [0.6, '#a3a7ad'], [0.72, '#dcdfe3'], [0.84, '#969aa1'], [1, '#f2f4f6']] as const) c.addColorStop(at, col);
+      g.fillStyle = c;
+      g.beginPath();
+      g.arc(0, 0, r, 0, Math.PI * 2);
+      g.fill();
+    },
+    ...[10.6, 9, 7.6].map((q) => thinRing(q, 0.25, '#7f848b')),
+  );
+
+/** The infinity mirror in a hub: rings of light that shrink and fade as they go down it. */
+function hubWell(k: Kit, r0: number, n: number) {
+  const s = k.size / 120;
+  const zf = k.f - 1.6;
+  k.put('dark', k.turned([[(r0 + 2.4) * s, zf], [(r0 + 1.4) * s, zf + 0.3], [r0 * s, zf]], 48));
+  for (let i = 0; i < n; i++) {
+    const [r, z] = [r0 * s * 0.93 ** i, zf - i * 2.2];
+    k.light(ribbon(arcPts(r - 0.4 * s, 0, 360, 48), 0.8 * s, z, k.phase, 1 / (2 * Math.PI * r)), 0.62 ** i);
+    k.put('dark', k.turned([[r - 0.8 * s, z], [r0 * s * 0.93 ** (i + 1), z - 2.2]], 48));
+  }
+  k.put('dark', new THREE.CircleGeometry(r0 * s * 0.93 ** n, 40).translate(0, 0, zf - n * 2.2));
 }
 
 /** A UNI FAN CL Wireless: covers over the corners with a curved seam, ribbed long sides, a line of light along each edge. */
@@ -1728,6 +1760,54 @@ const LOOKS: Record<MeasuredLookId, Look> = {
       }
     },
   },
+  // UNI FAN TL and SL V2 are drawn from straight-on pictures; the SL-Infinity's front from one of a lit fan (its blades
+  // blur into a disc there, so their sweep is judged from angled ones).
+  tl: {
+    blades: TL, hub: 20.9, cap: 19.8, open: 56, back: 21, struts: { n: 4, w: 4.5, a: 60, bend: -35 },
+    frame: ['#232529', '#e4e6ea'], blade: ['#26282d', '#e9ebee'], capCol: ['#33353a', '#e4e6ea'],
+    print: tlHub,
+    body: (k) => {
+      wirelessBody(k, 30.5);
+      rails(k, 30.5, 3);
+      tlSides(k);
+    },
+  },
+  'tl-r': {
+    blades: TL_R, hub: 20.9, cap: 19.8, open: 56, back: 21, struts: { n: 4, w: 4.5, a: 60, bend: -35 },
+    frame: ['#232529', '#e4e6ea'], blade: ['#26282d', '#e9ebee'], capCol: ['#33353a', '#e4e6ea'],
+    print: tlHub,
+    body: (k) => LOOKS.tl.body(k),
+  },
+  'tl-lcd': {
+    blades: TL, hub: 26, cap: 24.6, open: 56, back: 24, struts: { n: 4, w: 4.5, a: 60, bend: -35 },
+    frame: ['#232529', '#e4e6ea'], blade: ['#26282d', '#e9ebee'],
+    body: (k) => LOOKS.tl.body(k),
+  },
+  'sl-v2': {
+    blades: P28, hub: 16.8, cap: 15.8, open: 52.8, back: 18, struts: { n: 4, w: 4.5, a: 30, bend: -35 },
+    frame: ['#232529', '#e4e6ea'], blade: ['#26282d', '#e6e8ec'], capCol: ['#b9bcc1', '#c6c9ce'],
+    print: () => spunDisc(15.7),
+    body: (k) => {
+      lianLiBody(k, 2);
+      k.piece('pad', k.corner([[1.6, 1.6], [25.5, 1.6], [1.6, 25.5]]), k.f - 0.2, k.f + 0.35);
+      k.blind(7.5, 2.3, 0.45, 1.25);
+      rails(k, 28, 5);
+      slSides(k);
+    },
+  },
+  'sl-inf': {
+    blades: { ...SL7, r: [18, 24, 30, 36, 42, 47, 51] }, hub: 17.4, cap: 14.8, open: 53.6, back: 19, struts: { n: 4, w: 4, a: 30, bend: 40 }, milky: 1, well: 1,
+    frame: ['#232529', '#e4e6ea'], blade: ['#dfe2e6', '#eef0f3'],
+    body: (k) => {
+      lianLiBody(k, 2);
+      k.piece('pad', k.corner([[1.6, 1.6], [24, 1.6], [1.6, 24]]), k.f - 0.2, k.f + 0.35);
+      k.blind(6.8, 2.3, 0.45, 1.25);
+      const kk = 1 / (k.size * 3);
+      for (const s of [1, -1]) k.light(ribbon(edgePath(k.h, 28.6, 4.4).map(([x, y]) => [x, y * s] as P), 1.3, k.f + 0.12, k.phase, kk));
+      tlSides(k);
+      hubWell(k, 14.9, 6);
+    },
+  },
   'tl-wireless': {
     blades: P28, hub: 21, cap: 19.5, open: 54, back: 21, struts: { n: 4, w: 4.5, a: 30, bend: -35 },
     frame: ['#1f2125', '#d3d5d9'], blade: ['#2e3035', '#d3d5d9'],
@@ -2561,7 +2641,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     const g = new THREE.CircleGeometry(l.cap - 0.2, 56).translate(0, 0, zf + 0.03);
     mesh(g, std({ map: spun(look !== 'sl-wireless' && !look.startsWith('asus-prime') && !white ? 'dark' : 'light'), metalness: 0.6, roughness: 0.32 }), rotor);
   }
-  if (look === 'tl-lcd-wireless' || look === 'sl-wireless-lcd') {
+  if (look === 'tl-lcd' || look === 'tl-lcd-wireless' || look === 'sl-wireless-lcd') {
     // The round 1.6" screen stands still while the blades turn.
     const map = reg.screen?.() ?? null;
     const g = new THREE.CircleGeometry(19, 56).translate(0, 0, zf + 0.3);
@@ -2587,6 +2667,11 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     'tl-9015-red': ['#7c1f2d', '#7c1f2d'],
     'tl-c12015-grey': ['#3f4348', '#3f4348'],
     'rs140-max': ['#18191b', '#18191b'],
+    tl: ['#1a1b1f', '#dcdee2'],
+    'tl-r': ['#1a1b1f', '#dcdee2'],
+    'tl-lcd': ['#1a1b1f', '#dcdee2'],
+    'sl-v2': ['#17181b', '#dadce0'],
+    'sl-inf': ['#17181b', '#dadce0'],
     'tl-wireless': ['#17181b', '#d9dbdf'],
     'tl-lcd-wireless': ['#17181b', '#d9dbdf'],
     'sl-wireless': ['#17181b', '#d9dbdf'],
@@ -2611,7 +2696,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
   const make: Record<Mat, () => THREE.Material> = {
     frame: () => frameM,
     pad: () => std({ color: pick(PADS[look] ?? l.frame), roughness: 0.92 }),
-    dark: () => std({ color: white && look !== 'tl-wireless' && look !== 'tl-lcd-wireless' && look !== 'm25-rgb' ? (look.startsWith('p12-pro') ? '#b9bdc3' : '#6d7177') : '#08090a', roughness: 0.6 }),
+    dark: () => std({ color: white && look !== 'tl-wireless' && look !== 'tl-lcd-wireless' && look !== 'tl' && look !== 'tl-r' && look !== 'tl-lcd' && look !== 'sl-inf' && look !== 'm25-rgb' ? (look.startsWith('p12-pro') ? '#b9bdc3' : '#6d7177') : '#08090a', roughness: 0.6 }),
     metal: () => std({ color: '#d5d8dd', metalness: 0.7, roughness: 0.3 }),
     brass: () => std({ color: '#c9a24a', metalness: 0.85, roughness: 0.32 }),
     blade: () => bladeM,
