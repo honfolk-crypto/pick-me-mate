@@ -665,7 +665,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       }
     }
     if (!c.fe) {
-      const pipeM = reg.mat({ color: '#7d7a76', metalness: 0.9, roughness: 0.42 });
+      const pipeM = reg.mat({ color: c.look === 'intel-le' ? '#232427' : '#7d7a76', metalness: 0.9, roughness: 0.42 });
       const n = h > 90 ? 6 : 3;
       for (let i = 0; i < n; i++) {
         const y = yb + 9 + ((yt - yb - 18) * i) / (n - 1);
@@ -712,7 +712,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     // Dark further in, so nobody looks straight through the card.
     pile.add(reg.mat({ color: '#08090a', roughness: 1, polygonOffset: true, polygonOffsetFactor: 2 }), cube(6, end, yb + 5, yt - 26, z + 0.2, lift + 3.5));
     if (lift < BACK + 13 || gapX < 70) return;
-    const pipeM = reg.mat({ color: '#7d7a76', metalness: 0.9, roughness: 0.42 });
+    const pipeM = reg.mat({ color: c.look === 'intel-le' ? '#232427' : '#7d7a76', metalness: 0.9, roughness: 0.42 });
     for (const [y, x0] of [[yt - 13, 34], [yt - 21, 26]] as const) {
       const [a, b] = [BACK + 11.4, Math.min(sinkTop - 5, lift + 9)];
       const way = new THREE.CatmullRomCurve3([[x0, a], [gapX - 24, a], [gapX - 14, a + 0.4], [gapX - 3, (a + b) / 2], [gapX + 7, b - 0.4], [gapX + 20, b]].map(([x, q]) => new THREE.Vector3(x, y, q)), false, 'centripetal');
