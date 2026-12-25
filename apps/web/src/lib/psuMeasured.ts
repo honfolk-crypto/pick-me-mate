@@ -623,7 +623,19 @@ const cx: PsuSpec = {
     },
     more: cornerScrews([10, 21], [115, 21], [10, 126], [115, 126]),
   },
-  ac: { fan: 'fan-up', socket: [105, 35, 136, 58], ears: 'h', sw: [79, 36, 93, 57], holes: (s) => hexes(5, 1.2)(s, but(inRects([10, 7, 141, 80]), [76, 32, 148, 61])) },
+  ac: {
+    fan: 'fan-up', socket: [110.7, 30.8, 141.9, 55], sw: [94.2, 32.5, 109, 53.3], oFirst: true,
+    holes: (s) => hexes(4.63, 0.7)(s, inRects([8, 28.5, 90, 80.5])),
+    ink: (g) => {
+      // The folded flap along the fan's edge, then a shallow panel with the sails pressed into it.
+      for (const [ink, by] of [['#08090a', -0.3], ['#5a5d63', 0.3]] as [string, number][]) {
+        line(g, ink, 0.5, [[20, 0], [24.4, 6.2 + by], [125.6, 6.2 + by], [130, 0]]);
+        outline(g, ink, 0.45, [25, 9.4 + by, 125, 26.3 + by], 1.6);
+      }
+      at(g, 75.3, 18.3, corsair(11.8, '#4f5258'));
+      at(g, 75, 18, corsair(11.8, '#1d1e21'));
+    },
+  },
   cables: { fan: 'fan-up', hole: [18, 44], more: lip(18, 128, 6, true) },
   near: { fan: 'fan-up', ink: (g) => { block(g, '#0a0a0b', [0.6, 21, 124.4, 63], 1.8); for (const x of [4.4, 119]) block(g, '#050506', [x, 6, x + 2.2, 13.5], 0.7); corsairName([8, 37.5, 44, 46.5])(g); words(g, 'CX650', [80, 36, 116, 49], WHITE, '600', COND); shellSeam(76.5, 125, [49, 76])(g); } },
   far: { fan: 'fan-up', ink: spec([4, 14, 121, 72], 'CX650', 650, '#101112', '#c6c8cb', '#b8763a') },
@@ -1407,7 +1419,12 @@ const mwe1050: PsuSpec = {
     holes: () => opening(cutRect([24, 9, 158, 142], 13)),
     more: (k, f) => { wireOct(91, 75.5, 15, 64, 9, 66)(k, f); shellScrews([8, 25], [175, 20], [8, 131], [175, 135])(k, f); k.print('badge', f, [180, 150], coolerMaster(90, 76, 32, 25, '#c9cbce', '#5b5d61', -Math.PI / 2), 1.3); },
   },
-  ac: mweAc,
+  // Square-on in Cooler Master's gallery of the white one, which has the same shell.
+  ac: {
+    fan: 'fan-down', socket: [7.6, 31, 38.5, 54.8], sw: [39.6, 32.7, 54.3, 53.2], oFirst: true,
+    holes: (s) => hexes(3.5, 0.72)(s, but(inRects([7, 5.6, 143, 8.6], [56, 8.6, 143, 57], [40, 56, 143, 59], [7, 59, 143, 74.5], [12, 74.5, 138, 78]), [24.5, 0, 34.5, 10])),
+    ink: coolerMaster(30, 18.8, 23, 18, '#9a9da2', '#202124'),
+  },
   cables: {
     fan: 'fan-down',
     screws: [[29, 59.5], [82, 33], [105, 59]],
@@ -1424,20 +1441,61 @@ const mwe1050: PsuSpec = {
   near: {
     fan: 'fan-down',
     ink: (g) => {
-      block(g, '#0c0d0e', [0, 7, 180, 78]);
-      for (const y of [11, 66]) {
-        block(g, '#b4b7bb', [122, y, 180, y + 8]);
-        for (let i = 0; i < 24; i++) area(g, '#b4b7bb', [[58 + i * 2.7, y + 8], [59.5 + i * 2.7, y + 8], [63.5 + i * 2.7, y], [62 + i * 2.7, y]]);
+      const grey = '#777a80';
+      block(g, '#0c0d0e', [0, 16.2, 180, 81.6]);
+      // Slants along both edges, hair-thin at first, then broad, then a solid band.
+      for (const [y0, y1] of [[16.2, 24.1], [81.6, 73.4]] as Pt[]) {
+        for (let i = 0; i < 18; i++) line(g, grey, 0.34, [[25.4 + i * 2.06, y0], [34.6 + i * 2.06, y1]]);
+        for (let i = 0; i < 13; i++) area(g, grey, [[62.4 + i * 3.72, y0], [64.8 + i * 3.72, y0], [73.8 + i * 3.72, y1], [71.4 + i * 3.72, y1]]);
+        area(g, grey, [[110.8, y0], [180, y0], [180, y1], [119.8, y1]]);
       }
-      coolerMaster(25, 40, 27, 24, '#c6c8cb', '#141517')(g);
-      words(g, 'MWE', [92, 26, 120, 37], '#c6c8cb', '500', COND);
-      words(g, 'GOLD', [92, 42, 120, 53], '#e0c23a', '500', COND);
-      words(g, '1050', [124, 26, 158, 53], '#c6c8cb', '500', COND);
-      words(g, 'V2', [161, 42, 171, 53], '#c6c8cb', '500', COND);
-      words(g, 'FULLY MODULAR', [116, 57, 162, 61.5], '#c6c8cb', '400', COND);
+      coolerMaster(24.4, 48.8, 26.3, 20.8, grey, '#141517')(g);
+      words(g, 'MWE', [70, 38.8, 92.7, 48.2], grey, '700', COND);
+      words(g, 'GOLD', [70, 50.3, 92.7, 59.4], '#d9bb2f', '600', COND);
+      words(g, '1050', [94.8, 38.8, 134.2, 59.4], grey, '500', COND);
+      words(g, 'V2', [137, 50.3, 147, 59.4], grey, '500', COND);
+      words(g, 'FULLY MODULAR', [95.4, 62.2, 138.6, 66.4], grey, '500', COND);
     },
   },
-  far: { fan: 'fan-up', ink: spec([0, 10, 180, 76], 'MWE GOLD 1050 V2', 1050, '#0c0d0e', '#b9bbbf', '#e0c23a') },
+  far: {
+    fan: 'fan-up',
+    ink: (g) => {
+      const ink = '#b9bbbf';
+      block(g, '#0c0d0e', [0, 9.5, 180, 76]);
+      words(g, '1050W', [2, 13, 39, 20.5], ink, '700', COND);
+      words(g, 'MODEL: MPE-A501-AFCAG', [48, 17.2, 130, 20.6], ink, '500');
+      words(g, 'Switching Power Supply', [132.5, 12.8, 175, 15.6], ink, '500');
+      // The ratings, as printed.
+      const [x0, x1] = [2, 67];
+      const v = [24, 28, 31, 34.5, 40.5, 45, 50.5, 56];
+      for (const y of [24, 28, 34.5, 40.5, 45, 50.5, 56]) line(g, ink, 0.2, [[y === 28 ? 24.5 : x0, y], [x1, y]]);
+      line(g, ink, 0.2, [[x0, 24], [x0, 56]], [[24.5, 24], [24.5, 56]], [[x1, 24], [x1, 56]]);
+      for (const x of [32.6, 41, 50, 58.6]) line(g, ink, 0.2, [[x, 34.5], [x, x === 32.6 ? 45 : 50.5]]);
+      for (const [t, y] of [['AC INPUT', 27], ['DC OUTPUT', 37.5], ['TOTAL POWER', 48]] as [string, number][]) words(g, t, [3, y - 0.9, 3 + t.length * 1.6, y + 0.9], ink, '600');
+      label(g, '100-240V~, 13-6A, 50-60Hz', 45.8, 26, 1.7, ink, '500');
+      label(g, '200-240V~, 6A, 50-60Hz', 45.8, 31.3, 1.7, ink, '500');
+      [28.5, 36.8, 45.5, 54.3, 62.8].forEach((x, i) => {
+        label(g, ['+5V', '+3.3V', '+12V', '-12V', '+5VSB'][i]!, x, 37.5, 1.7, ink, '600');
+        label(g, ['20A', '20A', '87.5A', '0.3A', '3A'][i]!, x, 42.8, 1.7, ink, '500');
+        if (i !== 1) label(g, ['120W', '', '1050W', '3.6W', '15W'][i]!, i ? x : 32.6, 47.8, 1.7, ink, '500');
+      });
+      label(g, '1050W', 45.8, 53.3, 1.7, ink, '500');
+      // Warnings, the maker's line and two rows of approval marks.
+      for (let i = 0; i < 8; i++) line(g, ink, i % 3 ? 0.35 : 0.6, [[72, 25 + i * 2], [i === 7 ? 95 : 176 - ((i * 13) % 17), 25 + i * 2]]);
+      block(g, '#8d9095', [71, 42, 177, 47.5]);
+      words(g, 'MADE IN CHINA  Cooler Master Technology Inc.', [73, 43.6, 134, 45.8], '#0c0d0e', '600');
+      for (const x of [72, 80, 91, 101]) outline(g, ink, 0.4, [x, 53, x + 6.4, 59.4], x === 80 ? 0.4 : 3.2);
+      for (const x of [94.2, 95.6]) line(g, ink, 0.4, [[x - 20, 57.4], [x - 19, 55], [x - 18, 57.4], [x - 20, 57.4]]);
+      for (const [t, r] of [['CE', [124, 53, 131, 59.4]], ['UK', [132.5, 53, 139, 55.9]], ['CA', [132.5, 56.5, 139, 59.4]], ['FC', [72, 66, 80, 72]], ['EAC', [82, 66, 90, 72]]] as [string, Rect][]) words(g, t, r, ink, '600');
+      line(g, ink, 0.6, [[94, 72], [98.3, 66.4], [102.6, 72], [94, 72]]);
+      for (const x of [106, 115, 126]) outline(g, ink, 0.4, [x, 66, x + 6.4, 72.4], 3.2);
+      outline(g, ink, 0.4, [134.6, 66.4, 138, 71], 0.3);
+      line(g, ink, 0.3, [[133.4, 66], [139.4, 72]], [[139.4, 66], [133.4, 72]]);
+      outline(g, ink, 0.9, [142, 54, 156, 70], 1.6);
+      line(g, ink, 1.3, [[152.5, 58], [147, 58], [147, 61.6], [151.4, 61.6], [151.4, 65.8], [145.6, 65.8]]);
+      eighty([160, 49.5, 177, 73], '#e0b32a')(g);
+    },
+  },
 };
 
 const v850side: Side = {
