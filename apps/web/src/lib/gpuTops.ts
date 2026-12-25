@@ -83,7 +83,13 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   'msi-shadow': { ...plain(0.48), struts: [[0.36, 0.36, 10], [0.68, 0.68, 10]] },
   // A long window with square corners; the ribbed strip along its lower side is part of the shroud.
   'rog-astral': { low: [[0, 1], [0.02, 1], [0.032, 0.36], [0.962, 0.36], [0.974, 1], [1, 1]] },
-  'msi-gaming': { low: [[0, 1], [0.02, 1], [0.065, 0.4], [0.21, 0.4], [0.225, 0.34], [0.8, 0.34], [0.815, 0.4], [0.915, 0.4], [0.955, 1], [1, 1]], struts: [[0.395, 0.395, 13]], rail: [[0.6, 0.935, 0.32]] },
+  'msi-gaming': {
+    low: [[0, 1], [0.05, 1], [0.077, 0.42], [0.2, 0.36], [0.8, 0.36], [0.925, 0.42], [0.945, 0.97], [1, 1]],
+    struts: [[0.41, 0.41, 14]],
+    rail: [[0.6, 0.94, 0.27]],
+    // The see-through plate from the front comes over the edge.
+    pieces: [{ col: '#2b2826', fin: 'gloss', up: 0.9, long: 1, p: [[0.232, 0], [0.817, 0], [0.812, 0.31], [0.232, 0.33]] }],
+  },
   'msi-suprim': { low: [[0, 1], [0.03, 1], [0.042, 0.36], [0.765, 0.36], [0.777, 1], [1, 1]], rail: [[0.5, 0.77, 0.24]], railDark: 1 },
   'msi-vanguard': { low: [[0, 1], [0.03, 1], [0.045, 0.36], [0.95, 0.36], [0.965, 1], [1, 1]], struts: [[0.56, 0.56, 10]], rail: [[0.04, 0.33, 0.22]] },
   'sapphire-nitro': { low: [[0, 1], [0.012, 1], [0.016, 0.3], [0.984, 0.3], [0.988, 1], [1, 1]], lattice: 1 },

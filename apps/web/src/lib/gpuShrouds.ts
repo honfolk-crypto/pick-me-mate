@@ -414,15 +414,28 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
       const a: Paint = { col: '#5a5e66', fin: 'metal' };
       if (k.gaps.length > 1) {
         // Matt grey ends, and a dark see-through X over lit slashes in the middle.
-        const at = photo(k, [686, 310, 1257, 522], 878, 1062);
-        const E: Paint = { col: '#5a5c61', fin: 'coated' };
-        const G: Paint = { col: '#26272b', fin: 'gloss' };
-        k.panel(at([688, 312], [818, 312], [878, 372], [866, 416], [878, 462], [786, 520], [688, 520]), E, { slope: (x) => -Math.max(0, 26 - x) * 0.05 });
-        k.panel(at([1148, 312], [1187, 312], [1222, 350], [1255, 365], [1252, 518], [1122, 518], [1062, 470], [1074, 416], [1062, 366]), E, { slope: (x) => -Math.max(0, x - k.len + 26) * 0.05 });
-        k.panel(at([826, 312], [1142, 312], [1060, 362], [1062, 416], [878, 416], [882, 368]), G, { down: 1 });
-        k.panel(at([878, 420], [1062, 420], [1062, 474], [1114, 520], [794, 520], [882, 466]), G, { down: 1 });
-        // Three slashes shine through it over the last gap, and three more under the first.
-        for (const [x, y] of [[1030, 316], [880, 492]] as const) for (let i = 0; i < 3; i++) k.lamp(at([x + i * 15, y + 24], [x + 8 + i * 15, y + 24], [x + 22 + i * 15, y], [x + 14 + i * 15, y]));
+        const at = photo(k, [56, 262, 1412, 762], 506, 939);
+        const E: Paint = { col: '#4b4d50', fin: 'coated' };
+        const G: Paint = { col: '#2b2826', fin: 'gloss' };
+        const B: Paint = { col: '#242527', fin: 'gloss' };
+        // Matt grey ends, notched by a dark strip low beside the bracket and high at the far end.
+        k.panel(at([60, 266], [350, 266], [478, 312], [430, 334], [330, 334], [330, 700], [400, 700], [318, 750], [60, 740], [60, 632], [120, 612], [100, 590], [60, 582]), E, { slope: (x) => -Math.max(0, 26 - x) * 0.05 });
+        k.panel(at([1130, 266], [1408, 266], [1408, 368], [1310, 338], [1120, 304], [1060, 304]), E, { slope: (x) => -Math.max(0, x - k.len + 26) * 0.05 });
+        k.panel(at([980, 696], [1200, 696], [1330, 640], [1372, 520], [1408, 510], [1408, 742], [1092, 752]), E, { slope: (x) => -Math.max(0, x - k.len + 26) * 0.05 });
+        k.panel(at([62, 588], [100, 594], [118, 612], [62, 628]), B);
+        k.panel(at([1408, 374], [1312, 346], [1340, 400], [1376, 488], [1408, 484]), B);
+        // The see-through plates over and under the middle fan, and the ribbed black between them.
+        k.panel(at([368, 266], [1112, 266], [1052, 302], [940, 340], [830, 322], [720, 296], [610, 322], [590, 312], [488, 306]), G, { down: -0.6 });
+        k.panel(at([326, 754], [410, 700], [520, 652], [610, 700], [720, 726], [830, 700], [850, 690], [972, 700], [1080, 756]), G, { down: -0.6 });
+        const M: Paint = { col: '#1c1d1f', fin: 'coated' };
+        k.panel(at([434, 342], [490, 316], [588, 320], [610, 330], [610, 690], [524, 644], [410, 690], [380, 690], [380, 342]), M, { down: 0.6 });
+        k.panel(at([830, 330], [940, 348], [1056, 310], [1110, 312], [1110, 690], [980, 690], [850, 682], [830, 690]), M, { down: 0.6 });
+        for (const m of [k.gaps[0]!, k.gaps.at(-1)!]) for (let i = -5; i < 6; i++) k.line([[m - 9 + i * 0.6, k.fy + i * 3.4 - 3], [m + 9 + i * 0.6, k.fy + i * 3.4 + 3]], 0.5, { col: '#35363a' });
+        // Three slashes shine through each plate.
+        for (const [x, y, d] of [[826, 330, 1], [436, 752, 0]] as const) for (let i = 0; i < 3; i++) {
+          const q = x + i * 56;
+          k.lamp(d ? at([q, y - i * 2], [q + 26, y - i * 2], [q + 74, 276], [q + 48, 276]) : at([q, y - 4], [q + 26, y - 4], [q + 74, 700 - i * 6], [q + 48, 700 - i * 6]));
+        }
         return;
       }
       k.gaps.forEach((m) => {

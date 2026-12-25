@@ -264,6 +264,17 @@ export const falcon: Draw = (g, ink) => fill(g, ink, [[0.56, -0.62], [0.02, -0.2
 
 /** Marks printed on backplates and edges, about 2 wide. */
 export const dragonMark = icon(DRAGON, 2);
+/** The same in shiny foil, going from pink through yellow to green. */
+export const dragonFoil: Draw = (g) => {
+  const foil = g.createLinearGradient(0, 0, 0, 24);
+  for (const [t, col] of [[0.05, '#ee86b6'], [0.35, '#f6bf9c'], [0.65, '#e6eea0'], [0.95, '#8fe3cf']] as const) foil.addColorStop(t, col);
+  g.save();
+  g.scale(1 / 12, 1 / 12);
+  g.translate(-12, -12);
+  g.fillStyle = foil;
+  g.fill(new Path2D(DRAGON));
+  g.restore();
+};
 /** MSI's dragon in its shield. */
 export const dragonShield: Draw = (g, ink) => {
   stroke(g, ink, 0.05, [[0, -1], [0.82, -0.68], [0.8, -0.2], [0.64, 0.3], [0.36, 0.7], [0, 0.98], [-0.36, 0.7], [-0.64, 0.3], [-0.8, -0.2], [-0.82, -0.68], [0, -1], [0.82, -0.68]]);

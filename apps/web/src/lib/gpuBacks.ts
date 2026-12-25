@@ -9,7 +9,7 @@
 import type { GpuLookId } from './gpuLookList';
 import type { Pt } from './gpuShapes';
 import type { Finish } from './gpuShrouds';
-import { amdArrow, both, diamondS, dragonMark, dragonShield, hornMark, falcon, ASUS, fox, icon, pnyMark, pulseWord, ROG, steelLegend, taichi, tuf, type Draw } from './gpuBadges';
+import { amdArrow, both, diamondS, dragonFoil, dragonMark, dragonShield, hornMark, falcon, ASUS, fox, icon, pnyMark, pulseWord, ROG, steelLegend, taichi, tuf, type Draw } from './gpuBadges';
 
 export interface TextOpts {
   /** Turned this many degrees clockwise. */
@@ -154,13 +154,26 @@ function msiGaming(b: BackPen) {
     b.mark(dragonMark, 482, 760, 172, W);
     return;
   }
-  b.poly('#3b3c42', [671, 322], [1165, 543], [671, 543]);
-  b.text(b.family, 796, 511, 162, W, { style: '700' });
-  b.window([1008, 376], [1038, 347], [1192, 347], [1212, 352], [1046, 430], [1008, 430]);
-  b.window([1008, 446], [1046, 446], [1228, 364], [1228, 448], [1098, 516], [1008, 468]);
-  b.window([1122, 522], [1228, 466], [1228, 522]);
+  b.from(45, 915, 1378, 1410);
+  // Fine slanted brushing over the whole plate.
+  for (let i = 0; i < 46; i++) {
+    const [x, y] = [60 + ((i * 397) % 1000), 925 + ((i * 211) % 470)];
+    b.line(i % 3 ? '#292a2e' : '#25262a', 2, [x, y], [x + 330, y - 190]);
+  }
+  const q = (...p: Pt[]) => p.map(([x, y]): Pt => [1423 - x, 2325 - y]);
+  b.text(b.family, 320, 1338, 358, W, { style: '700' });
+  b.text('GAMING', 646, 1323, 38, W, { rot: 90, style: '700' });
+  b.text('SILENT', 634, 1323, 34, W, { rot: 90, style: '700' });
+  b.poly('#c9cbce', ...q([1140, 1316], [1323, 1316], [1323, 1348], [1140, 1348]));
+  for (let i = 0; i < 40; i++) b.line('#16171a', 1 + (i % 3), ...q([1152 + i * 4, 1327], [1152 + i * 4, 1338]));
+  b.screws(q([733, 1394]));
+  // Cut-outs between two slanted bars, the shiny dragon lying over them.
+  b.window(...q([140, 960], [425, 960], [500, 1010], [200, 1090], [115, 1120], [115, 985]));
+  b.window(...q([115, 1170], [230, 1120], [545, 1040], [628, 1096], [628, 1115], [360, 1262], [115, 1230]));
+  b.window(...q([115, 1262], [300, 1275], [180, 1368], [140, 1368], [115, 1340]));
+  b.window(...q([628, 1160], [628, 1300], [505, 1368], [250, 1368]));
   b.over();
-  b.mark(dragonMark, 1124, 455, 158, '#cdd2da');
+  b.mark(dragonFoil, 1423 - 365, 2325 - 1120, 400, W);
 }
 
 const PULSE_BLACK = '#232428';
