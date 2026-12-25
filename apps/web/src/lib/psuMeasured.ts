@@ -1762,17 +1762,25 @@ const sp = (w: number): PsuSpec => ({
   steel: '#1a1b1d',
   fan: {
     ac: 'left', at: [49, 56, 43, 7],
-    holes: () => (g) => { for (let i = 0; i < 11; i++) { const y = 18 + i * 7.4; const c = i === 0 || i === 10 ? 7 : 0; area(g, '#000', i < 5 ? [[10 + c, y], [88 - c, y], [88, y + 4.6], [10, y + 4.6]] : [[10, y], [88, y], [88 - c, y + 4.6], [10 + c, y + 4.6]]); } },
+    holes: () => (g) => {
+      // Rounded slots, the first and last shorter with a corner cut off at each end.
+      for (let i = 0; i < 11; i++) {
+        const y = 18 + i * 7.4;
+        if (i % 10) block(g, '#000', [10, y, 88, y + 4.6], 1.6);
+        else area(g, '#000', i ? [[17, y], [81, y], [81, y + 4.6], [19, y + 4.6], [17, y + 3.4]] : [[19, y], [79, y], [81, y + 1.2], [81, y + 4.6], [17, y + 4.6], [17, y + 1.2]]);
+      }
+    },
     ink: (g) => {
       // Brushed along its length.
-      g.globalAlpha = 0.05;
-      for (let i = 0; i < 260; i++) { const y = (i * 0.618 * 125) % 125; if (y > 14 && y < 98) continue; line(g, i % 2 ? '#fff' : '#000', 0.25, [[(i * 37) % 60, y], [40 + ((i * 53) % 60), y]]); }
+      g.globalAlpha = 0.13;
+      for (let i = 0; i < 260; i++) { const y = (i * 0.618 * 125) % 125; line(g, i % 2 ? '#fff' : '#000', 0.22, [[(i * 37) % 60, y], [40 + ((i * 53) % 60), y]]); }
       g.globalAlpha = 1;
     },
     more: (k, f) => {
       k.box(f, [16, 97, 82, 108], 0, 0.7, k.paint('#202124', { metalness: 0.6, roughness: 0.35 }));
-      k.print('name', f, [100, 125], (g) => at(g, 49, 102.5, () => words(g, 'LIAN LI', [-19, -3, 19, 3], WHITE, '700'), Math.PI), 0.85);
+      k.print('name', f, [100, 125], (g) => { block(g, '#070708', [16.4, 97.4, 81.6, 107.6], 0.8); outline(g, '#6d7076', 0.4, [16.6, 97.6, 81.4, 107.4], 0.8); at(g, 49, 102.5, () => words(g, 'LIAN LI', [-19, -3, 19, 3], WHITE, 'italic 800'), Math.PI); }, 0.85);
       cornerScrews([9, 13], [91, 13], [9, 97], [91, 97])(k, f);
+      shellScrews([6, 4.5], [94, 4.5], [6, 116], [94, 116])(k, f);
     },
   },
   ac: { fan: 'fan-up', socket: [74, 18, 105, 42], sw: [50, 19, 71, 28], holes: (s) => hexes(5, 1.3)(s, but(inRects([4, 5, 121, 60]), [47, 16, 108, 31], [71, 16, 108, 45])) },
