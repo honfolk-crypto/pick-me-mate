@@ -13,11 +13,23 @@ headers, chokes and capacitors sit where they are on the real board, in their re
   layout says. `plugKind` tells what a box is from the size and height the importer gives it. Things of one height and
   colour share a mesh, which keeps each one's floor space (`rows`) for the fit tests.
 - **Screw holes** go through the board at the standard places (`boardHoles.ts`).
-- **Photos:** `apps/web/public/boards/<board>.webp`, 4 px per mm with 8 mm of room round the board (`boardPhotos.ts`
-  loads one when its board is shown; until then the shapes show in plain colours).
+- **Photos:** `apps/web/public/boards/<board>.webp`, 4 to 7 px per mm (as sharp as the maker's own) with 8 mm of room
+  round the board (`boardPhotos.ts` loads one when its board is shown; until then the shapes show in plain colours).
+  The photo is its own bump map: grooves, fins, screws and printing catch the light, and the darker lies deeper.
 - **Rear ports:** `ports` in the layout, drawn on the board itself by `rearPorts`, and in the case's I/O opening by
-  `ioShield` in `caseParts.ts`.
-- **Lights:** only the areas marked `light` in the layout, which glow in the build's RGB colour.
+  `ioShield` in `caseParts.ts`. 111 boards also have the maker's picture of them, seen straight from behind, in
+  `public/boards/rear/` (`rear` in the layout: `plate` with its cover plate, `bare` without). The other 34 (`rearSet`)
+  have one put together from the same kinds of port on other boards, on a plain plate. Only the metal that sticks out is
+  drawn over it.
+- **Lights:** the areas marked `light` in the layout (`moboLight.ts`). Makers photograph boards lit in colours of their
+  own: that colour is taken out of the photo, and what shone becomes a mask for the site's moving rainbow. An area that
+  reaches past its cover shines from under it, onto the board. `lit` is print on the board itself that lights up
+  (the edge of ASUS TUF boards).
+- Read headers off the photo at the height of what shows there: the low plastic base (2.5 mm), the rim of a boxed one
+  (8 mm, `z: 8` in the research) or, on MSI boards, the frame printed on the board (0). A `caps` entry can carry its
+  own radius as a third number. `latch` is the shape of the clip behind a card slot: MSI's is square, ASRock's slim.
+- **Slots:** `s` is how long the slot is, not how many lanes it has: many x1 slots are full length. `open`: no clip at
+  its end.
 - **Test:** `moboTraced.test.ts` (every board has a layout and a photo, its socket sits between the I/O and the memory,
   its first x16 slot matches the catalogue's `pcie`, and nothing leaves the outline or stands over the I/O opening).
 
@@ -32,6 +44,9 @@ no layout yet, so a new catalogue board still gets drawn.
    `motherboard-research/`).
 3. Run `python3 tools/boards/layouts.py <folder>`. It writes the layout, the webp, and the board's `pcie`, `sd` and `dim` in
    `parts.json`. A webp that exists already is kept; delete it to make it again.
+4. Run `python3 tools/boards/photos.py <folder> <board>` for the sharper photo and the rear picture. It finds the maker's
+   full-size pictures on Open Icecat and lays them over yours. Look at the board afterwards, from the front and behind. A board it finds
+   no rear picture for gets one from `python3 tools/boards/ports.py`.
 
 ## Where the numbers come from
 
@@ -46,14 +61,20 @@ no layout yet, so a new catalogue board still gets drawn.
 
 ## Best guesses (flagged)
 
-- **Heights.** Makers don't publish how tall heatsinks and covers are. They were judged from side photos and from how far
-  each part leans in its picture. Nothing is drawn over 43.8 mm, the height of the case's I/O opening.
+- **Heights.** Makers don't publish how tall heatsinks and covers are. The flat covers (M.2, chipset) were measured on
+  about 80 boards by matching the maker's angled photos to the straight one; the same way the card slot comes out at
+  10.5 mm, and is 11. Thin M.2 covers that could not be measured have the maker's usual height (12.5 to 14 mm). The rear
+  port cover and the heatsinks round the processor were judged from side photos and from how far they lean in the picture.
+  Nothing is drawn over 43.8 mm, the height of the case's I/O opening.
+- **Blurry up close:** the 18 ASRock boards, and others whose maker has no larger picture on Icecat.
 - **ASRock boards (18)** have no straight-on photo. Theirs are angled product photos flattened by the mounting holes, with plugs
   and headers from the layout drawing in each manual: allow 2 to 4 mm.
 - **AORUS B860 Elite WiFi7 ICE and B860M Elite WiFi6E** are measured from angled photos too.
 - **B850M DS3H ICE, Z890 Eagle WiFi7 Plus and PRO B760M-A DDR4 II** borrow their socket, slots and headers from a sister board.
 - **Heatsink sides:** every VRM heatsink has the same evenly spaced fins. Most makers cut theirs that way, but how many
   there are, and their spacing, is not measured. The sides of the other covers are plain.
+- **Rear plates of 34 boards** (`rearSet`, all ASRock ones among them): the ports are the right kinds in the right places, but
+  what is printed on the real plate is left out.
 - **Underside:** solder joints under the plugs, slots and headers drawn on top, tinned rings round the screw holes, and
   a plain cooler backplate of the usual size. Few makers show this side, so the real one's print and small parts are left out.
 - **Pins in small headers** are the standard 2.54 mm apart; how many there are comes from the header's measured size.

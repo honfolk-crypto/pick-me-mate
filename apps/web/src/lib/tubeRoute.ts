@@ -15,7 +15,7 @@ export interface TubeRouteInput {
   /** Centre of the pump block, at the height off the board where the tubes plug in. */
   pump: THREE.Vector3;
   /** How far the block's faces are from `pump` along x and along y: the fittings stand out of them. */
-  pumpFace: [number, number];
+  pumpFace: PumpFace;
   /**
    * How far the tubes run straight out of the tank before they may turn (default 22 mm). Tubes leaving a top radiator
    * hang down most of the way to the pump before swinging across, as real tubes do under their own weight; the run is
@@ -42,6 +42,9 @@ export interface TubeRoute {
 const CELL = 8;
 /** How far a tube fitting stands out of the pump block's face; the tube starts at its tip. */
 export const FITTING_LEN = 10;
+/** From the pump's middle to its sides: along x and y, and along -x and -y where those differ. */
+export type PumpFace = [number, number] | [number, number, number, number];
+export const faceOn = (f: PumpFace, side: THREE.Vector3): number => (side.x ? (side.x < 0 ? f[2] : undefined) ?? f[0] : (side.y < 0 ? f[3] : undefined) ?? f[1]);
 /** The straight run square into the fitting before the tube may bend. */
 const IN_ARM = 12;
 /** Straight run out of the tank and into the pump before the tubes may bend. */
@@ -68,7 +71,7 @@ export function routeTubes(r: TubeRouteInput): TubeRoute | null {
   const flat = [new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)];
   // Low fittings with a card close by have no room for that slant: there the tubes turn up steeply right outside the pump.
   const sides = [...flat, ...flat, ...flat];
-  const fit = sides.map((s) => r.pump.clone().addScaledVector(s, (s.x ? r.pumpFace[0] : r.pumpFace[1]) + FITTING_LEN));
+  const fit = sides.map((s) => r.pump.clone().addScaledVector(s, faceOn(r.pumpFace, s) + FITTING_LEN));
   // Every way in ends with a straight run square into the fitting, level with it; a rising way in climbs towards the
   // glass on a slant before that.
   // Where the head reaches out over the fittings (a wide cap on a narrow block, a folded screen), that run carries on
