@@ -40,7 +40,7 @@ export function Summary() {
         const data = withCurrentParts(stored.data);
         const { parts, extra } = await loadBuildParts(data);
         if (!live) return;
-        const state = reducer(initialState, { type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, fans: data.fans, lcd: data.lcd });
+        const state = reducer(initialState, { type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, gpuKit: data.gpuKit, fans: data.fans, lcd: data.lcd });
         setBuild({ state, name: stored.name, slug: stored.saved?.slug ?? null });
       } finally {
         if (live) setLoading(false);
@@ -56,7 +56,7 @@ export function Summary() {
   }, [build]);
 
   const state = build?.state ?? null;
-  const resolved = useMemo(() => (state ? toResolved(state.parts, state.radPos, state.extra, state.gpuMount) : null), [state]);
+  const resolved = useMemo(() => (state ? toResolved(state.parts, state.radPos, state.extra, state.gpuMount, state.gpuKit) : null), [state]);
   const problems = useMemo(() => (resolved ? checkCompat(resolved) : []), [resolved]);
   const warnings = useMemo(() => (resolved ? buildWarnings(resolved) : []), [resolved]);
   const notes = useMemo(() => (resolved ? buildNotes(resolved) : []), [resolved]);

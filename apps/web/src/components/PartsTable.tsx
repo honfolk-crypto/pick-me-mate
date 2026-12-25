@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react';
-import { amazonUrl, CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
+import { amazonUrl, CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, effectiveGpuKit, CABLE_ONLY, gpuKitsFor, gpuMountSpec, gpuMounts, fanCount, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
 import { isPgrid, priceOf, specLine, partName, brandInName } from '../format';
 import { PartImage } from './PartImage';
 import { hasCadModel } from '../lib/cadList';
@@ -18,12 +18,13 @@ interface Props {
   onRadPos: (id: string) => void;
   onRadTubes: (end: TubeEnd) => void;
   onGpuMount: (mount: GpuMountKind) => void;
+  onGpuKit: (kit: string) => void;
   onEditFans: () => void;
   /** Open a part's details page. */
   onDetails?: (p: PartDto) => void;
 }
 
-export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, onRemoveDrive, onRadPos, onRadTubes, onGpuMount, onEditFans, onDetails }: Props) {
+export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, onRemoveDrive, onRadPos, onRadTubes, onGpuMount, onGpuKit, onEditFans, onDetails }: Props) {
   const c = caseOf(state);
   const cool = typed<CoolSpecs>(state.parts.cool);
   const radOptions = radiatorOptions(c, cool, state.gpuMount);
@@ -49,6 +50,8 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
   );
   const mounts = gpuMounts(c);
   const mount = effectiveGpuMount(c, state.gpuMount);
+  const kits = gpuKitsFor(c, gpuMountSpec(c, mount));
+  const kit = effectiveGpuKit(c, state.gpuMount, state.gpuKit);
   return (
     <table className="parts">
       <thead>
@@ -112,6 +115,18 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                             );
                           })}
                         </select>
+                      </>
+                    )}
+                    {key === 'gpu' && c && kits.length > 0 && (
+                      <>
+                        <label htmlFor="gk">Bracket</label>
+                        <select id="gk" value={kit?.id ?? CABLE_ONLY} onChange={(e) => onGpuKit(e.target.value)}>
+                          <option value={CABLE_ONLY}>Riser cable only</option>
+                          {kits.map((k) => (
+                            <option key={k.id} value={k.id}>{k.brand}, {k.colour.toLowerCase()}: {k.name}</option>
+                          ))}
+                        </select>
+                        {kit && <div className="hint"><a href={kit.makerUrl} target="_blank" rel="noreferrer">See it at {kit.brand}</a>. Sold separately, not in the price total.</div>}
                       </>
                     )}
                     {key === 'gpu' && c && mounts.length === 1 && mount !== 'flat' && <div className="hint">{GPU_MOUNT_LABEL[mount]}, the only way this case takes a card{gpuMountSpec(c, mount)?.riser ? ' (riser included)' : ''}</div>}

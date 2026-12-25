@@ -21,6 +21,7 @@ import {
   type Zone,
 } from './types';
 import type { FanState } from './fans';
+import { KIT_BACK_MM, KIT_DROP_MM, KIT_FLOOR_MM, pickGpuKit, type GpuKit } from './gpuKits';
 
 export interface ResolvedBuild {
   case?: Part<CaseSpecs> | null;
@@ -38,6 +39,8 @@ export interface ResolvedBuild {
   radPos?: string | null;
   /** Chosen way to mount the graphics card. Ignored if the case has no such mount. */
   gpuMount?: GpuMountKind | null;
+  /** Chosen bracket kit for a vertical card (gpuKits.ts). */
+  gpuKit?: string | null;
 }
 
 /** Ways this case can hold a graphics card, the usual one first. */
@@ -89,6 +92,10 @@ export function hungPsuTop(C: CaseSpecs, cool: Part<CoolSpecs> | null | undefine
 /** The case's details for a non-standard mount, if it has one. */
 export const gpuMountSpec = (c: Part<CaseSpecs> | null | undefined, kind: GpuMountKind): GpuMountSpec | undefined =>
   kind === 'flat' ? undefined : c?.specs.gm?.find((m) => m.kind === kind);
+
+/** The bracket kit a card stands on in this build, if any. */
+export const effectiveGpuKit = (c: Part<CaseSpecs> | null | undefined, mount?: GpuMountKind | null, kit?: string | null): GpuKit | null =>
+  pickGpuKit(c, gpuMountSpec(c, effectiveGpuMount(c, mount)), kit);
 
 /** Typical thickness (mm) for a card whose maker figure isn't recorded: about 2.5 slots, or 3 slots for long cards. */
 export const gpuThickness = (g: Part<GpuSpecs>): number => g.specs.th ?? (g.specs.l >= 300 ? 61 : 51);
@@ -251,10 +258,17 @@ const GPU_OFF_BOARD_MM = 12;
 /** A vertical card's fans are kept this far from the outside of the glass side. */
 const GLASS_GAP_MM = 22;
 
+/** A card on a kit is kept this far from the glass (mm). */
+const KIT_GLASS_MM = 4;
+/** Where the backplate of a card on a bracket kit stands, mm from the far side panel. */
+export const kitBack = (C: CaseSpecs): number => trayDepth(C) + BOARD_FACE_MM + KIT_BACK_MM;
+/** The lower edge of a card on a bracket kit (mm from the case top): at the seventh slot, or just above what is under it. */
+export const kitBottom = (C: CaseSpecs, floor: number): number => Math.min(C.bd.y + SLOT1_MM + KIT_DROP_MM, floor - KIT_FLOOR_MM);
+
 /** Top (mm from the case top) of a power supply standing against the front panel ('front-up'). */
 export const PSU_UP_Y = 60;
 
-export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, radPos?: string | null, mount: GpuMountKind = effectiveGpuMount(c)): number {
+export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, radPos?: string | null, mount: GpuMountKind = effectiveGpuMount(c), kit: GpuKit | null = null): number {
   const spec = gpuMountSpec(c, mount);
   // An upright card with no maker figure must at least fit the case's inside height.
   let limit = spec?.len ?? (mount === 'upright' ? Math.min(c.specs.gp, c.specs.H - 40) : c.specs.gp);
@@ -279,6 +293,8 @@ export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, ra
     const out = (side.czRad !== undefined ? trayRadBack(side.czRad) : SIDE_PANEL_MM) + radiatorStack(cooler);
     if (out > trayDepth(c.specs) + BOARD_FACE_MM + GPU_OFF_BOARD_MM) limit = Math.min(limit, side.x - 1 - cardRear(c.specs));
   }
+  // A bracket kit moves the card forward, and some only take cards up to a given length.
+  if (kit) limit = Math.min(limit - kit.shift, kit.len ?? Infinity);
   return limit;
 }
 
@@ -354,16 +370,22 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
   }
   if (C && G) {
     const mount = effectiveGpuMount(C, b.gpuMount);
-    const lim = gpuLimit(C, L, rp, mount);
-    const how = mount === 'flat' ? '' : ` ${mount === 'vertical' ? 'vertically' : 'upright'}`;
+    const kit = effectiveGpuKit(C, b.gpuMount, b.gpuKit);
+    const lim = gpuLimit(C, L, rp, mount, kit);
+    const how = mount === 'flat' ? '' : ` ${mount === 'vertical' ? 'vertically' : 'upright'}${kit ? ` on the ${kit.brand} bracket` : ''}`;
     if (G.specs.l > lim) {
-      const base = gpuMountSpec(C, mount)?.len ?? C.specs.gp;
+      const base = gpuLimit(C, null, null, mount, kit);
       bad(['case', 'gpu'], `GPU is ${G.specs.l} mm long, this case allows ${lim} mm${how}${lim < base ? ' with that radiator' : ''}`, lim < base ? `Pick a card up to ${lim} mm long, or move the radiator to another position` : `Pick a card up to ${lim} mm long, or a roomier case`);
     }
     const th = gpuMountSpec(C, mount)?.th;
     const tall = gpuMountSpec(C, mount)?.tall;
     if (tall && G.specs.h && G.specs.h > tall) {
       bad(['case', 'gpu'], `GPU is ${G.specs.h} mm tall, this case allows ${tall} mm when mounted${how}`, `Pick a card up to ${tall} mm tall${gpuMounts(C).length > 1 ? ', or mount it another way' : ''}`);
+    }
+    if (kit && G.specs.th) {
+      // On a kit the card stands out from the board, so what is left before the glass limits it.
+      const room = Math.min(kit.th ?? Infinity, Math.floor(C.specs.W - SIDE_PANEL_MM - KIT_GLASS_MM - kitBack(C.specs)));
+      if (G.specs.th > room && !(th && G.specs.th > th)) bad(['case', 'gpu'], `GPU is ${G.specs.th} mm thick, the ${kit.brand} bracket takes ${room} mm in this case`, `Pick a card up to ${room} mm thick, another bracket, or mount the card in the motherboard slot`);
     }
     if (th && G.specs.th && G.specs.th > th) {
       bad(['case', 'gpu'], `GPU is ${G.specs.th} mm thick, this case allows ${th} mm when mounted${how}`, `Pick a card up to ${th} mm thick${gpuMounts(C).length > 1 ? ', or mount it another way' : ''}`);
@@ -397,9 +419,10 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
     if (L && mount === 'vertical' && !isAio(L) && !gpuMountSpec(C, mount)?.cc && (hasShroud(C.specs) || low.length) && G.specs.h && L.specs.air && L.specs.h) {
       // The card stands on the riser at the floor or on the shroud, in front of the board: a tall one reaches up to a wide, tall cooler.
       const floor = hasShroud(C.specs) ? shroudTop(C.specs) : Math.min(C.specs.sh ?? Infinity, ...low.map((z) => z.y));
-      const cardTop = floor - RISER_GAP_MM - G.specs.h;
+      const kit = effectiveGpuKit(C, b.gpuMount, b.gpuKit);
+      const cardTop = (kit ? kitBottom(C.specs, floor) : floor - RISER_GAP_MM) - G.specs.h;
       const coolerBottom = slotY - (M.specs.sd ?? SOCKET_TO_SLOT_MM) + (Math.max(...L.specs.air.fans, 92) + 8) / 2;
-      const deepEnough = trayDepth(C.specs) + BOARD_FACE_MM + L.specs.h > C.specs.W - GLASS_GAP_MM - gpuThickness(G);
+      const deepEnough = trayDepth(C.specs) + BOARD_FACE_MM + L.specs.h > (kit ? kitBack(C.specs) : C.specs.W - GLASS_GAP_MM - gpuThickness(G));
       const over = Math.round(coolerBottom - cardTop);
       if (deepEnough && over > 1) bad(['case', 'cool', 'gpu'], `This card is ${G.specs.h} mm tall and stands upright in front of the board, about ${over} mm into the CPU cooler${est}`, 'Pick a smaller air cooler, a liquid cooler, or a card that is less tall');
     }
@@ -532,7 +555,10 @@ export function buildNotes(b: ResolvedBuild): string[] {
   if (G) {
     const mount = effectiveGpuMount(C, b.gpuMount);
     const spec = gpuMountSpec(C, mount);
-    if (spec && spec.riser === 0) {
+    const kit = effectiveGpuKit(C, b.gpuMount, b.gpuKit);
+    if (kit) {
+      notes.push(`The video card stands on the ${kit.brand} ${kit.name}, sold separately and not in the price total. It brings its own ${kit.cable} mm PCIe ${kit.gen}.0 riser cable, needs ${kit.slots} card slots at the back of the case with no fixed bars between them, and moves the card about ${kit.shift} mm forward`);
+    } else if (spec && spec.riser === 0) {
       notes.push(`Mounting the video card ${mount === 'vertical' ? 'vertically' : 'upright'} needs a riser cable and bracket, sold separately${spec.kit ? ` (${spec.kit})` : ''}. Pick a PCIe 4.0 riser or better`);
     } else if (spec) {
       notes.push(`The case comes with the riser cable that connects the ${mount} video card to the board`);
@@ -540,7 +566,7 @@ export function buildNotes(b: ResolvedBuild): string[] {
     if (spec?.th && !G.specs.th) {
       notes.push(`This case takes cards up to ${spec.th} mm thick when mounted ${mount === 'vertical' ? 'vertically' : 'upright'}. The card's thickness isn't in our list yet, so check it on the maker's page`);
     }
-    if (mount === 'vertical' && !spec?.th) {
+    if (mount === 'vertical' && !spec?.th && !kit) {
       notes.push(`A vertical card sits close to the glass. Leave at least a finger's width between its fans and the panel; very thick cards can run hot`);
     }
   }

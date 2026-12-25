@@ -30,6 +30,7 @@ export const buildDataSchema = z.object({
   radPos: z.string().max(40).nullable(),
   radTubes: z.enum(['top', 'bottom', 'front', 'rear']).nullable().optional(),
   gpuMount: z.enum(['flat', 'vertical', 'upright']).nullable().optional(),
+  gpuKit: z.string().max(40).regex(/^[a-z0-9-]+$/).nullable().optional(),
   fans: z.record(z.string().max(40), zoneState).refine((f) => Object.keys(f).length <= 12, 'Too many fan zones'),
   lcd: lcdSchema.optional(),
   v: z.number().int().min(1).max(9).optional(),

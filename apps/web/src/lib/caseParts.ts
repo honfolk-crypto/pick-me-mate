@@ -30,6 +30,8 @@ export interface CaseLayout {
   taken: [number, number] | null;
   /** Whether the card stands on edge facing the glass. */
   vertical: boolean;
+  /** Card slots a bracket kit for a vertical card hooks into, whose covers are out: from the lowest up. */
+  kit?: number;
   /** The motherboard filling the I/O opening: its ports where they have been read, their picture, and how far down the case it starts. */
   board: { top: number; ports: MoboPort[]; shield: string; photo: HTMLImageElement | null } | null;
   /** Where the tray ends towards the front. */
@@ -211,13 +213,14 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   const cover = s.coverMat?.startsWith('#') ? k.paint(s.coverMat) : m[(s.coverMat as 'shell' | undefined) ?? 'shell'];
   for (let i = 0; i < s.slots; i++) {
     const r: Rect = [z0 + 2, slotV(i) - 9.1, z1 - 2, slotV(i) + 9.1];
+    if (L.kit && i < 7 && i >= Math.min(7, s.slots) - L.kit) continue;
     if (L.taken && !L.vertical && i >= L.taken[0] && i <= L.taken[1]) cardBracket(k, f, r, i === L.taken[0]);
     else slotCover(k, f, r, s.covers, cover, false);
   }
   if (s.vertical) {
     const b = vertBlock(k, L, s, z1);
     for (let i = 0; i < s.vertical; i++) {
-      if (L.vertical && i >= s.vertical - (L.taken ? L.taken[1] - L.taken[0] + 1 : 0)) continue;
+      if (L.vertical && !L.kit && i >= s.vertical - (L.taken ? L.taken[1] - L.taken[0] + 1 : 0)) continue;
       slotCover(k, deep({ r: b }) ? f : 'back', [b[0] + 1.2 + i * SLOT_PITCH_MM, b[1] + 2, b[0] + 1.2 + i * SLOT_PITCH_MM + 18.2, b[3] - 2], s.covers, cover, true);
     }
   }

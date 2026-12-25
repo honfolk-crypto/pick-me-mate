@@ -82,7 +82,7 @@ export function Builder() {
         const b = { ...got, name: local?.name ?? got.name, data: withCurrentParts(local?.data ?? got.data) };
         const { parts, extra } = await loadBuildParts(b.data);
         if (!alive) return;
-        dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, radTubes: b.data.radTubes, gpuMount: b.data.gpuMount, fans: b.data.fans, lcd: b.data.lcd });
+        dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, radTubes: b.data.radTubes, gpuMount: b.data.gpuMount, gpuKit: b.data.gpuKit, fans: b.data.fans, lcd: b.data.lcd });
         setName(b.name);
         if (local) setMessage({ text: 'Welcome back. Your changes since the last save are still here.' });
         setSaved({ slug: b.slug, owned: b.owned });
@@ -106,7 +106,7 @@ export function Builder() {
         const data = withCurrentParts(stored.data);
         const { parts, extra } = await loadBuildParts(data);
         if (!alive) return;
-        dispatch({ type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, fans: data.fans, lcd: data.lcd });
+        dispatch({ type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, gpuKit: data.gpuKit, fans: data.fans, lcd: data.lcd });
         setName(stored.name || 'My build');
         const savedSlug = stored.saved && /^\/b\/[\w-]+$/.test(stored.path) ? stored.saved.slug : null;
         if (savedSlug) {
@@ -156,7 +156,7 @@ export function Builder() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [addSlug, buildReady]);
 
-  const resolved = useMemo(() => toResolved(state.parts, state.radPos, state.extra, state.gpuMount), [state.parts, state.radPos, state.extra, state.gpuMount]);
+  const resolved = useMemo(() => toResolved(state.parts, state.radPos, state.extra, state.gpuMount, state.gpuKit), [state.parts, state.radPos, state.extra, state.gpuMount, state.gpuKit]);
   const problems = useMemo(() => checkCompat(resolved), [resolved]);
   const warnings = useMemo(() => buildWarnings(resolved), [resolved]);
   const notes = useMemo(() => buildNotes(resolved), [resolved]);
@@ -420,6 +420,7 @@ export function Builder() {
               onRadPos={(id) => dispatch({ type: 'setRadPos', id })}
               onRadTubes={(end) => dispatch({ type: 'setRadTubes', end })}
               onGpuMount={(mount) => dispatch({ type: 'setGpuMount', mount })}
+              onGpuKit={(kit) => dispatch({ type: 'setGpuKit', kit })}
               onEditFans={() => document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
               onDetails={openDetails}
             />
@@ -460,7 +461,7 @@ export function Builder() {
       <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures come from the makers, via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> or the makers' own product pages, and belong to them.{AMAZON_AU_TAG && ` ${AMAZON_DISCLOSURE}`}</p><nav className="legal-links" aria-label="Site rules"><Link to="/terms">Terms of Service</Link><Link to="/conduct">Code of Conduct</Link><Link to="/privacy">Privacy Policy</Link></nav></footer>
       {dialog?.kind === 'pick' && (
         <Picker
-          cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} gpuMount={state.gpuMount} onPick={pick} onClose={() => setDialog(null)} onDetails={openDetails}
+          cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} gpuMount={state.gpuMount} gpuKit={state.gpuKit} onPick={pick} onClose={() => setDialog(null)} onDetails={openDetails}
           onAddCase={dialog.cat === 'case' && !dialog.extraDrive ? () => setDialog(user ? { kind: 'addCase' } : { kind: 'auth', then: 'addCase' }) : undefined}
         />
       )}
@@ -468,7 +469,7 @@ export function Builder() {
         <PartDetails
           key={detailSlug}
           slug={detailSlug}
-          build={{ parts: state.parts, extra: state.extra, radPos: state.radPos, gpuMount: state.gpuMount }}
+          build={{ parts: state.parts, extra: state.extra, radPos: state.radPos, gpuMount: state.gpuMount, gpuKit: state.gpuKit }}
           onPick={pickFromDetails}
           onClose={closeDetails}
         />

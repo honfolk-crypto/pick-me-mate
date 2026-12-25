@@ -68,7 +68,7 @@ const PLAIN_BACK: Back = { col: '#2f3239', box: [0, 0, 100, 100], draw: (b) => b
 const PLAIN_SHROUD: Shroud = { corners: [{ cut: 6 }, { cut: 6 }, { cut: 6 }, { cut: 6 }], face: () => {} };
 
 /** Merged solids, one mesh per material, so a detailed card still draws quickly. */
-class Pile {
+export class Pile {
   private byMat = new Map<THREE.Material, THREE.BufferGeometry[]>();
   add(m: THREE.Material, ...gs: THREE.BufferGeometry[]) {
     const list = this.byMat.get(m) ?? [];
@@ -109,7 +109,7 @@ class Pile {
 type Box = [x0: number, x1: number, y0: number, y1: number, z0: number, z1: number];
 const UNIT = new THREE.BoxGeometry().toNonIndexed();
 /** Many plain boxes as one piece (fins, contacts), written straight into one buffer since a card has hundreds. */
-function cubes(list: Box[]): THREE.BufferGeometry {
+export function cubes(list: Box[]): THREE.BufferGeometry {
   const up = UNIT.getAttribute('position').array;
   const un = UNIT.getAttribute('normal').array;
   const pos = new Float32Array(list.length * up.length);

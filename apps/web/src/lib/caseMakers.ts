@@ -657,11 +657,9 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
         k.plate('tray', [p(50, a), p(76, a + 0.24), p(116, a + 0.46), p(116, a + 0.485), p(76, a + 0.28), p(50, a + 0.04)], -3.4, -2.4, m.dark);
       }
       k.ring('tray', 107.4, 100.8, 50.4, 0.9, 0.2, m.dark);
-      // The riser's bar in the case's colour, and its ribbons down to the shroud.
+      // The riser's bar in the case's colour. Its cable is drawn with the build (riser.ts).
       k.plate('tray', [29, 191, 173, 207], 58, 92, m.shell, [], 3);
       k.text('tray', 'HYTE', 154, 199, 6, 92.3, { weight: 800, spacing: 0.15, color: k.shade(-0.5) });
-      const ribbon = k.paint('#17181b', { roughness: 0.8 });
-      for (const u of [66, 97, 128]) k.plate('tray', [[u, 207], [u + 24, 207], [u + 32, 258], [u + 28, 346], [u + 4, 346], [u + 8, 258]], 70, 71.6, ribbon);
       // On the back: the plate over the upright slots, and the raised outline round the openings.
       k.plate('back', [135, 175, 223, 211], 0, 1.4, steel, [], 4);
       k.text('back', 'HYTE', 176, 189, 9, 1.6, { weight: 800, spacing: 0.15, color: '#d9dce1' });

@@ -18,7 +18,9 @@ import {
   PCIE_X16_MM,
   describeLcdContent,
   describeScreen,
+  effectiveGpuKit,
   effectiveGpuMount,
+  kitBack,
   hungPsuTop,
   zoneBlockedByCooler,
   rowBlocked,
@@ -89,6 +91,8 @@ import { fanMount, insides, plainShroud, sheet, type FanRow, type PsuBay } from 
 import { STOCK_WORDS } from './screenArt';
 import { boardSlots, moboLookFor } from './moboLookList';
 import { boardHoles } from './boardHoles';
+import { buildGpuKit } from './gpuKitModels';
+import { CARD_SLOT_X, CARD_SLOT_Z, RISERS, caseRiser, riserCurve, riserPlug, riserRibbons, riserSocket, type RiserLook } from './riser';
 import { boardPhoto, rearPhoto } from './boardPhotos';
 import { boardPlace } from './boardPlace';
 import { moboLayoutFor, type MoboLayout } from './moboLayout';
@@ -279,6 +283,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const trayZ = trayDepth(C);
   /** A chamber behind the tray where the graphics card stands on its end (H2 Flow) or lies along the case (A4-H2O). */
   const farCard = C.gm?.find((m) => m.far);
+  const riserReg = { geo: <T extends THREE.BufferGeometry>(g: T) => (geos.add(g), g), mat: (q: THREE.MeshStandardMaterialParameters) => mat(q), tex: <T extends THREE.Texture>(x: T) => (textures.add(x), x) };
+  /** The bracket kit a card facing the glass stands on, if one is used. */
+  const kit = s.gpu ? effectiveGpuKit(cp, s.gpuMount, s.gpuKit) : null;
   /** Power supply under a shroud in the main chamber (rather than behind the tray). */
   const shrouded = hasShroud(C);
   const boardZ = trayZ + 8;
@@ -785,6 +792,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // A card standing upright at the front leaves the slots at the back closed.
       taken: s.gpu && ((s.mobo && cardAt !== 'upright') || farCard) ? [farCard ? 0 : first, (farCard ? 0 : first) + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
       vertical: cardAt === 'vertical',
+      kit: kit?.slots,
       board: s.mobo ? { top: bd.y, ports: moboLayoutFor(s.mobo)?.ports ?? [], shield: moboLayoutFor(s.mobo)?.shield ?? '#1b1c20', photo: rearPhoto(s.mobo) } : null,
       psuFrom: C.psu.at === 'floor' && C.psu.x1 !== undefined ? C.psu.x1 - (s.psu?.specs.len ?? C.psu.len) : undefined,
       trayEnd: Math.min(D - R, ...zones.filter((z) => z.tray && !z.on).map((z) => z.x - 4)),
@@ -1662,7 +1670,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   // ----- graphics card -----
   const G = s.gpu;
   if (G) {
-    const p = placeGpu(cp, G, L, rp, s.gpuMount, gy);
+    const p = placeGpu(cp, G, L, rp, s.gpuMount, gy, kit);
     const over = G.specs.l > p.lim;
     const len = G.specs.l;
     const th = p.th;
@@ -1718,11 +1726,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     } else if (p.mount === 'vertical') {
       // Fans face the glass, about 20 mm behind it (8 mm in a small case, where the card fills the width); the
       // backplate faces the board and the top edge faces up.
-      const zf = W - t - (itx ? 8 : 20);
-      const zb = Math.max(boardZ + 12, zf - th);
+      const [zb, zf] = uprightDepth(th);
       put(styled(p.h, zf - zb, Math.round(Math.min(fs, p.h - 20))), X, Y, Z, P(p.x, p.y + p.h, zb));
-      put(bracket(p.h, zf - zb), X, Y, Z, P(gx - 4, p.y + p.h, zb));
-      if (slotAt) riser(slotAt, P(p.x + 40, p.y + p.h, zb + 8));
+      put(bracket(p.h, zf - zb), X, Y, Z, P(p.x - 4, p.y + p.h, zb));
     } else if (farCard?.lie) {
       // Behind the tray, along the case: connector up, fans to the far side panel, ports at the back.
       const zb = farCard.z ?? trayZ - 5;
@@ -1740,22 +1746,120 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const z0 = Math.max(t + 4, (W - ht) / 2);
       put(styled(ht, th, fs), Y, Z, X, P(p.x, p.y + p.h, z0));
       put(bracket(ht, th), Y, Z, X, P(p.x, p.y + p.h + 3, z0));
-      if (slotAt) riser(slotAt, P(p.x + th / 2, p.y + p.h - 10, z0 + ht / 2));
+      if (slotAt) uprightRiser(p, z0);
     }
   }
 
-  /** A flat riser ribbon from the board's slot to a card on a riser mount. */
-  function riser(from: THREE.Vector3, to: THREE.Vector3) {
-    const curve = new THREE.CubicBezierCurve3(from, from.clone().add(new THREE.Vector3(0, -70, 20)), to.clone().add(new THREE.Vector3(0, -50, 0)), to);
-    const tg = new THREE.TubeGeometry(curve, 40, 4, 6, false);
-    geos.add(tg);
-    const m = new THREE.Mesh(tg, mat({ color: '#2a2d35', roughness: 0.7 }));
-    m.scale.set(1, 1, 1);
-    m.userData.part = 'riser';
-    group.add(m);
+  mark('gpu');
+
+  // ----- riser cable, and the bracket kit of a card facing the glass -----
+  const ownRiser = caseRiser(cp.slug, white);
+  const facing = effectiveGpuMount(cp, s.gpuMount) === 'vertical';
+  if (facing && (ownRiser || (G && (slotAt || kit)))) facingRiser();
+  mark('riser');
+
+  /** From where to where a card facing the glass stands: its backplate and its fan side (mm from the far side). */
+  function uprightDepth(th: number): [number, number] {
+    // On a bracket kit it hangs from the case's slots.
+    if (kit) {
+      const zb = Math.max(boardZ + 12, Math.min(kitBack(C), W - t - 4 - th));
+      return [zb, Math.min(W - t - 2, zb + th)];
+    }
+    const zf = W - t - (itx ? 8 : 20);
+    return [Math.max(boardZ + 12, zf - th), zf];
   }
 
-  mark('gpu');
+  /** The cable from the board's slot down to the slot under the card, and what holds the card. */
+  function facingRiser() {
+    // With no card in, the cable that comes with the case still hangs there, down to where a usual card would sit.
+    const usual: NonNullable<SceneInput['gpu']> = { slug: '', category: 'gpu', name: '', brand: '', type: null, samplePriceCents: null, specs: { l: 300, h: 125, th: 50, tdp: 0, c: '' } };
+    const p = placeGpu(cp!, G ?? usual, L, rp, s.gpuMount, gy, kit);
+    const [zb, zf] = uprightDepth(p.th);
+    const foot = p.y + p.h;
+    if (kit) {
+      // The board's front middle screw, which NZXT's strut is held by.
+      const h = M ? boardHoles(M.specs.ff).find(([x, y]) => x > 200 && y > 100) : undefined;
+      if (/phanteks|lian-li/.test(kit.model)) hueMaps.add(hueStrip());
+      const g = buildGpuKit(
+        { kit, len: p.w, th: zf - zb, h: p.h, hole: h ? [C.bd.x + h[0] - p.x, foot - C.bd.y - h[1]] : null, light: () => mat({ color: '#2a2d33', emissive: '#ffffff', emissiveMap: hueStrip(), emissiveIntensity: 1, roughness: 0.4 }) },
+        riserReg,
+      );
+      g.position.copy(P(p.x, foot, zb));
+      g.userData.kit = kit.id;
+      group.add(g);
+    }
+    const socket = riserSocket(riserReg);
+    const at = P(p.x + CARD_SLOT_X, foot, zb + CARD_SLOT_Z);
+    socket.position.copy(at);
+    group.add(socket);
+    const from = slotAt ?? (ownRiser ? P(C.bd.x + 41.5 + PCIE_X16_MM / 2, C.bd.y + SLOT1_MM, boardZ + 10) : null);
+    if (!from) return;
+    const look = kit ? { phanteks: RISERS.phanteks, 'lian-li': RISERS.lianLi, 'cooler-master': RISERS.coolerMaster, nzxt: RISERS.three }[kit.model] : (ownRiser?.look ?? RISERS.lianLi);
+    const cover = ownRiser?.cover;
+    // The plug stands 15 mm off the board's slot, or reaches up into the case's own cover over it. Where the card is
+    // close to the board, the cable turns down straight out of the plug.
+    const gap = zb - (boardZ + 26);
+    const plugEnd = cover ? trayZ + cover.z0 + 4 : boardZ + Math.max(17, Math.min(26, 26 + (gap - 26)));
+    const plug = riserPlug(boardZ + 10.5, plugEnd, riserReg);
+    plug.position.set(from.x, from.y, -W / 2);
+    group.add(plug);
+    const down = !!cover || gap < 26;
+    const start = cover ? P(from.x + D / 2, cover.y - 1, trayZ + (cover.z0 + cover.z1) / 2) : down ? P(from.x + D / 2, H / 2 - from.y + 4, plugEnd - 4) : from.clone().setZ(plugEnd - W / 2);
+    const end = at.clone().add(new THREE.Vector3(0, -2, -10));
+    // Clear of whatever stands on the board, and of the card's back above its lower edge.
+    const floorY = at.y - 6;
+    const reach = [start.x - 40 + D / 2, start.x + 40 + D / 2] as const;
+    const heights = new Map<number, number>();
+    const tall = (y: number) => {
+      const k = Math.round(y / 6);
+      if (!heights.has(k)) heights.set(k, M ? boardTop(reach[0], reach[1], H / 2 - k * 6 - 3, H / 2 - k * 6 + 3) : 0);
+      return heights.get(k)!;
+    };
+    const open = (y: number, z: number) => {
+      const zc = z + W / 2;
+      if (y < floorY || zc < trayZ + 3) return false;
+      if (y > at.y + 6 && zc > zb - 4) return false;
+      // The plug's own slot is under the cable at the start.
+      return y > start.y - 8 || zc > boardZ + tall(y) + 3;
+    };
+    const curve = riserCurve({
+      from: start,
+      out: down ? new THREE.Vector3(0, -1, cover ? 0.25 : 0.5).normalize() : new THREE.Vector3(0, 0, 1),
+      to: end,
+      into: cover ? new THREE.Vector3(0, -0.9, 0.45).normalize() : new THREE.Vector3(0, 0, 1),
+      length: kit?.cable ?? (cover ? start.distanceTo(end) * 1.08 : 200),
+      open,
+    });
+    group.add(riserRibbons(curve, look, riserReg));
+  }
+
+  /** The cable to a card standing on its end at the front: down from the board's slot, through the tray, and out to the card. */
+  function uprightRiser(p: ReturnType<typeof placeGpu>, z0: number) {
+    const own = caseRiser(cp!.slug, white);
+    const from = slotAt!;
+    const parts: THREE.Object3D[] = [];
+    const cover = own?.cover;
+    const plugEnd = boardZ + 26;
+    const plug = riserPlug(boardZ + 10.5, plugEnd, riserReg);
+    plug.position.set(from.x, from.y, -W / 2);
+    parts.push(plug);
+    const look = own?.look ?? RISERS.lianLi;
+    // Into the opening under the board: the SUP 01's is measured, others have theirs just below the board.
+    const into = cover ? 374 : Math.min(B - 24, C.bd.y + (M ? boardSize(M)[1] : 305) + 14);
+    const start = P(from.x + D / 2, H / 2 - from.y + (cover ? 6 : 0), cover ? plugEnd - 4 : plugEnd);
+    const end = P(from.x + D / 2, into, trayZ - 3);
+    const run = riserCurve({ from: start, out: new THREE.Vector3(0, cover ? -0.35 : 0, 1).normalize(), to: end, into: new THREE.Vector3(0, -0.25, -1).normalize(), length: start.distanceTo(end) * 1.3, open: (y, z) => z + W / 2 < W - t - 8 && (H / 2 - y > into - 16 || z + W / 2 > boardZ + 18) });
+    parts.push(riserRibbons(run, look, riserReg));
+    // The card's slot, its board on the tray's side, and the end of the cable coming to it from behind the tray.
+    const turned = new THREE.Group();
+    turned.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0)));
+    turned.position.copy(P(p.x + CARD_SLOT_Z, p.y + p.h - CARD_SLOT_X, z0));
+    turned.add(riserSocket(riserReg));
+    const tail = new THREE.CubicBezierCurve3(new THREE.Vector3(0, -2, -10), new THREE.Vector3(0, -2, -26), new THREE.Vector3(0, -8, -34), new THREE.Vector3(0, -8, -60));
+    turned.add(riserRibbons(tail, look, riserReg));
+    parts.push(turned);
+    for (const o of parts) (o.userData.part = 'riser'), group.add(o);
+  }
 
   // ----- AIO pump and tubes -----
   // The block is drawn at the size and shape the maker gives (a 64 mm round cap where not checked). Pumps with a screen

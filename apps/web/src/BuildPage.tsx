@@ -40,7 +40,7 @@ export function BuildPage() {
         const { parts, extra } = await loadBuildParts(data);
         if (!live) return;
         setBuild(got);
-        setState(reducer(initialState, { type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, fans: data.fans, lcd: data.lcd }));
+        setState(reducer(initialState, { type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, gpuKit: data.gpuKit, fans: data.fans, lcd: data.lcd }));
       } catch (e) {
         if (live) setError(e instanceof ApiError && e.status === 404 ? 'This build has been deleted, or the link is not right.' : e instanceof Error ? e.message : 'Could not open that build');
       }
@@ -48,7 +48,7 @@ export function BuildPage() {
     return () => { live = false; };
   }, [slug, user?.id]);
 
-  const resolved = useMemo(() => (state ? toResolved(state.parts, state.radPos, state.extra, state.gpuMount) : null), [state]);
+  const resolved = useMemo(() => (state ? toResolved(state.parts, state.radPos, state.extra, state.gpuMount, state.gpuKit) : null), [state]);
   const problems = useMemo(() => (resolved ? checkCompat(resolved) : []), [resolved]);
   const power = useMemo(() => (resolved && state ? estimatePower(resolved, state.fans) : null), [resolved, state]);
   const total = useMemo(() => (state ? buildTotal(state, fanCat) : null), [state, fanCat]);

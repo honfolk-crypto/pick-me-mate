@@ -697,6 +697,8 @@ export interface BuildData {
   radTubes?: TubeEnd | null;
   /** How the graphics card is mounted. Older saved builds don't have it (the case's default is used). */
   gpuMount?: GpuMountKind | null;
+  /** The bracket kit a vertical card stands on (gpuKits.ts), or 'cable' for a riser cable alone. Left out: the one the case's maker names. */
+  gpuKit?: string | null;
   fans: Record<string, SavedFanZone>;
   /** What the AIO pump screen shows. Older saved builds don't have it. */
   lcd?: LcdChoice;
