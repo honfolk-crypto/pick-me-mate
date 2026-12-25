@@ -219,8 +219,8 @@ not in this repository or on the site.
 | `ch780` | DeepCool CH780 | DeepCool's product page pictures | Underside, where the upright card's bracket sits |
 | `montech-xr` | Montech XR | Maker's pictures on Micro Center's page; KitGuru and Tom's Hardware reviews of the XR Wood (same frame) for the inside | The white one (from the white XR Wood), published size, about 4 mm either way elsewhere |
 | `g360a` | Phanteks Eclipse G360A | Basic Tutorials, Tom's Hardware and [Overclocking.com](https://en.overclocking.com/review-phanteks-g360a/2/) reviews | Heights of the front fans, which button does what |
-| `retro-360` | Thermaltake Retro 360 TG | Side, front and slanted drawings in the [manual](https://file.thermaltake.com/file/qig/Retro360TG_Manual.pdf), 0.3 mm a pixel, and KitGuru's review photos | Heights of the front fans, depth of the bracket beside the board |
-| `retro-260` | Thermaltake Retro 260 TG | The same drawings in its own [manual](https://file.thermaltake.com/file/qig/Retro260TG_Manual.pdf) | Heights of the front fans, how far the card holder's arm reaches |
+| `retro-360` | Thermaltake Retro 360 TG | Side, front and slanted drawings in the [manual](https://file.thermaltake.com/file/qig/Retro360TG_Manual.pdf), 0.3 mm a pixel, and KitGuru's review photos | How deep the front bracket's folded edges are, depth of the bracket beside the board |
+| `retro-260` | Thermaltake Retro 260 TG | The same drawings in its own [manual](https://file.thermaltake.com/file/qig/Retro260TG_Manual.pdf) | How deep the front bracket's folded edges are, how far the card holder's arm reaches |
 | `flp02` | SilverStone FLP02 | Scale drawings of the front, both sides and from above in the manual, and its slanted drawing straightened for the back and roof; [APH Networks](https://aphnetworks.com/reviews/silverstone-flp02/2), [KitGuru](https://www.kitguru.net/components/cases/leo-waldock/silverstone-flp02-retro-case-review/) and [PC Gamer](https://www.pcgamer.com/hardware/pc-cases/silverstone-flp02-case-review) photos | Floor slots under the filter, height of the card holder's post, depths of the front's details |
 
 ## Motherboard tray: standoffs, screws, tie points
@@ -285,6 +285,10 @@ Every fan and radiator is screwed on at the spacing all makers share: 105 mm bet
 140 mm one. `caseRails.ts` works out from the fan positions where those screws go, and `CaseKit` cuts slots there through
 whichever steel plate lies against the fans. Where a case has none (an open roof, a perforated floor), rails with the slots
 are drawn. So the slots' places across the fan row are real; their length and the rails' shape are guesses.
+
+Where a plate has one tall opening behind its fans, `besideSlots()` in `caseKit.ts` ends the opening just short of the slots,
+as makers do, so the slots sit in the steel instead of on tabs over the hole. That only works when the fans stand in the
+middle of the opening: a fan row's `cz` (or `own` for one fan size) must be the opening's middle, not the case's.
 
 Measured from Lian Li's own CAD instead (`slotRows` in the style files), slot by slot: the roofs of the Lancool III, 207 and
 217, the A3-mATX, the O11 Vision Compact, Dynamic EVO RGB and Dynamic Mini V2 and the Vector V100R, and the floor of the O11
