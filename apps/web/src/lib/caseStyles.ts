@@ -99,6 +99,7 @@ import { X5, X5M } from './caseX5';
 import { KING_45 } from './caseKing45';
 import { HS02 } from './caseHs02';
 import { AX1000 } from './caseAx1000';
+import { S300 } from './caseS300';
 import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
 import { FLUX_REAR } from './caseFluxRear';
 import { SUGO_16 } from './caseSugo16';
@@ -2760,6 +2761,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'king-45': KING_45,
   'hs02': HS02,
   'ax1000': AX1000,
+  's300': S300,
   'shadow-800': SHADOW_800,
   'shadow-800-dx': SHADOW_800_DX,
   'shadow-800-fx': SHADOW_800_FX,

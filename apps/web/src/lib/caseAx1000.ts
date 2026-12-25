@@ -65,7 +65,7 @@ function caster(k: CaseKit, x: number, z: number) {
   k.plate('side', [[u - s * 20, FLOOR + 11], [u - s * 44, FLOOR + 9.6], [u - s * 44, FLOOR + 12.4], [u - s * 20, FLOOR + 20]], z - 9 - W, z + 9 - W, m.dark);
 }
 
-/** One drive tray in the rack, its front `d` mm behind the outside of a side [from the back, its middle down]: a grip with a latch between two wings. */
+/** One drive tray in the rack, its front `d` mm behind the outside of a side [from the back, its middle down]: a grip with a latch between two wings (left plain on the far side, where the panel hides it). */
 function driveTray(k: CaseKit, f: 'side' | 'far', y: number, d: number) {
   const { m } = k;
   const x = (v: number) => (f === 'side' ? v : D - v);
@@ -75,12 +75,12 @@ function driveTray(k: CaseKit, f: 'side' | 'far', y: number, d: number) {
   const tone = k.paint('#303135', { roughness: 0.75 });
   for (const s of [-1, 1]) {
     const wing: Pt[] = [[408, 8.6], [408, 12], [411, 15], [421, 15], [436, 12.2], [496, 12.2], [508, 15], [520, 15], [525.6, 11], [525.6, 8.6]];
-    k.plate(f, flip(wing.map(([a, b]) => [a, y + s * b] as Pt)), -d - 6, -d - 1, m.dark);
+    if (f === 'side') k.plate(f, flip(wing.map(([a, b]) => [a, y + s * b] as Pt)), -d - 6, -d - 1, m.dark);
   }
   k.box(f, r(409, y - 8.6, 529, y + 8.6), -d - 5, -d, tone);
   k.box(f, r(410.4, y - 6.6, 419.6, y + 6.6), -d, -d + 0.5, m.dark);
   k.box(f, r(413, y - 4.6, 419, y + 4.6), -d + 0.5, -d + 1.2, tone);
-  doubleT(k, f, f === 'side' ? 467.6 : D - 467.6, y, 5, -d + 0.05, k.paint('#18191b'));
+  if (f === 'side') doubleT(k, f, 467.6, y, 5, -d + 0.05, k.paint('#18191b'));
 }
 
 /** The rack on one side: two posts from floor to roof, six frames screwed to them, and twelve drive trays. */
@@ -98,8 +98,8 @@ function rack(k: CaseKit, f: 'side' | 'far', d: number) {
     // The frame: an ear each side of the opening, two walls behind it and a shelf.
     for (const [a, b] of [[383, 396.4], [538, 551.6]] as Pt[]) {
       k.plate(f, r(a, y, b, y + 77), -d - 5.6, -d - 4.4, m.shell, [], 2);
-      for (const v of [11, 66]) screw(k, f, x((a + b) / 2), y + v, -d - 4.4);
-      for (const v of [4, 73]) k.disc(f, x((a + b) / 2), y + v, 1.8, -d - 4.4, -d - 4.3, m.dark);
+      for (const v of [11, 66]) f === 'side' ? screw(k, f, x((a + b) / 2), y + v, -d - 4.4) : k.disc(f, x((a + b) / 2), y + v, 2.6, -d - 4.4, -d - 3.6, m.dark, 2.3);
+      if (f === 'side') for (const v of [4, 73]) k.disc(f, x((a + b) / 2), y + v, 1.8, -d - 4.4, -d - 4.3, m.dark);
     }
     for (const a of [406, 530.6]) k.box(f, r(a, y, a + 1, y + 77), -d - deep, -d - 4.4, m.inner);
     k.box(f, r(396.4, y, 406, y + 77), -d - 5.6, -d - 4.4, m.inner);
