@@ -110,6 +110,7 @@ import { FARA_H1M } from './caseFaraH1m';
 import { FARA_R1_V2 } from './caseFaraR1';
 import { FARA_515XR } from './caseFara515xr';
 import { FARA_313, FARA_314 } from './caseFara313';
+import { SETA_D1 } from './caseSetaD1';
 import { SHADOW_800, SHADOW_800_DX, SHADOW_800_FX } from './caseShadow800';
 import { FLUX_REAR } from './caseFluxRear';
 import { SUGO_16 } from './caseSugo16';
@@ -2784,6 +2785,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'fara-515xr': FARA_515XR,
   'fara-313': FARA_313,
   'fara-314': FARA_314,
+  'seta-d1': SETA_D1,
   'shadow-800': SHADOW_800,
   'shadow-800-dx': SHADOW_800_DX,
   'shadow-800-fx': SHADOW_800_FX,

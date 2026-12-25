@@ -138088,5 +138088,205 @@
     "ref": "maker's straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-seta-d1",
+  "name": "SETA D1 Black",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-SED1-B",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_d1/",
+  "specs": {
+   "D": 492.7,
+   "W": 232,
+   "H": 493.9,
+   "rx": 14,
+   "slotsIn": 5,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 394,
+   "cc": 182,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 117,
+    "len": 250,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 23.5,
+    "y": 64.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 417,
+     "y": 30,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       79,
+       199,
+       319
+      ],
+      "140": [
+       30,
+       170,
+       310
+      ]
+     },
+     "cz": 116.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 52,
+     "y": 12,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "160": 2
+     },
+     "at": {
+      "120": [
+       52,
+       172,
+       292
+      ],
+      "140": [
+       86,
+       226
+      ],
+      "160": [
+       66,
+       226
+      ]
+     },
+     "cz": 138,
+     "own": {
+      "140": {
+       "cz": 128
+      },
+      "160": {
+       "cz": 128
+      }
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 16,
+     "y": 66,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       76
+      ],
+      "140": [
+       66
+      ]
+     },
+     "cz": 152.7
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "tz": 30.5,
+   "ft": 13,
+   "sh": 373,
+   "sx": 352,
+   "inc": "3 × 140 mm fans (2 front, 1 rear)",
+   "notes": [
+    "Four 5.25-inch bays open to the front and up to eight 3.5-inch drives. A front radiator needs the drive trays and bays behind the front taken out; a card longer than 288 mm needs the trays beside it out.",
+    "Both side panels are steel, without a window."
+   ],
+   "src": [
+    "SilverStone SETA D1 (Scan)",
+    "https://www.scan.co.uk/products/silverstone-sed1-b-seta-d1-mid-tower-chassis-black-2x-usb-30-1x-usb-type-c-3x-140mm-fans-ssi-ceb-e-a"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2c2f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
  }
 ]
