@@ -10,6 +10,7 @@ export type PumpLookId =
   | 'holo'
   | 'panorama'
   | 'panorama-se'
+  | 'panorama-se-v2'
   | 'stage'
   | 'magfloe'
   | 'magcurve'
@@ -75,6 +76,7 @@ export const PUMP_LOOK_INFO: Record<PumpLookId, LookInfo> = {
   holo: { cols: BW, sleeve: 1 },
   panorama: { cols: BW, sleeve: 1 },
   'panorama-se': { cols: BW, sleeve: 1 },
+  'panorama-se-v2': { cols: BW, sleeve: 1 },
   stage: { cols: BW, sleeve: 1 },
   magfloe: { cols: SNOW, sleeve: 1 },
   magcurve: { cols: SNOW, sleeve: 1 },
@@ -119,7 +121,7 @@ export const PUMP_LOOKS: Record<string, PumpLookId> = {
   'cool-tryx-panorama-argb-280': 'panorama',
   'cool-tryx-panorama-argb-360': 'panorama',
   'cool-tryx-panorama-se-360': 'panorama-se',
-  'cool-tryx-panorama-se-v2-360': 'panorama-se',
+  'cool-tryx-panorama-se-v2-360': 'panorama-se-v2',
   'cool-tryx-stage-argb-360': 'stage',
   'cool-thermaltake-magfloe-360-ultra-argb-sync': 'magfloe',
   'cool-thermaltake-magfloe-420-ultra-argb-sync': 'magfloe',

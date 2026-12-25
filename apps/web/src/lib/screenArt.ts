@@ -223,36 +223,93 @@ function holoRock(g: G, w: number, h: number) {
   lab(cx + R * 0.5, cy + R * 0.6, w * 0.75, h * 0.72, 'TARGET ACQUIRED');
 }
 
-/** Panorama: the TRYX "X" drawn across the corner on pale teal glass. `cx` is where the corner falls. */
-function panoramaX(g: G, w: number, h: number, cx = 0.5) {
-  fill(g, w, h, [
-    [0, '#d9f2ef'],
-    [0.5, '#9fd8d3'],
-    [1, '#6fbcb7'],
-  ]);
+/**
+ * Panorama: the TRYX "X" standing in a room, drawn across the corner: two pairs of flat bars that bend in and meet at
+ * a small bow tie. `cx` is where the corner falls. The SE V2 shows it in polished steel on silver.
+ */
+function panoramaX(g: G, w: number, h: number, cx: number, steel = false) {
+  const c = steel
+    ? { wall: ['#f1f3f5', '#b3b8bf', '#7d838b'], floor: 'rgba(255,255,255,0.5)', bar: ['#4d525a', '#1c1f24', '#eef1f4'], line: 'rgba(60,66,74,0.35)' }
+    : { wall: ['#7ea6b5', '#456370', '#182a33'], floor: 'rgba(150,195,210,0.32)', bar: ['#3c5966', '#16262e', '#8fb7c6'], line: 'rgba(12,28,36,0.45)' };
   const x = w * cx;
-  const y = h / 2;
-  const s = h * 0.36;
-  const t = s * 0.34;
-  const bar = (a: number, dark: string, light: string) => {
-    g.save();
-    g.translate(x, y);
-    g.rotate(a);
-    const gr = g.createLinearGradient(0, -t, 0, t);
-    gr.addColorStop(0, light);
-    gr.addColorStop(1, dark);
-    g.fillStyle = gr;
-    g.fillRect(-s * 1.3, -t / 2, s * 2.6, t);
-    // A thick side face below, so the bar looks solid.
-    g.fillStyle = 'rgba(20,40,40,0.45)';
-    g.fillRect(-s * 1.3, t / 2, s * 2.6, t * 0.35);
-    g.restore();
+  const y = h * 0.52;
+  // Two walls lit from above where they meet, and the floor running out from the corner.
+  const wall = g.createRadialGradient(x, h * 0.02, h * 0.05, x, h * 0.35, w * 0.62);
+  wall.addColorStop(0, c.wall[0]!);
+  wall.addColorStop(0.45, c.wall[1]!);
+  wall.addColorStop(1, c.wall[2]!);
+  g.fillStyle = wall;
+  g.fillRect(0, 0, w, h);
+  g.fillStyle = c.floor;
+  g.beginPath();
+  g.moveTo(x, h * 0.76);
+  g.lineTo(w, h * 0.95);
+  g.lineTo(w, h);
+  g.lineTo(0, h);
+  g.lineTo(0, h * 0.95);
+  g.closePath();
+  g.fill();
+  g.strokeStyle = c.line;
+  g.lineWidth = Math.max(1, h * 0.003);
+  for (const [a, b, d, e] of [
+    [cx - 0.21, 0.12, cx - 0.21, 0.8],
+    [cx + 0.19, 0.1, cx + 0.19, 0.78],
+    [0, 0.44, 0.2, 0.42],
+    [cx + 0.02, 0.6, 1, 0.9],
+  ] as const) {
+    g.beginPath();
+    g.moveTo(a * w, b * h);
+    g.lineTo(d * w, e * h);
+    g.stroke();
+  }
+  // One side's pair of bars, as a line down the middle of the band; `m` mirrors it.
+  const u = h * 0.0085;
+  const pair = (m: number) => {
+    g.beginPath();
+    g.moveTo(x - m * h * 0.68, y - h * 0.225);
+    g.lineTo(x - m * h * 0.34, y - h * 0.135);
+    g.quadraticCurveTo(x - m * h * 0.225, y - h * 0.1, x - m * h * 0.205, y - h * 0.03);
+    g.lineTo(x - m * h * 0.205, y + h * 0.03);
+    g.quadraticCurveTo(x - m * h * 0.225, y + h * 0.1, x - m * h * 0.34, y + h * 0.135);
+    g.lineTo(x - m * h * 0.68, y + h * 0.225);
   };
-  bar(Math.PI / 4, '#2b3434', '#5b6666');
-  bar(-Math.PI / 4, '#1c2424', '#4a5555');
-  g.strokeStyle = LIME;
-  g.lineWidth = Math.max(1.5, h * 0.008);
-  g.strokeRect(x - s * 0.08, y - s * 0.08, s * 0.16, s * 0.16);
+  const tie = () => {
+    g.beginPath();
+    g.moveTo(x - h * 0.215, y - h * 0.055);
+    g.lineTo(x + h * 0.215, y + h * 0.055);
+    g.lineTo(x + h * 0.215, y - h * 0.055);
+    g.lineTo(x - h * 0.215, y + h * 0.055);
+    g.closePath();
+  };
+  g.lineJoin = 'round';
+  g.lineCap = 'butt';
+  // The shadow below, the thick underside, the face, and the lit upper edge.
+  for (const [dx, dy, wide, colour] of [
+    [2.5, 7, 9, 'rgba(0,0,0,0.18)'],
+    [0.8, 1.6, 7.4, c.bar[1]!],
+    [0, 0, 7, c.bar[0]!],
+  ] as const) {
+    g.save();
+    g.translate(dx * u, dy * u);
+    g.strokeStyle = g.fillStyle = colour;
+    g.lineWidth = wide * u;
+    for (const m of [1, -1]) {
+      pair(m);
+      g.stroke();
+    }
+    tie();
+    g.fill();
+    g.restore();
+  }
+  g.save();
+  g.translate(0, -u * 3.2);
+  g.strokeStyle = c.bar[2]!;
+  g.lineWidth = u * 0.6;
+  for (const m of [1, -1]) {
+    pair(m);
+    g.stroke();
+  }
+  g.restore();
 }
 
 /** Stage: a yellow-green zig-zag starburst tunnel on black, centred across both panels. */
@@ -320,24 +377,97 @@ function ringedPlanet(g: G, x: number, y: number, r: number) {
   ring(true);
 }
 
-/**
- * MAGCurve, landscape across the curved panel: the left part faces the glass with two readings stacked (CPU 53°C and
- * 3.2 GHz), a space scene runs round the curve, and a small reading (28°C) sits on the side, as in Thermaltake's photos.
- */
+/** A lit ball with bands and spots: a rocky or cloudy planet. */
+function globe(g: G, x: number, y: number, r: number, light: string, mid: string, night: string, seed: number, bands = false) {
+  g.save();
+  g.beginPath();
+  g.arc(x, y, r, 0, Math.PI * 2);
+  g.clip();
+  g.fillStyle = mid;
+  g.fillRect(x - r, y - r, r * 2, r * 2);
+  const q = rng(seed);
+  for (let i = 0; i < 90; i++) {
+    g.fillStyle = q() < 0.5 ? light : night;
+    g.globalAlpha = 0.12 + q() * 0.2;
+    g.beginPath();
+    const [px, py, s] = [x + (q() * 2 - 1) * r, y + (q() * 2 - 1) * r, r * (0.04 + q() * 0.16)];
+    g.ellipse(px, py, bands ? s * 5 : s * 1.3, bands ? s * 0.5 : s, -0.3, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.globalAlpha = 1;
+  const sh = g.createRadialGradient(x - r * 0.45, y - r * 0.45, r * 0.1, x - r * 0.2, y - r * 0.2, r * 1.35);
+  sh.addColorStop(0, 'rgba(255,255,255,0.35)');
+  sh.addColorStop(0.45, 'rgba(0,0,0,0)');
+  sh.addColorStop(1, 'rgba(0,0,5,0.92)');
+  g.fillStyle = sh;
+  g.fillRect(x - r, y - r, r * 2, r * 2);
+  g.restore();
+}
+
+/** MAGCurve: planets over deep blue space right round the curve, with a big processor reading at the left. */
 function magcurve(g: G, w: number, h: number) {
-  space(g, w, h);
-  const m = Math.min(w, h);
-  ringedPlanet(g, w * 0.36, h * 0.3, m * 0.12);
-  // A bright streak of starlight round the curve.
-  const st = g.createLinearGradient(w * 0.4, h, w * 0.85, 0);
-  st.addColorStop(0, 'rgba(120,200,255,0)');
-  st.addColorStop(0.5, 'rgba(160,220,255,0.45)');
-  st.addColorStop(1, 'rgba(120,200,255,0)');
-  g.fillStyle = st;
+  fill(g, w, h, [
+    [0, '#04060f'],
+    [0.55, '#0b2352'],
+    [1, '#030510'],
+  ]);
+  const q = rng(21);
+  // The bright limb of a blue world behind everything, and its glow.
+  const limb = g.createRadialGradient(w * 0.74, h * 1.15, h * 0.35, w * 0.74, h * 1.15, h * 1.02);
+  limb.addColorStop(0, '#dff3ff');
+  limb.addColorStop(0.55, '#5aa9ea');
+  limb.addColorStop(0.8, '#1b56b4');
+  limb.addColorStop(0.86, 'rgba(70,140,255,0.45)');
+  limb.addColorStop(1, 'rgba(20,60,160,0)');
+  g.fillStyle = limb;
   g.fillRect(0, 0, w, h);
-  tile(g, w * 0.05, h * 0.12, w * 0.22, h * 0.36, 'CPU', '53°C', '#9fe8ff');
-  tile(g, w * 0.05, h * 0.54, w * 0.22, h * 0.36, 'CPU', '3.2 GHz', '#ffd27a');
-  tile(g, w * 0.82, h * 0.3, w * 0.14, h * 0.3, 'GPU', '28°C', '#9fe8ff');
+  g.save();
+  g.beginPath();
+  g.arc(w * 0.74, h * 1.15, h * 0.84, 0, Math.PI * 2);
+  g.clip();
+  for (let i = 0; i < 120; i++) {
+    g.fillStyle = i % 3 ? 'rgba(255,255,255,0.16)' : 'rgba(10,60,140,0.2)';
+    g.beginPath();
+    g.ellipse(w * (0.35 + q() * 0.75), h * (0.35 + q() * 0.7), h * (0.05 + q() * 0.18), h * (0.008 + q() * 0.03), -0.5, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.restore();
+  for (let i = 0; i < 220; i++) {
+    g.fillStyle = `rgba(255,255,255,${0.2 + q() * 0.7})`;
+    const s = (0.4 + q() * 1.4) * (h / 500);
+    g.fillRect(q() * w, q() * h * 0.6, s, s);
+  }
+  globe(g, w * 0.2, h * 0.17, h * 0.12, '#c9b08a', '#7d6346', '#2c1f14', 5);
+  globe(g, w * 0.41, h * 0.24, h * 0.09, '#cfd6e2', '#6f7888', '#1f242e', 6);
+  globe(g, w * 0.66, h * 0.27, h * 0.15, '#f2f6ff', '#9fb6d6', '#31486c', 7, true);
+  globe(g, w * 0.89, h * 0.68, h * 0.19, '#e9a06a', '#a4512c', '#3a140a', 8);
+  // The ringed one, low at the left behind the reading.
+  const [rx, ry, rr] = [w * 0.17, h * 0.79, h * 0.15];
+  const ring = (from: number, to: number) => {
+    for (const [k, a, c] of [
+      [2.1, 0.1, 'rgba(236,214,160,0.85)'],
+      [1.75, 0.12, 'rgba(196,164,110,0.8)'],
+    ] as const) {
+      g.strokeStyle = c;
+      g.lineWidth = rr * a;
+      g.beginPath();
+      g.ellipse(rx, ry, rr * k, rr * k * 0.3, 0.32, from, to);
+      g.stroke();
+    }
+  };
+  ring(Math.PI, Math.PI * 2);
+  globe(g, rx, ry, rr, '#f7e6bd', '#c9a468', '#4d3516', 9, true);
+  ring(0, Math.PI);
+  // The reading.
+  g.fillStyle = 'rgba(4,8,18,0.62)';
+  g.beginPath();
+  g.roundRect?.(w * 0.14, h * 0.28, w * 0.23, h * 0.44, h * 0.03);
+  g.fill();
+  text(g, 'CPU', w * 0.16, h * 0.37, h * 0.085, '#ffffff', 'left', 700);
+  text(g, '53', w * 0.155, h * 0.52, h * 0.22, '#ffffff', 'left', 800);
+  text(g, '°C', w * 0.355, h * 0.55, h * 0.09, '#ffffff', 'right', 700);
+  text(g, 'Load', w * 0.16, h * 0.665, h * 0.045, '#d5dbe6', 'left');
+  text(g, '15.5%', w * 0.355, h * 0.665, h * 0.045, '#d5dbe6', 'right');
 }
 
 // ---------- Thermalright ----------
@@ -444,50 +574,94 @@ function trofeo(g: G, w: number, h: number) {
   text(g, '27°C', w * 0.24, h * 0.72, h * 0.16, '#9fe8ff');
 }
 
-/** Wonder Vision: a gold cube drawn so it seems to sit inside the block, at the corner. */
+/** Wonder Vision: amber glass blocks and clear panes taking off from a dark, crumpled base, in a pale studio. */
 function wonderCube(g: G, w: number, h: number) {
-  fill(g, w, h, [
-    [0, '#14110a'],
-    [1, '#050403'],
-  ]);
-  const cx = w / 2;
-  const cy = h / 2;
-  const s = h * 0.32;
-  const face = (pts: [number, number][], c: string) => {
-    g.fillStyle = c;
+  const back = g.createRadialGradient(w * 0.35, h * 0.2, h * 0.1, w * 0.5, h * 0.5, w * 0.62);
+  back.addColorStop(0, '#f4f5f6');
+  back.addColorStop(0.55, '#c3c6ca');
+  back.addColorStop(1, '#74787e');
+  g.fillStyle = back;
+  g.fillRect(0, 0, w, h);
+  const flat = (y0: number, c0: string, c1: string) => {
+    const gr = g.createLinearGradient(0, h * y0, 0, h);
+    gr.addColorStop(0, c0);
+    gr.addColorStop(1, c1);
+    g.fillStyle = gr;
+    g.fillRect(0, h * y0, w, h * (1 - y0));
+  };
+  flat(0.7, 'rgba(255,255,255,0.35)', 'rgba(90,94,100,0.55)');
+  const cx = w * 0.5;
+  const u = h * 0.0105;
+  // The crumpled base: dark facets in a heap.
+  const q = rng(17);
+  g.fillStyle = '#101113';
+  g.beginPath();
+  g.ellipse(cx - u * 3, h * 0.86, u * 31, u * 6, 0, 0, Math.PI * 2);
+  g.fill();
+  for (let i = 0; i < 260; i++) {
+    const a = q() * Math.PI * 2;
+    const far = Math.sqrt(q());
+    const [px, py] = [cx - u * 3 + Math.cos(a) * u * 31 * far, h * 0.855 + Math.sin(a) * u * 7 * far];
+    const v = Math.round(10 + q() ** 3 * 120);
+    const [s, lean] = [u * (1.2 + q() * 2.4), q() * 3];
+    g.fillStyle = `rgb(${v},${v},${v + 3})`;
     g.beginPath();
-    pts.forEach(([x, y], i) => (i ? g.lineTo(cx + x * s, cy + y * s) : g.moveTo(cx + x * s, cy + y * s)));
+    g.moveTo(px + Math.cos(lean) * s, py + Math.sin(lean) * s * 0.7);
+    g.lineTo(px + Math.cos(lean + 2.2) * s, py + Math.sin(lean + 2.2) * s * 0.7);
+    g.lineTo(px + Math.cos(lean + 4) * s, py + Math.sin(lean + 4) * s * 0.7);
+    g.closePath();
+    g.fill();
+  }
+  const shape = (pts: [number, number][], paint: string | CanvasGradient) => {
+    g.fillStyle = paint;
+    g.beginPath();
+    pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
     g.closePath();
     g.fill();
   };
-  face(
-    [
-      [0, -1],
-      [0.87, -0.5],
-      [0, 0],
-      [-0.87, -0.5],
-    ],
-    '#f6d47a',
-  );
-  face(
-    [
-      [-0.87, -0.5],
-      [0, 0],
-      [0, 1],
-      [-0.87, 0.5],
-    ],
-    '#c8952f',
-  );
-  face(
-    [
-      [0.87, -0.5],
-      [0.87, 0.5],
-      [0, 1],
-      [0, 0],
-    ],
-    '#8f6418',
-  );
-  text(g, '45°C', w * 0.1, h * 0.85, h * 0.1, '#f6d47a', 'left');
+  // A block seen from its upper left: the front, the top and the right side, amber lit from within.
+  const block = (x: number, y: number, bw: number, bh: number, d: number) => {
+    const [dx, dy] = [d * 0.75, -d * 0.42];
+    const front = g.createLinearGradient(x, y, x + bw * 0.4, y + bh);
+    front.addColorStop(0, '#ffc766');
+    front.addColorStop(0.45, '#ef9420');
+    front.addColorStop(1, '#a84f05');
+    const top = g.createLinearGradient(x, y + dy, x + bw, y);
+    top.addColorStop(0, '#ffe3a6');
+    top.addColorStop(1, '#f5a93a');
+    const side = g.createLinearGradient(x + bw, y, x + bw + dx, y + bh);
+    side.addColorStop(0, '#c4690d');
+    side.addColorStop(1, '#6b2e03');
+    shape([[x, y], [x + bw, y], [x + bw, y + bh], [x, y + bh]], front);
+    shape([[x, y], [x + dx, y + dy], [x + bw + dx, y + dy], [x + bw, y]], top);
+    shape([[x + bw, y], [x + bw + dx, y + dy], [x + bw + dx, y + bh + dy], [x + bw, y + bh]], side);
+    g.fillStyle = 'rgba(255,240,205,0.3)';
+    g.fillRect(x + bw * 0.12, y + bh * 0.14, bw * 0.55, bh * 0.2);
+    g.strokeStyle = 'rgba(255,238,200,0.75)';
+    g.lineWidth = Math.max(1, u * 0.35);
+    g.strokeRect(x, y, bw, bh);
+  };
+  block(cx - u * 27, h * 0.27, u * 16, u * 40, u * 9);
+  block(cx - u * 5, h * 0.25, u * 14, u * 15, u * 9);
+  block(cx + u * 12, h * 0.62, u * 13, u * 15, u * 9);
+  block(cx - u * 13, h * 0.62, u * 18, u * 17, u * 10);
+  block(cx - u * 12, h * 0.4, u * 34, u * 17, u * 13);
+  // Clear panes hanging round them.
+  for (const [x, y, pw, ph, lean] of [
+    [-42, 26, 17, 27, 5],
+    [-30, 9, 19, 11, -3],
+    [-6, 6, 25, 8, 9],
+    [29, 28, 14, 17, -4],
+    [21, 55, 15, 30, -3],
+    [-40, 62, 16, 16, 4],
+  ] as const) {
+    const [px, py] = [cx + x * u, (y / 100) * h];
+    const pts: [number, number][] = [[px, py], [px + pw * u, py + lean * u], [px + pw * u, py + (lean + ph) * u], [px, py + ph * u]];
+    shape(pts, 'rgba(255,255,255,0.26)');
+    g.strokeStyle = 'rgba(255,255,255,0.9)';
+    g.lineWidth = Math.max(1, u * 0.45);
+    g.stroke();
+  }
 }
 
 function coreMatrix(g: G, w: number, h: number) {
@@ -636,34 +810,74 @@ function hs1(g: G, w: number, h: number) {
   text(g, 'GPU 48°C', w * 0.27, h * 0.79, m * 0.07, '#4fe0c0', 'center', 700);
 }
 
-/** OLED Curved: flowing purple and cyan artwork with three reading tiles along the bottom. */
+/** HydroShift II OLED: a white-on-black instrument page: the time between circuit lines, load and temperatures, and a gauge round the corner. */
 function hs2oled(g: G, w: number, h: number) {
-  fill(
-    g,
-    w,
-    h,
-    [
-      [0, '#1b0a3a'],
-      [0.5, '#3a0f6a'],
-      [1, '#0a2a4a'],
-    ],
-    false,
-  );
-  for (let i = 0; i < 5; i++) {
-    g.strokeStyle = i % 2 ? 'rgba(0,230,255,0.55)' : 'rgba(200,90,255,0.55)';
-    g.lineWidth = h * (0.03 + i * 0.01);
+  g.fillStyle = '#020204';
+  g.fillRect(0, 0, w, h);
+  const lw = Math.max(1, h * 0.006);
+  const line = (pts: [number, number][], c = '#e8ecf2', t = lw) => {
+    g.strokeStyle = c;
+    g.lineWidth = t;
     g.beginPath();
-    for (let x = 0; x <= w; x += w / 40) {
-      const y = h * (0.35 + i * 0.06) + Math.sin(x / w * Math.PI * 3 + i) * h * 0.12;
-      if (x) g.lineTo(x, y);
-      else g.moveTo(x, y);
+    pts.forEach(([x, y], i) => (i ? g.lineTo(x * w, y * h) : g.moveTo(x * w, y * h)));
+    g.stroke();
+  };
+  // Circuit lines above and below the time.
+  for (let i = 0; i < 4; i++) {
+    const d = i * 0.028;
+    const c = i % 2 ? '#7f8794' : '#e8ecf2';
+    for (const m of [1, -1]) {
+      const y = (v: number) => (m > 0 ? v : 1 - v);
+      line([[0.03, y(0.1 + d)], [0.08 + d * 0.6, y(0.1 + d)], [0.12 + d * 0.6, y(0.2 + d)], [0.24 - d, y(0.2 + d)], [0.27 - d, y(0.27 + d * 0.6)]], c);
+      g.fillStyle = c;
+      g.beginPath();
+      g.arc((0.27 - d) * w, y(0.27 + d * 0.6) * h, lw * 2.2, 0, Math.PI * 2);
+      g.fill();
     }
+  }
+  text(g, '12:00', w * 0.17, h * 0.47, h * 0.17, '#ffffff', 'center', 800);
+  text(g, 'OUT OF THE ORDINARY', w * 0.17, h * 0.585, h * 0.042, '#c9cfd8', 'center', 700);
+  // Panels with cut corners.
+  const panel = (x: number, y: number, pw: number, ph: number) => {
+    const [cx, cy] = [0.012, 0.012 * (w / h)];
+    line([[x + cx, y], [x + pw, y], [x + pw, y + ph - cy], [x + pw - cx, y + ph], [x, y + ph], [x, y + cy], [x + cx, y]]);
+    line([[x + pw * 0.3, y + 0.012], [x + pw * 0.7, y + 0.012]], '#8b93a0', lw * 2);
+  };
+  panel(0.33, 0.08, 0.25, 0.37);
+  text(g, 'CPU USAGE', w * 0.455, h * 0.155, h * 0.05, '#c9cfd8', 'center', 700);
+  text(g, '87%', w * 0.455, h * 0.31, h * 0.2, '#ffffff', 'center', 800);
+  for (const [x, l, v] of [
+    [0.33, 'CPU TEMP', '55°'],
+    [0.46, 'GPU TEMP', '55°'],
+  ] as const) {
+    panel(x, 0.5, 0.12, 0.23);
+    text(g, l, w * (x + 0.06), h * 0.555, h * 0.036, '#c9cfd8', 'center', 700);
+    text(g, v, w * (x + 0.062), h * 0.65, h * 0.11, '#ffffff', 'center', 800);
+  }
+  text(g, 'CPU CLOCK RATE', w * 0.33, h * 0.79, h * 0.036, '#c9cfd8', 'left', 700);
+  for (let i = 0; i < 18; i++) {
+    g.fillStyle = i < 12 ? '#f2f5f9' : '#333842';
+    g.fillRect(w * (0.33 + i * 0.0139), h * 0.83, w * 0.01, h * 0.07);
+  }
+  // Round the corner: a ring of ticks with a coloured sweep.
+  const [gx, gy, gr] = [w * 0.81, h * 0.44, h * 0.3];
+  for (let i = 0; i < 60; i++) {
+    const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
+    g.strokeStyle = i < 39 ? `hsl(${190 + i * 3},90%,62%)` : '#353a44';
+    g.lineWidth = lw * 1.8;
+    g.beginPath();
+    g.moveTo(gx + Math.cos(a) * gr * 0.84, gy + Math.sin(a) * gr * 0.84);
+    g.lineTo(gx + Math.cos(a) * gr, gy + Math.sin(a) * gr);
     g.stroke();
   }
-  const th = h * 0.24;
-  tile(g, w * 0.08, h * 0.7, w * 0.24, th, 'CPU', '45°', '#8fe6ff');
-  tile(g, w * 0.38, h * 0.7, w * 0.24, th, 'GPU', '52°', '#d7a8ff');
-  tile(g, w * 0.68, h * 0.7, w * 0.24, th, 'WATER', '31°', '#8fe6ff');
+  g.strokeStyle = '#8b93a0';
+  g.lineWidth = lw;
+  g.beginPath();
+  g.arc(gx, gy, gr * 0.74, 0, Math.PI * 2);
+  g.stroke();
+  text(g, 'GPU', gx, gy - gr * 0.36, h * 0.055, '#c9cfd8', 'center', 700);
+  text(g, '65%', gx, gy + gr * 0.05, h * 0.16, '#ffffff', 'center', 800);
+  text(g, 'PUMP 776 RPM', gx, h * 0.87, h * 0.05, '#c9cfd8', 'center', 700);
 }
 
 /** Cooler Master Atmos II LCD: processor and graphics load inside a ring of fine ticks. */
@@ -974,8 +1188,9 @@ function corsairTemp(g: G, w: number, h: number) {
 const ART: Record<PumpLookId, (g: G, w: number, h: number) => void> = {
   holo: holoRock,
   // The Panorama's corner falls a little past the middle: the screen runs to the back edge of the face towards the glass.
-  panorama: (g, w, h) => panoramaX(g, w, h, 0.56),
-  'panorama-se': (g, w, h) => panoramaX(g, w, h, 0.5),
+  panorama: (g, w, h) => panoramaX(g, w, h, 0.48),
+  'panorama-se': (g, w, h) => panoramaX(g, w, h, 0.54),
+  'panorama-se-v2': (g, w, h) => panoramaX(g, w, h, 0.54, true),
   stage: stageTunnel,
   magfloe: ttTemp,
   magcurve,
@@ -1020,11 +1235,12 @@ export function paintStock(g: G, w: number, h: number, look: PumpLookId) {
 /** What each default screen shows, in words for an image model. */
 export const STOCK_WORDS: Record<PumpLookId, string> = {
   holo: 'a floating grey rock with lime green highlights and small sci-fi labels',
-  panorama: 'a large dark 3D "X" logo on a pale teal background, drawn across the curved corner',
-  'panorama-se': 'a large dark 3D "X" logo on a pale teal background',
+  panorama: 'the TRYX "X" standing in a dim teal room, across the curved corner',
+  'panorama-se': 'the TRYX "X" standing in a dim teal room, across the curved corner',
+  'panorama-se-v2': 'the TRYX "X" in steel on silver, across the curved corner',
   stage: 'a yellow-green zig-zag starburst tunnel on black, continued across both screens',
   magfloe: 'the CPU temperature "53°C" over a space picture',
-  magcurve: 'two readings, CPU 53°C and 3.2 GHz, stacked on the left of a space picture with a ringed planet, and a small 28°C on the curved side',
+  magcurve: 'planets over a blue world, with CPU 53°C and its load in a panel on the left',
   'th-v3': 'two tiles, CPU 53°C and GPU 28°C, over a mountain landscape',
   'lb-ultra': 'two tiles, CPU 53°C and GPU 28°C, over a mountain landscape',
   warframe: 'the words "FROZEN WARFRAME" in white over a dark FW pattern',
@@ -1032,7 +1248,7 @@ export const STOCK_WORDS: Record<PumpLookId, string> = {
   'grand-vision': 'a clock reading 10:07 over a dark hexagon pattern with cyan and pink streaks',
   'hyper-vision': 'a clock inside a glowing cyan hexagon',
   trofeo: 'a clock and "27°C" on the left and the Earth on the right',
-  'wonder-vision': 'a gold 3D cube that seems to sit inside the block',
+  'wonder-vision': 'amber glass blocks and clear panes over a dark, crumpled base',
   'core-matrix': 'the CPU temperature in white with a gold bar',
   'galahad-lcd': 'the CPU temperature "58°C" over a colour swirl',
   'hs2-lcd-c': 'the CPU temperature and pump speed',
@@ -1053,5 +1269,5 @@ export const STOCK_WORDS: Record<PumpLookId, string> = {
   'id-space': 'the CPU clock "5087" MHz inside a rainbow ring, SPACE written above it',
   mystique: 'the CPU temperature "68 °C" over a round patch of teal squares, with three smaller readings below',
   'deepcool-lm': 'the CPU power "123 W", clock "5.4 GHz" and temperature "55 °C"',
-  'hs2-oled': 'flowing purple and cyan artwork with three small temperature tiles along the bottom',
+  'hs2-oled': 'a white-on-black instrument page: the time, processor load and temperatures, and a gauge round the corner',
 };
