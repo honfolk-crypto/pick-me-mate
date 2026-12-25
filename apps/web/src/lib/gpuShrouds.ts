@@ -984,19 +984,14 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
 
   'xfx-mercury': {
     body: { col: '#29292d' },
-    outline: (l, b, t) => [[l * 0.012, b], [l * 0.945, b], [l, b + (t - b) * 0.14], [l, t - 9], [l - 14, t], [14, t], [0, t - 9], [0, b + (t - b) * 0.11]],
+    outline: (l, b, t) => [[l * 0.012, b], [l * 0.945, b], [l, b + (t - b) * 0.14], [l, t - 4], [l - 2, t], [2, t], [0, t - 4], [0, b + (t - b) * 0.11]],
     dish: 1,
     lip: { col: '#121316', fin: 'gloss' },
     face(k) {
       // One smooth plate under the light, its lower edge folding away.
       const at = photo(k, [33, 503, 897, 823], 325, 595);
-      k.panel(at([36, 560], [205, 517], [715, 517], [894, 560], [894, 777], [780, 792], [170, 797], [36, 774]), { col: '#39393d' }, { bevel: 0.8 });
-      // The lit rail turns over onto the front, wide enough at the ends to carry the names.
-      const L = k.len;
-      const rail: Pt[] = [[15, k.yt - 0.8], [3, k.yt - 8.5], [3, k.yt - 15], [L * 0.2, k.yt - 3.4], [L * 0.8, k.yt - 3.4], [L - 3, k.yt - 15], [L - 3, k.yt - 8.5], [L - 15, k.yt - 0.8]];
-      k.lamp(rail);
-      k.text('RADEON', L * 0.082, k.yt - 7.6, L * 0.105, '#f4f5f7', { rot: -10, style: '800', stretch: 1.25, high: 1 });
-      k.text('XFX', L * 0.915, k.yt - 7.6, L * 0.085, '#f4f5f7', { rot: 10, style: 'italic 900', stretch: 1.7, high: 1 });
+      // The light sits on the slope above it (gpuTops.ts).
+      k.panel(at([36, 534], [894, 534], [894, 777], [780, 792], [170, 797], [36, 774]), { col: '#39393d' }, { bevel: 0.8 });
     },
   },
 

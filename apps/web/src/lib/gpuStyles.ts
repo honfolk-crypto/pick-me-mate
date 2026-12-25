@@ -361,7 +361,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   const T = T0?.chips?.[c.chip ?? ''] ?? (c.fans < 3 && T0?.two ? T0.two : T0);
   const E = c.look ? ENDS[c.look] : undefined;
   /** The front edge's rounding where it rolls over into the top edge. */
-  const roll = T?.roll ? Math.max(0, Math.min(T.roll, yt - (fy + r + 3.4), zBody - sinkTop - 2)) : 0;
+  const rolled = T?.roll ?? T?.facet?.size;
+  const roll = rolled ? Math.max(0, Math.min(rolled, yt - (fy + r + 3.4), zBody - sinkTop - 2)) : 0;
   const plugX = (c.fans < 3 && L.plug.two ? L.plug.two : (/GEFORCE/i.test(c.family ?? '') && L.plug.geforce) || L.plug.at) * len;
   const plugW = c.plugs === '16pin' ? 22 : 24 * Number(c.plugs[0]) - 1;
 
@@ -375,7 +376,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const face = roll ? outline.map(([x, y]): Pt => [x, Math.min(y, yt - roll)]) : outline;
     for (const reg0 of cutRound(face, wells)) pile.add(body, solid(reg0, sinkTop + 1.5, zBody, { bevel: 1.6, round: true }));
     if (roll) {
-      const bend: Pt[] = Array.from({ length: 13 }, (_, i) => [yt - roll + Math.sin((i / 12) * (Math.PI / 2)) * roll, zBody - roll + Math.cos((i / 12) * (Math.PI / 2)) * roll]);
+      const bend: Pt[] = T?.facet ? [[yt - roll, zBody], [yt, zBody - roll]] : Array.from({ length: 13 }, (_, i) => [yt - roll + Math.sin((i / 12) * (Math.PI / 2)) * roll, zBody - roll + Math.cos((i / 12) * (Math.PI / 2)) * roll]);
       pile.add(body, alongX([[yt - roll - 0.6, sinkTop + 1.5], [yt - roll - 0.6, zBody], ...bend, [yt, sinkTop + 1.5]], 0.6, len - 0.6));
     }
     const lipOf = (i: number) => paint({ ...(S.lastLip && i === xs.length - 1 ? S.lastLip : (S.lip ?? bodyP)), ...(c.white && S.lip ? { col: tone(S.lip.col) } : {}) });
@@ -948,21 +949,34 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
           for (let a = 0; a < l.arcs; a++) pile.add(light, new THREE.RingGeometry(r - 1, r + 1.3, Math.ceil(each * 12), 1, (a / l.arcs) * TAU + 0.5 + i * 0.7, each).translate(x, fy, th));
         });
     }
+    if (T?.facet && roll) {
+      const deep = roll * Math.SQRT2;
+      const lit = solid({ outer: T.facet.lit.map(([x, s]): Pt => [x * len, s * deep]), holes: [] }, -0.4, 0.45, { bevel: 0.15 });
+      pile.add(lens, lit.rotateX(-Math.PI / 4).translate(0, yt - roll, zBody));
+    }
     // Names wrapped round the rolled front edge, on a strip bent to follow it.
     const wraps = roll && c.look ? EDGES[c.look].filter((e) => e.wrap) : [];
     if (wraps.length) {
-      const arc = (roll * Math.PI) / 2;
-      const deep = arc + 7;
+      const slope = T?.facet ? Math.SQRT1_2 : 0;
+      const arc = slope ? roll / slope : (roll * Math.PI) / 2;
+      const deep = slope ? arc : arc + 7;
       const t = picture(len, deep, 6, (g) => {
         for (const e of wraps) {
           const text = e.s?.replace('{family}', c.family ?? '').trim();
-          if (!text) continue;
           const [x, w] = [e.x * len, e.w * len];
+          if (e.d) {
+            g.save();
+            g.translate(x, deep / 2);
+            g.scale(w / 2, w / 2);
+            e.d(g, e.ink ?? '#ffffff');
+            g.restore();
+          }
+          if (!text) continue;
           if (e.patch) {
             g.fillStyle = tone(e.patch);
             g.fillRect(x - w / 2 - 3, 1.2, w + 6, deep - 3.4);
           }
-          words(g, text, x, deep - arc * 0.62, w, e.ink ? tone(e.ink) : c.white ? '#4a4e56' : '#e3e5e8', e, deep * 0.66);
+          words(g, text, x, slope ? deep / 2 : deep - arc * 0.62, w, e.ink ? tone(e.ink) : c.white ? '#4a4e56' : '#e3e5e8', e, deep * 0.66);
         }
       }, reg);
       if (t) {
@@ -971,6 +985,11 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
         const nor = g.getAttribute('normal') as THREE.BufferAttribute;
         for (let i = 0; i < p.count; i++) {
           const s = p.getY(i) + deep / 2;
+          if (slope) {
+            p.setXYZ(i, p.getX(i) + len / 2, yt - roll + (s + 0.65) * slope, zBody - (s - 0.65) * slope);
+            nor.setXYZ(i, 0, slope, slope);
+            continue;
+          }
           const a = Math.min(s, arc) / roll;
           p.setXYZ(i, p.getX(i) + len / 2, yt - roll + Math.sin(a) * (roll + 0.1), zBody - roll + Math.cos(a) * (roll + 0.1) - Math.max(0, s - arc));
           nor.setXYZ(i, 0, Math.sin(a), Math.cos(a));

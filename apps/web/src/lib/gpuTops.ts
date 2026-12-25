@@ -44,6 +44,8 @@ export interface GpuTop {
   screws?: [x: number, v: number][];
   /** The front rolls over into the top edge with this radius (mm). */
   roll?: number;
+  /** Or is cut off at 45 degrees, this many mm from each side, with a light on the slope: corners as [along the card, share of the slope from the front]. */
+  facet?: { size: number; lit: [x: number, s: number][] };
 }
 
 /** Closed at the ends, open to the fins between. */
@@ -245,7 +247,8 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
       { col: '#1f2022', up: 0.55, p: [[0.5, 0.02], [0.79, 0.02], [0.6, 0.2], [0.55, 0.14]] },
     ],
   },
-  'xfx-mercury': plain(0.42),
+  // The light runs along a slope between the front and the edge, a line in the middle and wide at both ends.
+  'xfx-mercury': { ...plain(0.42), facet: { size: 11, lit: [[0.012, 0.02], [0.235, 0.42], [0.765, 0.42], [0.988, 0.02], [0.988, 0.98], [0.9, 0.98], [0.755, 0.62], [0.245, 0.62], [0.1, 0.98], [0.012, 0.98]] } },
   'asrock-steel-legend': {
     low: [[0, 0.56], [0.05, 0.54], [0.056, 0.36], [0.905, 0.36], [0.925, 0.7], [1, 0.71]],
     under: [[0, 0.44], [0.045, 0.42], [0.09, 0.17], [0.478, 0.17], [0.49, 0.1], [0.5, 0], [0.665, 0], [0.73, 0.2], [0.97, 0.2], [0.98, 0.17], [1, 0.17]],
