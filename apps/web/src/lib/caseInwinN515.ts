@@ -54,7 +54,7 @@ const lobes = (mids: number[], c: number, r: number, dip: number, along = false)
   return along ? all : all.map(([p, q]): Pt => [q, p]);
 };
 /** InWin's mark, `w` wide, its upper left corner at u, v. */
-function mark(k: CaseKit, f: Face, u: number, v: number, w: number, d: number, m: THREE.Material) {
+export function mark(k: CaseKit, f: Face, u: number, v: number, w: number, d: number, m: THREE.Material) {
   const s = w / 46;
   k.disc(f, u + 9.5 * s, v + 4 * s, 3.7 * s, d, d + 0.2, m);
   k.disc(f, u + 4 * s, v + 14 * s, 3.9 * s, d, d + 0.2, m);

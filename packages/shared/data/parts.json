@@ -139534,5 +139534,147 @@
     "ref": "maker's straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-inwin-127",
+  "name": "127 Black",
+  "brand": "InWin",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "IW-CS-127BLK",
+  "makerUrl": "https://www.in-win.com/en/gaming-chassis/127",
+  "specs": {
+   "D": 476,
+   "W": 210,
+   "H": 445,
+   "slotsIn": 31,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 345,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 14,
+    "z": 109
+   },
+   "lay": "std",
+   "bd": {
+    "x": 40,
+    "y": 110
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 427,
+     "y": 146,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       146,
+       266
+      ]
+     },
+     "cz": 107
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 36,
+     "y": 391,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     },
+     "cz": 122
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 3,
+     "y": 127,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 141
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 22,
+   "ft": 22,
+   "inc": "No fans included",
+   "notes": [
+    "Some shops sell it with two InWin fans added.",
+    "InWin gives 345 to 370 mm for the graphics card. The shorter one is used here.",
+    "A radiator at the bottom needs the graphics card holder taken out.",
+    "Two 3.5-inch drives fit beside the power supply and two 2.5-inch drives behind the motherboard."
+   ],
+   "src": [
+    "InWin 127 product page",
+    "https://www.in-win.com/en/gaming-chassis/127"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "maker's straight-on pictures"
+   }
+  }
  }
 ]
