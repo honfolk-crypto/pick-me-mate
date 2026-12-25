@@ -5,7 +5,7 @@ Height and width are the ATX (86 × 150 mm) and SFX (64 × 125 mm) standard size
 
 ## Measured units
 
-Sixty-one units, 32 designs, are drawn side by side from pictures measured in mm: the fan side with its real hole pattern and
+All sixty-two units, 33 designs, are drawn side by side from pictures measured in mm: the fan side with its real hole pattern and
 the fan behind it, the AC end, the cable sockets where they sit, and the print on the long sides.
 
 - `psuLookList.ts` says which catalogue entry gets which design.
@@ -13,7 +13,11 @@ the fan behind it, the AC end, the cable sockets where they sit, and the print o
 - `psuKit.ts` has the shared parts: hole patterns, fan, wire grille, AC socket, switch, cable sockets, print.
 - `psuStyles.test.ts` checks that each stays inside its own size and that every unit has a look.
 
-The holes are painted at 7 pixels a mm and cut out of the sheet by the picture, so the fan shows through them. The photos
+- `psuInside.ts` has what shows through the grilles: the filter's coils and capacitors, heatsinks and transformer.
+
+The holes are painted at 7 pixels a mm and cut out of the sheet by the picture, so the fan shows through them. The same holes
+are drawn three more times within the next millimetre, which gives the sheet its thickness. The casing's edges are folded
+over (1 mm), its paint has a fine grain, and each cable socket is a block of wells 6.5 mm deep with a pin in each. The photos
 were only measured; none is in the repo. The names and logos are redrawn by eye and remain their owners' trademarks (the
 Corsair and MSI dragon outlines are from Simple Icons, CC0).
 
@@ -50,6 +54,7 @@ Corsair and MSI dragon outlines are from Simple Icons, CC0).
 | `nzxt-c750-core` | C750 Gold Core | [NZXT](https://nzxt.com/) |
 | `lianli-sp` | SP750, SP850 | [Hardware Busters](https://hwbusters.com/psus/lian-li-sp850-sfx-psu-review-high-performance-through-fire/2/), [Lian Li](https://lian-li.com/product/sp850/) |
 | `lianli-edge-gold` | EDGE Gold 750, 850, 1000, 1200 | [Hardware Busters](https://hwbusters.com/psus/lian-li-eg1000g-atx-v3-1-psu-review/2/) (the 1000W) |
+| `sf-leadex` | Super Flower Leadex III Gold 850W White | [TechPowerUp](https://www.techpowerup.com/review/super-flower-leadex-iii-850-w/) (the black one) |
 | `lianli-edge-platinum` | EDGE Platinum V2 1000, 1200, 1350 | [Hardware Busters](https://hwbusters.com/psus/lian-li-eg1000pv2-1000w-atx-v3-1-psu-review/2/) (the 1000W) |
 
 ## Units drawn from the standard shape
@@ -58,7 +63,7 @@ These have the standard casing, grille, vent, sockets and label, with something 
 
 | Look | Units | What it shows | Source |
 | --- | --- | --- | --- |
-| `white` | White units (Leadex III White) | White casing and label | Catalogue name |
+| `white` | Any white unit without a design of its own (none now) | White casing and label | Catalogue name |
 
 Two shapes to know about:
 
@@ -79,12 +84,16 @@ Two shapes to know about:
 - One wattage was measured per design. The others in the line have the same sockets here, which isn't confirmed. The SF750
   has one 8-pin socket fewer than the SF850, as in its pictures.
 - Where only one long side was seen, the other has a specification label, or the same print on both sides where the
-  label is known to be elsewhere. Specification labels are bars and boxes, not the real small print.
+  label is known to be elsewhere. Specification labels have the usual headings
+  and the unit's wattage; the current figures and small print are grey bars, except on the Leadex, whose label could be read.
 - The Pure Power 13 M's label side is taken from the Pure Power 12.
 - Units with fixed cables end in a collar with cut cables; the cable bundle isn't drawn. Its place is a guess on the MAG
   BN III, Pure Power 12 and Smart BX1.
 - The MSI MPG and MEG slots follow the real angle, width and spacing, but not each slot's length.
-- The insides behind the holes are dark. Real units show parts of their coils and capacitors there.
+- The insides are one typical layout for every unit, after TechPowerUp's photos of an open Leadex III; the SHIFT Crystal has
+  its own. Which wells of a socket have cut corners is typical too, not each socket's real keying.
+- The white Leadex is measured from the black 2019 one. Super Flower's page for the white PCIe 5.1 version is gone, so its dark
+  print, black screws and unchanged sockets are assumed.
 - In a small case where the unit stands beside the board (NR200P), its AC end is drawn at the top. In a chamber behind the
   tray, its fan is drawn facing the panel behind the tray.
 - Units standing across the front of a small case, above the graphics card, are still plain boxes.

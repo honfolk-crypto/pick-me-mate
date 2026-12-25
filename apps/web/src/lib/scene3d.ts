@@ -1666,9 +1666,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const fe = G.specs.fe === 1;
     const fs = Math.round(Math.min(fe ? 115 : 110, (fe ? len * 0.34 : (len - 8) / n - 8), p.cardH - 16));
     // Lighting only on cards that have it: an RGB bar, or a white-lit logo.
-    const lightM = G.specs.led === 'rgb' ? glow('#ff2d95', 'rainbow') : G.specs.led === 'white' ? mat({ color: '#fff', emissive: '#ffffff', emissiveIntensity: 1.4 }) : null;
+    // RGB is a rainbow spread along the card, drifting like the fans' and the memory's.
+    if (G.specs.led === 'rgb') hueMaps.add(hueStrip());
+    const lightM = G.specs.led === 'rgb' ? mat({ color: '#2a2d33', emissive: '#ffffff', emissiveMap: hueStrip(), emissiveIntensity: 1, roughness: 0.4 }) : G.specs.led === 'white' ? mat({ color: '#fff', emissive: '#ffffff', emissiveIntensity: 1.4 }) : null;
     const chip = G.specs.chip ?? G.name;
     const family = /GeForce/i.test(chip) ? 'GEFORCE RTX' : /Radeon/i.test(chip) ? 'RADEON' : /Arc/i.test(chip) ? 'INTEL ARC' : undefined;
+    /** The chip's own number, as printed on some cards: '5070 Ti', 'B580'. */
+    const chipNo = chip.replace(/^.*?(?:RTX|RX|Arc)\s+/i, '').replace(/\s+\d+\s?GB.*$/i, '');
     const reg: GpuRegistry = {
       geo: (g) => (geos.add(g), g),
       mat: (q) => mat(q),
@@ -1680,7 +1684,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // The card in its line's own look (gpuStyles.ts), built in its own frame and turned into place for the mount.
     const styled = (cardH: number, thick: number, size: number) => {
       const sg = styledGpu(
-        { look, len, h: cardH, th: thick, colour: G.specs.c, white: whiteCard, fans: n, fanSize: size, fe, led: G.specs.led, plugs: powerPlugs(G, look), over, family },
+        { look, len, h: cardH, th: thick, colour: G.specs.c, white: whiteCard, fans: n, fanSize: size, fe, led: G.specs.led, plugs: powerPlugs(G, look), over, family, chip: chipNo },
         reg,
       );
       for (const r of sg.rotors) rotors.push(r);

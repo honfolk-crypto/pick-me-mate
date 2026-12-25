@@ -12,7 +12,7 @@ export type MeasuredPsuId =
   | 'tt-gfa3' | 'tt-bx1' | 'asus-tuf' | 'rog-aura' | 'giga-ud' | 'deepcool-pn'
   | 'seasonic-focus' | 'seasonic-core' | 'seasonic-vertex'
   | 'cm-mwe-gold-v3' | 'cm-mwe-1050' | 'cm-v-sfx' | 'cm-bronze-v3'
-  | 'bq-pp13' | 'bq-pp12' | 'nzxt-c' | 'nzxt-c750-core' | 'lianli-sp' | 'lianli-edge-gold' | 'lianli-edge-platinum';
+  | 'bq-pp13' | 'bq-pp12' | 'nzxt-c' | 'nzxt-c750-core' | 'lianli-sp' | 'lianli-edge-gold' | 'lianli-edge-platinum' | 'sf-leadex';
 /** Units drawn as the standard shape with something of their own (psuStyles.ts). */
 export type SimplePsuId = 'white';
 export type PsuLookId = SimplePsuId | MeasuredPsuId;
@@ -32,6 +32,7 @@ const RULES: [RegExp, PsuLookId][] = [
   [/Lian Li Edge Platinum/i, 'lianli-edge-platinum'],
   [/Lian Li Edge/i, 'lianli-edge-gold'],
   [/ASUS ROG Strix .*Aura/i, 'rog-aura'],
+  [/Super Flower Leadex III Gold 850W/, 'sf-leadex'],
   [/\bWhite\b/i, 'white'],
   [/Corsair RM\d+e$/, 'corsair-rme'],
   [/Corsair RM\d+x \(2024\)/, 'corsair-rmx'],
