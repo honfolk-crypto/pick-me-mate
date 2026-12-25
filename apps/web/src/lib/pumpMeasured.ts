@@ -758,6 +758,63 @@ function proartHead(k: Head) {
   k.tube = { z: 24, face: [x, y] };
 }
 
+/**
+ * MSI MPG CoreLiquid P22 and P13: a round screen on a drum that flares into a square plate, open on one side for the
+ * tubes. The P22's plate has cut corners and brushed parts, the P13's is plain with rounded corners under a domed glass.
+ */
+function msiDrum(k: Head, p13: boolean) {
+  const { h } = k;
+  coldPlate(k, 54, 9);
+  const [x, y] = [k.w / 2, k.d / 2];
+  // One side is open where the tubes come out.
+  const outline = (i: number): P[] => {
+    const pts = p13 ? rrectPts(k.w - 2 * i, k.d - 2 * i, 8 - i) : chamfered(k.w - 2 * i, k.d - 2 * i, 4 - i * 0.6);
+    const at = pts.findIndex(([a, b], n) => a > x - i - 0.01 && b < 0 && pts[(n + 1) % pts.length]![1] > 0);
+    const from = at < 0 ? pts.length - 1 : at;
+    return [...pts.slice(from + 1), ...pts.slice(0, from + 1), [x - i, -18 - i], [x - 13, -18 - i], [x - 13, 19 + i], [x - i, 19 + i]];
+  };
+  const T = 21;
+  if (p13) k.put('body', loft(outline(0.4), 9, outline(0), 10), loft(outline(0), 10, outline(0), T - 2.4), loft(outline(0), T - 2.4, outline(0.8), T - 0.7), loft(outline(0.8), T - 0.7, outline(2.4), T), face(outline(2.4), T));
+  else k.put('body', loft(outline(1), 9, outline(0), 10), loft(outline(0), 10, outline(0), T - 3), loft(outline(0), T - 3, outline(3), T), face(outline(3), T));
+  k.put('black', face(outline(1).map(([a, b]) => [a - 0.2, b * 0.99] as P), 9.2));
+  const R = p13 ? 32 : 29.7;
+  if (p13) {
+    k.put('body', turned([[30.5, T - 0.1], [29.6, T + 1.5], [29.8, T + 10], [R - 1, h - 8], [R - 0.3, h - 6.4]], 96));
+    k.put('silver', turned([[R - 0.3, h - 6.4], [R, h - 6], [R, h - 5.4]], 96));
+    k.paint.silver = { color: k.white ? '#d8dadd' : '#4d4e52', roughness: 0.25, metalness: 0.7 };
+    k.put('gloss', turned([[R, h - 5.4], [R - 0.4, h - 3.4], [R - 1.6, h - 1.7], [R - 3.2, h - 0.6], [27.4, h - 0.1], [0.01, h - 0.1]], 96));
+  } else {
+    k.put('body', turned([[33.4, T - 0.1], [31.6, T + 1.8], [30.4, T + 5], [29.7, T + 10], [R, h - 4.2]], 96));
+    k.put('black', turned([[R, h - 4.2], [R - 0.7, h - 4], [R - 0.7, h - 3.3], [R, h - 3.1]], 96));
+    k.put('body', turned([[R, h - 3.1], [R, h - 0.6], [R - 0.5, h], [28.5, h], [28.3, h - 0.4]], 96));
+    k.put('gloss', turned([[28.4, h - 0.4], [0.01, h - 0.4]], 96));
+    const ink = k.white ? '#c3c6cb' : '#0f1011';
+    // Finely brushed towards two of the corners, and the series' name in one.
+    const brush = (key: string, s: 1 | -1) =>
+      k.print(`msi brushed ${key} ${ink}`, 30, 30, (g) => {
+        g.strokeStyle = ink;
+        g.globalAlpha = 0.4;
+        g.lineWidth = 0.16;
+        for (let i = 0; i < 52; i++) {
+          const a = -14.6 + i * 0.56;
+          g.beginPath();
+          g.moveTo(s * a, -s * -14.6);
+          g.lineTo(s * a, -s * Math.min(14.6, a + 14.6 + 2.2 * Math.sin(i * 1.9)) + s * 0);
+          g.stroke();
+        }
+        g.globalAlpha = 1;
+      }, -s * (x - 18.4), s * (y - 18.4), T + 0.04);
+    brush('a', 1);
+    brush('b', -1);
+    k.print(`mpg ${ink}`, 6, 17, (g) => {
+      g.rotate(-Math.PI / 2);
+      g.transform(1, 0, -0.35, 1, 0, 0);
+      word('MPG', 13.5, 0, ink, '700')(g);
+    }, -x + 6.6, 21.5, T + 0.08);
+  }
+  k.tube = { z: 27.6, face: p13 ? [30.4, 30.4] : [31, 31] };
+}
+
 /** Noctua's owl, as it is cut into the faceplate: half filled in, half in line. 25 mm wide. */
 const noctuaOwl = (ink: string, hole: string): Draw => (g) => {
   g.scale(25.2 / 985, 25.2 / 985);
@@ -1481,6 +1538,8 @@ export const lmHead = (pump: { w: number; d: number; h: number }, white: boolean
 export const titanPanelHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw(titanPanel, pump, white, reg);
 /** The ROG Ryujin III's heads: `x` is the Extreme. The picture is added by pumpStyles.ts, RYUJIN_SCREEN above the middle. */
 export const ryujinHead = (x: boolean, pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw((k) => ryujin(k, x), pump, white, reg);
+/** MSI's CoreLiquid P22 and P13 without the picture on the screen. */
+export const msiScreenHead = (p13: boolean, pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw((k) => msiDrum(k, p13), pump, white, reg);
 export const strixScreenHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw((k) => strixHead(k, true), pump, white, reg);
 /** The Atmos II LCD's head without the picture on its screen (pumpStyles.ts adds that). */
 export const atmosScreenHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw((k) => atmosHead(k, true), pump, white, reg);

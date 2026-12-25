@@ -35,6 +35,8 @@ export type PumpLookId =
   | 'strix-lcd'
   | 'ryujin-iii'
   | 'ryujin-iii-x'
+  | 'msi-p22'
+  | 'msi-p13'
   | 'mystique'
   | 'deepcool-lm';
 
@@ -95,6 +97,8 @@ export const PUMP_LOOK_INFO: Record<PumpLookId, LookInfo> = {
   'strix-lcd': { cols: BW, sleeve: 1 },
   'ryujin-iii': { cols: BW, sleeve: 1 },
   'ryujin-iii-x': { cols: BW, sleeve: 1 },
+  'msi-p22': { cols: BW, sleeve: 1 },
+  'msi-p13': { cols: BW, sleeve: 1 },
   mystique: { cols: BW, sleeve: 1 },
   'deepcool-lm': { cols: BW, sleeve: 1 },
 };
@@ -155,6 +159,9 @@ export const PUMP_LOOKS: Record<string, PumpLookId> = {
   'cool-asus-rog-ryujin-iii-240-argb': 'ryujin-iii',
   'cool-asus-rog-ryujin-iii-360-argb': 'ryujin-iii',
   'cool-asus-rog-ryujin-iii-360-argb-extreme': 'ryujin-iii-x',
+  'cool-msi-mpg-coreliquid-p22-240': 'msi-p22',
+  'cool-msi-mpg-coreliquid-p22-360': 'msi-p22',
+  'cool-msi-mpg-coreliquid-p13-360': 'msi-p13',
   'cool-deepcool-mystique-240': 'mystique',
   'cool-deepcool-lm240': 'deepcool-lm',
   'cool-deepcool-mystique-360': 'mystique',

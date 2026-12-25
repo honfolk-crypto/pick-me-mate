@@ -19,7 +19,7 @@ import { screenMm, type PumpScreen } from '@pcbuilder/shared';
 import { hueStrip, spun, turned } from './fanKit';
 import { merge } from './fanModel';
 import type { PumpLookId } from './pumpLookList';
-import { atmosScreenHead, corsairScreenHead, legs, strixScreenHead, lmHead, mystiqueHead, RYUJIN_SCREEN, ryujinHead, titanPanelHead } from './pumpMeasured';
+import { atmosScreenHead, corsairScreenHead, legs, strixScreenHead, lmHead, msiScreenHead, mystiqueHead, RYUJIN_SCREEN, ryujinHead, titanPanelHead } from './pumpMeasured';
 
 export interface PumpRegistry {
   geo<T extends THREE.BufferGeometry>(g: T): T;
@@ -412,6 +412,14 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       const head = ryujinHead(x, inp.pump, white, reg);
       group.add(head.group);
       face(lw, lh, H - (x ? 1.5 : 0.4), screenM, ...RYUJIN_SCREEN);
+      tube = head.tube;
+      break;
+    }
+    case 'msi-p22':
+    case 'msi-p13': {
+      const head = msiScreenHead(look === 'msi-p13', inp.pump, white, reg);
+      group.add(head.group);
+      disc(lw / 2, H - (look === 'msi-p13' ? 0 : 0.35), screenM);
       tube = head.tube;
       break;
     }

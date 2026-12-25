@@ -13,7 +13,7 @@ import type { FanSlot } from '@pcbuilder/shared';
 import { RAD, arcPts, band, block, dome, edgePath, hueStrip, hueWheel, octagon, plate, ribbon, shapeOf, sideLine, smooth, spun, turnPts, turned, whiteDisc, withHole, type P } from './fanKit';
 import { LOOK_INFO, type FanLookId, type MeasuredLookId } from './fanLookList';
 import { crossedScythes, arctic, beQuiet, both, coolerMaster, corsair, corsairDisc, deepcool, dot, iconMark, label, lianLi, lianLiDisc, notchedRing, printTexture, rainbowRing, thermalright, thermalrightBlocks, thinRing, tufMark, word, type Draw } from './fanMarks';
-import { ASUS, ROG } from './gpuBadges';
+import { ASUS, DRAGON, ROG } from './gpuBadges';
 import { merge, roundedSquare } from './fanModel';
 import type { Registry, StyledFan } from './fanStyles';
 
@@ -1029,7 +1029,7 @@ function momentumBody(k: Kit, lit: boolean) {
   k.put('frame', k.turned([[r + 2.25 * s, f - 0.1], [r + 2.25 * s, f + 0.34]]), k.turned([[r - 2.25 * s, f + 0.34], [r - 2.25 * s, f - 0.1]]));
 }
 /** ARCTIC's BioniX P: a solid square, sunk three-cornered pockets beside each screw plate, and a frosted bar on two sides. */
-function bionixBody(k: Kit) {
+function bionixBody(k: Kit, bar = true) {
   const { h, f, b, open } = k;
   const s = k.size / 120;
   const mm = (pts: P[]): P[] => pts.map(([x, y]) => [x * s, y * s]);
@@ -1065,6 +1065,7 @@ function bionixBody(k: Kit) {
   k.piece('dark', k.corner(platePts.map(([x, y]): P => [x - 0.15, y - 0.15])), face - 0.2, face + 0.1, 0);
   k.piece('frame', k.corner(platePts), face, f, 0.1);
   k.blind(7.5, 2.2, 0.3);
+  if (!bar) return;
   const half = 49 * s;
   const ink = k.white ? '#a4a8ae' : '#0b0c0d';
   for (const y of [1, -1] as const) {
@@ -1139,6 +1140,12 @@ const MOMENTUM_FAN = {
   frame: ['#26272a', '#e9ebee'], blade: ['#26272a', '#e6e8eb'], capCol: ['#2b2c2f', '#eceef0'],
   print: (w) => fractalMark(w ? '#b4b8be' : '#0d0e0f'),
   backLabel: (w) => fractalMark(w ? '#b4b8be' : '#0d0e0f'),
+} satisfies Partial<Look>;
+
+/** MSI's dragon on the hub, black on dark grey or white on light grey. */
+const msiHub = {
+  frame: DARK, blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#3f4043', '#aeb0b3'],
+  print: (w: boolean) => iconMark(DRAGON, 19, w ? '#f6f6f7' : '#0b0b0c'),
 } satisfies Partial<Look>;
 
 const LX: Look = {
@@ -1281,6 +1288,20 @@ const LOOKS: Record<MeasuredLookId, Look> = {
       k.piece('pad', pad, k.f - 0.1, k.f + 0.4);
     },
   },
+  cycloblade7: {
+    ...msiHub, blades: { n: 7, r: [20, 28, 36, 44, 50, 56], sweep: [0, 13, 25, 36, 44, 52], gap: [6, 9, 11, 13, 14, 15], point: 0.4 }, hub: 20.3, cap: 16.2, open: 57.2, back: 20, struts: { n: 4, w: 5, a: 78, bend: -10 },
+    body: (k) => {
+      plainBody(k, 4.4);
+      k.put('dark', k.turned([[16.1, k.f - 0.45], [15.1, k.f - 0.45]]));
+      const pad = k.corner([[4, 1.1], [21.6, 1.1], [23.4, 3], [17, 7.9], [11.6, 12.6], [7.9, 17], [3, 23.4], [1.1, 21.6], [1.1, 4]]);
+      k.piece('dark', pad, k.f - 0.1, k.f + 0.05, 0);
+      k.piece('pad', k.corner([[4.2, 1.5], [21.4, 1.5], [22.7, 3], [16.7, 7.6], [11.3, 12.3], [7.6, 16.7], [3, 22.7], [1.5, 21.4], [1.5, 4.2]]), k.f - 0.1, k.f + 0.35);
+    },
+  },
+  cycloblade9: {
+    ...msiHub, blades: { n: 9, r: [21, 30, 39, 48, 55.4], sweep: [0, 14, 27, 38, 47], gap: [3.5, 4, 4.5, 4.5, 4.5], point: 0.2 }, ringed: 1, hub: 22, cap: 19.4, open: 57.2, back: 21, struts: { n: 3, w: 7, a: 83 },
+    body: (k) => bionixBody(k, false),
+  },
   'rs120-black': {
     blades: RS120, hub: 21.5, cap: 20, open: 56.5, back: 21, struts: { n: 9, w: 2.6, a: 0, bend: -24 },
     frame: ['#232529', '#d2d4d8'], blade: BLADE, capCol: ['#2a2c30', '#eceef0'],
@@ -1371,7 +1392,7 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     frame: DARK, blade: ['#e9ebee', '#e9ebee'], milky: 1, capCol: ['#1a1b1e', '#e9ebee'],
     print: (w) => arctic(18, w ? '#a4a8ae' : '#050506'),
     backLabel: () => arctic(17, '#3b3d42'),
-    body: bionixBody,
+    body: (k) => bionixBody(k),
   },
   momentum: { ...MOMENTUM_FAN, body: (k) => momentumBody(k, false) },
   'momentum-rgb': { ...MOMENTUM_FAN, body: (k) => momentumBody(k, true) },

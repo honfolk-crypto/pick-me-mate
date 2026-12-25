@@ -69,6 +69,8 @@ export type MeasuredLookId =
   | 'tl-c12b-s'
   | 'tl-e12b-s'
   | 'msi-argb'
+  | 'cycloblade7'
+  | 'cycloblade9'
   | 'rs120-black'
   | 'galahad-p28'
   // Fans that come on an air cooler (coolerMeasured.ts):
@@ -205,6 +207,8 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'tl-c12b-s': { sizes: [120] },
   'tl-e12b-s': { sizes: [120] },
   'msi-argb': { sizes: [120] },
+  cycloblade7: { sizes: [120] },
+  cycloblade9: { sizes: [120] },
   'rs120-black': { sizes: [120], unlit: 1 },
   'galahad-p28': { sizes: [120], depth: { 120: 28 }, unlit: 1 },
   // The P12 PWM PST is the P14 PWM PST's smaller sister.
@@ -493,6 +497,9 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-lian-li-galahad-ii-trinity-240-sl-inf': 'sl-inf',
   'cool-lian-li-galahad-ii-trinity-360-sl-inf': 'sl-inf',
   'cool-lian-li-galahad-ii-trinity-performance-360': 'galahad-p28',
+  'cool-msi-mpg-coreliquid-p22-240': 'cycloblade7',
+  'cool-msi-mpg-coreliquid-p22-360': 'cycloblade7',
+  'cool-msi-mpg-coreliquid-p13-360': 'cycloblade9',
   'cool-msi-mag-coreliquid-a13-240': 'msi-argb',
   'cool-msi-mag-coreliquid-a13-360': 'msi-argb',
   'cool-nzxt-kraken-360': 'f120p',

@@ -34584,6 +34584,221 @@
  },
  {
   "category": "cool",
+  "slug": "cool-msi-mpg-coreliquid-p22-240",
+  "name": "MPG CoreLiquid P22 240",
+  "brand": "MSI",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MPG CORELIQUID P22 240",
+  "makerUrl": "https://storage-asset.msi.com/datasheet/liquid-cooling/global/MPG-CORELIQUID-P22-240.pdf",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     540,
+     540
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 69.5,
+    "d": 71.6,
+    "h": 77.6
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-msi-mpg-coreliquid-p22-240-white",
+  "name": "MPG CoreLiquid P22 240 White",
+  "brand": "MSI",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MPG CORELIQUID P22 240 WHITE",
+  "makerUrl": "https://storage-asset.msi.com/datasheet/liquid-cooling/global/MPG-CORELIQUID-P22-240.pdf",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     540,
+     540
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 69.5,
+    "d": 71.6,
+    "h": 77.6
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-msi-mpg-coreliquid-p22-360",
+  "name": "MPG CoreLiquid P22 360",
+  "brand": "MSI",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MPG CORELIQUID P22 360",
+  "makerUrl": "https://storage-asset.msi.com/datasheet/liquid-cooling/global/MPG-CORELIQUID-P22-360.pdf",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     540,
+     540
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 69.5,
+    "d": 71.6,
+    "h": 77.6
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-msi-mpg-coreliquid-p22-360-white",
+  "name": "MPG CoreLiquid P22 360 White",
+  "brand": "MSI",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MPG CORELIQUID P22 360 WHITE",
+  "makerUrl": "https://storage-asset.msi.com/datasheet/liquid-cooling/global/MPG-CORELIQUID-P22-360.pdf",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     540,
+     540
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 69.5,
+    "d": 71.6,
+    "h": 77.6
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-msi-mpg-coreliquid-p13-360",
+  "name": "MPG CoreLiquid P13 360",
+  "brand": "MSI",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MPG CORELIQUID P13 360",
+  "makerUrl": "https://storage-asset.msi.com/datasheet/liquid-cooling/global/MPG-CORELIQUID-P13.pdf",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 70,
+    "d": 70,
+    "h": 75,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-msi-mpg-coreliquid-p13-360-white",
+  "name": "MPG CoreLiquid P13 360 White",
+  "brand": "MSI",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "MPG CORELIQUID P13 360 WHITE",
+  "makerUrl": "https://storage-asset.msi.com/datasheet/liquid-cooling/global/MPG-CORELIQUID-P13.pdf",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "fin": "white",
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 70,
+    "d": 70,
+    "h": 75,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-msi-mag-coreliquid-a13-240",
   "name": "MAG CoreLiquid A13 240",
   "brand": "MSI",

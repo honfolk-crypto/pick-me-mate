@@ -830,6 +830,51 @@ function ryujinEye(g: G, w: number, h: number) {
   if (typeof Path2D !== 'undefined') iconMark(ROG, u, c)(g);
 }
 
+/** MSI: the MPG emblem in poured metal, pink at the top to violet at the bottom, on a dark disc. */
+function msiEmblem(g: G, w: number, h: number) {
+  const c = g.createRadialGradient(w / 2, h / 2, w * 0.28, w / 2, h / 2, w * 0.5);
+  c.addColorStop(0, '#1c0f19');
+  c.addColorStop(1, '#070506');
+  g.fillStyle = c;
+  g.fillRect(0, 0, w, h);
+  const u = (w * 0.68) / 1000;
+  g.translate(w * 0.5 - 500 * u, h * 0.5 - 500 * u);
+  g.scale(u, u);
+  const strokes: [number, number][][] = [
+    [[47, 470], [50, 418], [620, 84], [675, 110]], [[0, 540], [415, 298], [415, 525], [355, 562], [355, 400], [0, 602]],
+    [[462, 268], [521, 236], [521, 402], [927, 168], [927, 236], [462, 502]], [[226, 665], [768, 350], [768, 558], [462, 734], [462, 665], [704, 523], [704, 450], [415, 612], [415, 1000], [355, 1000], [355, 655], [226, 732]],
+  ];
+  g.beginPath();
+  for (const p of strokes) {
+    p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.closePath();
+  }
+  // The broken ring round them.
+  for (const [a, b] of [[187, 286], [-23, 90], [134, 165]] as const) {
+    const [p, q] = [(a * Math.PI) / 180, (b * Math.PI) / 180];
+    g.moveTo(465 + 420 * Math.cos(p), 473 + 420 * Math.sin(p));
+    g.arc(465, 473, 420, p, q);
+    g.arc(465, 473, 362, q, p, true);
+    g.closePath();
+  }
+  const m = g.createLinearGradient(420, 0, 300, 1000);
+  for (const [at, col] of [[0, '#d6156f'], [0.3, '#cf3f92'], [0.55, '#b45fb4'], [0.8, '#7a4fb0'], [1, '#4c3b9c']] as const) m.addColorStop(at, col);
+  g.fillStyle = m;
+  g.fill();
+  g.clip();
+  // Bright streaks along the strokes, as on polished metal.
+  const r = rng(22);
+  for (let i = 0; i < 46; i++) {
+    const [x, y, l] = [r() * 1000, r() * 1000, 60 + r() * 190];
+    g.strokeStyle = `rgba(255,${200 + Math.floor(r() * 55)},255,${0.25 + r() * 0.45})`;
+    g.lineWidth = 3 + r() * 9;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.bezierCurveTo(x + l * 0.3, y - l * 0.05, x + l * 0.6, y - l * 0.45, x + l, y - l * 0.52);
+    g.stroke();
+  }
+}
+
 /** Corsair: the CPU temperature inside rings of fine teal, blue and violet lines. */
 function corsairTemp(g: G, w: number, h: number) {
   const m = Math.min(w, h);
@@ -893,6 +938,8 @@ const ART: Record<PumpLookId, (g: G, w: number, h: number) => void> = {
   'strix-lcd': strixTemp,
   'ryujin-iii': ryujinEye,
   'ryujin-iii-x': ryujinEye,
+  'msi-p22': msiEmblem,
+  'msi-p13': msiEmblem,
   mystique: mystiqueTemp,
   'deepcool-lm': lmPower,
 };
@@ -933,6 +980,8 @@ export const STOCK_WORDS: Record<PumpLookId, string> = {
   'strix-lcd': 'the CPU temperature "56.0 °C" over a dark globe',
   'ryujin-iii': 'the ROG eye in chrome over violet, pink and blue clouds',
   'ryujin-iii-x': 'the ROG eye in chrome over violet, pink and blue clouds',
+  'msi-p22': 'the angular MPG emblem in a broken ring, in polished pink to violet metal on black',
+  'msi-p13': 'the angular MPG emblem in a broken ring, in polished pink to violet metal on black',
   mystique: 'the CPU temperature "68 °C" over a round patch of teal squares, with three smaller readings below',
   'deepcool-lm': 'the CPU power "123 W", clock "5.4 GHz" and temperature "55 °C"',
   'hs2-oled': 'flowing purple and cyan artwork with three small temperature tiles along the bottom',
