@@ -29,7 +29,7 @@ export interface CaseStyle {
   feet?: FootSpec;
   /** The maker's accent colour (USB tongues, tabs). */
   accent?: string;
-  /** Colour of the inside, where every version has the same one. */
+  /** Colour of the inside, where every version has the same one; 'shell' where a light or coloured case is painted alike inside. */
   inner?: string;
   /** 1 where the white case's top has a pale dust filter under it, not a black one (GT302). */
   paleFilter?: 1;

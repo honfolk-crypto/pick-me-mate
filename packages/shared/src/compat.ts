@@ -227,6 +227,8 @@ const PSU_ON_SIDE_MM = 90;
  * "dual-chamber" style cases whose space behind the tray is too narrow for a power supply (panoramic-glass cases such
  * as the 3500X or Sky Two put it under a shroud). A measured place in the rear chamber (psu.z) settles it.
  */
+/** The far side (mm from the far side panel) of a radiator on a bracket beside the board, from the zone's `czRad`: 27 mm, a 1 mm gap and half a fan behind its fans' middle. */
+export const trayRadBack = (czRad: number) => czRad - 12.5 - 1 - 27;
 export const hasShroud = (C: CaseSpecs) => !C.psu.at && (C.lay === 'std' || (C.lay === 'dual' && C.psu.z === undefined && trayDepth(C) < PSU_ON_SIDE_MM));
 
 /**
@@ -272,7 +274,7 @@ export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, ra
   // (3500X), a thick one pushes its fans out into the card's way, and the card has to end before them.
   const side = c.specs.zones.find((q) => q.id === radPos && q.tray);
   if (mount !== 'upright' && c.specs.ft !== undefined && side && cooler && isAio(cooler)) {
-    const out = SIDE_PANEL_MM + radiatorStack(cooler);
+    const out = (side.czRad !== undefined ? trayRadBack(side.czRad) : SIDE_PANEL_MM) + radiatorStack(cooler);
     if (out > trayDepth(c.specs) + BOARD_FACE_MM + GPU_OFF_BOARD_MM) limit = Math.min(limit, side.x - 1 - GPU_REAR_X - (c.specs.rx ?? 0));
   }
   return limit;

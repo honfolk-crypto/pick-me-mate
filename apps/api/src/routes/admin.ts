@@ -157,7 +157,7 @@ export const specSchemas = {
     D: num(100, 800), W: num(100, 800), H: num(100, 900),
     ff: z.array(ff).min(1),
     gp: num(50, 600), gpRad: z.record(z.number()).optional(), gm: z.array(gpuMountSchema).max(3).optional(), stand: z.object({ io: z.enum(['top', 'bottom']), up: z.enum(['front', 'back', 'left', 'right']) }).optional(), noFlat: z.literal(1).optional(), inv: z.literal(1).optional(), cc: num(30, 300),
-    psu: z.object({ t: z.array(z.string()).min(1), len: num(50, 400), sfx: z.number().optional(), pos: z.string(), at: z.enum(['front', 'front-up', 'side', 'top', 'edge', 'end']).optional(), y: num(0, 400).optional(), z: num(0, 800).optional(), x: num(0, 700).optional(), turn: z.literal(1).optional(), away: z.literal(1).optional(), x1: num(0, 700).optional(), dn: z.literal(1).optional(), sw: z.literal(1).optional(), ga: num(100, 500).optional() }),
+    psu: z.object({ t: z.array(z.string()).min(1), len: num(50, 400), sfx: z.number().optional(), pos: z.string(), at: z.enum(['front', 'front-up', 'side', 'top', 'edge', 'end', 'floor']).optional(), y: num(0, 400).optional(), z: num(0, 800).optional(), x: num(0, 700).optional(), turn: z.literal(1).optional(), away: z.literal(1).optional(), x1: num(0, 700).optional(), dn: z.literal(1).optional(), sw: z.literal(1).optional(), ga: num(100, 500).optional() }),
     lay: z.enum(['std', 'dual', 'itx']),
     bd: z.object({ x: z.number(), y: z.number() }),
     tz: num(4, 200).optional(), ft: num(0, 60).optional(), dr: z.tuple([num(0, 700), num(0, 700), num(0, 700), num(0, 700), num(0, 400), num(0, 400)]).optional(), sh: num(100, 800).optional(), sx: num(50, 800).optional(), rx: num(0, 200).optional(),

@@ -28,6 +28,8 @@ import { TK3_TRAY } from './caseTk3';
 import { TK4_TRAY } from './caseTk4';
 import { TK5_TRAY } from './caseTk5';
 import { TK0_TRAY } from './caseTk0';
+import { CERES_300_TRAY, CERES_500_TRAY } from './caseCeres';
+import { CORE_P3_TRAY } from './caseCoreP3';
 import { PANO100_TRAY, PANO110_TRAY, PANO130_TRAY, PANOM100_TRAY, PANOM110_TRAY } from './casePano';
 import { P20C_TRAY } from './caseP20c';
 import { AP202_TRAY } from './caseAp202';
@@ -250,6 +252,9 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'tk-4-wood': TK4_TRAY,
   'tk-5': TK5_TRAY,
   'tk-0': TK0_TRAY,
+  'ceres-300': CERES_300_TRAY,
+  'ceres-500': CERES_500_TRAY,
+  'core-p3': CORE_P3_TRAY,
   p20c: P20C_TRAY,
   p20ce: P20C_TRAY,
   ap202: AP202_TRAY,

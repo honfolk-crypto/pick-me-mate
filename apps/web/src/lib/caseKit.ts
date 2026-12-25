@@ -77,10 +77,12 @@ function patternCanvas(k: Pattern['k'], ratio: number, open: number, slots: { n:
   };
   if (k === 'round') {
     // Two holes a repeat, so each covers half the open area.
-    const r = Math.sqrt((open * w * h) / 2 / Math.PI);
+    // The picture's sides are powers of two, so a round hole is an ellipse in it.
+    const a = (open * w * h) / 2 / Math.PI;
+    const squash = h / w / ratio;
     for (const [x, y] of spots) {
       g.beginPath();
-      g.arc(x, y, r, 0, Math.PI * 2);
+      g.ellipse(x, y, Math.sqrt(a / squash), Math.sqrt(a * squash), 0, 0, Math.PI * 2);
       g.fill();
     }
   } else if (k === 'hex') {

@@ -24,6 +24,8 @@ export interface CaseLayout {
   psu: Rect | null;
   /** Where the screws that hold the power supply go through the back [z, y], and whether they are in. */
   psuScrews: { at: [number, number][]; fitted: boolean };
+  /** Where a power supply standing in the open starts, from the back (Core P3). */
+  psuFrom?: number;
   /** Slots (0 = nearest the CPU) taken by the graphics card, whose covers are out. */
   taken: [number, number] | null;
   /** Whether the card stands on edge facing the glass. */
@@ -70,6 +72,8 @@ export function withTabs([a, b, c, d]: Rect, screws: [number, number][]): [numbe
 export interface BackSpec {
   /** 1 where the card's slots are on a bracket of their own: nothing round the board's ports, and the fans that way are screwed on elsewhere (Tower 300). */
   bare?: 1;
+  /** With `bare`: 1 where nothing at all stands behind the board's ports, not even its own shield (Core P3). */
+  open?: 1;
   slots: number;
   /** The fan vent's pattern, and its outline when it isn't the fan's circle. */
   vent: Pattern;
@@ -184,7 +188,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   }
   // A folded lip round the I/O and slot openings.
   if (s.slots) frame(k, f, block, 2, -1.5, 0.6, m[s.mat ?? 'shell']);
-  if (L.board) ioShield(k, f, io, L.boardZ, L.board);
+  if (L.board && !s.open) ioShield(k, f, io, L.boardZ, L.board);
 
   const cover = s.coverMat?.startsWith('#') ? k.paint(s.coverMat) : m[(s.coverMat as 'shell' | undefined) ?? 'shell'];
   for (let i = 0; i < s.slots; i++) {
@@ -201,7 +205,7 @@ export function back(k: CaseKit, L: CaseLayout, s: BackSpec) {
   }
   if (s.rotates) for (const [u, v] of [[block[0] - 4, block[1] - 6], [block[2] + 5, block[1] - 6], [block[0] - 4, block[3] + 6], [block[2] + 5, block[3] + 6]] as const) k.disc('back', u, v, 3, 0, 1.8, m.metal);
   // Screws down the slot block's outer edge.
-  for (let i = 0; i < s.slots; i++) if (z1 + 6 < W - 5 && !s.sunk) k.disc('back', z1 + 6, slotV(i), 2.8, 0, 2.4, m.metal);
+  for (let i = 0; i < s.slots; i++) if (z1 + 6 < W - 5 && !s.sunk && !s.open) k.disc('back', z1 + 6, slotV(i), 2.8, 0, 2.4, m.metal);
   for (const v of s.screws ?? []) for (const u of [5.5, W - 5.5]) thumb(k, 'back', u, v, s.screwLen);
 }
 const vertBlock = (k: CaseKit, L: CaseLayout, s: BackSpec, z1: number): Rect => {

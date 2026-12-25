@@ -264,11 +264,12 @@ export function renderScene(s: SceneInput): string {
     const y = C.psu.y ?? B - 134;
     h += `<rect x="${2 + rx}" y="${y}" width="${bl}" height="125" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) h += `<rect x="${2 + rx}" y="${y}" width="${W.specs.len}" height="${pH === 86 ? 150 : 125}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${10 + rx}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
-  } else if (C.psu.at === 'top') {
-    // Flat under the roof, above the motherboard (HYTE X50).
-    const y = C.psu.y ?? 9;
+  } else if (C.psu.at === 'top' || C.psu.at === 'floor') {
+    // Flat under the roof, above the motherboard (HYTE X50), or in the open under it, its cable end in one place (Core P3).
+    const y = C.psu.y ?? (C.psu.at === 'top' ? 9 : B - 95);
+    const px = W && C.psu.x1 !== undefined ? C.psu.x1 - W.specs.len : 9 + rx;
     h += `<rect x="${bx}" y="${y}" width="${bl}" height="86" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
-    if (W) h += `<rect x="${9 + rx}" y="${y}" width="${W.specs.len}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${17 + rx}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
+    if (W) h += `<rect x="${px}" y="${y}" width="${W.specs.len}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${px + 8}" y="${y + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
   } else {
     h += `<rect x="${bx}" y="${dualPsu ? (C.psu.y ?? B - 95) : B - 95}" width="${bl}" height="${dualPsu && C.psu.y !== undefined ? 150 : 86}" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
     if (W) {

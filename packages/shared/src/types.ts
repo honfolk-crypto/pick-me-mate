@@ -96,7 +96,10 @@ export interface Zone {
   cz?: number;
   /** The same for 140 mm fans, where their screws share one side's slots with 120 mm fans, so their row sits 10 mm over. */
   cz140?: number;
-  /** `cz` with a radiator there, where a thick one has to stand further from the board (A3-mATX). */
+  /**
+   * `cz` with a radiator there, where a thick one has to stand further from the board (A3-mATX). With `tray`: where the fans
+   * of a 27 mm thick one stand, its far side on the bracket (Core P3).
+   */
   czRad?: number;
   /**
    * Fans of a size that sit in a place of their own (Torrent: its 180 mm ones, 38 mm thick, stand ahead of the bracket for
@@ -293,9 +296,10 @@ export interface CaseSpecs {
      * panel and behind an upright wall instead of under a shroud (H7 Flow), or with `x1` at the other end, its socket there (2000D); 'top' lies flat at the top rear, above the
      * motherboard, its fan facing down (HYTE X50); 'edge' stands on its edge at the bottom rear, in front of the tray,
      * its fan facing the glass side (H2 Flow); 'end', where the board stands on its end, lies on the real case's floor, its
-     * length running from the back (`z`) towards the board's face, its fan down (`x1`) and its side at `y` (Tower 300).
+     * length running from the back (`z`) towards the board's face, its fan down (`x1`) and its side at `y` (Tower 300); 'floor'
+     * stands in the open under the motherboard, its fan down, its top at `y` and its cable end always at `x1` (Core P3).
      */
-    at?: 'front' | 'front-up' | 'side' | 'top' | 'edge' | 'end';
+    at?: 'front' | 'front-up' | 'side' | 'top' | 'edge' | 'end' | 'floor';
     /**
      * How far below the case top the power supply starts (mm): for 'top', 'edge', for 'front-up' (60 when left out), or in a rear chamber
      * that holds it high up (H6 Flow; at the floor when left out).

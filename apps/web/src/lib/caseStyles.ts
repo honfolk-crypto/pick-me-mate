@@ -51,6 +51,8 @@ import { TK_3 } from './caseTk3';
 import { TK_4, TK_4_WOOD } from './caseTk4';
 import { TK_5 } from './caseTk5';
 import { TK_0 } from './caseTk0';
+import { CERES_300, CERES_500 } from './caseCeres';
+import { CORE_P3 } from './caseCoreP3';
 import { PANO_100R, PANO_110R, PANO_130R, PANO_M100R, PANO_M110R } from './casePano';
 import { P20C, P20CE } from './caseP20c';
 import { PRIME_AP202 } from './caseAp202';
@@ -2729,6 +2731,9 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   'tk-4-wood': TK_4_WOOD,
   'tk-5': TK_5,
   'tk-0': TK_0,
+  'ceres-300': CERES_300,
+  'ceres-500': CERES_500,
+  'core-p3': CORE_P3,
   p20c: P20C,
   p20ce: P20CE,
   ap202: PRIME_AP202,
@@ -3180,7 +3185,9 @@ export function styledCase(look: CaseLookId, size: ConstructorParameters<typeof 
   if (s.accent) (mats.accent as THREE.MeshStandardMaterial).color.set(s.accent);
   const shellHsl = (mats.shell as THREE.MeshStandardMaterial).color.getHSL({ h: 0, s: 0, l: 0 });
   if (s.twoTone && shellHsl.s > 0.4) (mats.trim as THREE.MeshStandardMaterial).color.set('#1a1b1f');
-  if (s.inner) (mats.inner as THREE.MeshStandardMaterial).color.set(s.inner);
+  const inside = mats.inner as THREE.MeshStandardMaterial;
+  if (s.inner && s.inner !== 'shell') inside.color.set(s.inner);
+  if (s.inner === 'shell' && o.white) inside.color.copy((mats.shell as THREE.MeshStandardMaterial).color).multiplyScalar(0.94);
   const lid = new THREE.Group();
   s.top(k, L, o);
   k.flush(lid);

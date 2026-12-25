@@ -84782,308 +84782,6 @@
  },
  {
   "category": "case",
-  "slug": "case-jonsbo-tk-5",
-  "name": "TK-5 Black",
-  "brand": "Jonsbo",
-  "type": "Mid tower",
-  "samplePriceCents": null,
-  "mpn": "TK-5 Black",
-  "makerUrl": "https://www.jonsbo.com/en/products/TK-5Black.html",
-  "specs": {
-   "D": 474,
-   "W": 245,
-   "H": 539,
-   "ff": [
-    "ATX",
-    "mATX",
-    "ITX"
-   ],
-   "gp": 460,
-   "cc": 180,
-   "psu": {
-    "t": [
-     "ATX"
-    ],
-    "len": 220,
-    "pos": "bottom rear, under the PSU shroud",
-    "z": 126
-   },
-   "lay": "std",
-   "bd": {
-    "x": 2.7,
-    "y": 78.5
-   },
-   "gm": null,
-   "zones": [
-    {
-     "id": "side",
-     "label": "Side (beside the motherboard)",
-     "ax": "fv",
-     "x": 268.8,
-     "y": 34.6,
-     "from": "t",
-     "inw": [
-      0,
-      0
-     ],
-     "dir": "in",
-     "rad": [],
-     "opts": {
-      "120": 3
-     },
-     "tray": 1,
-     "cz": 47.5
-    },
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 28,
-     "y": 20.5,
-     "w": 421,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      240,
-      280,
-      360
-     ],
-     "opts": {
-      "120": 3,
-      "140": 3
-     },
-     "cz": 150
-    },
-    {
-     "id": "rear",
-     "label": "Rear",
-     "ax": "v",
-     "x": 3,
-     "y": 89.5,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      1,
-      0
-     ],
-     "dir": "out",
-     "rad": [],
-     "opts": {
-      "120": 1
-     },
-     "cz": 167
-    },
-    {
-     "id": "bottom",
-     "label": "Bottom (PSU shroud)",
-     "ax": "h",
-     "x": 28,
-     "y": 395,
-     "w": 421,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      -1
-     ],
-     "dir": "in",
-     "rad": [],
-     "opts": {
-      "120": 3,
-      "140": 3
-     },
-     "cz": 151
-    }
-   ],
-   "stock": [],
-   "sv": 1,
-   "inc": "No fans included",
-   "notes": [
-    "Power supplies over 150 mm long take the place of one of the two drive cages."
-   ],
-   "src": [
-    "Jonsbo specs and manual",
-    "https://www.jonsbo.com/en/products/TK-5Black.html"
-   ],
-   "look": {
-    "col": [
-     [
-      "Black",
-      "#3a3b3f"
-     ]
-    ],
-    "fr": "glass",
-    "sd": [
-     "glass"
-    ],
-    "tp": "mesh",
-    "cn": "pano",
-    "ref": "maker's straight-on pictures and manual"
-   },
-   "tz": 43.5,
-   "ft": 21,
-   "sh": 420.5,
-   "sx": 462
-  }
- },
- {
-  "category": "case",
-  "slug": "case-jonsbo-tk-5-white",
-  "name": "TK-5 White",
-  "brand": "Jonsbo",
-  "type": "Mid tower",
-  "samplePriceCents": null,
-  "mpn": "TK-5 White",
-  "makerUrl": "https://www.jonsbo.com/en/products/TK-5White.html",
-  "specs": {
-   "D": 474,
-   "W": 245,
-   "H": 539,
-   "ff": [
-    "ATX",
-    "mATX",
-    "ITX"
-   ],
-   "gp": 460,
-   "cc": 180,
-   "psu": {
-    "t": [
-     "ATX"
-    ],
-    "len": 220,
-    "pos": "bottom rear, under the PSU shroud",
-    "z": 126
-   },
-   "lay": "std",
-   "bd": {
-    "x": 2.7,
-    "y": 78.5
-   },
-   "gm": null,
-   "zones": [
-    {
-     "id": "side",
-     "label": "Side (beside the motherboard)",
-     "ax": "fv",
-     "x": 268.8,
-     "y": 34.6,
-     "from": "t",
-     "inw": [
-      0,
-      0
-     ],
-     "dir": "in",
-     "rad": [],
-     "opts": {
-      "120": 3
-     },
-     "tray": 1,
-     "cz": 47.5
-    },
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 28,
-     "y": 20.5,
-     "w": 421,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      240,
-      280,
-      360
-     ],
-     "opts": {
-      "120": 3,
-      "140": 3
-     },
-     "cz": 150
-    },
-    {
-     "id": "rear",
-     "label": "Rear",
-     "ax": "v",
-     "x": 3,
-     "y": 89.5,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      1,
-      0
-     ],
-     "dir": "out",
-     "rad": [],
-     "opts": {
-      "120": 1
-     },
-     "cz": 167
-    },
-    {
-     "id": "bottom",
-     "label": "Bottom (PSU shroud)",
-     "ax": "h",
-     "x": 28,
-     "y": 395,
-     "w": 421,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      -1
-     ],
-     "dir": "in",
-     "rad": [],
-     "opts": {
-      "120": 3,
-      "140": 3
-     },
-     "cz": 151
-    }
-   ],
-   "stock": [],
-   "sv": 1,
-   "inc": "No fans included",
-   "notes": [
-    "Power supplies over 150 mm long take the place of one of the two drive cages."
-   ],
-   "src": [
-    "Jonsbo specs and manual",
-    "https://www.jonsbo.com/en/products/TK-5White.html"
-   ],
-   "look": {
-    "col": [
-     [
-      "White",
-      "#e9e9ec"
-     ]
-    ],
-    "fr": "glass",
-    "sd": [
-     "glass"
-    ],
-    "tp": "mesh",
-    "cn": "pano",
-    "ref": "maker's straight-on pictures and manual"
-   },
-   "tz": 43.5,
-   "ft": 21,
-   "sh": 420.5,
-   "sx": 462
-  }
- },
- {
-  "category": "case",
   "slug": "case-jonsbo-tk-0",
   "name": "TK-0 Black",
   "brand": "Jonsbo",
@@ -85334,6 +85032,1350 @@
    "rx": 4,
    "tz": 74,
    "ft": 11.5
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-5",
+  "name": "TK-5 Black",
+  "brand": "Jonsbo",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "TK-5 Black",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK-5Black.html",
+  "specs": {
+   "D": 474,
+   "W": 245,
+   "H": 539,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud",
+    "z": 126
+   },
+   "lay": "std",
+   "bd": {
+    "x": 4.8,
+    "y": 78.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 268.8,
+     "y": 34.6,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "cz": 47.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 28,
+     "y": 20.5,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.6,
+     "y": 89.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 167
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 28,
+     "y": 395,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 151
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Power supplies over 150 mm long take the place of one of the two drive cages."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK-5Black.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#3a3b3f"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures and manual"
+   },
+   "tz": 43.5,
+   "ft": 21,
+   "sh": 420.5,
+   "sx": 462
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-jonsbo-tk-5-white",
+  "name": "TK-5 White",
+  "brand": "Jonsbo",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "TK-5 White",
+  "makerUrl": "https://www.jonsbo.com/en/products/TK-5White.html",
+  "specs": {
+   "D": 474,
+   "W": 245,
+   "H": 539,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud",
+    "z": 126
+   },
+   "lay": "std",
+   "bd": {
+    "x": 4.8,
+    "y": 78.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 268.8,
+     "y": 34.6,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1,
+     "cz": 47.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 28,
+     "y": 20.5,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 150
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.6,
+     "y": 89.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "cz": 167
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 28,
+     "y": 395,
+     "w": 421,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 151
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "No fans included",
+   "notes": [
+    "Power supplies over 150 mm long take the place of one of the two drive cages."
+   ],
+   "src": [
+    "Jonsbo specs and manual",
+    "https://www.jonsbo.com/en/products/TK-5White.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9e9ec"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker's straight-on pictures and manual"
+   },
+   "tz": 43.5,
+   "ft": 21,
+   "sh": 420.5,
+   "sx": 462
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-300",
+  "name": "Ceres 300 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y2-00M1WN-00",
+  "makerUrl": "https://www.thermaltake.com/ceres-300-tg-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 447,
+   "W": 245,
+   "H": 475,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 370,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.4,
+    "y": 38.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.4,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 34,
+   "ft": 22,
+   "sh": 351,
+   "sx": 356,
+   "inc": "3 fans: 2 × 140 mm ARGB at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "A graphics card can be up to 340 mm long with a radiator at the front.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 300 manual",
+    "https://file.thermaltake.com/file/qig/Ceres_300_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#33353a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-300-snow",
+  "name": "Ceres 300 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y2-00M6WN-00",
+  "makerUrl": "https://www.thermaltake.com/ceres-300-tg-argb-snow-mid-tower-chassis.html",
+  "specs": {
+   "D": 447,
+   "W": 245,
+   "H": 475,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 370,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.4,
+    "y": 38.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.4,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 34,
+   "ft": 22,
+   "sh": 351,
+   "sx": 356,
+   "inc": "3 fans: 2 × 140 mm ARGB at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "A graphics card can be up to 340 mm long with a radiator at the front.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 300 manual",
+    "https://file.thermaltake.com/file/qig/Ceres_300_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-300-matcha-green",
+  "name": "Ceres 300 TG ARGB Matcha Green",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y2-00MEWN-00",
+  "makerUrl": "https://www.thermaltake.com/ceres-300-tg-argb-matcha-green-mid-tower-chassis.html",
+  "specs": {
+   "D": 447,
+   "W": 245,
+   "H": 475,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 370,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5.4,
+    "y": 38.8
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 122.5
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 6,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 160
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 1.4,
+     "y": 27,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 0,
+   "tz": 34,
+   "ft": 22,
+   "sh": 351,
+   "sx": 356,
+   "inc": "3 fans: 2 × 140 mm ARGB at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "A graphics card can be up to 340 mm long with a radiator at the front.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 300 manual",
+    "https://file.thermaltake.com/file/qig/Ceres_300_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Matcha Green",
+      "#c3cbb2"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-500",
+  "name": "Ceres 500 TG ARGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X5-00M1WN-00",
+  "makerUrl": "https://www.thermaltake.com/ceres-500-tg-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 496.6,
+   "W": 245,
+   "H": 525,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 425,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 11.2,
+    "y": 80.7
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 436,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 122.5,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 12,
+     "y": 43,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 156
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 7.4,
+     "y": 75,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 6,
+   "tz": 34,
+   "ft": 20.5,
+   "sh": 400,
+   "sx": 421,
+   "inc": "4 × 140 mm ARGB: 3 at the front and 1 at the rear",
+   "notes": [
+    "A graphics card can be up to 395 mm long with a radiator at the front.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 500 manual",
+    "https://file.thermaltake.com/file/qig/Ceres_500_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#33353a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ceres-500-snow",
+  "name": "Ceres 500 TG ARGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1X5-00M6WN-00",
+  "makerUrl": "https://www.thermaltake.com/ceres-500-tg-argb-snow-mid-tower-chassis.html",
+  "specs": {
+   "D": 496.6,
+   "W": 245,
+   "H": 525,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 425,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the power supply cover",
+    "z": 124
+   },
+   "lay": "std",
+   "bd": {
+    "x": 11.2,
+    "y": 80.7
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 436,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 122.5,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 12,
+     "y": 43,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 156
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 7.4,
+     "y": 75,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 165
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "rx": 6,
+   "tz": 34,
+   "ft": 20.5,
+   "sh": 400,
+   "sx": 421,
+   "inc": "4 × 140 mm ARGB: 3 at the front and 1 at the rear",
+   "notes": [
+    "A graphics card can be up to 395 mm long with a radiator at the front.",
+    "The slot block turns, so a card can stand upright (riser cable sold separately)."
+   ],
+   "src": [
+    "Thermaltake Ceres 500 manual",
+    "https://file.thermaltake.com/file/qig/Ceres_500_TG_ARGB_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-core-p3-tg-pro",
+  "name": "Core P3 TG Pro Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1G4-00M1WN-09",
+  "makerUrl": "https://thermaltake.com/core-p3-tg-pro.html",
+  "specs": {
+   "D": 500,
+   "W": 258.2,
+   "H": 535,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 450,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "in the open, under the motherboard",
+    "at": "floor",
+    "x1": 235,
+    "y": 414,
+    "z": 126
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19.2,
+    "y": 58.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 475,
+     "y": 40,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 159.5,
+     "outer": 1
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 319.4,
+     "y": 38,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1,
+     "cz": 33.5,
+     "czRad": 60.7
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "rx": 17.6,
+   "tz": 50,
+   "ft": 35,
+   "inc": "No fans included",
+   "notes": [
+    "An open frame: glass on one side only, open at the top, the back and round the parts.",
+    "The front fan bracket can also be fitted across the top.",
+    "The slot bracket turns, so a card can stand upright (riser cable sold separately).",
+    "It can also lie flat or hang on a wall."
+   ],
+   "src": [
+    "Thermaltake Core P3 TG Pro manual",
+    "https://file.thermaltake.com/file/qig/CoreP3TGPro_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2f3135"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-core-p3-tg-pro-snow",
+  "name": "Core P3 TG Pro Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1G4-00M6WN-09",
+  "makerUrl": "https://thermaltake.com/core-p3-tg-pro.html",
+  "specs": {
+   "D": 500,
+   "W": 258.2,
+   "H": 535,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 450,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "in the open, under the motherboard",
+    "at": "floor",
+    "x1": 235,
+    "y": 414,
+    "z": 126
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19.2,
+    "y": 58.5
+   },
+   "gm": null,
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 475,
+     "y": 40,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 159.5,
+     "outer": 1
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 319.4,
+     "y": 38,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1,
+     "cz": 33.5,
+     "czRad": 60.7
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "rx": 17.6,
+   "tz": 50,
+   "ft": 35,
+   "inc": "No fans included",
+   "notes": [
+    "An open frame: glass on one side only, open at the top, the back and round the parts.",
+    "The front fan bracket can also be fitted across the top.",
+    "The slot bracket turns, so a card can stand upright (riser cable sold separately).",
+    "It can also lie flat or hang on a wall."
+   ],
+   "src": [
+    "Thermaltake Core P3 TG Pro manual",
+    "https://file.thermaltake.com/file/qig/CoreP3TGPro_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
   }
  }
 ]

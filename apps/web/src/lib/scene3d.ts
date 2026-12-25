@@ -31,6 +31,7 @@ import {
   caseFloor,
   caseSize,
   shroudTop,
+  trayRadBack,
   trayDepth,
   PSU_UP_Y,
   radiatorRect,
@@ -313,7 +314,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   };
 
   /** How far down its underside is: on the floor, or hanging under the roof (HYTE X50). */
-  const psuFoot = (ph: number) => (C.psu.at === 'top' ? (C.psu.y ?? 9) + ph : B - 9);
+  const psuFoot = (ph: number) => (C.psu.at === 'top' ? (C.psu.y ?? 9) + ph : C.psu.at === 'floor' && C.psu.y !== undefined ? C.psu.y + 86 : B - 9);
 
   /** A box given by its case-frame extents (mm). */
   const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, m: THREE.Material, parent: THREE.Object3D = group) => {
@@ -785,6 +786,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       taken: s.gpu && ((s.mobo && cardAt !== 'upright') || farCard) ? [farCard ? 0 : first, (farCard ? 0 : first) + Math.max(1, Math.ceil((placeGpu(cp!, s.gpu, s.cool, s.radPos, s.gpuMount, 0).th - 4) / SLOT_PITCH_MM)) - 1] : null,
       vertical: cardAt === 'vertical',
       board: s.mobo ? { top: bd.y, ports: moboLayoutFor(s.mobo)?.ports ?? [], shield: moboLayoutFor(s.mobo)?.shield ?? '#1b1c20' } : null,
+      psuFrom: C.psu.at === 'floor' && C.psu.x1 !== undefined ? C.psu.x1 - (s.psu?.specs.len ?? C.psu.len) : undefined,
       trayEnd: Math.min(D - R, ...zones.filter((z) => z.tray && !z.on).map((z) => z.x - 4)),
       shroud: shrouded ? { x1: shroudEnd(C), y: shroudTop(C) } : null,
     };
@@ -1229,6 +1231,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // glass with any radiator behind them.
     // A fan thicker than the room behind the tray plane comes forward so it stays inside the case.
     if (z.on) return trayZ - onTray(z.on) + 0.5 + d / 2;
+    if (z.tray && withRad && z.czRad !== undefined) return trayRadBack(z.czRad) + r + d / 2;
     if (z.tray && z.cz != null) return z.cz + 12.5 - d / 2;
     if (z.tray) return Math.max(trayZ - 2 - d / 2, t + 1 + (C.ft != null ? r : 0) + d / 2);
     // Brackets just inside a side panel.
@@ -1315,7 +1318,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     else if (z.tray) {
       // Behind the fans. In a measured case too shallow behind the tray for both, they stand out into the main chamber.
       const front = z.cz != null ? z.cz + 12.5 : trayZ - 2;
-      z0 = Math.max(t + 1, front - rfd - 1 - radT);
+      z0 = z.czRad !== undefined ? trayRadBack(z.czRad) : Math.max(t + 1, front - rfd - 1 - radT);
       z1 = C.ft != null ? z0 + radT : trayZ - 2 - rfd - 1;
     } else if (face) [z0, z1] = [panelWall(z, W, t) - radT, panelWall(z, W, t)];
     else {
