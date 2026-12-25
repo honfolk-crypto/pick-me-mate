@@ -138,6 +138,18 @@ def sharper(path, slug, d, board, w, h, src):
     return fill_background(Image.fromarray(cv2.cvtColor(out, cv2.COLOR_BGR2RGB)), d, board, w, h, px)
 
 
+def square(rgba):
+    """Gives a plate back the bright rim that was taken for the white round it, and trims what sticks out."""
+    a = rgba[:, :, 3] > 127
+    ys, xs = np.where(a.mean(axis=1) > 0.4)[0], np.where(a.mean(axis=0) > 0.4)[0]
+    inside = np.zeros_like(a)
+    inside[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1] = True
+    out = rgba.copy()
+    out[inside & ~a, :3] = (205, 207, 210)
+    out[:, :, 3] = np.where(inside, 255, 0)
+    return out
+
+
 def rear_view(path, board):
     """The rear picture cut to REAR, lined up with the measured ports, and whether it shows a plate or bare ports."""
     a = load(path)
@@ -196,7 +208,7 @@ def rear_view(path, board):
     else:
         clear[row(0.7):] = True
     rgba = np.dstack([cv2.cvtColor(out, cv2.COLOR_BGR2RGB), np.where(clear, 0, 255).astype(np.uint8)])
-    return Image.fromarray(rgba), 'plate' if plate else 'bare'
+    return Image.fromarray(square(rgba) if plate else rgba), 'plate' if plate else 'bare'
 
 
 def one(job):
