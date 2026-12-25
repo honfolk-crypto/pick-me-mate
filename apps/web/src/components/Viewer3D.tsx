@@ -4,6 +4,7 @@ import { AI_PHOTOS } from '../lib/features';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { api, ApiError, type AiStatus } from '../api';
+import { batchModel } from '../lib/batch3d';
 import type { SceneInput } from '../lib/renderSvg';
 import { buildPcModel, caseLook, describeBuild, type PcModel, type Scene3dOptions } from '../lib/scene3d';
 import { cadFanForSize } from '../lib/cadList';
@@ -11,7 +12,7 @@ import { loadBoardPhoto, needsBoardPhoto } from '../lib/boardPhotos';
 import { loadCadModel, needsCadLoad } from '../lib/cadModels';
 import { coolerCadFan } from '../lib/coolerLookList';
 import type { FanGlow } from '../lib/fanGlow';
-import { createStage, driftLights, hasMovingLights, type Stage3d } from '../lib/stage3d';
+import { createPace, createStage, driftLights, hasMovingLights, type Stage3d } from '../lib/stage3d';
 import { studioReference, type PhotoLook } from '../lib/studioShot';
 
 type View = 'three-quarter' | 'glass' | 'front' | 'back' | 'top' | 'other-side';
@@ -67,6 +68,7 @@ export default function Viewer3D({ scene, below }: Props) {
   const [airflow, setAirflow] = useState(false);
   const [turn, setTurn] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
   const [ai, setAi] = useState<{ busy: boolean; started?: number; error?: string; note?: string }>({ busy: false });
   const [photos, setPhotos] = useState<{ image: string; quality: AiQuality; at: number }[]>([]);
   const [shown, setShown] = useState(0);
@@ -107,7 +109,6 @@ export default function Viewer3D({ scene, below }: Props) {
     const camera = new THREE.PerspectiveCamera(32, 1, 10, 10000);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
     controls.minDistance = 250;
     controls.maxDistance = 3500;
     controls.addEventListener('start', () => {
@@ -117,6 +118,10 @@ export default function Viewer3D({ scene, below }: Props) {
       if (ctx.current) ctx.current.dirty = true;
     });
     ctx.current = { renderer, camera, controls, root, glow: stage.glow, ground: stage.ground, model: null, goal: null, aim: null, spin: false, dist: 1500, dirty: true };
+
+    const pace = createPace(renderer);
+    // Touch screens are phones and tablets: turning fans look the same at 30 pictures a second and use far less battery.
+    const handheld = window.matchMedia('(pointer: coarse)');
 
     const resize = () => {
       const w = el.clientWidth;
@@ -137,25 +142,36 @@ export default function Viewer3D({ scene, below }: Props) {
     // then costs nothing, which keeps laptops and phones cool while people work on the parts list.
     let raf = 0;
     let last = performance.now();
+    let called = last;
     let onScreen = true;
     let drawn = 0;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const tick = (now: number) => {
       raf = onScreen ? requestAnimationFrame(tick) : 0;
+      const c = ctx.current!;
+      // An empty stage isn't worth the time it takes from the first build.
+      if (!c.model) return;
+      // update() is true while the camera still moves (damping after a drag, or the turntable).
+      // Glides take the same time on slow and fast screens: `beat` is the time since the last call in 60ths of a second.
+      const beat = Math.min(8, Math.max(0, now - called) * 0.06);
+      called = now;
+      const share = (perBeat: number) => 1 - (1 - perBeat) ** beat;
+      controls.dampingFactor = share(0.08);
+      let turning = controls.update(beat / 60);
+      if (!turning && !c.goal && !c.aim && !c.dirty && !pace.eased && handheld.matches && now - drawn < 30) return;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      const c = ctx.current!;
       let moving = c.dirty;
       c.dirty = false;
       if (c.goal) {
-        moving = true;
+        turning = true;
         // Glide towards the chosen view.
-        camera.position.lerp(c.goal, 0.12);
+        camera.position.lerp(c.goal, share(0.12));
         if (camera.position.distanceTo(c.goal) < 2) c.goal = null;
       }
       if (c.aim) {
-        moving = true;
-        controls.target.lerp(c.aim, 0.12);
+        turning = true;
+        controls.target.lerp(c.aim, share(0.12));
         if (controls.target.distanceTo(c.aim) < 1) c.aim = null;
       }
       if (c.model) {
@@ -175,9 +191,9 @@ export default function Viewer3D({ scene, below }: Props) {
           moving = true;
         }
       }
-      // update() is true while the camera still moves (damping after a drag, or the turntable).
-      if (controls.update()) moving = true;
-      if (moving) {
+      // A device that can't keep up while the view turns gets a slightly softer picture until it stops.
+      if (pace.step(now, turning)) moving = true;
+      if (moving || turning) {
         renderer.render(root, camera);
         drawn = now;
       }
@@ -208,69 +224,86 @@ export default function Viewer3D({ scene, below }: Props) {
     };
   }, []);
 
-  // Fetch the maker's 3D models the build uses in the background, then rebuild with them.
-  const [cadReady, setCadReady] = useState(0);
-  // Each position shows its own choice, else the Case Fans pick or its 120/140 mm partner, so load whichever applies.
-  const cadKey = [
+  // The maker's 3D models and the motherboard's photo are fetched in the background, then the build is drawn again with
+  // them, once for the lot. Each position shows its own choice, else the Case Fans pick or its 120/140 mm partner.
+  const [extras, setExtras] = useState(0);
+  const mobo = scene.mobo;
+  const waiting = [
     ...Object.values(scene.fans ?? {}).map((z) => (z.model === 'none' ? null : (z.model ?? cadFanForSize(scene.fan?.slug, z.size)))),
     coolerCadFan(scene.cool?.slug),
   ]
     .filter((x): x is string => !!x && needsCadLoad(x))
     .sort()
     .join(',');
+  const needsPhoto = needsBoardPhoto(mobo);
+  // The first drawing gives them a moment to arrive, so on a quick connection the build isn't drawn twice.
+  const [patient, setPatient] = useState(true);
   useEffect(() => {
-    if (!cadKey) return;
-    let live = true;
-    for (const slug of new Set(cadKey.split(','))) {
-      loadCadModel(slug).then((g) => {
-        if (g && live) setCadReady((n) => n + 1);
-      });
-    }
-    return () => {
-      live = false;
-    };
-  }, [cadKey]);
-  // The same for the photo the motherboard wears.
-  const mobo = scene.mobo;
+    const t = setTimeout(() => setPatient(false), 900);
+    return () => clearTimeout(t);
+  }, []);
   useEffect(() => {
-    if (!needsBoardPhoto(mobo)) return;
+    if (!waiting && !needsPhoto) return;
     let live = true;
-    loadBoardPhoto(mobo).then((p) => {
-      if (p && live) setCadReady((n) => n + 1);
+    const all: Promise<unknown>[] = [...new Set(waiting.split(',').filter(Boolean))].map((slug) => loadCadModel(slug));
+    if (needsPhoto) all.push(loadBoardPhoto(mobo));
+    Promise.all(all).then((got) => {
+      if (!live) return;
+      setPatient(false);
+      if (got.some(Boolean)) setExtras((n) => n + 1);
     });
     return () => {
       live = false;
     };
-  }, [mobo]);
+  }, [waiting, needsPhoto, mobo]);
+  const hold = patient && (!!waiting || needsPhoto);
 
-  // Rebuild the model when the build changes.
+  // Rebuild the model when something that is drawn changes. Which fan is selected and whether fans turn are not, so
+  // picking a fan to edit costs nothing.
+  const { selected: _selected, spin: _spin, ...drawn } = scene;
+  const drawnKey = useRef<{ parts: unknown[]; n: number }>({ parts: [], n: 0 });
+  const parts = Object.values(drawn);
+  if (parts.length !== drawnKey.current.parts.length || parts.some((x, i) => x !== drawnKey.current.parts[i])) drawnKey.current = { parts, n: drawnKey.current.n + 1 };
   useEffect(() => {
     const c = ctx.current;
-    if (!c) return;
-    const first = !c.model;
-    if (c.model) {
-      c.root.remove(c.model.group);
-      c.model.dispose();
-    }
-    const m = buildPcModel(scene, { ...finish, airflow });
-    c.model = m;
+    if (!c || hold) return;
+    const m = batchModel(buildPcModel(scene, { ...finish, airflow }));
     m.group.userData.redraw = () => {
       if (ctx.current) ctx.current.dirty = true;
     };
-    if (m.over) m.group.rotation.x = Math.PI;
-    c.root.add(m.group);
-    const [D, H, W] = m.size;
-    c.ground(m.size);
-    c.root.getObjectByName('inside')!.position.set(0, H * 0.15, W * 0.1);
-    c.glow?.set(m.fanLights ?? [], m.pale);
-    c.dist = Math.hypot(D, H, W) * 1.9;
-    if (first) {
-      c.controls.target.set(0, 0, 0);
-      const v = VIEWS[0]!.dir;
-      c.camera.position.set(v[0], v[1], v[2]).normalize().multiplyScalar(c.dist);
-    }
-    c.dirty = true;
-  }, [scene, finish.colour, finish.side, panelOff, airflow, cadReady]);
+    let gone = false;
+    let used = false;
+    const show = () => {
+      if (gone || used || ctx.current !== c) return;
+      used = true;
+      const first = !c.model;
+      if (c.model) {
+        c.root.remove(c.model.group);
+        c.model.dispose();
+      }
+      c.model = m;
+      c.root.add(m.group);
+      const [D, H, W] = m.size;
+      c.ground(m.size);
+      c.root.getObjectByName('inside')!.position.set(0, H * 0.15, W * 0.1);
+      c.glow?.set(m.fanLights ?? [], m.pale);
+      c.dist = Math.hypot(D, H, W) * 1.9;
+      if (first) {
+        c.controls.target.set(0, 0, 0);
+        const v = VIEWS[0]!.dir;
+        c.camera.position.set(v[0], v[1], v[2]).normalize().multiplyScalar(c.dist);
+        setReady(true);
+      }
+      c.dirty = true;
+    };
+    // Let the browser prepare the materials on the side; the page, and the build on show, stay responsive meanwhile.
+    const prepare = () => c.renderer.compileAsync(m.group, c.camera, c.root);
+    (c.glow ? c.glow.ready(m.fanLights ?? [], prepare) : prepare()).then(show, show);
+    return () => {
+      gone = true;
+      if (!used) m.dispose();
+    };
+  }, [drawnKey.current.n, finish.colour, finish.side, airflow, extras, hold]);
 
   useEffect(() => {
     if (!ctx.current) return;
@@ -361,7 +394,9 @@ export default function Viewer3D({ scene, below }: Props) {
 
   return (
     <div>
-      <div ref={host} className="stage three" role="img" aria-label="3D model of the build. Drag to turn it, scroll or pinch to zoom." />
+      <div ref={host} className="stage three" role="img" aria-label="3D model of the build. Drag to turn it, scroll or pinch to zoom.">
+        {!ready && <span className="three-wait">Loading 3D view…</span>}
+      </div>
       <div className="row views scroll" style={{ marginTop: 10 }}>
         {VIEWS.map((v) => (
           <button key={v.id} onClick={() => go(v)}>{v.label}</button>
