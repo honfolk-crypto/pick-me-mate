@@ -85,7 +85,7 @@ export const C102: CaseStyle = {
     // Its underside, with a foot at each end.
     k.plate('side', [[FRONT, FLOOR - 2], [D - 1.2, FLOOR - 2], [D - 1.2, foot], [FRONT, foot + 2]], 19 - W, -19, m.shell);
     for (const z of [1, W - 20]) k.plate('side', [[FRONT, FLOOR - 2], [D - 1.6, FLOOR - 2], [D - 1.6, foot], [422, 449], [FRONT, 449]], z - W, z + 19 - W, m.shell);
-    k.text('side', 'GIGABYTE', 430, 42, 7.4, -0.1, { color: k.shade(-0.14), weight: 700, spacing: 0.08, turn: 1 });
+    k.text('side', 'GIGABYTE', 430, 42, 7.4, -0.1, { color: k.shade(-0.14), weight: 700, spacing: 0.08, turn: -Math.PI / 2 });
   },
   top(k, _L, o) {
     const { W, D, m } = k;

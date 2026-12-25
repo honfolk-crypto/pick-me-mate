@@ -143,7 +143,7 @@ const cte = (model: Model): CaseStyle => ({
     const power: Pt[] = [[382, z - 6], [388, z - 13], [414, z - 13], [426, z + 3], [422, z + 13], [388, z + 13], [382, z + 6]];
     k.plate('top', power, 0, 0.14, m.dark);
     k.plate('top', power.map(([x, y]): Pt => [402 + (x - 402) * 0.95, z + (y - z) * 0.95]), 0.14, 1, m.shell);
-    const small = { turn: 180, color: o.white || o.colour === 'Matcha Green' ? '#2a2c30' : '#d9dbde' };
+    const small = { turn: Math.PI, color: o.white || o.colour === 'Matcha Green' ? '#2a2c30' : '#d9dbde' };
     k.text('top', 'R', 270, z + 10.4, 3, 0.05, small);
     for (const [t, x] of at) if (t !== 'jack') k.text('top', t === 'c' ? 'TYPE-C' : 'USB3.0', x, z + 10.4, 2, 0.05, small);
   },

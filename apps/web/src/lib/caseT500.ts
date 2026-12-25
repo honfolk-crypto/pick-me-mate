@@ -136,7 +136,7 @@ const t500 = (tg: boolean): CaseStyle => ({
     k.plate('top', [x - 12, z(153), x + 12, z(127)], 0, 0.14, m.dark, [], 2.4);
     k.plate('top', [x - 11.3, z(152.3), x + 11.3, z(127.7)], 0.14, 1, m.shell, [], 2);
     k.plate('top', [x - 8.6, z(149.6), x + 8.6, z(130.4)], 1, 1.1, m.dark, [{ r: [x - 7.8, z(148.8), x + 7.8, z(131.2)], rad: 1.4 }], 2);
-    for (const [t, u] of [['R', 74], ['USB3.0', 164], ['USB3.0', 185], ['TYPE-C', 205]] as [string, number][]) k.text('top', t, x - 12.6, z(u), t === 'R' ? 3 : 2, 0.05, { turn: 90, color: o.white ? '#2a2c30' : '#d9dbde' });
+    for (const [t, u] of [['R', 74], ['USB3.0', 164], ['USB3.0', 185], ['TYPE-C', 205]] as [string, number][]) k.text('top', t, x - 12.6, z(u), t === 'R' ? 3 : 2, 0.05, { turn: Math.PI / 2, color: o.white ? '#2a2c30' : '#d9dbde' });
     // Its walls: the far side and the back, which is notched out over the cables.
     k.box('far', [D - FRONT, 1, D - 0.6, LID - 0.4], -1.6, 0, m.shell);
     k.plate('back', [[0.6, 1], [W - 0.6, 1], [W - 0.6, LID - 1], [W - 24, LID - 1], [W - 24, 47], [W - 65, 47], [W - 70, 42], [W - 70, LID - 1], [70, LID - 1], [70, 42], [65, 47], [24, 47], [24, LID - 1], [0.6, LID - 1]], -1.6, 0, m.shell, [{ pts: [[72, 11], [203, 11], [206, 14], [206, 27], [202, 31.4], [73, 31.4], [69, 27], [69, 14]] }]);

@@ -183,7 +183,7 @@ export const shell = (b: Shell, tg: boolean): Pick<CaseStyle, 'front' | 'top' | 
       const [px, pz] = [0, 1].map((i) => power.reduce((n, q) => n + q[i]!, 0) / power.length);
       k.plate('top', power, 0, 0.14, m.dark);
       k.plate('top', power.map(([x, y]): Pt => [px! + (x - px!) * 0.95, pz! + (y - pz!) * 0.95]), 0.14, 1, m.shell);
-      const small = { turn: 180, color: o.white ? '#2a2c30' : '#d9dbde' };
+      const small = { turn: Math.PI, color: o.white ? '#2a2c30' : '#d9dbde' };
       k.text('top', 'R', reset, z + 10.4, 3, 0.05, small);
       for (const [t, x] of at) if (t !== 'jack') k.text('top', t === 'c' ? 'TYPE-C' : 'USB3.0', x, z + 10.4, 2, 0.05, small);
       // Its walls. On the glass side the groove has a strip of mesh in it.
