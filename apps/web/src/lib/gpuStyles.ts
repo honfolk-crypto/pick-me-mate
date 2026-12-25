@@ -614,10 +614,13 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       return [lo, hi];
     };
     const pitch = c.fe ? 2.1 : 1.9;
+    // Over the board the fins stand clear of its parts, with the pipes running between.
+    const lift = Math.max(BACK + 4.4, Math.min(BACK + 15, sinkTop - 9));
+    if (!c.fe && lift > BACK + 9) boardParts(Math.min(cutX - 3, len - 8), mid - half, lift);
     // The card's middle falls between two fins, so none is seen exactly edge-on from straight behind.
     for (let x = 5 + ((len / 2 - 5 + pitch / 2) % pitch); x < len - 5; x += pitch) {
       if (Math.abs(x - mid) < half) continue;
-      const z0 = x > cutX ? (L.backFan ? BACK + 17 : BACK + 0.4) : BACK + 4.4;
+      const z0 = x > cutX ? (L.backFan ? BACK + 17 : BACK + 0.4) : lift;
       if (c.fe) {
         // The Founders fins stop at the fans, which sit down among them.
         const near = xs.find((f) => Math.abs(x - f) < r + 0.5);
@@ -635,7 +638,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       // Behind an open window the fan shows through the fins, so it stays open there.
       for (const [a, b] of [[5, mid - half], [mid + half, L.backFan ? len - 5 : Math.min(len - 5, cutX - 2)]] as const) {
         if (b - a < 6) continue;
-        const z0 = BACK + (L.backFan ? 20 : 7);
+        const z0 = a > mid && L.backFan ? BACK + 20 : Math.max(BACK + 7, a < cutX ? lift + 3 : 0);
         if (sinkTop - 4 - z0 <= 1) continue;
         // Follows cut corners, so it never pokes out through them.
         const at = [a, ...outline.map(([x]) => x).filter((x) => x > a && x < b), b].sort((p, q) => p - q);
@@ -657,6 +660,45 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       }
       // A nickel base plate under the stacks, over the chip.
       pile.add(reg.mat({ color: '#4d4a46', metalness: 0.7, roughness: 0.5 }), cube(Math.max(20, mid - 60), Math.min(cutX - 4, mid + 40), yb + 14, yt - 14, BACK + 4.4, BACK + 6.4));
+    }
+  }
+
+  /** What shows between the board and the fins along the top edge: chokes, capacitors, small chips and two bent pipes. */
+  function boardParts(end: number, gapX: number, lift: number) {
+    const z = BACK + 3.2;
+    const tall = Math.min(5, lift - z - 1);
+    const choke = reg.mat({ color: '#3f4247', metalness: 0.3, roughness: 0.6 });
+    const can = reg.mat({ color: '#9da0a6', metalness: 0.85, roughness: 0.4 });
+    const clear = (x: number) => L.plug.hidden || Math.abs(x - plugX) > plugW / 2 + 5;
+    const boxes: Box[] = [];
+    const chips: Box[] = [];
+    for (const [y, shift] of [[yt - 7.5, 0], [yt - 18, 3]] as const) {
+      for (let x = 14, i: number = shift; x < end - 6; i++) {
+        const kind = i % 9;
+        if (!clear(x)) x += 4;
+        else if (kind < 3) {
+          boxes.push([x - 3.4, x + 3.4, y - 3.4, y + 3.4, z, z + tall * 0.8]);
+          x += 8.2;
+        } else if (kind < 7) {
+          pile.add(dark, cube(x - 2.7, x + 2.7, y - 2.7, y + 2.7, z, z + 0.7));
+          pile.add(can, new THREE.CylinderGeometry(2.5, 2.5, tall - 0.7, 12).rotateX(Math.PI / 2).translate(x, y, z + 0.7 + (tall - 0.7) / 2));
+          x += 6.4;
+        } else {
+          for (let k = 0; k < 3; k++) chips.push([x - 2 + k * 2.4, x - 0.8 + k * 2.4, y - 1, y + 1, z, z + 0.8]);
+          x += 8;
+        }
+      }
+    }
+    pile.add(choke, cubes(boxes));
+    if (chips.length) pile.add(paint({ col: '#a98a62', fin: 'metal' }), cubes(chips));
+    // Dark further in, so nobody looks straight through the card.
+    pile.add(reg.mat({ color: '#08090a', roughness: 1, polygonOffset: true, polygonOffsetFactor: 2 }), cube(6, end, yb + 5, yt - 26, z + 0.2, lift + 3.5));
+    if (lift < BACK + 13 || gapX < 70) return;
+    const pipeM = reg.mat({ color: '#7d7a76', metalness: 0.9, roughness: 0.42 });
+    for (const [y, x0] of [[yt - 13, 34], [yt - 21, 26]] as const) {
+      const [a, b] = [BACK + 11.4, Math.min(sinkTop - 5, lift + 9)];
+      const way = new THREE.CatmullRomCurve3([[x0, a], [gapX - 24, a], [gapX - 14, a + 0.4], [gapX - 3, (a + b) / 2], [gapX + 7, b - 0.4], [gapX + 20, b]].map(([x, q]) => new THREE.Vector3(x, y, q)), false, 'centripetal');
+      pile.add(pipeM, new THREE.TubeGeometry(way, 26, 3, 10), new THREE.SphereGeometry(3, 10, 8).translate(x0, y, a));
     }
   }
 
@@ -748,8 +790,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   if (!L.plug.hidden) {
     const n = c.plugs === '16pin' ? 1 : Number(c.plugs[0]);
     const z0 = BACK + 3.4;
-    const pins = reg.mat({ color: '#c9a357', metalness: 0.9, roughness: 0.35 });
-    const plastic = reg.mat({ color: c.white && !L.plug.dark ? '#e4e6ea' : '#191a1e', roughness: 0.5 });
+    const pins = reg.mat({ color: '#c9a357', metalness: 0.9, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: 2 });
+    const plastic = reg.mat({ color: c.white && !L.plug.dark ? '#e4e6ea' : '#191a1e', roughness: 0.85, polygonOffset: true, polygonOffsetFactor: 2 });
     // Where the power cables plug in, in the card's own frame (cables.ts).
     group.userData.plug = { at: new THREE.Vector3(plugX, h - 0.4, z0 + 5), kind: c.plugs };
     for (let i = 0; i < n; i++) {

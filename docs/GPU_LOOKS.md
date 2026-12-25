@@ -107,6 +107,10 @@ slots, and none on the Founders Edition.
 
 The end that faces the front glass is in `gpuEnds.ts`, one entry per line, read off reviewers' end-on photos (mostly HWCooling). PNY's three fan cards, XFX, Steel Legend and Challenger stop short there and show the heatsink. Lines without a clear photo of the end (Nitro+ 7000, AORUS Master, Taichi, PNY's slim cards, Gigabyte low profile) stay plain rather than guessed.
 
+## Under the fins
+
+Fins darken a little way in, as they shade each other in a real stack. Backplate windows look through them to the heat pipes and the fan. Over the board the fins stand clear, so chokes, capacitors and two bent pipes show from the top edge, as in the straight-on photos. The order of those small parts is a general one, not each board's own.
+
 ## Known limits
 
 - Small board parts, heat pipes and the number of fins are generic, not each card's own. Lettering is in a plain typeface
