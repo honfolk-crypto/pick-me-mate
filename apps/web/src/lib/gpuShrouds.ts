@@ -638,7 +638,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'sapphire-nitro-79': {
-    body: { col: '#6e6e6b' },
+    body: { col: '#505250' },
     flat: 1,
     corners: rounded(5),
     face: () => {},

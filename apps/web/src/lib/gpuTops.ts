@@ -146,7 +146,14 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   'sapphire-nitro': NITRO_9,
   'sapphire-nitro-96': { ...NITRO_9, arch: [0.35, 0.59, 0.5] },
   'sapphire-nitro-7': NITRO_7,
-  'sapphire-nitro-79': NITRO_7,
+  // The black plate over its memory, a comb of short fins, shows between the light bar and the backplate.
+  'sapphire-nitro-79': {
+    ...NITRO_7,
+    pieces: [
+      { col: '#17181a', up: 0, p: [[0.09, 0.84], [0.47, 0.84], [0.5, 0.76], [0.6, 0.76], [0.6, 0.9], [0.09, 0.9]] },
+      ...Array.from({ length: 20 }, (_, i) => ({ col: '#1d1e20', up: 0, p: [[0.092 + i * 0.019, 0.64], [0.102 + i * 0.019, 0.64], [0.102 + i * 0.019, 0.85], [0.092 + i * 0.019, 0.85]] as [number, number][] })),
+    ],
+  },
   'sapphire-pulse': {
     low: [[0, 1], [0.012, 1], [0.02, 0.33], [0.9, 0.33], [0.955, 0.93], [1, 0.95]],
     ribs: [0.305, 0.615, 0, 0.14, 9],

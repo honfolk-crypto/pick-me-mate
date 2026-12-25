@@ -824,7 +824,8 @@ export const BACKS: Record<GpuLookId, Back> = {
     },
   },
   'sapphire-nitro-79': {
-    col: '#74756f',
+    col: '#55534f',
+    gap: [0.7, 0.855, 0.11],
     box: [33, 320, 620, 543],
     draw(b) {
       const K = '#2a2b2d';
@@ -832,11 +833,12 @@ export const BACKS: Record<GpuLookId, Back> = {
         for (let i = 0; i < (x0 < 100 ? 7 : 8); i++) for (let j = 0; j < 11; j++) if (j < 4 || j > 6) b.poly(K, ...disc(x0 + i * 12.4, 348 + j * 12.2, 2.3, 10));
       b.line('#a3a4a0', 1, [205, 396], [76, 396], [72, 400], [72, 418], [76, 422], [205, 422]);
       b.text('RADEON', 152, 409, 88, '#c3c4c0', { style: '700', stretch: 1.25, hollow: 1 });
-      b.poly('#5f605e', ...rr(438, 398, 530, 420, 4));
+      b.poly('#484946', ...rr(438, 398, 530, 420, 4));
       b.text('SAPPHIRE', 484, 409, 80, '#8d8e8b', { style: '900', stretch: 1.2, hollow: 0.9 });
-      b.spring(175, 328, 338, 490, '#5b5855');
+      b.spring(175, 328, 338, 490, '#6a5e50');
       for (let i = 0; i < 25; i++) for (const y of [521, 532]) b.poly(K, ...disc(138 + i * 12, y, 2.2, 10));
-      b.window([547, 352], [592, 352], [592, 508], [547, 508]);
+      // The plate stops short; the shroud frames an open bay at the end.
+      b.window([539, 334], [592, 334], [592, 530], [539, 530]);
       b.screws([[97, 411], [410, 403], [410, 486], [257, 505]]);
     },
   },
