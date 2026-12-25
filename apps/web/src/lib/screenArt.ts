@@ -755,6 +755,57 @@ function strixTemp(g: G, w: number, h: number) {
   text(g, '°C', w * 0.78, h * 0.55, m * 0.1, '#ffffff', 'center', 700);
 }
 
+/** Corsair TITAN II LCD: a tall page with the coolant temperature and a line graph, four dials and a clock. */
+function titanPage(g: G, w: number, h: number) {
+  fill(g, w, h, [[0, '#15161c'], [0.5, '#191722'], [1, '#12151b']]);
+  const r = rng(12);
+  g.lineCap = 'round';
+  for (let i = 0; i < 46; i++) {
+    // Short slanted dashes in dim blue and pink behind everything.
+    const [x, y, l] = [r() * w, r() * h, w * (0.04 + r() * 0.1)];
+    g.strokeStyle = i % 2 ? 'rgba(210,50,110,0.28)' : 'rgba(60,170,190,0.24)';
+    g.lineWidth = w * 0.012;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + l, y - l * 0.6);
+    g.stroke();
+  }
+  text(g, 'COOLANT', w * 0.07, h * 0.055, w * 0.045, '#e8ecf2', 'left', 600);
+  text(g, '42.6', w * 0.06, h * 0.13, w * 0.15, '#ffffff', 'left', 800);
+  text(g, '°C', w * 0.415, h * 0.142, w * 0.05, '#ffffff', 'left', 600);
+  g.strokeStyle = '#4fc3cf';
+  g.lineWidth = w * 0.008;
+  g.beginPath();
+  const line = [0, 0.02, 0.01, 0.07, 0.02, 0.015, 0.06, 0.01, 0.02, 0.01, 0.015, 0.075, 0.02, 0.05];
+  line.forEach((v, i) => g.lineTo(w * (0.5 + (i / (line.length - 1)) * 0.46), h * (0.205 - v)));
+  g.stroke();
+  const dial = (x: number, y: number, v: string, unit: string, name: string, part: number, col: string) => {
+    for (const [to, c] of [[1, 'rgba(255,255,255,0.25)'], [part, col]] as const) {
+      g.strokeStyle = c;
+      g.lineWidth = w * 0.028;
+      g.beginPath();
+      g.arc(w * x, h * y, w * 0.155, Math.PI * 0.8, Math.PI * (0.8 + 1.4 * to));
+      g.stroke();
+    }
+    text(g, unit, w * x, h * y - w * 0.085, w * 0.045, '#ffffff');
+    text(g, v, w * x, h * y, w * 0.115, '#ffffff', 'center', 800);
+    text(g, name, w * x, h * y + w * 0.125, w * 0.045, '#ffffff');
+  };
+  dial(0.28, 0.385, '42.6', '°C', 'CPU Temp', 0.3, '#ff5fb0');
+  dial(0.72, 0.385, '81', '%', 'CPU Load', 0.81, '#ff5fb0');
+  dial(0.28, 0.63, '58.4', '°C', 'GPU Temp', 0.6, '#57d6e6');
+  dial(0.72, 0.63, '73', '%', 'GPU Load', 0.6, '#57d6e6');
+  ['10', '22', '01'].forEach((t, i) => {
+    const x = w * (0.24 + i * 0.26);
+    g.fillStyle = '#4fd3e4';
+    g.fillRect(x - w * 0.115, h * 0.825, w * 0.23, h * 0.118);
+    g.fillStyle = '#12151b';
+    g.fillRect(x - w * 0.003, h * 0.825, w * 0.006, h * 0.118);
+    text(g, t[0]!, x - w * 0.058, h * 0.886, w * 0.16, '#12151b', 'center', 700);
+    text(g, t[1]!, x + w * 0.058, h * 0.886, w * 0.16, '#12151b', 'center', 700);
+  });
+}
+
 /** ROG Ryujin III: the ROG eye in chrome over clouds of violet, pink and blue. */
 function ryujinEye(g: G, w: number, h: number) {
   fill(g, w, h, [[0, '#0b0a2e'], [1, '#160a3c']]);
@@ -836,6 +887,7 @@ const ART: Record<PumpLookId, (g: G, w: number, h: number) => void> = {
   kraken,
   'kraken-elite': krakenElite,
   'titan-lcd': corsairTemp,
+  'titan-ii-lcd': titanPage,
   'nautilus-lcd': corsairTemp,
   'atmos-lcd': atmosLoad,
   'strix-lcd': strixTemp,
@@ -874,6 +926,7 @@ export const STOCK_WORDS: Record<PumpLookId, string> = {
   'hs2-lcd-s': 'the water temperature 24°C and pump speed 2000 RPM',
   kraken: 'NZXT, the liquid temperature "32°" and a cyan to violet arc',
   'kraken-elite': 'NZXT, the GPU temperature "32°" with CPU 34° and Liquid 29° beside it, and a thin cyan to violet arc round the edge',
+  'titan-ii-lcd': 'the coolant temperature with a line graph, four round dials for CPU and GPU, and a clock',
   'titan-lcd': 'the CPU temperature "42 °C" inside rings of fine teal, blue and violet lines',
   'nautilus-lcd': 'the CPU temperature "42 °C" inside rings of fine teal, blue and violet lines',
   'atmos-lcd': 'the CPU and GPU load, "90 %" and "35 %", inside a ring of fine ticks',

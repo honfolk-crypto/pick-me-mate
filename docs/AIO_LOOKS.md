@@ -38,6 +38,7 @@ estimates. The TRYX HOLO's layout was checked against the line drawing in TRYX's
 | `strix-lcd` | ASUS ROG Strix LC III 360 ARGB LCD | The Strix block with a screen under the glass; no lights on the head | |
 | `ryujin-iii`, `ryujin-iii-x` | ASUS ROG Ryujin III 240 / 360 ARGB, 360 ARGB Extreme | An eight-sided fan housing under a vented box with the ROG eye and letters in its slots, a 3.5" screen across its top; the Extreme's box is rounder with a raised eye and a rim round the screen. Head, radiator and fan sizes from [ASUS's spec pages](https://rog.asus.com/cooling/cpu-liquid-coolers/rog-ryujin/rog-ryujin-iii-360-argb/spec/), the rest off its straight-on and corner pictures | Box and housing heights (read off the corner picture), blade shape (ASUS shows the fans lit up only). The screen picture is our own drawing. The small fan inside isn't drawn: it can't be seen |
 | `nautilus-lcd`, `titan-lcd` | Corsair NAUTILUS RS LCD, iCUE LINK TITAN RX LCD | Round cap with a 2.1" screen | Head size: Corsair gives none for the LCD versions (`est` in the catalogue) |
+| `titan-ii-lcd` | Corsair iCUE LINK TITAN II 360 RX LCD, TITAN II ULTRA 360 LX LCD | A 5" portrait screen in a wide sloping frame over the TITAN's body, whose smoky sides glow behind it. Frame size measured from the screen's size in Corsair's straight-on picture | Overall height (`est`): Corsair gives none. The screen page is our own drawing |
 
 ## Default screens
 
@@ -103,7 +104,7 @@ Lights drift through the rainbow, as the makers show them.
 | `galahad-trinity` | Lian Li Galahad II Trinity 240 / 360, SL-INF, white | Round metal ring on a square base, infinity mirror with the LIAN LI name in the middle, lit seam under the ring | Radii of the mirror's rings |
 | `galahad-performance` | Lian Li Galahad II Trinity Performance 360 | The taller, eight-sided version of it | Same |
 | `nautilus` | Corsair NAUTILUS 240 / 360 RS | Unlit rounded square with a round, finely patterned face and the sails mark | |
-| `titan-rx` | Corsair iCUE LINK TITAN 360 RX RGB | Rounded square with a round patterned face in a lit ring | Overall width (Corsair doesn't give it) |
+| `titan-rx` | Corsair iCUE LINK TITAN 240 / 280 / 360 / 420 RX RGB | Rounded square with a round patterned face in a lit ring | Overall width (Corsair doesn't give it) |
 | `light-loop` | be quiet! Light Loop 360 | Frosted cover lit all over, slanted grooves that run down the sides, name badge | |
 | `pure-loop-3`, `-lx` | be quiet! Pure Loop 3 / LX 360 | Hexagon bracket, slanted slots round a square badge; the slots glow on the LX only | The LX with the cap plate it ships fitted with |
 | `silent-loop-3` | be quiet! Silent Loop 3 240 / 360 / 420 | Cut-corner block, two banks of lit ribs with the name bar between them | |

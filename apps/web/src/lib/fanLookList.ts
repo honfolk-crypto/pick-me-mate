@@ -50,6 +50,7 @@ export type MeasuredLookId =
   | 'm25'
   | 'qx120'
   | 'lx120'
+  | 'lx360'
   | 'tl-c12c'
   | 'tl-c12c-s'
   | 'tl-c12-pro'
@@ -153,6 +154,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   rx120: { sizes: [120, 140] },
   qx120: { sizes: [120, 140] },
   lx120: { sizes: [120, 140] },
+  lx360: { sizes: [120], uni: 3 },
   'rx360-ii': { sizes: [120], depth: { 120: 26 }, uni: 3 },
   // Cooler Master SickleFlow Edge: one frame for the radiator's two or three fans, 26.5 mm thick.
   'sickleflow-edge-2': { sizes: [120], depth: { 120: 26.5 }, uni: 2 },
@@ -404,6 +406,9 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-corsair-icue-link-titan-240-rx-lcd': 'rx120',
   'cool-corsair-icue-link-titan-360-rx-lcd': 'rx120',
   'cool-corsair-icue-link-titan-ii-360-rx-rgb': 'rx360-ii',
+  'cool-corsair-icue-link-titan-ii-360-rx-lcd': 'rx360-ii',
+  'cool-corsair-icue-link-titan-ii-ultra-360-lx-lcd': 'lx360',
+  'cool-corsair-icue-link-titan-420-rx-rgb': 'rx120',
   'cool-arctic-liquid-freezer-iii-240': 'p14',
   'cool-arctic-liquid-freezer-iii-280': 'p14',
   'cool-arctic-liquid-freezer-iii-360': 'p14',

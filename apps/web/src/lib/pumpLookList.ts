@@ -29,6 +29,7 @@ export type PumpLookId =
   | 'kraken'
   | 'kraken-elite'
   | 'titan-lcd'
+  | 'titan-ii-lcd'
   | 'nautilus-lcd'
   | 'atmos-lcd'
   | 'strix-lcd'
@@ -88,6 +89,7 @@ export const PUMP_LOOK_INFO: Record<PumpLookId, LookInfo> = {
   kraken: { cols: BW, sleeve: 1 },
   'kraken-elite': { cols: BW, sleeve: 1 },
   'titan-lcd': { cols: BW, sleeve: 1 },
+  'titan-ii-lcd': { cols: BW, sleeve: 1 },
   'nautilus-lcd': { cols: BW, sleeve: 1 },
   'atmos-lcd': { cols: BW, sleeve: 1 },
   'strix-lcd': { cols: BW, sleeve: 1 },
@@ -147,6 +149,8 @@ export const PUMP_LOOKS: Record<string, PumpLookId> = {
   'cool-corsair-icue-link-titan-360-rx-lcd': 'titan-lcd',
   'cool-corsair-nautilus-240-rs-lcd': 'nautilus-lcd',
   'cool-corsair-nautilus-360-rs-lcd': 'nautilus-lcd',
+  'cool-corsair-icue-link-titan-ii-360-rx-lcd': 'titan-ii-lcd',
+  'cool-corsair-icue-link-titan-ii-ultra-360-lx-lcd': 'titan-ii-lcd',
   'cool-asus-rog-strix-lc-iii-360-argb-lcd': 'strix-lcd',
   'cool-asus-rog-ryujin-iii-240-argb': 'ryujin-iii',
   'cool-asus-rog-ryujin-iii-360-argb': 'ryujin-iii',
@@ -213,6 +217,7 @@ export const MEASURED_PUMPS: Record<string, MeasuredPumpId> = {
   'cool-corsair-icue-link-titan-240-rx-rgb': 'titan-rx',
   'cool-corsair-icue-link-titan-280-rx-rgb': 'titan-rx',
   'cool-corsair-icue-link-titan-360-rx-rgb': 'titan-rx',
+  'cool-corsair-icue-link-titan-420-rx-rgb': 'titan-rx',
   'cool-corsair-icue-link-titan-ii-360-rx-rgb': 'titan-rx-ii',
   'cool-cooler-master-masterliquid-240-atmos-ii': 'atmos-ii',
   'cool-cooler-master-masterliquid-360-atmos-ii': 'atmos-ii',

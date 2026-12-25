@@ -237,6 +237,21 @@ function corsairHead(k: Head, kind: CorsairFace) {
   k.print(`corsair ${lit}`, w + 1, w + 1, corsair(w, lit ? '#f2f3f5' : '#3c3d40'), 0, 0, h, lit);
 }
 
+/** The TITAN II LCD: the TITAN's body with smoky lit sides, carrying a tall screen in a wide sloping frame (straight-on pictures). */
+function titanPanel(k: Head) {
+  const { h } = k;
+  const cap = (i: number) => rrectPts(78 - i, 78 - i, 24 - i / 2);
+  const back = h - 13;
+  k.put('body', ...solid([rrectPts(66, 66, 17), 8], [rrectPts(66, 66, 17), back - 32], [rrectPts(68, 68, 18), back - 31], [cap(0), back - 26], [cap(0), back - 18]));
+  coldPlate(k, 50, 8);
+  k.light(loft(cap(1), back - 18, cap(5), back), wheel, 0.55, true);
+  const o = (i: number) => rrectPts(k.w - 2 * i, k.d - 2 * i, 8.5 - i / 2);
+  const win = rrectPts(62.8, 111.2, 0.6);
+  k.put('cap', face(o(1.5), back), loft(o(1.5), back, o(0), back + 1.5), loft(o(0), back + 1.5, o(0), h - 1), loft(o(0), h - 1, o(1.2), h), loft(o(1.2), h, win, h - 2.6));
+  k.put('gloss', face(win, h - 2.6));
+  k.tube = { z: Math.max(18, back - 35), face: [33, 33] };
+}
+
 /** The TITAN II's clear cap: lit ribs that run out from the badge in three directions, folding where they meet. */
 function corsairRibs(k: Head, cap: (i: number) => P[], z: number) {
   const { h } = k;
@@ -1310,6 +1325,7 @@ const DESIGNS: Record<MeasuredPumpId, (k: Head) => void> = {
 /** The ROG Strix LC III LCD's head without the picture on its screen. */
 export const mystiqueHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw(mystique, pump, white, reg);
 export const lmHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw(deepcoolLm, pump, white, reg);
+export const titanPanelHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw(titanPanel, pump, white, reg);
 /** The ROG Ryujin III's heads: `x` is the Extreme. The picture is added by pumpStyles.ts, RYUJIN_SCREEN above the middle. */
 export const ryujinHead = (x: boolean, pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw((k) => ryujin(k, x), pump, white, reg);
 export const strixScreenHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw((k) => strixHead(k, true), pump, white, reg);

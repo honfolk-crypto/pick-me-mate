@@ -547,8 +547,10 @@ function loopFrame(k: Kit, bars: number[], back: boolean) {
   const s = k.size / 120;
   const out = open + 7.8 * s;
   const mid = back ? b + 4 : b;
-  k.put('frame', block(withHole(roundedSquare(h - 0.4, 6.5), out), f - 4, f, 48, 0.4), block(withHole(roundedSquare(h - 0.4, 6.5), open), mid, f - 4, 48));
-  if (back) k.put('frame', block(withHole(roundedSquare(h - 0.4, 6.5), out), b, mid, 48, 0.4));
+  // The LX360's three fans share one frame.
+  const r = k.seg ? 1 : 6.5;
+  k.put('frame', block(withHole(roundedSquare(h - 0.4, r), out), f - 4, f, 48, 0.4), block(withHole(roundedSquare(h - 0.4, r), open), mid, f - 4, 48));
+  if (back) k.put('frame', block(withHole(roundedSquare(h - 0.4, r), out), b, mid, 48, 0.4));
   const turnsTo = (r: number) => 1 / (2 * Math.PI * r);
   /** A frosted ring (or part of one) sloping from z0 at its outer edge to z1 at the opening, in three steps of light. */
   const ring = (z0: number, z1: number, a0: number, a1: number) => {
@@ -1048,6 +1050,14 @@ const rogHub = (white: boolean): Draw => (g) => {
   iconMark(ROG, 29, c)(g);
 };
 
+const LX: Look = {
+  blades: QX, hub: 20.5, cap: 17.3, open: 50.6, back: 19.8, struts: { n: 9, w: 2.4, a: 0, bend: -22 },
+  frame: ['#202225', '#e2e4e8'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#3f4043', '#cfd2d6'],
+  print: (w) => corsairDisc(w),
+  backLabel: (w) => corsairDisc(w),
+  body: (k) => loopFrame(k, [0], false),
+};
+
 const LOOKS: Record<MeasuredLookId, Look> = {
   // ----- fans that only come on an AIO's radiator -----
   fk120: {
@@ -1545,13 +1555,8 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     backLabel: () => both(rainbowRing(17.4, 2.6), dot(16, '#0c0c0e'), corsair(15, '#ffe14d')),
     body: (k) => loopFrame(k, [4, -4], true),
   },
-  lx120: {
-    blades: QX, hub: 20.5, cap: 17.3, open: 50.6, back: 19.8, struts: { n: 9, w: 2.4, a: 0, bend: -22 },
-    frame: ['#202225', '#e2e4e8'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#3f4043', '#cfd2d6'],
-    print: (w) => corsairDisc(w),
-    backLabel: (w) => corsairDisc(w),
-    body: (k) => loopFrame(k, [0], false),
-  },
+  lx120: LX,
+  lx360: LX,
   'rs140-max': {
     blades: RS140, hub: 23, cap: 21.6, open: 67.5, back: 23, struts: { n: 9, w: 2.5, a: 0, bend: -38 },
     // Sold in black only.

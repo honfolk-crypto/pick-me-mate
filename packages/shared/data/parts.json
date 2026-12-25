@@ -33316,6 +33316,62 @@
  },
  {
   "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-420-rx-rgb",
+  "name": "iCUE LINK TITAN 420 RX RGB",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061019-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061019-ww/icue-link-titan-420-rx-rgb-aio-liquid-cpu-cooler-cw-9061019-ww",
+  "specs": {
+   "r": 420,
+   "rl": 452,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-420-rx-rgb-white",
+  "name": "iCUE LINK TITAN 420 RX RGB White",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061019-ww/icue-link-titan-420-rx-rgb-aio-liquid-cpu-cooler-cw-9061019-ww",
+  "specs": {
+   "r": 420,
+   "rl": 452,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 65,
+    "est": 1
+   },
+   "fin": "white"
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-corsair-icue-link-titan-240-rx-rgb",
   "name": "iCUE LINK TITAN 240 RX RGB",
   "brand": "Corsair",
@@ -33598,6 +33654,152 @@
     "w": 78,
     "d": 78,
     "h": 65,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-ii-360-rx-lcd",
+  "name": "iCUE LINK TITAN II 360 RX LCD",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061045-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/cpu-coolers/CW-9061045-WW/icue-link-titan-ii-360-rx-lcd-aio-liquid-cpu-cooler-cw-9061045-ww",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "rect",
+    "in": 5,
+    "px": [
+     720,
+     1280
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 81,
+    "d": 135,
+    "h": 78,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-ii-360-rx-lcd-white",
+  "name": "iCUE LINK TITAN II 360 RX LCD White",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061046-WW",
+  "makerUrl": "https://www.corsair.com/ww/en/p/cpu-coolers/cw-9061046-ww/icue-link-titan-ii-360-rx-lcd-aio-liquid-cpu-cooler-white-cw-9061046-ww",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 26,
+   "lcd": {
+    "sh": "rect",
+    "in": 5,
+    "px": [
+     720,
+     1280
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 81,
+    "d": 135,
+    "h": 78,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-ii-ultra-360-lx-lcd",
+  "name": "iCUE LINK TITAN II ULTRA 360 LX LCD",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061057-WW",
+  "makerUrl": "https://retail.corsair.com/products/icue-link-titan-ii-360-lcd-liquid-cpu-cooler-with-with-lx360-unified-frame-rgb-fan",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 40,
+   "lcd": {
+    "sh": "rect",
+    "in": 5,
+    "px": [
+     720,
+     1280
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 81,
+    "d": 135,
+    "h": 78,
+    "est": 1
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-ii-ultra-360-lx-lcd-white",
+  "name": "iCUE LINK TITAN II ULTRA 360 LX LCD White",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9061058-WW",
+  "makerUrl": "https://retail.corsair.com/products/icue-link-titan-ii-360-lcd-liquid-cpu-cooler-with-with-lx360-unified-frame-rgb-fan-1",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 40,
+   "lcd": {
+    "sh": "rect",
+    "in": 5,
+    "px": [
+     720,
+     1280
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 81,
+    "d": 135,
+    "h": 78,
     "est": 1
    }
   }
