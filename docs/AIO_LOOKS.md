@@ -91,7 +91,8 @@ Vision in every case against the memory and graphics card.
 The tubes are laid along a clear route from the tank to the pump and then left to settle, as a springy hose held square
 at both ends does: the bend spreads over the whole length, long runs sag a little (about 15 mm over 350 mm, judged from
 photos of built PCs, not a maker's figure), and a tube rests against whatever is in its way. Each open side of the pump
-is tried and the one that needs the least bend is used. The two tubes lie side by side, a little closer together midway.
+is tried and the one that needs the least bend is used, except that tubes from above the pump go in at its top. Upright
+radiators have their tubes at the top unless the user picks the bottom. The two tubes lie side by side, a little closer together midway.
 
 Each head says how high off the board its hose fittings sit. Many are low, under a wide cap, so the tubes run out from
 under it, then climb past the graphics card. Where low fittings have no clear way out (most Mini-ITX boards), the tubes

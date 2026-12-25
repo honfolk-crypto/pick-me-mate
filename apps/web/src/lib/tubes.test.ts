@@ -102,6 +102,24 @@ describe('3D view: AIO tubes', () => {
     expect(bad).toEqual([]);
   }, 120_000);
 
+  it('leave an upright radiator at its top and go in at the top of the pump by default', () => {
+    for (const [caseSlug, id] of [['case-lian-li-o11-dynamic-evo', 'side'], ['case-nzxt-h9-flow-2025', 'side'], ['case-corsair-4000d-airflow', 'front']])
+      for (const cool of AIOS.map(by)) {
+        const c = by(caseSlug!) as Part<CaseSpecs>;
+        const z = c.specs.zones.find((q) => q.id === id)!;
+        if (!z.rad.includes(cool.specs.r)) continue;
+        expect(tubeEnds(z)[0], caseSlug).toBe('top');
+        const m = buildPcModel({ case: c, mobo: by('mobo-msi-mag-b650-tomahawk-wifi'), cpu: by('cpu-amd-ryzen-5-7600'), cool, ram: by('ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30'), gpu: by('gpu-sapphire-pulse-radeon-rx-9060-xt-16gb'), stor: null, psu: by('psu-corsair-rm850e'), radPos: id, fans: buildFanState(c.specs), selected: null, spin: false } as unknown as SceneInput, { airflow: false });
+        const tubes = m.group.children.filter((o) => o.userData.part === 'tubes') as THREE.Mesh[];
+        m.dispose();
+        for (const t of tubes) {
+          const path = (t.geometry as THREE.TubeGeometry).parameters.path;
+          expect(path.getPoint(0).y, `${caseSlug} ${cool.slug}: tank end above the pump`).toBeGreaterThan(path.getPoint(1).y);
+          expect(path.getTangent(1).y, `${caseSlug} ${cool.slug}: into the pump from above`).toBeLessThan(-0.99);
+        }
+      }
+  });
+
   it('plug into fittings that stand square on the pump block, side by side and level, on every pump look', async () => {
     const { PUMP_LOOKS } = await import('./pumpLookList');
     const { FITTING_LEN } = await import('./tubeRoute');

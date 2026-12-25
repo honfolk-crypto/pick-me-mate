@@ -1950,16 +1950,20 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // A small board can hem the pump in with heatsinks, memory and the card, so low fittings have no way out sideways, or a tight one.
     // Real ones swivel and the tubes climb beside the head; here they plug in further up instead.
     let routes = find(pumpAt, face);
-    const spare = (!routes[0] || routes[0].room < 15) && high?.();
+    // Tubes from a tank above the pump go in at the top of it, not round underneath, wherever there is a way.
+    const above = a0.y > pumpAt.y + 40;
+    const fromTop = (r: { pumpSide: THREE.Vector3 }) => r.pumpSide.y > 0.5;
+    const shut = above && !routes.some(fromTop);
+    const spare = (!routes[0] || routes[0].room < 15 || shut) && high?.();
     if (spare && spare.at.z > pumpAt.z) {
       const up = find(spare.at, spare.face);
-      if (up[0] && (!routes[0] || up[0].room > routes[0].room)) routes = up;
+      if (up[0] && (!routes[0] || up[0].room > routes[0].room || (shut && up.some(fromTop)))) routes = up;
     }
     // The two fittings stand side by side on the block's face, level with each other (parallel to the board).
     const pairOf = (curve: THREE.Curve<THREE.Vector3>, side: THREE.Vector3, open?: number) => tubePair(curve, across, 9, new THREE.Vector3().crossVectors(side, new THREE.Vector3(0, 0, 1)).normalize(), bounds, open);
     // Of the pump's sides, the one the tubes lie easiest in: the least bend, without going a long way round for it.
-    const effort = (c: THREE.Curve<THREE.Vector3>) => bendOf(c) + c.getLength() * 2e-5;
-    const ways = [...routes.flatMap((r) => settleTube(r) ?? []).sort((p, q) => effort(p.curve) - effort(q.curve)), ...routes.map((r) => ({ curve: smoothPath(r.points, r.clear), side: r.pumpSide }))];
+    const effort = ({ curve: c, side }: { curve: THREE.Curve<THREE.Vector3>; side: THREE.Vector3 }) => bendOf(c) + c.getLength() * 2e-5 + (above && side.y < -0.5 ? 1 : 0);
+    const ways = [...routes.flatMap((r) => settleTube(r) ?? []).sort((p, q) => effort(p) - effort(q)), ...routes.map((r) => ({ curve: smoothPath(r.points, r.clear), side: r.pumpSide }))];
     if (!ways.length) {
       const dx = a0.x - pumpAt.x;
       const dy = a0.y - pumpAt.y;
