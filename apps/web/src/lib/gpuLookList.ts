@@ -250,7 +250,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
   'gb-eagle': {
     ring: false,
     hub: '#2a2d33',
-    lights: [{ k: 'edge', x0: 0.32, x1: 0.64 }],
+    lights: [{ k: 'edge', x0: 0.45, x1: 0.64 }],
     open: true,
     plug: { at: 0.59 },
   },
@@ -320,11 +320,11 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     open: true,
     plug: { at: 0.5 },
   },
-  // PNY ARGB EPIC-X: light bars along the front and the top edge.
+  // PNY ARGB EPIC-X: lit ribs and arcs round the outer fans, and a lit name on the top edge.
   'pny-argb': {
     ring: false,
     hub: '#2a2d33',
-    lights: [{ k: 'edge', x0: 0.05, x1: 0.34 }],
+    lights: [],
     open: true,
     plug: { at: 0.46 },
   },
@@ -361,11 +361,11 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     open: true,
     plug: { at: 0.61, dark: 1 },
   },
-  // Challenger: plain black with grey trim, no lights.
+  // Challenger: plain black with grey trim, a light bar along the top edge's front at the bracket end.
   'asrock-challenger': {
     ring: false,
     hub: '#2a2d33',
-    lights: [],
+    lights: [{ k: 'edge', x0: 0.047, x1: 0.4, v: 0.055, tall: 0.07 }],
     open: true,
     plug: { at: 0.57 },
   },

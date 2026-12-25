@@ -621,7 +621,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     }
     // Printing: one picture under the raised pieces, cut away over the openings, and one over everything.
     const wide = yt - yb;
-    const holes = [...slots, ...(back.notch ? [quad(back.notch[0], back.notch[1], yt - back.notch[2], yt + 1)] : [])];
+    const holes = [...slots, ...(back.notch ? [gapOf(yt, ...back.notch)] : [])];
     const print = (list: ((g: CanvasRenderingContext2D) => void)[], z: number, cut: boolean) => {
       if (!list.length) return;
       const t = picture(len, wide, 4, (g) => {
@@ -726,7 +726,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     p.add(cap ? reg.mat({ color: cap, metalness: 0.6, roughness: 0.35 }) : lit && light ? light : disc, turned([[0.01, f], [hr * 0.74, f], [hr * 0.79, f + 0.3], [hr * 0.8, f + 0.9]], 48));
     p.add(hubRing ?? (F.rim ? steel : dark), turned([[hr * 0.8, f + 0.3], [hr * 0.81, f - 0.05], [hr * 0.84, f - 0.05], [hr * 0.85, f + 0.3]], 48));
     p.into(rotor, reg);
-    const cv = badge && badgeCanvas(badge, c.white && !badge.disc && !L.hubRing ? '#24262b' : badge.ink);
+    const cv = badge && badgeCanvas(badge, c.white && !badge.disc && !badge.keep && !L.hubRing ? '#24262b' : badge.ink);
     if (cv) {
       const t = reg.tex(new THREE.CanvasTexture(cv));
       t.colorSpace = THREE.SRGBColorSpace;
@@ -973,7 +973,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     };
     B.draw(pen);
     // A gap in the edge where the power plug sits, unless the plate covers it.
-    const notch: [number, number, number] | null = B.closed || c.fe || L.plug.hidden || h < 90 ? null : [plugX - plugW / 2 - 4, plugX + plugW / 2 + 4, 13];
+    const notch: [number, number, number] | null = B.closed || c.fe || L.plug.hidden || h < 90 ? null : B.gap ? [B.gap[0] * len, B.gap[1] * len, B.gap[2] * (yt - yb)] : [plugX - plugW / 2 - 4, plugX + plugW / 2 + 4, 13];
     const clear = (p: Pt[]) => !notch || p.every(([x, y]) => x < notch[0] - 1 || x > notch[1] + 1 || y < yt - notch[2] - 1.5);
     return { windows, slots: slots.filter(clear), screws: screws.filter((q) => clear([[q.x - 3, q.y + 3], [q.x + 3, q.y + 3]])), springs, raised, prints, over, notch, words: printed, fan: fan as { x: number; y: number; r: number } | null };
   }
@@ -1057,6 +1057,10 @@ function spring({ x, y, hx, hy }: Spring, d: number): Pt[] {
   const at = (sx: number, sy: number) => arm.map(([a, b]): Pt => [x + a * sx, y + b * sy]);
   return [...at(1, 1), ...at(-1, 1).reverse(), ...at(-1, -1), ...at(1, -1).reverse()];
 }
+/** How far the sides of the gap lean in: a wide, deep one has slanted ends. */
+const leanOf = (d: number) => (d > 16 ? d * 0.55 : 3);
+/** The gap itself, up past the top edge. */
+const gapOf = (top: number, xa: number, xb: number, d: number): Pt[] => [[xa + leanOf(d), top - d], [xb - leanOf(d), top - d], [xb, top + 1], [xa, top + 1]];
 /** An outline (anticlockwise) with a gap cut into its top edge from xa to xb, d deep. */
 function notched(p: Pt[], xa: number, xb: number, d: number): Pt[] {
   const top = Math.max(...p.map(([, y]) => y));
@@ -1067,8 +1071,9 @@ function notched(p: Pt[], xa: number, xb: number, d: number): Pt[] {
     if (y >= mid && x >= xb && (i < 0 || x < out[i]![0])) i = k;
   });
   if (i < 0) return p;
+  const lean = leanOf(d);
   const next = out[(i + 1) % out.length]!;
-  out.splice(i + 1, 0, [xb, out[i]![1]], [xb - 3, top - d], [xa + 3, top - d], [xa, next[1]]);
+  out.splice(i + 1, 0, [xb, out[i]![1]], [xb - lean, top - d], [xa + lean, top - d], [xa, next[1]]);
   return out;
 }
 

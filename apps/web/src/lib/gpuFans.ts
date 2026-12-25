@@ -23,6 +23,8 @@ export interface GpuFan extends BladeShape {
 const BROAD = { n: 7, root: 0.6, tip: 0.72, sweep: 32, curl: 13 };
 const NARROW = { n: 11, root: 0.72, tip: 0.8, sweep: 30, curl: 9 };
 const GIGABYTE: GpuFan = { n: 9, root: 0.7, tip: 0.86, sweep: 34, curl: 10, hub: 0.34, ribs: 3, counter: 1 };
+/** The broad ribbed blades of the 2025 cards. */
+const HAWK: GpuFan = { ...GIGABYTE, n: 7, root: 0.62, tip: 0.76, sweep: 38, curl: 13, hub: 0.38, ribs: 5 };
 const ZOTAC: GpuFan = { n: 10, root: 0.78, tip: 0.69, sweep: 42, curl: 8, hub: 0.42 };
 const XFX: GpuFan = { n: 13, root: 0.8, tip: 0.72, sweep: 11, curl: 6, hub: 0.38 };
 const MSI: GpuFan = { ...BROAD, hub: 0.31, ribs: 2 };
@@ -48,9 +50,9 @@ export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   'sapphire-nitro': { ...BROAD, hub: 0.32, counter: 1 },
   'sapphire-nitro-7': NITRO,
   'sapphire-nitro-79': NITRO,
-  'gb-windforce': { ...GIGABYTE, n: 11 },
+  'gb-windforce': HAWK,
   'gb-low': { ...BROAD, n: 7, root: 0.5, tip: 0.66, sweep: 24, hub: 0.44 },
-  'gb-eagle': GIGABYTE,
+  'gb-eagle': HAWK,
   'gb-gaming': { ...GIGABYTE, n: 7, root: 0.6, tip: 0.74, sweep: 33, curl: 13, hub: 0.4 },
   aorus: { ...GIGABYTE, n: 7, hub: 0.36 },
   'aorus-elite': { n: 7, root: 0.86, tip: 0.5, sweep: 46, curl: 6, hub: 0.36, round: 1, counter: 1 },

@@ -46,6 +46,14 @@ export interface GpuTop {
 
 /** Closed at the ends, open to the fins between. */
 const plain = (cover: number): GpuTop => ({ low: [[0, 1], [0.012, 1], [0.03, cover], [0.965, cover], [0.985, 1], [1, 1]] });
+/** PNY: the name on a slanted glossy plate with a pale outline. */
+const PNY_OC: GpuTop = {
+  ...plain(0.52),
+  pieces: [
+    { col: '#b9bcc1', long: 1, up: 0.35, p: [[0.19, 0.09], [0.5, 0.09], [0.555, 0.46], [0.245, 0.46]] },
+    { col: '#16171a', fin: 'gloss', long: 1, up: 0.5, p: [[0.2, 0.115], [0.496, 0.115], [0.543, 0.435], [0.247, 0.435]] },
+  ],
+};
 const ZOTAC: GpuTop = { low: [[0, 1], [0.01, 1], [0.03, 0.5], [0.76, 0.5], [0.95, 1], [1, 1]] };
 /** The Ventus cards' silver. */
 const VENTUS = '#b9bbbe';
@@ -164,8 +172,23 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
       { col: '#1b1c1f', fin: 'gloss', p: [[0.425, 0.05], [0.96, 0.05], [0.96, 0.34], [0.405, 0.34]] },
     ],
   },
-  'gb-windforce': { ...plain(0.48), struts: [[0.34, 0.34, 14], [0.68, 0.68, 14]] },
-  'gb-eagle': { ...plain(0.48), struts: [[0.34, 0.34, 14], [0.68, 0.68, 14]] },
+  // A brushed silver name plate with slanted ends at the bracket end, thin seams, and open fins from end to end.
+  'gb-windforce': {
+    low: [[0, 1], [0.025, 1], [0.05, 0.5], [0.95, 0.5], [0.975, 1], [1, 1]],
+    pieces: [
+      { col: '#17181a', up: 0.35, p: [[0.045, 0.06], [0.365, 0.06], [0.42, 0.45], [0.045, 0.45]] },
+      { col: '#a2a5a9', fin: 'coated', up: 0.7, p: [[0.052, 0.08], [0.36, 0.08], [0.405, 0.43], [0.085, 0.43], [0.052, 0.21]] },
+      ...[0, 1, 2, 3].map((i): Paint & { p: [number, number][]; up: number } => ({ col: '#101113', up: 0.35, p: [[0.425 + i * 0.024, 0.15], [0.434 + i * 0.024, 0.15], [0.451 + i * 0.024, 0.34], [0.442 + i * 0.024, 0.34]] })),
+    ],
+  },
+  // A silver name plate at the bracket end, five ticks before the name.
+  'gb-eagle': {
+    low: [[0, 1], [0.03, 1], [0.055, 0.48], [0.945, 0.48], [0.97, 1], [1, 1]],
+    pieces: [
+      { col: '#a7aaad', fin: 'coated', up: 0.5, p: [[0.05, 0.08], [0.34, 0.08], [0.43, 0.46], [0.05, 0.46]] },
+      ...[0, 1, 2, 3, 4].map((i): Paint & { p: [number, number][]; up: number } => ({ col: '#17181a', up: 0.62, p: [[0.066 + i * 0.012, 0.18], [0.071 + i * 0.012, 0.18], [0.071 + i * 0.012, 0.34], [0.066 + i * 0.012, 0.34]] })),
+    ],
+  },
   'gb-gaming': {
     low: [[0, 1], [0.015, 1], [0.04, 0.6], [0.05, 0.38], [0.95, 0.38], [0.96, 0.6], [0.985, 1], [1, 1]],
     rail: [[0.02, 0.41, 0.12], [0.57, 0.98, 0.1]],
@@ -189,11 +212,22 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   'zotac-solid': ZOTAC,
   'zotac-twin': ZOTAC,
   'zotac-amp': ZOTAC,
-  pny: plain(0.52),
+  pny: PNY_OC,
   'pny-slim': plain(0.55),
-  'pny-argb': plain(0.52),
-  'xfx-swift': plain(0.5),
-  'xfx-quicksilver': plain(0.5),
+  'pny-argb': PNY_OC,
+  // Deep at both ends for the names, shallower between, with a glossy trim along the front that swells at the ends.
+  'xfx-swift': {
+    low: [[0, 1], [0.012, 1], [0.02, 0.5], [0.25, 0.5], [0.29, 0.4], [0.68, 0.4], [0.73, 0.52], [1, 0.52]],
+    pieces: [{ col: '#1b1c1e', fin: 'gloss', up: 0.4, p: [[0.27, 0.02], [0.73, 0.02], [0.755, 0.1], [0.7, 0.25], [0.31, 0.25], [0.245, 0.1]] }],
+  },
+  // Long facets crossing from a wide end to a narrow middle.
+  'xfx-quicksilver': {
+    low: [[0, 1], [0.012, 1], [0.02, 0.5], [0.2, 0.5], [0.45, 0.36], [0.55, 0.36], [0.76, 0.5], [1, 0.5]],
+    pieces: [
+      { col: '#2d2e31', up: 0.4, p: [[0.2, 0.02], [0.5, 0.02], [0.62, 0.3], [0.48, 0.3]] },
+      { col: '#1f2022', up: 0.55, p: [[0.5, 0.02], [0.79, 0.02], [0.6, 0.2], [0.55, 0.14]] },
+    ],
+  },
   'xfx-mercury': plain(0.42),
   'asrock-steel-legend': {
     low: [[0, 0.56], [0.05, 0.54], [0.056, 0.36], [0.905, 0.36], [0.925, 0.7], [1, 0.71]],
@@ -202,7 +236,16 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
     ribs: [0.615, 0.825, 0.08, 0.23, 8],
   },
   'asrock-taichi': { low: [[0, 1], [0.012, 1], [0.03, 0.45], [0.4, 0.45], [0.43, 0.36], [0.72, 0.36], [0.76, 0.52], [0.91, 0.52], [0.95, 0.8], [0.955, 1], [1, 1]], sign: [0.03, 0.41, 0.09, 0.4], rail: [[0.012, 0.52, 0.2], [0.68, 0.96, 0.08]] },
-  'asrock-challenger': { low: [[0, 1], [0.03, 1], [0.05, 0.62], [0.42, 0.62], [0.46, 0.46], [0.95, 0.46], [0.98, 1], [1, 1]] },
+  // A thick block at the bracket end with the light along its front edge, stepping down to a thinner side.
+  'asrock-challenger': {
+    low: [[0, 1], [0.02, 0.62], [0.4, 0.62], [0.41, 0.42], [0.925, 0.42], [0.95, 0.86], [1, 0.86]],
+    pieces: [
+      { col: '#0d0d0e', up: 0.5, p: [[0.056, 0.24], [0.068, 0.17], [0.366, 0.17], [0.378, 0.24], [0.378, 0.5], [0.366, 0.56], [0.068, 0.56], [0.056, 0.5]] },
+      { col: '#242528', up: 0.8, p: [[0.063, 0.25], [0.072, 0.2], [0.362, 0.2], [0.371, 0.25], [0.371, 0.49], [0.362, 0.53], [0.072, 0.53], [0.063, 0.49]] },
+      { col: '#0b0b0c', fin: 'gloss', up: 1.05, p: [[0.078, 0.44], [0.1, 0.27], [0.118, 0.27], [0.096, 0.44]] },
+      { col: '#0b0b0c', fin: 'gloss', up: 1.05, p: [[0.318, 0.44], [0.34, 0.27], [0.358, 0.27], [0.336, 0.44]] },
+    ],
+  },
 };
 
 /** How much of the thickness is covered at this place along the card. */
