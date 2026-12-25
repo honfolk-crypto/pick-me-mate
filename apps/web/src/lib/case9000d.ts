@@ -284,6 +284,8 @@ const BLACK: CaseStyle = {
     const bars = (rad: string): Pt[] => [[19, 32], ...(o.rad === rad ? [] : [[149, 159] as Pt]), [282, 290]];
     for (const [a, b] of bars('top')) k.box('front', [a, 42, b, 54], 46 - D, 591 - D, m.shell);
     for (const [a, b] of bars('front')) k.box('front', [a, 104, b, 641], 615 - D, 624.5 - D, m.shell);
+    // The front's fans are screwed to these bars, not to ears of the steel.
+    for (const q of k.rails) if (q.zone.startsWith('front')) q.cut = 1;
     k.text('side', 'CORSAIR', 330, 48, 6.4, -16.9, { spacing: 0.12, color: o.white ? '#2b2e35' : '#8d929b' });
     // On the back: the doors' hinges, the place for a second, Mini-ITX system's power button, a cover for iCUE LINK cables, and
     // the thumbscrew cap over the upright slots.

@@ -1307,7 +1307,7 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       k.box('front', [4, 440, W - 4, 446], -46, -3, m.shell);
       // The power button is the notch in the top edge.
       k.plate('top', [D - 12, W - 113, D - 2, W - 77], 0, 0.6, m.trim, [], 2);
-      k.plate('front', [4, 4, W - 4, 438], 405 - D, 406.5 - D, m.inner, [105, 227, 349].map((v) => ({ c: [75, v] as Pt, rad: 57 })));
+      k.plate('front', [4, 4, W - 4, 438], 405 - D, 406.5 - D, m.inner, [105, 227, 349].map((v) => ({ c: [97, v] as Pt, rad: 57 })));
     },
     top(k) {
       const { W, m } = k;

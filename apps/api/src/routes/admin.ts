@@ -160,7 +160,7 @@ export const specSchemas = {
     psu: z.object({ t: z.array(z.string()).min(1), len: num(50, 400), sfx: z.number().optional(), pos: z.string(), at: z.enum(['front', 'front-up', 'side', 'top', 'edge', 'end', 'foot', 'floor', 'cross']).optional(), y: num(0, 700).optional(), z: num(0, 800).optional(), x: num(0, 700).optional(), turn: z.literal(1).optional(), away: z.literal(1).optional(), x1: num(0, 700).optional(), dn: z.literal(1).optional(), sw: z.literal(1).optional(), ga: num(100, 500).optional() }),
     lay: z.enum(['std', 'dual', 'itx']),
     bd: z.object({ x: z.number(), y: z.number() }),
-    tz: num(4, 200).optional(), ft: num(0, 60).optional(), slotsIn: num(0, 60).optional(), dr: z.tuple([num(0, 700), num(0, 700), num(0, 700), num(0, 700), num(0, 400), num(0, 400)]).optional(), sh: num(100, 800).optional(), sx: num(50, 800).optional(), rx: num(0, 200).optional(),
+    tz: num(4, 260).optional(), ft: num(0, 80).optional(), slotsIn: num(0, 60).optional(), dr: z.tuple([num(0, 700), num(0, 700), num(0, 700), num(0, 700), num(0, 400), num(0, 400)]).optional(), sh: num(100, 800).optional(), sx: num(50, 800).optional(), rx: num(0, 200).optional(),
     zones: z.array(zoneSchema).min(1).max(12),
     stock: z.array(z.tuple([z.string(), z.number(), z.number()]).rest(z.string())),
     rs: z.array(z.string()).optional(),

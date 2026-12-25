@@ -56,7 +56,8 @@
       "120": 3,
       "140": 2,
       "160": 2
-     }
+     },
+     "cz": 117.5
     },
     {
      "id": "top",
@@ -237,7 +238,8 @@
       "120": 3,
       "140": 2,
       "160": 2
-     }
+     },
+     "cz": 117.5
     },
     {
      "id": "top",
@@ -421,7 +423,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 112
     },
     {
      "id": "top",
@@ -604,7 +607,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 112
     },
     {
      "id": "top",
@@ -786,7 +790,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 115
     },
     {
      "id": "top",
@@ -944,7 +949,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 115
     },
     {
      "id": "top",
@@ -1108,7 +1114,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 107.5
     },
     {
      "id": "top",
@@ -1277,7 +1284,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 107.5
     },
     {
      "id": "top",
@@ -1449,7 +1457,8 @@
        289
       ]
      },
-     "outer": 1
+     "outer": 1,
+     "cz": 103
     },
     {
      "id": "top",
@@ -1598,7 +1607,8 @@
        289
       ]
      },
-     "outer": 1
+     "outer": 1,
+     "cz": 103
     },
     {
      "id": "top",
@@ -1772,7 +1782,12 @@
       "120": 83,
       "140": 63
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "140": {
+       "x": 285
+      }
+     }
     },
     {
      "id": "rear",
@@ -1948,7 +1963,12 @@
       "120": 83,
       "140": 63
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "140": {
+       "x": 285
+      }
+     }
     },
     {
      "id": "rear",
@@ -2968,7 +2988,8 @@
      "opts": {
       "120": 3
      },
-     "cz": 108
+     "cz": 108,
+     "outer": 1
     },
     {
      "id": "top",
@@ -3107,7 +3128,8 @@
      "opts": {
       "120": 3
      },
-     "cz": 108
+     "cz": 108,
+     "outer": 1
     },
     {
      "id": "top",
@@ -3603,7 +3625,8 @@
        167,
        309
       ]
-     }
+     },
+     "cz": 113
     },
     {
      "id": "top",
@@ -3776,7 +3799,8 @@
        167,
        309
       ]
-     }
+     },
+     "cz": 113
     },
     {
      "id": "top",
@@ -3938,7 +3962,8 @@
      "rad": [],
      "opts": {
       "140": 2
-     }
+     },
+     "cz": 110
     },
     {
      "id": "top",
@@ -4108,7 +4133,8 @@
      "rad": [],
      "opts": {
       "140": 2
-     }
+     },
+     "cz": 110
     },
     {
      "id": "top",
@@ -4279,7 +4305,8 @@
      "rad": [],
      "opts": {
       "140": 2
-     }
+     },
+     "cz": 110
     },
     {
      "id": "top",
@@ -4832,7 +4859,8 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 115
     },
     {
      "id": "top",
@@ -5012,7 +5040,8 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 115
     },
     {
      "id": "top",
@@ -5939,7 +5968,8 @@
       "120": 3,
       "140": 2,
       "200": 2
-     }
+     },
+     "cz": 119.5
     },
     {
      "id": "top",
@@ -6128,7 +6158,8 @@
       "120": 3,
       "140": 2,
       "200": 2
-     }
+     },
+     "cz": 119.5
     },
     {
      "id": "top",
@@ -9591,7 +9622,12 @@
       "120": 60,
       "140": 60
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "120": {
+       "x": 300
+      }
+     }
     },
     {
      "id": "top",
@@ -9772,7 +9808,12 @@
       "120": 60,
       "140": 60
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "120": {
+       "x": 300
+      }
+     }
     },
     {
      "id": "top",
@@ -9953,7 +9994,12 @@
       "120": 60,
       "140": 60
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "120": {
+       "x": 300
+      }
+     }
     },
     {
      "id": "top",
@@ -11160,7 +11206,12 @@
       "120": 3,
       "140": 2
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "140": {
+       "x": 296
+      }
+     }
     },
     {
      "id": "top",
@@ -11344,7 +11395,12 @@
       "120": 3,
       "140": 2
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "140": {
+       "x": 296
+      }
+     }
     },
     {
      "id": "top",
@@ -11536,7 +11592,8 @@
        66
       ]
      },
-     "cz": 110
+     "cz": 110,
+     "outer": 1
     },
     {
      "id": "top",
@@ -11686,7 +11743,8 @@
        66
       ]
      },
-     "cz": 110
+     "cz": 110,
+     "outer": 1
     },
     {
      "id": "top",
@@ -11831,7 +11889,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 122.5
     },
     {
      "id": "top",
@@ -11994,7 +12053,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 122.5
     },
     {
      "id": "top",
@@ -12172,7 +12232,8 @@
        304
       ]
      },
-     "outer": 1
+     "outer": 1,
+     "cz": 107.5
     },
     {
      "id": "top",
@@ -12332,7 +12393,8 @@
        304
       ]
      },
-     "outer": 1
+     "outer": 1,
+     "cz": 107.5
     },
     {
      "id": "top",
@@ -12479,7 +12541,12 @@
       "120": 3,
       "140": 2
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "140": {
+       "x": 307
+      }
+     }
     },
     {
      "id": "top",
@@ -12631,7 +12698,12 @@
       "120": 3,
       "140": 2
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "140": {
+       "x": 307
+      }
+     }
     },
     {
      "id": "top",
@@ -12788,15 +12860,15 @@
       "140": 3
      },
      "at": {
-      "140": [
-       38,
-       175,
-       313
-      ],
       "120": [
        48,
        185,
        323
+      ],
+      "140": [
+       38,
+       175,
+       313
       ]
      },
      "cz": 114
@@ -12943,15 +13015,15 @@
       "140": 3
      },
      "at": {
-      "140": [
-       38,
-       175,
-       313
-      ],
       "120": [
        48,
        185,
        323
+      ],
+      "140": [
+       38,
+       175,
+       313
       ]
      },
      "cz": 114
@@ -13095,7 +13167,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 105
     },
     {
      "id": "top",
@@ -13242,7 +13315,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 105
     },
     {
      "id": "top",
@@ -13373,7 +13447,7 @@
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 396,
+     "x": 401,
      "y": 30,
      "w": 25,
      "from": "t",
@@ -13392,7 +13466,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 115.5
     },
     {
      "id": "top",
@@ -13523,7 +13598,7 @@
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 396,
+     "x": 401,
      "y": 30,
      "w": 25,
      "from": "t",
@@ -13542,7 +13617,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 115.5
     },
     {
      "id": "top",
@@ -13692,7 +13768,8 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 115
     },
     {
      "id": "top",
@@ -13864,7 +13941,8 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "cz": 115
     },
     {
      "id": "top",
@@ -14395,7 +14473,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 115
     },
     {
      "id": "top",
@@ -14539,7 +14618,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 115
     },
     {
      "id": "top",
@@ -14697,7 +14777,8 @@
        195
       ]
      },
-     "cz": 115
+     "cz": 115,
+     "outer": 1
     },
     {
      "id": "top",
@@ -14858,7 +14939,8 @@
        195
       ]
      },
-     "cz": 115
+     "cz": 115,
+     "outer": 1
     },
     {
      "id": "top",
@@ -15010,7 +15092,8 @@
        187,
        326
       ]
-     }
+     },
+     "cz": 115
     },
     {
      "id": "top",
@@ -15193,7 +15276,8 @@
        187,
        326
       ]
-     }
+     },
+     "cz": 115
     },
     {
      "id": "top",
@@ -17445,7 +17529,7 @@
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 396,
+     "x": 401,
      "y": 30,
      "w": 25,
      "from": "t",
@@ -17464,7 +17548,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 115.5
     },
     {
      "id": "top",
@@ -17599,7 +17684,7 @@
      "id": "front",
      "label": "Front",
      "ax": "v",
-     "x": 396,
+     "x": 401,
      "y": 30,
      "w": 25,
      "from": "t",
@@ -17618,7 +17703,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 115.5
     },
     {
      "id": "top",
@@ -18152,7 +18238,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 107.5
     },
     {
      "id": "top",
@@ -18290,7 +18377,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 107.5
     },
     {
      "id": "top",
@@ -19520,7 +19608,15 @@
       "120": 81,
       "140": 81
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "120": {
+       "x": 338
+      },
+      "140": {
+       "x": 328
+      }
+     }
     },
     {
      "id": "top",
@@ -19708,7 +19804,15 @@
       "120": 81,
       "140": 81
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "120": {
+       "x": 338
+      },
+      "140": {
+       "x": 328
+      }
+     }
     },
     {
      "id": "top",
@@ -20245,7 +20349,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 112
     },
     {
      "id": "top",
@@ -20429,7 +20534,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "cz": 112
     },
     {
      "id": "top",
@@ -59745,6 +59851,11 @@
        209,
        349
       ]
+     },
+     "own": {
+      "120": {
+       "x": 335
+      }
      }
     },
     {
@@ -59925,6 +60036,11 @@
        209,
        349
       ]
+     },
+     "own": {
+      "120": {
+       "x": 335
+      }
      }
     },
     {
@@ -60090,7 +60206,12 @@
       140,
       240
      ],
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "120": {
+       "x": 290
+      }
+     }
     },
     {
      "id": "top",
@@ -60262,7 +60383,12 @@
       140,
       240
      ],
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "120": {
+       "x": 290
+      }
+     }
     },
     {
      "id": "top",
@@ -60777,7 +60903,8 @@
       140,
       240,
       280
-     ]
+     ],
+     "cz": 103
     },
     {
      "id": "top",
@@ -60924,7 +61051,8 @@
       140,
       240,
       280
-     ]
+     ],
+     "cz": 103
     },
     {
      "id": "top",
@@ -61083,7 +61211,8 @@
        172
       ]
      },
-     "cz": 110
+     "cz": 110,
+     "outer": 1
     },
     {
      "id": "top",
@@ -61239,7 +61368,8 @@
        172
       ]
      },
-     "cz": 110
+     "cz": 110,
+     "outer": 1
     },
     {
      "id": "top",
@@ -61394,7 +61524,8 @@
        195,
        328
       ]
-     }
+     },
+     "cz": 105
     },
     {
      "id": "top",
@@ -61548,7 +61679,8 @@
        195,
        328
       ]
-     }
+     },
+     "cz": 105
     },
     {
      "id": "top",
@@ -61915,7 +62047,12 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "own": {
+      "120": {
+       "y": 72
+      }
+     }
     },
     {
      "id": "top",
@@ -62079,7 +62216,12 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "own": {
+      "120": {
+       "y": 72
+      }
+     }
     },
     {
      "id": "top",
@@ -62240,15 +62382,15 @@
      "rad": [],
      "at": {
       "120": [
-       197,
-       317
+       317,
+       197
       ],
       "140": [
-       170,
-       310
+       295,
+       155
       ]
      },
-     "cz": 130,
+     "cz": 116,
      "outer": 1
     },
     {
@@ -62362,7 +62504,7 @@
     "Thermaltake lists no front radiator. Radiators go on top (up to 360 mm), on the side mount beside the motherboard (up to 360 mm, Thermaltake calls it \"MB side\") or at the rear (120 mm).",
     "The expansion slots rotate for a vertical graphics card. Thermaltake lists the card width limit as 157 mm.",
     "Drives: 1 × 3.5\" + 1 × 2.5\", or 2 × 2.5\". Takes hidden-connector (back-connect) ATX and Micro-ATX boards.",
-    "The front fans sit behind the slats, on the front of the steel frame. Thermaltake doesn't publish their exact heights."
+    "The front fans sit behind the slats, on the front of the steel frame. Their heights are read from the manual's drawings."
    ],
    "src": [
     "Thermaltake Retro 360 TG spec page and manual",
@@ -62486,7 +62628,7 @@
      "label": "Front",
      "ax": "v",
      "x": 392.6,
-     "y": 144,
+     "y": 118,
      "w": 25,
      "from": "t",
      "inw": [
@@ -62500,11 +62642,11 @@
      "rad": [],
      "at": {
       "120": [
-       144,
-       264
+       238,
+       118
       ]
      },
-     "cz": 120,
+     "cz": 109,
      "outer": 1
     },
     {
@@ -62594,7 +62736,7 @@
     "Thermaltake lists no front radiator: top up to 280 mm, rear 120 mm.",
     "Graphics cards up to 370 mm long and 103 mm thick; a card holder is built in.",
     "Drives: 2 × 3.5\" + 1 × 2.5\", or 3 × 2.5\". Thermaltake suggests a power supply of about 180 mm.",
-    "The front fans sit behind the slats, on the front of the steel frame. Thermaltake doesn't publish their exact heights."
+    "The front fans sit behind the slats, on the front of the steel frame. Their heights are read from the manual's drawings."
    ],
    "src": [
     "Thermaltake Retro 260 TG spec page and manual",
@@ -62931,18 +63073,19 @@
       "140": 3
      },
      "at": {
-      "140": [
-       41,
-       180,
-       320
-      ],
       "120": [
        55,
        193,
        330
+      ],
+      "140": [
+       41,
+       180,
+       320
       ]
      },
-     "cz": 122.5
+     "cz": 122.5,
+     "outer": 1
     },
     {
      "id": "top",
@@ -63116,18 +63259,19 @@
       "140": 3
      },
      "at": {
-      "140": [
-       41,
-       180,
-       320
-      ],
       "120": [
        55,
        193,
        330
+      ],
+      "140": [
+       41,
+       180,
+       320
       ]
      },
-     "cz": 122.5
+     "cz": 122.5,
+     "outer": 1
     },
     {
      "id": "top",
@@ -66930,7 +67074,8 @@
      "th": {
       "120": 63,
       "140": 63
-     }
+     },
+     "cz": 112.5
     },
     {
      "id": "top",
@@ -67098,7 +67243,8 @@
      "th": {
       "120": 63,
       "140": 63
-     }
+     },
+     "cz": 112.5
     },
     {
      "id": "top",
@@ -68000,7 +68146,12 @@
       "120": 3,
       "140": 2
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "140": {
+       "x": 302
+      }
+     }
     },
     {
      "id": "top",
@@ -68202,7 +68353,12 @@
       "120": 3,
       "140": 2
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "140": {
+       "x": 302
+      }
+     }
     },
     {
      "id": "top",
@@ -70908,13 +71064,13 @@
       "140": 2
      },
      "at": {
-      "140": [
-       38.4,
-       192.6
-      ],
       "120": [
        48.4,
        202.6
+      ],
+      "140": [
+       38.4,
+       192.6
       ]
      },
      "back": 1,
@@ -71034,13 +71190,13 @@
       "140": 2
      },
      "at": {
-      "140": [
-       38.4,
-       192.6
-      ],
       "120": [
        48.4,
        202.6
+      ],
+      "140": [
+       38.4,
+       192.6
       ]
      },
      "back": 1,
@@ -73015,8 +73171,7 @@
       ]
      },
      "cz": 154,
-     "czRad": 170,
-     "outer": 1
+     "czRad": 170
     },
     {
      "id": "side",
@@ -73208,8 +73363,7 @@
       ]
      },
      "cz": 154,
-     "czRad": 170,
-     "outer": 1
+     "czRad": 170
     },
     {
      "id": "side",
@@ -73402,8 +73556,7 @@
       ]
      },
      "cz": 154,
-     "czRad": 170,
-     "outer": 1
+     "czRad": 170
     },
     {
      "id": "side",
@@ -73595,8 +73748,7 @@
       ]
      },
      "cz": 154,
-     "czRad": 170,
-     "outer": 1
+     "czRad": 170
     },
     {
      "id": "side",
@@ -73789,8 +73941,7 @@
       ]
      },
      "cz": 154,
-     "czRad": 170,
-     "outer": 1
+     "czRad": 170
     },
     {
      "id": "side",
@@ -85314,7 +85465,12 @@
       "120": 3,
       "140": 2
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "140": {
+       "x": 302
+      }
+     }
     },
     {
      "id": "top",
@@ -85516,7 +85672,12 @@
       "120": 3,
       "140": 2
      },
-     "tray": 1
+     "tray": 1,
+     "own": {
+      "140": {
+       "x": 302
+      }
+     }
     },
     {
      "id": "top",
@@ -85736,7 +85897,8 @@
        378
       ]
      },
-     "cz": 124
+     "cz": 124,
+     "outer": 1
     },
     {
      "id": "top",
@@ -85943,7 +86105,8 @@
        378
       ]
      },
-     "cz": 124
+     "cz": 124,
+     "outer": 1
     },
     {
      "id": "top",
@@ -95496,6 +95659,11 @@
        39.4,
        184.4
       ]
+     },
+     "own": {
+      "120": {
+       "x": 287
+      }
      }
     },
     {
@@ -95675,6 +95843,11 @@
        39.4,
        184.4
       ]
+     },
+     "own": {
+      "120": {
+       "x": 287
+      }
      }
     },
     {
@@ -96776,7 +96949,12 @@
       "140": 3
      },
      "tray": 1,
-     "cz": 107.5
+     "cz": 107.5,
+     "own": {
+      "120": {
+       "x": 336.5
+      }
+     }
     },
     {
      "id": "top",
@@ -96957,7 +97135,12 @@
       "140": 3
      },
      "tray": 1,
-     "cz": 107.5
+     "cz": 107.5,
+     "own": {
+      "120": {
+       "x": 336.5
+      }
+     }
     },
     {
      "id": "top",
@@ -97138,7 +97321,12 @@
       "140": 3
      },
      "tray": 1,
-     "cz": 107.5
+     "cz": 107.5,
+     "own": {
+      "120": {
+       "x": 336.5
+      }
+     }
     },
     {
      "id": "top",
@@ -97335,7 +97523,12 @@
       "140": 3
      },
      "tray": 1,
-     "cz": 107.5
+     "cz": 107.5,
+     "own": {
+      "120": {
+       "x": 336.5
+      }
+     }
     },
     {
      "id": "top",
@@ -99836,7 +100029,12 @@
       "140": 3
      },
      "tray": 1,
-     "cz": 112
+     "cz": 112,
+     "own": {
+      "120": {
+       "x": 325
+      }
+     }
     },
     {
      "id": "top",
@@ -99996,7 +100194,12 @@
       "140": 3
      },
      "tray": 1,
-     "cz": 112
+     "cz": 112,
+     "own": {
+      "120": {
+       "x": 325
+      }
+     }
     },
     {
      "id": "top",
@@ -100156,7 +100359,12 @@
       "140": 3
      },
      "tray": 1,
-     "cz": 112
+     "cz": 112,
+     "own": {
+      "120": {
+       "x": 325
+      }
+     }
     },
     {
      "id": "top",
@@ -106473,14 +106681,14 @@
       "160": 2
      },
      "at": {
-      "160": [
-       82,
-       246
-      ],
       "120": [
        64,
        184,
        304
+      ],
+      "160": [
+       82,
+       246
       ]
      },
      "cz": 117.5
@@ -106682,14 +106890,14 @@
       "160": 2
      },
      "at": {
-      "160": [
-       82,
-       246
-      ],
       "120": [
        64,
        184,
        304
+      ],
+      "160": [
+       82,
+       246
       ]
      },
      "cz": 117.5
@@ -113123,149 +113331,6 @@
  },
  {
   "category": "case",
-  "slug": "case-silverstone-fara-312z",
-  "name": "FARA 312Z",
-  "brand": "SilverStone",
-  "type": "Micro tower",
-  "samplePriceCents": null,
-  "mpn": "SST-FA312Z-BG",
-  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_312z/",
-  "specs": {
-   "D": 412.5,
-   "W": 220,
-   "H": 410,
-   "ff": [
-    "mATX",
-    "ITX"
-   ],
-   "gp": 365,
-   "cc": 173,
-   "psu": {
-    "t": [
-     "ATX"
-    ],
-    "len": 217,
-    "pos": "bottom rear, under the PSU shroud"
-   },
-   "lay": "std",
-   "bd": {
-    "x": 5,
-    "y": 47.5
-   },
-   "zones": [
-    {
-     "id": "front",
-     "label": "Front",
-     "ax": "v",
-     "x": 367,
-     "y": 58,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      -1,
-      0
-     ],
-     "dir": "in",
-     "rad": [
-      120,
-      140,
-      240,
-      280
-     ],
-     "opts": {
-      "120": 2,
-      "140": 2
-     },
-     "cz": 110
-    },
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 30,
-     "y": 7,
-     "w": 284,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      140,
-      240,
-      280
-     ],
-     "opts": {
-      "120": 2,
-      "140": 2
-     },
-     "cz": 136
-    },
-    {
-     "id": "rear",
-     "label": "Rear",
-     "ax": "v",
-     "x": 2,
-     "y": 52.5,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      1,
-      0
-     ],
-     "dir": "out",
-     "rad": [
-      120
-     ],
-     "opts": {
-      "120": 1
-     },
-     "cz": 143
-    }
-   ],
-   "stock": [
-    [
-     "front",
-     2,
-     140,
-     "rgb"
-    ]
-   ],
-   "sv": 1,
-   "tz": 22.5,
-   "ft": 20.4,
-   "sh": 296,
-   "sx": 327,
-   "inc": "2 × 140 mm ARGB (front)",
-   "notes": [
-    "PSU up to 193 mm with the drive cage in its front position.",
-    "Memory must be under 24 mm tall for a 280 mm top radiator."
-   ],
-   "src": [
-    "SilverStone",
-    "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_312z/"
-   ],
-   "look": {
-    "col": [
-     [
-      "Black",
-      "#1d1e21"
-     ]
-    ],
-    "fr": "mesh",
-    "sd": [
-     "glass"
-    ],
-    "tp": "mesh",
-    "ref": "maker's straight-on pictures of the front, back and sides"
-   }
-  }
- },
- {
-  "category": "case",
   "slug": "case-silverstone-fara-311",
   "name": "FARA 311",
   "brand": "SilverStone",
@@ -113296,7 +113361,7 @@
    "lay": "std",
    "bd": {
     "x": 8,
-    "y": 103.0
+    "y": 103
    },
    "zones": [
     {
@@ -114086,7 +114151,8 @@
       "120": 3,
       "140": 2,
       "200": 2
-     }
+     },
+     "cz": 119.5
     },
     {
      "id": "top",
@@ -114287,7 +114353,8 @@
       "120": 3,
       "140": 2,
       "200": 2
-     }
+     },
+     "cz": 119.5
     },
     {
      "id": "top",
@@ -133209,7 +133276,8 @@
        167,
        309
       ]
-     }
+     },
+     "cz": 113
     },
     {
      "id": "top",
@@ -133382,7 +133450,8 @@
        167,
        309
       ]
-     }
+     },
+     "cz": 113
     },
     {
      "id": "top",
@@ -133636,6 +133705,4387 @@
     ],
     "tp": "mesh",
     "ref": "reviewer's photographs of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ax1000-tg",
+  "name": "AX1000 TG Black",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11W-00F1WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/ax1000-tg-ai-workstation-chassis",
+  "specs": {
+   "D": 670,
+   "W": 475,
+   "H": 685,
+   "rx": 1.4,
+   "slotsIn": 13,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 335,
+    "len": 220,
+    "pos": "bottom rear, in the open (no shroud)"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19.6,
+    "y": 143.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 628,
+     "y": 33,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       78.6,
+       198.6,
+       318.6,
+       438.6
+      ],
+      "140": [
+       33,
+       173,
+       313,
+       453
+      ]
+     },
+     "cz": 127
+    },
+    {
+     "id": "front2",
+     "label": "Front, behind the drive bays",
+     "ax": "v",
+     "x": 628,
+     "y": 147,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       177,
+       297,
+       417
+      ],
+      "140": [
+       147,
+       287,
+       427
+      ]
+     },
+     "cz": 347.5
+    },
+    {
+     "id": "top",
+     "label": "Top, over the motherboard",
+     "ax": "h",
+     "x": 55,
+     "y": 18.5,
+     "w": 560,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       88,
+       208,
+       328,
+       448
+      ],
+      "140": [
+       55,
+       195,
+       335,
+       475
+      ]
+     },
+     "cz": 324.2
+    },
+    {
+     "id": "top2",
+     "label": "Top, far side",
+     "ax": "h",
+     "x": 55,
+     "y": 18.5,
+     "w": 560,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       88,
+       208,
+       328,
+       448
+      ],
+      "140": [
+       55,
+       195,
+       335,
+       475
+      ]
+     },
+     "cz": 150.7,
+     "over": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 147.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       157.6
+      ],
+      "140": [
+       147.6
+      ]
+     },
+     "cz": 388.6
+    },
+    {
+     "id": "rear2",
+     "label": "Rear, far side",
+     "ax": "v",
+     "x": 2,
+     "y": 357.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       367.5
+      ],
+      "140": [
+       357.5
+      ]
+     },
+     "cz": 89.5,
+     "over": 1
+    },
+    {
+     "id": "sidepanel",
+     "label": "Far side, upper row",
+     "ax": "fh",
+     "x": 49,
+     "y": 108,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       89,
+       209,
+       329,
+       449
+      ],
+      "140": [
+       49,
+       189,
+       329,
+       469
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 118
+      }
+     },
+     "cz": 24,
+     "back": 1
+    },
+    {
+     "id": "sidepanel2",
+     "label": "Far side, lower row",
+     "ax": "fh",
+     "x": 49,
+     "y": 375.5,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       89,
+       209,
+       329,
+       449
+      ],
+      "140": [
+       49,
+       189,
+       329,
+       469
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 385.5
+      }
+     },
+     "cz": 24,
+     "back": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 252,
+   "ft": 73,
+   "inc": "No fans included",
+   "notes": [
+    "Holds two whole computers, one each side of a wall down the middle; the builder shows the one behind the glass. Each has its own ports at the front.",
+    "Also takes XL-ATX, SSI-CEB and SSI-EEB boards. Graphics cards fit up to 630 mm with the drive rack taken out.",
+    "24 drives fit in the two racks. Four 120 or 140 mm fans fit on the floor instead of drives; they are not shown.",
+    "684 mm deep with the door's hinges and 490 mm wide with its lock and handle."
+   ],
+   "src": [
+    "Thermaltake AX1000 manual",
+    "https://file.thermaltake.com/file/qig/AX1000_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#37383c"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-ax1000-tg-snow",
+  "name": "AX1000 TG Snow",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11W-00F6WN-00",
+  "makerUrl": "https://thermaltake.com.au/products/ax1000-tg-snow-ai-workstation-chassis",
+  "specs": {
+   "D": 670,
+   "W": 475,
+   "H": 685,
+   "rx": 1.4,
+   "slotsIn": 13,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 335,
+    "len": 220,
+    "pos": "bottom rear, in the open (no shroud)"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19.6,
+    "y": 143.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 628,
+     "y": 33,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       78.6,
+       198.6,
+       318.6,
+       438.6
+      ],
+      "140": [
+       33,
+       173,
+       313,
+       453
+      ]
+     },
+     "cz": 127
+    },
+    {
+     "id": "front2",
+     "label": "Front, behind the drive bays",
+     "ax": "v",
+     "x": 628,
+     "y": 147,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       177,
+       297,
+       417
+      ],
+      "140": [
+       147,
+       287,
+       427
+      ]
+     },
+     "cz": 347.5
+    },
+    {
+     "id": "top",
+     "label": "Top, over the motherboard",
+     "ax": "h",
+     "x": 55,
+     "y": 18.5,
+     "w": 560,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       88,
+       208,
+       328,
+       448
+      ],
+      "140": [
+       55,
+       195,
+       335,
+       475
+      ]
+     },
+     "cz": 324.2
+    },
+    {
+     "id": "top2",
+     "label": "Top, far side",
+     "ax": "h",
+     "x": 55,
+     "y": 18.5,
+     "w": 560,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       88,
+       208,
+       328,
+       448
+      ],
+      "140": [
+       55,
+       195,
+       335,
+       475
+      ]
+     },
+     "cz": 150.7,
+     "over": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 147.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       157.6
+      ],
+      "140": [
+       147.6
+      ]
+     },
+     "cz": 388.6
+    },
+    {
+     "id": "rear2",
+     "label": "Rear, far side",
+     "ax": "v",
+     "x": 2,
+     "y": 357.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       367.5
+      ],
+      "140": [
+       357.5
+      ]
+     },
+     "cz": 89.5,
+     "over": 1
+    },
+    {
+     "id": "sidepanel",
+     "label": "Far side, upper row",
+     "ax": "fh",
+     "x": 49,
+     "y": 108,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       89,
+       209,
+       329,
+       449
+      ],
+      "140": [
+       49,
+       189,
+       329,
+       469
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 118
+      }
+     },
+     "cz": 24,
+     "back": 1
+    },
+    {
+     "id": "sidepanel2",
+     "label": "Far side, lower row",
+     "ax": "fh",
+     "x": 49,
+     "y": 375.5,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4
+     },
+     "at": {
+      "120": [
+       89,
+       209,
+       329,
+       449
+      ],
+      "140": [
+       49,
+       189,
+       329,
+       469
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 385.5
+      }
+     },
+     "cz": 24,
+     "back": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 252,
+   "ft": 73,
+   "inc": "No fans included",
+   "notes": [
+    "Holds two whole computers, one each side of a wall down the middle; the builder shows the one behind the glass. Each has its own ports at the front.",
+    "Also takes XL-ATX, SSI-CEB and SSI-EEB boards. Graphics cards fit up to 630 mm with the drive rack taken out.",
+    "24 drives fit in the two racks. Four 120 or 140 mm fans fit on the floor instead of drives; they are not shown.",
+    "684 mm deep with the door's hinges and 490 mm wide with its lock and handle."
+   ],
+   "src": [
+    "Thermaltake AX1000 manual",
+    "https://file.thermaltake.com/file/qig/AX1000_Manual.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scaled drawings",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-s300-tg",
+  "name": "S300 TG Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1P5-00M1WN-00",
+  "makerUrl": "https://thermaltake.com/s300-tg-mid-tower.html",
+  "specs": {
+   "D": 493,
+   "W": 230,
+   "H": 508,
+   "rx": 13,
+   "slotsIn": 5,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 120,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.8,
+    "y": 58.9
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 420.6,
+     "y": 20,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       50,
+       170,
+       290
+      ],
+      "140": [
+       20,
+       160,
+       300
+      ],
+      "200": [
+       46.6,
+       246.6
+      ]
+     },
+     "cz": 115.4
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 32,
+     "y": 3,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 1
+     },
+     "at": {
+      "120": [
+       32,
+       152,
+       272
+      ],
+      "140": [
+       60,
+       200
+      ],
+      "200": [
+       110
+      ]
+     },
+     "cz": 117.6,
+     "czRad": 146
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 15,
+     "y": 43,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       57
+      ],
+      "140": [
+       43
+      ]
+     },
+     "cz": 151
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 27,
+   "ft": 36,
+   "sh": 374,
+   "sx": 281,
+   "inc": "1 × 120 mm fan at the rear",
+   "notes": [
+    "Thermaltake lists it as 493 mm high and 508 mm deep, but its own drawings and pictures show those two the other way round; it is drawn that way.",
+    "Graphics cards over 280 mm need the room a reservoir would take.",
+    "Three more 120 mm fans or a 360 mm radiator fit beside the motherboard with the drive cage taken out. They are not shown."
+   ],
+   "src": [
+    "Thermaltake S300 TG manual",
+    "https://file.thermaltake.com/pub/media/productattach/c/a/ca-1p5-00m1wn-00_s300_tg_manual_191031.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2e2f33"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-s300-tg-snow",
+  "name": "S300 TG Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1P5-00M6WN-00",
+  "makerUrl": "https://thermaltake.com/s300-tg-mid-tower.html",
+  "specs": {
+   "D": 493,
+   "W": 230,
+   "H": 508,
+   "rx": 13,
+   "slotsIn": 5,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 120,
+    "len": 200,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.8,
+    "y": 58.9
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 420.6,
+     "y": 20,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3,
+      "200": 2
+     },
+     "at": {
+      "120": [
+       50,
+       170,
+       290
+      ],
+      "140": [
+       20,
+       160,
+       300
+      ],
+      "200": [
+       46.6,
+       246.6
+      ]
+     },
+     "cz": 115.4
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 32,
+     "y": 3,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "200": 1
+     },
+     "at": {
+      "120": [
+       32,
+       152,
+       272
+      ],
+      "140": [
+       60,
+       200
+      ],
+      "200": [
+       110
+      ]
+     },
+     "cz": 117.6,
+     "czRad": 146
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 15,
+     "y": 43,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       57
+      ],
+      "140": [
+       43
+      ]
+     },
+     "cz": 151
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 27,
+   "ft": 36,
+   "sh": 374,
+   "sx": 281,
+   "inc": "1 × 120 mm fan at the rear",
+   "notes": [
+    "Thermaltake lists it as 493 mm high and 508 mm deep, but its own drawings and pictures show those two the other way round; it is drawn that way.",
+    "Graphics cards over 280 mm need the room a reservoir would take.",
+    "Three more 120 mm fans or a 360 mm radiator fit beside the motherboard with the drive cage taken out. They are not shown."
+   ],
+   "src": [
+    "Thermaltake S300 TG manual",
+    "https://file.thermaltake.com/pub/media/productattach/c/a/ca-1p5-00m1wn-00_s300_tg_manual_191031.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#ececee"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-v100",
+  "name": "V100 Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1K7-00M1NN-00",
+  "makerUrl": "https://thermaltake.com/v100.html",
+  "specs": {
+   "D": 450,
+   "W": 190,
+   "H": 470,
+   "rx": 8,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 96,
+    "len": 170,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9.7,
+    "y": 58.6
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 415.6,
+     "y": 68,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       68,
+       188,
+       308
+      ],
+      "140": [
+       88,
+       228
+      ]
+     },
+     "cz": 96,
+     "outer": 1,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 39.5,
+     "y": 4.4,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       59.5,
+       179.5
+      ],
+      "140": [
+       39.5,
+       179.5
+      ]
+     },
+     "cz": 95.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 9.5,
+     "y": 62.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 125
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 9,
+   "ft": 7,
+   "sh": 370,
+   "sx": 360,
+   "inc": "1 × 120 mm fan at the rear",
+   "notes": [
+    "Thermaltake gives the depth as 410 mm, which is the steel body alone. With the plastic front it measures about 450 mm in its pictures, and is drawn that way.",
+    "Two 5.25-inch drives fit at the top of the front.",
+    "Both side panels are steel, without a window."
+   ],
+   "src": [
+    "Thermaltake V100 manual",
+    "https://file.thermaltake.com/pub/media/productattach/db/support/usermanual/_546ef0aae3724204a6b9d341d00b1708.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2a2b2e"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings and straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-core-p3-tg-red",
+  "name": "Core P3 TG Red Edition",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1G4-00M3WN-03",
+  "makerUrl": "https://thermaltake.com/core-p3-tempered-glass-red-edition.html",
+  "specs": {
+   "D": 470,
+   "W": 333,
+   "H": 512,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 280,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "in the open, under the motherboard",
+    "at": "floor",
+    "x1": 226,
+    "y": 370,
+    "z": 200
+   },
+   "lay": "std",
+   "bd": {
+    "x": 19,
+    "y": 27.9
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 303,
+     "y": 19,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "tray": 1,
+     "cz": 137.4,
+     "czRad": 164.6
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "rx": 1.4,
+   "tz": 124,
+   "ft": 42,
+   "inc": "No fans included",
+   "notes": [
+    "An open frame: glass on one side only, open at the top, the back, the front and the bottom.",
+    "The 280 mm for graphics cards is with fans or a radiator beside the motherboard. With nothing there, Thermaltake allows 450 mm.",
+    "The slot bracket turns, so a card can stand upright (riser cable sold separately).",
+    "It can also lie flat on four rubber feet or hang on a wall."
+   ],
+   "src": [
+    "Thermaltake Core P3 manual",
+    "https://file.thermaltake.com/pub/media/productattach/c/a/ca-1g4-00m1wn-00_core_p3_manual_160919.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Red",
+      "#b3262f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings and straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-core-w100",
+  "name": "Core W100 Black",
+  "brand": "Thermaltake",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1F2-00F1WN-00",
+  "makerUrl": "https://thermaltake.com/core-w100.html",
+  "specs": {
+   "D": 678,
+   "W": 310,
+   "H": 677,
+   "rx": 1,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 470,
+   "cc": 200,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 168,
+    "len": 180,
+    "pos": "bottom rear, in the open (no shroud)"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 2.2,
+    "y": 153.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 630,
+     "y": 140,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       182,
+       306,
+       430
+      ],
+      "140": [
+       140,
+       282,
+       424
+      ]
+     },
+     "cz": 182
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 59,
+     "y": 18,
+     "w": 600,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420,
+      480,
+      560,
+      600
+     ],
+     "opts": {
+      "120": 4,
+      "140": 4,
+      "200": 3
+     },
+     "at": {
+      "120": [
+       99,
+       219,
+       339,
+       459
+      ],
+      "140": [
+       59,
+       199,
+       339,
+       479
+      ],
+      "200": [
+       39,
+       239,
+       439
+      ]
+     },
+     "cz": 147
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 150.7,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       160.7
+      ],
+      "140": [
+       150.7
+      ]
+     },
+     "cz": 221.8
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 189,
+     "y": 585,
+     "w": 427,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       199,
+       342,
+       486
+      ],
+      "140": [
+       189,
+       332,
+       476
+      ]
+     },
+     "cz": 174
+    },
+    {
+     "id": "sidepanel",
+     "label": "Far side, upper row",
+     "ax": "fh",
+     "x": 59,
+     "y": 111,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4,
+      "200": 3
+     },
+     "at": {
+      "120": [
+       96,
+       216,
+       336,
+       456
+      ],
+      "140": [
+       56,
+       196,
+       336,
+       476
+      ],
+      "200": [
+       36,
+       236,
+       436
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 121
+      },
+      "200": {
+       "y": 81
+      }
+     },
+     "cz": 26,
+     "back": 1
+    },
+    {
+     "id": "sidepanel2",
+     "label": "Far side, lower row",
+     "ax": "fh",
+     "x": 59,
+     "y": 382,
+     "from": "r",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4,
+      "140": 4,
+      "200": 3
+     },
+     "at": {
+      "120": [
+       96,
+       216,
+       336,
+       456
+      ],
+      "140": [
+       56,
+       196,
+       336,
+       476
+      ],
+      "200": [
+       36,
+       236,
+       436
+      ]
+     },
+     "own": {
+      "120": {
+       "y": 392
+      },
+      "200": {
+       "y": 352
+      }
+     },
+     "cz": 26,
+     "back": 1
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 85,
+   "ft": 60,
+   "inc": "No fans included",
+   "notes": [
+    "On a Mini-ITX board, a fan at the rear touches wide coolers such as the Noctua NH-D15 G2; leave that fan out.",
+    "Comes as a flat pack to put together yourself. A second case, the Core WP100, can stand under it.",
+    "Also takes XL-ATX boards. Graphics cards fit up to 635 mm with the drive rack taken out; the builder lifts out its middle frame for a card longer than 295 mm.",
+    "Power supplies fit up to 220 mm with two fans on the floor instead of three.",
+    "The whole space behind the motherboard wall takes radiators on the far side too; they are not shown there."
+   ],
+   "src": [
+    "Thermaltake Core W100 manual",
+    "https://file.thermaltake.com/pub/media/productattach/db/support/usermanual/_25df9ee6dbe54818a07492d544a018ab.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2c2f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings and straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-h200-tg-rgb",
+  "name": "H200 TG RGB Black",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1M3-00M1WN-00",
+  "makerUrl": "https://thermaltake.com/h200-tg-rgb-1.html",
+  "specs": {
+   "D": 416,
+   "W": 210,
+   "H": 454,
+   "rx": 9,
+   "slotsIn": 15,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 320,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 106,
+    "len": 160,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 25.8,
+    "y": 29
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 356.6,
+     "y": 55,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       55,
+       175,
+       295
+      ],
+      "140": [
+       54.6,
+       194.6
+      ]
+     },
+     "cz": 104.8
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 41,
+     "y": 3,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       61,
+       181
+      ],
+      "140": [
+       41,
+       181
+      ]
+     },
+     "cz": 128.8
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 11,
+     "y": 33.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       50
+      ],
+      "140": [
+       33.6
+      ]
+     },
+     "cz": 135.8
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 11.6,
+   "ft": 17,
+   "sh": 334.6,
+   "sx": 309,
+   "inc": "1 × 120 mm fan at the rear",
+   "notes": [
+    "Power supplies up to 220 mm long fit with the drive cage on the floor taken out.",
+    "Fans in the top hang a few mm below the top edge of the motherboard. On a Mini-ITX board they touch wide coolers that reach past that edge, such as the Noctua NH-D15 G2."
+   ],
+   "src": [
+    "Thermaltake H200 TG manual",
+    "https://file.thermaltake.com/file/qig/H200TG_Manual_GLOBAL.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#26272a"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-h200-tg-rgb-snow",
+  "name": "H200 TG RGB Snow",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1M3-00M6WN-00",
+  "makerUrl": "https://thermaltake.com/h200-tg-snow-rgb-1.html",
+  "specs": {
+   "D": 416,
+   "W": 210,
+   "H": 454,
+   "rx": 9,
+   "slotsIn": 15,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 320,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 106,
+    "len": 160,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 25.8,
+    "y": 29
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 356.6,
+     "y": 55,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       55,
+       175,
+       295
+      ],
+      "140": [
+       54.6,
+       194.6
+      ]
+     },
+     "cz": 104.8
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 41,
+     "y": 3,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       61,
+       181
+      ],
+      "140": [
+       41,
+       181
+      ]
+     },
+     "cz": 128.8
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 11,
+     "y": 33.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       50
+      ],
+      "140": [
+       33.6
+      ]
+     },
+     "cz": 135.8
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 11.6,
+   "ft": 17,
+   "sh": 334.6,
+   "sx": 309,
+   "inc": "1 × 120 mm fan at the rear",
+   "notes": [
+    "Power supplies up to 220 mm long fit with the drive cage on the floor taken out.",
+    "Fans in the top hang a few mm below the top edge of the motherboard. On a Mini-ITX board they touch wide coolers that reach past that edge, such as the Noctua NH-D15 G2."
+   ],
+   "src": [
+    "Thermaltake H200 TG manual",
+    "https://file.thermaltake.com/file/qig/H200TG_Manual_GLOBAL.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Snow",
+      "#f0f0f1"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-seta-h2",
+  "name": "SETA H2 Black",
+  "brand": "SilverStone",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "SST-SEH2-B",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_h2/",
+  "specs": {
+   "D": 543.2,
+   "W": 244.9,
+   "H": 528.3,
+   "rx": 10.6,
+   "slotsIn": 13,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 483,
+   "gpRad": {
+    "front:120": 428,
+    "front:140": 428,
+    "front:240": 428,
+    "front:280": 428,
+    "front:360": 428,
+    "front:420": 428
+   },
+   "cc": 188,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 120,
+    "len": 220,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 27.6,
+    "y": 70.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 484.4,
+     "y": 45,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       75,
+       195,
+       315
+      ],
+      "140": [
+       45,
+       185,
+       325
+      ]
+     },
+     "cz": 122.4,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 56,
+     "y": 12,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3,
+      "160": 2
+     },
+     "at": {
+      "120": [
+       86,
+       206,
+       326
+      ],
+      "140": [
+       56,
+       196,
+       336
+      ],
+      "160": [
+       56,
+       216
+      ]
+     },
+     "cz": 122.4
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 68.4,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "at": {
+      "120": [
+       79.9
+      ],
+      "140": [
+       69.9
+      ]
+     },
+     "cz": 160.7
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "tz": 37,
+   "ft": 19.9,
+   "sh": 387.6,
+   "sx": 452,
+   "inc": "No fans included",
+   "notes": [
+    "Up to 15 drives. A card longer than 328 mm needs some of the drive trays beside it taken out, and a front radiator needs them all out.",
+    "Two 120 mm fans fit beside the motherboard in place of the drive trays, with cards up to 330 mm; they are not shown.",
+    "Both side panels are steel, without a window."
+   ],
+   "src": [
+    "SilverStone SETA H2 manual",
+    "https://serverflow.ru/upload/iblock/711/v5ljgthkr05mn9wq9nng9791atftbuvc/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20SilverStone%20SETA-H2.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2c2f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scale line drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-seta-h2m",
+  "name": "SETA H2M Black",
+  "brand": "SilverStone",
+  "type": "mATX tower",
+  "samplePriceCents": null,
+  "mpn": "SST-SEH2M-B",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/seta_h2m/",
+  "specs": {
+   "D": 451.2,
+   "W": 231.7,
+   "H": 447.5,
+   "rx": 1,
+   "slotsIn": 9,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 350,
+   "cc": 164,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "z": 119,
+    "len": 214,
+    "pos": "bottom rear, under the PSU cover"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 17,
+    "y": 60.6
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 419.6,
+     "y": 40,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "160": 2
+     },
+     "at": {
+      "120": [
+       37,
+       157,
+       277
+      ],
+      "140": [
+       47,
+       187
+      ],
+      "160": [
+       57,
+       217
+      ]
+     },
+     "cz": 115.9,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 20,
+     "y": 5.4,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "160": 2
+     },
+     "at": {
+      "120": [
+       20,
+       140,
+       260
+      ],
+      "140": [
+       20,
+       160
+      ],
+      "160": [
+       20,
+       180
+      ]
+     },
+     "cz": 115.9
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2.4,
+     "y": 54.8,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       54.8
+      ]
+     },
+     "cz": 160
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     160
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 41.5,
+   "ft": 22.7,
+   "sh": 324,
+   "sx": 343,
+   "inc": "2 × 160 mm fans at the front, 1 × 120 mm at the rear",
+   "notes": [
+    "Two 120 mm fans or a 240 mm radiator also fit beside the motherboard, with cards up to 250 mm and no front radiator; they are not shown.",
+    "Two 120 mm fans fit on the PSU cover as well.",
+    "Both side panels are steel, without a window."
+   ],
+   "src": [
+    "SilverStone SETA H2M manual",
+    "https://www.regard.ru/api/site/files/goodspdf/download/23219"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#2b2c2f"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scale line drawings"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-312z",
+  "name": "FARA 312Z",
+  "brand": "SilverStone",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FA312Z-BG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_312z/",
+  "specs": {
+   "D": 412.5,
+   "W": 220,
+   "H": 410,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 365,
+   "cc": 173,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 217,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 2.6,
+    "y": 46.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371.4,
+     "y": 58,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       14,
+       134,
+       254
+      ],
+      "140": [
+       58,
+       198
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 7,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 141,
+     "own": {
+      "120": {
+       "cz": 151
+      }
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 52.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       52.5
+      ]
+     },
+     "cz": 143
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 22.5,
+   "ft": 20.4,
+   "sh": 295,
+   "sx": 304,
+   "inc": "2 × 140 mm ARGB (front)",
+   "notes": [
+    "PSU up to 193 mm with the drive cage in its front position.",
+    "Memory must be under 24 mm tall for a 280 mm top radiator."
+   ],
+   "src": [
+    "SilverStone FARA 312 manual",
+    "https://www.regard.ru/api/site/files/goodspdf/download/6303"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1d1e21"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings and straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-312x",
+  "name": "FARA 312X RGB",
+  "brand": "SilverStone",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FA312X-BG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_312x/",
+  "specs": {
+   "D": 412.5,
+   "W": 220,
+   "H": 410,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 365,
+   "cc": 173,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 217,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 2.6,
+    "y": 46.4
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 371.4,
+     "y": 58,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       14,
+       134,
+       254
+      ],
+      "140": [
+       58,
+       198
+      ]
+     },
+     "cz": 110,
+     "outer": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 40,
+     "y": 7,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "cz": 141,
+     "own": {
+      "120": {
+       "cz": 151
+      }
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 52.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       52.5
+      ]
+     },
+     "cz": 143
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 22.5,
+   "ft": 20.4,
+   "sh": 295,
+   "sx": 304,
+   "inc": "2 × 140 mm ARGB (front), 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "PSU up to 193 mm with the drive cage in its front position.",
+    "Memory must be under 24 mm tall for a 280 mm top radiator."
+   ],
+   "src": [
+    "SilverStone FARA 312 manual",
+    "https://www.regard.ru/api/site/files/goodspdf/download/6303"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1d1e21"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's line drawings and straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-h1m",
+  "name": "FARA H1M TG Black",
+  "brand": "SilverStone",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FAH1MB-G",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/FAH1M/",
+  "specs": {
+   "D": 366,
+   "W": 210,
+   "H": 392,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 295,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 3.1,
+    "y": 31
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 303.4,
+     "y": 83,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       83,
+       208
+      ],
+      "140": [
+       64,
+       204
+      ]
+     },
+     "cz": 105,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 26,
+     "y": 4.6,
+     "w": 250,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       29,
+       149
+      ]
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 38.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       38.5
+      ]
+     },
+     "cz": 139.4
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 24,
+   "ft": 11,
+   "sh": 280,
+   "sx": 300,
+   "inc": "1 × 120 mm (rear)",
+   "notes": [
+    "Cards up to 320 mm fit without fans at the front.",
+    "PSU up to 250 mm without the drive cage.",
+    "Two 120 mm fans also fit on the PSU shroud; they are not shown."
+   ],
+   "src": [
+    "SilverStone FARA H1M manual",
+    "https://doc.moyo.ua/19319384_1708346886.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1f2023"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scale line drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-h1m-pro",
+  "name": "FARA H1M Pro Black",
+  "brand": "SilverStone",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FAH1MB-PRO",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/FAH1M-PRO/",
+  "specs": {
+   "D": 366,
+   "W": 210,
+   "H": 392,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 295,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 3.1,
+    "y": 31
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 303.4,
+     "y": 83,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       83,
+       208
+      ],
+      "140": [
+       64,
+       204
+      ]
+     },
+     "cz": 105,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 26,
+     "y": 4.6,
+     "w": 250,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     },
+     "at": {
+      "120": [
+       29,
+       149
+      ]
+     },
+     "cz": 127
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 38.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       38.5
+      ]
+     },
+     "cz": 139.4
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 24,
+   "ft": 11,
+   "sh": 280,
+   "sx": 300,
+   "inc": "3 × 120 mm ARGB (2 front, 1 rear)",
+   "notes": [
+    "Cards up to 320 mm fit without fans at the front.",
+    "PSU up to 250 mm without the drive cage.",
+    "Two 120 mm fans also fit on the PSU shroud; they are not shown."
+   ],
+   "src": [
+    "SilverStone FARA H1M manual",
+    "https://doc.moyo.ua/19319384_1708346886.pdf"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1f2023"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's scale line drawings and pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-r1-v2",
+  "name": "FARA R1 V2 Black",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FAR1B-G-V2",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/FAR1-V2/",
+  "specs": {
+   "D": 420,
+   "W": 210,
+   "H": 455,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 161,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 171,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.1,
+    "y": 32.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 354.6,
+     "y": 45,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       45,
+       165,
+       285
+      ],
+      "140": [
+       65,
+       205
+      ]
+     },
+     "cz": 105,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 32,
+     "y": 4.6,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       52,
+       172
+      ],
+      "140": [
+       32,
+       172
+      ]
+     },
+     "cz": 105
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 39.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       39.6
+      ]
+     },
+     "cz": 139.2
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 24.5,
+   "ft": 12.5,
+   "sh": 342,
+   "sx": 300,
+   "inc": "1 × 120 mm (rear)",
+   "notes": [
+    "PSU up to 200 mm with the drive cage in its front position, 171 mm in the rear one.",
+    "Two more card slots stand upright beside the seven."
+   ],
+   "src": [
+    "SilverStone FARA R1 Pro V2 (Umart)",
+    "https://www.umart.com.au/product/silverstone-fara-r1-pro-v2-tempered-glass-atx-case-white-sst-far1w-pro-v2-64045"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1f2023"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-r1-v2-white",
+  "name": "FARA R1 V2 White",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FAR1W-G-V2",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/FAR1-V2/",
+  "specs": {
+   "D": 420,
+   "W": 210,
+   "H": 455,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 161,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 171,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.1,
+    "y": 32.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 354.6,
+     "y": 45,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       45,
+       165,
+       285
+      ],
+      "140": [
+       65,
+       205
+      ]
+     },
+     "cz": 105,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 32,
+     "y": 4.6,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       52,
+       172
+      ],
+      "140": [
+       32,
+       172
+      ]
+     },
+     "cz": 105
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 39.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       39.6
+      ]
+     },
+     "cz": 139.2
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 24.5,
+   "ft": 12.5,
+   "sh": 342,
+   "sx": 300,
+   "inc": "1 × 120 mm (rear)",
+   "notes": [
+    "PSU up to 200 mm with the drive cage in its front position, 171 mm in the rear one.",
+    "Two more card slots stand upright beside the seven."
+   ],
+   "src": [
+    "SilverStone FARA R1 Pro V2 (Umart)",
+    "https://www.umart.com.au/product/silverstone-fara-r1-pro-v2-tempered-glass-atx-case-white-sst-far1w-pro-v2-64045"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-r1-pro-v2",
+  "name": "FARA R1 Pro V2 Black",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FAR1B-PRO-V2",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/FAR1-PRO-V2/",
+  "specs": {
+   "D": 420,
+   "W": 210,
+   "H": 455,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 161,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 171,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.1,
+    "y": 32.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 354.6,
+     "y": 45,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       45,
+       165,
+       285
+      ],
+      "140": [
+       65,
+       205
+      ]
+     },
+     "cz": 105,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 32,
+     "y": 4.6,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       52,
+       172
+      ],
+      "140": [
+       32,
+       172
+      ]
+     },
+     "cz": 105
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 39.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       39.6
+      ]
+     },
+     "cz": 139.2
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 24.5,
+   "ft": 12.5,
+   "sh": 342,
+   "sx": 300,
+   "inc": "4 × 120 mm ARGB (3 front, 1 rear)",
+   "notes": [
+    "PSU up to 200 mm with the drive cage in its front position, 171 mm in the rear one.",
+    "Two more card slots stand upright beside the seven."
+   ],
+   "src": [
+    "SilverStone FARA R1 Pro V2 (Umart)",
+    "https://www.umart.com.au/product/silverstone-fara-r1-pro-v2-tempered-glass-atx-case-white-sst-far1w-pro-v2-64045"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1f2023"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-r1-pro-v2-white",
+  "name": "FARA R1 Pro V2 White",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FAR1W-PRO-V2",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/FAR1-PRO-V2/",
+  "specs": {
+   "D": 420,
+   "W": 210,
+   "H": 455,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 340,
+   "cc": 161,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 171,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 18.1,
+    "y": 32.1
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 354.6,
+     "y": 45,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       45,
+       165,
+       285
+      ],
+      "140": [
+       65,
+       205
+      ]
+     },
+     "cz": 105,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 32,
+     "y": 4.6,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       52,
+       172
+      ],
+      "140": [
+       32,
+       172
+      ]
+     },
+     "cz": 105
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 39.6,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       39.6
+      ]
+     },
+     "cz": 139.2
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 24.5,
+   "ft": 12.5,
+   "sh": 342,
+   "sx": 300,
+   "inc": "4 × 120 mm ARGB (3 front, 1 rear)",
+   "notes": [
+    "PSU up to 200 mm with the drive cage in its front position, 171 mm in the rear one.",
+    "Two more card slots stand upright beside the seven."
+   ],
+   "src": [
+    "SilverStone FARA R1 Pro V2 (Umart)",
+    "https://www.umart.com.au/product/silverstone-fara-r1-pro-v2-tempered-glass-atx-case-white-sst-far1w-pro-v2-64045"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-515xr",
+  "name": "FARA 515XR Black",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FA515XR-BG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_515xr/",
+  "specs": {
+   "D": 402.5,
+   "W": 204.8,
+   "H": 484.5,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 350,
+   "cc": 159,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5,
+    "y": 65.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 355.6,
+     "y": 70,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       70,
+       190,
+       310
+      ],
+      "140": [
+       110,
+       250
+      ]
+     },
+     "cz": 102.4,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 5.2,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       27,
+       147,
+       267
+      ],
+      "140": [
+       22,
+       162
+      ]
+     },
+     "cz": 115.5,
+     "own": {
+      "120": {
+       "cz": 125
+      }
+     },
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 82.4,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       82.4
+      ]
+     },
+     "cz": 135.1
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 24,
+   "ft": 15,
+   "sh": 373,
+   "sx": 340,
+   "inc": "4 × 120 mm rainbow fans (3 front, 1 rear)",
+   "notes": [
+    "The fans' rainbow colours are fixed: they can't be set.",
+    "Two more 120 mm fans fit on the shroud. They are not shown."
+   ],
+   "src": [
+    "SilverStone FARA 515XR (Umart)",
+    "https://www.umart.com.au/product/silverstone-fara-515x-tg-atx-case-black-sst-fa515xr-bg-79181"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232427"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-515xr-white",
+  "name": "FARA 515XR White",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FA515XR-WG",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_515xr/",
+  "specs": {
+   "D": 402.5,
+   "W": 204.8,
+   "H": 484.5,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 350,
+   "cc": 159,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 5,
+    "y": 65.3
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 355.6,
+     "y": 70,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       70,
+       190,
+       310
+      ],
+      "140": [
+       110,
+       250
+      ]
+     },
+     "cz": 102.4,
+     "tubeEnd": "top"
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 22,
+     "y": 5.2,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       27,
+       147,
+       267
+      ],
+      "140": [
+       22,
+       162
+      ]
+     },
+     "cz": 115.5,
+     "own": {
+      "120": {
+       "cz": 125
+      }
+     },
+     "tubeEnd": "rear"
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 82.4,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       82.4
+      ]
+     },
+     "cz": 135.1
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 24,
+   "ft": 15,
+   "sh": 373,
+   "sx": 340,
+   "inc": "4 × 120 mm rainbow fans (3 front, 1 rear)",
+   "notes": [
+    "The fans' rainbow colours are fixed: they can't be set.",
+    "Two more 120 mm fans fit on the shroud. They are not shown."
+   ],
+   "src": [
+    "SilverStone FARA 515XR (Umart)",
+    "https://www.umart.com.au/product/silverstone-fara-515x-tg-atx-case-black-sst-fa515xr-bg-79181"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#eef0f2"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-313",
+  "name": "FARA 313",
+  "brand": "SilverStone",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FA313-B",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_313/",
+  "specs": {
+   "D": 410,
+   "W": 181,
+   "H": 360,
+   "rx": 5,
+   "slotsIn": 14,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 354,
+   "cc": 156,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 140,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 8,
+    "z": 90.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 21,
+    "y": 104
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 351.2,
+     "y": 224,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       224
+      ]
+     },
+     "cz": 90.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 7,
+     "y": 115.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       115.2
+      ]
+     },
+     "cz": 117.9
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 4.5,
+   "ft": 9.5,
+   "inc": "1 × 120 mm (rear)",
+   "notes": [
+    "The power supply sits at the top, above the motherboard.",
+    "Two 5.25-inch drive bays at the top of the front, and a cage for drives under them.",
+    "The ports and card slots lie 14 mm deep in the back."
+   ],
+   "src": [
+    "SilverStone FARA 313 (Post)",
+    "https://shop.post.ch/en/electronics/pc-components/housings/silverstone-pc-case-fara-313/p/877676"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232427"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "solid",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-fara-314",
+  "name": "FARA 314",
+  "brand": "SilverStone",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FA314-B",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/fara_314/",
+  "specs": {
+   "D": 410,
+   "W": 181,
+   "H": 360,
+   "rx": 10,
+   "slotsIn": 14,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 354,
+   "cc": 156,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 140,
+    "pos": "top rear, above the motherboard",
+    "at": "top",
+    "y": 8,
+    "z": 90.5
+   },
+   "lay": "std",
+   "bd": {
+    "x": 26,
+    "y": 104
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 356.2,
+     "y": 224,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       224
+      ]
+     },
+     "cz": 90.5
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 12,
+     "y": 115.2,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "at": {
+      "120": [
+       115.2
+      ]
+     },
+     "cz": 117.9
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "tz": 4.5,
+   "ft": 9.5,
+   "inc": "1 × 120 mm (rear)",
+   "notes": [
+    "The power supply sits at the top, above the motherboard.",
+    "Two 5.25-inch drive bays at the top of the front, and a cage for drives under them.",
+    "The ports and card slots lie 14 mm deep in the back."
+   ],
+   "src": [
+    "SilverStone FARA 314 (Central Computers)",
+    "https://www.centralcomputer.com/silverstone-sst-fa314-b-fara-314-compact-micro-atx-tower-chassis-with-tremendous-storage-drive-compatibility-black.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232427"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "solid"
+    ],
+    "tp": "solid",
+    "ref": "maker's straight-on pictures"
    }
   }
  }

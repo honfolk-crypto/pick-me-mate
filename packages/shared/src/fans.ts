@@ -147,7 +147,7 @@ export function slotRect(z: Zone, size: number, i: number, n = 1, shift?: number
     return { x: z.from === 'f' ? x0 + size * (n - i - 1) : x0 + size * i, y: z.y, w: size, h: z.h ?? 25 };
   }
   if (z.ax === 'fh') return { x: z.at?.[size]?.[i] ?? z.x + size * i, y: z.own?.[size]?.y ?? z.y, w: size, h: size };
-  return { x: z.x, y: z.at?.[size]?.[i] ?? z.y + size * i, w: size, h: size };
+  return { x: z.own?.[size]?.x ?? z.x, y: z.at?.[size]?.[i] ?? z.y + size * i, w: size, h: size };
 }
 
 /**
@@ -158,6 +158,7 @@ export function slotRect(z: Zone, size: number, i: number, n = 1, shift?: number
  * into the pump, clear of the rear fan and the board's I/O cover (and, for a bottom radiator, of the graphics card).
  */
 export function tubeEnds(z: Zone): TubeEnd[] {
+  if (z.ax === 'v' && z.tubeEnd === 'top') return ['top'];
   if (z.ax === 'v' || z.ax === 'fv' || z.tubeEnd === 'top') return ['top', 'bottom'];
   if (z.tubeEnd === 'rear') return ['rear'];
   return ['front', 'rear'];
@@ -173,8 +174,8 @@ export const effectiveTubeEnd = (z: Zone, t: TubeEnd | null | undefined): TubeEn
  */
 export function radiatorRect(z: Zone, len: number, fanSize: number, n = 1, shift?: number, t = 27): SlotRect {
   const y0 = z.at?.[fanSize]?.[0] ?? z.y;
-  if (z.ax === 'fh') return { x: z.x - 5, y: z.y - 5, w: len + 10, h: fanSize + 10 };
-  if (z.ax === 'fv') return { x: z.x - 5, y: y0 - 5, w: fanSize + 10, h: len + 10 };
+  if (z.ax === 'fh') return { x: z.x - 5, y: (z.own?.[fanSize]?.y ?? z.y) - 5, w: len + 10, h: fanSize + 10 };
+  if (z.ax === 'fv') return { x: (z.own?.[fanSize]?.x ?? z.x) - 5, y: y0 - 5, w: fanSize + 10, h: len + 10 };
   // Behind the bracket's 1.5 mm steel, clear of the fans screwed to its other face.
   if (z.ax === 'v' && z.radIn) return { x: z.x - 2 - t, y: y0, w: t, h: len };
   if (z.ax === 'v') return { x: z.inw[0] < 0 ? z.x + (z.w ?? 25) - t : z.x, y: y0, w: t, h: len };

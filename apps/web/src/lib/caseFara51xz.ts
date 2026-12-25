@@ -193,7 +193,7 @@ const chassis = (front: Front, typeC: boolean): CaseStyle => ({
 export function litFront(
   k: CaseKit,
   o: CaseOptions,
-  q: { /** Depth at the sides, and beside the strips. */ side: number; ends: number; /** Where the strip runs, and how wide it is. */ w: number; lit: number; /** Heights the strips turn at, and the bottom. */ y: [number, number, number]; /** How far the top and bottom edges lean back, over how tall a band. */ lean: [Pt, Pt]; steel: number },
+  q: { /** Depth at the sides, and beside the strips. */ side: number; ends: number; /** Where the strip runs, and how wide it is. */ w: number; lit: number; /** Heights the strips turn at, and the bottom. */ y: [number, number, number]; /** How far the top and bottom edges lean back, over how tall a band. */ lean: [Pt, Pt]; steel: number; /** The bands lean in a straight line. */ flat?: 1; /** How far the outer edges lean back at the ends, over how tall a band. */ wing?: Pt; /** Painted strips in place of the lit ones. */ plain?: 1 },
 ) {
   const { W, D, m } = k;
   const mid = W / 2;
@@ -204,13 +204,20 @@ export function litFront(
     return s < q.w ? q.side + ((q.ends - q.side) * s) / q.w : D - (D - q.ends) * Math.abs((mid - s) / (mid - q.w)) ** 2;
   };
   const [[t, th], [b, bh]] = q.lean;
-  const drop = (y: number) => (y < th ? t * ((th - y) / (th - 2)) ** 1.5 : y > y3 - bh ? b * ((y - y3 + bh) / bh) ** 1.5 : 0);
+  const bend = q.flat ? 1 : 1.5;
+  const drop = (y: number) => (y < th ? t * ((th - y) / (th - 2)) ** bend : y > y3 - bh ? b * ((y - y3 + bh) / bh) ** bend : 0);
+  const fall = (w: number, y: number) => {
+    const s = Math.min(w, W - w);
+    if (!q.wing || s >= q.w) return drop(y);
+    const wing = q.wing[0] * Math.max(0, 1 - Math.min(y, y3 - y) / q.wing[1]);
+    return wing + ((drop(y) - wing) * s) / q.w;
+  };
   const flare = (y: number) => Math.max(0, Math.min(1, y < y1 ? (y1 - y) / (y1 - 3) : (y - y2) / (y3 - 4.5 - y2)));
   // The strip's outer edge, its inner edge, and where the mesh starts.
   const edges = (y: number): [number, number, number] => [q.w - (q.w - 4) * flare(y), q.w + q.lit - (q.w - 4 + q.lit - 1.5) * flare(y), q.w + q.lit + 5 - (q.w + q.lit - 1.5) * flare(y)];
   const n = (y: number, z: number, c: number) => Array.from({ length: c + 1 }, (_, i) => y + ((z - y) * i) / c);
   const ys = [0.8, ...n(3, y1, 6), ...n(y1, y2, 5).slice(1), ...n(y2, y3 - 4.5, 4).slice(1), y3];
-  const at = (w: number, y: number): [number, number, number] => [plan(w) - drop(y), y, W - w];
+  const at = (w: number, y: number): [number, number, number] => [plan(w) - fall(w, y), y, W - w];
   const strip = (from: (y: number) => number, to: (y: number) => number, c: number, list: number[]) => list.map((y) => Array.from({ length: c + 1 }, (_, i): Pt => [from(y) + ((to(y) - from(y)) * i) / c, y]));
   const draw = (g: Pt[][], mt: Parameters<CaseKit['skin']>[1], pat?: Pattern, out = 0) => k.skin(g.map((row) => row.map(([w, y]) => { const [x, v, z] = at(w, y); return [x + out, v, z] as [number, number, number]; })), mt, pat && { pat, at: g });
   const far = (f: (y: number) => number) => (y: number) => W - f(y);
@@ -224,10 +231,13 @@ export function litFront(
   draw(strip(e0, e2, 2, ys), m.shell);
   draw(strip(far(e2), far(e0), 2, ys), m.shell);
   const [i0, i1] = [(y: number) => e0(y) + 0.4, (y: number) => e1(y) - 0.4 * (1 - flare(y))];
-  draw(strip(i0, i1, 1, lit), o.light(), undefined, 0.6);
-  draw(strip(far(i1), far(i0), 1, lit), o.light(), undefined, 0.6);
+  const glow = q.plain ? m.shell : o.light();
+  draw(strip(i0, i1, 1, lit), glow, undefined, 0.6);
+  draw(strip(far(i1), far(i0), 1, lit), glow, undefined, 0.6);
+  // On the painted ones, the grooves on both sides of them.
+  if (q.plain) for (const e of [i0, i1]) for (const f of [e, far(e)]) draw(strip((y) => f(y) - 0.5, (y) => f(y) + 0.5, 1, lit), k.paint(o.white ? '#9a9a9a' : '#08080a'), undefined, 0.7);
   // The roof runs out over it.
-  const curve: Pt[] = n(0, W, 20).map((w): Pt => [Math.max(q.steel + 8, plan(w) - drop(0.8)), w]);
+  const curve: Pt[] = n(0, W, 20).map((w): Pt => [Math.max(q.steel + 8, plan(w) - fall(w, 0.8)), w]);
   k.plate('top', [[q.steel + 0.6, 0.4], ...curve.map(([x, w]): Pt => [x, Math.max(0.4, Math.min(W - 0.4, w))]), [q.steel + 0.6, W - 0.4]], -1.4, -0.2, m.shell);
 }
 

@@ -72,6 +72,18 @@ import { G300A_TRAY } from './caseG300a';
 import { X5M_TRAY, X5_TRAY } from './caseX5';
 import { KING_45_TRAY } from './caseKing45';
 import { HS02_TRAY } from './caseHs02';
+import { AX1000_TRAY } from './caseAx1000';
+import { S300_TRAY } from './caseS300';
+import { H200_TRAY } from './caseH200';
+import { TT_V100_TRAY } from './caseTtV100';
+import { CORE_W100_TRAY } from './caseCoreW100';
+import { CORE_P3_TG_TRAY } from './caseCoreP3Tg';
+import { SETA_H2_TRAY } from './caseSetaH2';
+import { SETA_H2M_TRAY } from './caseSetaH2m';
+import { FARA_H1M_TRAY } from './caseFaraH1m';
+import { FARA_R1_V2_TRAY } from './caseFaraR1';
+import { FARA_515XR_TRAY } from './caseFara515xr';
+import { FARA_313_TRAY, FARA_314_TRAY } from './caseFara313';
 import { SHADOW_800_TRAY } from './caseShadow800';
 import { FLUX_REAR_TRAY } from './caseFluxRear';
 import { SUGO_16_TRAY } from './caseSugo16';
@@ -339,6 +351,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'fara-511z': FARA_51XZ_TRAY,
   'fara-512z': FARA_51XZ_TRAY,
   'fara-312z': FARA_312Z_TRAY,
+  'fara-312x': FARA_312Z_TRAY,
   'fara-513': FARA_513_TRAY,
   'fara-311': FARA_311_TRAY,
   'inwin-a5': A5_TRAY,
@@ -379,6 +392,19 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   'x5m': X5M_TRAY,
   'king-45': KING_45_TRAY,
   'hs02': HS02_TRAY,
+  'ax1000': AX1000_TRAY,
+  's300': S300_TRAY,
+  'h200': H200_TRAY,
+  'tt-v100': TT_V100_TRAY,
+  'core-w100': CORE_W100_TRAY,
+  'core-p3-tg': CORE_P3_TG_TRAY,
+  'seta-h2': SETA_H2_TRAY,
+  'seta-h2m': SETA_H2M_TRAY,
+  'fara-h1m': FARA_H1M_TRAY,
+  'fara-r1-v2': FARA_R1_V2_TRAY,
+  'fara-515xr': FARA_515XR_TRAY,
+  'fara-313': FARA_313_TRAY,
+  'fara-314': FARA_314_TRAY,
   'shadow-800': SHADOW_800_TRAY,
   'shadow-800-dx': SHADOW_800_TRAY,
   'shadow-800-fx': SHADOW_800_TRAY,
