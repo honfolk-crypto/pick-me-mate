@@ -895,8 +895,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const layout = moboLayoutFor(M);
     const reg = { geo: <T extends THREE.BufferGeometry>(g: T) => (geos.add(g), g), mat: (q: THREE.MeshStandardMaterialParameters) => mat(q), tex: <T extends THREE.Texture>(t: T) => (textures.add(t), t), light: () => boardLight };
     const bs = boardSlots(M);
+    const screwHoles = boardHoles(M.specs.ff).filter(([x, y]) => x < bw - 4 && y < bh - 4);
     const board = layout
-      ? tracedMobo({ layout, photo: boardPhoto(M), w: b.w, h: b.h, sk: M.specs.sk, ssd: !!s.stor?.specs.m, cpu: !!s.cpu }, reg)
+      ? tracedMobo({ layout, photo: boardPhoto(M), w: b.w, h: b.h, sk: M.specs.sk, ssd: !!s.stor?.specs.m, cpu: !!s.cpu, holes: screwHoles }, reg)
       : styledMobo(
           {
             look: moboLookFor(M),
@@ -923,7 +924,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     }
     // Screwed to the case's standoffs (caseParts.ts); a board on its own has none.
     if (cp.slug !== 'bench') {
-      const heads = boardHoles(M.specs.ff).filter(([x, y]) => x < bw - 4 && y < bh - 4).map(([x, y]) => {
+      const heads = screwHoles.map(([x, y]) => {
         const g = new THREE.CylinderGeometry(2.5, 3.1, 1.6, 14).rotateX(Math.PI / 2);
         const v = P(bx + x, by + y, boardZ + 0.8);
         return g.translate(v.x, v.y, v.z);
@@ -1702,9 +1703,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const fe = G.specs.fe === 1;
     const fs = Math.round(Math.min(fe ? 115 : 110, (fe ? len * 0.34 : (len - 8) / n - 8), p.cardH - 16));
     // Lighting only on cards that have it: an RGB bar, or a white-lit logo.
-    const lightM = G.specs.led === 'rgb' ? glow('#ff2d95', 'rainbow') : G.specs.led === 'white' ? mat({ color: '#fff', emissive: '#ffffff', emissiveIntensity: 1.4 }) : null;
+    // RGB is a rainbow spread along the card, drifting like the fans' and the memory's.
+    if (G.specs.led === 'rgb') hueMaps.add(hueStrip());
+    const lightM = G.specs.led === 'rgb' ? mat({ color: '#2a2d33', emissive: '#ffffff', emissiveMap: hueStrip(), emissiveIntensity: 1, roughness: 0.4 }) : G.specs.led === 'white' ? mat({ color: '#fff', emissive: '#ffffff', emissiveIntensity: 1.4 }) : null;
     const chip = G.specs.chip ?? G.name;
     const family = /GeForce/i.test(chip) ? 'GEFORCE RTX' : /Radeon/i.test(chip) ? 'RADEON' : /Arc/i.test(chip) ? 'INTEL ARC' : undefined;
+    /** The chip's own number, as printed on some cards: '5070 Ti', 'B580'. */
+    const chipNo = chip.replace(/^.*?(?:RTX|RX|Arc)\s+/i, '').replace(/\s+\d+\s?GB.*$/i, '');
     const reg: GpuRegistry = {
       geo: (g) => (geos.add(g), g),
       mat: (q) => mat(q),
@@ -1716,7 +1721,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // The card in its line's own look (gpuStyles.ts), built in its own frame and turned into place for the mount.
     const styled = (cardH: number, thick: number, size: number) => {
       const sg = styledGpu(
-        { look, len, h: cardH, th: thick, colour: G.specs.c, white: whiteCard, fans: n, fanSize: size, fe, led: G.specs.led, plugs: powerPlugs(G, look), over, family },
+        { look, len, h: cardH, th: thick, colour: G.specs.c, white: whiteCard, fans: n, fanSize: size, fe, led: G.specs.led, plugs: powerPlugs(G, look), over, family, chip: chipNo },
         reg,
       );
       for (const r of sg.rotors) rotors.push(r);

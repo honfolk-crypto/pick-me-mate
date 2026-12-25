@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { GpuSpecs, Part } from '@pcbuilder/shared';
+import { BACKS, EDGES, type BackPen } from './gpuBacks';
 import { badgeFor } from './gpuBadges';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
 import { styledGpu, type GpuRegistry } from './gpuStyles';
@@ -65,9 +66,44 @@ describe('graphics card looks', () => {
     }
   });
 
+  it('gives every line its own backplate, with openings and printing inside the plate', () => {
+    for (const g of gpus) {
+      const look = gpuLookFor(g)!;
+      const tag = `${g.brand} ${g.name}`;
+      expect(EDGES[look], tag).toBeDefined();
+      const back = BACKS[look];
+      let box = back.box;
+      let drawn = 0;
+      const inside = (what: string, ...p: [number, number][]) => {
+        drawn++;
+        for (const [x, y] of p) expect(x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3], `${tag}: ${what} at ${x}, ${y}`).toBe(true);
+      };
+      const pen: BackPen = {
+        fans: g.specs.fans ?? 3,
+        len: g.specs.l,
+        family: 'GEFORCE RTX',
+        chip: '5070',
+        from: (...b) => void (box = b),
+        window: (...p) => inside('window', ...p),
+        slot: (...p) => inside('slot', ...p),
+        screws: (list) => inside('screw', ...list),
+        spring: (x0, y0, x1, y1) => inside('bracket', [x0, y0], [x1, y1]),
+        fan: (x, y) => inside('fan', [x, y]),
+        raise: () => void drawn++,
+        poly: () => void drawn++,
+        line: () => void drawn++,
+        text: (s, x, y) => inside(s, [x, y]),
+        mark: (_, x, y) => inside('mark', [x, y]),
+        over: () => undefined,
+      };
+      back.draw(pen);
+      expect(drawn, tag).toBeGreaterThan(0);
+    }
+  });
+
   it('puts a mark only on fans whose real hubs carry one', () => {
-    // Plain on the real card, except ZOTAC's Twin Edge and AMP, whose hubs no picture shows.
-    const plain = new Set(['fe', 'intel-le', 'msi-suprim', 'zotac-twin']);
+    // Plain on the real card.
+    const plain = new Set(['fe', 'intel-le', 'msi-suprim']);
     for (const g of gpus) {
       const look = gpuLookFor(g)!;
       for (let i = 0; i < (g.specs.fans ?? 3); i++) {
