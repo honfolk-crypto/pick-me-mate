@@ -38,6 +38,9 @@ export type MeasuredLookId =
   | 'asus-tuf-2'
   | 'asus-tuf-3'
   | 'rog-strix-af12s'
+  | 'apex-metal'
+  | 'rog-ryujin'
+  | 'rog-ryujin-x'
   | 'f120q'
   | 'f120-rgb'
   | 'sickleflow-edge'
@@ -161,6 +164,9 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'asus-tuf-2': { sizes: [120], depth: { 120: 26.6 }, uni: 2 },
   'asus-tuf-3': { sizes: [120], depth: { 120: 26.6 }, uni: 3 },
   'rog-strix-af12s': { sizes: [120] },
+  'apex-metal': { sizes: [120], unlit: 1 },
+  'rog-ryujin': { sizes: [120] },
+  'rog-ryujin-x': { sizes: [120], depth: { 120: 30 } },
   d30: { sizes: [120], depth: { 120: 30 } },
   'p12-argb': { sizes: [120, 140], depth: { 140: 27 } },
   'swafan-ex': { sizes: [120, 140] },
@@ -428,6 +434,10 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-asus-rog-strix-lc-iii-240-argb': 'rog-strix-af12s',
   'cool-asus-rog-strix-lc-iii-360-argb': 'rog-strix-af12s',
   'cool-asus-rog-strix-lc-iii-360-argb-lcd': 'rog-strix-af12s',
+  'cool-asus-proart-lc-360': 'apex-metal',
+  'cool-asus-rog-ryujin-iii-240-argb': 'rog-ryujin',
+  'cool-asus-rog-ryujin-iii-360-argb': 'rog-ryujin',
+  'cool-asus-rog-ryujin-iii-360-argb-extreme': 'rog-ryujin-x',
   'cool-be-quiet-silent-loop-3-240mm': 'silent-wings-4',
   'cool-be-quiet-silent-loop-3-360mm': 'silent-wings-4',
   'cool-be-quiet-silent-loop-3-420mm': 'silent-wings-4',

@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { colourBase, pumpBlock, radBase, type CoolSpecs, type Part } from '@pcbuilder/shared';
+import { coolerCadFan } from './coolerLookList';
 import { aioFanLookFor } from './fanLookList';
 import { hasPumpLook, MEASURED_PUMPS, measuredPumpFor, type MeasuredPumpId } from './pumpLookList';
 import type { PumpRegistry } from './pumpStyles';
@@ -29,11 +30,11 @@ const reg: PumpRegistry = { geo: (g) => g, mat: (x) => x, tex: (t) => t };
 const aios = parts.filter((p) => p.category === 'cool' && p.specs.r);
 const screenless = aios.filter((p) => !p.specs.lcd);
 /** Heads with no lights on the real ones. */
-const UNLIT: MeasuredPumpId[] = ['nautilus', 'pure-loop-3', 'liquid-freezer-iii', 'liquid-freezer-iii-pro', 'kraken-core-plain'];
+const UNLIT: MeasuredPumpId[] = ['nautilus', 'pure-loop-3', 'liquid-freezer-iii', 'liquid-freezer-iii-pro', 'kraken-core-plain', 'asus-proart'];
 /** Screw tabs and clamp plates that stick out past the head's catalogue size, along y (mm in all). */
-const TABS: Partial<Record<MeasuredPumpId, number>> = { 'silent-loop-3': 11, 'aqua-elite-v3': 33 };
-/** The Aqua Elite's metal foot plate is wider than its body (mm in all). */
-const PLATE: Partial<Record<MeasuredPumpId, number>> = { 'aqua-elite-v3': 4 };
+const TABS: Partial<Record<MeasuredPumpId, number>> = { 'silent-loop-3': 11, 'aqua-elite-v3': 33, 'asus-proart': 20 };
+/** The Aqua Elite's metal foot plate and the ProArt LC's bracket are wider than the body (mm in all). */
+const PLATE: Partial<Record<MeasuredPumpId, number>> = { 'aqua-elite-v3': 4, 'asus-proart': 13 };
 /** Coolers whose own fans aren't drawn yet (docs/AIO_LOOKS.md), so the general fan stands in. */
 const GENERAL_FANS = ['cool-tryx-panorama-se-360'];
 
@@ -52,7 +53,7 @@ describe('measured pump heads', () => {
   it('leave no AIO in the catalogue on a general pump, and only the listed ones on general fans', () => {
     for (const p of aios) {
       expect(hasPumpLook(p.slug), `${p.slug} pump`).toBe(true);
-      expect(!!aioFanLookFor(p.slug, radBase(p.specs.r)), `${p.slug} fans`).toBe(!GENERAL_FANS.includes(colourBase(p.slug)));
+      expect(!!aioFanLookFor(p.slug, radBase(p.specs.r)) || !!coolerCadFan(p.slug), `${p.slug} fans`).toBe(!GENERAL_FANS.includes(colourBase(p.slug)));
     }
   });
 

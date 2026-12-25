@@ -614,6 +614,135 @@ function strixHead(k: Head, screen: boolean) {
   k.print('rog strix eye', 56, 56, clearMark(28, iconMark(ROG, 48, '#000')), 0, 0, h - 1.05);
 }
 
+/** How far off the socket's middle the Ryujin III's box sits (away from its tubes), and its screen off the socket's middle. */
+const RYUJIN_BOX = 5;
+export const RYUJIN_SCREEN: P = [0, RYUJIN_BOX + 2.4];
+/** Slanted slots over w x h, thin ones and, inside `mark`, `thick` ones: how the Ryujin III's vents show the ROG eye. */
+const vents = (w: number, h: number, ink: string, mark: Draw, thick: number): Draw => (g) => {
+  const slots = (t: number) => {
+    g.strokeStyle = ink;
+    g.lineCap = 'round';
+    g.lineWidth = t;
+    for (let x = -w; x < w; x += 3.1) {
+      // Each slot runs down to the right and stops at the panel's edges.
+      const [a, b] = [Math.max(-w / 2, x - h / 3), Math.min(w / 2, x + h / 3)];
+      if (b - a < 1.5) continue;
+      g.beginPath();
+      g.moveTo(a, (a - x) * 1.5);
+      g.lineTo(b, (b - x) * 1.5);
+      g.stroke();
+    }
+  };
+  slots(thick || 1.5);
+  g.globalCompositeOperation = thick ? 'destination-in' : 'destination-out';
+  mark(g);
+  g.globalCompositeOperation = 'source-over';
+  if (thick) slots(0.95);
+};
+/** ASUS ROG Ryujin III: a cooling fan under a vented box whose top is a wide screen; the Extreme's box is rounder, with a raised eye. */
+function ryujin(k: Head, x: boolean) {
+  const { h, white } = k;
+  const [W, D] = [k.w, 80];
+  const z0 = x ? 45 : 42.5;
+  const lid = h - (x ? 10 : 8);
+  const box = (i: number): P[] => move(x ? rrectPts(W - 2 * i, D - 2 * i, Math.max(0.5, 5 - i)) : chamfered(W - 2 * i, D - 2 * i, Math.max(0.4, 1.6 - i * 0.5)), 0, RYUJIN_BOX);
+  const win = (i: number): P[] => rrectPts(71.6 + 2 * i, 54 + 2 * i, x ? 1 + i * 0.6 : 0.5).map(([a, b]) => [a + RYUJIN_SCREEN[0], b + RYUJIN_SCREEN[1]]);
+  // Cold plate, pump and the bracket, then the eight-sided fan housing the box sits on.
+  coldPlate(k, 53, 12);
+  legs(k, 33);
+  k.put('body', ...solid([chamfered(62, 62, 12), 14], [chamfered(72, 72, 13), 17], [chamfered(72, 72, 13), 30], [chamfered(64, 64, 12), z0]));
+  k.put('body', face(box(1), z0), loft(box(0.6), z0, box(0), z0 + 0.8), loft(box(0), z0 + 0.8, box(0), lid));
+  const top = x ? 'body' : 'plate';
+  k.put(top, loft(box(0), lid, box(0), h - 0.8), loft(box(0), h - 0.8, box(0.8), h));
+  // The face round the screen: flat on the Ryujin III, a rounded rim stepping down to the glass on the Extreme.
+  const ring = shapeOf(box(0.8));
+  ring.holes.push(new THREE.Path(win(x ? 3.4 : 0.4).map(([a, b]) => new THREE.Vector2(a, b))));
+  k.put(top, new THREE.ShapeGeometry(ring).translate(0, 0, h));
+  if (x) k.put(top, loft(win(3.4), h, win(2.4), h - 1.6), loft(win(2.4), h - 1.6, win(0.4), h - 1.6));
+  k.put('gloss', face(win(0.4), h - (x ? 1.6 : 0.5)));
+  k.paint.body = white ? { color: '#e9ebee', roughness: 0.5 } : x ? { color: '#2b2c2f', roughness: 0.6, metalness: 0.15 } : { color: '#3a3b3e', roughness: 0.5, metalness: 0.45 };
+  k.paint.plate = white ? { color: '#eef0f2', roughness: 0.42, metalness: 0.1 } : { color: '#5a5b5e', roughness: 0.4, metalness: 0.7 };
+  const dark = white ? '#a9adb3' : '#08090a';
+  const [vh, vz] = [lid - z0 - 5, (lid + z0) / 2];
+  for (const side of [0, 1, 2, 3]) {
+    const w = (side % 2 ? W : D) - 7;
+    // The right and left faces carry the eye, the other two the letters.
+    const mark: Draw = side % 2 ? word('ROG', w * 0.86, 0, '#000', '900') : iconMark(ROG, 50, '#000');
+    // The box sits off the socket's middle: the prints on its two long sides follow it.
+    const u = side === 0 ? RYUJIN_BOX : side === 2 ? -RYUJIN_BOX : 0;
+    if (!x) k.stand(`ryujin vent ${side % 2} ${white}`, w, vh, vents(w - 2, vh - 1, dark, mark, 2.1), side, u, vz);
+    else {
+      k.stand(`ryujin x vent ${side % 2} ${white}`, w, vh, (g) => {
+        vents(w - 2, vh - 1, dark, side % 2 ? mark : iconMark(ROG, 56, '#000'), 0)(g);
+        if (side % 2) word('ROG', w * 0.8, 0, dark, '900')(g);
+        else {
+          const c = g.createLinearGradient(3, 5, 21, 20);
+          c.addColorStop(0, white ? '#8f939a' : '#5f6166');
+          c.addColorStop(0.5, white ? '#d8dadd' : '#2a2b2e');
+          c.addColorStop(1, white ? '#9a9ea5' : '#46474b');
+          iconMark(ROG, 50, c)(g);
+        }
+      }, side, u, vz);
+    }
+  }
+  if (!x) k.stand(`ryujin rog ${white}`, 14, 4, word('ROG', 11, 0, white ? '#a9adb3' : '#c9ccd1', '900'), 1, -W / 2 + 10, lid + 3);
+  const low = RYUJIN_BOX - 40;
+  k.print(`ryujin name ${x} ${white}`, 74, 4, (g) => {
+    // Low, wide letters, set well apart.
+    g.scale(1, x ? 0.42 : 0.55);
+    word('REPUBLIC OF GAMERS', x ? 66 : 68, 0, white ? '#b3b7bd' : '#0c0d0e', '700', 1.4)(g);
+  }, 0, low + (x ? 2.6 : 8), h + 0.03);
+  if (x)
+    k.print(`ryujin badge ${white}`, 34, 7, (g) => {
+      const edge: P[] = [[-16, -3], [16, -3], [16, 2.8], [-11, 2.8]];
+      g.strokeStyle = white ? '#b3b7bd' : '#0c0d0e';
+      g.lineWidth = 0.5;
+      g.beginPath();
+      for (const [a, b] of edge) g.lineTo(a, b);
+      g.closePath();
+      g.stroke();
+      g.translate(3, 0);
+      word('ROG', 17, 0, white ? '#2a2c30' : '#0c0d0e', '900', 1)(g);
+    }, 25, low + 8.4, h + 0.03);
+  k.tube = { z: 21, face: [36, 36] };
+}
+
+/** ASUS ProArt LC: a plain metal block, ribbed on the right of a white light bar with six gold marks beside it. */
+function proartHead(k: Head) {
+  const { h } = k;
+  const [x, y] = [k.w / 2, k.d / 2];
+  coldPlate(k, 56, 8);
+  // The face's profile from left to right: flat, then six ribs with narrow grooves between them.
+  const [from, n] = [-3.6, 6];
+  const pitch = (x - from) / n;
+  const top: P[] = [[-x, 8], [-x, h - 0.5], [-x + 0.5, h], [from - 1, h]];
+  for (let i = 0; i < n; i++) top.push([from + i * pitch, h - 1.6], [from + i * pitch + 1.2, h - 0.3], [from + (i + 0.5) * pitch, h], [from + (i + 1) * pitch - 1.4, h - 0.3]);
+  top.push([x, h - 1.6], [x, 8]);
+  // Drawn upright, x along and height up, then laid back so it runs from the bottom edge to the top one.
+  k.put('body', new THREE.ExtrudeGeometry(shapeOf([...top].reverse()), { depth: k.d, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, y, 0));
+  k.paint.body = { color: '#2e2f32', roughness: 0.5, metalness: 0.55 };
+  // The bracket: a strip down each side with an eye at both ends.
+  for (const s of [1, -1]) {
+    k.put('foot', plate(rrectPts(8, 84, 2).map(([a, b]) => [a + s * 39, b] as P), 4, 6, 0.2));
+    for (const t of [1, -1]) {
+      const ear = shapeOf(move(circle(5, 24), s * 40.6, t * 44));
+      ear.holes.push(new THREE.Path(move(circle(2.6, 20), s * 40.6, t * 44).map(([a, b]) => new THREE.Vector2(a, b))));
+      k.put('foot', block(ear, 4, 6, 6, 0.2));
+    }
+    for (const b of [-9, 9]) k.put('silver', new THREE.CylinderGeometry(1.8, 1.8, 2, 16).rotateZ(Math.PI / 2).translate(s * (x + 1), b, 14));
+  }
+  k.put('rib', plate(rrectPts(2.6, 67, 1.29), h - 0.4, h + 0.25, 0.1));
+  k.paint.rib = { color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 0.9, roughness: 0.6 };
+  const gold = '#c8a878';
+  k.print('proart face', 34, 74, (g) => {
+    g.fillStyle = gold;
+    for (let i = 0; i < 6; i++) g.fillRect(11, -33.4 + i * 13.36 - 0.3, 2.3, 0.6);
+    g.translate(-4, 31.4);
+    word('ProArt', 16.4, 0, gold, '400')(g);
+  }, -21, 0, h + 0.04);
+  k.tube = { z: 24, face: [x, y] };
+}
+
 /** A rounded square whose sides bulge a little, `w` wide. */
 const bulged = (w: number, n = 96): P[] =>
   Array.from({ length: n }, (_, i) => {
@@ -902,6 +1031,7 @@ const DESIGNS: Record<MeasuredPumpId, (k: Head) => void> = {
   'asus-prime': primeHead,
   'asus-tuf': tufHead,
   'rog-strix': (k) => strixHead(k, false),
+  'asus-proart': proartHead,
   'core-nex': (k) => coreNex(k, false),
   'core-nex-digital': (k) => coreNex(k, true),
   nautilus: (k) => corsairHead(k, 'rs'),
@@ -1180,6 +1310,8 @@ const DESIGNS: Record<MeasuredPumpId, (k: Head) => void> = {
 /** The ROG Strix LC III LCD's head without the picture on its screen. */
 export const mystiqueHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw(mystique, pump, white, reg);
 export const lmHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw(deepcoolLm, pump, white, reg);
+/** The ROG Ryujin III's heads: `x` is the Extreme. The picture is added by pumpStyles.ts, RYUJIN_SCREEN above the middle. */
+export const ryujinHead = (x: boolean, pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw((k) => ryujin(k, x), pump, white, reg);
 export const strixScreenHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw((k) => strixHead(k, true), pump, white, reg);
 /** The Atmos II LCD's head without the picture on its screen (pumpStyles.ts adds that). */
 export const atmosScreenHead = (pump: { w: number; d: number; h: number }, white: boolean, reg: PumpRegistry): StyledPump => draw((k) => atmosHead(k, true), pump, white, reg);

@@ -22,7 +22,7 @@ beforeAll(async () => {
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
 const reg: PumpRegistry = { geo: (g) => g, mat: (m) => m, tex: (t) => t };
 /** Looks with no lights of their own (all their colour comes from the screen). */
-const UNLIT: PumpLookId[] = ['holo', 'stage', 'magfloe', 'magcurve', 'warframe', 'warframe-pro', 'trofeo', 'wonder-vision', 'core-matrix', 'lb-ultra', 'panorama-se', 'kraken', 'nautilus-lcd', 'strix-lcd', 'mystique'];
+const UNLIT: PumpLookId[] = ['holo', 'stage', 'magfloe', 'magcurve', 'warframe', 'warframe-pro', 'trofeo', 'wonder-vision', 'core-matrix', 'lb-ultra', 'panorama-se', 'kraken', 'nautilus-lcd', 'strix-lcd', 'mystique', 'ryujin-iii', 'ryujin-iii-x'];
 
 describe('AIO pump looks', () => {
   it('gives white sleeves to every look sold in white (the makers\' photos of each white or Snow version show them)', () => {

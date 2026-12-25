@@ -1001,6 +1001,43 @@ function strixBody(k: Kit) {
   k.blind(7.5, 2.4, 0.3);
   k.screws(7.5, 2.4, 4.2, 'pad', 0.5);
 }
+/** ROG's magnetic fans on the Ryujin III (straight-on and side pictures): cut corners with a flat pad in each and a dark gap beside it. */
+function ryujinBody(k: Kit, deep: boolean) {
+  const { h, f, b } = k;
+  k.duct(1.6, 2);
+  for (const [z0, z1] of [[f - 4.4, f], [b, b + 4.4]] as const) k.flange(octagon(h, 5), z0, z1, [7.5, 2.4]);
+  k.blind(7.5, 2.4, 0.3);
+  k.posts(7.5, 5);
+  k.piece('frame', k.corner([[6, 1.2], [26, 1.2], [21, 6.4], [6.4, 21], [1.2, 26], [1.2, 6]]), f - 0.2, f + 0.4, 0.15);
+  if (!deep) k.piece('dark', k.corner([[33, 1], [43, 1], [39, 4]]), f - 0.1, f + 0.12, 0.02);
+  k.screws(7.5, 2.4, 4.2, 'pad', 0.5);
+  // The walls between the two flanges are closed.
+  k.put('frame', block(withHole(octagon(h - 0.5, 5), k.open + 0.8), b + 4, f - 4));
+  if (deep)
+    for (let i = 0; i < 4; i++) {
+      const m = new THREE.Matrix4().makeRotationZ((i * Math.PI) / 2).multiply(new THREE.Matrix4().makeTranslation(-22, h + 0.06, 0)).multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2));
+      k.print(`ryujin side ${k.white}`, 60, 24, (g) => {
+        g.strokeStyle = k.white ? '#b9bdc3' : '#0a0b0c';
+        g.lineWidth = 0.9;
+        for (let x = -28; x < 24; x += 2.6) {
+          g.beginPath();
+          g.moveTo(Math.max(-28, x), -9);
+          g.lineTo(Math.min(28, x + 10), 9);
+          g.stroke();
+        }
+      }, m);
+    }
+}
+/** The ROG eye as a row of upright bars, as on the Ryujin III's fans. */
+const rogBars = (white: boolean): Draw => (g) => {
+  g.fillStyle = white ? '#7f8fd0' : '#d5d8dd';
+  for (let x = -15; x < 16; x += 1.25) g.fillRect(x, -16, 0.72, 32);
+  g.globalCompositeOperation = 'destination-in';
+  g.rotate(-0.12);
+  iconMark(ROG, 31, '#000')(g);
+  g.rotate(0.12);
+  g.globalCompositeOperation = 'source-over';
+};
 /** The ROG eye in blue and pink on the Strix fan's hub. */
 const rogHub = (white: boolean): Draw => (g) => {
   if (!white) thinRing(16.9, 0.5, '#c9ccd2')(g);
@@ -1485,6 +1522,20 @@ const LOOKS: Record<MeasuredLookId, Look> = {
   'asus-prime-3': PRIME_FAN,
   'asus-tuf-2': TUF_FAN,
   'asus-tuf-3': TUF_FAN,
+  // Alphacool Apex Stealth Metal, on ASUS's ProArt LC 360: two metal plates with a gap between them, bare hub.
+  'apex-metal': {
+    blades: R9, hub: 22, cap: 21, open: 53, back: 20.5, struts: { n: 4, w: 3.2, a: 40 },
+    frame: ['#1b1c1e', '#1b1c1e'], blade: ['#1f2022', '#1f2022'], capCol: ['#26272a', '#26272a'],
+    body: (k) => {
+      const { h, f, b } = k;
+      k.duct(0.9, 0.9);
+      for (const [z0, z1] of [[f - 3.2, f], [b, b + 3.2]] as const) k.flange(roundedSquare(h - 0.2, 6), z0, z1, [7.5, 2.4], { bevel: 0.2 });
+      k.posts(7.5, 4);
+      k.screws(7.5, 2.2, 4, 'metal', 0.2);
+    },
+  },
+  'rog-ryujin': { ...ASUS_LIT, hub: 20.5, cap: 18.2, capCol: ['#0f1012', '#f0f1f3'], print: rogBars, body: (k) => ryujinBody(k, false) },
+  'rog-ryujin-x': { ...ASUS_LIT, back: 25, hub: 20.5, cap: 18.2, capCol: ['#0f1012', '#f0f1f3'], print: (w) => iconMark(ROG, 29, w ? '#777b82' : '#e3e5e8'), body: (k) => ryujinBody(k, true) },
   'rog-strix-af12s': { ...ASUS_LIT, hub: 18.5, cap: 17.4, capCol: ['#0c0d0f', '#e9ebed'], print: rogHub, body: strixBody },
   // Corsair iCUE LINK QX (straight-on front, back and side pictures) and LX (angled pictures).
   qx120: {

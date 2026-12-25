@@ -5,7 +5,8 @@
  * our own drawings of what each default page shows, not the makers' pictures. Readings are samples, as the preview has
  * no live sensors.
  */
-import { coolerMaster } from './fanMarks';
+import { coolerMaster, iconMark } from './fanMarks';
+import { ROG } from './gpuBadges';
 import type { PumpLookId } from './pumpLookList';
 
 type G = CanvasRenderingContext2D;
@@ -754,6 +755,30 @@ function strixTemp(g: G, w: number, h: number) {
   text(g, '°C', w * 0.78, h * 0.55, m * 0.1, '#ffffff', 'center', 700);
 }
 
+/** ROG Ryujin III: the ROG eye in chrome over clouds of violet, pink and blue. */
+function ryujinEye(g: G, w: number, h: number) {
+  fill(g, w, h, [[0, '#0b0a2e'], [1, '#160a3c']]);
+  const r = rng(31);
+  const tint = ['120,40,220', '230,50,140', '50,70,230', '255,110,150'];
+  for (let i = 0; i < 90; i++) {
+    // Thicker towards the edges, so the eye stands on the dark middle.
+    const a = r() * Math.PI * 2;
+    const d = 0.3 + r() * 0.35;
+    const [x, y, s] = [w * (0.5 + Math.cos(a) * d), h * (0.5 + Math.sin(a) * d), h * (0.05 + r() * 0.16)];
+    const c = g.createRadialGradient(x, y, 0, x, y, s);
+    c.addColorStop(0, `rgba(${tint[i % 4]},0.5)`);
+    c.addColorStop(1, `rgba(${tint[i % 4]},0)`);
+    g.fillStyle = c;
+    g.fillRect(x - s, y - s, s * 2, s * 2);
+  }
+  const u = w * 0.7;
+  const c = g.createLinearGradient(3, 5, 21, 19);
+  for (const [at, col] of [[0, '#5a8cff'], [0.35, '#f4f1ff'], [0.55, '#8d7be8'], [0.75, '#ffffff'], [1, '#c070e0']] as const) c.addColorStop(at, col);
+  g.translate(w / 2, h / 2);
+  // Tests have no Path2D.
+  if (typeof Path2D !== 'undefined') iconMark(ROG, u, c)(g);
+}
+
 /** Corsair: the CPU temperature inside rings of fine teal, blue and violet lines. */
 function corsairTemp(g: G, w: number, h: number) {
   const m = Math.min(w, h);
@@ -814,6 +839,8 @@ const ART: Record<PumpLookId, (g: G, w: number, h: number) => void> = {
   'nautilus-lcd': corsairTemp,
   'atmos-lcd': atmosLoad,
   'strix-lcd': strixTemp,
+  'ryujin-iii': ryujinEye,
+  'ryujin-iii-x': ryujinEye,
   mystique: mystiqueTemp,
   'deepcool-lm': lmPower,
 };
@@ -851,6 +878,8 @@ export const STOCK_WORDS: Record<PumpLookId, string> = {
   'nautilus-lcd': 'the CPU temperature "42 °C" inside rings of fine teal, blue and violet lines',
   'atmos-lcd': 'the CPU and GPU load, "90 %" and "35 %", inside a ring of fine ticks',
   'strix-lcd': 'the CPU temperature "56.0 °C" over a dark globe',
+  'ryujin-iii': 'the ROG eye in chrome over violet, pink and blue clouds',
+  'ryujin-iii-x': 'the ROG eye in chrome over violet, pink and blue clouds',
   mystique: 'the CPU temperature "68 °C" over a round patch of teal squares, with three smaller readings below',
   'deepcool-lm': 'the CPU power "123 W", clock "5.4 GHz" and temperature "55 °C"',
   'hs2-oled': 'flowing purple and cyan artwork with three small temperature tiles along the bottom',

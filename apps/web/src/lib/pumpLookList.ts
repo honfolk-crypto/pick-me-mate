@@ -32,6 +32,8 @@ export type PumpLookId =
   | 'nautilus-lcd'
   | 'atmos-lcd'
   | 'strix-lcd'
+  | 'ryujin-iii'
+  | 'ryujin-iii-x'
   | 'mystique'
   | 'deepcool-lm';
 
@@ -89,6 +91,8 @@ export const PUMP_LOOK_INFO: Record<PumpLookId, LookInfo> = {
   'nautilus-lcd': { cols: BW, sleeve: 1 },
   'atmos-lcd': { cols: BW, sleeve: 1 },
   'strix-lcd': { cols: BW, sleeve: 1 },
+  'ryujin-iii': { cols: BW, sleeve: 1 },
+  'ryujin-iii-x': { cols: BW, sleeve: 1 },
   mystique: { cols: BW, sleeve: 1 },
   'deepcool-lm': { cols: BW, sleeve: 1 },
 };
@@ -144,6 +148,9 @@ export const PUMP_LOOKS: Record<string, PumpLookId> = {
   'cool-corsair-nautilus-240-rs-lcd': 'nautilus-lcd',
   'cool-corsair-nautilus-360-rs-lcd': 'nautilus-lcd',
   'cool-asus-rog-strix-lc-iii-360-argb-lcd': 'strix-lcd',
+  'cool-asus-rog-ryujin-iii-240-argb': 'ryujin-iii',
+  'cool-asus-rog-ryujin-iii-360-argb': 'ryujin-iii',
+  'cool-asus-rog-ryujin-iii-360-argb-extreme': 'ryujin-iii-x',
   'cool-deepcool-mystique-240': 'mystique',
   'cool-deepcool-lm240': 'deepcool-lm',
   'cool-deepcool-mystique-360': 'mystique',
@@ -157,6 +164,7 @@ export type MeasuredPumpId =
   | 'atmos-ii'
   | 'asus-prime'
   | 'asus-tuf'
+  | 'asus-proart'
   | 'rog-strix'
   | 'core-nex'
   | 'core-nex-digital'
@@ -216,6 +224,8 @@ export const MEASURED_PUMPS: Record<string, MeasuredPumpId> = {
   'cool-asus-prime-lc-360-argb': 'asus-prime',
   'cool-asus-tuf-gaming-lc-iii-240-argb': 'asus-tuf',
   'cool-asus-tuf-gaming-lc-iii-360-argb': 'asus-tuf',
+  'cool-asus-proart-lc-360': 'asus-proart',
+  'cool-asus-proart-lc-420': 'asus-proart',
   'cool-asus-rog-strix-lc-iii-240-argb': 'rog-strix',
   'cool-asus-rog-strix-lc-iii-360-argb': 'rog-strix',
   'cool-be-quiet-light-loop-240mm': 'light-loop',

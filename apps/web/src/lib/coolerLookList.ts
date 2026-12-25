@@ -202,8 +202,11 @@ const CAD: Partial<Record<CoolerLookId, string>> = {
   'nh-l12sx77': 'fan-noctua-nf-a12x15-pwm',
   'nh-c14s': 'fan-noctua-nf-a14-pwm',
 };
+/** AIOs that come with a fan whose maker publishes its model. */
+const AIO_CAD: Record<string, string> = { 'cool-asus-proart-lc-420': 'fan-noctua-nf-a14-industrialppc-3000-pwm' };
 /** The fan model a cooler needs from cadModels.ts, by its catalogue slug. */
 export const coolerCadFan = (slug: string | null | undefined): string | null => {
-  const e = slug ? COOLER_LOOKS[slug] : undefined;
-  return (e && CAD[e[0]]) ?? null;
+  if (!slug) return null;
+  const e = COOLER_LOOKS[slug];
+  return (e && CAD[e[0]]) ?? AIO_CAD[slug] ?? null;
 };

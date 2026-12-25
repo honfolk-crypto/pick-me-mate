@@ -35761,6 +35761,58 @@
  },
  {
   "category": "cool",
+  "slug": "cool-asus-proart-lc-360",
+  "name": "ProArt LC 360",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/proart/proart-lc-360/",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 49
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-proart-lc-420",
+  "name": "ProArt LC 420",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/proart/proart-lc-420/",
+  "specs": {
+   "r": 420,
+   "rl": 456,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "pump": {
+    "sh": "square",
+    "w": 78,
+    "d": 78,
+    "h": 49
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-asus-prime-lc-240-argb",
   "name": "Prime LC 240 ARGB",
   "brand": "ASUS",
@@ -36066,6 +36118,214 @@
     "w": 72,
     "d": 72,
     "h": 63
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-rog-ryujin-iii-240-argb",
+  "name": "ROG Ryujin III 240 ARGB",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/cooling/cpu-liquid-coolers/rog-ryujin/rog-ryujin-iii-240-argb/",
+  "specs": {
+   "r": 240,
+   "rl": 279.5,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 3.5,
+    "px": [
+     640,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 89,
+    "d": 91,
+    "h": 101
+   }
+  },
+  "notes": "Also sold as ROG Ryujin III 240, with plain black Noctua fans."
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-rog-ryujin-iii-240-argb-white",
+  "name": "ROG Ryujin III 240 ARGB White",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/cooling/cpu-liquid-coolers/rog-ryujin/rog-ryujin-iii-240-argb-white-edition/",
+  "specs": {
+   "r": 240,
+   "rl": 279.5,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 3.5,
+    "px": [
+     640,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 89,
+    "d": 91,
+    "h": 101
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-rog-ryujin-iii-360-argb",
+  "name": "ROG Ryujin III 360 ARGB",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/cooling/cpu-liquid-coolers/rog-ryujin/rog-ryujin-iii-360-argb/",
+  "specs": {
+   "r": 360,
+   "rl": 399.5,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 3.5,
+    "px": [
+     640,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 89,
+    "d": 91,
+    "h": 101
+   }
+  },
+  "notes": "Also sold as ROG Ryujin III 360, with plain black Noctua fans."
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-rog-ryujin-iii-360-argb-white",
+  "name": "ROG Ryujin III 360 ARGB White",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/cooling/cpu-liquid-coolers/rog-ryujin/rog-ryujin-iii-360-argb-white-edition/",
+  "specs": {
+   "r": 360,
+   "rl": 399.5,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 3.5,
+    "px": [
+     640,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 89,
+    "d": 91,
+    "h": 101
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-rog-ryujin-iii-360-argb-extreme",
+  "name": "ROG Ryujin III 360 ARGB Extreme",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/cooling/cpu-liquid-coolers/rog-ryujin/rog-ryujin-iii-360-argb-extreme/",
+  "specs": {
+   "r": 360,
+   "rl": 399.5,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "ft": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 3.5,
+    "px": [
+     640,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 89,
+    "d": 92,
+    "h": 108
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-asus-rog-ryujin-iii-360-argb-extreme-white",
+  "name": "ROG Ryujin III 360 ARGB Extreme White",
+  "brand": "ASUS",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/cooling/cpu-liquid-coolers/rog-ryujin/rog-ryujin-iii-360-argb-extreme-white-edition/",
+  "specs": {
+   "r": 360,
+   "rl": 399.5,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "ft": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 3.5,
+    "px": [
+     640,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 89,
+    "d": 92,
+    "h": 108
    }
   }
  },

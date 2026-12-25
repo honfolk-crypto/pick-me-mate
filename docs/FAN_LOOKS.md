@@ -64,6 +64,8 @@ Every catalogue fan now has its own look or a maker CAD model.
 | `core-nex-fan` | Fans of the MasterLiquid Core Nex coolers | Lit blades, hexagon mark | [Cooler Master](https://www.coolermaster.com/en-global/products/masterliquid-core-nex-series/) | |
 | `asus-prime-2`, `-3`, `asus-tuf-2`, `-3` | Fans of the Prime LC and TUF Gaming LC III coolers | One frame for two or three fans (TUF: 26.6 mm); each hub has the name it has on the real one | [ASUS](https://www.asus.com/motherboards-components/cooling/prime/prime-lc-360-argb/) | Blades, taken from the ROG Strix fan |
 | `rog-strix-af12s` | Fans of the ROG Strix LC III coolers | Lit blades, ROG eye on the hub | [ASUS](https://rog.asus.com/cooling/cpu-liquid-coolers/rog-strix-lc/rog-strix-lc-iii-360-argb/) | |
+| `rog-ryujin`, `rog-ryujin-x` | Fans of the ROG Ryujin III coolers (Extreme: 30 mm thick, slotted sides) | Lit blades, the ROG eye in bars or solid on the hub, a flat pad in each corner | [ASUS](https://rog.asus.com/cooling/cpu-liquid-coolers/rog-ryujin/rog-ryujin-iii-360-argb/) | Blades: ASUS only shows them lit and blurred |
+| `apex-metal` | Fans of the ASUS ProArt LC 360 (Alphacool Apex Stealth Metal) | Two metal plates with a gap between them, bare hub | [ASUS](https://www.asus.com/motherboards-components/cooling/proart/proart-lc-360/) | Blade curve, from an angled picture |
 | `p12-max-argb` | Fans of the ARCTIC Freezer 36 A-RGB | The P12 Max with frosted lit blades | [ARCTIC](https://www.arctic.de/us/) | |
 | `p12-slim` | ARCTIC P12 Slim PWM PST | 15 mm frame, white notched ring on the hub | [ARCTIC](https://www.arctic.de/us/) | |
 | `fk120-argb` | Fans of the DeepCool AG620 ARGB | The FK120 with frosted lit blades | [DeepCool](https://www.deepcool.com/products/Cooling/fans/) | |

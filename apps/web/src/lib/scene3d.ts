@@ -1139,7 +1139,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const zs = s.fans[z.id]!;
     const withRad = z === rz && i < radCount;
     const aio = withRad && !zs.model ? aioFanLookFor(L?.slug, zs.size) : null;
-    const cad = aio ? null : cadFor(zs);
+    const own = withRad && !zs.model ? coolerCadFan(L?.slug) : null;
+    const cad = aio ? null : own ? cadModel(own) : cadFor(zs);
     let look = aio ?? (cad || zs.model === 'none' ? null : fanLookFor(zs.model ?? s.fan?.slug, zs.size));
     // A one-piece frame (FOBR 360, Air Fusion 3, Thermaltake and Thermalright unibody AIO fans) only where the position
     // takes exactly its fans, all on and all on the radiator or all off it; elsewhere it can't be fitted, so a plain fan

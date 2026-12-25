@@ -36,6 +36,7 @@ estimates. The TRYX HOLO's layout was checked against the line drawing in TRYX's
 | `hs2-oled` | Lian Li HydroShift II OLED Curved 360TL | Curved OLED covering the whole face towards the glass and wrapping round the side, with a lit edge line, on a separate low base | |
 | `atmos-lcd` | Cooler Master MasterLiquid 240 / 360 Atmos II LCD | The Atmos II block with a screen instead of the mirror | |
 | `strix-lcd` | ASUS ROG Strix LC III 360 ARGB LCD | The Strix block with a screen under the glass; no lights on the head | |
+| `ryujin-iii`, `ryujin-iii-x` | ASUS ROG Ryujin III 240 / 360 ARGB, 360 ARGB Extreme | An eight-sided fan housing under a vented box with the ROG eye and letters in its slots, a 3.5" screen across its top; the Extreme's box is rounder with a raised eye and a rim round the screen. Head, radiator and fan sizes from [ASUS's spec pages](https://rog.asus.com/cooling/cpu-liquid-coolers/rog-ryujin/rog-ryujin-iii-360-argb/spec/), the rest off its straight-on and corner pictures | Box and housing heights (read off the corner picture), blade shape (ASUS shows the fans lit up only). The screen picture is our own drawing. The small fan inside isn't drawn: it can't be seen |
 | `nautilus-lcd`, `titan-lcd` | Corsair NAUTILUS RS LCD, iCUE LINK TITAN RX LCD | Round cap with a 2.1" screen | Head size: Corsair gives none for the LCD versions (`est` in the catalogue) |
 
 ## Default screens
@@ -120,6 +121,7 @@ Lights drift through the rainbow, as the makers show them.
 | `core-nex`, `-digital` | Cooler Master MasterLiquid 240 / 360 Core Nex, Digital | Rounded hexagon round a deep hole; the Digital shows a temperature in it | The temperature is an example |
 | `asus-prime` | ASUS Prime LC 240 / 360 ARGB | Round lit cap, name on the side | |
 | `asus-tuf` | ASUS TUF Gaming LC III 240 / 360 ARGB | Cut-corner block, lit TUF mark, prints on the sides | |
+| `asus-proart` | ASUS ProArt LC 360 / 420 | Plain metal block, ribbed on the right of a white light bar with six gold marks, on a bracket with an eye at each corner | The bracket's eyes sit a little closer in than on the real one, to clear the board. The gold mark and lines on the radiator's sides aren't drawn |
 | `rog-strix` | ASUS ROG Strix LC III 240 / 360 ARGB | Black glass over a lit ROG eye | |
 | `deepcool-lp` | DeepCool LP240 / LP360, white | Grey metal block, a dot matrix behind black glass in a wide lit rim. What the dots show is an example | Head width, see below |
 | `deepcool-lq` | DeepCool LQ240 / LQ360, white | Black block, lit figures behind black glass with a two-step lit rim. The figures are an example | Head width, see below |

@@ -19,7 +19,7 @@ import { screenMm, type PumpScreen } from '@pcbuilder/shared';
 import { hueStrip, spun, turned } from './fanKit';
 import { merge } from './fanModel';
 import type { PumpLookId } from './pumpLookList';
-import { atmosScreenHead, corsairScreenHead, legs, strixScreenHead, lmHead, mystiqueHead } from './pumpMeasured';
+import { atmosScreenHead, corsairScreenHead, legs, strixScreenHead, lmHead, mystiqueHead, RYUJIN_SCREEN, ryujinHead } from './pumpMeasured';
 
 export interface PumpRegistry {
   geo<T extends THREE.BufferGeometry>(g: T): T;
@@ -395,6 +395,15 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       group.add(head.group);
       hueMaps.push(...head.hueMaps);
       disc(lw / 2, H, screenM);
+      tube = head.tube;
+      break;
+    }
+    case 'ryujin-iii':
+    case 'ryujin-iii-x': {
+      const x = look === 'ryujin-iii-x';
+      const head = ryujinHead(x, inp.pump, white, reg);
+      group.add(head.group);
+      face(lw, lh, H - (x ? 1.5 : 0.4), screenM, ...RYUJIN_SCREEN);
       tube = head.tube;
       break;
     }
