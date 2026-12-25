@@ -80,7 +80,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#202227',
     lights: [],
     open: false,
-    plug: { at: 0.5 },
+    plug: { at: 0.6 },
   },
   // TUF Gaming (RTX 50, RX 9070): brushed black aluminium front with bare aluminium strips at the ends, thick rings
   // round each fan, backlit TUF logo and silver stripe at the far end of the top edge, grey striped backplate.

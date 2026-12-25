@@ -29,7 +29,7 @@ const MSI: GpuFan = { ...BROAD, hub: 0.31, ribs: 2 };
 const NITRO: GpuFan = { ...NARROW, hub: 0.34, counter: 1 };
 
 export const GPU_FANS: Record<GpuLookId, GpuFan> = {
-  fe: { ...BROAD, sweep: 28, hub: 0.36 },
+  fe: { ...BROAD, sweep: 28, hub: 0.37 },
   'asus-tuf': { ...NARROW, hub: 0.34, counter: 1, rim: 1 },
   'asus-prime': { ...NARROW, tip: 0.84, sweep: 28, hub: 0.33, counter: 1, rim: 1 },
   'asus-dual': { ...NARROW, n: 9, tip: 0.74, sweep: 32, hub: 0.36 },

@@ -230,7 +230,7 @@ function nitro7(k: Kit, ends: Paint) {
 
 export const SHROUDS: Record<GpuLookId, Shroud> = {
   // Founders Edition is built apart (no plate over the fins): see gpuStyles.
-  fe: { body: { col: '#4b4e55', fin: 'metal' }, corners: rounded(13), face: () => {} },
+  fe: { body: { col: '#5a534c', fin: 'metal' }, corners: rounded(13), face: () => {} },
 
   'asus-tuf': {
     body: { col: '#2b2c2f' },

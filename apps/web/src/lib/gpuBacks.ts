@@ -293,11 +293,14 @@ const asusMark = icon(ASUS, 2);
 export const BACKS: Record<GpuLookId, Back> = {
   // Two bays of fins and the silver X are built with the frame; only the chip's name is printed.
   fe: {
-    col: '#3f4147',
+    col: '#5a534c',
     fin: 'metal',
     box: [46, 316, 620, 546],
     closed: 1,
-    draw: (b) => b.text(`RTX ${b.chip}`, 277, 505, 62, '#d5d5d6', { rot: -46, style: '400' }),
+    draw: (b) => {
+      b.over();
+      b.text(`RTX ${b.chip}`, 284, 511, 62, '#d5d5d6', { rot: -46, style: '400' });
+    },
   },
 
   'asus-tuf': {
@@ -943,7 +946,7 @@ const suprimGem: Draw = (g, ink) => {
 };
 
 export const EDGES: Record<GpuLookId, EdgePrint[]> = {
-  fe: [fam(0.8, 0.24, { lit: 1 })],
+  fe: [fam(0.84, 0.22, { lit: 1, v: 0.5, tall: 0.4 })],
   'asus-tuf': [{ d: dashes(5, 0.22), x: 0.085, w: 0.075, ink: '#a7abb0' }, fam(0.42, 0.31, { ink: '#c3c6ca' }), { d: dashes(5, 0.3), x: 0.665, w: 0.13, ink: '#c3c6ca' }, { d: tufLamp, x: 0.905, w: 0.1, lit: 1 }],
   'asus-prime': [fam(0.255, 0.35, { wrap: 1 }), { s: 'PRIME', x: 0.71, w: 0.46, style: '900', stretch: 2, ink: '#3f4146', wrap: 1, patch: '#101113' }, { s: 'ASUS', x: 0.79, w: 0.115, v: 0.84, style: IT, stretch: 1.4 }],
   'asus-dual': [fam(0.24, 0.36), { s: 'ASUS', x: 0.56, w: 0.17, style: IT, stretch: 1.4 }],
