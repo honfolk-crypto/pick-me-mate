@@ -439,32 +439,31 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
 
   'msi-ventus': {
     body: { col: '#1e2024' },
-    corners: chamfer(5),
-    lip: { col: '#7e8289', fin: 'metal' },
+    corners: chamfer(3),
+    lip: { col: '#d2d3d5', fin: 'metal' },
     face(k) {
-      const S: Paint = { col: '#b4b7bb', fin: 'coated' };
-      const g = k.gaps[0] ?? k.len / 2;
+      const S: Paint = k.white ? { col: '#e4e5e7' } : { col: '#c6c8ca', fin: 'metal' };
+      const H: Paint = { col: '#060607' };
+      const { r, fy, yb, yt, len: L } = k;
+      k.panel(plate(1.5, L - 1.5, yb + 1.5, yt - 1.5, [{ cut: 5 }, { cut: 5 }, { cut: 5 }, { cut: 5 }]), S, { down: 0.8 });
+      const slot = (x: number, top: boolean) => k.line([[x, top ? yt - r * 0.1 : yb + r * 0.1], [x, top ? yt - r * 0.46 : yb + r * 0.46]], 2.4, H);
       if (k.gaps.length > 1) {
-        // Silver all over, with black pieces above the gaps and one below the middle fan.
-        const at = photo(k, [676, 597, 1258, 800], 870, 1065);
-        k.panel(plate(1.5, k.len - 1.5, k.yb + 1.5, k.yt - 1.5, [{ cut: 5 }, { cut: 5 }, { cut: 5 }, { cut: 5 }]), S, { down: 0.8 });
-        for (const f of [1, -1]) {
-          const m = (...p: Pt[]) => at(...(f > 0 ? p : p.map(([x, y]): Pt => [1935 - x, y])));
-          k.panel(m([712, 598], [910, 598], [886, 622], [872, 646], [842, 622], [722, 612]), BLACK);
-          k.line(m([870, 600], [870, 616]), 1.8, { col: '#060607' });
-        }
-        k.panel(at([852, 799], [866, 762], [880, 735], [1052, 735], [1066, 762], [1082, 799]), GLOSS);
-        for (const x of [7, k.len - 7]) for (const y of [k.yb + 7, k.yt - 7]) k.screw(x, y);
-        return;
+        // Black along the top but for a silver hump over the middle fan, and black below that fan.
+        const m = k.xs[1]!;
+        for (const s of [-1, 1]) k.panel([[s < 0 ? L * 0.07 : L * 0.93, yt], [m + s * r * 0.5, yt], [m + s * r * 0.74, yt - r * 0.27], [m + s * r * 1.6, yt - r * 0.27], [s < 0 ? L * 0.1 : L * 0.9, yt - r * 0.24]], BLACK, { down: 0.4 });
+        k.panel([[m - r * 1.25, yb], [m - r * 1.15, fy - r * 0.85], [m - r * 0.87, fy - r * 0.64], [m + r * 0.87, fy - r * 0.64], [m + r * 1.15, fy - r * 0.85], [m + r * 1.25, yb]], BLACK, { down: 0.4 });
+        for (const g of k.gaps) slot(g, true);
+      } else {
+        // Two fans: the black runs behind the first fan along the top and behind the second along the bottom.
+        const g = k.gaps[0] ?? L / 2;
+        const at = photo(k, [82, 318, 1068, 858], 575);
+        k.panel(at([190, 318], [708, 318], [632, 392], [470, 392], [215, 385]), BLACK, { down: 0.4 });
+        k.panel(at([445, 858], [512, 782], [668, 782], [925, 797], [962, 828], [962, 858]), BLACK, { down: 0.4 });
+        slot(g, true);
+        slot(g, false);
       }
-      // Two fans: a silver frame with bolted corner blocks, notched black at the middle of both long edges.
-      k.panel(plate(1.5, k.len - 1.5, k.yb + 1.5, k.yt - 1.5, [{ cut: 5 }, { cut: 5 }, { cut: 5 }, { cut: 5 }]), S, { down: 0.8 });
-      const r = k.r;
-      k.panel([[g - r * 1.05, k.yt], [g - r * 0.62, k.yt - 6], [g - r * 0.4, k.yt - r * 0.36], [g - 9, k.yt - r * 0.34], [g + 9, k.yt - r * 0.34], [g + r * 0.4, k.yt - r * 0.36], [g + r * 0.62, k.yt - 6], [g + r * 1.05, k.yt]], BLACK);
-      k.panel([[g - r * 0.72, k.yb], [g - r * 0.5, k.yb + r * 0.38], [g + r * 0.5, k.yb + r * 0.38], [g + r * 0.72, k.yb]], GLOSS);
-      for (const y of [k.yt - r * 0.36, k.yb + r * 0.4]) k.line([[g + 1, y - 3], [g - 1, y + 4]], 2, { col: '#060607' });
-      for (const right of [false, true]) for (const top of [true, false]) corner(k, right, top, 17, 17, 4, S, { down: -0.3 });
-      for (const x of [9, k.len - 9]) for (const y of [k.yb + 9, k.yt - 9]) k.screw(x, y);
+      for (const right of [false, true]) for (const top of [true, false]) corner(k, right, top, 17, 17, 3, S, { down: -0.4 });
+      for (const x of [10, L - 10]) for (const y of [yb + 16, yt - 16]) k.pen([[x - 0.3, y], [x + 0.3, y]], 1.8, '#101113');
     },
   },
 
@@ -677,7 +676,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'gb-gaming': {
-    body: { col: '#3a3b3e' },
+    body: { col: '#2b2c2f' },
     corners: [{ cut: 12 }, { cut: 12 }, { cut: 5 }, { cut: 5 }],
     lip: { col: '#2e2f32' },
     face(k) {
@@ -699,7 +698,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
       edge(1, 17, 27);
       edge(-1, 0, 14);
       k.pen([[4.5, yt - 13], [10, yt - 13], [9, yt - 7], [4.5, yt - 13]], 0.7, '#8391a0');
-      k.text('G', L - 8.5, yt - 11, 7, '#ffffff', { style: 'italic 900', stretch: 1.2, high: 1 });
+      k.text('G', L - 9.5, yt - 11, 10, '#ffffff', { rot: 90, style: 'italic 900', stretch: 1.2, high: 1 });
       // Ribs along the top from the first fan on, a dark slot through them, then a finely woven panel down to a step.
       const mid = k.gaps.at(-1)!;
       k.panel([[first + k.r * 0.9, yt - 13], [mid + 8, yt - 13], [mid - 8, fy + 27], [k.gaps[0]! - 3, fy + 27]], { col: '#26272a', fin: 'mesh' }, { down: 0.5 });
@@ -719,7 +718,8 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
           const [x, y] = [last + Math.cos(a) * R, fy + Math.sin(a) * R];
           if (y < yt - 3 && y > fy + 12 && a < Math.PI * 1.02) k.pen([[x - 0.4, y - 0.4], [x + 0.4, y + 0.4]], 0.8, '#18191b');
         }
-      for (let j = 0; j < 30; j++) k.pen([[k.gaps[0]! + 6 + j * 1.5, yb + 3 + ((j * 7) % 4)], [k.gaps[0]! + 6.6 + j * 1.5, yb + 3.6 + ((j * 7) % 4)]], 0.7, '#1a1b1d');
+      for (let j = 0; j < 30; j++) k.pen([[k.gaps[0]! - 19 + j * 1.3, yb + 6.5 + ((j * 7) % 5)], [k.gaps[0]! - 18.4 + j * 1.3, yb + 7.1 + ((j * 7) % 5)]], 0.7, '#1a1b1d');
+      k.text('DOMINATING THE GAMES', k.gaps[0]! + 1, yb + 3.4, 40, '#17181a', { style: '700', stretch: 1.3 });
       k.line([[7, yb + 14], [13, yb + 20]], 1.2, D);
       k.line([[L - 7, yb + 14], [L - 13, yb + 20]], 1.2, D);
     },

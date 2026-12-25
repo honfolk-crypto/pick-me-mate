@@ -296,10 +296,11 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   const wells = xs.map((x) => ({ x, y: fy, r: r + 0.9 }));
   const outline = S.outline ? S.outline(len, yb, yt) : plate(0, len, yb, yt, S.corners ?? [0, 0, 0, 0]);
   const B = c.look ? BACKS[c.look] : PLAIN_BACK;
-  const T = c.look ? GPU_TOPS[c.look] : undefined;
+  const T0 = c.look ? GPU_TOPS[c.look] : undefined;
+  const T = c.fans < 3 && T0?.two ? T0.two : T0;
   /** The front edge's rounding where it rolls over into the top edge. */
   const roll = T?.roll ? Math.max(0, Math.min(T.roll, yt - (fy + r + 3.4), zBody - sinkTop - 2)) : 0;
-  const plugX = L.plug.at * len;
+  const plugX = (c.fans < 3 && L.plug.two ? L.plug.two : L.plug.at) * len;
   const plugW = c.plugs === '16pin' ? 22 : 24 * Number(c.plugs[0]) - 1;
 
   const back = readBack();
@@ -413,7 +414,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       pile.add(light ?? paint(T.window ? { col: T.window } : { col: '#a9adb4', fin: 'mesh' }), upright(window(0.5), h, h + 0.6, undefined, 0.1));
       for (const x of [(x0 + a) / 2 - 0.5, (x1 + b) / 2]) pile.add(steel, ...screw(1.9).map((g) => g.translate(x, h + 0.95, z1 - (z1 - z0) * 0.36)));
     }
-    for (const { p, up = 0.7, long, ...q } of T?.pieces ?? []) if (!long || xs.length > 2) pile.add(paint(q), upright(p.map(([x, v]): Pt => [x * len, th * (1 - v)]), h - 0.8, h + up, undefined, 0.3));
+    for (const { p, up = 0.7, long, ...q } of T?.pieces ?? []) if (!long || xs.length > 2) pile.add(paint(c.white ? { col: '#e6e7ea' } : q), upright(p.map(([x, v]): Pt => [x * len, th * (1 - v)]), h - 0.8, h + up, undefined, 0.3));
     for (const [x, v] of T?.screws ?? []) pile.add(steel, ...screw(1.9).map((g) => g.translate(x * len, h + 0.95, th * (1 - v))));
     if (T?.ribs) {
       const [x0, x1, z0, z1, n] = [T.ribs[0] * len, T.ribs[1] * len, th * (1 - T.ribs[3]), th * (1 - T.ribs[2]), T.ribs[4]];
@@ -800,7 +801,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     for (const e of (c.look && EDGES[c.look]) || []) {
       const text = e.s?.replace('{family}', c.family ?? '').replace('{chip}', c.chip ?? '').trim();
       if (!e.d && !text) continue;
-      if (e.wrap && roll) continue;
+      if ((e.wrap && roll) || (e.fans && e.fans !== (c.fans < 3 ? 2 : 3))) continue;
       const w = e.w * len;
       // Between the shroud's lower edge under this name and the front.
       const cover = T ? Math.min(...[-0.5, -0.25, 0, 0.25, 0.5].map((k) => coverAt(T, Math.min(1, Math.max(0, e.x + e.w * k))))) : 0;
@@ -809,7 +810,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       const tall = z1 - z0;
       let up = 0.08;
       if (T?.bar || T?.sign || T?.frame) up = 0.66;
-      for (const q of T?.pieces ?? []) if (e.x > Math.min(...q.p.map(([x]) => x)) && e.x < Math.max(...q.p.map(([x]) => x))) up = (q.up ?? 0.7) + 0.08;
+      if (T?.rail && !T.railDark && (e.v ?? 0) > 0.7) up = 0.18;
+      for (const q of T?.pieces ?? []) if (e.x > Math.min(...q.p.map(([x]) => x)) && e.x < Math.max(...q.p.map(([x]) => x))) up = Math.max(up, (q.up ?? 0.7) + 0.08);
       if (e.plate) {
         const [wide, zm] = [(w * e.plate) / 2, (z0 + z1) / 2];
         const solidOne = !!T?.lattice;

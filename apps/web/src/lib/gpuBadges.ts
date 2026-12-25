@@ -264,6 +264,14 @@ export const falcon: Draw = (g, ink) => fill(g, ink, [[0.56, -0.62], [0.02, -0.2
 
 /** Marks printed on backplates and edges, about 2 wide. */
 export const dragonMark = icon(DRAGON, 2);
+/** MSI's dragon in its shield. */
+export const dragonShield: Draw = (g, ink) => {
+  stroke(g, ink, 0.05, [[0, -1], [0.82, -0.68], [0.8, -0.2], [0.64, 0.3], [0.36, 0.7], [0, 0.98], [-0.36, 0.7], [-0.64, 0.3], [-0.8, -0.2], [-0.82, -0.68], [0, -1], [0.82, -0.68]]);
+  g.save();
+  g.translate(0, -0.12);
+  icon(DRAGON, 1.22)(g, ink);
+  g.restore();
+};
 /** The arrow in AMD's name. */
 export const amdArrow: Draw = (g, ink) => fill(g, ink, [[-1, -1], [1, -1], [1, 1], [0.42, 0.42], [0.42, -0.42], [-0.42, -0.42]], [[-0.42, -0.2], [-0.42, 0.42], [0.2, 0.42], [-0.36, 1], [-1, 1], [-1, 0.38]]);
 
@@ -284,7 +292,7 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'asus-dual-silver': [{ draw: all(spun('#1c1d20', '#54575d'), dashRing(4, 0.3, 0.06), icon(ASUS, 1.15)), ink: '#b9bdc4' }],
   'rog-astral': [{ draw: icon(ROG, 1.55), ink: '#d5d8dd' }],
   'msi-gaming': [dragon('#7fc6d6'), dragon(INK, '#c9ccd1'), dragon('#7fc6d6')],
-  'msi-ventus': [{ ...msi, ink: INK, disc: '#b9bcc1' }],
+  'msi-ventus': [{ draw: all((g) => circle(g, '#5b5d62', 0.025, 0.86, 2.3, Math.PI * 2 + 0.85), (g) => stroke(g, '#5b5d62', 0.025, [[-0.5, 0.86], [-0.42, 0.52], [0.42, 0.52], [0.5, 0.86]]), word('msi', 1.15)), ink: INK, disc: '#c3c5c8' }],
   'msi-shadow': [{ ...msi, draw: all(msiTicks, word('msi', 1)) }],
   'msi-suprim': [plainHub],
   'msi-vanguard': [dragon('#d5d8dd')],

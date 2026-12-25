@@ -32,6 +32,8 @@ export interface GpuTop {
   window?: string;
   /** A raised block cut into ribs: [from, to, v0, v1, ribs]. */
   ribs?: [from: number, to: number, v0: number, v1: number, n: number];
+  /** The two fan cards' own edge, where it differs. */
+  two?: GpuTop;
   /** Raised pieces of another colour: corners as [along the card, share of the thickness from the fan side], and how many mm they stand up. `long`: only on the three fan cards. */
   pieces?: (Paint & { p: [x: number, v: number][]; up?: number; long?: 1 })[];
   /** Screws standing on those pieces, by place along the card and share of the thickness. */
@@ -43,6 +45,8 @@ export interface GpuTop {
 /** Closed at the ends, open to the fins between. */
 const plain = (cover: number): GpuTop => ({ low: [[0, 1], [0.012, 1], [0.03, cover], [0.965, cover], [0.985, 1], [1, 1]] });
 const ZOTAC: GpuTop = { low: [[0, 1], [0.01, 1], [0.03, 0.5], [0.76, 0.5], [0.95, 1], [1, 1]] };
+/** The Ventus cards' silver. */
+const VENTUS = '#b9bbbe';
 const STEPS: GpuTop = { low: [[0, 1], [0.012, 1], [0.03, 0.5], [0.3, 0.5], [0.325, 0.62], [0.42, 0.62], [0.44, 0.5], [0.7, 0.5], [0.73, 0.72], [0.96, 0.72], [0.98, 1], [1, 1]] };
 /** Closed at the bracket and the far end, the light above a long open side. */
 const NITRO_7: GpuTop = { low: [[0, 1], [0.022, 1], [0.03, 0.46], [0.95, 0.46], [0.958, 1], [1, 1]], bar: [0.035, 0.945, 0.12, 0.36], rail: [[0.06, 0.96, 0.09]] };
@@ -58,7 +62,24 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   },
   'asus-dual': plain(0.52),
   'asus-dual-silver': { low: [[0, 1], [0.012, 1], [0.03, 0.52], [0.4, 0.52], [0.425, 0.6], [0.445, 0.6], [0.47, 0.52], [0.86, 0.52], [0.9, 0.85], [1, 1]] },
-  'msi-ventus': { ...plain(0.45), struts: [[0.5, 0.5, 12]] },
+  // The names sit on the backplate's fold, over a thin shroud that is silver at the corners and the middle fan.
+  'msi-ventus': {
+    low: [[0, 1], [0.012, 1], [0.025, 0.24], [0.975, 0.24], [0.988, 1], [1, 1]],
+    rail: [[0.012, 0.425, 0.33], [0.53, 0.988, 0.33]],
+    pieces: [
+      { col: VENTUS, fin: 'metal', p: [[0.4, 0], [0.6, 0], [0.59, 0.24], [0.41, 0.24]] },
+      { col: VENTUS, fin: 'metal', p: [[0.003, 0], [0.065, 0], [0.065, 0.2], [0.05, 0.34], [0.003, 0.34]] },
+      { col: VENTUS, fin: 'metal', p: [[0.997, 0], [0.935, 0], [0.935, 0.2], [0.95, 0.34], [0.997, 0.34]] },
+    ],
+    two: {
+      low: [[0, 1], [0.01, 0.6], [0.63, 0.6], [0.645, 0.54], [0.89, 0.54], [0.96, 0.8], [1, 0.84]],
+      rail: [[0.004, 0.33, 0.32], [0.75, 0.997, 0.1]],
+      pieces: [
+        { col: VENTUS, fin: 'metal', p: [[0.003, 0], [0.11, 0], [0.11, 0.38], [0.05, 0.58], [0.003, 0.58]] },
+        { col: VENTUS, fin: 'metal', p: [[0.64, 0], [0.997, 0], [0.997, 0.82], [0.96, 0.78], [0.895, 0.53], [0.65, 0.53], [0.655, 0.3], [0.64, 0.2]] },
+      ],
+    },
+  },
   'msi-shadow': { ...plain(0.48), struts: [[0.36, 0.36, 10], [0.68, 0.68, 10]] },
   // A long window with square corners; the ribbed strip along its lower side is part of the shroud.
   'rog-astral': { low: [[0, 1], [0.02, 1], [0.032, 0.36], [0.962, 0.36], [0.974, 1], [1, 1]] },
@@ -89,14 +110,15 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
   'gb-windforce': { ...plain(0.48), struts: [[0.34, 0.34, 14], [0.68, 0.68, 14]] },
   'gb-eagle': { ...plain(0.48), struts: [[0.34, 0.34, 14], [0.68, 0.68, 14]] },
   'gb-gaming': {
-    low: [[0, 1], [0.03, 1], [0.05, 0.62], [0.17, 0.46], [0.94, 0.46], [0.97, 1], [1, 1]],
-    rail: [[0.02, 0.44, 0.12], [0.82, 0.99, 0.12]],
+    low: [[0, 1], [0.015, 1], [0.04, 0.6], [0.05, 0.38], [0.95, 0.38], [0.96, 0.6], [0.985, 1], [1, 1]],
+    rail: [[0.02, 0.41, 0.12], [0.57, 0.98, 0.1]],
     railDark: 1,
-    // The corners, and the lit plate that slides along the edge.
+    // Slanted corners, and the plate that slides along the edge with the maker's name in a panel of its own.
     pieces: [
-      { col: '#465260', p: [[0.004, 0.06], [0.1, 0.03], [0.175, 0.06], [0.175, 0.12], [0.045, 0.56], [0.004, 0.62]] },
-      { col: '#465260', p: [[0.996, 0.06], [0.92, 0.03], [0.86, 0.06], [0.86, 0.12], [0.96, 0.5], [0.996, 0.54]] },
-      { col: '#77787b', fin: 'metal', up: 1.2, p: [[0.4, 0], [0.88, 0], [0.85, 0.3], [0.44, 0.3], [0.4, 0.16]] },
+      { col: '#465260', p: [[0.004, 0.03], [0.15, 0.02], [0.15, 0.1], [0.045, 0.78], [0.004, 0.82]] },
+      { col: '#465260', p: [[0.996, 0.03], [0.855, 0.02], [0.855, 0.1], [0.955, 0.7], [0.996, 0.74]] },
+      { col: '#3b3c40', fin: 'metal', up: 0.9, p: [[0.42, 0], [0.853, 0], [0.9, 0.37], [0.44, 0.37], [0.42, 0.25]] },
+      { col: '#364252', up: 1.1, p: [[0.6, 0.1], [0.852, 0.1], [0.83, 0.27], [0.58, 0.27]] },
     ],
   },
   aorus: {

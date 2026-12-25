@@ -65,8 +65,8 @@ export interface GpuLook {
   /** The top edge shows the fins between a few shroud wraps (most cards), or is closed. */
   open: boolean;
   /** Power plugs: where along the top edge, and whether hidden under a cover (Nitro+). Count comes from powerPlugs. */
-  /** `dark`: black sockets on the white card too. */
-  plug: { at: number; hidden?: 1; dark?: 1; plugs?: PowerPlugs };
+  /** `two`: its place on the two fan cards. `dark`: black sockets on the white card too. */
+  plug: { at: number; two?: number; hidden?: 1; dark?: 1; plugs?: PowerPlugs };
   /** A fourth fan on the backplate side, over the blow-through (ROG Astral). */
   backFan?: 1;
 }
@@ -141,7 +141,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#2a2d33',
     lights: [],
     open: true,
-    plug: { at: 0.58 },
+    plug: { at: 0.49, two: 0.68 },
   },
   // Shadow: the all-black, unlit MSI card, one plate per fan.
   'msi-shadow': {
