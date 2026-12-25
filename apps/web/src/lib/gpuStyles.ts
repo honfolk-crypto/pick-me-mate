@@ -382,7 +382,9 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     xs.forEach((x, i) => {
       const thick = S.lastLip && i === xs.length - 1 ? 1.5 : 0;
       // Lip rolling over into a deep well.
-      const lip = S.flat ? turned([[r + 1.5, zBody - 0.4], [r + 1.4, zBody + 0.2], [r + 0.4, zBody + 0.1], [r - 0.5, zBody - 1], [r - 0.8, th - 3.6]], 72) : turned([[r + 2.8, zBody - 0.4], [r + 2.8, th - 1.8], [r + 2.4, th - 0.7], [r + 1.3 - thick * 0.2, th - 0.4], [r + 0.3 - thick * 0.4, th - 1], [r - 0.5, th - 2.6], [r - 0.8, th - 3.6]], 72);
+      const lip = S.dish
+        ? turned([[r + 3, zBody - 0.4], [r + 3, th - 0.95], [r + 2.2, th - 1.05], [r + 1.2, th - 1.5], [r + 0.4, th - 2.4], [r - 0.1, th - 3], [r - 0.8, th - 3.6]], 72)
+        : S.flat ? turned([[r + 1.5, zBody - 0.4], [r + 1.4, zBody + 0.2], [r + 0.4, zBody + 0.1], [r - 0.5, zBody - 1], [r - 0.8, th - 3.6]], 72) : turned([[r + 2.8, zBody - 0.4], [r + 2.8, th - 1.8], [r + 2.4, th - 0.7], [r + 1.3 - thick * 0.2, th - 0.4], [r + 0.3 - thick * 0.4, th - 1], [r - 0.5, th - 2.6], [r - 0.8, th - 3.6]], 72);
       pile.add(lipOf(i), lip.translate(x, fy, 0));
       // The well itself is dark, and a narrow shelf closes the gap behind the blade tips.
       pile.add(dark, turned([[r - 0.8, th - 3.6], [r - 0.9, th - 5], [r - 0.9, sinkTop + 1.6], [r - 2.8, sinkTop + 1.2]], 72).translate(x, fy, 0));

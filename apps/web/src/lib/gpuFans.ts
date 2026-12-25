@@ -41,7 +41,7 @@ export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   'asus-dual-silver': { ...NARROW, tip: 0.84, sweep: 28, hub: 0.345 },
   'rog-astral': { ...BROAD, root: 0.7, sweep: 28, hub: 0.33, counter: 1, rim: 1 },
   'msi-gaming': MSI,
-  'msi-ventus': { ...NARROW, n: 9, root: 0.6, tip: 0.72, sweep: 32, hub: 0.34 },
+  'msi-ventus': { ...NARROW, n: 9, root: 0.7, tip: 0.76, sweep: 42, curl: 11, hub: 0.36, size: 0.44, gloss: 1 },
   'msi-shadow': { ...NARROW, n: 9, root: 0.6, tip: 0.72, sweep: 32, hub: 0.32 },
   'msi-suprim': MSI,
   'msi-vanguard': MSI,

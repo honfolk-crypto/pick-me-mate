@@ -63,6 +63,8 @@ export interface Shroud {
   lip?: Paint;
   /** No raised ring round the fans, just a hole in the plate. */
   flat?: 1;
+  /** The front dips into the fan openings instead of ending in a raised ring. */
+  dish?: 1;
   /** Different ring on one fan (ROG Astral's last fan, counted from the end). */
   lastLip?: Paint;
   /** Colour of the lettering on the top edge, and whether it sits on a raised strip there. */
@@ -479,8 +481,9 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
 
   'msi-ventus': {
     body: { col: '#1e2024' },
+    dish: 1,
     corners: chamfer(3),
-    lip: { col: '#d2d3d5', fin: 'metal' },
+    lip: { col: '#b2b4b6', fin: 'metal' },
     face(k) {
       const S: Paint = k.white ? { col: '#e4e5e7' } : { col: '#c6c8ca', fin: 'metal' };
       const H: Paint = { col: '#060607' };
@@ -580,7 +583,8 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   'sapphire-pulse': {
     body: { col: '#222327' },
     corners: [{ cut: 10 }, { cut: 12 }, { cut: 4 }, { cut: 3 }],
-    lip: { col: '#1b1c1f', fin: 'gloss' },
+    dish: 1,
+    lip: { col: '#222327' },
     ink: '#d3202f',
     face: (k) => sapphire9(k, { col: '#a3282d' }, 1, { col: '#1b1c1f' }, { col: '#101113' }),
   },
@@ -622,7 +626,8 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   'sapphire-pure': {
     corners: [{ cut: 10 }, { cut: 12 }, { cut: 4 }, { cut: 3 }],
     // White all over: the Pulse's lines are only moulded in. Greys here turn round on a white card, so near black is off white.
-    lip: { col: '#030303' },
+    dish: 1,
+    lip: { col: '#0c0c0d' },
     face: (k) => sapphire9(k, { col: '#1f2022' }, 0.6, { col: '#070708' }, { col: '#19191b' }),
   },
 
@@ -739,7 +744,8 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   'gb-gaming': {
     body: { col: '#2b2c2f' },
     corners: [{ cut: 12 }, { cut: 12 }, { cut: 5 }, { cut: 5 }],
-    lip: { col: '#2e2f32' },
+    dish: 1,
+    lip: { col: '#393c3d' },
     face(k) {
       const P: Paint = { col: '#393c3d' };
       const D: Paint = { col: '#131416' };

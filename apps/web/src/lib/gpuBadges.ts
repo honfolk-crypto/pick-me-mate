@@ -368,7 +368,7 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'asus-dual-silver': [{ draw: all(spun('#1c1d20', '#54575d'), dashRing(4, 0.3, 0.06), icon(ASUS, 1.15)), ink: '#b9bdc4' }],
   'rog-astral': [{ draw: all((g) => circle(g, '#a9a39b', 0.08, 0.95), icon(ROG, 1.5)), ink: '#c9c4bd' }],
   'msi-gaming': [dragon('#7fc6d6'), dragon(INK, '#c9ccd1'), dragon('#7fc6d6')],
-  'msi-ventus': [{ draw: all((g) => circle(g, '#5b5d62', 0.025, 0.86, 2.3, Math.PI * 2 + 0.85), (g) => stroke(g, '#5b5d62', 0.025, [[-0.5, 0.86], [-0.42, 0.52], [0.42, 0.52], [0.5, 0.86]]), word('msi', 1.15)), ink: INK, disc: '#c3c5c8' }],
+  'msi-ventus': [{ draw: all((g) => circle(g, '#5b5d62', 0.025, 0.86, 2.3, Math.PI * 2 + 0.85), (g) => stroke(g, '#5b5d62', 0.025, [[-0.5, 0.86], [-0.42, 0.52], [0.42, 0.52], [0.5, 0.86]]), word('msi', 1.15)), ink: INK, disc: '#d6d8da' }],
   'msi-shadow': [{ ...msi, draw: all(msiTicks, word('msi', 1)) }],
   'msi-suprim': [plainHub, { draw: gemHub, ink: '#77756f', plain: 1 }, plainHub],
   'msi-vanguard': [{ draw: vanguard, ink: '#c0ae90', disc: '#1b1816' }],
