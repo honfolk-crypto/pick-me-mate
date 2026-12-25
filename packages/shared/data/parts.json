@@ -140235,5 +140235,745 @@
     "ref": "maker's straight-on pictures"
    }
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-gigabyte-c301-glass",
+  "name": "C301 GLASS Black",
+  "brand": "Gigabyte",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "GB-C301G",
+  "makerUrl": "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C",
+  "specs": {
+   "D": 458,
+   "W": 220,
+   "H": 486,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 56.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 410.4,
+     "y": 54,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       54,
+       174,
+       294
+      ],
+      "140": [
+       23,
+       164,
+       305
+      ]
+     },
+     "cz": 110,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 24,
+     "y": 4.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       24,
+       144,
+       264
+      ],
+      "140": [
+       64,
+       204
+      ]
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 78.1,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 146.5
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 27,
+   "ft": 21,
+   "sh": 364,
+   "sx": 330,
+   "dr": [
+    230,
+    330,
+    390,
+    416,
+    40,
+    140
+   ],
+   "inc": "4 × 120 mm ARGB (3 front, 1 rear)",
+   "notes": [
+    "Takes two 3.5-inch drives under the power supply cover and two 2.5-inch drives behind the motherboard.",
+    "Gigabyte gives 473 mm for its depth, the side panels' screws at the back included.",
+    "A holder for an upright graphics card is in the box. The riser cable is not."
+   ],
+   "src": [
+    "Gigabyte C301 GLASS product page",
+    "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232427"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-gigabyte-c301-glass-white",
+  "name": "C301 GLASS White",
+  "brand": "Gigabyte",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "GB-C301GW",
+  "makerUrl": "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C",
+  "specs": {
+   "D": 458,
+   "W": 220,
+   "H": 486,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 56.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 410.4,
+     "y": 54,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       54,
+       174,
+       294
+      ],
+      "140": [
+       23,
+       164,
+       305
+      ]
+     },
+     "cz": 110,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 24,
+     "y": 4.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       24,
+       144,
+       264
+      ],
+      "140": [
+       64,
+       204
+      ]
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 78.1,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 146.5
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 27,
+   "ft": 21,
+   "sh": 364,
+   "sx": 330,
+   "dr": [
+    230,
+    330,
+    390,
+    416,
+    40,
+    140
+   ],
+   "inc": "4 × 120 mm ARGB (3 front, 1 rear)",
+   "notes": [
+    "Takes two 3.5-inch drives under the power supply cover and two 2.5-inch drives behind the motherboard.",
+    "Gigabyte gives 473 mm for its depth, the side panels' screws at the back included.",
+    "A holder for an upright graphics card is in the box. The riser cable is not."
+   ],
+   "src": [
+    "Gigabyte C301 GLASS product page",
+    "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-gigabyte-c301-glass-v2",
+  "name": "C301 GLASS V2 Black",
+  "brand": "Gigabyte",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "GB-C301G V2",
+  "makerUrl": "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C-V2",
+  "specs": {
+   "D": 458,
+   "W": 220,
+   "H": 486,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 56.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 410.4,
+     "y": 54,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       54,
+       174,
+       294
+      ],
+      "140": [
+       23,
+       164,
+       305
+      ]
+     },
+     "cz": 110,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 24,
+     "y": 4.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       24,
+       144,
+       264
+      ],
+      "140": [
+       64,
+       204
+      ]
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 78.1,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 146.5
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 27,
+   "ft": 21,
+   "sh": 364,
+   "sx": 330,
+   "dr": [
+    230,
+    330,
+    390,
+    416,
+    40,
+    140
+   ],
+   "inc": "4 × 120 mm ARGB (3 front, 1 rear)",
+   "notes": [
+    "Takes two 3.5-inch drives under the power supply cover and two 2.5-inch drives behind the motherboard.",
+    "Gigabyte gives 473 mm for its depth, the side panels' screws at the back included.",
+    "A holder for an upright graphics card is in the box. The riser cable is not."
+   ],
+   "src": [
+    "Gigabyte C301 GLASS V2 product page",
+    "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C-V2"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232427"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-gigabyte-c301-glass-v2-white",
+  "name": "C301 GLASS V2 White",
+  "brand": "Gigabyte",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "GB-C301GW V2",
+  "makerUrl": "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C-V2",
+  "specs": {
+   "D": 458,
+   "W": 220,
+   "H": 486,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 9,
+    "y": 56.5
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 410.4,
+     "y": 54,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "at": {
+      "120": [
+       54,
+       174,
+       294
+      ],
+      "140": [
+       23,
+       164,
+       305
+      ]
+     },
+     "cz": 110,
+     "outer": 1,
+     "radIn": 1
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 24,
+     "y": 4.4,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "at": {
+      "120": [
+       24,
+       144,
+       264
+      ],
+      "140": [
+       64,
+       204
+      ]
+     },
+     "cz": 132
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 78.1,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     },
+     "cz": 146.5
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ],
+    [
+     "rear",
+     1,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "tz": 27,
+   "ft": 21,
+   "sh": 364,
+   "sx": 330,
+   "dr": [
+    230,
+    330,
+    390,
+    416,
+    40,
+    140
+   ],
+   "inc": "4 × 120 mm ARGB (3 front, 1 rear)",
+   "notes": [
+    "Takes two 3.5-inch drives under the power supply cover and two 2.5-inch drives behind the motherboard.",
+    "Gigabyte gives 473 mm for its depth, the side panels' screws at the back included.",
+    "A holder for an upright graphics card is in the box. The riser cable is not."
+   ],
+   "src": [
+    "Gigabyte C301 GLASS V2 product page",
+    "https://www.gigabyte.com/PC-Case/GB-C301G-TYPE-C-V2"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaec"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures of every side"
+   }
+  }
  }
 ]
