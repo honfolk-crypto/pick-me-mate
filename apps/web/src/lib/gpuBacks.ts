@@ -583,7 +583,7 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'sapphire-nitro-7': {
-    col: '#6d6f71',
+    col: '#565557',
     box: [678, 38, 1258, 258],
     draw(b) {
       const K = '#232427';
@@ -600,7 +600,7 @@ export const BACKS: Record<GpuLookId, Back> = {
     },
   },
   'sapphire-nitro-79': {
-    col: '#868783',
+    col: '#74756f',
     box: [33, 320, 620, 543],
     draw(b) {
       const K = '#2a2b2d';
@@ -705,8 +705,9 @@ export const BACKS: Record<GpuLookId, Back> = {
     col: '#2a2c30',
     box: [937, 626, 1800, 944],
     draw(b) {
-      b.poly('#4a4d53', [1090, 626], [1800, 626], [1800, 884]);
-      b.poly('#b4b8bf', [1100, 626], [1420, 626], [1440, 750]);
+      // Glossy panels, the falcon across them.
+      b.poly('#3a3c41', [1090, 626], [1800, 626], [1800, 884]);
+      b.poly('#4a4c52', [1100, 626], [1420, 626], [1440, 750]);
       b.poly('#2a2c30', [1400, 660], [1500, 626], [1520, 790], [1440, 756]);
       b.mark(falcon, 1484, 722, 124, '#141518');
       for (const [x, w] of [[1022, 32], [1142, 22]] as const) b.poly('#a9adb4', [x, 944], [x + w, 944], [x + w + 262, 626], [x + 262, 626]);
@@ -848,7 +849,7 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'intel-le': {
-    col: '#25262a',
+    col: '#333436',
     round: 9,
     box: [43, 615, 617, 823],
     closed: 1,
@@ -945,6 +946,9 @@ const suprimGem: Draw = (g, ink) => {
   g.stroke();
 };
 
+/** On the Nitro+ RX 7000's long light. */
+const NITRO_BAR: EdgePrint[] = [{ s: 'RADEON', x: 0.1, w: 0.1, v: 0.24, tall: 0.24, style: B7, stretch: 1.25, ink: '#3a3c40' }, { d: (g, ink) => fox(g, ink), x: 0.9, w: 0.05, v: 0.24, tall: 0.24, ink: '#3a3c40' }];
+
 export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   fe: [fam(0.84, 0.22, { lit: 1, v: 0.5, tall: 0.4 })],
   'asus-tuf': [{ d: dashes(5, 0.22), x: 0.085, w: 0.075, ink: '#a7abb0' }, fam(0.42, 0.31, { ink: '#c3c6ca' }), { d: dashes(5, 0.3), x: 0.665, w: 0.13, ink: '#c3c6ca' }, { d: tufLamp, x: 0.905, w: 0.1, lit: 1 }],
@@ -961,13 +965,13 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'sapphire-pulse-7': [{ s: 'SAPPHIRE', x: 0.3, w: 0.2, style: B7, stretch: 1.3, ink: '#b6b9be' }, fam(0.86, 0.2, { ink: '#d3262f', style: '800', stretch: 1.2 })],
   'sapphire-pure': [fam(0.87, 0.18, { ink: '#54585f', style: '800', stretch: 1.2 })],
   'sapphire-nitro': [{ s: 'RADEON', x: 0.1, w: 0.12, v: 0.72, style: '800', stretch: 1.2, ink: '#c9c5bd', plate: 1.2 }],
-  'sapphire-nitro-7': [{ s: 'SAPPHIRE', x: 0.68, w: 0.17, style: B7, stretch: 1.3 }, fam(0.88, 0.16, { style: '800', stretch: 1.2 })],
-  'sapphire-nitro-79': [{ s: 'SAPPHIRE', x: 0.68, w: 0.17, style: B7, stretch: 1.3 }, fam(0.88, 0.16, { style: '800', stretch: 1.2 })],
+  'sapphire-nitro-7': NITRO_BAR,
+  'sapphire-nitro-79': NITRO_BAR,
   'gb-windforce': [{ s: 'GIGABYTE', x: 0.17, w: 0.26, style: '800' }, fam(0.8, 0.32)],
   'gb-eagle': [{ s: 'GIGABYTE', x: 0.17, w: 0.25, style: '800' }, fam(0.8, 0.31)],
   'gb-gaming': [fam(0.19, 0.3), { s: 'GIGABYTE', x: 0.81, w: 0.27, style: '800', lit: 1 }],
   aorus: [fam(0.22, 0.25, { v: 0.29 }), { s: 'AORUS', x: 0.68, w: 0.16, v: 0.28, style: IT, stretch: 1.3, ink: '#84878d' }],
-  'aorus-elite': [fam(0.15, 0.19, { style: '800', stretch: 1.2 }), { s: 'AORUS', x: 0.83, w: 0.2, style: IT, stretch: 1.3, lit: 1 }],
+  'aorus-elite': [{ s: 'RADEON', x: 0.15, w: 0.19, v: 0.24, tall: 0.24, style: '700', stretch: 1.25 }, { s: 'AORUS', x: 0.87, w: 0.16, v: 0.25, tall: 0.28, style: IT, stretch: 1.25, ink: '#77797e' }],
   'zotac-solid': [fam(0.23, 0.3, { ink: '#26241f', strip: '#b59c7d' }), { d: dashes(3, 0.8), x: 0.45, w: 0.05, ink: '#26272a' }, { s: 'ZOTAC GAMING', x: 0.62, w: 0.2, style: '900', stretch: 0.85, lit: 1 }, { d: hornMark, x: 0.86, w: 0.06, v: 0.4 }],
   'zotac-twin': [fam(0.24, 0.36), { d: dashes(3, 0.8), x: 0.46, w: 0.055, ink: '#1b1c1e' }, { s: 'ZOTAC GAMING', x: 0.62, w: 0.22, style: '900', stretch: 0.85, ink: '#8d9096' }, { d: hornMark, x: 0.87, w: 0.075, v: 0.4, ink: '#8d9096' }],
   'zotac-amp': [fam(0.24, 0.34, { ink: '#26241f', strip: '#b99470' }), { d: dashes(3, 0.8), x: 0.46, w: 0.055, ink: '#1b1c1e' }, { s: 'ZOTAC GAMING', x: 0.63, w: 0.22, style: '900', stretch: 0.85, lit: 1 }, { d: hornMark, x: 0.87, w: 0.075, v: 0.4, ink: '#8d9096' }],
@@ -981,5 +985,5 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'asrock-steel-legend': [{ s: 'STEEL LEGEND', x: 0.265, w: 0.24, v: 0.55, style: '900', stretch: 1.15, ink: '#33363c', glow: 1 }, { d: steelLegend, x: 0.125, w: 0.045, v: 0.55, ink: '#33363c' }, fam(0.86, 0.2, { ink: '#5b6069', style: '800', stretch: 1.2 })],
   'asrock-challenger': [{ s: 'CHALLENGER', x: 0.2, w: 0.3, style: '900', stretch: 0.9 }, fam(0.86, 0.2, { style: '800', stretch: 1.2 })],
   'asrock-taichi': [{ s: 'TAICHI', x: 0.2, w: 0.18, v: 0.2, style: B7, stretch: 1.3, lit: 1 }, fam(0.86, 0.2, { v: 0.2, ink: '#c79a55', style: '800', stretch: 1.2 })],
-  'intel-le': [{ s: 'ARC', x: 0.52, w: 0.12, style: '400', stretch: 1.2, lit: 1 }],
+  'intel-le': [{ s: 'intel ARC', x: 0.31, w: 0.125, v: 0.8, tall: 0.2, style: '500' }],
 };

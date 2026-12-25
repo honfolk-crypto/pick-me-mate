@@ -290,7 +290,7 @@ export const BADGES: Partial<Record<GpuLookId, Badge[]>> = {
   'zotac-amp': [{ draw: hornMark, ink: '#ffffff' }],
   'zotac-twin': [{ draw: hornMark, ink: '#ffffff', disc: '#9a9da3' }],
   'aorus-elite': [{ draw: word('AORUS', 1.45, 0, 'italic 900'), ink: PALE }, { draw: falcon, ink: PALE }, { draw: word('AORUS', 1.45, 0, 'italic 900'), ink: PALE }],
-  'intel-le': [{ draw: spun('#3a3c40', '#6d7076'), ink: PALE, plain: 1 }],
+  'intel-le': [{ draw: spun('#1f2023', '#4a4c50'), ink: PALE, plain: 1 }],
   pny: [{ draw: pnyMark, ink: PALE }],
   'pny-slim': [{ draw: pnyMark, ink: '#0e0f12', disc: '#4a4d53' }],
   'pny-argb': [{ draw: pnyMark, ink: PALE }],

@@ -209,6 +209,8 @@ export interface BladeShape {
   round?: 1;
   /** Raised ridges running along each blade. */
   ribs?: number;
+  /** Straight edges with a sharp bend: how far out it sits (0 hub, 1 tip) and how far it leans there, in degrees. */
+  bend?: [at: number, lean: number];
 }
 
 /**
@@ -216,19 +218,33 @@ export interface BladeShape {
  * inlet is at -z; `hand` 1 turns anticlockwise about z, -1 is the same fan mirrored.
  */
 export function gpuBlades(rh: number, rt: number, depth: number, b: BladeShape, hand: 1 | -1 = 1): THREE.BufferGeometry[] {
-  const U = 13;
+  const U = b.bend ? 12 : 13;
   const V = b.ribs ? 10 : 7;
   const spacing = TAU / b.n;
   const rad = Math.PI / 180;
   const pos: number[] = [];
   const idx: number[] = [];
+  /** The lean along a straight line from one point (radius, angle) to the next. */
+  const straight = (r: number, r0: number, a0: number, r1: number, a1: number) => {
+    const [x0, y0, x1, y1] = [r0 * Math.cos(a0), r0 * Math.sin(a0), r1 * Math.cos(a1), r1 * Math.sin(a1)];
+    let [lo, hi] = [0, 1];
+    for (let k = 0; k < 24; k++) {
+      const t = (lo + hi) / 2;
+      if (Math.hypot(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t) < r) lo = t;
+      else hi = t;
+    }
+    return Math.atan2(y0 + (y1 - y0) * lo, x0 + (x1 - x0) * lo);
+  };
+  const rb = b.bend ? rh + (rt - rh) * b.bend[0] : 0;
   for (const skin of [-1, 1])
     for (let i = 0; i <= U; i++) {
       const u = i / U;
       const r = rh + (rt - rh) * u;
       const end = b.round ? Math.sqrt(1 - Math.max(0, (u - 0.8) / 0.2) ** 2 * 0.86) : 1;
       const chord = spacing * (b.root + (b.tip - b.root) * Math.sin((u * Math.PI) / 2)) * end;
-      const lean = (b.sweep * u ** 1.5 - (b.curl ?? 0) * (1 - u) ** 4) * rad + (b.round ? spacing * (1 - end) * 0.25 : 0);
+      const lean = b.bend
+        ? r <= rb + 0.01 ? straight(r, rh, 0, rb, b.bend[1] * rad) : straight(r, rb, b.bend[1] * rad, rt, b.sweep * rad)
+        : (b.sweep * u ** 1.5 - (b.curl ?? 0) * (1 - u) ** 4) * rad + (b.round ? spacing * (1 - end) * 0.25 : 0);
       const pitch = depth * (0.94 - 0.3 * u);
       for (let j = 0; j <= V; j++) {
         const v = j / V - 0.5;

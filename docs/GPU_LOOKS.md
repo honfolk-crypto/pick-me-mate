@@ -41,11 +41,11 @@ that describe the card in words:
 | `sapphire-pulse-7` | Sapphire Pulse RX 7000 | the maker's pages in the catalogue | Two fans: grey rails round a black panel with red outlined bars. Three fans (RX 7900): slate with thin red lines. Dark hubs with PULSE in a red ring | Blade count |
 | `sapphire-pure` | Sapphire Pure | [Pure RX 9070 XT](https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9070-xt-16g-gddr6), [HWCooling](https://www.hwcooling.net/en/?p=226726) | White Pulse cooler with grey seams, PURE on white hubs, white backplate | |
 | `sapphire-nitro` | Sapphire Nitro+ RX 9000 | [Nitro+ RX 9070 XT](https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-9070-xt-16g-gddr6), [TechPowerUp](https://techpowerup.com/review/sapphire-radeon-rx-9070-xt-nitro/4.html) | Warm grey perforated metal, plain silver hubs with the fox on the middle one, RGB along the top edge, backplate cover hiding the power plug | |
-| `sapphire-nitro-7`, `sapphire-nitro-79` | Sapphire Nitro+ RX 7000 | the maker's pages in the catalogue | RX 7700 XT and 7800 XT dark grey with silver ends; RX 7900 all silver; same hubs | Blade count, backplate |
+| `sapphire-nitro-7`, `sapphire-nitro-79` | Sapphire Nitro+ RX 7000 | [OC3D RX 7900 XTX](https://overclock3d.net/reviews/gpu_displays/sapphire_rx_7900_xtx_nitro_review/2/), [OC3D RX 7800 XT](https://overclock3d.net/reviews/gpu_displays/sapphire_rx_7800_xt_nitro_review/2/) | One smooth plate, dark grey (RX 7700, 7800) or lighter grey (RX 7900); 11 blades with a sharp bend, middle fan mirrored; one long light with RADEON and the fox above the open fins; black bracket with woven slots | Exact slot pattern of the bracket |
 | `gb-windforce` | Gigabyte WINDFORCE, Low Profile | [The FPS Review EAGLE](https://www.thefpsreview.com/2025/07/10/gigabyte-geforce-rtx-5070-eagle-oc-ice-sff-12g-video-card-review/) | Cut-out ("screen cooling") | Trim; no lights |
 | `gb-eagle` | Gigabyte EAGLE | same | Raised textured areas, LED strip on the top edge, 16-pin | |
 | `gb-gaming` | Gigabyte GAMING (OC) | [HWCooling GAMING OC RX 9070 XT](https://www.hwcooling.net/en/radeon-rx-9070-xt-gaming-oc-gigabytes-affordable-choice/2/) | Black with grey, ARGB strip under a sliding logo near the edge's end, three 8-pin set in | |
-| `aorus`, `aorus-elite` | AORUS Master, Elite | Maker pictures | Lit fan rings; the Elite has slanted slots under the fans and simpler hubs | Edge light; the Master's side screen isn't drawn |
+| `aorus`, `aorus-elite` | AORUS Master, Elite | Maker pictures, [Pokde RX 9070 XT Elite](https://pokde.net/review/gigabyte-aorus-radeon-rx-9070-xt-elite-review) | Lit fan rings; the Elite has brushed wedges under the fans, a ribbed triangle at the bracket end, RADEON and AORUS on the top edge and three 8-pin | Edge light; the Master's side screen isn't drawn |
 | `zotac-solid` | ZOTAC SOLID | [ThinkComputers SOLID OC](https://thinkcomputers.org/zotac-gaming-geforce-rtx-5070-solid-oc-graphics-card-review/2/) | Grey metal cut with slanted slits, ringed fans, tan hubs with the white horns, tan strip on the top edge, lit logo the only light, 12VHPWR mid-card, cut-out | |
 | `zotac-amp`, `zotac-twin` | ZOTAC AMP, Twin Edge | [TechPowerUp RTX 5060 Ti AMP](https://www.techpowerup.com/review/zotac-geforce-rtx-5060-ti-amp-16-gb/) photos | AMP: warm grey ribbed front, tan hubs with white horns, gold printing on the back | Twin Edge: the AMP's shapes in plain greys |
 | `pny`, `pny-slim`, `pny-argb` | PNY | Maker pictures | Facets between the fans; two-tone two-fan Slim; light arcs and bars on the EPIC-X | |
@@ -53,7 +53,7 @@ that describe the card in words:
 | `xfx-quicksilver`, `xfx-mercury` | XFX | none found in words | | Black fronts from maker pictures; Mercury's light runs along the top edge |
 | `asrock-steel-legend` | ASRock Steel Legend | [LanOC Steel Legend RX 9070 XT](https://lanoc.org/review/video-cards/asrock-rx-9070-xt-steel-legend?start=2) | Grey and white split at an angle, see-through ringed fans lit from the hub, backlit logo between the first two fans, white backplate with cut-outs, two 8-pin set in | |
 | `asrock-challenger`, `asrock-taichi` | ASRock | none found in words | | From maker pictures |
-| `intel-le` | Intel Arc Limited Edition | [KitGuru B580 LE](https://kitguru.net/components/graphic-cards/dominic-moass/intel-arc-b580-limited-edition-review/2) | All matte black, white-lit Arc logo, cut-out, one 8-pin | |
+| `intel-le` | Intel Arc Limited Edition | [KitGuru B580 LE](https://kitguru.net/components/graphic-cards/dominic-moass/intel-arc-b580-limited-edition-review/2), [OC3D B580 LE](https://overclock3d.net/reviews/gpu_displays/intel-arc-b580-gpu-review/2/) | All matte black, soft raised squares round the fans, a slim window along the top edge with "intel ARC" printed beside the 8-pin, cut-out in the back | |
 
 ## Fans and fronts
 
@@ -96,10 +96,11 @@ The Nitro+ RX 9070 is drawn with the clip-on cover it ships with, which hides th
 
 The top edges were drawn from photos taken at an angle (OC3D: Astral, Suprim, Nitro+ RX 9070 XT, AORUS Master RTX 5080,
 and MSI's stand at CES 2025; ThinkComputers: Gaming Trio RTX 5070 Ti), so the names and the open part over the fins are placed to within
-a few millimetres. A look missing from `gpuTops.ts` (Founders Edition, Intel, the older
-Nitro+, AORUS Elite) has a plain closed edge with a gap for the plugs. Where the AORUS Master's edge display sits along
+a few millimetres. The Founders Edition is the one look missing from
+`gpuTops.ts`: its edge is built with the rest of its frame (`founders()` in `gpuStyles.ts`). Where the AORUS Master's edge display sits along
 the band is a guess. The bracket's air
-holes come in three kinds (`ventsFor`): rounded bars, PNY's triangles and ASRock's slanted slots.
+holes come in a few kinds (`ventsFor`): rounded bars, PNY's triangles, ASRock's slanted slots, the Nitro+ RX 7000's woven
+slots, and none on the Founders Edition.
 
 ## Known limits
 

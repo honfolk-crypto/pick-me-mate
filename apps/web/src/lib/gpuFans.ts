@@ -26,7 +26,8 @@ const GIGABYTE: GpuFan = { n: 9, root: 0.7, tip: 0.86, sweep: 34, curl: 10, hub:
 const ZOTAC: GpuFan = { n: 11, root: 0.62, tip: 0.6, sweep: 34, curl: 6, hub: 0.38 };
 const XFX: GpuFan = { n: 13, root: 0.8, tip: 0.72, sweep: 11, curl: 6, hub: 0.38 };
 const MSI: GpuFan = { ...BROAD, hub: 0.31, ribs: 2 };
-const NITRO: GpuFan = { ...NARROW, hub: 0.34, counter: 1 };
+/** Nitro+ RX 7000: straight edged blades with a sharp bend half way out. */
+const NITRO: GpuFan = { n: 11, root: 0.8, tip: 0.84, sweep: 61, bend: [0.5, 30], hub: 0.37, counter: 1 };
 
 export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   fe: { ...BROAD, sweep: 28, hub: 0.37 },
@@ -50,7 +51,7 @@ export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   'gb-eagle': GIGABYTE,
   'gb-gaming': GIGABYTE,
   aorus: { ...GIGABYTE, n: 7, hub: 0.36 },
-  'aorus-elite': { ...GIGABYTE, n: 7, hub: 0.36 },
+  'aorus-elite': { n: 7, root: 0.86, tip: 0.5, sweep: 46, curl: 6, hub: 0.36, round: 1, counter: 1 },
   'zotac-solid': ZOTAC,
   'zotac-amp': ZOTAC,
   'zotac-twin': ZOTAC,
@@ -63,7 +64,7 @@ export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   'asrock-steel-legend': { ...NARROW, n: 9, tip: 0.8, sweep: 34, hub: 0.33, ribs: 3, gloss: 1 },
   'asrock-challenger': { n: 13, root: 0.62, tip: 0.86, sweep: 30, curl: 4, hub: 0.33, ribs: 2, gloss: 1, round: 1 },
   'asrock-taichi': { n: 13, root: 0.62, tip: 0.72, sweep: 30, curl: 4, hub: 0.33, gloss: 1 },
-  'intel-le': { ...NARROW, hub: 0.36 },
+  'intel-le': { ...NARROW, hub: 0.38, size: 0.34 },
 };
 const PLAIN: GpuFan = { ...NARROW, n: 9, hub: 0.34 };
 

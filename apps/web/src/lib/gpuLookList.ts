@@ -203,21 +203,21 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     open: false,
     plug: { at: 0.85, hidden: 1 },
   },
-  // Nitro+ RX 7700 XT / 7800 XT: dark grey metal with silver ends, lights along the top edge.
+  // Nitro+ RX 7700 XT / 7800 XT: dark grey metal, one long light along the top edge.
   'sapphire-nitro-7': {
     ring: true,
     hub: '#b9bdc3',
-    lights: [{ k: 'edge', x0: 0.06, x1: 0.56 }],
+    lights: [],
     open: false,
-    plug: { at: 0.74 },
+    plug: { at: 0.68 },
   },
-  // Nitro+ RX 7900: the same card in silver, lit along both long edges.
+  // Nitro+ RX 7900: the same card in light grey.
   'sapphire-nitro-79': {
     ring: true,
     hub: '#b9bdc3',
-    lights: [{ k: 'edge', x0: 0.06, x1: 0.56 }],
+    lights: [],
     open: false,
-    plug: { at: 0.78 },
+    plug: { at: 0.72 },
   },
   // WINDFORCE: black plastic with grey accents, no lights.
   'gb-windforce': {
@@ -258,7 +258,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#2a2d33',
     lights: [{ k: 'rings', arcs: 3 }],
     open: false,
-    plug: { at: 0.5 },
+    plug: { at: 0.55 },
   },
   // SOLID: gunmetal shroud with slits, BladeLink fans (blades joined by an outer ring) with reflective gold centres and
   // gold accents, RGB only in the ZOTAC GAMING logo on the top edge; 12VHPWR in the middle of the card.
@@ -364,7 +364,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#55585e',
     lights: [],
     open: false,
-    plug: { at: 0.75 },
+    plug: { at: 0.505 },
   },
 };
 
@@ -419,7 +419,7 @@ export function gpuLookFor(g: CardRef | null | undefined): GpuLookId | null {
 
 /**
  * The power plugs on the card's top edge. Cards checked in reviews say so in their look (Pulse: two 8-pin; Steel
- * Legend: two 8-pin; GAMING OC RX 9070 XT: three 8-pin); the rest follow the usual rule for their chip and power.
+ * Legend: two 8-pin; GAMING OC and AORUS Elite RX 9070 XT: three 8-pin); the rest follow the usual rule for their chip and power.
  */
 export function powerPlugs(g: Part<GpuSpecs>, look: GpuLookId | null): PowerPlugs {
   const chip = g.specs.chip ?? g.name;
@@ -428,6 +428,6 @@ export function powerPlugs(g: Part<GpuSpecs>, look: GpuLookId | null): PowerPlug
   if (/GeForce/i.test(chip)) return w >= 240 ? '16pin' : '1x8';
   if (/Arc/i.test(chip)) return '1x8';
   if (look === 'sapphire-pulse' || look === 'sapphire-pulse-7' || look === 'sapphire-pure' || look === 'asrock-steel-legend') return w <= 160 ? '1x8' : '2x8';
-  if (look === 'gb-gaming' && w >= 300) return '3x8';
+  if ((look === 'gb-gaming' || look === 'aorus-elite') && w >= 300) return '3x8';
   return w <= 160 ? '1x8' : w < 320 ? '2x8' : '3x8';
 }

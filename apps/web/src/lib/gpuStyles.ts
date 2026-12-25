@@ -319,7 +319,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     xs.forEach((x, i) => {
       const thick = S.lastLip && i === xs.length - 1 ? 1.5 : 0;
       // Lip rolling over into a deep well.
-      const lip = turned([[r + 2.8, zBody - 0.4], [r + 2.8, th - 1.8], [r + 2.4, th - 0.7], [r + 1.3 - thick * 0.2, th - 0.4], [r + 0.3 - thick * 0.4, th - 1], [r - 0.5, th - 2.6], [r - 0.8, th - 3.6]], 72);
+      const lip = S.flat ? turned([[r + 1.5, zBody - 0.4], [r + 1.4, zBody + 0.2], [r + 0.4, zBody + 0.1], [r - 0.5, zBody - 1], [r - 0.8, th - 3.6]], 72) : turned([[r + 2.8, zBody - 0.4], [r + 2.8, th - 1.8], [r + 2.4, th - 0.7], [r + 1.3 - thick * 0.2, th - 0.4], [r + 0.3 - thick * 0.4, th - 1], [r - 0.5, th - 2.6], [r - 0.8, th - 3.6]], 72);
       pile.add(lipOf(i), lip.translate(x, fy, 0));
       // The well itself is dark, and a narrow shelf closes the gap behind the blade tips.
       pile.add(dark, turned([[r - 0.8, th - 3.6], [r - 0.9, th - 5], [r - 0.9, sinkTop + 1.6], [r - 2.8, sinkTop + 1.2]], 72).translate(x, fy, 0));
@@ -379,6 +379,23 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       // Where the backplate folds over the edge, its corners cut at a slant.
       const z1 = BACK + th * cover;
       pile.add(metal, upright([[a * len, BACK], [b * len, BACK], [b * len - 8, z1], [a * len + 8, z1]], h - 1.4, h + 0.1));
+    }
+    if (T?.under) {
+      // Notched where the power socket sits.
+      const in0 = B.round ?? 1;
+      const up = (x: number, share: number): Pt => [Math.min(len - in0, Math.max(in0, x)), BACK + (th - BACK) * share];
+      const [a, b] = [plugX - plugW / 2 - 0.6, plugX + plugW / 2 + 0.6];
+      const far = T.under.filter(([x]) => x * len > b).reverse().map(([x, s]) => up(x * len, s));
+      const near = T.under.filter(([x]) => x * len < a).reverse().map(([x, s]) => up(x * len, s));
+      const at = near[0]![1];
+      pile.add(metal, upright([[in0, BACK], [len - in0, BACK], ...far, [b, at], [b, BACK + 2.6], [a, BACK + 2.6], [a, at], ...near], h - 1.4, h + 0.05));
+    }
+    if (T?.bar) {
+      const [x0, x1, z0, z1] = [T.bar[0] * len, T.bar[1] * len, th * (1 - T.bar[3]), th * (1 - T.bar[2])];
+      const pill = (d: number) => plate(x0 - d, x1 + d, z0 - d, z1 + d, Array.from({ length: 4 }, () => ({ round: (z1 - z0) / 2 + d - 0.05 })));
+      const gloss = paint({ col: '#131416', fin: 'gloss' });
+      pile.add(gloss, upright(quad(3, x1 + 12, z0 - 6, th - 3), h - 0.8, h + 0.1), upright(pill(3.2), h, h + 1.1, [pill(0)], 0.3));
+      pile.add(lens, upright(pill(0), h, h + 0.6, undefined, 0.1));
     }
     if (T?.lattice) {
       const [x0, x1, z0, z1] = [2.5, len - 2.5, BACK + 1, zBody - 1.5];
@@ -452,7 +469,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   // ----- heatsink: separate thin fins in two stacks, heat pipes crossing the gap between them -----
   {
     // The offset keeps fins seen exactly edge-on from bleeding through the plates in front of them.
-    const finM = reg.mat({ color: c.fe ? '#1f2023' : '#6a6660', metalness: 0.75, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: 2 });
+    const finM = reg.mat({ color: c.fe || c.look === 'intel-le' ? '#1f2023' : '#6a6660', metalness: 0.75, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: 2 });
     const top = c.fe ? th - 6.2 : sinkTop;
     const mid = c.fe ? len / 2 : (gaps[0] ?? len * 0.7);
     const half = c.fe ? len * 0.05 : 4;
@@ -766,6 +783,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       const [z0, z1] = e.v && (T || c.fe) ? [th * (1 - e.v) - half, th * (1 - e.v) + half] : T ? [Math.min(th * (1 - cover) + 1, th - 13), th - 4] : band;
       const tall = z1 - z0;
       let up = 0.08;
+      if (T?.bar) up = 0.66;
       if (e.glow) {
         // A lit panel with dark lettering.
         const m = light ?? paint({ col: '#e8eaed' });
@@ -1008,8 +1026,11 @@ function screw(r: number): THREE.BufferGeometry[] {
 }
 
 /** The air holes in the bracket: rounded bars, PNY's field of triangles, or ASRock's slanted slots. */
-export type BracketVents = 'none' | 'bars' | 'triangles' | 'slanted';
-export const ventsFor = (look: GpuLookId | null): BracketVents => (look === 'fe' ? 'none' : look?.startsWith('pny') ? 'triangles' : look?.startsWith('asrock') ? 'slanted' : 'bars');
+export type BracketVents = 'none' | 'weave' | 'bars' | 'triangles' | 'slanted';
+export const ventsFor = (look: GpuLookId | null): BracketVents => (look === 'fe' ? 'none' : look?.startsWith('sapphire-nitro-7') ? 'weave' : look?.startsWith('pny') ? 'triangles' : look?.startsWith('asrock') ? 'slanted' : 'bars');
+
+/** Lines with a black slot bracket; the others have bare steel. */
+export const blackBracket = (look: GpuLookId | null): boolean => look === 'fe' || !!look?.startsWith('pny') || !!look?.startsWith('sapphire-nitro-7');
 
 /**
  * The slot bracket at the rear, in the card's frame but starting at x = 0: a steel plate with vent slots, the display
@@ -1045,6 +1066,16 @@ export function gpuBracket(o: { z0: number; z1: number; y0: number; y1: number; 
         for (let y = y0 + 9, i = 0; y + size < y1 - 6; y += size * 0.5 + 1.4, i++) {
           const up = (i + j) % 2 === 0;
           slots.push(up ? [[y, v], [y + size, v], [y + size / 2, v + size]] : [[y + size / 2, v], [y + size, v + size], [y, v + size]]);
+        }
+    } else if (o.vents === 'weave') {
+      // Two rows of slanted bars, leaning one way and then the other, three at a time.
+      const tall = (v1 - v0 - 2) / 2;
+      for (const v of [v0, v0 + tall + 2])
+        for (let y = y0 + 8, i = 0; y + 4 + tall * 0.8 < y1 - 5; i++) {
+          const lean = tall * 0.8;
+          const [a, b] = i % 2 ? [0, lean] : [lean, 0];
+          for (let k = 0; k < 2 && y + 3.4 + lean < y1 - 5; k++, y += 5.4) slots.push([[y + a, v], [y + a + 3.4, v], [y + b + 3.4, v + tall], [y + b, v + tall]]);
+          y += lean + 1;
         }
     } else if (o.vents === 'slanted') {
       const lean = Math.min(9, (v1 - v0) * 0.5);

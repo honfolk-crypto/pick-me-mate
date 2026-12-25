@@ -71,7 +71,7 @@ import { ramLookFor } from './ramLookList';
 import { atxPlug, buildCable, gpuPlug, type Cable, type CablePlug } from './cables';
 import { SEAT, STICK_T, styledRam } from './ramStyles';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
-import { gpuBracket, styledGpu, ventsFor, type GpuRegistry } from './gpuStyles';
+import { gpuBracket, styledGpu, blackBracket, ventsFor, type GpuRegistry } from './gpuStyles';
 import { caseLookFor } from './caseLookList';
 import type { CaseLayout } from './caseParts';
 import { styledCase } from './caseStyles';
@@ -1681,7 +1681,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       light: () => lightM ?? mat({ color: '#222' }),
     };
     /** The slot bracket, as many slots wide as the card needs, in the card's own frame. */
-    const bracket = (cardH: number, thick: number) => gpuBracket({ z0: -2, z1: Math.min(thick + 2, thick > 56 ? 57 : 37), y0: 8, y1: cardH - 10, black: fe || look === 'pny' || look === 'pny-slim' || look === 'pny-argb', vents: ventsFor(look) }, reg);
+    const bracket = (cardH: number, thick: number) => gpuBracket({ z0: -2, z1: Math.min(thick + 2, thick > 56 ? 57 : 37), y0: 8, y1: cardH - 10, black: fe || blackBracket(look), vents: ventsFor(look) }, reg);
     // The card in its line's own look (gpuStyles.ts), built in its own frame and turned into place for the mount.
     const styled = (cardH: number, thick: number, size: number) => {
       const sg = styledGpu(

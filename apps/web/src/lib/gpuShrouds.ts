@@ -59,6 +59,8 @@ export interface Shroud {
   outline?: (len: number, yb: number, yt: number) => Pt[];
   /** Ring round each fan opening; left out for the body colour. */
   lip?: Paint;
+  /** No raised ring round the fans, just a hole in the plate. */
+  flat?: 1;
   /** Different ring on one fan (ROG Astral's last fan, counted from the end). */
   lastLip?: Paint;
   /** Colour of the lettering on the top edge, and whether it sits on a raised strip there. */
@@ -219,15 +221,6 @@ function sapphire9(k: Kit, line: Paint, w: number, low: Paint, seam: Paint) {
   for (const [x, y] of [[950, 110], [946, 480], [526, 486], [1066, 500], [1380, 540], [474, 544]] as const) k.pen(at([x - 14, y + 14], [x - 2, y], [x - 16, y - 14]), 1, seam.col);
   k.screw(...flat(at([1455, 560])));
 }
-/** Nitro+ RX 7000: one smooth plate between bright ends. */
-function nitro7(k: Kit, ends: Paint) {
-  for (const right of [false, true]) {
-    const p: Pt[] = [[1, k.yb + 5], [5, k.yb + 1.2], [8.5, k.yb + 1.2], [8.5, k.yt - 1.2], [5, k.yt - 1.2], [1, k.yt - 5]];
-    k.panel(right ? p.map(([x, y]) => [k.len - x, y]) : p, ends, { slope: (x) => -Math.max(0, 8 - (right ? k.len - x : x)) * 0.25 });
-  }
-  for (const y of [k.yb + 2.2, k.yt - 2.2]) k.line([[10, y], [k.len - 10, y]], 1, COAL);
-}
-
 export const SHROUDS: Record<GpuLookId, Shroud> = {
   // Founders Edition is built apart (no plate over the fins): see gpuStyles.
   fe: { body: { col: '#5a534c', fin: 'metal' }, corners: rounded(13), face: () => {} },
@@ -574,17 +567,18 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'sapphire-nitro-7': {
-    body: { col: '#434447', fin: 'metal' },
+    body: { col: '#474548' },
+    flat: 1,
     corners: rounded(5),
-    lip: { col: '#1b1c1f', fin: 'gloss' },
-    face: (k) => nitro7(k, { col: '#c9ccd0', fin: 'metal' }),
+    // One smooth plate.
+    face: () => {},
   },
 
   'sapphire-nitro-79': {
-    body: { col: '#a2a5ae', fin: 'metal' },
+    body: { col: '#6e6e6b' },
+    flat: 1,
     corners: rounded(5),
-    lip: { col: '#2a2b30', fin: 'gloss' },
-    face: (k) => nitro7(k, { col: '#b9bcc5', fin: 'metal' }),
+    face: () => {},
   },
 
   'gb-windforce': {
@@ -695,19 +689,28 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'aorus-elite': {
-    body: { col: '#34363b', fin: 'metal' },
-    corners: [{ cut: 5 }, { cut: 5 }, { cut: 5 }, { cut: 5 }],
+    body: { col: '#303136' },
     lip: { col: '#17181b', fin: 'gloss' },
     face(k) {
-      const D: Paint = { col: '#0d0e10' };
-      // Rows of slanted slots along the bottom, reaching up between the fans, and a light at the far corner.
-      const h = k.yt - k.yb;
-      for (let i = 0; i * 17 + 30 < k.len - 14; i++) {
-        const x = 8 + i * 17;
-        k.panel([[x, k.yb + 4], [x + 9, k.yb + 4], [x + 15, k.yb + 8.5], [x + 6, k.yb + 8.5]], D, { down: 0.6 });
-        k.panel([[x + 9, k.yb + 11], [x + 17, k.yb + 11], [x + 25, k.yb + 18], [x + 17, k.yb + 18]], D, { down: 0.6 });
+      const at = photo(k, [33, 64, 1780, 712], 620, 1188);
+      // Shallow brushed wedges along the bottom, longer towards the far end.
+      const W: Paint = { col: '#606268', fin: 'coated' };
+      const wedge = (x0: number, x1: number, y: number, tall: number, lean = 26) => k.panel(at([x0, y], [x1 - 6, y], [x1 + lean, y + tall], [x0 + lean, y + tall]), W, { down: 0.35 });
+      for (const [x0, x1] of [[255, 300], [325, 372], [435, 500], [560, 640], [690, 780], [830, 950], [1010, 1180], [1290, 1500], [1600, 1735]] as const) wedge(x0, x1, 670, 27);
+      for (const [x0, x1] of [[385, 425], [495, 540], [590, 650], [730, 820], [880, 990], [1060, 1170], [1480, 1590], [1690, 1745]] as const) wedge(x0, x1, 625, 17, 18);
+      for (const [x0, x1] of [[545, 590], [630, 680], [1170, 1290], [1690, 1755]] as const) wedge(x0, x1, 590, 15, 16);
+      for (const [x0, x1] of [[575, 610], [1125, 1190]] as const) wedge(x0, x1, 550, 13, 14);
+      // A ribbed triangle at the bracket end, under a slanted strip that catches the light.
+      for (let i = 0; i < 9; i++) {
+        const [x, y] = [64 + i * 9, 690 - i * 15];
+        // Each line stops at the fan's ring.
+        k.pen(at([x, 130 + i * 19], [x, i < 2 ? 300 : 250 - i * 6]), 0.9, '#7d8087');
+        k.pen(at([x, 470 + i * 9], [x, y], [175 - i * 9, y - 45 + i * 3]), 0.9, '#7d8087');
       }
-      for (const m of k.gaps) for (let i = 0; i < 2; i++) k.panel([[m - 10 + i * 8, k.yb + h * 0.21], [m - 4 + i * 8, k.yb + h * 0.21], [m + 4 + i * 4, k.yb + h * 0.36], [m + i * 4, k.yb + h * 0.36]], D, { down: 0.6 });
+      k.pen(at([50, 88], [50, 700]), 0.6, '#8a8d94');
+      for (const [a, b, c] of [[0, 0.34, '#e58a92'], [0.34, 0.67, '#e3d08c'], [0.67, 1, '#9fd6a0']] as const) k.pen(at([48 + a * 70, 92 + a * 100], [48 + b * 70, 92 + b * 100]), 2.6, c);
+      const [[x, y]] = at([1690, 80]) as [Pt];
+      k.text('AORUS DESIGNLAB', x, y, k.len * 0.076, '#d5d7db', { style: '700', stretch: 1.3 });
       k.lamp([[k.len - 24, k.yt - 26], [k.len - 14, k.yt - 21], [k.len - 1.5, k.yt - 21], [k.len - 1.5, k.yt - 24], [k.len - 13, k.yt - 24]]);
     },
   },
@@ -956,12 +959,13 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'intel-le': {
-    body: { col: '#3b3d41' },
+    body: { col: '#3b3c3e' },
     corners: rounded(9),
-    lip: { col: '#46484d' },
+    flat: 1,
+    // A soft raised square round each fan.
     face(k) {
-      k.line([[9, k.yt - 3], [k.len - 9, k.yt - 3]], 0.8, SLATE);
-      k.line([[9, k.yb + 3], [k.len - 9, k.yb + 3]], 0.8, SLATE);
+      const half = Math.min(k.fy - k.yb - 3, k.r + 9);
+      for (const x of k.xs) k.panel(plate(x - half - 3, x + half + 3, k.fy - half, k.fy + half, Array.from({ length: 4 }, () => ({ round: half * 0.62 }))), { col: '#3b3c3e' }, { bevel: 1.2 });
     },
   },
 };
