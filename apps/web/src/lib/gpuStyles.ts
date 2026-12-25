@@ -553,8 +553,8 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       gaps,
       panel: (p, col, o = {}) => over(p, paint({ ...col, col: tone(col.col) }), zBody - 1.6, th - (o.down ?? 0) - 0.1, o.bevel ?? (small(p) ? 0.12 : 0.8), o.slope),
       line: (p, w, col) => over(ribbon(p, w), paint({ ...col, col: tone(col.col) }), th - 1.2, th + 0.35, 0.2),
-      pen: (p, w, col) =>
-        void prints.panel.push((g) => {
+      pen: (p, w, col, deep) =>
+        void prints[deep ? 'body' : 'panel'].push((g) => {
           g.strokeStyle = tone(col);
           g.lineWidth = w;
           g.lineJoin = 'round';

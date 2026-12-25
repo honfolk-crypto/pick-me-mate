@@ -39,8 +39,8 @@ export interface Kit {
   panel(p: Pt[], paint: Paint, o?: PanelOpts): void;
   /** A thin raised line. */
   line(p: Pt[], w: number, paint: Paint): void;
-  /** A fine line printed on the front, for outlines too thin to stand up. */
-  pen(p: Pt[], w: number, colour: string): void;
+  /** A fine line printed on the front, for outlines too thin to stand up. `deep` puts it on the body, below the raised panels. */
+  pen(p: Pt[], w: number, colour: string, deep?: 1): void;
   /** A light bar (a dull lens where the card has no lighting). */
   lamp(p: Pt[]): void;
   /** Words or a mark printed on the front: middle, width, colour. `deep` puts them on the body, below the raised panels, `high` over a light. */
@@ -162,7 +162,6 @@ const flat = (p: Pt[]) => p[0]!;
  */
 function zotac(k: Kit, accent: Paint, rail: Paint) {
   if (k.white) [accent, rail] = [{ col: '#d3b95c', fin: 'metal' }, { col: '#e8e8ea' }];
-  const D: Paint = { col: '#1c1d20' };
   const two = k.xs.length < 3;
   const cut = two ? 20 : 15;
   const [x0, x1, y0, y1] = [2.5, k.len - 3, k.yb + 3.5, k.yt - 5];
@@ -171,7 +170,7 @@ function zotac(k: Kit, accent: Paint, rail: Paint) {
     return y > y0 && y < y1 && x > x0 + c && x < x1 - c && k.xs.every((f) => Math.hypot(x - f, y - k.fy) > k.r + 2.6);
   };
   /** Slits rising at `deg` wherever `where` holds. */
-  const field = (deg: number, where: (x: number, y: number) => boolean, pitch = 4.6) => {
+  const field = (deg: number, where: (x: number, y: number) => boolean, pitch = 3.9) => {
     const [c, s] = [Math.cos(deg * TURN), Math.sin(deg * TURN)];
     for (let off = -k.len; off < k.len; off += pitch) {
       let from: Pt | null = null;
@@ -181,7 +180,11 @@ function zotac(k: Kit, accent: Paint, rail: Paint) {
         const on = inFrame(...p) && where(...p);
         if (on) [from, last] = [from ?? p, p];
         else if (from) {
-          if (Math.hypot(last[0] - from[0], last[1] - from[1]) > 2.5) k.line([from, last], 1.1, D);
+          if (Math.hypot(last[0] - from[0], last[1] - from[1]) > 2.5) {
+            // A dark groove with light catching its lower side.
+            k.pen([[from[0] + s * 0.75, from[1] - c * 0.75], [last[0] + s * 0.75, last[1] - c * 0.75]], 0.7, k.white ? '#101113' : '#7b7b7c', 1);
+            k.pen([from, last], 1.5, '#17181a', 1);
+          }
           from = null;
         }
       }
@@ -880,7 +883,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
   },
 
   'zotac-solid': {
-    body: { col: '#4f4e4c' },
+    body: { col: '#4a4a4b' },
     flat: 1,
     corners: [{ cut: 12 }, { cut: 20 }, { cut: 20 }, { cut: 12 }],
     lip: { col: '#1b1c1f', fin: 'gloss' },
