@@ -592,7 +592,17 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     S.face(kit);
     for (const [z, list] of [[th + 0.05, prints.panel], [zBody + 0.12, prints.body], [th + 0.68, prints.high]] as const) {
       if (!list.length) continue;
-      const t = picture(len, yt - yb, 5, (g) => list.forEach((f) => f(g)), reg);
+      const t = picture(len, yt - yb, 5, (g) => {
+        list.forEach((f) => f(g));
+        if (!S.dish) return;
+        // Nothing hangs over openings that dip in.
+        g.globalCompositeOperation = 'destination-out';
+        for (const x of xs) {
+          g.beginPath();
+          g.arc(x, yt - fy, r + 2.9, 0, TAU);
+          g.fill();
+        }
+      }, reg);
       if (!t) continue;
       const m = new THREE.Mesh(reg.geo(new THREE.PlaneGeometry(len, yt - yb)), reg.mat(ink(t)));
       m.position.set(len / 2, fy, z);

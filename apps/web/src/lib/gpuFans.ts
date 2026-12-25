@@ -39,8 +39,8 @@ export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   fe: { ...BROAD, root: 0.68, tip: 0.76, sweep: 28, hub: 0.36, cap: 0.88 },
   'asus-tuf': { ...NARROW, hub: 0.34, counter: 1, rim: 1, cap: 0.88 },
   'asus-prime': { ...NARROW, tip: 0.84, sweep: 28, hub: 0.33, counter: 1, cap: 0.89 },
-  'asus-dual': { ...NARROW, n: 9, tip: 0.74, sweep: 32, hub: 0.36 },
-  'asus-dual-silver': { ...NARROW, tip: 0.84, sweep: 28, hub: 0.345 },
+  'asus-dual': { ...NARROW, n: 9, tip: 0.74, sweep: 32, hub: 0.34, cap: 0.89 },
+  'asus-dual-silver': { ...NARROW, tip: 0.84, sweep: 28, hub: 0.33, cap: 0.89 },
   'rog-astral': { ...BROAD, root: 0.7, sweep: 28, hub: 0.33, counter: 1, rim: 1, cap: 0.87 },
   'msi-gaming': MSI,
   'msi-ventus': { ...NARROW, n: 9, root: 0.7, tip: 0.76, sweep: 42, curl: 11, hub: 0.36, size: 0.44, gloss: 1 },
@@ -69,9 +69,9 @@ export const GPU_FANS: Record<GpuLookId, GpuFan> = {
   'xfx-swift': XFX,
   'xfx-quicksilver': XFX,
   'xfx-mercury': XFX,
-  'asrock-steel-legend': { ...NARROW, n: 9, tip: 0.8, sweep: 34, hub: 0.33, ribs: 3, gloss: 1 },
-  'asrock-challenger': { n: 13, root: 0.62, tip: 0.86, sweep: 30, curl: 4, hub: 0.33, ribs: 2, gloss: 1, round: 1 },
-  'asrock-taichi': { n: 13, root: 0.62, tip: 0.72, sweep: 30, curl: 4, hub: 0.33, gloss: 1 },
+  'asrock-steel-legend': { ...NARROW, n: 9, tip: 0.8, sweep: 34, hub: 0.34, hoops: 4, gloss: 1, cap: 0.9 },
+  'asrock-challenger': { n: 13, root: 0.62, tip: 0.86, sweep: 30, curl: 4, hub: 0.32, hoops: 5, gloss: 1, round: 1, rim: 1, cap: 0.9 },
+  'asrock-taichi': { n: 13, root: 0.62, tip: 0.72, sweep: 30, curl: 4, hub: 0.33, gloss: 1, cap: 0.9 },
   'intel-le': { ...NARROW, hub: 0.38, size: 0.34 },
 };
 const PLAIN: GpuFan = { ...NARROW, n: 9, hub: 0.34 };

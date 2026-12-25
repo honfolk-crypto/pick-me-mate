@@ -1005,6 +1005,7 @@ export const SHROUDS: Record<GpuLookId, Shroud> = {
 
   'asrock-steel-legend': {
     corners: [{ cut: 3 }, { cut: 6 }, { cut: 6 }, { cut: 3 }],
+    dish: 1,
     lip: { col: '#030303' },
     face(k) {
       const at = photo(k, [0, 0, 1475, 629], 507, k.gaps.length > 1 ? 989 : 507);
