@@ -272,6 +272,7 @@ export function Privacy() {
   return (
     <LegalPage
       title="Privacy Policy"
+      updated="26 December 2026"
       intro={
         <div className="tldr">
           <b>The short version</b>
@@ -382,6 +383,7 @@ export function Privacy() {
             <tr><td>Login cookie</td><td>Keeps you logged in</td><td>Up to 30 days, or until you log out</td></tr>
             <tr><td>Site password cookie</td><td>Remembers you've entered the site password while the site is private</td><td>Until it expires or you clear it</td></tr>
             <tr><td>Build on screen (browser storage)</td><td>Keeps the build you're working on between visits</td><td>Until you clear it or start a new build</td></tr>
+            <tr><td>Pictures of your saved builds (browser storage)</td><td>Shows the pictures on My builds without drawing them again. They're made on your device and not sent to us</td><td>Until you log out, or the build is changed or deleted</td></tr>
             <tr><td>Theme and view (browser storage)</td><td>Remembers light or dark mode and 2D or 3D view</td><td>Until you clear it</td></tr>
           </tbody>
         </table>

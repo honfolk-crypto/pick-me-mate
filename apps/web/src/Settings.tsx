@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AccountPage } from './Account';
 import { api, type User } from './api';
 import { VerifyEmailNotice } from './components/AuthForms';
+import { forgetPictures } from './lib/buildPictures';
 
 const USERNAME_PATTERN = '[A-Za-z0-9_\\-]{3,20}';
 
@@ -149,6 +150,7 @@ export function SettingsPage() {
 
   const logout = async () => {
     await api.logout().catch(() => {});
+    void forgetPictures();
     navigate('/', { replace: true });
   };
 
@@ -163,6 +165,7 @@ export function SettingsPage() {
           <Section title="Password"><PasswordForm /></Section>
           <div className="account-alt">
             <Link to="/">Back to the builder</Link>
+            <Link to="/my-builds">My builds</Link>
             <button type="button" onClick={logout}>Log out</button>
           </div>
         </>
