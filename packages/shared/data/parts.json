@@ -146196,7 +146196,8 @@
      "rad": [
       360
      ],
-     "cz": 118
+     "cz": 118,
+     "rt": 32
     },
     {
      "id": "rear",
@@ -146336,7 +146337,8 @@
      "rad": [
       360
      ],
-     "cz": 118
+     "cz": 118,
+     "rt": 32
     },
     {
      "id": "rear",
@@ -147114,7 +147116,9 @@
     ],
     "tp": "mesh",
     "ref": "drawings in the maker's manual and its straight-on pictures"
-   }
+   },
+   "gth": 65,
+   "gtall": 138
   },
   "image": "/parts/maker/case-deepcool-ch170-digital.webp"
  },
@@ -147263,7 +147267,9 @@
     ],
     "tp": "mesh",
     "ref": "drawings in the maker's manual and its straight-on pictures"
-   }
+   },
+   "gth": 65,
+   "gtall": 138
   },
   "image": "/parts/maker/case-deepcool-ch170-digital-white.webp"
  }

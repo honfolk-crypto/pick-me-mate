@@ -145,6 +145,7 @@ describe('thickness limits that case makers give', () => {
     expect(says('case-thermaltake-cte-t500-air', thick, 'rear')).toEqual(['The radiator is 52 mm thick; the rear position takes 41 mm']);
     expect(says('case-phanteks-evolv-x2', by('cool-arctic-liquid-freezer-iii-360'), 'top')).toEqual(['The radiator is 38 mm thick; the top position takes 32 mm']);
     expect(says('case-phanteks-evolv-x2', slim, 'top')).toEqual([]);
+    expect(says('case-phanteks-evolv-x2-matrix', by('cool-arctic-liquid-freezer-iii-360'), 'top').length).toBe(1);
   });
 });
 

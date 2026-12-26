@@ -549,7 +549,7 @@ describe('a card too thick or tall for the slot of a small case', () => {
   it('holds the InWin A1 Prime, CH160 and Sugo 16 to their makers\' limits', () => {
     expect(says('case-inwin-a1-prime', 'gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan')).toEqual(['GPU is 59.6 mm thick, this case allows 55 mm']);
     expect(says('case-inwin-a1-prime', 'gpu-gigabyte-geforce-rtx-5070-ti-windforce-oc-sff-16g')).toEqual([]);
-    expect(by('case-deepcool-ch160').specs).toMatchObject({ gth: 65, gtall: 138 });
+    for (const c of ['case-deepcool-ch160', 'case-deepcool-ch170-digital']) expect(by(c).specs).toMatchObject({ gth: 65, gtall: 138 });
     expect(says('case-deepcool-ch160', 'gpu-asus-rog-astral-geforce-rtx-5090').length).toBe(2);
     expect(by('case-silverstone-sugo-16').specs.gtall).toBe(147);
   });
