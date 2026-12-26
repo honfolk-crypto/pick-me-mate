@@ -669,9 +669,22 @@ export interface Offer {
 export interface Problem {
   /** Categories involved, used to show the warning against the right rows. */
   categories: Category[];
+  /** A few words that say what it is about, for people who only skim. */
+  title?: string;
   message: string;
   /** What to change to sort it out, in plain words. */
   fix?: string;
+}
+
+/** Information about the build that doesn't stop it working. */
+export interface BuildNote {
+  /** A few words that say what it is about. */
+  title: string;
+  text: string;
+  /** Something to look up, buy or do, as opposed to a plain fact. */
+  todo?: boolean;
+  /** Parts that could be changed instead. */
+  categories?: Category[];
 }
 
 export type BuildSelection = Partial<Record<Category, string | null>>;

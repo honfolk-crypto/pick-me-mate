@@ -41,7 +41,7 @@ Required fields are **bold**. Everything else is optional and only used for disp
 `tdp` on a video card is the board power the card's maker lists (MSI's "power consumption", Sapphire's "typical
 board power"). ASUS, ASRock, Gigabyte and XFX don't list it, so their cards use the chip's reference board power from NVIDIA,
 AMD or Intel. Cards from makers that list neither board power nor a power supply are left out rather than guessed. `psu` is the
-maker's recommended (or minimum) power supply and only feeds a note, not a pass/fail check.
+maker's recommended (or minimum) power supply: a smaller one shows as an amber "check this" item, not as a problem.
 
 ### A note on PSU efficiency
 
