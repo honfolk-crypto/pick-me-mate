@@ -27,6 +27,8 @@ export interface CableHole {
   y?: number;
   /** In a wall that slants back beside the board, this far behind the tray at the opening's middle (KING 65 PRO): for the board's own cable. */
   deep?: number;
+  /** Not a hole but a cover over them, standing this far off the tray: cables go in behind its edge. */
+  cover?: number;
 }
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {

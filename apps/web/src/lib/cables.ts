@@ -62,6 +62,8 @@ export interface Exit {
   along?: THREE.Vector3;
   /** One of the case's own openings; elsewhere a hole is drawn. */
   real?: boolean;
+  /** How long the opening is along the ribbon, which closes up to go through a shorter one. */
+  long?: number;
   /** It comes up from below the part: how low (y) the cable has to go to pass under it. */
   under?: number;
   /** Parts it leads into, which don't stand in the way. */
@@ -96,10 +98,14 @@ export interface Cable {
 }
 
 const STEPS = 36;
+/** How far a cable is drawn on past one of the case's own openings in the tray, so its end isn't seen in it. */
+const TAIL = 14;
 /** Where a ribbon is checked: across its width, and on both faces. */
 const ACROSS = [-1, -0.6, -0.2, 0.2, 0.6, 1];
 const FACES = [-1, 1];
 const Z = new THREE.Vector3(0, 0, 1);
+/** Where along a way its middle line is looked at first. */
+const SPOTS = [0.25, 0.4, 0.55, 0.7, 0.8, 0.9];
 
 /** Wires lie closer together than they leave the plug: this far apart, in wire radii. */
 const PACK = 2.15;
@@ -136,6 +142,13 @@ function rollFor(curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3, along?: 
   return a > Math.PI / 2 ? a - Math.PI : a < -Math.PI / 2 ? a + Math.PI : a;
 }
 
+/** A straight run. three.js measures any curve in 200 steps unless told otherwise; a straight one needs one. */
+function straight(from: THREE.Vector3, to: THREE.Vector3): THREE.LineCurve3 {
+  const c = new THREE.LineCurve3(from, to);
+  c.arcLengthDivisions = 1;
+  return c;
+}
+
 /** Straight runs with rounded corners, begun `tight` before the first corner and up to `radius` before the others. The first and last runs may be all corner. */
 function bent(pts: THREE.Vector3[], tight: number, radius: number): THREE.CurvePath<THREE.Vector3> {
   const path = new THREE.CurvePath<THREE.Vector3>();
@@ -145,14 +158,14 @@ function bent(pts: THREE.Vector3[], tight: number, radius: number): THREE.CurveP
     const [a, b, c] = [pts[i - 1]!, pts[i]!, pts[i + 1]!];
     const cut = (o: THREE.Vector3, end: boolean) => b.clone().lerp(o, Math.min(end ? 0.95 : 0.5, (i === 1 ? tight : radius) / b.distanceTo(o)));
     const [from, to] = [cut(a, i === 1), cut(c, i === n - 2)];
-    path.add(new THREE.LineCurve3(last, from));
+    path.add(straight(last, from));
     const turn = new THREE.QuadraticBezierCurve3(from, b, to);
     // Measured at every try, and 200 steps would be most of the work.
     turn.arcLengthDivisions = 8;
     path.add(turn);
     last = to;
   }
-  path.add(new THREE.LineCurve3(last, pts[n - 1]!));
+  path.add(straight(last, pts[n - 1]!));
   return path;
 }
 
@@ -183,9 +196,9 @@ function flatWays(from: THREE.Vector3, go: THREE.Vector3, to: THREE.Vector3, n: 
       const { curve: arch, within } = cubic(a, a.clone().addScaledVector(n, up), d.clone().addScaledVector(n, up), d);
       arch.arcLengthDivisions = 40;
       const path = new THREE.CurvePath<THREE.Vector3>();
-      if (lift > 0.5) path.add(new THREE.LineCurve3(from, a));
+      if (lift > 0.5) path.add(straight(from, a));
       path.add(arch);
-      if (lift < -0.5) path.add(new THREE.LineCurve3(d, to));
+      if (lift < -0.5) path.add(straight(d, to));
       return { curve: path, within: [from, ...within, to] };
     });
   }
@@ -216,8 +229,17 @@ class Sway extends THREE.Curve<THREE.Vector3> {
   }
 }
 
+/** How much of its width a ribbon keeps, this far along its way, to fit the opening it goes to. */
+const closed = (t: number, long: number | undefined, width: number) => 1 - Math.max(0, 1 - ((long ?? Infinity) - 3) / width) * THREE.MathUtils.smoothstep(t, 0.45, 0.9);
+
+/**
+ * What came of each way already followed for one plug, by its place in the order they are tried: how far it has to roll, or
+ * null where it is blocked, and its sharpest bend. The gentler rounds try the same ways, so none is followed twice.
+ */
+type Tried = Map<string, { roll?: number | null; sharp?: number }>;
+
 /** The clear way for a cable from its plug to one of the exits, or null when every way is blocked. */
-function wayFor(plug: CablePlug, exits: Exits, s: CableSpace, gentle = 0, flat?: 'straight' | 'sway'): { curve: THREE.Curve<THREE.Vector3>; exit: Exit; roll: number } | null {
+function wayFor(plug: CablePlug, exits: Exits, s: CableSpace, gentle = 0, flat?: 'straight' | 'sway', tried: Tried = new Map()): { curve: THREE.Curve<THREE.Vector3>; exit: Exit; roll: number } | null {
   const from = startOf(plug);
   const go = leaving(plug);
   const half = ribbonWidth(plug) / 2;
@@ -226,7 +248,6 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace, gentle = 0, flat?:
   const thick = plug.strip ? BAND : (plug.rows * PACK * plug.r) / 2;
   // The part the plug sits in doesn't count until the cable is clear of it. Any other part over the plug blocks it.
   const near = s.obstacles.map((b) => b.clone().expandByScalar(1.5));
-  const mine = new Set(near.filter((_, k) => s.own.has(s.obstacles[k]!)));
   const free = s.obstacles.map((b) => !s.own.has(b));
   if (near.some((b, k) => free[k] && b.containsPoint(from))) return null;
   if (plug.strip) {
@@ -237,24 +258,40 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace, gentle = 0, flat?:
   }
   const q = new THREE.Vector3();
   const reach = new THREE.Box3();
-  // Hundreds of ways are tried, most of them blocked early on, so each is followed only as far as the first thing it hits.
+  const spots = SPOTS.map(() => new THREE.Vector3());
+  let turn = 0;
   const fits = (curve: THREE.Curve<THREE.Vector3>, within: THREE.Vector3[], exit: Exit): number | null => {
-    // The curve stays within the points it is drawn from, so parts away from those can't be touched.
+    const id = `${flat ?? ''}${turn++}`;
+    let was = tried.get(id);
+    if (!was) tried.set(id, (was = {}));
+    if (was.roll === null) return null;
+    if (was.roll === undefined && !midway(curve, within, exit)) return (was.roll = null);
+    if (gentle && (was.sharp ??= sharpest(curve)) < gentle) return null;
+    return was.roll === undefined ? (was.roll = follow(curve, within, exit)) : was.roll;
+  };
+  /** The parts a way could touch: the curve stays within the points it is drawn from, so those away from them can't be. */
+  const beside = (within: THREE.Vector3[], exit: Exit): number[] => {
     reach.setFromPoints(within).expandByScalar(wide + thick);
-    const by = near.filter((b, k) => b.intersectsBox(reach) && !exit.into?.has(s.obstacles[k]!));
-    // Its middle line first: most ways fail there already.
-    for (const t of [0.25, 0.4, 0.55, 0.7, 0.8, 0.9]) {
-      curve.getPoint(t, q);
-      if (!s.bounds.containsPoint(q) || by.some((b) => b.containsPoint(q) && (t > 0.5 || !mine.has(b)))) return null;
-    }
-    if (gentle && sharpest(curve) < gentle) return null;
+    const by: number[] = [];
+    for (let k = 0; k < near.length; k++) if (near[k]!.intersectsBox(reach) && !exit.into?.has(s.obstacles[k]!)) by.push(k);
+    return by;
+  };
+  /** Whether its middle line is clear at a few places: most ways fail there already, many by leaving the open space. */
+  const midway = (curve: THREE.Curve<THREE.Vector3>, within: THREE.Vector3[], exit: Exit): boolean => {
+    for (let i = 0; i < SPOTS.length; i++) if (!s.bounds.containsPoint(curve.getPoint(SPOTS[i]!, spots[i]))) return false;
+    const by = beside(within, exit);
+    return !SPOTS.some((t, i) => by.some((k) => (t > 0.5 || free[k]) && near[k]!.containsPoint(spots[i]!)));
+  };
+  // Hundreds of ways are tried, most of them blocked early on, so each is followed only as far as the first thing it hits.
+  const follow = (curve: THREE.Curve<THREE.Vector3>, within: THREE.Vector3[], exit: Exit): number | null => {
+    const by = beside(within, exit).map((k) => near[k]!);
     const roll = rollFor(curve, plug.row, exit.along);
     const left = by.map((b) => !b.containsPoint(from));
     const touched = by.map(() => false);
     let i = -1;
     for (const { p, u, v } of steps(curve, plug.row, roll)) {
       if (++i === 0) continue;
-      const out = wide + (half - wide) * THREE.MathUtils.smoothstep(i / STEPS, 0, 0.35);
+      const out = (wide + (half - wide) * THREE.MathUtils.smoothstep(i / STEPS, 0, 0.35)) * closed(i / STEPS, exit.long, half * 2);
       touched.fill(false);
       for (const a of ACROSS)
         for (const b of FACES) {
@@ -274,17 +311,24 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace, gentle = 0, flat?:
   if (flat) {
     // How far each hole is out of line with the plug: none for a straight way, else the least first.
     const off = (e: Exit) => q.copy(e.at).sub(from).dot(plug.row);
-    const line = exits.filter((e) => Math.abs((e.out ?? Z).dot(plug.row)) < 0.1 && Math.abs(off(e)) < (flat === 'sway' ? 110 : 0.5));
-    if (flat === 'sway') line.sort((a, b) => Math.abs(off(a)) - Math.abs(off(b)));
-    for (const exit of line) {
+    const line = exits.filter((e) => Math.abs((e.out ?? Z).dot(plug.row)) < 0.1 && Math.abs(off(e)) < (flat === 'sway' ? 130 : 0.5));
+    // Of the clear ones the shortest wins, with the least pull to one side and the least turning over.
+    let best: ReturnType<typeof wayFor> = null;
+    let least = Infinity;
+    for (const [i, exit] of line.entries()) {
+      // The rest of an exit's ways are passed over once one is clear, so each exit counts from its own number.
+      turn = i * 100;
       const side = plug.row.clone().multiplyScalar(off(exit));
       for (const { curve, within } of flatWays(from, go, exit.at.clone().sub(side), exit.out ?? Z)) {
         const way = flat === 'sway' ? new Sway(curve, side) : curve;
         const roll = fits(way, flat === 'sway' ? [...within, ...within.map((v) => v.clone().add(side))] : within, exit);
-        if (roll !== null) return { curve: way, exit, roll };
+        if (roll === null) continue;
+        const cost = way.getLength() + side.length() * 1.5 + Math.abs(roll) * 70;
+        if (cost < least) [best, least] = [{ curve: way, exit, roll }, cost];
+        break;
       }
     }
-    return null;
+    return best;
   }
   // Only as far out as the glass allows.
   const arms = [18, 26, 12, 34, 8, 5].filter((d) => s.bounds.containsPoint(q.copy(from).addScaledVector(go, d + thick)));
@@ -340,20 +384,38 @@ function slot(w: number, h: number, up: number, ring = 0): THREE.BufferGeometry 
   return new THREE.ExtrudeGeometry(s, { depth: up, bevelEnabled: false, curveSegments: 6 });
 }
 
-export function buildCable(plug: CablePlug, exits: Exits, space: CableSpace): Cable | null {
+/** The way carried on straight through an opening in the tray, or in behind a cover. */
+function onward(way: THREE.Curve<THREE.Vector3>, obstacles: THREE.Box3[], out = Z): THREE.Curve<THREE.Vector3> {
+  const path = new THREE.CurvePath<THREE.Vector3>();
+  const end = way.getPoint(1);
+  // Less far where something stands close behind.
+  const tail = [TAIL, 8, 3].find((d) => !obstacles.some((b) => b.distanceToPoint(end.clone().addScaledVector(out, -d)) < 8)) ?? 1;
+  path.add(way);
+  path.add(straight(end, end.clone().addScaledVector(out, -tail)));
+  return path;
+}
+
+/** `even`: for a Strimer, only the ways that keep its band even. */
+export function buildCable(plug: CablePlug, exits: Exits, space: CableSpace, even = false): Cable | null {
   // A Strimer is a stiff flat band, so the ways that don't pull it sideways come first, then those that ease over evenly,
   // and of each the ones without a sharp bend.
-  const tiers: [number, ('straight' | 'sway')?][] = plug.strip ? [[20, 'straight'], [12, 'straight'], [20, 'sway'], [12, 'sway'], [26], [15], [0]] : [[0]];
+  const smooth: [number, ('straight' | 'sway')?][] = [[20, 'straight'], [12, 'straight'], [7, 'straight'], [20, 'sway'], [12, 'sway']];
+  const tiers = plug.strip ? [...smooth, ...(even ? [] : ([[26], [15], [0]] as typeof smooth))] : ([[0]] as typeof smooth);
   let way: ReturnType<typeof wayFor> = null;
   // Close to the glass the plug is pushed right home and the wires turn at once.
   for (const p of [plug, { ...plug, tall: plug.tall - 6 }]) {
-    for (const [gentle, flat] of tiers) if ((way ??= wayFor(p, exits, space, gentle, flat))) break;
+    const tried: Tried = new Map();
+    for (const [gentle, flat] of tiers) if ((way ??= wayFor(p, exits, space, gentle, flat, tried))) break;
     plug = p;
     if (way) break;
   }
   if (!way) return null;
-  const { curve, exit, roll } = way;
-  const fr = frames(curve, plug.row, roll);
+  const { exit, roll } = way;
+  if (exit.real && !exit.into) way.curve = onward(way.curve, space.obstacles, exit.out);
+  const { curve } = way;
+  const width = ribbonWidth(plug);
+  // Closed up where the opening is shorter than the ribbon is wide: `u` is how far one millimetre across it goes.
+  const fr = frames(curve, plug.row, roll).map((f, i) => ({ ...f, u: f.u.multiplyScalar(closed(i / STEPS, exit.long, width)) }));
   const pitch = PACK * plug.r;
   const packed = evenly(plug.cols.length, pitch);
   const deep = evenly(plug.rows, pitch);
@@ -398,12 +460,9 @@ function holeFor(plug: CablePlug, exit: Exit, fr: Frame[]): Pick<Cable, 'grommet
 
 /** A Strimer on its way: round light guides side by side on the outside of the bend, the white cable under them. */
 function strimer(plug: CablePlug, s: Strip, { curve, exit }: { curve: THREE.Curve<THREE.Vector3>; exit: Exit }, fr: Frame[]): Cable {
-  const mid = fr[Math.round(STEPS / 2)]!;
-  const ends = fr[0]!.p.clone().add(fr[STEPS]!.p).multiplyScalar(0.5);
-  // The lights face out of the bend, as in the maker's pictures. A straight run has them to the glass.
-  const bulge = mid.p.clone().sub(ends);
-  const face = bulge.length() > 6 ? mid.v.dot(bulge) : mid.v.z;
-  const out = face < 0 ? -1 : 1;
+  // The lights face out of the bend, as in the maker's pictures. A straight run, or an even S, has them to the glass.
+  const turned = fr.slice(1, -1).reduce((n, f, i) => n + f.p.clone().multiplyScalar(-2).add(fr[i]!.p).add(fr[i + 2]!.p).dot(f.v) / Math.max(1, fr[i + 2]!.p.distanceTo(f.p)), 0);
+  const out = (Math.abs(turned) > 0.5 ? -turned : fr[Math.round(STEPS / 2)]!.v.z) < 0 ? -1 : 1;
   const len = curve.getLength();
   const guides: THREE.BufferGeometry[] = [];
   const R = GUIDE * 0.46;
