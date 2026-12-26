@@ -27,6 +27,10 @@ In a case that is x up, y towards the glass, z towards the front.
 - A cooler too tall for the case is squeezed into it; the compatibility check says it doesn't fit.
 - The NH-D15S, NH-D15 G2 and Fuma 3 sit to one side of their base, away from the graphics card. They lean less where
   top fans leave no room.
+- Wide coolers list how far they reach towards the graphics card (`air.gp`). With the board's socket to slot distance
+  (`sd`) the checks say when one runs into the card, or comes within 4 mm of it. That matches Noctua's own warning for
+  the NH-D15 and NH-U14S on the [B850M Pro RS WiFi](https://www.noctua.at/en/compatibility/by-components/motherboards/asrock-b850m-pro-rs-wifi),
+  and the NH-P1 [covering the first slot](https://www.tomshardware.com/pc-components/case-fans/noctua-nh-p1-review) on AMD boards.
 - The NH-L12S and NH-L12Sx77 have the fan under the fins, as Noctua pictures them (70 and 77 mm tall). Over memory too
   tall for that it goes on top. The catalogue keeps Noctua's figures with the fan on top (86 and 93 mm) for the case
   check, which is the safe side.

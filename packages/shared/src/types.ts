@@ -86,6 +86,8 @@ export interface Zone {
    * because some cases allow more with 120 mm radiators than with 140 mm ones.
    */
   th?: Record<string, number>;
+  /** Thickest radiator (mm) here, not counting its fans, where the maker gives that instead of `th`. */
+  rt?: number;
   /** Tallest memory (mm) that clears a radiator of this length here, keyed by radiator length, where the maker says. */
   rh?: Record<string, number>;
   /** Where each fan of a size starts (mm below the case top) where an upright row's sizes don't all start at y, or it has gaps between its fans (Lancool 217: 170 mm). On a level face-on row: mm from the back (Ridge). */
@@ -350,6 +352,9 @@ export interface CaseSpecs {
   rx?: number;
   /** How much further in (mm) the card's slots are, where they are in a deep recess in the rear panel. */
   slotsIn?: number;
+  /** Thickest and tallest card in the motherboard's slot (mm; tall from the bracket side to the top edge), where the maker lists them. */
+  gth?: number;
+  gtall?: number;
   zones: Zone[];
   /** Starter fans: [zoneId, count, size, style?]. */
   stock: [string, number, number, string?][];
@@ -464,6 +469,11 @@ export interface AirLook {
   tw: 1 | 2 | 'down';
   fans: number[];
   wide?: number;
+  /**
+   * Coolers that reach 66 mm or more from the middle of the processor towards the graphics card: how far (mm, fan
+   * clips included), from the maker's drawing or pictures as drawn in 3D. The first slot starts 72 to 105 mm away.
+   */
+  gp?: number;
   col: 'alu' | 'alu-black' | 'black' | 'white';
   fc: 'noctua' | 'black' | 'white' | 'grey' | 'argb';
   scr?: 1;
