@@ -352,6 +352,9 @@ export interface CaseSpecs {
   rx?: number;
   /** How much further in (mm) the card's slots are, where they are in a deep recess in the rear panel. */
   slotsIn?: number;
+  /** Thickest and tallest card in the motherboard's slot (mm; tall from the bracket side to the top edge), where the maker lists them. */
+  gth?: number;
+  gtall?: number;
   zones: Zone[];
   /** Starter fans: [zoneId, count, size, style?]. */
   stock: [string, number, number, string?][];

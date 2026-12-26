@@ -88559,7 +88559,9 @@
    "src": [
     "DeepCool product page and manual",
     "https://www.deepcool.com/products/Cases/CH160-Portable-High-Airflow-M-ITX-Case/2024/18115.shtml"
-   ]
+   ],
+   "gth": 65,
+   "gtall": 138
   }
  },
  {
@@ -88703,7 +88705,9 @@
    "src": [
     "DeepCool product page and manual",
     "https://www.deepcool.com/products/Cases/CH160-Portable-High-Airflow-M-ITX-Case/2024/18115.shtml"
-   ]
+   ],
+   "gth": 65,
+   "gtall": 138
   }
  },
  {
@@ -88846,7 +88850,9 @@
    "src": [
     "DeepCool product page and manual",
     "https://www.deepcool.com/products/Cases/CH160-Mesh-Portable-High-Airflow-mini-ITX-Case/2024/19462.shtml"
-   ]
+   ],
+   "gth": 65,
+   "gtall": 138
   }
  },
  {
@@ -88989,7 +88995,9 @@
    "src": [
     "DeepCool product page and manual",
     "https://www.deepcool.com/products/Cases/CH160-Mesh-Portable-High-Airflow-mini-ITX-Case/2024/19462.shtml"
-   ]
+   ],
+   "gth": 65,
+   "gtall": 138
   }
  },
  {
@@ -112803,7 +112811,8 @@
     ],
     "tp": "mesh",
     "ref": "straight-on shop pictures and review photos"
-   }
+   },
+   "gtall": 147
   }
  },
  {
@@ -112918,7 +112927,8 @@
     ],
     "tp": "mesh",
     "ref": "straight-on shop pictures and review photos"
-   }
+   },
+   "gtall": 147
   }
  },
  {
@@ -142544,7 +142554,8 @@
      "opts": {
       "120": 1
      },
-     "tray": 1
+     "tray": 1,
+     "cz": 15.3
     },
     {
      "id": "bottom",
@@ -142607,7 +142618,8 @@
     ],
     "tp": "solid",
     "ref": "maker's straight-on pictures"
-   }
+   },
+   "gth": 55
   }
  },
  {
@@ -142682,7 +142694,8 @@
      "opts": {
       "120": 1
      },
-     "tray": 1
+     "tray": 1,
+     "cz": 15.3
     },
     {
      "id": "bottom",
@@ -142745,7 +142758,8 @@
     ],
     "tp": "solid",
     "ref": "maker's straight-on pictures"
-   }
+   },
+   "gth": 55
   }
  },
  {
@@ -142820,7 +142834,8 @@
      "opts": {
       "120": 1
      },
-     "tray": 1
+     "tray": 1,
+     "cz": 15.3
     },
     {
      "id": "bottom",
@@ -142883,7 +142898,8 @@
     ],
     "tp": "solid",
     "ref": "maker's straight-on pictures"
-   }
+   },
+   "gth": 55
   }
  },
  {

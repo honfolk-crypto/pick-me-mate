@@ -544,6 +544,17 @@ describe('a wide air cooler and the graphics card in the slot below it', () => {
   });
 });
 
+describe('a card too thick or tall for the slot of a small case', () => {
+  const says = (c: string, gpu: string, more = {}) => checkCompat({ case: by(c), gpu: by(gpu), ...more }).map((i) => i.message).filter((m) => / mm (thick|tall), /.test(m));
+  it('holds the InWin A1 Prime, CH160 and Sugo 16 to their makers\' limits', () => {
+    expect(says('case-inwin-a1-prime', 'gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan')).toEqual(['GPU is 59.6 mm thick, this case allows 55 mm']);
+    expect(says('case-inwin-a1-prime', 'gpu-gigabyte-geforce-rtx-5070-ti-windforce-oc-sff-16g')).toEqual([]);
+    expect(by('case-deepcool-ch160').specs).toMatchObject({ gth: 65, gtall: 138 });
+    expect(says('case-deepcool-ch160', 'gpu-asus-rog-astral-geforce-rtx-5090').length).toBe(2);
+    expect(by('case-silverstone-sugo-16').specs.gtall).toBe(147);
+  });
+});
+
 describe('a power supply across the front, beside a Mini-ITX board', () => {
   it('says when a wide top-down cooler reaches into it', () => {
     const b = { case: by('case-inwin-a1-prime'), mobo: itx, cpu, psu: by('psu-corsair-rm850e') };

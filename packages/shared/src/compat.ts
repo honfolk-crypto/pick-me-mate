@@ -397,10 +397,11 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
       const base = gpuLimit(C, null, null, mount, kit);
       bad(['case', 'gpu'], `GPU is ${G.specs.l} mm long, this case allows ${lim} mm${how}${lim < base ? ' with that radiator' : ''}`, lim < base ? `Pick a card up to ${lim} mm long, or move the radiator to another position` : `Pick a card up to ${lim} mm long, or a roomier case`);
     }
-    const th = gpuMountSpec(C, mount)?.th;
-    const tall = gpuMountSpec(C, mount)?.tall;
+    const own = gpuMountSpec(C, mount);
+    const [th, tall] = mount === 'flat' ? [C.specs.gth, C.specs.gtall] : [own?.th, own?.tall];
+    const mounted = how && ` when mounted${how}`;
     if (tall && G.specs.h && G.specs.h > tall) {
-      bad(['case', 'gpu'], `GPU is ${G.specs.h} mm tall, this case allows ${tall} mm when mounted${how}`, `Pick a card up to ${tall} mm tall${gpuMounts(C).length > 1 ? ', or mount it another way' : ''}`);
+      bad(['case', 'gpu'], `GPU is ${G.specs.h} mm tall, this case allows ${tall} mm${mounted}`, `Pick a card up to ${tall} mm tall${gpuMounts(C).length > 1 ? ', or mount it another way' : ''}`);
     }
     if (kit && G.specs.th) {
       // On a kit the card stands out from the board, so what is left before the glass limits it.
@@ -408,7 +409,7 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
       if (G.specs.th > room && !(th && G.specs.th > th)) bad(['case', 'gpu'], `GPU is ${G.specs.th} mm thick, the ${kit.brand} bracket takes ${room} mm in this case`, `Pick a card up to ${room} mm thick, another bracket, or mount the card in the motherboard slot`);
     }
     if (th && G.specs.th && G.specs.th > th) {
-      bad(['case', 'gpu'], `GPU is ${G.specs.th} mm thick, this case allows ${th} mm when mounted${how}`, `Pick a card up to ${th} mm thick${gpuMounts(C).length > 1 ? ', or mount it another way' : ''}`);
+      bad(['case', 'gpu'], `GPU is ${G.specs.th} mm thick, this case allows ${th} mm${mounted}`, `Pick a card up to ${th} mm thick${gpuMounts(C).length > 1 ? ', or mount it another way' : ''}`);
     }
   }
   // Only for cases measured inside (`ft` is set for them), where the numbers are good enough to say so.
