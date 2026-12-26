@@ -21,14 +21,32 @@ are close estimates, not measurements.
 ## Fans that come with a case
 
 `CASE_FAN_LOOKS` in `fanLookList.ts` gives a case the look of the fans it ships with, where its maker names the model and we
-have it: NZXT F120Q, F140Q, F120 RGB Duo and F360 RGB Core; Corsair RS and LX-R; be quiet! Pure Wings 3, Light Wings and
-Light Wings LX; Fractal Momentum; Phanteks M25 Gen2 D-RGB; Cooler Master Mobius and SickleFlow ARGB. A fan picked for that
-position, or under Case Fans, replaces them.
+have it: NZXT F120Q, F140Q, F120 RGB Duo and F360 RGB Core; Corsair RS, LX-R, SP120 Elite and AirGuide; be quiet! Pure
+Wings 2, Pure Wings 3, Light Wings and Light Wings LX; Fractal Aspect, Aspect 12X, Dynamic X2, Prisma and Momentum;
+Phanteks M25 (both versions); Thermaltake CT120, CT140 and ARGB Lite; Cooler Master Mobius and SickleFlow ARGB. A fan
+picked for that position, or under Case Fans, replaces them.
 
 Other lit case fans get `case-argb`, a plain fan with frosted blades and no maker's marks. It is not a real model: blade
-shape and hub are the usual ones. Other unlit ones keep the plain dark fan. The first M25 (XT Pro Ultra, XT View) is not
-the Gen2, so it isn't drawn as one. The Shadow Base 800 FX is drawn with the standard Light Wings, not the high-speed one:
-be quiet! doesn't say which.
+shape and hub are the usual ones. Other unlit ones keep the plain dark fan. Still plain although the maker names them:
+Fractal Momentum 20, Montech RX and AX, Corsair RS200 and AF120 RGB Slim, Cooler Master SickleFlow without lights, CS120
+and CF120, InWin Luna, and the Noctua fans of the Flux Pro Noctua Edition.
+
+Where the fans that only come with a case were measured (pictures used for measuring only, none are in the repo):
+
+| Look | Read from | Not certain |
+| --- | --- | --- |
+| `ct`, `ct-argb` | Thermaltake's straight-on picture of the white CT140 | the CT120 is drawn as the same fan smaller; no picture of the back, so its label is left out |
+| `argb-lite` | Thermaltake's pictures of the LE120 (ARGB Lite), front and back | |
+| `aspect`, `aspect-rgb` | HWCooling's straight-on photos of the Aspect 14 RGB and 12 RGB, front and back; Fractal's pictures of the plain ones | the 12 and 14 share one blade shape: they differ by about a degree |
+| `aspect-12x` | Fractal's own drawing, shown by HWCooling | the back is the Aspect's; the Reverse version (Pop 2 Vision) has the same outline |
+| `dynamic-x2` | HWCooling's photos of the GP-12; Fractal's picture of the GP-14 with white blades | the notches near each blade's root are left out |
+| `dynamic-x2-18` | HWCooling's photo of the opened Torrent | blades and corners are the Prisma AL-18's |
+| `prisma`, `prisma-18` | HWCooling's photos of the AL-14; Fractal's pictures of the AL-18 | the AL-18 has the AL-14's blades |
+| `m25-1`, `m25-1-rgb` | Phanteks's pictures of the M25-120, front and back | the M25-140 is drawn as the same fan larger |
+| `sp120-elite` | Corsair's straight-on picture of the SP120 Elite | Corsair gives the AirGuide fans of the 4000D and 7000D no model name; its picture of them shows the same frame, struts and label |
+
+The RS140 ARGB and the 140 mm Pure Wings 2 are the 120 mm fans drawn larger. The Shadow Base 800 FX is drawn with the
+standard Light Wings, not the high-speed one: be quiet! doesn't say which.
 
 ## Fans built from measurements
 
