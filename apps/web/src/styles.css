@@ -558,18 +558,67 @@ button.choose span{font-size:17px;line-height:1}
 .fe-line{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
 .fe-lab{width:52px;flex:none;font-weight:600;font-size:13px}
 .fe-line .seg button{padding:4px 12px}
-.fe-swatch{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;border:1px solid var(--line);vertical-align:-1px}
 .fe-dots{display:flex;gap:6px;flex-wrap:wrap}
-.fe-dot{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;border-style:dashed}
-.fe-dot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;opacity:.35}
-.fe-dot.on{border-style:solid}
-.fe-dot.on svg{opacity:1}
+.fe-dot{width:48px;height:48px;min-height:0;padding:0;overflow:hidden;display:grid;place-items:center;border-style:dashed;color:var(--muted);font-size:20px}
+.fe-dot .pimg{border:0;border-radius:0}
+.fe-dot.on{border-style:solid;border-width:2px}
 .fe-dot.sel{outline:2px solid var(--accent);outline-offset:2px}
-.fe-more{border-top:1px solid var(--line);padding-top:8px}
-.fe-more summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
-.fe-more[open] summary{margin-bottom:4px}
-.fe-model{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:6px}
-.fe-model .tag:first-child{margin-left:0}
+.fe-card{display:flex;gap:12px;align-items:center}
+.fe-card-text{min-width:0;display:flex;flex-direction:column;gap:3px}
+.fe-card-text small,.fe-cost-name small,.fe-total small,.fc-tile small{color:var(--muted);font-size:12px;font-weight:400}
+.fe-card-text>b{font-size:15px;line-height:1.3}
+.fe-tags{display:flex;flex-wrap:wrap;gap:4px}
+.fe-tags .tag{margin-left:0}
+.fe-each{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
+.fe-each .prow-price{flex-direction:row;align-items:center;gap:6px}
+.fe-each .ok,.fe-cost-price .ok{color:var(--ok)}
+.fe-body>p.hint,.fl>p.hint{margin:0}
+
+/* Fan pictures to choose from, under the position's fan. */
+.fc{padding:10px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--panel-2)}
+.fc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.fc-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.fc-filters input[type=search]{flex:1 1 130px}
+.fc-filters select{flex:0 1 140px}
+.fc-filters .seg button{padding:4px 12px}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.fc-tile{flex-direction:column;justify-content:flex-start;gap:4px;min-width:0;padding:8px 6px;text-align:center}
+.fc-tile b{font-size:12.5px;line-height:1.25;overflow-wrap:anywhere}
+.fc-tile .prow-price{margin-top:auto;padding-top:2px;align-items:center}
+.fc-tile .prow-price>b{font-size:14px}
+.fc-tile.on{box-shadow:inset 0 0 0 1px var(--accent)}
+.fc-more{width:100%;margin-top:8px}
+
+/* Lights: each button is a sample of the light. */
+.fl{display:flex;flex-direction:column;gap:8px}
+.fl-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.fl-now{font-size:13px}
+.fl-head .seg{margin-left:auto}
+.fl-head .seg button{min-height:30px;padding:3px 10px;font-size:13px}
+.fl-row{display:flex;flex-wrap:wrap;gap:8px}
+.fl-dot,.fl-dot.on,.fl-dot:hover:not(:disabled),.fl-dot.on:hover:not(:disabled){position:relative;flex:none;width:36px;height:36px;min-height:0;margin:0;padding:0;border-radius:50%;border:1px solid var(--line-strong);background:radial-gradient(circle,#17151b 0 34%,var(--c) 38% 62%,color-mix(in srgb,var(--c) 35%,#17151b) 72%);box-shadow:none;cursor:pointer}
+.fl-dot.off,.fl-dot.off.on,.fl-dot.off:hover:not(:disabled),.fl-dot.off.on:hover:not(:disabled){background:linear-gradient(135deg,transparent 47%,var(--muted) 47% 53%,transparent 53%),var(--panel-2)}
+.fl-dot.rainbow,.fl-dot.rainbow.on,.fl-dot.rainbow:hover:not(:disabled),.fl-dot.rainbow.on:hover:not(:disabled){background:radial-gradient(circle,#17151b 0 34%,transparent 38%),conic-gradient(#ff2020,#ffd500,#1dff4a,#00e5ff,#2050ff,#ff2d95,#ff2020)}
+.fl-dot.own{display:grid;place-items:center;color:var(--text);font-size:18px;line-height:1}
+.fl-dot.own:not(.on),.fl-dot.own:not(.on):hover{border-style:dashed;background:none}
+.fl-dot.own input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.fl-dot.own.on span{display:none}
+.fl-dot.on{outline:2px solid var(--accent);outline-offset:2px}
+.fl-dot:focus-visible,.fl-dot.own:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Fan costs, with a total that stays at the bottom of the panel while the rest scrolls. */
+.fe-costs{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.fe-costs h4{margin:0 0 4px;font-size:14px}
+.fe-costs ul{list-style:none;margin:0;padding:0}
+.fe-costs li{display:flex;align-items:center;gap:10px;padding:7px 0}
+.fe-cost-name{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.fe-cost-name b{font-size:13.5px}
+.fe-cost-price{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-variant-numeric:tabular-nums}
+.fe-total{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px -14px 12px;padding:9px 14px;background:var(--panel);border:solid var(--line-strong);border-width:1px 0}
+.fe-total>span{display:flex;flex-direction:column;line-height:1.3}
+.fe-total-sum{align-items:flex-end;text-align:right;font-variant-numeric:tabular-nums}
+.fe-total-sum>b{font-size:18px;white-space:nowrap}
+@media(max-width:900px){.fc{scroll-margin:calc(var(--header-h) + clamp(230px,38dvh,440px) + 8px) 0 140px}.fe-total{bottom:calc(62px + env(safe-area-inset-bottom))}}
 #fan-model{max-width:100%}
 
 /* Power use card */

@@ -1,10 +1,15 @@
-import { useMemo } from 'react';
-import { fanBill, fillPack, radBase, railSlack, setZoneSize, zoneFanSlug, type CaseSpecs, type CoolSpecs, type FanPreset, type FanRgb, type FanSlot, type FanSpecs, type FanState, type PartDto, type Part } from '@pcbuilder/shared';
+import { useState } from 'react';
+import { fanBill, fanCount, fanPriceCents, fillPack, formatPrice, radBase, railSlack, setZoneSize, zoneFanSlug, type CaseSpecs, type CoolSpecs, type FanPreset, type FanSlot, type FanSpecs, type FanState, type PartDto, type Part } from '@pcbuilder/shared';
 import { caseOf, typed, type BuilderState } from '../store';
-import { CAD_MODELS, cadFanForSize, hasCadModel } from '../lib/cadList';
-import { LOOK_INFO, fanLookFor, hasFanLook } from '../lib/fanLookList';
-import { asFan, useFanCatalog } from '../lib/fanCatalog';
+import { CAD_MODELS, cadFanForSize } from '../lib/cadList';
+import { LOOK_INFO, fanLookFor } from '../lib/fanLookList';
+import { asFan, pricedFanBill, useFanCatalog } from '../lib/fanCatalog';
+import { FanChooser, type LightFilter, type OwnChoice } from './FanChooser';
+import { FanCosts } from './FanCosts';
+import { FanLights, type FanLight } from './FanLights';
 import { FanTags } from './FanTags';
+import { PartImage } from './PartImage';
+import { RowPrice, SourceTag } from './PriceCompare';
 
 interface Props {
   state: BuilderState;
@@ -41,7 +46,12 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
   const caseFan = state.parts.fan ?? null;
   const cool = typed<CoolSpecs>(state.parts.cool);
   const ctx = { c: c?.specs, cooler: cool, radPos: state.radPos, caseFan: asFan(caseFan), lookup: (slug: string) => asFan(fanCat.get(slug)) ?? undefined };
-  const bill = useMemo(() => fanBill(state.fans, ctx), [state.fans, state.parts, state.radPos, fanCat]); // eslint-disable-line react-hooks/exhaustive-deps
+  const bill = pricedFanBill(state, fanCat);
+  /** The fan pictures are open under the position's fan, showing these. */
+  const [choosing, setChoosing] = useState(false);
+  /** Goes up to open the list afresh, without an old search. */
+  const [listKey, setListKey] = useState(0);
+  const [lightFilter, setLightFilter] = useState<LightFilter>('all');
 
   if (!c) return null;
   const spec = c as Part<CaseSpecs>;
@@ -57,12 +67,20 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
   const radHere = state.radPos === zid && cool?.type === 'AIO' && !!cool.specs.r;
 
   const setZone = (patch: Partial<typeof zs>) => onFans({ ...state.fans, [zid]: { ...zs, ...patch } });
-  const setAll = (patch: Partial<FanSlot>) => setZone({ slots: zs.slots.map((s) => ({ ...s, ...patch })) });
-  const lightsEverywhere = () => {
-    const style = { rgb: f.rgb, glow: f.glow };
-    const next: FanState = {};
-    for (const [id, zone] of Object.entries(state.fans)) next[id] = { ...zone, slots: zone.slots.map((s) => ({ ...s, ...style })) };
-    onFans(next);
+  const partOf = (slug: string | null | undefined) => (slug ? (slug === caseFan?.slug ? caseFan : (fanCat.get(slug) ?? null)) : null);
+  /** A position given these lights. Fans sold without lights stay dark. */
+  const lit = (zone: typeof zs, light: FanLight) => {
+    const p = partOf(zoneFanSlug(zone, asFan(caseFan)));
+    return p && !fanSpecs(p).led ? zone : { ...zone, slots: zone.slots.map((s) => ({ ...s, ...light })) };
+  };
+  const setLight = (light: FanLight, everywhere: boolean) =>
+    onFans(everywhere ? Object.fromEntries(Object.entries(state.fans).map(([id, zone]) => [id, lit(zone, light)])) : { ...state.fans, [zid]: lit(zs, light) });
+  /** A position's lights after its fan changes: dark if the new one has none, lit if it does and the old one didn't. */
+  const lightsFor = (zone: typeof zs, p: PartDto | null): FanSlot[] => {
+    const old = partOf(zoneFanSlug(zone, asFan(caseFan)));
+    if (p && !fanSpecs(p).led) return zone.slots.map((s) => ({ ...s, rgb: 'none' }));
+    if (p && (!old || !fanSpecs(old).led) && zone.slots.every((s) => s.rgb === 'none')) return zone.slots.map((s) => ({ ...s, rgb: 'rainbow' }));
+    return zone.slots;
   };
   const toggleFan = (i: number) => {
     setZone({ slots: zs.slots.map((s, j) => (j === i ? { ...s, on: !s.on } : s)) });
@@ -71,33 +89,21 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
 
   // The fan this position uses: its own pick, else the Case Fans pick when it is this size.
   const slugHere = zoneFanSlug(zs, asFan(caseFan));
-  const partHere = slugHere ? (slugHere === caseFan?.slug ? caseFan : fanCat.get(slugHere)) ?? null : null;
-  const lineHere = slugHere ? bill.lines.find((l) => l.slug === slugHere) : undefined;
+  const partHere = partOf(slugHere);
   const caseFanFits = !!caseFan && fanSpecs(caseFan).size === zs.size;
   // 3D model shown: the fan's own, else (for a Case Fans pick of the other size) its matching line, as before.
   const cadHere = zs.model === 'none' ? null : (zs.model ?? cadFanForSize(caseFan?.slug, zs.size));
   const cadShown = cadHere && CAD_MODELS[cadHere]?.size === zs.size ? cadHere : null;
-  const ofSize = [...fanCat.values()].filter((p) => fanSpecs(p).size === zs.size).sort((a, b) => fullName(a).localeCompare(fullName(b)));
+  const ofSize = [...fanCat.values()].filter((p) => fanSpecs(p).size === zs.size);
   // The fan's own look, drawn from the maker's photos, when it has no maker model.
   const lookShown = !cadShown && zs.model !== 'none' ? fanLookFor(zs.model ?? caseFan?.slug, zs.size) : null;
-  const ownModel = (p: PartDto) => hasCadModel(p.slug) || hasFanLook(p.slug);
-  const withModel = ofSize.filter(ownModel);
-  const others = ofSize.filter((p) => !ownModel(p));
-  const optionText = (p: PartDto) => {
-    const s = fanSpecs(p);
-    return [fullName(p), s.rev ? 'reverse blade' : null, s.uni ? `one ${s.uni * s.size} mm frame` : s.n > 1 ? `${s.n} pack` : null, uniMisfit(p) ? `needs a row of ${s.uni}` : null].filter(Boolean).join(' · ');
-  };
-  // A one-piece frame only fits a position that takes exactly its fans in a row, so it can't be picked anywhere else.
-  const uniMisfit = (p: PartDto) => {
-    const u = fanSpecs(p).uni;
-    return !!u && u !== zs.slots.length;
-  };
 
   const pickModel = (v: string) => {
     const { model: _old, ...rest } = zs;
-    let next: FanState = { ...state.fans, [zid]: v ? { ...rest, model: v } : rest };
-    // A pack fills as many fans as it holds, starting here.
     const p = v === '' ? (caseFanFits ? caseFan : null) : v === 'none' ? null : fanCat.get(v) ?? null;
+    const slots = lightsFor(zs, p);
+    let next: FanState = { ...state.fans, [zid]: v ? { ...rest, slots, model: v } : { ...rest, slots } };
+    // A pack fills as many fans as it holds, starting here.
     if (p && fanSpecs(p).n > 1) {
       const n = fanSpecs(p).n;
       const used = fanBill(next, ctx).lines.find((l) => l.slug === p.slug)?.fans ?? 0;
@@ -112,7 +118,7 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
     const next: FanState = {};
     for (const [id, zone] of Object.entries(state.fans)) {
       const m = sameLine(partHere, zone.size, fanCat);
-      next[id] = m ? { ...zone, model: m } : zone;
+      next[id] = m ? { ...zone, slots: lightsFor(zone, partOf(m)), model: m } : zone;
     }
     onFans(next);
   };
@@ -122,7 +128,33 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
   const rev = !!(partHere && fanSpecs(partHere).rev);
   const sizes = Object.keys(z.opts).map(Number);
   const hasSlide = railSlack(z, zs.size, zs.slots.length) > 0;
-  const lights: { m: FanRgb; label: string }[] = [{ m: 'none', label: 'Off' }, { m: 'static', label: 'One colour' }, { m: 'rainbow', label: 'Rainbow' }];
+  const onHere = onCount(zid);
+  const freeHere = bill.freeIn[zid] ?? 0;
+  const freeBy = radHere ? 'cooler' : 'case';
+  const allFree = freeHere > 0 && freeHere === onHere;
+  const plainCents = fanPriceCents(f);
+  const boxFans = !partHere && freeHere > 0;
+
+  // Choices besides the catalogue: the Case Fans pick, and the case's own (or plain) fans.
+  // Counted as if this position had no fan of its own, so going back to the included fans says so.
+  const { model: _picked, ...unpicked } = zs;
+  const freeIfBack = fanBill({ ...state.fans, [zid]: unpicked }, ctx).freeIn[zid] ?? 0;
+  const plainChoice: Omit<OwnChoice, 'value'> = freeIfBack > 0
+    ? { name: `Your ${freeBy}'s own fans`, note: 'Included' }
+    : { name: 'Plain fan', note: `No model picked · ~${formatPrice(plainCents)} sample price` };
+  const own: OwnChoice[] = caseFanFits
+    ? [{ value: '', name: fullName(caseFan!), note: 'Your Case Fans pick', part: caseFan! }, { value: 'none', ...plainChoice }]
+    : [{ value: '', ...plainChoice }];
+  const choice = !caseFanFits && zs.model === 'none' ? '' : (zs.model ?? '');
+
+  // The case maker says its own fans have no lights: they can still be lit here, as a preview.
+  const stock = spec.specs.sv ? spec.specs.stock.find(([id, , size]) => id === zid && size === zs.size) : undefined;
+  const darkStock = !partHere && !radHere && allFree && !!stock && stock[3] !== 'rgb';
+  const showLit = () => {
+    setLightFilter('lit');
+    setListKey((k) => k + 1);
+    setChoosing(true);
+  };
 
   return (
     <section className="fan-editor" id="fan-editor" aria-label="Fans">
@@ -150,16 +182,45 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
       </div>
 
       <div className="fe-body">
+        <div className="fe-card">
+          <PartImage key={slugHere ?? 'plain'} part={partHere ?? { category: 'fan', name: 'Plain fan' }} size={84} />
+          <div className="fe-card-text">
+            <small>{short(z.label)} fans</small>
+            <b>{partHere ? fullName(partHere) : boxFans ? `The fans that come with your ${freeBy}` : 'Plain fans, no model picked'}</b>
+            {partHere && <div className="fe-tags"><FanTags part={partHere} />{cadShown ? <span className="tag model">3D model</span> : lookShown ? <span className="tag model" title="Frame, blades, hub and lighting drawn from the maker's photos">3D look</span> : <span className="tag nomodel">Drawn fan</span>}</div>}
+            <div className="fe-each">
+              {partHere ? <><RowPrice part={partHere} />{fanSpecs(partHere).n > 1 && <small>for a pack of {fanSpecs(partHere).n}</small>}</>
+                : boxFans ? <b className="ok">Included</b>
+                : <><span className="prow-price sample"><b>~{formatPrice(plainCents)}</b><SourceTag source="sample" /></span><small>each</small></>}
+            </div>
+          </div>
+        </div>
+        {partHere && freeHere > 0 && <p className="hint">{allFree ? `The ${freeHere} here` : `${freeHere} of the ${onHere} here`} came with your {freeBy}, so {freeHere === 1 ? "it isn't" : "they aren't"} charged. They are drawn as your Case Fans pick.</p>}
+        <div className="row">
+          <button className={choosing ? 'on' : 'pri'} aria-expanded={choosing} aria-controls="fan-chooser" onClick={() => { setLightFilter('all'); setChoosing(!choosing); }}>{choosing ? 'Close the fan list' : 'Change fan'}</button>
+          {partHere && zones.length > 1 && <button onClick={useEverywhere} title="Also uses the same fan line in the other size where a position differs">Use this fan everywhere</button>}
+        </div>
+        {choosing && <FanChooser key={`${zs.size}-${listKey}`} size={zs.size} row={zs.slots.length} fans={ofSize} own={own} value={choice} lights={lightFilter} onLights={setLightFilter} onPick={pickModel} onClose={() => setChoosing(false)} />}
+        {partHere && missing.length > 0 && <div className="hint">No {partHere.name} in {missing.join(', ')} mm, so those positions would keep their own fan.</div>}
+        {lookShown && LOOK_INFO[lookShown].uni && (
+          <div className="hint">
+            One frame holding {LOOK_INFO[lookShown].uni} × {zs.size} mm fans.{' '}
+            {zs.slots.length === LOOK_INFO[lookShown].uni && zs.slots.every((q) => q.on)
+              ? 'The 3D view draws it as one piece across this row.'
+              : `It only fits a row of exactly ${LOOK_INFO[lookShown].uni}, so the 3D view shows plain fans here.`}
+          </div>
+        )}
+        {rev && <div className="hint">Reverse-blade fan: it is turned round so the blades show from inside the case. Air still {zs.dir === 'in' ? 'blows in' : 'blows out'}.</div>}
         <div className="fe-line">
           <span className="fe-lab">Fans</span>
           <div className="fe-dots" role="group" aria-label={`${short(z.label)} fans`}>
             {zs.slots.map((s, i) => (
               <button key={i} className={`fe-dot${s.on ? ' on' : ''}${i === idx ? ' sel' : ''}`} aria-pressed={s.on} title={s.on ? 'Remove this fan' : 'Add a fan here'} aria-label={`Fan ${i + 1}: ${s.on ? 'fitted, click to remove' : 'empty, click to add'}`} onClick={() => toggleFan(i)}>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 12c0-4 2-6 5-6M12 12c4 0 6 2 6 5M12 12c0 4-2 6-5 6M12 12c-4 0-6-2-6-5" /></svg>
+                {s.on ? <PartImage key={slugHere ?? 'plain'} part={partHere ?? { category: 'fan', name: 'Fan' }} size={44} /> : <span aria-hidden="true">+</span>}
               </button>
             ))}
           </div>
-          <span className="hint">Tap a fan to add or remove it</span>
+          <span className="hint">{onHere} of {zs.slots.length} · tap to add or remove</span>
         </div>
 
         <div className="fe-line">
@@ -193,63 +254,27 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
           </div>
         )}
 
-        <div className="fe-line">
-          <span className="fe-lab">Lights</span>
-          <div className="row">
-            {lights.map(({ m, label }) => (
-              <button key={m} className={f.rgb === m ? 'on' : ''} aria-pressed={f.rgb === m} onClick={() => setAll({ rgb: m })}>{label}</button>
-            ))}
-            {f.rgb === 'static' && <input type="color" value={f.glow} title="Light colour" aria-label="Light colour" onChange={(e) => setAll({ glow: e.target.value })} />}
+        {partHere && !fanSpecs(partHere).led ? (
+          <div className="fe-line">
+            <span className="fe-lab">Lights</span>
+            <span className="hint">This fan has no lights.</span>
+            <button onClick={showLit}>Show fans with lights</button>
           </div>
-          <button className="link" onClick={lightsEverywhere}>Use these lights on every fan</button>
-        </div>
+        ) : (
+          <FanLights light={f} zone={short(z.label)} many={zones.length > 1} onLight={setLight} note={darkStock ? "The fans that come with this case have no lights. This shows how lit ones would look." : null} />
+        )}
 
-        <details className="fe-more">
-          <summary>More options{partHere ? `: ${fullName(partHere)}` : ''}</summary>
-          <label htmlFor="fan-model">Fan model ({zs.size} mm)</label>
-          <select id="fan-model" value={zs.model ?? ''} onChange={(e) => pickModel(e.target.value)}>
-            <option value="">{caseFanFits ? `Same as Case Fans: ${fullName(caseFan!)}` : 'Same as Case Fans (none in this size)'}</option>
-            <option value="none">Plain fan (no model picked, sample price)</option>
-            {withModel.length > 0 && <optgroup label="With its own 3D model">{withModel.map((p) => <option key={p.slug} value={p.slug} disabled={uniMisfit(p) && p.slug !== zs.model}>{optionText(p)}</option>)}</optgroup>}
-            {others.length > 0 && <optgroup label="Other fans">{others.map((p) => <option key={p.slug} value={p.slug} disabled={uniMisfit(p) && p.slug !== zs.model}>{optionText(p)}</option>)}</optgroup>}
-          </select>
-          {partHere && (
-            <div className="fe-model">
-              <div><FanTags part={partHere} />{cadShown ? <span className="tag model">3D model</span> : lookShown ? <span className="tag model" title="Frame, blades, hub and lighting drawn from the maker's photos">3D look</span> : <span className="tag nomodel">Drawn fan</span>}</div>
-              {lineHere && (
-                <div className="hint">
-                  {lineHere.fans} in the build
-                  {lineHere.perPack > 1 ? ` · ${lineHere.packs} pack${lineHere.packs === 1 ? '' : 's'} of ${lineHere.perPack}` : ''}
-                  {lineHere.spare > 0 ? ` · ${lineHere.spare} spare` : ''}
-                </div>
-              )}
-              <button onClick={useEverywhere} title="Also uses the same fan line in the other size where a position differs">Use this fan everywhere</button>
-              {missing.length > 0 && <div className="hint">No {partHere.name} in {missing.join(', ')} mm, so those positions keep their own fan.</div>}
-              {lookShown && LOOK_INFO[lookShown].uni && (
-                <div className="hint">
-                  One frame holding {LOOK_INFO[lookShown].uni} × {zs.size} mm fans.{' '}
-                  {zs.slots.length === LOOK_INFO[lookShown].uni && zs.slots.every((q) => q.on)
-                    ? 'The 3D view draws it as one piece across this row.'
-                    : `It only fits a row of exactly ${LOOK_INFO[lookShown].uni}, so the 3D view shows plain fans here.`}
-                </div>
-              )}
-              {rev && <div className="hint">Reverse-blade fan: it is turned round so the blades show from inside the case. Air still {zs.dir === 'in' ? 'blows in' : 'blows out'}.</div>}
-            </div>
-          )}
-          {!partHere && cadShown && <div className="hint">The 3D view shows {CAD_MODELS[cadShown]!.name} here.</div>}
-          {hasSlide && (
-            <>
-              <label htmlFor="shift">Slide along the rail{radHere ? ' (moves the radiator too)' : ''}</label>
-              <div className="row" style={{ alignItems: 'center' }}>
-                <span className="hint">Rear</span>
-                <input id="shift" type="range" min={0} max={100} value={Math.round((zs.shift ?? 0.5) * 100)} onChange={(e) => setZone({ shift: Number(e.target.value) / 100 })} />
-                <span className="hint">Front</span>
-                <button onClick={() => setZone({ shift: 0.5 })}>Centre</button>
-              </div>
-            </>
-          )}
-        </details>
+        {hasSlide && (
+          <div className="fe-line">
+            <label className="fe-lab" htmlFor="shift">Slide</label>
+            <span className="hint">Rear</span>
+            <input id="shift" type="range" title={radHere ? 'Along the rail (moves the radiator too)' : 'Along the rail'} min={0} max={100} value={Math.round((zs.shift ?? 0.5) * 100)} onChange={(e) => setZone({ shift: Number(e.target.value) / 100 })} />
+            <span className="hint">Front</span>
+            <button onClick={() => setZone({ shift: 0.5 })}>Centre</button>
+          </div>
+        )}
       </div>
+      <FanCosts bill={bill} installed={fanCount(state.fans)} part={partOf} zoneName={(id) => short(spec.specs.zones.find((q) => q.id === id)?.label ?? id)} />
     </section>
   );
 }
