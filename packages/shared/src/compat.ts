@@ -564,10 +564,6 @@ export function buildNoteList(b: ResolvedBuild): BuildNote[] {
     const up = Math.ceil(b.ram.specs.ht - L.specs.rc);
     todo('Tall memory under the cooler fan', `The memory is ${b.ram.specs.ht} mm tall and the cooler's front fan clears ${L.specs.rc} mm. Slide the fan up ${up} mm, which makes the cooler ${airCoolerHeight(L, b.ram)} mm tall, or pick lower memory`, ['ram']);
   }
-  const past = coolerOverCard(b);
-  if (past !== null && past <= COOLER_CARD_DOUBT_MM && past >= -COOLER_CARD_ROOM_MM) {
-    todo('Cooler close to the video card', `This wide cooler comes ${past < 0 ? `within about ${-past} mm of` : 'right up to'} the back of the video card on this board, going by our measurements. Check the cooler maker's compatibility list for this board`, ['mobo', 'gpu']);
-  }
   if (L && !isAio(L) && L.specs.under && b.ram?.specs.ht && b.ram.specs.ht > L.specs.under) {
     const room = `${L.specs.underEst ? 'about ' : ''}${L.specs.under} mm`;
     todo('Tall memory under the cooler',
@@ -667,6 +663,15 @@ export function buildWarnings(b: ResolvedBuild): Problem[] {
       title: 'Power supply is below the video card maker’s advice',
       message: `The video card's maker recommends a power supply of at least ${G.specs.psu} W. Yours is ${W.specs.w} W`,
       fix: `Pick a power supply of ${G.specs.psu} W or more`,
+    });
+  }
+  const past = coolerOverCard(b);
+  if (past !== null && past <= COOLER_CARD_DOUBT_MM && past >= -COOLER_CARD_ROOM_MM) {
+    out.push({
+      categories: ['cool', 'mobo', 'gpu'],
+      title: 'Cooler very close to the video card',
+      message: `This wide cooler comes ${past < 0 ? `within about ${-past} mm of` : 'right up to'} the back of the video card on this board, going by our measurements`,
+      fix: "Check the cooler maker's compatibility list for this board, or pick a narrower cooler",
     });
   }
   if (R?.specs.speed && U && (!M || M.specs.mem === R.specs.mem)) {

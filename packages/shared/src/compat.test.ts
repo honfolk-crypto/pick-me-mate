@@ -520,7 +520,7 @@ describe('a wide air cooler and the graphics card in the slot below it', () => {
   const mid = by('mobo-asrock-b850m-pro-rs-wifi');
   const card = by('gpu-sapphire-pulse-radeon-rx-9060-xt-16gb');
   const clash = (cool: string, mobo = near, more = {}) => checkCompat({ mobo, gpu: card, cool: by(cool), ...more }).filter((i) => i.message.includes('into the graphics card'));
-  const close = (cool: string, mobo = near) => buildNoteList({ case: by('case-corsair-7000d-airflow'), mobo, gpu: card, cool: by(cool) }).filter((n) => n.title === 'Cooler close to the video card');
+  const close = (cool: string, mobo = near) => buildWarnings({ case: by('case-corsair-7000d-airflow'), mobo, gpu: card, cool: by(cool) }).filter((n) => n.title === 'Cooler very close to the video card');
   it('says when the cooler reaches into the card', () => {
     expect(clash('cool-noctua-nh-u14s').length).toBe(1);
     expect(clash('cool-noctua-nh-d15').length).toBe(1);
