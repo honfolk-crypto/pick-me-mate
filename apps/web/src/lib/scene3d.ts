@@ -74,6 +74,7 @@ import { COOLER_LOOKS, coolerCadFan } from './coolerLookList';
 import { measuredCooler } from './coolerMeasured';
 import { LOOK_INFO, aioFanLookFor, caseFanLookFor, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
 import { hueStrip } from './fanKit';
+import { BACK_LABEL } from './fanMeasured';
 import { styledFan } from './fanStyles';
 import { PUMP_LOOK_INFO, measuredPumpFor, pumpColour, pumpFinish, pumpLookFor, aioWhite } from './pumpLookList';
 import { screenCanvas, styledPump } from './pumpStyles';
@@ -1133,6 +1134,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       if (o.rev && !sf.ownReverse) {
         sf.group.scale.x = -1;
         sf.rotor.userData.dir = -1;
+      }
+      // In a row that runs up the case the fan lies on its side; its label is still put the right way up.
+      const tag = sf.group.getObjectByName(BACK_LABEL);
+      if (tag) {
+        sf.group.updateMatrixWorld(true);
+        const up = new THREE.Vector3(0, 1, 0).applyQuaternion(tag.parent!.getWorldQuaternion(new THREE.Quaternion()).invert());
+        if (Math.hypot(up.x, up.y) > 0.5) tag.rotation.z = Math.atan2(up.y, up.x) - Math.PI / 2;
       }
       sf.group.traverse((m) => ((m as THREE.Mesh).isMesh && ((m as THREE.Mesh).castShadow = true)));
       place(sf.group);
