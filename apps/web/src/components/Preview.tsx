@@ -1,8 +1,9 @@
-import { CATEGORIES, fanCount, formatPrice, zoneFanSlug, stockReverse, zoneReverse, type FanSpecs, type FanState, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type Problem } from '@pcbuilder/shared';
+import type { CoolSpecs, LcdChoice } from '@pcbuilder/shared';
 import { lazy, Suspense, useEffect, useMemo, useState, type MouseEvent } from 'react';
-import { asFan, useFanCatalog } from '../lib/fanCatalog';
-import { renderScene, type SceneInput } from '../lib/renderSvg';
+import { useFanCatalog } from '../lib/fanCatalog';
+import { renderScene } from '../lib/renderSvg';
 import type { CablesDrawn } from '../lib/scene3d';
+import { colouredFans, fanThickness, reverseZones, sceneFrom } from '../lib/sceneOf';
 import { caseOf, typed, type BuilderState } from '../store';
 import { PumpScreenControls } from './PumpScreen';
 import { pumpColours, pumpLookFor } from '../lib/pumpLookList';
@@ -41,62 +42,10 @@ export function Preview({ state, onSelect, onLcd, onCables, onChooseCase, fill =
   const c = caseOf(state);
   const p = state.parts;
   const fanCat = useFanCatalog();
-  // Positions whose fans are reverse-blade, so both views turn them round (air still flows the way the position is set).
-  const reverse = useMemo(() => {
-    const out: Record<string, boolean> = {};
-    for (const [id, zs] of Object.entries(state.fans)) if (zoneReverse(zs, asFan(p.fan), (slug) => asFan(fanCat.get(slug)) ?? undefined) || stockReverse(c?.specs, id, zs, asFan(p.fan))) out[id] = true;
-    return out;
-  }, [c, state.fans, p.fan, fanCat]);
-  // A position with a fan model picked takes its colour from that model: one of the colours it is sold in (the fan
-  // editor's colour choice), else the one its name gives.
-  const fans = useMemo(() => {
-    const out: FanState = {};
-    for (const [id, zs] of Object.entries(state.fans)) {
-      const slug = zoneFanSlug(zs, asFan(p.fan));
-      const part = slug ? (slug === p.fan?.slug ? p.fan : fanCat.get(slug)) : null;
-      const sold = part ? (part.specs as unknown as FanSpecs).col : undefined;
-      const named = part ? (/white/i.test(part.name) ? 'White' : 'Black') : null;
-      out[id] = part ? { ...zs, slots: zs.slots.map((f) => ({ ...f, color: sold?.length ? (sold.includes(f.color) ? f.color : sold[0]!) : named! })) } : zs;
-    }
-    return aioFanColours(out, typed<CoolSpecs>(p.cool), state.radPos);
-  }, [state.fans, p.fan, fanCat, p.cool, state.radPos]);
-  // Frame thickness of each position's fan model when it isn't 25 mm (TL and Air Fusion 28, Phanteks T30 and D30 30),
-  // so the 3D view draws them at their real size.
-  const thick = useMemo(() => {
-    const out: Record<string, number> = {};
-    for (const [id, zs] of Object.entries(state.fans)) {
-      const slug = zoneFanSlug(zs, asFan(p.fan));
-      const part = slug ? (slug === p.fan?.slug ? p.fan : fanCat.get(slug)) : null;
-      const sp = part ? (part.specs as unknown as FanSpecs) : null;
-      if (sp?.t && sp.size === zs.size) out[id] = sp.t;
-    }
-    return out;
-  }, [state.fans, p.fan, fanCat]);
-  const scene = useMemo<SceneInput>(
-    () => ({
-        case: c,
-        mobo: typed<MoboSpecs>(p.mobo),
-        cpu: p.cpu ?? null,
-        cool: typed<CoolSpecs>(p.cool),
-        ram: typed<RamSpecs>(p.ram),
-        gpu: typed<GpuSpecs>(p.gpu),
-        stor: typed<StorSpecs>(p.stor),
-        psu: typed<PsuSpecs>(p.psu),
-        fan: p.fan ?? null,
-        radPos: state.radPos,
-        radTubes: state.radTubes,
-        gpuMount: state.gpuMount,
-        gpuKit: state.gpuKit,
-        fans,
-        reverse,
-        thick,
-        lcd: state.lcd,
-        strimers: state.strimers,
-        selected: state.sel,
-        spin: state.spin,
-      }),
-    [c, p, state.radPos, state.radTubes, state.gpuMount, state.gpuKit, fans, reverse, thick, state.lcd, state.strimers, state.sel, state.spin],
-  );
+  // Only what the fans depend on, so picking another part (a monitor, say) doesn't draw the 3D view again.
+  const fanInput = useMemo(() => ({ parts: { case: p.case, fan: p.fan, cool: p.cool }, fans: state.fans, radPos: state.radPos }), [p.case, p.fan, p.cool, state.fans, state.radPos]);
+  const fans = useMemo(() => ({ fans: colouredFans(fanInput, fanCat), reverse: reverseZones(fanInput, fanCat), thick: fanThickness(fanInput, fanCat) }), [fanInput, fanCat]);
+  const scene = useMemo(() => sceneFrom(state, fans), [state, fans]);
   const svg = useMemo(() => renderScene(scene), [scene]);
   const [mode, setModeState] = useState<Mode>(readMode);
   const setMode = (m: Mode) => {

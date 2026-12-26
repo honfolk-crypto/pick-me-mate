@@ -33,6 +33,7 @@ export function SiteHeader({ children, hideLogin = false }: { children?: ReactNo
       <div className="actions">
         {children}
         {loggedIn === false && <Link className="btn" to={`/login?next=${next}`}>Log in</Link>}
+        {loggedIn && pathname !== '/my-builds' && <Link className="btn hide-sm" to="/my-builds">My builds</Link>}
         {loggedIn && pathname !== '/account' && <Link className="btn" to="/account">Account</Link>}
         <ThemeToggle />
       </div>

@@ -4947,8 +4947,8 @@
      "rgb"
     ]
    ],
-   "sv": 0,
-   "inc": "4 × M25-140 D-RGB fans (positions not stated on the spec page)",
+   "sv": 1,
+   "inc": "4 × M25-140 D-RGB, 140 mm (3 front, 1 rear)",
    "notes": [
     "E-ATX boards up to 280 mm wide; supports rear-connector boards.",
     "The bottom position is the midplate above the PSU."
@@ -5128,8 +5128,8 @@
      "rgb"
     ]
    ],
-   "sv": 0,
-   "inc": "4 × M25-140 D-RGB fans (positions not stated on the spec page)",
+   "sv": 1,
+   "inc": "4 × M25-140 D-RGB, 140 mm (3 front, 1 rear)",
    "notes": [
     "E-ATX boards up to 280 mm wide; supports rear-connector boards.",
     "The bottom position is the midplate above the PSU."
@@ -11645,16 +11645,18 @@
     [
      "front",
      2,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "2 × Aspect 12 (front) and 1 × Aspect 12 (rear)",
+   "inc": "2 × Aspect 12 RGB (front) and 1 × Aspect 12 RGB (rear)",
    "notes": [],
    "src": [
     "Fractal Design product page",
@@ -11796,16 +11798,18 @@
     [
      "front",
      2,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "2 × Aspect 12 (front) and 1 × Aspect 12 (rear)",
+   "inc": "2 × Aspect 12 RGB (front) and 1 × Aspect 12 RGB (rear)",
    "notes": [],
    "src": [
     "Fractal Design product page",
@@ -12925,11 +12929,12 @@
     [
      "front",
      3,
-     140
+     140,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "3 × Momentum 14 (front)",
+   "inc": "3 × Momentum 14 RGB (front)",
    "notes": [],
    "src": [
     "Fractal Design product page",
@@ -13080,11 +13085,12 @@
     [
      "front",
      3,
-     140
+     140,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "3 × Momentum 14 (front)",
+   "inc": "3 × Momentum 14 RGB (front)",
    "notes": [],
    "src": [
     "Fractal Design product page",
@@ -14834,16 +14840,18 @@
     [
      "front",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "3 × Aspect 12 (front) and 1 × Aspect 12 (rear)",
+   "inc": "3 × Aspect 12 RGB (front) and 1 × Aspect 12 RGB (rear)",
    "notes": [
     "Fractal lists the size as 522 × 230 × 520 mm without saying whether the feet are included."
    ],
@@ -14996,16 +15004,18 @@
     [
      "front",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "3 × Aspect 12 (front) and 1 × Aspect 12 (rear)",
+   "inc": "3 × Aspect 12 RGB (front) and 1 × Aspect 12 RGB (rear)",
    "notes": [
     "Fractal lists the size as 522 × 230 × 520 mm without saying whether the feet are included."
    ],
@@ -20074,16 +20084,18 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "3 × 120 mm (side) and 1 × 120 mm (rear)",
+   "inc": "3 × 120 mm ARGB (side) and 1 × 120 mm ARGB (rear)",
    "notes": [
     "Top radiators up to 360 mm and under 60 mm thick.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
@@ -20249,16 +20261,18 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "3 × 120 mm (side) and 1 × 120 mm (rear)",
+   "inc": "3 × 120 mm ARGB (side) and 1 × 120 mm ARGB (rear)",
    "notes": [
     "Top radiators up to 360 mm and under 60 mm thick.",
     "Lian Li lists no radiator support for the side, bottom or rear.",
@@ -28382,7 +28396,7 @@
   "samplePriceCents": null,
   "makerUrl": "https://www.idcooling.com/product/detail?id=271&name=SE-214-XT",
   "specs": {
-   "h": 154,
+   "h": 150,
    "tdp": 180,
    "sk": [
     "AM4",
@@ -28396,7 +28410,7 @@
      120
     ],
     "col": "alu-black",
-    "fc": "grey"
+    "fc": "black"
    }
   },
   "image": "/parts/maker/cool-id-cooling-se-214-xt.webp"
@@ -59515,11 +59529,12 @@
     [
      "rear",
      1,
-     140
+     140,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "1×140 mm rear",
+   "inc": "1 × CT140 ARGB, 140 mm (rear)",
    "notes": [
     "Glass front and left side. The front fan mount is a 2 × 120 mm intake on the right side panel, next to the motherboard; Thermaltake lists no radiator there.",
     "The bottom mount is the PSU cover (3 × 120 mm fans, no radiator listed).",
@@ -59685,11 +59700,12 @@
     [
      "rear",
      1,
-     140
+     140,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "1×140 mm rear",
+   "inc": "1 × CT140 ARGB, 140 mm (rear)",
    "notes": [
     "Glass front and left side. The front fan mount is a 2 × 120 mm intake on the right side panel, next to the motherboard; Thermaltake lists no radiator there.",
     "The bottom mount is the PSU cover (3 × 120 mm fans, no radiator listed).",
@@ -60497,19 +60513,21 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "rs": [
     "side"
    ],
    "sv": 1,
-   "inc": "3×120 mm side + 1×120 mm rear",
+   "inc": "4 × 120 mm Light Wings LX ARGB: three at the side, with reversed blades, and one at the rear",
    "notes": [
     "The side intake (3 × 120 mm) sits beside the motherboard; the three included Light Wings LX fans are reversed-blade.",
     "The case can be built in the normal or the inverted (mirrored) layout.",
@@ -60678,19 +60696,21 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "rs": [
     "side"
    ],
    "sv": 1,
-   "inc": "3×120 mm side + 1×120 mm rear",
+   "inc": "4 × 120 mm Light Wings LX ARGB: three at the side, with reversed blades, and one at the rear",
    "notes": [
     "The side intake (3 × 120 mm) sits beside the motherboard; the three included Light Wings LX fans are reversed-blade.",
     "The case can be built in the normal or the inverted (mirrored) layout.",
@@ -61150,11 +61170,12 @@
     [
      "side",
      3,
-     140
+     140,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "3×140 mm side",
+   "inc": "3×140 mm ARGB side",
    "notes": [
     "The graphics card can only be mounted vertically; the mount and a PCIe 4.0 riser cable come in the box.",
     "The side intake (3 × 140 mm included, as one 420 mm unit) sits beside the motherboard.",
@@ -61335,11 +61356,12 @@
     [
      "side",
      3,
-     140
+     140,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "3×140 mm side",
+   "inc": "3×140 mm ARGB side",
    "notes": [
     "The graphics card can only be mounted vertically; the mount and a PCIe 4.0 riser cable come in the box.",
     "The side intake (3 × 140 mm included, as one 420 mm unit) sits beside the motherboard.",
@@ -61514,19 +61536,21 @@
     [
      "side",
      2,
-     140
+     140,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "rs": [
     "side"
    ],
    "sv": 1,
-   "inc": "2×140 mm side + 1×120 mm rear",
+   "inc": "2×140 mm ARGB side + 1×120 mm ARGB rear",
    "notes": [
     "The side intake (2 × 140 mm reverse-blade fans included) sits beside the motherboard.",
     "No radiator mount on the bottom.",
@@ -61691,19 +61715,21 @@
     [
      "side",
      2,
-     140
+     140,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "rs": [
     "side"
    ],
    "sv": 1,
-   "inc": "2×140 mm side + 1×120 mm rear",
+   "inc": "2×140 mm ARGB side + 1×120 mm ARGB rear",
    "notes": [
     "The side intake (2 × 140 mm reverse-blade fans included) sits beside the motherboard.",
     "No radiator mount on the bottom.",
@@ -62185,16 +62211,18 @@
     [
      "front",
      2,
-     140
+     140,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
-   "sv": 0,
-   "inc": "2×140 mm front + 1×120 mm rear",
+   "sv": 1,
+   "inc": "2×140 mm ARGB front + 1×120 mm ARGB rear",
    "notes": [
     "Radiators up to 280 mm, front or top. No 360 mm support.",
     "Vertical graphics card mounting isn't listed."
@@ -62333,16 +62361,18 @@
     [
      "front",
      2,
-     140
+     140,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
-   "sv": 0,
-   "inc": "2×140 mm front + 1×120 mm rear",
+   "sv": 1,
+   "inc": "2×140 mm ARGB front + 1×120 mm ARGB rear",
    "notes": [
     "Radiators up to 280 mm, front or top. No 360 mm support.",
     "Vertical graphics card mounting isn't listed."
@@ -62491,16 +62521,18 @@
     [
      "front",
      2,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "2×120 mm front + 1×120 mm rear",
+   "inc": "2×120 mm ARGB front + 1×120 mm ARGB rear",
    "notes": [
     "Top takes a 240 mm radiator at most.",
     "Vertical graphics card mounting isn't listed."
@@ -62648,16 +62680,18 @@
     [
      "front",
      2,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "2×120 mm front + 1×120 mm rear",
+   "inc": "2×120 mm ARGB front + 1×120 mm ARGB rear",
    "notes": [
     "Top takes a 240 mm radiator at most.",
     "Vertical graphics card mounting isn't listed."
@@ -62807,11 +62841,12 @@
     [
      "front",
      3,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "3×120 mm front",
+   "inc": "3×120 mm ARGB front",
    "notes": [
     "3 × 120 mm ARGB fans come in the front.",
     "PSU bay fits 200 mm, but KitGuru suggests 170 mm or shorter for easier cabling.",
@@ -62962,11 +62997,12 @@
     [
      "front",
      3,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
-   "inc": "3×120 mm front",
+   "inc": "3×120 mm ARGB front",
    "notes": [
     "3 × 120 mm ARGB fans come in the front.",
     "PSU bay fits 200 mm, but KitGuru suggests 170 mm or shorter for easier cabling.",
@@ -96197,12 +96233,14 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -96391,12 +96429,14 @@
     [
      "side",
      3,
-     120
+     120,
+     "rgb"
     ],
     [
      "rear",
      1,
-     120
+     120,
+     "rgb"
     ]
    ],
    "sv": 1,
@@ -99129,7 +99169,7 @@
    "rs": [
     "side"
    ],
-   "inc": "4 × 120 mm: three at the side, with reversed blades, and one at the rear",
+   "inc": "4 × Pure Wings 3 120 mm PWM: three at the side, with reversed blades, and one at the rear",
    "notes": [
     "Takes boards with their connectors on the back or the front.",
     "The power supply can also go at the top of the rear chamber."

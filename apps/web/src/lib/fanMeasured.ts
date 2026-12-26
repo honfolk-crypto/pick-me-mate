@@ -405,7 +405,7 @@ const A720: Blades = { n: 9, r: [19.5, 35, 46.7, 58.3, 65.8], sweep: [0, 13, 20.
 const M12Q: Blades = { n: 7, r: [20.5, 30, 40, 50, 53.2], sweep: [0, 9, 20, 32, 39], gap: [13, 15, 18, 22, 26] };
 const E12: Blades = { n: 7, r: [21, 28, 36, 45, 55], sweep: [0, 4, 9, 15, 21], gap: [22, 20, 18, 18, 24], point: 0.3 };
 const HYPER: Blades = { n: 7, r: [21, 30, 38, 46, 55], sweep: [0, 12, 23, 32, 40], gap: [14, 13, 13, 14, 16], point: 0.3 };
-const A620: Blades = { n: 5, r: [21, 30, 38, 46, 55], sweep: [0, 14, 27, 38, 48], gap: [16, 16, 17, 18, 20], point: 0.3 };
+const A620: Blades = { n: 5, r: [21, 28, 35, 42, 49, 55], sweep: [0, 18, 34, 48, 62, 74], gap: [10, 13, 16, 19, 22, 25], point: 0.55 };
 const PW2: Blades = { n: 9, r: [22, 30, 38, 46, 55], sweep: [0, 5, 10, 14, 18], gap: [12, 13, 14, 15, 16], ridges: 9 };
 /** Fractal's Momentum, 7 blades (straight-on picture), and ARCTIC's BioniX P (its scale drawing). */
 const MOMENTUM: Blades = { n: 7, r: [21, 25, 30, 35, 40, 45, 50, 53.4], sweep: [0, 7.8, 17, 25.8, 35.4, 44.6, 53.4, 57.7], gap: [7.5, 11, 13, 16, 17.3, 18.4, 18.9, 23], point: 0.2 };
@@ -3069,22 +3069,36 @@ const LOOKS: Record<MeasuredLookId, Look> = {
       k.screws(17.5, 2.6, 4, 'pad', 0.3);
     },
   },
+  // The AS-120-K: a boxy frame with two lines run round its sides and arcs raised in the corners.
   'id-a620': {
-    blades: A620, hub: 21, cap: 19, open: 56.5, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
-    frame: ['#26272a', '#26272a'], blade: ['#2d2e32', '#2d2e32'], capCol: ['#1e1f22', '#1e1f22'],
-    print: () => idCooling(13, '#9a9da4'),
+    blades: A620, hub: 20.4, cap: 18.4, open: 56.5, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#26272a', '#26272a'], blade: ['#36373b', '#36373b'], capCol: ['#2b2c2f', '#2b2c2f'],
+    print: () => both(thinRing(17.4, 1.2, '#6b6e74'), idCooling(17, '#a4a7ae')),
+    body: (k) => {
+      const { h, f, b } = k;
+      k.duct(1.6, 2);
+      for (const [z0, z1, inset] of [[b, b + 5, 0.3], [b + 5, b + 5.8, 1.1], [b + 5.8, f - 5.8, 0.3], [f - 5.8, f - 5, 1.1], [f - 5, f, 0.3]] as const)
+        k.put('frame', block(withHole(roundedSquare(h - inset, 2.4), k.open + 0.8), z0, z1, 32, 0));
+      for (const r of [59.6, 61.9, 64.2]) {
+        const a = Math.acos((h - 1.4) / (r + 1.2)) / RAD;
+        k.piece('pad', [...arcPts(r + 1.2, a, 90 - a, 18), ...arcPts(r, a, 90 - a, 18).reverse()], f - 0.1, f + 0.4, 0.1);
+      }
+      k.blind(7.5, 2.4, 0.46);
+      k.screws(7.5, 2.4, 4.4, 'frame', 0.45);
+    },
+  },
+  // The usual lit case fan, with no maker's marks.
+  'case-argb': {
+    blades: { ...FK120, point: 0.2 }, hub: 20.5, cap: 18.4, open: 56.5, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#232427', '#e4e6e9'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#1a1b1e', '#e9ebee'],
     body: (k) => plainBody(k, 4),
   },
+  // Frosted blades lit from the hub, with a black disc and the badge on it.
   'id-214': {
-    blades: { ...FK120, point: 0.2 }, hub: 21, cap: 19, open: 56.5, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
-    frame: ['#232427', '#232427'], blade: ['#85888e', '#85888e'], capCol: ['#17181a', '#17181a'], hubCol: ['#17181a', '#17181a'],
-    print: () => both(thinRing(15, 0.8, '#f2f3f5'), idCooling(11, '#f2f3f5')),
-    body: (k) => {
-      plainBody(k, 4);
-      k.piece('pad', k.corner([[4, 0.4], [16, 0.4], [16, 8], [8, 16], [0.4, 16], [0.4, 4], [1.6, 1.6]]), k.f - 0.1, k.f + 0.4);
-      k.piece('pad', k.corner([[4, 0.4], [16, 0.4], [16, 8], [8, 16], [0.4, 16], [0.4, 4], [1.6, 1.6]]), k.b - 0.4, k.b + 0.1);
-      k.blind(7.5, 2.4, 0.46);
-    },
+    blades: { ...FK120, point: 0.2 }, hub: 21, cap: 16, open: 56.5, back: 20, struts: { n: 4, w: 4.5, a: 60, bend: 40 },
+    frame: ['#232427', '#232427'], blade: ['#e9ebee', '#e9ebee'], milky: 1, capCol: ['#0c0d0e', '#0c0d0e'],
+    print: () => idCooling(13, '#f2f3f5'),
+    body: (k) => plainBody(k, 4),
   },
   'cg-t12': {
     blades: C12C, hub: 21, cap: 20, open: 56.5, back: 20, struts: { n: 4, w: 5, a: 60, bend: 55 },
@@ -3364,7 +3378,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     'toughfan-ex-pro': ['#1f2022', '#e3e5e8'],
     pf120: ['#1f2022', '#f3f4f6'],
     'mobius-navy': ['#24334a', '#24334a'],
-    'id-214': ['#85888e', '#85888e'],
+    'id-a620': ['#3a3b3f', '#3a3b3f'],
     'tl-c12c-v1': ['#565c66', '#565c66'],
     'tl-9015-grey': ['#5d646c', '#5d646c'],
     'tl-9015-red': ['#7c1f2d', '#7c1f2d'],
@@ -3429,7 +3443,13 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
   };
   for (const [dim, geos] of k.lights) mesh(mergeGeometries(geos.map((g) => (g.index ? g.toNonIndexed() : g)))!, strip(dim));
   for (const [m, geos] of k.still) mesh(merge(geos), matOf(m));
-  for (const [m, geos] of k.turning) mesh(merge(geos), matOf(m), rotor);
+  // Frosted blades and their glow are see-through, and so is a case's perforated front, which hides what is drawn after
+  // it: draw the fan first, so its light shows through the holes.
+  const BEHIND = -0.5;
+  for (const [m, geos] of k.turning) {
+    const o = mesh(merge(geos), matOf(m), rotor);
+    if (o.material === bladeM && milky) o.renderOrder = BEHIND;
+  }
 
   // Frosted blades glow as one still disc, brightest at the hub.
   if (milky && lit) {
@@ -3437,7 +3457,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     if (rainbow) hueMaps.push(tex);
     for (const [z, opacity] of [[zf + 0.4, 0.62], [zr - 0.6, 0.35]] as const) {
       const m = reg.mat(new THREE.MeshBasicMaterial({ map: tex, color: rainbow ? '#ffffff' : glow, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
-      mesh(new THREE.RingGeometry(look === 'tl-c12c-s' || look === 'tl-c12c-x28-s' || look === 'tl-c12b-s' || look === 'tl-e12b-s' ? 15.5 : look === 'tl-c12015-s' ? 17 : l.cap, tip, 64).translate(0, 0, z), m).renderOrder = 2;
+      mesh(new THREE.RingGeometry(look === 'tl-c12c-s' || look === 'tl-c12c-x28-s' || look === 'tl-c12b-s' || look === 'tl-e12b-s' ? 15.5 : look === 'tl-c12015-s' ? 17 : l.cap, tip, 64).translate(0, 0, z), m).renderOrder = BEHIND + 0.1;
     }
     if (l.glowCap && rainbow) {
       // The colours round the hub carry on across its front (the wheel's own middle is blank, so take them further out).
@@ -3447,7 +3467,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
         const q = 0.3 / Math.hypot(pos.getX(i), pos.getY(i));
         uv.setXY(i, 0.5 + pos.getX(i) * q, 0.5 + pos.getY(i) * q);
       }
-      mesh(g.translate(0, 0, zf + 0.4), reg.mat(new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.75, depthWrite: false, toneMapped: false }))).renderOrder = 2;
+      mesh(g.translate(0, 0, zf + 0.4), reg.mat(new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.75, depthWrite: false, toneMapped: false }))).renderOrder = BEHIND + 0.1;
     }
   }
   return { group, rotor, hueMaps, ownReverse: true };

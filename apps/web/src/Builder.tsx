@@ -6,7 +6,6 @@ import { buildMarkdown } from './format';
 import { AddCaseDialog } from './components/AddCaseDialog';
 import { AuthDialog } from './components/AuthDialog';
 import { VerifyEmailNotice } from './components/AuthForms';
-import { BuildsDialog } from './components/BuildsDialog';
 import { ShareDialog } from './components/ShareDialog';
 import { Compat } from './components/Compat';
 import { CableEditor } from './components/CableEditor';
@@ -25,6 +24,7 @@ import { Picker } from './components/Picker';
 import { PriceKey } from './components/PriceCompare';
 import { PowerUse } from './components/PowerUse';
 import { CoolingNotes, Preview } from './components/Preview';
+import { forgetPictures } from './lib/buildPictures';
 import { getCategory, refreshCatalog } from './lib/catalog';
 import { loadBuildParts } from './lib/loadBuild';
 import { draftFor, keepDraft, readStored } from './lib/draft';
@@ -37,7 +37,7 @@ const GEAR_ICON = 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 
 /** The build behind "Try a sample build" on the welcome card. */
 const SAMPLE_BUILD = PRESET_BUILDS.find((b) => /1440p/.test(b.name)) ?? PRESET_BUILDS[0]!;
 
-type Dialog = null | { kind: 'pick'; cat: Category; extraDrive?: boolean } | { kind: 'auth'; then?: 'addCase' | 'share' } | { kind: 'builds' } | { kind: 'addCase' } | { kind: 'share'; build: SavedBuild };
+type Dialog = null | { kind: 'pick'; cat: Category; extraDrive?: boolean } | { kind: 'auth'; then?: 'addCase' | 'share' } | { kind: 'addCase' } | { kind: 'share'; build: SavedBuild };
 
 export function Builder() {
   const { slug } = useParams();
@@ -245,6 +245,7 @@ export function Builder() {
 
   const logout = async () => {
     await api.logout().catch(() => {});
+    void forgetPictures();
     refreshCatalog();
     setUser(null);
     setSaved((s) => (s ? { ...s, owned: false } : s));
@@ -353,7 +354,7 @@ export function Builder() {
           {user ? (
             <Menu label="Account" className="hide-sm" icon={<Icon d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />}>
               <div className="menu-note">Signed in as<br /><b>{user.username ?? user.email}</b></div>
-              <button onClick={() => setDialog({ kind: 'builds' })}><Icon d="M4 4h16v16H4zM4 9h16M9 4v16" />My builds</button>
+              <Link className="btn menu-link" to="/my-builds"><Icon d="M4 4h16v16H4zM4 9h16M9 4v16" />My builds</Link>
               <Link className="btn menu-link" to="/account"><Icon d={GEAR_ICON} />Account settings</Link>
               <button onClick={logout}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log out</button>
             </Menu>
@@ -378,7 +379,7 @@ export function Builder() {
             {user ? (
               <>
                 <div className="menu-note">Signed in as <b>{user.username ?? user.email}</b></div>
-                <button onClick={() => setDialog({ kind: 'builds' })}><Icon d="M4 4h16v16H4zM4 9h16M9 4v16" />My builds</button>
+                <Link className="btn menu-link" to="/my-builds"><Icon d="M4 4h16v16H4zM4 9h16M9 4v16" />My builds</Link>
                 <Link className="btn menu-link" to="/account"><Icon d={GEAR_ICON} />Account settings</Link>
                 <button onClick={logout}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log out</button>
               </>
@@ -538,7 +539,6 @@ export function Builder() {
           }}
         />
       )}
-      {dialog?.kind === 'builds' && <BuildsDialog onClose={() => setDialog(null)} />}
       {dialog?.kind === 'share' && <ShareDialog build={dialog.build} onClose={() => setDialog(null)} onShared={(b) => setSavedBuild(b)} />}
     </>
   );

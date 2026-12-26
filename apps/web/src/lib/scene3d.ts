@@ -72,7 +72,7 @@ import { cadFanForSize } from './cadList';
 import { cadModel, cadSize, noctuaFan } from './cadModels';
 import { COOLER_LOOKS, coolerCadFan } from './coolerLookList';
 import { measuredCooler } from './coolerMeasured';
-import { LOOK_INFO, aioFanLookFor, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
+import { LOOK_INFO, aioFanLookFor, caseFanLookFor, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
 import { hueStrip } from './fanKit';
 import { styledFan } from './fanStyles';
 import { PUMP_LOOK_INFO, measuredPumpFor, pumpColour, pumpFinish, pumpLookFor, aioWhite } from './pumpLookList';
@@ -1193,7 +1193,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * What fan slot i of a position draws: the maker's model, a look of its own (and its share of a one-piece frame), and
    * its frame thickness (mm). The radiator's fans are the ones the AIO comes with, in their own look where we have it,
    * unless a fan model is picked for that position; otherwise the position's fan model, or the fans picked under Case
-   * Fans. Thickness comes from the catalogue (the AIO's `ft`, the fan's `t`), else the look, else 25 mm.
+   * Fans, or the ones that came with the case. Thickness comes from the catalogue (the AIO's `ft`, the fan's `t`), else the look, else 25 mm.
    */
   const slotFan = (z: Zone, i: number): { cad: THREE.Group | null; look: FanLookId | null; seg?: { i: number; n: number }; d: number } => {
     const zs = s.fans[z.id]!;
@@ -1201,7 +1201,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const aio = withRad && !zs.model ? aioFanLookFor(L?.slug, zs.size) : null;
     const own = withRad && !zs.model ? coolerCadFan(L?.slug) : null;
     const cad = aio ? null : own ? cadModel(own) : cadFor(zs);
-    let look = aio ?? (cad || zs.model === 'none' ? null : fanLookFor(zs.model ?? s.fan?.slug, zs.size));
+    // The case's own fans, until others are picked. Lights turned on for a fan that has none make it another, plain fan.
+    const came = withRad || zs.model || s.fan ? null : caseFanLookFor(cp.slug, C.stock, z.id, zs.size);
+    const stock = came && LOOK_INFO[came].unlit && zs.slots[i]!.rgb !== 'none' ? null : came;
+    let look = aio ?? (cad || zs.model === 'none' ? null : (stock ?? fanLookFor(zs.model ?? s.fan?.slug, zs.size)));
     // A one-piece frame (FOBR 360, Air Fusion 3, Thermaltake and Thermalright unibody AIO fans) only where the position
     // takes exactly its fans, all on and all on the radiator or all off it; elsewhere it can't be fitted, so a plain fan
     // is drawn. An AIO's own unibody covers its radiator's fans, the first ones of the row.
@@ -1220,7 +1223,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         seg = { i: zs.slots.slice(0, n).filter((_, k) => at(k) < at(i)).length, n };
       }
     }
-    const d = aio ? (L?.specs.ft ?? lookDepth(aio, zs.size)) : cad ? 25 : (s.thick?.[z.id] ?? (look ? lookDepth(look, zs.size) : (z.own?.[zs.size]?.t ?? 25)));
+    const d = aio ? (L?.specs.ft ?? lookDepth(aio, zs.size)) : cad ? 25 : (s.thick?.[z.id] ?? (look && look !== 'case-argb' ? lookDepth(look, zs.size) : (z.own?.[zs.size]?.t ?? 25)));
     return { cad, look, seg, d };
   };
   /**
