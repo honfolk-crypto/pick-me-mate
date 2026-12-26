@@ -30,6 +30,7 @@ export function coolerFlow(c: Part<CaseSpecs> | null, L: Part<CoolSpecs> | null,
       ? { text: `Liquid cooler: the ${short(z.label).toLowerCase()} radiator is an intake, pulling outside air in through it. The CPU runs coolest this way, but the air it lets in is a little warmer.`, clash: false }
       : { text: `Liquid cooler: the ${short(z.label).toLowerCase()} radiator is an exhaust, pushing the CPU's heat straight out of the case.`, clash: false };
   }
+  if (L.specs.air && !L.specs.air.fans.length) return { text: 'CPU cooler: it has no fan of its own, so the case fans have to move air past it.', clash: false };
   if (L.specs.air?.tw === 'down' || (L.specs.h ?? 150) <= LOW_PROFILE_MM) return { text: 'CPU cooler: the fan blows down onto the CPU and the board around it.', clash: false };
   const rear = c?.specs.zones.find(isRear);
   const rz = rear ? fans[rear.id] : undefined;

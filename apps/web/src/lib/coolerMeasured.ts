@@ -18,7 +18,7 @@ import { merge } from './fanModel';
 import type { Registry } from './fanStyles';
 
 type V3 = [x: number, y: number, z: number];
-type Mat = 'fin' | 'core' | 'fold' | 'pipe' | 'base' | 'cover' | 'cover2' | 'rim' | 'screw' | 'spring' | 'clip' | 'glass' | 'slate';
+type Mat = 'fin' | 'core' | 'fold' | 'plate' | 'pipe' | 'base' | 'cover' | 'cover2' | 'rim' | 'screw' | 'spring' | 'clip' | 'glass' | 'slate';
 
 /** How the front and back edges of the fins are cut. */
 type Edge = 'zig' | 'saw' | 'wave' | 'check' | 'flat' | 'flare';
@@ -127,7 +127,41 @@ interface LowSpec {
     pipes: [x: number, down: number, low: 0 | 1][];
   };
 }
-type Spec = TowerSpec | FlatSpec | LowSpec;
+/** be quiet!'s top-down coolers: a wide block of upright fins on pipes that rise in one bend behind the base. */
+interface TopSpec {
+  kind: 'top';
+  h: number;
+  /** The block: size across, back and front, height range and how many fins. */
+  w: number;
+  z: [number, number];
+  y: [number, number];
+  n: number;
+  /** A smaller block over the base: half its width at the bottom and top. */
+  low?: { half: [bottom: number, top: number]; z: [number, number]; y: [number, number]; n: number };
+  base: TowerSpec['base'];
+  /** Where each pipe enters the block, [across, height], and how far behind the socket the bends reach. */
+  pipes: P[];
+  bend: number;
+  /** The other end of each pipe turns back into the lower block at this height, this far in front of the socket. */
+  loop?: [height: number, z: number];
+  /** The plate on the front end: its thickness, and the pipe caps on it. */
+  end: { t: number; caps?: number; painted?: 1 };
+  fans: { size: number; d: number; top: number; z: number; look: FanLookId; screwed?: 1 }[];
+}
+/** Noctua's fanless NH-P1: thick plates standing far apart, with windows cut in them. */
+interface PlatesSpec {
+  kind: 'plates';
+  h: number;
+  w: number;
+  z: [number, number];
+  /** Bottom of the plates. */
+  bot: number;
+  n: number;
+  base: TowerSpec['base'];
+  /** Where the pipes run through the plates, seen from the back of the case: [across, height]. */
+  pipes: P[];
+}
+type Spec = TowerSpec | FlatSpec | LowSpec | TopSpec | PlatesSpec;
 
 /** A fan for the scene to add: its middle in this frame and which way it blows. */
 export interface CoolerFan {
@@ -1563,6 +1597,28 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
   'nh-l9x65': F({ h: 65, w: 95, z: [-46, 46], y: [16, 50.5], n: 50, pipes: 4, stack: 'side', fan: { size: 92, d: 14 } }),
   'nh-l12s': F({ h: 86, w: 128, z: [-34, 94], y: [44.5, 70], n: 58, pipes: 4, stack: 'deep', fan: { size: 120, d: 15, under: 1 } }),
   'nh-l12sx77': F({ h: 93, w: 128, z: [-28, 88], y: [51.5, 77], n: 55, pipes: 6, stack: 'deep', fan: { size: 120, d: 15, under: 1 } }),
+  'dark-rock-tf-2': {
+    kind: 'top', h: 134, w: 136, z: [-53, 81], y: [72, 107], n: 52, low: { half: [40, 48], z: [-42, 29], y: [21, 46], n: 30 }, base: { w: 44, d: 40, h: 16 },
+    pipes: [[-49, 89], [-30, 89], [-12, 89], [12, 89], [30, 89], [49, 89]], bend: -72, loop: [32, 46], end: { t: 6.5, painted: 1 },
+    fans: [{ size: 135, d: 25, top: 134, z: 20, look: 'bq-tf' }, { size: 135, d: 22, top: 71, z: 17, look: 'bq-tf' }],
+  },
+  'shadow-rock-tf-2': {
+    kind: 'top', h: 112, w: 137, z: [-25, 104], y: [42, 87], n: 54, low: { half: [22, 40], z: [-20, 22], y: [15, 42], n: 17 }, base: { w: 46, d: 44, h: 14 },
+    pipes: [[-51, 62], [-28, 70], [0, 46], [28, 70], [51, 62]], bend: -46, end: { t: 1, caps: 7 },
+    fans: [{ size: 135, d: 22, top: 112, z: 40, look: 'bq-tf' }],
+  },
+  'shadow-rock-lp': {
+    kind: 'top', h: 75, w: 121, z: [-19, 86], y: [30.6, 49], n: 50, low: { half: [36, 36], z: [-35, 28], y: [19, 27.5], n: 32 }, base: { w: 42, d: 40, h: 13.5 },
+    pipes: [[-50, 38], [-22, 38], [22, 38], [50, 38]], bend: -41, loop: [24, 43], end: { t: 1, caps: 4.5 },
+    fans: [{ size: 120, d: 25, top: 75, z: 26, look: 'pure-wings-2' }],
+  },
+  // Its pipes are flattened into the plate under the fins.
+  'pure-rock-lp': {
+    kind: 'top', h: 45, w: 92, z: [-45, 44.6], y: [11, 29.8], n: 48, base: { w: 38, d: 38, h: 11 },
+    pipes: [], bend: 0, end: { t: 1, painted: 1 },
+    fans: [{ size: 92, d: 15, top: 45, z: 0, look: 'bq-lp', screwed: 1 }],
+  },
+  'nh-p1': { kind: 'plates', h: 158, w: 154, z: [-98, 38], bot: 38, n: 13, base: { w: 44, d: 40, h: 14 }, pipes: [[71, 91], [49, 99], [21, 107], [-6, 111], [-34, 111], [-66, 106]] },
   'nh-c14s': F({ h: 142, w: 140, z: [-42, 103], y: [70, 115], n: 66, pipes: 6, stack: 'deep', fan: { size: 140, d: 25 } }),
 };
 
@@ -1866,6 +1922,139 @@ function low(k: Kit, s: LowSpec, finish: CoolerFinish, room: CoolerRoom): Cooler
   return [{ size, d: 15, at: [0, yf, A.fan], down: true, look: s.fan.look[finish]! }];
 }
 
+function topFlow(k: Kit, s: TopSpec, finish: CoolerFinish, room: CoolerRoom): CoolerFan[] {
+  const x = s.w / 2;
+  const [z0, z1] = s.z;
+  const [y0, y1] = s.y;
+  const { ram } = room;
+  // The block is drawn in nine parts, so that tall things on the board only shorten the fins right above them.
+  const over = (a: number, b: number, c: number, d: number) => Math.min(y1 - 3, Math.max(y0, room.floor(a, b, c, d) + 1.5, ram && d > ram.z ? ram.top + 1.5 : 0));
+  const across = [-x, -Math.min(34, x - 10), Math.min(34, x - 10), x];
+  const deepAt = [z0, -28, (ram?.z ?? 53) - 1.5, z1].filter((v, i, a) => i === 0 || i === a.length - 1 || (v > z0 + 4 && v < z1 - 4));
+  const step = (z1 - z0) / (s.n - 1);
+  for (let q = 0; q < deepAt.length - 1; q++) {
+    const [a, b] = [deepAt[q]!, deepAt[q + 1]!];
+    const part = `tower0-${q}`;
+    for (let c = 0; c < 3; c++) {
+      const [l, r] = [across[c]!, across[c + 1]!];
+      const y = over(l, r, a, b);
+      for (let i = 0; i < s.n; i++) {
+        const at = z0 + step * i;
+        if (at >= a && (at < b || (q === deepAt.length - 2 && at <= b + 0.01))) k.put(part, 'fin', bar(l, r, y, y1, at - 0.22, at + 0.22));
+      }
+      k.put(part, 'core', bar(c === 0 ? l + 2.5 : l, c === 2 ? r - 2.5 : r, y + 1.5, y1 - 2.5, a + 0.3, b - 0.3));
+      // The folded seam half way up each side.
+      const m = (y0 + y1) / 2;
+      if (c !== 1 && y < m - 3) k.put(part, 'fold', bar(c ? x - 1.2 : -x + 0.1, c ? x - 0.1 : -x + 1.2, m - 2.4, m + 2.4, a, b));
+    }
+  }
+  if (s.low) {
+    const { half: [hb, ht], z: [a, b], y: [bot, up], n } = s.low;
+    const p: P[] = [[-hb, bot], [hb, bot], [ht, up], [-ht, up]];
+    for (let i = 0; i < n; i++) {
+      const at = a + ((b - a) * i) / (n - 1);
+      k.put('low', 'fin', plate(p, at - 0.22, at + 0.22, 0));
+    }
+    k.put('low', 'core', plate([[-hb + 2, bot + 1.5], [hb - 2, bot + 1.5], [ht - 2, up - 1.5], [-ht + 2, up - 1.5]], a + 0.5, b - 0.5, 0));
+  }
+
+  // ----- base and pipes -----
+  base(k, s.base, 'x', finish === 'black');
+  const yb = SEAT + 4.5;
+  s.pipes.forEach(([px, py], i) => {
+    const xb = (i - (s.pipes.length - 1) / 2) * Math.min(6.8, (s.base.w - 5) / s.pipes.length);
+    const front = s.base.d / 2;
+    const back: V3[] = [[xb, yb, -front], [xb + (px - xb) * 0.45, yb + 1, s.bend], [px, (yb + py) / 2 + 4, s.bend], [px, py, s.bend], [px, py, z0 + 2]];
+    if (s.loop) {
+      const [yl, zl] = s.loop;
+      const z = Math.min(zl, ram ? ram.z - PIPE_R - 0.8 : zl);
+      const xl = xb * 1.9;
+      k.put('pipes', 'pipe', tube([[xl, yl, s.low!.z[1] - 2], [xl, yl, z], [xb * 1.4, yb, z], [xb, yb, front], ...back], PIPE_R, 15, 12));
+    } else {
+      k.put('pipes', 'pipe', tube([[xb, yb, front + 3], ...back], PIPE_R, 15, 12));
+      k.put('pipes', 'pipe', new THREE.CylinderGeometry(1.2, 3, 6, 14).rotateX(Math.PI / 2).translate(xb, yb, front + 6));
+    }
+  });
+
+  // ----- the plate on the front end -----
+  const ye = Math.max(over(-x, 0, z1 - 1, z1 + s.end.t), over(0, x, z1 - 1, z1 + s.end.t));
+  const cut = Math.min(3, (y1 - ye) / 3);
+  const whole = ye < y0 + 1;
+  const m: Mat = s.end.painted ? 'plate' : 'fold';
+  const rim: P[] = whole
+    ? [[-x, y0], ...([-0.62, -0.2, 0.2, 0.62] as const).flatMap((q): P[] => [[x * q - 1.2, y0], [x * q - 1.2, y0 + cut], [x * q + 1.2, y0 + cut], [x * q + 1.2, y0]]), [x, y0], [x, y1], [-x, y1]]
+    : [[-x, ye], [x, ye], [x, y1], [-x, y1]];
+  k.put('end', m, plate(rim, z1 + 0.3, z1 + 0.3 + s.end.t, s.end.t > 2 ? 0.6 : 0.2));
+  const face = z1 + s.end.t + (s.end.t > 2 ? 0.95 : 0.55);
+  if (s.end.caps) for (const [px, py] of s.pipes) if (py - 5 > ye) k.put('end', 'screw', new THREE.CylinderGeometry(4.4, 4.4, s.end.caps, 20).rotateX(Math.PI / 2).translate(px, py, face + s.end.caps / 2 - 0.4), new THREE.CylinderGeometry(3.6, 4.4, 0.8, 20).rotateX(Math.PI / 2).translate(px, py, face + s.end.caps));
+  if (s.end.painted && whole && s.end.t > 2) for (const e of [1, -1]) for (const y of [y0 + 7, y1 - 6]) k.put('end', 'spring', new THREE.CylinderGeometry(2.4, 2.4, 0.5, 16).rotateX(Math.PI / 2).translate(e * (x - 5), y, face));
+  if (whole) k.print(`be quiet top ${finish}`, 44, 12, finish === 'black' ? beQuiet(28, '#e9ebee') : beQuiet(28, '#4b4f55'), (g) => g.translate(0, (y0 + y1) / 2, face + 0.06));
+
+  // ----- fans and their clips -----
+  const fans: CoolerFan[] = [];
+  for (const [i, f] of s.fans.entries()) {
+    const lower = f.top < y1;
+    // be quiet! sells the lower fan as one you may leave out for tall memory.
+    if (lower && ram && f.z + f.size / 2 > ram.z && f.top - f.d < ram.top) continue;
+    let y = f.top - f.d / 2;
+    if (!lower && ram && f.z + f.size / 2 > ram.z) y = Math.max(y, ram.top + 1 + f.d / 2);
+    fans.push({ size: f.size, d: f.d, at: [0, y, f.z], down: true, look: f.look });
+    const hole = 52.5;
+    if (f.screwed) continue;
+    const up = lower ? -1 : 1;
+    const edge = lower ? y0 : y1;
+    const far = y + (f.size > 120 ? 2.5 : f.d / 2 + 0.5) * up;
+    for (const e of [1, -1]) {
+      const xt = e * (x + 0.8);
+      const xf = e * (f.size > 120 ? hole + 14 : f.size / 2 + 0.8);
+      const leg = (q: 1 | -1): V3[] => [[e * hole, far, f.z + q * hole], [xf, far, f.z + q * hole], [xt, edge + up * 5, f.z + q * hole * 0.62], [xt, edge - up * 9, f.z + q * hole * 0.6]];
+      k.put(`clip${i}${e}`, 'clip', tube([...leg(1), ...leg(-1).reverse()], 0.75, 2, 6));
+    }
+  }
+  return fans;
+}
+
+function plates(k: Kit, s: PlatesSpec, room: CoolerRoom): CoolerFan[] {
+  const x = s.w / 2;
+  const [z0, z1] = s.z;
+  const { ram } = room;
+  const front = Math.min(z1, ram ? ram.z - 8 : z1);
+  const tongue = 21;
+  const cols = [-63, -42, -21, 0, 21, 42, 63];
+  const rows: [y: number, cols: number[]][] = [[139.5, cols], [124.5, [-63, -21, 0, 21, 63]], [79.5, cols], [64, cols], [48.5, cols]];
+  for (let i = 0; i < s.n; i++) {
+    const at = z0 + ((front - z0) * i) / (s.n - 1);
+    const low = Math.max(s.bot, room.floor(-x, x, at - 1, at + 1) + 2);
+    const deepPart = Math.abs(at) < s.base.d / 2;
+    const c = 4;
+    const out: P[] = [[-x + c, s.h], [-x, s.h - c], [-x, low + c], [-x + c, low], ...(deepPart ? ([[-tongue, low], [-tongue, s.base.h - 1], [tongue, s.base.h - 1], [tongue, low]] as P[]) : []), [x - c, low], [x, low + c], [x, s.h - c], [x - c, s.h]];
+    const shape = shapeOf(out);
+    for (const [y, at2] of rows)
+      if (y - 5 > low)
+        for (const cx of at2) {
+          const hole = new THREE.Path();
+          hole.moveTo(cx - 5, y - 3.4);
+          hole.lineTo(cx - 5, y + 3.4);
+          hole.lineTo(cx + 5, y + 3.4);
+          hole.lineTo(cx + 5, y - 3.4);
+          shape.holes.push(hole);
+        }
+    k.put('tower0-0', 'fin', new THREE.ExtrudeGeometry(shape, { depth: 1.5, bevelEnabled: false }).translate(0, 0, at - 0.75));
+    // Folded tabs that keep the plates apart, on both sides.
+    if (i < s.n - 1) for (const e of [1, -1]) for (const y of [132, 58]) if (y - 4 > low) k.put('tower0-0', 'fold', bar(e > 0 ? x - 1 : -x, e > 0 ? x : -x + 1, y - 3, y + 3, at, at + (front - z0) / (s.n - 1)));
+  }
+  base(k, s.base, 'x');
+  const yb = SEAT + 4.5;
+  const bend = Math.min(front + 11, ram ? ram.z - PIPE_R - 1 : Infinity);
+  s.pipes.forEach(([px, py], i) => {
+    const xb = ((s.pipes.length - 1) / 2 - i) * 6.6;
+    k.put('pipes', 'pipe', tube([[xb, yb, -s.base.d / 2 - 3], [xb, yb, bend - 4], [xb + (px - xb) * 0.6, s.bot * 0.9, bend], [px, py - 6, bend], [px, py, bend - 1], [px, py, z0 - 1]], PIPE_R, 11, 12));
+    k.put('pipes', 'pipe', new THREE.LatheGeometry([[4.2, 0], [4.2, 1], [3.1, 1.6], [2.6, 4], [1.2, 6.4], [0.01, 6.8]].map(([r, y]) => new THREE.Vector2(r, y)), 14).rotateX(-Math.PI / 2).translate(px, py, z0 - 0.8));
+  });
+  k.print('noctua p1', 60, 16, pressed('noctua', 44, false), (g) => g.rotateY(Math.PI).translate(-4, 95, z0 - 0.85));
+  return [];
+}
+
 /** Build one cooler for the room it has. The meshes and fan places are in the frame described at the top. */
 export function measuredCooler(look: CoolerLookId, finish: CoolerFinish, room: CoolerRoom, reg: Registry): MeasuredCooler {
   const s = DESIGNS[look];
@@ -1873,6 +2062,8 @@ export function measuredCooler(look: CoolerLookId, finish: CoolerFinish, room: C
   const white = finish === 'white';
   let fans: CoolerFan[];
   if (s.kind === 'low') fans = low(k, s, finish, room);
+  else if (s.kind === 'top') fans = topFlow(k, s, finish, room);
+  else if (s.kind === 'plates') fans = plates(k, s, room);
   else if (s.kind === 'flat') fans = flat(k, s, finish === 'black', room);
   else {
     // A heatsink set to one side leans only as far as the case's top fans allow, as the picture's few mm of doubt about
@@ -1898,12 +2089,14 @@ export function measuredCooler(look: CoolerLookId, finish: CoolerFinish, room: C
   const shiny = (s.kind === 'tower' && s.metal) || finish;
   const std = (p: THREE.MeshStandardMaterialParameters) => reg.mat(new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, ...p }));
   const metalness = shiny === 'silver' || shiny === 'copper' ? 0.82 : shiny === 'black' ? 0.35 : 0.1;
-  const copper = s.kind === 'tower' && s.pipes.copper && finish === 'silver';
+  const copper = finish === 'silver' && (s.kind === 'top' || (s.kind === 'tower' && s.pipes.copper));
   const paint = white ? '#eef0f2' : '#26282c';
   const make: Record<Mat, () => THREE.Material> = {
     fin: () => std({ color: metal.fin, metalness, roughness: 0.36 }),
     core: () => std({ color: metal.core, metalness: 0.2, roughness: 0.8 }),
     fold: () => std({ color: metal.fold, metalness, roughness: 0.42 }),
+    // Brushed black aluminium.
+    plate: () => std({ color: '#34363b', metalness: 0.6, roughness: 0.38 }),
     pipe: () => std(copper ? { color: '#c98560', metalness: 0.85, roughness: 0.28 } : { color: metal.pipe, metalness: shiny === 'white' ? 0.1 : 0.88, roughness: 0.24 }),
     base: () => std({ color: metal.base, metalness: shiny === 'white' ? 0.1 : 0.75, roughness: 0.32 }),
     cover: () => std({ color: paint, metalness: 0.15, roughness: 0.6 }),

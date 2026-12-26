@@ -2720,6 +2720,200 @@
    "url": "https://www.arctic.de/media/ba/f3/26/1764581609/P14_Pro_Reverse_black_g00.png",
    "page": "https://www.arctic.de/us/P14-Pro-Reverse/ACFAN00329A",
    "colour": "black"
+  },
+  "cool-be-quiet-dark-rock-tf-2": {
+   "url": "https://cdn.shopify.com/s/files/1/1021/3389/1404/files/ImageServer_34578de2-486d-4f57-a83e-5df69ceb20c9.webp",
+   "page": "https://www.bequiet.com/en-us/products/dark-rock-tf-2",
+   "colour": "black"
+  },
+  "cool-be-quiet-shadow-rock-tf-2": {
+   "url": "https://cdn.shopify.com/s/files/1/1021/3389/1404/files/ImageServer_57e78894-3a3e-4487-b720-1d04186f5739.webp",
+   "page": "https://www.bequiet.com/en-us/products/shadow-rock-tf-2",
+   "colour": "black"
+  },
+  "cool-be-quiet-shadow-rock-lp": {
+   "url": "https://cdn.shopify.com/s/files/1/1021/3389/1404/files/ImageServer_a24cfc2b-4e3d-4be3-8e42-03f1780c1f4d.webp",
+   "page": "https://www.bequiet.com/en-us/products/shadow-rock-lp",
+   "colour": "black"
+  },
+  "cool-be-quiet-pure-rock-lp": {
+   "url": "https://cdn.shopify.com/s/files/1/1021/3389/1404/files/ImageServer_5348fb5b-d886-44f4-a430-74b74ba285b2.webp",
+   "page": "https://www.bequiet.com/en-us/products/pure-rock-lp",
+   "colour": "black"
+  },
+  "cool-noctua-nh-p1": {
+   "url": "https://cdn.noctua.at/media/nh_p1_1.jpg",
+   "page": "https://noctua.at/en/nh-p1/specification",
+   "colour": "bare aluminium"
+  },
+  "cool-phanteks-glacier-one-360m25-lcd": {
+   "url": "https://phanteks.com/wp-content/uploads/2025/10/GlacierOne_M25LCD_Black_01.webp",
+   "page": "https://phanteks.com/product/glacier-one-360m25-lcd-black/",
+   "colour": "black"
+  },
+  "cool-phanteks-glacier-one-360m25-lcd-white": {
+   "url": "https://phanteks.com/wp-content/uploads/2025/10/GlacierOne_M25LCD_White_01.webp",
+   "page": "https://phanteks.com/product/glacier-one-360m25-lcd-white/",
+   "colour": "white"
+  },
+  "cool-hyte-thicc-q60": {
+   "url": "https://cdn11.bigcommerce.com/s-k28u1tc9ki/products/173/images/816/HYTE-Q60-0__84633.1704752962.1280.1280.jpg?c=1",
+   "page": "https://hyte.com/store/q60",
+   "colour": "white"
+  },
+  "cool-antec-symphony-240-argb": {
+   "url": "https://www.antec.com/product/cooling/images/gallery-symphony-240-argb-01.jpg",
+   "page": "https://www.antec.com/product/cooling/symphony-240-argb",
+   "colour": "black"
+  },
+  "cool-antec-symphony-360-argb": {
+   "url": "https://www.antec.com/product/cooling/images/gallery-symphony-360-argb-01.jpg",
+   "page": "https://www.antec.com/product/cooling/symphony-360-argb",
+   "colour": "black"
+  },
+  "cool-antec-symphony-360-argb-white": {
+   "url": "https://www.antec.com/product/cooling/images/gallery-symphony-360-argb-white-01.jpg",
+   "page": "https://www.antec.com/product/cooling/symphony-360-argb-white",
+   "colour": "white"
+  },
+  "cool-antec-skeleton-240-argb": {
+   "url": "https://www.antec.com/product/cooling/images/gallery-skeleton240-argb-01.jpg",
+   "page": "https://www.antec.com/product/cooling/skeleton240-argb",
+   "colour": "black"
+  },
+  "cool-antec-skeleton-360-argb": {
+   "url": "https://www.antec.com/product/cooling/images/gallery-skeleton360-argb-01.jpg",
+   "page": "https://www.antec.com/product/cooling/skeleton360-argb",
+   "colour": "black"
+  },
+  "cool-antec-skeleton-360-argb-white": {
+   "url": "https://www.antec.com/product/cooling/images/gallery-skeleton360-argb-white-01.jpg",
+   "page": "https://www.antec.com/product/cooling/skeleton360-argb-white",
+   "colour": "white"
+  },
+  "cool-antec-skeleton-matrix-360-argb": {
+   "url": "https://www.antec.com/product/cooling/images/gallery-skeleton-matrix-360-argb-black-01.jpg",
+   "page": "https://www.antec.com/product/cooling/skeleton-matrix-360-argb-black",
+   "colour": "black"
+  },
+  "cool-antec-skeleton-matrix-360-argb-white": {
+   "url": "https://www.antec.com/product/cooling/images/gallery-skeleton-matrix-360-argb-white-01.jpg",
+   "page": "https://www.antec.com/product/cooling/skeleton-matrix-360-argb-white",
+   "colour": "white"
+  },
+  "fan-asus-proart-pf120": {
+   "url": "https://dlcdnwebimgs.asus.com/gain/ea502886-cc3c-435c-9f43-a4fca37bcf20/w800",
+   "page": "https://www.asus.com/motherboards-components/cooling/proart/proart-pf120-fan-single-pack/",
+   "colour": "black"
+  },
+  "fan-asus-proart-pf120-white": {
+   "url": "https://dlcdnwebimgs.asus.com/gain/b348adee-80d8-4b71-bd35-2c40b410484e/w800",
+   "page": "https://www.asus.com/motherboards-components/cooling/proart/proart-pf120-fan-single-pack/",
+   "colour": "white"
+  },
+  "fan-asus-proart-pf120-3-pack": {
+   "url": "https://dlcdnwebimgs.asus.com/gain/335c92dd-401c-488e-8a41-24b08e50a505/w800",
+   "page": "https://www.asus.com/motherboards-components/cooling/proart/proart-pf120-fan-triple-pack/",
+   "colour": "black"
+  },
+  "fan-arctic-p14-slim-pwm-pst": {
+   "url": "https://www.arctic.de/media/0c/66/e4/1738158672/P14_Slim_PWM_PST_01.jpg",
+   "page": "https://www.arctic.de/en/P14-Slim-PWM-PST/ACFAN00268A",
+   "colour": "black"
+  },
+  "fan-thermalright-tl-uc24": {
+   "url": "https://www.thermalright.com/wp-content/uploads/2026/08/TL-UC24.png",
+   "page": "https://www.thermalright.com/product/tl-uc24/",
+   "colour": "black",
+   "crop": {
+    "left": 0,
+    "top": 265,
+    "width": 1500,
+    "height": 1235
+   }
+  },
+  "fan-thermalright-tl-uc24-white": {
+   "url": "https://www.thermalright.com/wp-content/uploads/2026/10/TL-UC24W.png",
+   "page": "https://www.thermalright.com/product/tl-uc24w/",
+   "colour": "white",
+   "crop": {
+    "left": 0,
+    "top": 265,
+    "width": 1500,
+    "height": 1235
+   }
+  },
+  "fan-thermalright-tl-ub24": {
+   "url": "https://www.thermalright.com/wp-content/uploads/2026/08/tl-ub24-1.png",
+   "page": "https://www.thermalright.com/product/tl-ub24/",
+   "colour": "black",
+   "crop": {
+    "left": 0,
+    "top": 265,
+    "width": 1500,
+    "height": 1235
+   }
+  },
+  "fan-thermalright-tl-ub24-white": {
+   "url": "https://www.thermalright.com/wp-content/uploads/2026/08/tl-ub24w-1.png",
+   "page": "https://www.thermalright.com/product/tl-ub24w/",
+   "colour": "white",
+   "crop": {
+    "left": 0,
+    "top": 265,
+    "width": 1500,
+    "height": 1235
+   }
+  },
+  "fan-thermaltake-toughfan-12-white": {
+   "url": "https://cdn.shopify.com/s/files/1/0738/1132/9345/files/toughfan12white_01.jpg",
+   "page": "https://thermaltakeusa.com/products/toughfan-12-white-high-static-pressure-radiator-fan-single-fan-pack-cl-f117-pl12wt-a",
+   "colour": "white"
+  },
+  "fan-thermaltake-toughfan-14-white": {
+   "url": "https://cdn.shopify.com/s/files/1/0738/1132/9345/files/tf01b.jpg",
+   "page": "https://thermaltakeusa.com/products/toughfan-14-white-high-static-pressure-radiator-fan-single-fan-pack-cl-f118-pl14wt-a",
+   "colour": "white"
+  },
+  "fan-thermaltake-toughfan-12-pro": {
+   "url": "https://cdn.shopify.com/s/files/1/0738/1132/9345/files/toughfan_12_pro_1.jpg",
+   "page": "https://thermaltakeusa.com/products/toughfan-12-pro-pc-cooling-fan-1-pack-cl-f139-pl12bl-a",
+   "colour": "black"
+  },
+  "fan-thermaltake-toughfan-12-rgb-3-pack": {
+   "url": "https://cdn.shopify.com/s/files/1/0738/1132/9345/files/cl-f135-pl12sw-a_01.jpg",
+   "page": "https://thermaltakeusa.com/products/toughfan-12-rgb-radiator-fan-3pack-cl-f135-pl12sw-a",
+   "colour": "black"
+  },
+  "fan-thermaltake-toughfan-ex12-pro-3-pack": {
+   "url": "https://cdn.shopify.com/s/files/1/0738/1132/9345/files/toughfan_ex12_pro_high_static_pressure_pc_cooling_fan_4.jpg",
+   "page": "https://thermaltakeusa.com/products/toughfan-ex12-pro-high-static-pressure-pc-cooling-fan-swappable-edition-3-fan-pack-cl-f171-pl12bl-a",
+   "colour": "black"
+  },
+  "fan-thermaltake-toughfan-ex12-pro-3-pack-white": {
+   "url": "https://cdn.shopify.com/s/files/1/0738/1132/9345/files/toughfan_ex12_pro_wt_1_1.jpg",
+   "page": "https://thermaltakeusa.com/products/toughfan-ex12-pro-high-static-pressure-pc-cooling-fan-white-swappable-edition-3-fan-pack-cl-f171-pl12wt-a",
+   "colour": "white"
+  },
+  "fan-thermaltake-toughfan-ex14-pro-3-pack": {
+   "url": "https://cdn.shopify.com/s/files/1/0738/1132/9345/files/toughfan_ex14_pro_high_static_pressure_pc_cooling_fan_4.jpg",
+   "page": "https://thermaltakeusa.com/products/toughfan-ex14-pro-high-static-pressure-pc-cooling-fan-swappable-edition-3-fan-pack-cl-f172-pl14bl-a",
+   "colour": "black"
+  },
+  "fan-thermaltake-toughfan-ex14-pro-3-pack-white": {
+   "url": "https://cdn.shopify.com/s/files/1/0738/1132/9345/files/toughfan_ex14_pro_wt_1-1.jpg",
+   "page": "https://thermaltakeusa.com/products/toughfan-ex14-pro-high-static-pressure-pc-cooling-fan-white-swappable-edition-3-fan-pack-cl-f172-pl14wt-a",
+   "colour": "white"
+  },
+  "fan-thermaltake-toughfan-ex-120-argb-3-pack": {
+   "url": "https://cdn.shopify.com/s/files/1/0738/1132/9345/files/toughfan_ex_120_argb_fan_3.jpg",
+   "page": "https://thermaltakeusa.com/products/toughfan-ex12-argb-sync-pc-cooling-fan-3-fan-pack-cl-f210-pl12sw-a",
+   "colour": "black"
+  },
+  "fan-thermaltake-toughfan-ex-120-argb-3-pack-white": {
+   "url": "https://cdn.shopify.com/s/files/1/0738/1132/9345/files/toughfan_ex_120_argb_fanwt_1.jpg",
+   "page": "https://thermaltakeusa.com/products/toughfan-ex12-argb-sync-pc-cooling-fan-white-3-fan-pack-cl-f211-pl12sw-a",
+   "colour": "white"
   }
  },
  "skipped": {
@@ -2743,6 +2937,12 @@
   "fan-fractal-design-momentum-12-rgb": "maker's robots.txt asks AI robots not to fetch",
   "fan-fractal-design-momentum-12-rgb-white": "maker's robots.txt asks AI robots not to fetch",
   "fan-fractal-design-momentum-14-rgb": "maker's robots.txt asks AI robots not to fetch",
-  "fan-fractal-design-momentum-14-rgb-white": "maker's robots.txt asks AI robots not to fetch"
+  "fan-fractal-design-momentum-14-rgb-white": "maker's robots.txt asks AI robots not to fetch",
+  "fan-thermaltake-toughfan-14-pro": "the maker's page shows the picture of the 120 mm version",
+  "fan-thermaltake-toughfan-14-rgb-3-pack": "the maker's page shows the picture of the 120 mm version",
+  "fan-thermaltake-toughfan-ex-140-argb-3-pack": "the maker's page shows the picture of the 120 mm version",
+  "fan-thermaltake-toughfan-ex-140-argb-3-pack-white": "the maker's page shows the picture of the 120 mm version",
+  "cool-silverstone-icemyst-360": "the maker's picture server refuses the fetch",
+  "fan-asus-proart-pf120-3-pack-white": "the maker's page only shows the black pack"
  }
 }

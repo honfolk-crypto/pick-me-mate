@@ -42,7 +42,9 @@ export type PumpLookId =
   | 'msi-p13'
   | 'id-space'
   | 'mystique'
-  | 'deepcool-lm';
+  | 'deepcool-lm'
+  | 'glacier-one-lcd'
+  | 'hyte-q60';
 
 /**
  * A colour the cooler is sold in: the maker's name for it, whether the body is drawn black or white, and an accent
@@ -55,7 +57,7 @@ interface LookInfo {
   cols: PumpColour[];
   /**
    * 1 when the tube sleeves match the cooler colour (white sleeves on the white version), from maker photos. Every
-   * look listed so far ships its white (Snow) version with white sleeves (checked on the makers' own photos, Dec 2026).
+   * white (Snow) version so far ships with white sleeves but HYTE's (checked on the makers' own photos, Dec 2026).
    */
   sleeve?: 1;
 }
@@ -109,6 +111,9 @@ export const PUMP_LOOK_INFO: Record<PumpLookId, LookInfo> = {
   'id-space': { cols: BW, sleeve: 1 },
   mystique: { cols: BW, sleeve: 1 },
   'deepcool-lm': { cols: BW, sleeve: 1 },
+  'glacier-one-lcd': { cols: BW, sleeve: 1 },
+  // White only, on black sleeves.
+  'hyte-q60': { cols: [['White', 'white']] },
 };
 
 /**
@@ -135,6 +140,8 @@ export const PUMP_LOOKS: Record<string, PumpLookId> = {
   'cool-thermalright-grand-vision-360': 'grand-vision',
   'cool-thermalright-hyper-vision-360': 'hyper-vision',
   'cool-thermalright-trofeo-vision-360': 'trofeo',
+  'cool-phanteks-glacier-one-360m25-lcd': 'glacier-one-lcd',
+  'cool-hyte-thicc-q60': 'hyte-q60',
   'cool-thermalright-wonder-vision-360': 'wonder-vision',
   'cool-thermalright-core-matrix-240-vision': 'core-matrix',
   'cool-thermalright-core-matrix-360-vision': 'core-matrix',
@@ -221,6 +228,9 @@ export type MeasuredPumpId =
   | 'kraken-core'
   | 'kraken-core-plain'
   | 'glacier-one-m25'
+  | 'antec-symphony'
+  | 'antec-skeleton'
+  | 'icemyst'
   | 'liquid-freezer-iii'
   | 'liquid-freezer-iii-pro'
   | 'liquid-freezer-iii-argb'
@@ -321,6 +331,12 @@ export const MEASURED_PUMPS: Record<string, MeasuredPumpId> = {
   'cool-nzxt-kraken-core-360': 'kraken-core-plain',
   'cool-nzxt-kraken-core-420': 'kraken-core-plain',
   'cool-phanteks-glacier-one-360m25g2': 'glacier-one-m25',
+  'cool-antec-symphony-240-argb': 'antec-symphony',
+  'cool-antec-symphony-360-argb': 'antec-symphony',
+  'cool-antec-skeleton-240-argb': 'antec-skeleton',
+  'cool-antec-skeleton-360-argb': 'antec-skeleton',
+  'cool-antec-skeleton-matrix-360-argb': 'antec-skeleton',
+  'cool-silverstone-icemyst-360': 'icemyst',
   'cool-phanteks-glacier-one-360s25-se': 'glacier-one-s25',
   'cool-phanteks-glacier-one-240d30': 'glacier-one-d30',
   'cool-phanteks-glacier-one-240d30-white': 'glacier-one-d30',

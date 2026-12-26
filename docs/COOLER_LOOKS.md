@@ -1,6 +1,6 @@
 # Air cooler looks
 
-The 3D view draws every air cooler in the catalogue (96 entries, 67 designs) from its own measurements: the fin stacks
+The 3D view draws every air cooler in the catalogue (101 entries, 72 designs) from its own measurements: the fin stacks
 with their real count and cut-outs, heat pipes, base, top cover and print, wire clips, and the fans it is sold with.
 
 - `apps/web/src/lib/coolerLookList.ts`: which catalogue cooler uses which design, and in which finish. No three.js in
@@ -66,6 +66,19 @@ NH-D15 G2 and NH-D12L fans are drawn here round the square fan's blades.
 
 The cover round the front fan of the Dark Rock 6 pair is part of the cooler (`shroud` in `coolerMeasured.ts`) and moves with
 the fan when tall memory pushes it up. The real one can't move: be quiet! gives 49 mm of room for memory on the Pro 6.
+
+## Top-down and fanless coolers (26 Dec 2026)
+
+| Cooler | Drawn from | Read off by eye |
+| --- | --- | --- |
+| be quiet! Dark Rock TF 2, Shadow Rock TF 2, Shadow Rock LP, Pure Rock LP | be quiet!'s product pages ([Dark Rock TF 2](https://www.bequiet.com/en-us/products/dark-rock-tf-2), [Shadow Rock TF 2](https://www.bequiet.com/en-us/products/shadow-rock-tf-2), [Shadow Rock LP](https://www.bequiet.com/en-us/products/shadow-rock-lp), [Pure Rock LP](https://www.bequiet.com/en-us/products/pure-rock-lp)): sizes from the tables, the rest from the pictures | Fin counts, pipe bends, and the room over the memory slots of the two Shadow Rocks (`underEst`) |
+| Noctua NH-P1 | [Noctua's page](https://noctua.at/en/nh-p1/specification) and its side and three-quarter pictures | Pipe bends |
+
+A top-down cooler reaches over the memory. `under` in the catalogue is the room it leaves there, and the compatibility
+notes say so when the memory is taller. The Dark Rock TF 2's lower fan is left out of the drawing over memory taller than
+its 49 mm, as be quiet! allows. The NH-P1 is sold without a fan (`fans: []`), so it moves no air in the airflow view. In a sample of 36
+cases it ran up to 25 mm into the rear fan on Mini-ITX boards in 22, and up to 5 mm on bigger boards in a few; the Dark
+Rock TF 2 did so on Mini-ITX in 8. Both say so in their notes. No fit rule blocks it, as the fan can be left out.
 
 ## Left out
 

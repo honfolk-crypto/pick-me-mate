@@ -20,6 +20,7 @@ describe('coolerFlow', () => {
     expect(coolerFlow(pc, cool('Air', { h: 155 }), null, fans('out', 'in'))!.clash).toBe(true);
   });
   it('says a low-profile cooler blows down', () => {
+    expect(coolerFlow(pc, cool('Air', { h: 158, air: { tw: 1, fans: [], col: 'alu', fc: 'noctua' } }), null, fans('out', 'in'))!).toMatchObject({ clash: false, text: expect.stringMatching(/no fan/) });
     expect(coolerFlow(pc, cool('Air', { h: 47 }), null, fans('out', 'out'))!.text).toMatch(/down/);
   });
   it('says a taller top-down cooler blows down too', () => {

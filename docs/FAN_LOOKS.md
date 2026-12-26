@@ -120,6 +120,21 @@ Every catalogue fan now has its own look or a maker CAD model.
 - The back labels of the white be quiet! and Thermalright fans are drawn like the black ones: no picture shows them.
 - Fans without lights stay unlit whatever lighting is picked (`unlit` in `fanLookList.ts`).
 
+Added 26 Dec 2026:
+
+| Look | Fans | What is drawn | Source |
+| --- | --- | --- | --- |
+| `toughfan`, `toughfan-pro`, `toughfan-rgb`, `toughfan-ex-pro`, `toughfan-ex` | Thermaltake TOUGHFAN 12 / 14, Pro, RGB, EX Pro, EX ARGB Sync | Waisted frame with rubber corners (plain ones), lit faces and little windows in the sides (RGB, EX), steel and brass hub | [Thermaltake](https://thermaltakeusa.com)'s straight-on pictures. The Pro's blades are read off its back; the 140 mm fans follow the 120 mm ones |
+| `pf120` | ASUS ProArt PF120 | Ribs in sunken corners, grooved sides, black cap with gold ring | [ASUS](https://www.asus.com/motherboards-components/cooling/proart/proart-pf120-fan-single-pack/); blades squared up from an angled picture |
+| `p14-slim` | ARCTIC P14 Slim | 16 mm frame, slanting ribs in the corners | [ARCTIC](https://www.arctic.de/en/P14-Slim-PWM-PST/ACFAN00268A), straight-on |
+| `tl-uc24`, `tl-ub24` | Thermalright TL-UC24, TL-UB24 | The 360 mm frames cut to two fans | [UC24](https://www.thermalright.com/product/tl-uc24/), [UB24](https://www.thermalright.com/product/tl-ub24/) |
+| `bq-tf`, `bq-lp` | The fans of be quiet!'s top-down coolers | Round duct on one square plate; flat 92 mm frame | be quiet!'s pages |
+| `antec-symphony` | Antec Symphony | Notched corners with grey arrows, lit rim, frosted blades | [Antec](https://www.antec.com/product/cooling/symphony-360-argb), straight-on |
+| `antec-skeleton`, `antec-matrix` | Antec Skeleton, Skeleton Matrix (one piece) | Clear window with cut corners; one plain frame with spun metal hubs | [Skeleton](https://www.antec.com/product/cooling/skeleton360-argb), [Matrix](https://www.antec.com/product/cooling/skeleton-matrix-360-argb-black). Best guess: Antec only shows the blades spinning, so they are the Symphony's |
+| `hyte-fp12` | HYTE THICC Q60 | 32 mm white square frame, black blades with the sunk H | [HYTE](https://hyte.com/store/q60); blades read between the tubes that cross them |
+| `icemyst` | SilverStone IceMyst | Black frame with flat corners, seven pale blades, snowflake hub | A review photo at an angle, so blade angles are approximate |
+| `m25-rgb-30` | Phanteks Glacier One 360M25 LCD | The M25 at the 30 mm Phanteks lists for this cooler | [Phanteks](https://phanteks.com/product/glacier-one-360m25-lcd-black/) |
+
 ## Colours
 
 Each colour a fan is sold in is its own catalogue item (for example UNI FAN TL 120 Black and UNI FAN TL 120 White),

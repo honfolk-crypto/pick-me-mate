@@ -51,9 +51,11 @@ describe('air coolers drawn from measurements', () => {
   it('keeps every fan and fin clear of tall memory', () => {
     for (const p of air) {
       const m = build(p.slug, { h: p.specs.h, ram, rc: p.specs.rc, ramHt: 44 });
+      // Some top-down coolers really leave less room than that over the slots (compat.ts says so): never less than listed.
+      const top = ram.top - Math.max(0, 44 - (p.specs.under ?? 44));
       for (const q of m.meshes) {
         const b = new THREE.Box3().setFromObject(q);
-        expect(b.max.z > ram.z && b.min.y < ram.top, `${p.slug}: ${JSON.stringify(b)}`).toBe(false);
+        expect(b.max.z > ram.z && b.min.y < top, `${p.slug}: ${JSON.stringify(b)}`).toBe(false);
       }
       for (const f of m.fans) {
         const [reach, low] = f.down ? [f.at[2] + f.size / 2, f.at[1] - f.d / 2] : [f.at[2] + f.d / 2, f.at[1] - (f.tall ?? f.size) / 2];

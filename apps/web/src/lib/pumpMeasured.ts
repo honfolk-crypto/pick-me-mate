@@ -10,7 +10,7 @@ import type { PumpSide } from './tubeRoute';
 import * as THREE from 'three';
 
 import { RAD, band, block, hueStrip, plate, shapeOf, turned, type P } from './fanKit';
-import { arctic, beQuiet, both, coolerMaster, corsair, deepcool, digits, iconMark, printTexture, thermalrightBlocks, TUF_SLABS, tufMark, word, type Draw } from './fanMarks';
+import { ANTEC_MARK, arctic, beQuiet, both, coolerMaster, corsair, deepcool, digits, iconMark, printTexture, snowflake, thermalrightBlocks, TUF_SLABS, tufMark, word, type Draw } from './fanMarks';
 import { merge } from './fanModel';
 import { ASUS, ROG } from './gpuBadges';
 import type { MeasuredPumpId } from './pumpLookList';
@@ -1473,7 +1473,88 @@ function pureLoop(k: Head, lit: boolean) {
   k.tube = { z: 16, face: [33, 34] };
 }
 
+/** Antec Symphony: a slanted dark plate with the lit sign, eleven bars that shorten down the right, a ribbed edge (straight-on picture). */
+function symphonyHead(k: Head) {
+  const { h } = k;
+  const [w, d] = [k.w / 2, k.d / 2];
+  const o = (i: number): P[] => [[w - 3 - i / 2, d - i], [-w + 1.6 + i / 2, d - i], [-w + i, d - 1.6 - i / 2], [-w + i, -12 - i / 4], [-w + 15 + i / 4, -d + i], [w - 4 - i / 2, -d + i], [w - i, -d + 4 + i / 2], [w - i, d - 3 - i / 2]];
+  coldPlate(k, 54, 6);
+  // The lower left corner is cut back only near the face; under it the block is square.
+  if (k.white) k.paint.foot = BODY.white;
+  const under = (i: number): P[] => chamfered(k.w - i, k.d - i, 3);
+  k.put('foot', ...solid([under(6), 6], [under(2.4), 12], [under(2.4), h - 9]));
+  k.put('body', ...solid([o(0), h - 14], [o(0), h - 1.2], [o(1.4), h]));
+  const px = (x: number, y: number): P => [(x - 881.5) * 0.1675, (1013 - y) * 0.174];
+  const plateOf = (z: number) => face([px(985, 1201), px(877, 829), px(690, 829), px(686, 834), px(686, 1078), px(773, 1201)].reverse(), z);
+  k.put('plate', plateOf(h + 0.12));
+  k.paint.plate = k.white ? { color: '#dcdee1', roughness: 0.4, metalness: 0.15 } : { color: '#3a3b3e', roughness: 0.36, metalness: 0.45 };
+  for (let i = 0; i < 11; i++) {
+    const y = 837 + i * 33.6;
+    const hue: Hue = () => 0.3 - i * 0.075;
+    k.light(face([px(879 + i * 10.8, y), px(885 + i * 10.8, y + 18), px(1002 + i * 3.6, y + 18), px(999 + i * 3.6, y)], h + 0.14), hue);
+    if (i === 10) break;
+    // The ribs between the bars run on over the right edge and down that side.
+    k.put('body', new THREE.BoxGeometry(13 - i * 0.5, 2.6, 1).translate(w - 6.9 + i * 0.25, px(0, y + 26)[1], h + 0.1));
+    k.put('body', new THREE.BoxGeometry(1, 2.6, 26).translate(w - 0.1, px(0, y + 26)[1], h - 14));
+  }
+  const [mx, my] = px(817, 1008);
+  for (const p of ANTEC_MARK) k.light(new THREE.ShapeGeometry(shapeOf(p.map(([x, y]): P => [x + mx, y + my]))).translate(0, 0, h + 0.18), (_, y) => 0.78 + ((y - my) / 22) * 0.2);
+  // Sprung clip ears at the top, seen past the face.
+  for (const x of [-7, 11]) k.put('foot', new THREE.CylinderGeometry(3, 3, 5, 16).rotateX(Math.PI / 2).translate(x, d - 2.6, h - 26));
+  k.tube = { z: 22, face: [w - 1.2, d - 1.2] };
+}
+/** Antec Skeleton: a square foot that twists into a round face with a lit C round it and the name on a bar from the right. */
+function skeletonHead(k: Head) {
+  const { h } = k;
+  const R = k.w / 2;
+  coldPlate(k, 54, 6);
+  const sq = (s: number, r: number) => rrectPts(s, s, r);
+  k.put('body', ...solid([sq(k.w - 3, 6), 6], [sq(k.w - 0.6, 6), 9], [sq(k.w - 0.6, 6), h - 38], [sq(k.w - 10, R - 5.2), h - 17], [sq(k.w - 10, R - 5.2), h - 14]));
+  k.put('foot', turned([[R - 5, h - 15], [R - 0.8, h - 13.6], [R, h - 12.4]]));
+  k.paint.foot = k.white ? { color: '#c9ccd1', roughness: 0.55 } : { color: '#0e0f10', roughness: 0.6 };
+  k.put('cap', turned([[R, h - 12.4], [R, h - 0.8], [R - 0.8, h], [R - 3, h], [R - 3, h - 1]], 96));
+  // The bar's two edges run out to the rim, so the ring and the bright line stop short of it.
+  const c = (r: number, y: number) => Math.asin(y / r) / RAD;
+  const arc = (r: number, y: number): P[] => Array.from({ length: 73 }, (_, i) => {
+    const a = (c(r, y) + (i / 72) * (360 - 2 * c(r, y))) * RAD;
+    return [r * Math.cos(a), r * Math.sin(a)];
+  });
+  const ring = (r0: number, r1: number, y: number, z: number) => face([...arc(r1, y), ...arc(r0, y).reverse()], z);
+  k.put('silver', ring(R - 3.9, R - 3, 8.6, h - 0.7));
+  k.paint.silver = { color: '#d9dbde', roughness: 0.3, metalness: 0.7 };
+  k.light(ring(R - 7, R - 4.6, 9.4, h - 1));
+  k.put(k.white ? 'plate' : 'gloss', turned([[R - 3, h - 1.2], [R - 7.2, h - 1.3], [R - 10, h - 2.6], [0.01, h - 3.4]], 96));
+  if (k.white) k.paint.plate = { color: '#d9dbde', roughness: 0.25, metalness: 0.4 };
+  const bar = (e: number): P[] => [[2 - e, -7 - e], [R - 5.4, -7 - e], [R - 3.2, -8.4 - e], [R - 3.2, 8.4 + e], [R - 5.4, 7 + e], [2 - e, 7 + e]];
+  k.put('silver', ...solid([bar(0.7), h - 3.2], [bar(0.7), h - 0.5]));
+  k.put('cap', ...solid([bar(0), h - 3], [bar(0), h - 0.2], [bar(-0.4), h + 0.1]));
+  k.print(`antec skeleton ${k.white}`, 25, 8, word('Antec', 22.5, 0, k.white ? '#5d6066' : '#f1f2f4', 'italic 700', 0.95), 17, 0, h + 0.16);
+  k.tube = { z: 20, face: [R - 0.4, R - 0.4] };
+}
+/** SilverStone IceMyst: a gunmetal drum with a lit line round it and a flat turning cap with the snowflake. */
+function icemystHead(k: Head) {
+  const { h } = k;
+  const R = k.w / 2;
+  coldPlate(k, 54, 6);
+  const sq = (s: number) => rrectPts(s, s, 13);
+  k.put('foot', ...solid([sq(k.w - 7), 6], [sq(k.w - 5), 8], [sq(k.w - 5), 25], [sq(k.w - 8), 27]));
+  k.paint.body = { color: '#3c3e42', roughness: 0.34, metalness: 0.65 };
+  k.put('black', turned([[R - 3, 26], [R - 3, 32]], 72));
+  k.put('body', turned([[R - 1, 31], [R, 32], [R, h - 21]], 96), turned([[R, h - 19], [R, h - 1.4], [R - 1.4, h], [R - 3, h]], 96));
+  k.light(turned([[R - 0.2, h - 21], [R - 0.2, h - 19]], 96));
+  // Notches round the bottom of the drum, and the shallow grips on the cap's edge.
+  for (let i = 0; i < 16; i++) k.put('black', new THREE.BoxGeometry(5, 0.5, 5).translate(0, R - 0.1, 34).rotateZ((i / 16) * Math.PI * 2));
+  k.put('black', turned([[R - 3, h], [R - 3.2, h - 0.5], [R - 3.8, h - 0.5], [R - 4, h]], 96));
+  k.put('plate', turned([[R - 4, h], [0.01, h]], 96));
+  k.paint.plate = { color: '#2d2f33', roughness: 0.4, metalness: 0.55 };
+  k.print('silverstone', 34, 34, snowflake(32, '#d5d8dd'), 0, 0, h + 0.05);
+  k.tube = { z: 17, face: [R - 2.5, R - 2.5] };
+}
+
 const DESIGNS: Record<MeasuredPumpId, (k: Head) => void> = {
+  'antec-symphony': symphonyHead,
+  'antec-skeleton': skeletonHead,
+  icemyst: icemystHead,
   a13: (k) => {
     const { h } = k;
     const o = (i: number) => rrectPts(k.w - i, k.d - i, 10 - i * 0.3);
