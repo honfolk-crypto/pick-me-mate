@@ -1,6 +1,7 @@
 import { PriceHistory } from './PriceHistory';
 import { amazonUrl, CATEGORIES, checkCompat, formatPrice, type CaseSpecs, type GpuMountKind, type Offer, type Part, type PartDto } from '@pcbuilder/shared';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { COMPARE, brandInName, daysAgo, isPgrid, partName, specLine } from '../format';
 import { CAD_MODELS, IN_3D, hasCadModel } from '../lib/cadList';
@@ -103,7 +104,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
               <figure className="pdet-pic">
                 <PartImage part={part} size={260} />
                 <figcaption className="hint">
-                  {credit ?? 'No picture yet'}
+                  {credit ? <Link to="/credits">{credit}</Link> : 'No picture yet'}
                 </figcaption>
               </figure>
               <div className="pdet-sum">

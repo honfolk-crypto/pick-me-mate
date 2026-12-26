@@ -20,7 +20,7 @@ function Sec({ id, title, children }: { id: string; title: string; children: Rea
   );
 }
 
-function LegalPage({ title, intro, children }: { title: string; intro: ReactNode; children: ReactNode }) {
+function LegalPage({ title, intro, updated = UPDATED, children }: { title: string; intro: ReactNode; updated?: string; children: ReactNode }) {
   useEffect(() => {
     document.title = `${title} · Pick Me Mate`;
     if (!location.hash) window.scrollTo(0, 0);
@@ -32,13 +32,14 @@ function LegalPage({ title, intro, children }: { title: string; intro: ReactNode
       <main className="page">
         <article className="card legal">
           <h2>{title}</h2>
-          <p className="hint">Last updated {UPDATED}</p>
+          <p className="hint">Last updated {updated}</p>
           <div className="legal-intro">{intro}</div>
           {children}
           <nav className="legal-links" aria-label="Site rules">
             <Link to="/terms">Terms of Service</Link>
             <Link to="/conduct">Code of Conduct</Link>
             <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/credits">Picture credits</Link>
           </nav>
         </article>
       </main>
@@ -400,6 +401,35 @@ export function Privacy() {
 
       <Sec id="contact" title="13. Contact">
         <p>For anything about your privacy, contact <Contact />.</p>
+      </Sec>
+    </LegalPage>
+  );
+}
+
+/** Where the part pictures come from. The Open Icecat section carries what its licence asks for: keep all of it while any picture comes from there. */
+export function Credits() {
+  return (
+    <LegalPage
+      title="Picture credits"
+      updated="26 December 2026"
+      intro={<p>Part pictures belong to the companies that make the parts. We show them so you can see what you're choosing.</p>}
+    >
+      <Sec id="open-icecat" title="Open Icecat">
+        <p>
+          Some part pictures, and most of the motherboard photos used in the 3D view, come
+          from <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a>, a free catalogue of
+          product pictures supplied by the makers. On a part's page, the source is named under its picture.
+        </p>
+        <p>Database Right data-sheet 2026 Icecat. All rights reserved.</p>
+        <ul>
+          <li>These pictures are used under the <a href="https://iceclog.com/open-content-license/" target="_blank" rel="noopener noreferrer">Open Content License</a>.</li>
+          <li>They are provided "as is", without warranty of any kind.</li>
+          <li>We changed them in December 2026: part pictures were made smaller and some were cut out onto a plain white background, and motherboard photos were straightened, cropped and had their lighting colours taken out for the 3D view.</li>
+        </ul>
+      </Sec>
+
+      <Sec id="makers" title="The makers' own websites">
+        <p>The other part pictures come from the makers' own websites, and are marked the same way.</p>
       </Sec>
     </LegalPage>
   );

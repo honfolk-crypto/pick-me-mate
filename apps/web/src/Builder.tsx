@@ -494,7 +494,7 @@ export function Builder() {
           )}
         </div>
       </main>
-      <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. The 3D view and 2D plan are drawn to scale from published sizes, not product photos; sizes makers don't publish (such as card height) use typical ones. Product pictures come from the makers, via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> or the makers' own product pages, and belong to them.{AMAZON_AU_TAG && ` ${AMAZON_DISCLOSURE}`}</p><nav className="legal-links" aria-label="Site rules"><Link to="/terms">Terms of Service</Link><Link to="/conduct">Code of Conduct</Link><Link to="/privacy">Privacy Policy</Link></nav></footer>
+      <footer><p>Prices are a guide only, in AUD. The 2D and 3D views are to scale; where a maker doesn't publish a size, we use a typical one.{AMAZON_AU_TAG && ` ${AMAZON_DISCLOSURE}`}</p><nav className="legal-links" aria-label="Site rules"><Link to="/terms">Terms of Service</Link><Link to="/conduct">Code of Conduct</Link><Link to="/privacy">Privacy Policy</Link><Link to="/credits">Picture credits</Link></nav></footer>
       {dialog?.kind === 'pick' && (
         <Picker
           cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} gpuMount={state.gpuMount} gpuKit={state.gpuKit} onPick={pick} onClose={() => setDialog(null)} onDetails={openDetails}
