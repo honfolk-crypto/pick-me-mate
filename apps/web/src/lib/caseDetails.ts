@@ -19,6 +19,8 @@ import { C3_TRAY } from './caseC3';
 import { C7_TRAY } from './caseC7';
 import { A21_TRAY } from './caseA21';
 import { GT302_TRAY } from './caseGt302';
+import { CRONOX_TRAY } from './caseCronox';
+import { HELIOS_2_TRAY } from './caseHelios2';
 import { HYPERION_BTF_TRAY, HYPERION_TRAY } from './caseHyperion';
 import { LIGHT_BASE_500_TRAY } from './caseLightBase';
 import { LIGHT_BASE_900_TRAY } from './caseLightBase900';
@@ -327,6 +329,9 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   hyperion: HYPERION_TRAY,
   'hyperion-btf': HYPERION_BTF_TRAY,
   'hyperion-eva': HYPERION_TRAY,
+  'helios-2': HELIOS_2_TRAY,
+  cronox: CRONOX_TRAY,
+  'cronox-argb': CRONOX_TRAY,
   pano130: PANO130_TRAY,
   pano110: PANO110_TRAY,
   pano100: PANO100_TRAY,
