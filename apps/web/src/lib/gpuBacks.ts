@@ -64,6 +64,10 @@ export interface Back {
   far?: number;
   /** Drawn for a white card already: its colours stay as they are. */
   pale?: 1;
+  /** The board leaves this share of the height free along the top edge, where fins reach the plate and show through its slots. */
+  board?: number;
+  /** A bare circuit board, which ends at this share of the card's length. */
+  bare?: number;
   /** No gap in the edge for the power plug. */
   closed?: 1;
   /** Or a wider, deeper gap there: [start, end, depth] as shares of the length and height, and how many mm its ends slant. */
@@ -497,9 +501,6 @@ function bareBoard(b: BackPen) {
   const GOLD = '#b98a4a';
   const CAP = '#a8997a';
   const print = (s: string, x: number, y: number, w: number) => b.text(s, X(x), Y(y), w, '#d5d7da', { rot: 180, style: '700' });
-  // The cooler looks out past the board's far end.
-  box('#050506', 150, 925, 38, 290);
-  box(GOLD, 158, 988, 28, 10);
   // Traces fan out over the board.
   for (let i = 0; i < 26; i++) b.line('#1d1d22', 1.6, [X(470 + i * 5), Y(1020 + (i % 5) * 4)], [X(470 + i * 5), Y(1160)], [X(430 + i * 8), Y(1200)]);
   for (let i = 0; i < 18; i++) b.line('#1d1d22', 1.6, [X(196), Y(1010 + i * 9)], [X(330 + i * 3), Y(1010 + i * 9)], [X(375 + i * 3), Y(970 + i * 9)]);
@@ -1102,7 +1103,7 @@ export const BACKS: Record<GpuLookId, Back> = {
   },
 
   'sapphire-nitro-7': {
-    col: '#76777a',
+    col: '#6d6f6d',
     gap: [0.632, 0.836, 0.27, 1.5],
     box: [0, 0, 1300, 546],
     draw(b) {
@@ -1160,6 +1161,7 @@ export const BACKS: Record<GpuLookId, Back> = {
     col: '#111114',
     box: [0, 0, 810, 290],
     cut: 1.5,
+    bare: 0.953,
     closed: 1,
     draw: bareBoard,
   },
@@ -1421,39 +1423,49 @@ export const BACKS: Record<GpuLookId, Back> = {
     },
   },
 
+  // ocinside.de's photo of the back.
   'asrock-taichi': {
     col: '#121316',
-    gap: [0.535, 0.66, 0.15],
-    box: [0, 0, 1200, 456],
+    gap: [0.538, 0.673, 0.29],
+    // The board stops short of the edge; fins show through the slanted openings above it.
+    board: 0.28,
+    box: [45, 88, 1665, 668],
     draw(b) {
       const G = '#d9a046';
       const S = '#1e1f23';
       // Slightly raised bands along the slot edge and across the plate.
-      b.poly(S, [0, 60], [45, 60], [118, 150], [230, 150], [230, 166], [104, 166], [36, 78], [0, 78]);
-      b.poly(S, [440, 0], [530, 0], [576, 60], [760, 60], [800, 0], [1140, 0], [1140, 14], [812, 14], [776, 72], [560, 72]);
-      b.line(G, 3.5, [15, 38], [80, 123], [235, 123]);
-      b.mark(gear(16, 0, 180), 88, 125, 90, G);
-      b.mark(gear(16), 480, 82, 90, G);
-      b.mark(gear(30, 112, 345, true), 592, 197, 200, G);
-      b.mark(gear(16, 165, 320), 742, 203, 84, G);
-      b.mark(gear(20, 188, 352), 343, 360, 150, G);
-      b.line(G, 5, [925, 0], [705, 222], [645, 225], [428, 456]);
-      b.line(G, 3, [598, 274], [735, 274], [820, 365], [792, 398]);
-      b.line(G, 3.5, [0, 290], [22, 315], [250, 315], [293, 360], [415, 360]);
-      b.line(G, 3, [530, 0], [578, 48], [742, 48]);
-      amd(b, 110, 243, 190, G);
-      b.text('TAICHI', 677, 27, 126, G, { style: '800', stretch: 1.3 });
-      b.text('LED', 668, 356, 26, G, { style: '700' });
-      b.spring(226, 14, 444, 250, '#3b2a26');
+      b.poly(S, [1060, 400], [880, 432], [862, 445], [905, 480], [1020, 480], [1010, 432], [1040, 432]);
+      b.poly(S, [1185, 95], [1575, 95], [1535, 132], [1130, 132]);
+      b.poly(S, [610, 400], [870, 400], [850, 412], [615, 412]);
+      b.line(G, 4, [80, 130], [178, 224], [370, 224]);
+      b.mark(gear(16, 0, 180), 180, 226, 118, G);
+      b.mark(gear(16), 696, 180, 118, G);
+      b.mark(gear(30, 112, 345, true), 847, 315, 268, G);
+      b.mark(gear(16, 165, 320), 1062, 318, 108, G);
+      b.mark(gear(20, 188, 352), 512, 503, 195, G);
+      b.line(G, 6, [1303, 88], [1042, 343], [920, 343], [612, 638], [205, 638], [180, 664]);
+      b.line(G, 4, [850, 402], [1045, 402], [1172, 517], [1134, 553]);
+      b.line(G, 4, [48, 418], [78, 448], [385, 448], [442, 503], [608, 503]);
+      b.line(G, 4, [757, 90], [822, 143], [1040, 143]);
+      amd(b, 198, 365, 254, G);
+      b.text('TAICHI', 953, 119, 165, G, { style: '800', stretch: 1.3 });
+      b.text('LED', 958, 498, 36, G, { style: '700' });
+      b.text('OFF  ON', 960, 515, 92, G, { style: '700' });
+      b.text('BIOS', 122, 498, 44, G, { style: '700' });
+      b.text('Q  P', 123, 515, 40, G, { style: '700' });
+      b.spring(352, 100, 655, 378, '#a39c96');
       // The far fan blows out between slanted struts.
-      b.window([800, 45], [868, 45], [788, 126], [788, 58]);
-      b.window([905, 48], [1100, 48], [1100, 62], [836, 338], [788, 288], [788, 168]);
-      b.window([1064, 146], [1064, 334], [958, 444], [840, 444], [840, 376]);
-      b.window([1090, 122], [1122, 90], [1122, 192], [1090, 226]);
-      b.window([1122, 240], [1122, 420], [1100, 444], [992, 444], [1090, 344], [1090, 272]);
-      for (const x of [100, 205, 310, 425, 530]) b.slot([x + 44, 380], [Math.min(x + 138, 600), 380], [Math.min(x + 94, 600), 440], [x, 440]);
-      b.screws([[23, 362], [100, 350], [433, 360], [621, 358], [762, 282], [813, 408]], '#a8813f');
-      b.screws([[592, 199], [592, 19], [764, 57]]);
+      b.window([1128, 140], [1232, 140], [1104, 262], [1104, 158]);
+      b.window([1270, 140], [1555, 140], [1198, 497], [1108, 425], [1108, 292]);
+      b.window([1490, 252], [1505, 440], [1345, 618], [1200, 618], [1200, 540]);
+      b.window([1520, 215], [1578, 165], [1590, 300], [1532, 357]);
+      b.window([1597, 340], [1602, 570], [1555, 618], [1418, 618], [1537, 490], [1535, 405]);
+      b.slot([85, 530], [235, 530], [130, 612], [80, 612]);
+      b.slot([290, 535], [498, 535], [425, 608], [160, 608], [160, 592]);
+      b.slot([545, 535], [715, 535], [640, 608], [455, 608]);
+      b.slot([825, 529], [865, 529], [865, 612], [745, 612], [745, 604]);
+      b.screws([[69, 507], [178, 490], [171, 637], [731, 637], [891, 504], [1164, 573], [1621, 165], [1643, 369], [1641, 583]], '#8f8c86');
+      b.screws([[1072, 150], [1082, 411], [633, 505], [843, 108], [846, 315], [509, 97]]);
     },
   },
 
@@ -1606,7 +1618,7 @@ export const EDGES: Record<GpuLookId, EdgePrint[]> = {
   'sapphire-nitro-96': [{ s: 'RADEON', x: 0.13, w: 0.12, v: 0.52, style: '800', stretch: 1.2, ink: '#262521', plate: 1.2 }, { d: fox, x: 0.908, w: 0.075, v: 0.56, tall: 0.34, ink: '#262521' }],
   'sapphire-nitro-7': NITRO_BAR,
   'sapphire-nitro-79': NITRO_BAR,
-  'gb-low': [{ s: 'GIGABYTE', x: 0.24, w: 0.26, v: 0.2, tall: 0.2, style: '800', ink: '#b9bcc1' }, fam(0.69, 0.38, { v: 0.2, tall: 0.2, ink: '#b9bcc1' })],
+  'gb-low': [{ s: 'GIGABYTE', x: 0.25, w: 0.3, v: 0.266, tall: 0.22, style: '900', stretch: 1.15, ink: '#1d1e21' }, fam(0.735, 0.415, { v: 0.262, tall: 0.26, ink: '#c6c8cb' })],
   'gb-windforce': [{ s: 'GIGABYTE', x: 0.222, w: 0.235, v: 0.255, tall: 0.24, style: '800', stretch: 1.15, ink: '#141518' }, fam(0.78, 0.31, { v: 0.255, tall: 0.24, ink: '#a9acb1' })],
   'gb-eagle': [{ s: 'GIGABYTE', x: 0.235, w: 0.18, v: 0.265, tall: 0.24, style: '800', stretch: 1.1, ink: '#141518' }, fam(0.795, 0.27, { v: 0.265, tall: 0.24 })],
   'gb-gaming': [fam(0.293, 0.254, { v: 0.185, tall: 0.24, ink: '#d9dadb' }), { s: 'GIGABYTE', x: 0.747, w: 0.12, v: 0.19, tall: 0.18, style: '800', ink: '#e3e4e5' }],

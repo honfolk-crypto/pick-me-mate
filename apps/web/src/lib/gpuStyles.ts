@@ -365,6 +365,9 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
   const roll = rolled ? Math.max(0, Math.min(rolled, yt - (fy + r + 3.4), zBody - sinkTop - 2)) : 0;
   const plugX = (L.plug.chips?.[c.chip ?? ''] ?? (c.fans < 3 && L.plug.two ? L.plug.two : (/GEFORCE/i.test(c.family ?? '') && L.plug.geforce) || L.plug.at)) * len;
   const plugW = c.plugs === '16pin' ? 22 : 24 * Number(c.plugs[0]) - 1;
+  /** The end's metal sheet bending round from the backplate, and where the backplate or bare board stops. */
+  const wrap = E?.wrap ?? 0;
+  const plateEnd = B.bare ? len * B.bare : len - wrap;
 
   const back = readBack();
   /** Where the fins start to show through the backplate. */
@@ -398,19 +401,20 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     /** How far down the side reaches at x: 1 to the backplate, 0 just past the fans. */
     const reach = (x: number, top: boolean) => {
       let k = Math.max(0, ...wraps.map(([a, b]) => Math.min(1, Math.max(0, Math.min(x - a, b - x) / 7))));
-      if (top && !L.plug.hidden) k = Math.min(k, Math.max(0, Math.min(1, (Math.abs(x - plugX) - plugW / 2 - 2.5) / 3)));
+      if (top && !L.plug.hidden && !L.plug.end) k = Math.min(k, Math.max(0, Math.min(1, (Math.abs(x - plugX) - plugW / 2 - 2.5) / 3)));
       return k;
     };
-    const zLow = BACK + 0.6;
+    const bent = (x: number) => (wrap && x > len - wrap ? wrap - Math.sqrt(Math.max(0, wrap ** 2 - (x - len + wrap) ** 2)) : 0);
     const zHigh = sinkTop + 3;
     const low = (x: number, y: number) => {
+      const zLow = Math.max(BACK + 0.6, bent(x));
       // Cut or rounded corners belong to the ends.
       const end = x < 1.5 || x > len - 1.5 || (Math.abs(x - len / 2) > len / 2 - 32 && y > yb + 0.4 && y < yt - 0.4);
       if (end) return x > len / 2 && E?.cover ? th * (1 - E.cover) : zLow;
       if (T && y > fy) {
         // The line's own edge, opened up round the power plugs.
         const z = Math.max(zLow, Math.min(zHigh, th * (1 - coverAt(T, x / len))));
-        const near = L.plug.hidden ? 0 : Math.max(0, Math.min(1, (plugW / 2 + 5.5 - Math.abs(x - plugX)) / 3));
+        const near = L.plug.hidden || L.plug.end ? 0 : Math.max(0, Math.min(1, (plugW / 2 + 5.5 - Math.abs(x - plugX)) / 3));
         return Math.max(z, z + (Math.min(zHigh, BACK + 16) - z) * near);
       }
       return zHigh - (zHigh - zLow) * reach(x, y > fy);
@@ -507,6 +511,16 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
         pile.add(steel, new THREE.CylinderGeometry(2.5, 2.7, 0.7, 24).rotateZ(-Math.PI / 2).translate(len + 0.08, y, z));
         pile.add(dark, new THREE.CylinderGeometry(1.45, 1.45, 0.72, 18).rotateZ(-Math.PI / 2).translate(len + 0.12, y, z));
       }
+      for (const q of E.screws ?? []) {
+        const [y, z] = on(q);
+        pile.add(steel, ...screw(3.1).map((g) => g.rotateZ(-Math.PI / 2).translate(len - 0.55, y, z)));
+      }
+      if (wrap) {
+        // A quarter round of the same sheet, from the backplate to the end.
+        const arc = (r0: number) => Array.from({ length: 11 }, (_, i): Pt => [len - wrap + Math.sin((i / 10) * (Math.PI / 2)) * r0, wrap - Math.cos((i / 10) * (Math.PI / 2)) * r0]);
+        const seam = th * (1 - (E.lines?.[0]?.p[0]![1] ?? 0.5));
+        pile.add(metal, cube(len - 0.3, len + 0.12, e0, e1, wrap, seam), solid({ outer: [...arc(wrap), ...arc(wrap - BACK).reverse()], holes: [] }, 0, e1 - e0).rotateX(Math.PI / 2).translate(0, e1, 0));
+      }
       for (const e of E.prints ?? []) {
         const [w, tall] = [(e1 - e0) * e.w, th * e.tall];
         const t = picture(w, tall, 8, (g) => {
@@ -528,8 +542,17 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
         // The heatsink's end plate, with the ends of its pipes.
         const nickel = reg.mat({ color: '#8a8c90', metalness: 0.8, roughness: 0.4 });
         const [z0, z1] = [BACK + 4.5, th * (1 - E.cover) + 2];
-        pile.add(nickel, cube(len - 5, len - 4.4, yb + 9, yt - 9, z0, z1));
-        for (let i = 0; i < 5; i++) pile.add(nickel, new THREE.SphereGeometry(3, 16, 8).translate(len - 4.4, yb + (yt - yb) * (0.18 + i * 0.16), z0 + (z1 - z0) * (i % 2 ? 0.72 : 0.42)));
+        const { plates = [], pipes = [], copper } = E.sink ?? {};
+        for (const { p, ...q } of plates) pile.add(paint(q), alongX(p.map(on), len - 4, len - 0.2));
+        const cu = copper ? reg.mat({ color: '#c0703c', metalness: 0.9, roughness: 0.3 }) : nickel;
+        for (const [u, v, r0 = 3] of pipes) {
+          const [y, z] = on([u, v]);
+          // The closed end of a pipe, drawn out to a tip.
+          const shape: Pt[] = copper ? [[r0, 0], [r0, 9], [r0 * 0.9, 10.4], [r0 * 0.5, 11.6], [r0 * 0.36, 12.4], [r0 * 0.3, 13.6], [0.01, 14]] : [[r0, 0], [r0, 1.6], [r0 * 0.7, 3], [0.01, 3.6]];
+          pile.add(cu, turned(shape, 20).rotateY(Math.PI / 2).translate(len - (copper ? 15 : 5), y, z));
+        }
+        pile.add(E.sink ? dark : nickel, cube(len - 5, len - 4.4, yb + 9, yt - 9, z0, z1));
+        if (!E.sink) for (let i = 0; i < 5; i++) pile.add(nickel, new THREE.SphereGeometry(3, 16, 8).translate(len - 4.4, yb + (yt - yb) * (0.18 + i * 0.16), z0 + (z1 - z0) * (i % 2 ? 0.72 : 0.42)));
       }
     }
   }
@@ -634,11 +657,11 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const pitch = c.fe ? 2.1 : 1.9;
     // Over the board the fins stand clear of its parts, with the pipes running between.
     const lift = Math.max(BACK + 4.4, Math.min(BACK + 15, sinkTop - 9));
-    if (!c.fe && lift > BACK + 9) boardParts(Math.min(cutX - 3, len - 8), mid - half, lift);
+    if (!c.fe && lift > BACK + 9 && !B.board) boardParts(Math.min(cutX - 3, len - 8), mid - half, lift);
     // The card's middle falls between two fins, so none is seen exactly edge-on from straight behind.
     for (let x = 5 + ((len / 2 - 5 + pitch / 2) % pitch); x < len - 5; x += pitch) {
       if (Math.abs(x - mid) < half) continue;
-      const z0 = x > cutX ? (L.backFan ? BACK + 17 : BACK + 0.4) : lift;
+      const z0 = x > cutX ? (L.backFan ? BACK + 17 : BACK + 0.4) : L.plug.end && x > plugX - 24 ? Math.max(lift, BACK + 15) : lift;
       if (c.fe) {
         // The Founders fins stop at the fans, which sit down among them.
         const near = xs.find((f) => Math.abs(x - f) < r + 0.5);
@@ -646,6 +669,11 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
         fins.push([x - 0.25, x + 0.25, yb + 4, yt - 4, BACK, sinkTop]);
         if (fy - d > yb + 6) fins.push([x - 0.25, x + 0.25, yb + 4, fy - d, sinkTop, top], [x - 0.25, x + 0.25, fy + d, yt - 4, sinkTop, top]);
       } else fins.push([x - 0.2, x + 0.2, span(x)[0] + 2.5, span(x)[1] - 2.5, z0, sinkTop]);
+    }
+    // Beside a board that stops short of the edge they reach right up to the plate.
+    if (B.board) {
+      const [a, b] = back.notch ?? [cutX, cutX];
+      for (let x = 8; x < cutX - 4; x += pitch) if (x < a - 3 || x > b + 3) fins.push([x - 0.2, x + 0.2, yt - B.board * (yt - yb) + 1, yt - 2.5, BACK + 1, lift]);
     }
     pile.add(finM, c.fe ? cubes(fins) : shadedFins(fins));
     // Closes the sliver between the last fin and the frame.
@@ -687,7 +715,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const tall = Math.min(5, lift - z - 1);
     const choke = reg.mat({ color: '#3f4247', metalness: 0.3, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: 2 });
     const can = reg.mat({ color: '#9da0a6', metalness: 0.85, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: 2 });
-    const clear = (x: number) => L.plug.hidden || Math.abs(x - plugX) > plugW / 2 + 5;
+    const clear = (x: number) => L.plug.hidden || L.plug.end || Math.abs(x - plugX) > plugW / 2 + 5;
     const boxes: Box[] = [];
     const chips: Box[] = [];
     for (const [y, shift] of [[yt - 7.5, 0], [yt - 18, 3]] as const) {
@@ -726,8 +754,9 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const gold = reg.mat({ color: '#d9ad4d', metalness: 0.9, roughness: 0.28 });
     const z0 = BACK + 1.6;
     const z1 = z0 + 1.6;
-    const end = Math.min(cutX - 3, len - 8);
-    const b: Pt[] = [[2, 6.5], [40, 6.5], [40, 9], [45, 9], [45, 1], [46, 0], [56, 0], [57, 1], [57, 8], [59, 8], [59, 1], [60, 0], [129, 0], [130, 1], [130, 9], [133, 9], [133, 4], [142, 4], [142, 8], [138, 8], [138, yb + 2], [end, yb + 2], [end, yt - 1.8], [2, yt - 1.8]];
+    const end = Math.min(cutX - 3, plateEnd - 2, len - 8);
+    const top = yt - Math.max(1.8, (B.board ?? 0) * (yt - yb));
+    const b: Pt[] = [[2, 6.5], [40, 6.5], [40, 9], [45, 9], [45, 1], [46, 0], [56, 0], [57, 1], [57, 8], [59, 8], [59, 1], [60, 0], [129, 0], [130, 1], [130, 9], [133, 9], [133, 4], [142, 4], [142, 8], [138, 8], [138, yb + 2], [end, yb + 2], [end, top], [2, top]];
     pile.add(pcb, solid({ outer: b, holes: [] }, z0, z1, { bevel: 0.1 }));
     const pads: Box[] = [];
     for (let x = 46.2; x < 129; x += 1) if (x < 56 || x > 60) pads.push([x, x + 0.7, 0.6, 7, z0 - 0.08, z1 + 0.08]);
@@ -741,10 +770,12 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const springs = back.springs.map((q) => ({ ...q, hole: spring(q, 1.5) }));
     const corner = B.round ? { round: B.round } : { cut: B.cut ?? 4 };
     const far = B.far ? { round: B.far } : corner;
-    const whole = c.fe ? outline : plate(0, len, yb, yt, [corner, far, far, corner]);
+    const whole = c.fe ? outline : plate(0, plateEnd, yb, yt, wrap ? [corner, 0, 0, corner] : [corner, far, far, corner]);
     const outer = back.notch ? notched(whole, ...back.notch) : whole;
     const slots = c.fe ? xs.map((_, i) => feOpening(i === 1, FE_RIM)) : [...back.windows, ...back.slots, ...springs.map((q) => q.hole)];
-    pile.add(paint({ col: c.white && !B.pale ? '#cfd1d6' : B.col, fin: B.fin ?? 'plastic' }), solid({ outer, holes: back.fan ? [back.fan] : [] }, 0, BACK, { bevel: 0.5, slots }));
+    pile.add(paint({ col: c.white && !B.pale ? '#cfd1d6' : B.col, fin: B.fin ?? 'plastic' }), solid({ outer, holes: back.fan ? [back.fan] : [] }, 0, BACK, { bevel: B.bare ? 0.1 : 0.5, slots }));
+    // The board's pale raw edge.
+    if (B.bare) pile.add(paint({ col: '#c9b98f' }), solid({ outer: plate(0, plateEnd + 0.15, yb - 0.15, yt + 0.15, [corner, corner, corner, corner]), holes: [] }, 0.25, BACK - 0.25));
     for (const q of springs) {
       const m = paint({ col: B.pale ? q.colour : tone(q.colour), fin: 'metal' });
       const [w, h2] = [q.hx * 0.42, q.hy * 0.4];
@@ -766,7 +797,7 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
       pile.add(blackened, ...screw(2.1).map((g) => g.rotateX(-Math.PI / 2).translate(q.x, q.y, q.z + 0.1)));
     }
     // Through a deep gap the back of the board shows: the power plugs' soldered pins, small parts, a bare copper edge.
-    if (back.notch && back.notch[2] > 16 && !L.plug.hidden) {
+    if (back.notch && back.notch[2] > 16 && !L.plug.hidden && !B.board) {
       const [xa, xb, d] = back.notch;
       const z = BACK + 1.6;
       const lean = back.notch[3] ?? leanOf(d);
@@ -829,8 +860,20 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
     const z0 = BACK + 3.4;
     const pins = reg.mat({ color: '#c9a357', metalness: 0.9, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: 2 });
     const plastic = reg.mat({ color: c.white && !L.plug.dark ? '#e4e6ea' : '#191a1e', roughness: 0.85, polygonOffset: true, polygonOffsetFactor: 2 });
+    const socket = new Pile();
+    const sockets = new THREE.Group();
     // Where the power cables plug in, in the card's own frame (cables.ts).
-    group.userData.plug = { at: new THREE.Vector3(plugX, h - 0.4, z0 + 5), kind: c.plugs };
+    group.userData.plug = { at: new THREE.Vector3(plugX, h - 0.4, z0 + 5), kind: c.plugs, end: L.plug.end };
+    if (L.plug.deep) {
+      sockets.position.y = -L.plug.deep;
+      group.userData.plug.at.y -= L.plug.deep;
+    }
+    if (L.plug.end) {
+      // The same socket turned to face the far end, close to the top edge.
+      sockets.rotation.z = -Math.PI / 2;
+      sockets.position.set(plugX - h + 0.4, yt - plugW / 2 - 1 + plugX, 0);
+      group.userData.plug.at.set(plugX, yt - plugW / 2 - 1, z0 + 5);
+    }
     for (let i = 0; i < n; i++) {
       const x = plugX - ((n - 1) * 24) / 2 + i * 24;
       const small = c.plugs === '16pin';
@@ -841,14 +884,16 @@ export function styledGpu(c: GpuInput, reg: GpuRegistry): StyledGpu {
           const px = x + (a - (cols - 1) / 2) * pitch;
           const pz = z0 + (small ? 4.9 : 2.9) + b * (small ? 2.9 : 4.4);
           slots.push(quad(px - hole / 2, px + hole / 2, pz - hole / 2, pz + hole / 2));
-          pile.add(pins, cube(px - 0.45, px + 0.45, h - 10, h - 3, pz - 0.45, pz + 0.45));
+          socket.add(pins, cube(px - 0.45, px + 0.45, h - 10, h - 3, pz - 0.45, pz + 0.45));
         }
       if (small) for (let a = 0; a < 4; a++) slots.push(quad(x + (a - 1.5) * 1.9 - 0.6, x + (a - 1.5) * 1.9 + 0.6, z0 + 1, z0 + 2.2));
-      pile.add(plastic, upright(quad(x - w / 2, x + w / 2, z0, z0 + d), h - 12, h - 0.4, slots, 0.35));
-      pile.add(dark, cube(x - w / 2 + 0.6, x + w / 2 - 0.6, h - 13, h - 11, z0 + 0.5, z0 + d - 0.5));
+      socket.add(plastic, upright(quad(x - w / 2, x + w / 2, z0, z0 + d), h - 12, h - 0.4, slots, 0.35));
+      socket.add(dark, cube(x - w / 2 + 0.6, x + w / 2 - 0.6, h - 13, h - 11, z0 + 0.5, z0 + d - 0.5));
       // The clip's catch.
-      pile.add(plastic, cube(x - 2.6, x + 2.6, h - 7, h - 1, z0 + d - 0.1, z0 + d + 1.2));
+      socket.add(plastic, cube(x - 2.6, x + 2.6, h - 7, h - 1, z0 + d - 0.1, z0 + d + 1.2));
     }
+    socket.into(sockets, reg);
+    group.add(sockets);
   }
 
   // ----- fans -----
