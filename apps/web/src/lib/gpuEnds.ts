@@ -13,12 +13,25 @@ type Spot = [u: number, v: number];
 export interface GpuEnd {
   /** The shroud stops this far down and the heatsink's end plate and pipe ends show below it. */
   cover?: number;
+  /** What shows there instead of the usual end plate and row of five pipe ends. */
+  sink?: {
+    /** Flat metal pieces standing in the opening. */
+    plates?: (Paint & { p: Spot[] })[];
+    /** Pipe ends, with their radius in mm. */
+    pipes: [u: number, v: number, r?: number][];
+    /** Bare copper pipes with drawn-out tips, not nickel ones. */
+    copper?: 1;
+  };
+  /** The backplate's sheet bends over the end with this radius (mm) and comes down it. */
+  wrap?: number;
   /** Raised or dark flat pieces, `up` mm proud (0.35 when left out). */
   pieces?: (Paint & { p: Spot[]; up?: number })[];
   /** Seams and grooves. */
   lines?: { p: Spot[]; w?: number; col?: string }[];
   /** Threaded holes for a support bracket. */
   holes?: Spot[];
+  /** Round-headed screws. */
+  screws?: Spot[];
   /** Words or a mark, the right way up with the backplate on top as in a tower case. */
   prints?: (TextOpts & { s?: string; d?: Draw; at: Spot; w: number; tall: number; ink: string })[];
 }
@@ -46,6 +59,9 @@ const ZOTAC: GpuEnd = {
 const OPEN: GpuEnd = { cover: 0.52 };
 const MSI_WORD: NonNullable<GpuEnd['prints']>[number] = { s: 'msi', at: [0.5, 0.66], w: 0.2, tall: 0.2, ink: '#08090a', style: 'italic 900', stretch: 1.3 };
 const VENTUS_HOLES = three(0.88);
+
+/** The metal of the back bends round the end and meets the front's half in a seam, two screws just above it (HWCooling's RX 7800 XT). */
+const NITRO_7: GpuEnd = { wrap: 9, lines: [{ p: [[0, 0.51], [1, 0.51]], w: 0.7, col: '#2a2b2c' }], screws: [[0.2, 0.575], [0.8, 0.575]] };
 
 export const ENDS: Partial<Record<GpuLookId, GpuEnd>> = {
   fe: { holes: [[0.32, 0.84], [0.7, 0.84]] },
@@ -146,6 +162,33 @@ export const ENDS: Partial<Record<GpuLookId, GpuEnd>> = {
   'zotac-solid': { ...ZOTAC, lines: [{ p: [[0.503, 0.2], [0.503, 0.82]], w: 1.4, col: '#c8ad7d' }] },
   'zotac-twin': ZOTAC,
   'zotac-amp': { ...ZOTAC, lines: [{ p: [[0.503, 0.2], [0.503, 0.82]], w: 1.4, col: '#c09a72' }] },
+  'sapphire-nitro-7': NITRO_7,
+  'sapphire-nitro-79': NITRO_7,
+  // Three small fans' shroud stops low; copper pipe ends stand out of the fins above it.
+  'gb-low': {
+    cover: 0.44,
+    sink: { pipes: [[0.86, 0.5, 3], [0.36, 0.6, 3]], copper: 1 },
+    pieces: [
+      { col: '#1b1c1f', p: [[0.96, 0.22], [0.2, 0.22], [0.09, 0.4], [0.83, 0.4]], up: 0.2 },
+      ...range(8, (i) => ({ col: '#2f3034', up: 0.4, p: ((v, s): Spot[] => [[0.945 - s, v], [0.2 - s, v], [0.2 - s, v + 0.011], [0.945 - s, v + 0.011]])(0.232 + i * 0.02, i * 0.0145) })),
+    ],
+  },
+  // The shroud covers the fans' half. A steel strip with three screw holes stands between it and the backplate.
+  'pny-slim': {
+    cover: 0.5,
+    sink: { plates: [{ col: '#b4b7bb', fin: 'metal', p: [[0.02, 0.66], [0.61, 0.66], [0.61, 0.8], [0.02, 0.8]] }], pipes: [[0.68, 0.62, 2.4], [0.8, 0.7, 2.4], [0.92, 0.62, 2.4]] },
+    holes: [[0.08, 0.73], [0.3, 0.73], [0.52, 0.73]],
+  },
+  // Closed over the fans; above that a frame round the fins, with a bright bar close under the backplate.
+  'asrock-taichi': {
+    cover: 0.53,
+    sink: { plates: [{ col: '#a9acb1', fin: 'metal', p: [[0.12, 0.71], [0.88, 0.71], [0.88, 0.85], [0.12, 0.85]] }], pipes: [0.2, 0.35, 0.5, 0.65, 0.8].map((u): [number, number, number] => [u, 0.6, 2.5]) },
+    pieces: [
+      { col: '#1b1c1f', up: 0.1, p: [[0, 0.5], [0.08, 0.5], [0.08, 0.98], [0, 0.98]] },
+      { col: '#1b1c1f', up: 0.1, p: [[0.92, 0.5], [1, 0.5], [1, 0.98], [0.92, 0.98]] },
+    ],
+    lines: [{ p: [[0.02, 0.2], [0.3, 0.12], [0.7, 0.12], [0.98, 0.2]], w: 0.8 }],
+  },
   pny: OPEN,
   'pny-argb': OPEN,
   'xfx-swift': OPEN,
