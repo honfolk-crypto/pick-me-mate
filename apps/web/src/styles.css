@@ -212,7 +212,8 @@ button.pill:hover:not(:disabled){text-decoration:underline}
 
 @media(max-width:900px){
   /* Phones and small tablets: the 3D view stays on top while the open tab scrolls under it, tabs along the bottom. */
-  main.bench{display:flex;flex-direction:column;padding:0 0 calc(76px + env(safe-area-inset-bottom))}
+  main.bench{display:flex;flex-direction:column;padding:0 0 16px}
+  main.bench~footer{padding-bottom:calc(86px + env(safe-area-inset-bottom))} /* clear of the tab bar, so its links can be tapped */
   .stage-area{order:0;position:sticky;top:var(--header-h);z-index:5;height:clamp(230px,38dvh,440px);flex:none}
   .stage-box{border-radius:0}
   .stage-mode{top:8px;left:8px}

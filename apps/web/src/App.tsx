@@ -3,7 +3,7 @@ import { ForgotPasswordPage, LoginPage, RegisterPage, ResetPasswordPage, VerifyE
 import { BuildPage } from './BuildPage';
 import { Builder } from './Builder';
 import { Gallery } from './Gallery';
-import { Conduct, Privacy, Terms } from './Legal';
+import { Conduct, Credits, Privacy, Terms } from './Legal';
 import { PriceHistoryPage } from './PriceHistoryPage';
 import { ProductCategory, Products } from './Products';
 import { SettingsPage } from './Settings';
@@ -29,6 +29,7 @@ export function App() {
       <Route path="/terms" element={<Terms />} />
       <Route path="/conduct" element={<Conduct />} />
       <Route path="/privacy" element={<Privacy />} />
+      <Route path="/credits" element={<Credits />} />
       <Route path="*" element={<Builder />} />
     </Routes>
   );
