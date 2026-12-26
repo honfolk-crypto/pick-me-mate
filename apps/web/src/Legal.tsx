@@ -430,6 +430,7 @@ export function Credits() {
 
       <Sec id="makers" title="The makers' own websites">
         <p>The other part pictures come from the makers' own websites, and are marked the same way.</p>
+        <p>In the 3D view, most ASRock motherboards wear ASRock's own product photos, as shown by shops that sell them.</p>
       </Sec>
     </LegalPage>
   );
