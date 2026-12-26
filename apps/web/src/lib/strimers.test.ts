@@ -24,6 +24,7 @@ describe('Strimers', () => {
   it('fit in most case shapes, clear of the other parts', () => {
     const all = builds();
     const shown = { board: 0, cpu: 0, gpu: 0 };
+    const even = { board: 0, cpu: 0, gpu: 0 };
     const bad: string[] = [];
     for (const s of all) {
       const m = buildPcModel({ ...s, strimers: WIRELESS }, { airflow: false });
@@ -31,7 +32,14 @@ describe('Strimers', () => {
       const wires = m.group.children.find((o) => o.userData.cables);
       const at = (wires?.userData.cables ?? []).indexOf('gpu');
       const hole = (wires?.userData.ways?.[at] as THREE.Curve<THREE.Vector3> | undefined)?.getPoint(1);
-      for (const id of CABLE_IDS) if (m.cables?.[id] === 'strimer') shown[id]++;
+      for (const id of CABLE_IDS) {
+        if (m.cables?.[id] !== 'strimer') continue;
+        shown[id]++;
+        // An even band bends in one plane only, so it stays level with its plug the whole way.
+        const way = wires!.userData.ways[wires!.userData.cables.indexOf(id)] as THREE.Curve<THREE.Vector3>;
+        const across = way.getPoints(20).map((q) => (id === 'board' ? q.y : q.x));
+        if (Math.max(...across) - Math.min(...across) < 1) even[id]++;
+      }
       for (const mesh of strips(m)) for (const k of touching(s, m, [mesh], mesh.userData.strimer === 'gpu' ? hole : undefined, 36)) bad.push(`${s.case!.slug} ${mesh.userData.strimer}: ${k}`);
       m.dispose();
     }
@@ -40,6 +48,10 @@ describe('Strimers', () => {
     expect(shown.board / all.length).toBeGreaterThan(0.85);
     expect(shown.cpu / all.length).toBeGreaterThan(0.85);
     expect(shown.gpu / all.length).toBeGreaterThan(0.75);
+    expect(even.board / shown.board).toBeGreaterThan(0.95);
+    expect(even.cpu / shown.cpu).toBeGreaterThan(0.95);
+    // Fans on the floor push some of the card's to one side.
+    expect(even.gpu / shown.gpu).toBeGreaterThan(0.7);
   }, 120_000);
 
   it('are as wide as the real ones', () => {

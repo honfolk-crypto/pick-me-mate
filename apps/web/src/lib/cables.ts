@@ -168,8 +168,56 @@ function sharpest(curve: THREE.Curve<THREE.Vector3>): number {
   return least;
 }
 
+/** Ways that keep a flat band flat: it bends in one plane only, square to its row, so both its edges run alike. */
+function flatWays(from: THREE.Vector3, go: THREE.Vector3, to: THREE.Vector3, n: THREE.Vector3): { curve: THREE.Curve<THREE.Vector3>; within: THREE.Vector3[] }[] {
+  const cubic = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3) => ({ curve: new THREE.CubicBezierCurve3(a, b, c, d), within: [a, b, c, d] });
+  const gap = to.clone().sub(from);
+  const same = go.dot(n);
+  if (same > 0.9) {
+    // Out and back again: an even arch from the level of the higher end, and straight in from there.
+    const lift = gap.dot(n);
+    const [a, d] = [from.clone().addScaledVector(n, Math.max(0, lift)), to.clone().addScaledVector(n, Math.max(0, -lift))];
+    const span = a.distanceTo(d);
+    return [0.6, 0.5, 0.75, 0.4, 0.95].map((h) => {
+      const up = (span * h * 4) / 3;
+      const { curve: arch, within } = cubic(a, a.clone().addScaledVector(n, up), d.clone().addScaledVector(n, up), d);
+      arch.arcLengthDivisions = 40;
+      const path = new THREE.CurvePath<THREE.Vector3>();
+      if (lift > 0.5) path.add(new THREE.LineCurve3(from, a));
+      path.add(arch);
+      if (lift < -0.5) path.add(new THREE.LineCurve3(d, to));
+      return { curve: path, within: [from, ...within, to] };
+    });
+  }
+  const [ahead, down] = [gap.dot(go), -gap.dot(n)];
+  if (down < 15) return [];
+  // Straight on, a little to one side: the same soft bend at both ends.
+  if (same < -0.9) return [0.45, 0.35, 0.6].map((k) => cubic(from, from.clone().addScaledVector(go, down * k), to.clone().addScaledVector(n, down * k), to));
+  // Round one corner, or where that is too close to the glass, over the edge and back in.
+  if (ahead > 15) {
+    const corner = to.clone().addScaledVector(n, down);
+    const round = [70, 50, 34, 24].filter((r) => r < Math.max(ahead, down)).map((r) => ({ curve: bent([from, corner, to], r, r), within: [from, corner, to] }));
+    return [...[0.56, 0.7, 0.85].map((k) => cubic(from, from.clone().addScaledVector(go, ahead * k), to.clone().addScaledVector(n, down * k), to)), ...round];
+  }
+  return [40, 32, 25, 18].flatMap((arm) => [0.6, 0.8].map((k) => cubic(from, from.clone().addScaledVector(go, arm), to.clone().addScaledVector(n, down * k), to)));
+}
+
+/** A flat way that eases over to one side, square to the plug and to the hole at its ends. */
+class Sway extends THREE.Curve<THREE.Vector3> {
+  constructor(
+    private way: THREE.Curve<THREE.Vector3>,
+    private side: THREE.Vector3,
+  ) {
+    super();
+    this.arcLengthDivisions = 40;
+  }
+  getPoint(t: number, to = new THREE.Vector3()) {
+    return to.copy(this.way.getPoint(t)).addScaledVector(this.side, THREE.MathUtils.smootherstep(t, 0, 1));
+  }
+}
+
 /** The clear way for a cable from its plug to one of the exits, or null when every way is blocked. */
-function wayFor(plug: CablePlug, exits: Exits, s: CableSpace, gentle = 0): { curve: THREE.Curve<THREE.Vector3>; exit: Exit; roll: number } | null {
+function wayFor(plug: CablePlug, exits: Exits, s: CableSpace, gentle = 0, flat?: 'straight' | 'sway'): { curve: THREE.Curve<THREE.Vector3>; exit: Exit; roll: number } | null {
   const from = startOf(plug);
   const go = leaving(plug);
   const half = ribbonWidth(plug) / 2;
@@ -223,6 +271,21 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace, gentle = 0): { cur
     }
     return roll;
   };
+  if (flat) {
+    // How far each hole is out of line with the plug: none for a straight way, else the least first.
+    const off = (e: Exit) => q.copy(e.at).sub(from).dot(plug.row);
+    const line = exits.filter((e) => Math.abs((e.out ?? Z).dot(plug.row)) < 0.1 && Math.abs(off(e)) < (flat === 'sway' ? 110 : 0.5));
+    if (flat === 'sway') line.sort((a, b) => Math.abs(off(a)) - Math.abs(off(b)));
+    for (const exit of line) {
+      const side = plug.row.clone().multiplyScalar(off(exit));
+      for (const { curve, within } of flatWays(from, go, exit.at.clone().sub(side), exit.out ?? Z)) {
+        const way = flat === 'sway' ? new Sway(curve, side) : curve;
+        const roll = fits(way, flat === 'sway' ? [...within, ...within.map((v) => v.clone().add(side))] : within, exit);
+        if (roll !== null) return { curve: way, exit, roll };
+      }
+    }
+    return null;
+  }
   // Only as far out as the glass allows.
   const arms = [18, 26, 12, 34, 8, 5].filter((d) => s.bounds.containsPoint(q.copy(from).addScaledVector(go, d + thick)));
   for (const exit of exits) {
@@ -276,10 +339,16 @@ function slot(w: number, h: number, up: number, ring = 0): THREE.BufferGeometry 
 }
 
 export function buildCable(plug: CablePlug, exits: Exits, space: CableSpace): Cable | null {
+  // A Strimer is a stiff flat band, so the ways that don't pull it sideways come first, then those that ease over evenly,
+  // and of each the ones without a sharp bend.
+  const tiers: [number, ('straight' | 'sway')?][] = plug.strip ? [[20, 'straight'], [12, 'straight'], [20, 'sway'], [12, 'sway'], [26], [15], [0]] : [[0]];
+  let way: ReturnType<typeof wayFor> = null;
   // Close to the glass the plug is pushed right home and the wires turn at once.
-  // A Strimer is stiff, so of its ways the one without a sharp bend comes first.
-  let way = plug.strip ? (wayFor(plug, exits, space, 26) ?? wayFor(plug, exits, space, 15) ?? wayFor(plug, exits, space)) : wayFor(plug, exits, space);
-  if (!way) way = wayFor((plug = { ...plug, tall: plug.tall - 6 }), exits, space);
+  for (const p of [plug, { ...plug, tall: plug.tall - 6 }]) {
+    for (const [gentle, flat] of tiers) if ((way ??= wayFor(p, exits, space, gentle, flat))) break;
+    plug = p;
+    if (way) break;
+  }
   if (!way) return null;
   const { curve, exit, roll } = way;
   const fr = frames(curve, plug.row, roll);
@@ -370,7 +439,7 @@ function strimer(plug: CablePlug, s: Strip, { curve, exit }: { curve: THREE.Curv
   const side = new THREE.Vector3().crossVectors(plug.out, plug.row);
   const plugs = plug.shells.map((q) => boxIn(plug.at, plug.row, side, plug.out, q.w, q.d, -2, plug.tall - (plug.leave ? 0 : 2), q.at));
   // Clear combs hold the guides together along the way, a short lip showing either side.
-  const combs = [0.34, 0.68].flatMap((t) => {
+  const combs = [1 / 3, 2 / 3].flatMap((t) => {
     const f = fr[Math.round(t * STEPS)]!;
     const n = new THREE.Vector3().crossVectors(f.u, f.v);
     return [-1, 1].map((e) => boxIn(f.p.clone().addScaledVector(f.u, (e * (ribbonWidth(plug) + 1.6)) / 2), f.u, f.v, n, 1.6, BAND * 2 + 0.6, -4, 4));

@@ -2081,12 +2081,25 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const q = strimerById(s.strimers?.[name]?.model);
       return q && (!plug || q.plug === plug) ? q : null;
     };
+    /** The case's own openings in the tray that a Strimer can go straight into, its row (x or y) at `mid`; nearest first. */
+    const straight = (mid: number, wide: number, flat: boolean, away: (v: number) => number | null): Exit[] =>
+      (C.inv || behind ? [] : cableHoles)
+        .flatMap(({ r: [x0, v0, x1, v1], y }) => {
+          const [a0, a1, b0, b1] = flat ? [x0, x1, v0, v1] : [v0, v1, x0, x1];
+          const far = away((b0 + b1) / 2);
+          return y !== undefined || b1 - b0 < 12 || a0 > mid - wide / 2 || a1 < mid + wide / 2 || far === null ? [] : [{ far, exit: { at: flat ? at(mid, (b0 + b1) / 2) : at((b0 + b1) / 2, mid), real: true } }];
+        })
+        .sort((a, b) => a.far - b.far)
+        .map((q) => q.exit);
     if (main) {
       const y = C.bd.y + main[1] + main[3] / 2;
       const p = atxPlug(plug(main), Z, Y, 24);
       const q = picked('board');
       const exits = holes([...beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))), ...(behind ? NOTCH.map(([x, y1]) => at(x, y1)) : [])]);
-      if (main[3] > main[2] && !(q && lay('board', strimerPlug(p, q), exits))) lay('board', p, exits);
+      const band = q && strimerPlug(p, q);
+      // The wide band wants a wider arch, so a hole a little further out.
+      const wide = band ? [...straight(y, ribbonWidth(band), false, (x) => (x > edge + 12 && x < edge + 70 ? x : null)), ...holes([38, 32, 44, 28, 50].map((d) => edge + d).filter((x) => !behind && !slanted && x < end - 11).map((x) => at(x, y)))] : [];
+      if (main[3] > main[2] && !(band && lay('board', band, [...wide, ...exits]))) lay('board', p, exits);
     }
     const above = (x: number) => holes([14, 10, 20, 8].filter((up) => C.bd.y - up - 9 > R + t).map((up) => at(x, C.bd.y - up)));
     const xOf = (q: MoboLayout['boxes'][number]) => C.bd.x + q[0] + q[2] / 2;
@@ -2096,7 +2109,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const joined = () => {
       const x = pair.reduce((n, q) => n + xOf(q), 0) / pair.length;
       const p = atxPlug(plug(pair[0]!).setX(x - D / 2), Z, X, 8);
-      return lay('cpu', strimerPlug({ ...p, shells: pair.map((q) => ({ ...p.shells[0]!, at: xOf(q) - x })) }, eps!), above(x));
+      const band = strimerPlug({ ...p, shells: pair.map((q) => ({ ...p.shells[0]!, at: xOf(q) - x })) }, eps!);
+      const higher = holes([32, 26, 38, 20].filter((up) => C.bd.y - up - 9 > R + t).map((up) => at(x, C.bd.y - up)));
+      return lay('cpu', band, [...straight(x, ribbonWidth(band), true, (v) => (v < C.bd.y - 8 ? -v : null)), ...higher, ...above(x)]);
     };
     const lit = !!eps && pair.length > 0 && joined();
     for (const q of cpu) if (!lit || !pair.includes(q)) lay('cpu', atxPlug(plug(q), Z, X, 8), above(xOf(q)));
@@ -2110,12 +2125,35 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const p = gpuPlug(socket, turn(new THREE.Vector3(0, 1, 0)), turn(new THREE.Vector3(1, 0, 0)), kind);
       // Failing a way from below, just above the card; else further up or down the tray.
       const ys = [-30, -45, -62, 40, 70, 100, 130, -90].map((d) => top + d).filter((y) => y > C.bd.y + 10 && y < Math.min(B, shrouded ? shroudTop(C) : B) - 20);
-      const ways = (w: CablePlug) => [...fromBelow(socket, w), ...holes(ys.flatMap((y) => beside.map((x) => at(x, y))))];
+      const ways = (w: CablePlug) => [...(w.strip ? straightDown(socket, w) : []), ...fromBelow(socket, w), ...holes(ys.flatMap((y) => beside.map((x) => at(x, y))))];
       const q = picked('gpu', kind);
       // An angled plug can be turned either way; down past the card is the usual one.
       const tries = q ? (q.angled ? [-1, 1].map((d) => strimerPlug(p, q, new THREE.Vector3().crossVectors(p.out, p.row).multiplyScalar(d))) : [strimerPlug(p, q)]) : [];
       tries.sort((a, b) => (a.leave?.y ?? 0) - (b.leave?.y ?? 0));
       if (!tries.some((w) => lay('gpu', w, ways(w)))) lay('gpu', p, ways(p));
+    }
+    /** For a Strimer, the ways that keep its band even, most of them in line with its plug: down into the power supply's cover, or under the card to the tray below the board. */
+    function straightDown(socket: THREE.Vector3, p: CablePlug): Exit[] {
+      if (Math.abs(p.row.x) < 0.99) return [];
+      const low = H / 2 - Math.min(...[...cardBoxes].map((q) => q.min.y));
+      const [x, bh, wide] = [socket.x + D / 2, boardSize(M)[1], ribbonWidth(p)];
+      const top = shrouded ? shroudTop(C) : B;
+      const cover = new Set(obstacles.filter((q) => shroudBoxes.has(q)));
+      // Where the band starts down from.
+      const z = socket.z + p.tall + W / 2;
+      const down = !shrouded || top < low + 12 ? [] : [-30, -45, -15, 6, 0, 12, -60, -80].map((d) => z + d).filter((v) => v > trayZ + 14 && v < W - t - 13);
+      const own = down.flatMap((v) => cableHoles.filter(({ r: [x0, v0, x1, v1], y }) => y !== undefined && v1 - v0 >= 12 && v1 - v0 < 60 && x0 <= x - wide / 2 && x1 >= x + wide / 2 && Math.abs((v0 + v1) / 2 - v) < 8).map(({ r }) => (r[1] + r[3]) / 2));
+      const into = (v: number, real: boolean): Exit => ({ at: P(x, top - 0.5, v), out: Y, along: X, into: cover, real });
+      const free = C.bd.y + bh + 14;
+      return [
+        ...own.map((v) => into(v, true)),
+        ...straight(x, wide, true, (v) => (v > Math.max(low + 12, free) ? v : null)),
+        ...down.map((v) => into(v, false)),
+        // Last of these, close under the board, over fans on the floor.
+        ...holes([...[30, 45, 60, 80, 105, 20].map((d) => Math.max(low + d, free)), Math.max(low + 20, free - 8.3)].filter((y) => y < top - 14).map((y) => at(x, y))),
+        // Failing those, beside the board, far enough out for the whole width of the band.
+        ...holes([4, 14].map((d) => edge + wide / 2 + d).filter((x1) => x1 + wide / 2 < end).flatMap((x1) => [30, 38, 46, 60, 75, 24].map((d) => low + d).filter((y) => y < top - 14).map((y) => at(x1, y)))),
+      ];
     }
     /**
      * The ways up to the card from below it, as builders route it: the case's own openings in the tray or the power supply's
