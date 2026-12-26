@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { airCoolerHeight, allDrives, radiatorStack, effectiveGpuKit, effectiveGpuMount, GPU_KITS, gpuKitsFor, gpuMounts, applyRadiatorFans, buildFanState, buildNotes, buildWarnings, caseFanSlots, checkCompat, cpuMemSpeed, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions, zoneBlockedByCooler } from './index';
+import { airCoolerHeight, allDrives, radiatorStack, effectiveGpuKit, effectiveGpuMount, GPU_KITS, gpuKitsFor, gpuMounts, applyRadiatorFans, buildFanState, buildNoteList, buildNotes, buildWarnings, caseFanSlots, checkCompat, cpuMemSpeed, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions, zoneBlockedByCooler } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -153,6 +153,20 @@ describe('buildNotes', () => {
     expect(buildNotes({ cpu: f }).some((n) => msg.test(n))).toBe(true);
     expect(buildNotes({ cpu: f, gpu: gpu320 }).some((n) => msg.test(n))).toBe(false);
     expect(buildNotes({ cpu }).some((n) => msg.test(n))).toBe(false);
+  });
+});
+
+describe('buildNoteList', () => {
+  it('gives every note and warning a title, and tells things to do from plain facts', () => {
+    const b = { case: o11, cool: aio240, radPos: 'top', cpu, gpu: by('gpu-msi-geforce-rtx-5090-32g-suprim-soc'), psu: psuAtx } as any;
+    const list = buildNoteList(b);
+    expect(list.map((n) => n.text)).toEqual(buildNotes(b));
+    expect(list.every((n) => n.title.length > 0 && n.title.length <= 55)).toBe(true);
+    const psu = list.find((n) => /recommends at least/.test(n.text))!;
+    expect(psu).toMatchObject({ todo: true, categories: ['psu'] });
+    expect(psu.text).toContain(`Yours is ${psuAtx.specs.w} W`);
+    expect(list.find((n) => n.title === 'Radiator position')?.todo).toBeUndefined();
+    expect(buildWarnings({ cpu }).every((w) => w.title)).toBe(true);
   });
 });
 
