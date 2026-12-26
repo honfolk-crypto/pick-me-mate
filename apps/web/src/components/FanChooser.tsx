@@ -34,7 +34,9 @@ const specs = (p: PartDto) => p.specs as unknown as FanSpecs;
 /** Every fan that fits a position, as pictures with prices. Pressing one puts it in the build and leaves the list open. */
 export function FanChooser({ size, row, fans, own, value, lights, onLights, onPick, onClose }: Props) {
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => box.current?.scrollIntoView({ block: 'nearest' }), []);
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: 'nearest' });
+  }, []);
   const [q, setQ] = useState('');
   const [brand, setBrand] = useState('');
   const [shown, setShown] = useState(PAGE);
