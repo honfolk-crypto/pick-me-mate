@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { api } from '../api';
+import { achievementsFor } from '../lib/achievements';
+import { LevelChip } from './LevelChip';
 import { ProductsMenu } from './ProductsMenu';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -12,7 +14,7 @@ export function SiteHeader({ children, hideLogin = false }: { children?: ReactNo
   useEffect(() => {
     if (hideLogin) return;
     let live = true;
-    api.me().then((r) => live && setLoggedIn(!!r.user), () => {});
+    api.me().then((r) => { if (live) { setLoggedIn(!!r.user); achievementsFor(r.user); } }, () => {});
     return () => { live = false; };
   }, [hideLogin]);
   const next = encodeURIComponent(pathname + search);
@@ -32,6 +34,7 @@ export function SiteHeader({ children, hideLogin = false }: { children?: ReactNo
       </nav>
       <div className="actions">
         {children}
+        <LevelChip className="hide-sm" />
         {loggedIn === false && <Link className="btn" to={`/login?next=${next}`}>Log in</Link>}
         {loggedIn && pathname !== '/account' && <Link className="btn" to="/account">Account</Link>}
         <ThemeToggle />

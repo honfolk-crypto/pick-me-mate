@@ -1,5 +1,6 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
+import { awardQuietly } from '../achievements';
 import type { AppDeps } from '../app';
 import { priceBuild } from '../buildPrice';
 import { HttpError } from '../errors';
@@ -104,6 +105,7 @@ export const galleryRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, send
         );
       }
     });
+    if (body.public) await awardQuietly(db, req.userId, [row.data], req.log);
     const fresh = (await db.query(`select b.*, ${buildExtrasSql('$2')} from builds b where b.id = $1`, [row.id, req.userId]))[0];
     return toDto(fresh, req.userId);
   });
@@ -120,22 +122,23 @@ export const galleryRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, send
   });
 
   const likeTarget = async (slug: string) => {
-    const row = (await db.query('select id from builds where slug = $1 and is_public', [slug]))[0];
+    const row = (await db.query('select id, user_id from builds where slug = $1 and is_public', [slug]))[0];
     if (!row) throw new HttpError(404, 'Build not found');
-    return row.id as number;
+    return row as { id: number; user_id: number | null };
   };
   const likeCount = async (id: number) => (await db.query<{ n: number }>('select count(*)::int as n from build_likes where build_id = $1', [id]))[0]!.n;
 
   app.post('/api/builds/:slug/like', { config: { rateLimit: { max: 60, timeWindow: '1 minute' } } }, async (req) => {
     if (!req.userId) throw new HttpError(401, 'Log in to like builds');
-    const id = await likeTarget(slugParam.parse(req.params).slug);
+    const { id, user_id: owner } = await likeTarget(slugParam.parse(req.params).slug);
     await db.query('insert into build_likes (build_id, user_id) values ($1,$2) on conflict do nothing', [id, req.userId]);
+    await awardQuietly(db, owner, [], req.log);
     return { liked: true, likes: await likeCount(id) };
   });
 
   app.delete('/api/builds/:slug/like', async (req) => {
     if (!req.userId) throw new HttpError(401, 'Log in to like builds');
-    const id = await likeTarget(slugParam.parse(req.params).slug);
+    const { id } = await likeTarget(slugParam.parse(req.params).slug);
     await db.query('delete from build_likes where build_id = $1 and user_id = $2', [id, req.userId]);
     return { liked: false, likes: await likeCount(id) };
   });

@@ -11,6 +11,7 @@ import { ShareDialog } from './components/ShareDialog';
 import { Compat } from './components/Compat';
 import { FanEditor } from './components/FanEditor';
 import { ThemeToggle } from './components/ThemeToggle';
+import { LevelChip } from './components/LevelChip';
 import { Menu } from './components/Menu';
 import { ProductsMenu } from './components/ProductsMenu';
 import { Toast } from './components/Toast';
@@ -25,9 +26,10 @@ import { PriceKey } from './components/PriceCompare';
 import { PowerUse } from './components/PowerUse';
 import { CoolingNotes, Preview } from './components/Preview';
 import { getCategory, refreshCatalog } from './lib/catalog';
+import { achievementsFor, lookAtBuild, refreshAchievements } from './lib/achievements';
 import { loadBuildParts } from './lib/loadBuild';
 import { draftFor, keepDraft, readStored } from './lib/draft';
-import { boardEffect, initialState, reducer, toBuildData, toResolved, type Parts } from './store';
+import { boardEffect, initialState, reducer, toBuildData, toResolved, type Action, type BuilderState, type Parts } from './store';
 
 /** A cog, for the Account settings link. */
 const GEAR_ICON = 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z';
@@ -46,7 +48,21 @@ export function Builder() {
   // Coming back another day: the build left in this browser, put back even if it was never saved.
   const [stored] = useState(() => (kept ? null : readStored()));
   const [restoring, setRestoring] = useState(() => !slug && !!stored);
-  const [state, dispatch] = useReducer(reducer, kept?.state ?? initialState);
+  const [state, send] = useReducer(reducer, kept?.state ?? initialState);
+  /** The build before the last change the person made, or null after a build was only opened: opening one earns nothing. */
+  const beforeEdit = useRef<BuilderState | null>(null);
+  const stateNow = useRef(state);
+  stateNow.current = state;
+  const dispatch = useCallback((a: Action) => {
+    if (a.type === 'load' || a.type === 'restore' || a.type === 'clear') beforeEdit.current = null;
+    else if (a.type !== 'select' && a.type !== 'spin') beforeEdit.current = stateNow.current;
+    send(a);
+  }, []);
+  useEffect(() => {
+    const was = beforeEdit.current;
+    beforeEdit.current = null;
+    if (was) lookAtBuild(was, state);
+  }, [state]);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [user, setUser] = useState<User | null>(null);
   const [emailEnabled, setEmailEnabled] = useState(false);
@@ -66,7 +82,7 @@ export function Builder() {
   const panelRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useSearchParams();
 
-  useEffect(() => { api.me().then((r) => { setUser(r.user); setEmailEnabled(!!r.emailEnabled); }, () => {}); }, []);
+  useEffect(() => { api.me().then((r) => { setUser(r.user); achievementsFor(r.user); setEmailEnabled(!!r.emailEnabled); }, () => {}); }, []);
 
   // Open a shared or saved build from /b/:slug.
   useEffect(() => {
@@ -197,6 +213,7 @@ export function Builder() {
       const full = res.share ? res : await api.getBuild(res.slug);
       setSaved({ slug: full.slug, owned: full.owned });
       setSavedBuild(full);
+      refreshAchievements();
       navigate(`/b/${res.slug}`, { replace: true });
       if (!quiet) setMessage({ text: user ? (full.share.public ? 'Saved. Its gallery page shows the new parts too.' : 'Saved to your account.') : 'Saved. Anyone with the link can open it; log in to keep it listed under your account.' });
       return full;
@@ -242,6 +259,7 @@ export function Builder() {
   const logout = async () => {
     await api.logout().catch(() => {});
     refreshCatalog();
+    achievementsFor(null);
     setUser(null);
     setSaved((s) => (s ? { ...s, owned: false } : s));
   };
@@ -345,6 +363,7 @@ export function Builder() {
         </nav>
         <input className="name show-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
         <div className="actions">
+          <LevelChip className="hide-sm" />
           {user ? (
             <Menu label="Account" className="hide-sm" icon={<Icon d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />}>
               <div className="menu-note">Signed in as<br /><b>{user.username ?? user.email}</b></div>
@@ -361,6 +380,7 @@ export function Builder() {
             <Link className="btn menu-link" to="/products"><Icon d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />Products</Link>
             <Link className="btn menu-link" to="/builds"><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />Build gallery</Link>
             <Link className="btn menu-link" to="/price-history"><Icon d="M3 3v18h18M7 15l4-4 3 3 6-7" />Price history</Link>
+            <Link className="btn menu-link" to="/achievements"><Icon d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3" />Achievements</Link>
             <hr />
             <button onClick={() => navigate('/summary')} disabled={partCount === 0} title="Parts, total price, fit checks and power on one page"><Icon d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01" />Full summary</button>
             <button onClick={() => shareToGallery()} disabled={partCount === 0} title="List this build in the gallery with its own page"><Icon d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" />{savedBuild?.share.public ? 'Gallery listing' : 'Share in the gallery'}</button>
@@ -514,7 +534,7 @@ export function Builder() {
         <>
           {dialog.then === 'addCase' && <div className="banner modal-note" role="status">Log in or create an account to add a case. Your added cases are kept under your account.</div>}
           {dialog.then === 'share' && <div className="banner modal-note" role="status">Log in or create an account to share your build in the gallery. You can change or remove it later.</div>}
-          <AuthDialog onDone={(u) => { setUser(u); refreshCatalog(); if (dialog.then === 'share') void shareToGallery(u); else setDialog(dialog.then === 'addCase' ? { kind: 'addCase' } : null); }} onClose={() => setDialog(null)} />
+          <AuthDialog onDone={(u) => { setUser(u); achievementsFor(u); refreshCatalog(); if (dialog.then === 'share') void shareToGallery(u); else setDialog(dialog.then === 'addCase' ? { kind: 'addCase' } : null); }} onClose={() => setDialog(null)} />
         </>
       )}
       {dialog?.kind === 'addCase' && (

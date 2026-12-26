@@ -1,8 +1,10 @@
 import { Route, Routes } from 'react-router-dom';
 import { ForgotPasswordPage, LoginPage, RegisterPage, ResetPasswordPage, VerifyEmailPage } from './Account';
+import { AchievementsPage } from './Achievements';
 import { BuildPage } from './BuildPage';
 import { Builder } from './Builder';
 import { Gallery } from './Gallery';
+import { AchievementNews } from './components/AchievementNews';
 import { Conduct, Credits, Privacy, Terms } from './Legal';
 import { PriceHistoryPage } from './PriceHistoryPage';
 import { ProductCategory, Products } from './Products';
@@ -11,6 +13,7 @@ import { Summary } from './Summary';
 
 export function App() {
   return (
+    <>
     <Routes>
       <Route path="/" element={<Builder />} />
       <Route path="/b/:slug" element={<Builder />} />
@@ -24,6 +27,7 @@ export function App() {
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route path="/achievements" element={<AchievementsPage />} />
       <Route path="/account" element={<SettingsPage />} />
       <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route path="/terms" element={<Terms />} />
@@ -32,5 +36,7 @@ export function App() {
       <Route path="/credits" element={<Credits />} />
       <Route path="*" element={<Builder />} />
     </Routes>
+    <AchievementNews />
+    </>
   );
 }
