@@ -25,6 +25,8 @@ export type Hole = { r: Rect; rad?: number } | { c: [number, number]; rad: numbe
 export interface CableHole {
   r: Rect;
   y?: number;
+  /** In a wall that slants back beside the board, this far behind the tray at the opening's middle (KING 65 PRO): for the board's own cable. */
+  deep?: number;
 }
 /** Perforation: hole shape, spacing (mm) across and down, and how much of the area is open (0 to 1). */
 export interface Pattern {
