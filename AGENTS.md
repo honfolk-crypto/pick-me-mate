@@ -63,7 +63,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Sign-up, log-in and usernames | `apps/api/src/routes/auth.ts`, `migrations/0010_usernames.sql`; pages `apps/web/src/Account.tsx` (`/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`), forms in `components/AuthForms.tsx`, pop-up `components/AuthDialog.tsx`; tests in `apps/api/test/api.test.ts` (use `signUp()` from `test/helpers.ts` to register in tests) |
 | Account settings (change username, email, password) | page `apps/web/src/Settings.tsx` at `/account`; routes `PATCH /api/auth/account`, `POST /api/auth/change-password`, `POST /api/auth/change-email` in `apps/api/src/routes/auth.ts`; tests in `apps/api/test/account.test.ts` |
 | Email verification and password resets | `apps/api/src/mail.ts` (Resend), `verified.ts` (who may post publicly), `migrations/0011_email_verification.sql`; tests in `apps/api/test/email.test.ts`; set-up in `docs/EMAIL.md` |
-| Terms of Service, Code of Conduct, Privacy Policy pages | `apps/web/src/Legal.tsx` at `/terms`, `/conduct`, `/privacy`; set `VITE_CONTACT_EMAIL` to show a contact address on them |
+| Terms of Service, Code of Conduct, Privacy Policy and Picture credits pages | `apps/web/src/Legal.tsx` at `/terms`, `/conduct`, `/privacy`, `/credits` (the Open Icecat notice there is a licence condition, see `docs/PICTURES.md`); set `VITE_CONTACT_EMAIL` to show a contact address on them |
 | API server and routes | `apps/api/src/app.ts`, `apps/api/src/routes/` |
 | Password lock for the private site | `apps/api/src/siteGate.ts` |
 | Prices and retailer feeds | `apps/api/src/prices.ts`, `apps/api/src/ingest/`; `docs/PRICES.md` |

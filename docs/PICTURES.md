@@ -39,9 +39,18 @@ Useful extras:
 **What Icecat covers:** only brands that sponsor Open Icecat are free. Many big brands take part, but some PC brands
 may not, and those parts will be listed as not found. You can add their pictures by hand (below).
 
-**Rules to follow** (from the [Open Icecat licence](https://iceclog.com/open-content-license/)): keep the "Product
-pictures from the makers via Open Icecat" credit in the site footer, don't sell the data itself, don't download more than
-a million data-sheets a month, and don't use the data to train AI models. This is a summary, not legal advice.
+**Rules to follow** (from the [Open Icecat licence](https://iceclog.com/open-content-license/) version 1.4 and its
+[fair use policy](https://iceclog.com/open-icecat-fair-use-policy/), read 26 December 2026). This is a summary, not legal advice.
+
+- Keep the notice, the "as is" line, the licence link and the note of what we changed on the Picture credits page
+  (`Credits` in `apps/web/src/Legal.tsx`, at `/credits`), and keep that page linked from the site footer and from the
+  credit under each picture. The licence doesn't say the credit must be in the footer itself.
+- This holds while any picture comes from there: the part pictures in `apps/web/public/parts/icecat/` and most of the
+  motherboard photos in `apps/web/public/boards/` (see `docs/MOBO_LOOKS.md`).
+- Update the year in the notice, and the note of changes, when pictures are fetched or changed again.
+- Don't sell the data itself, and don't download more than a million data-sheets a month.
+- Don't use the pictures to train AI models or in anything that generates pictures with AI. Check this before showing
+  the AI photo button again: the 3D view it sends wears Open Icecat motherboard photos.
 
 ## Second source: the makers' own product pages
 
