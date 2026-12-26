@@ -7,7 +7,7 @@ import type { CaseLookId } from './caseLookList';
 import type { CaseKit, Face, Hole, Pattern, Rect } from './caseKit';
 import { line, screw } from './casePa602';
 import { frame, glassPanel, ports } from './caseParts';
-import { bar, onBack, plus, sails, sideFans, sideFrame, type CaseStyle } from './caseStyle';
+import { bar, onBack, plus, sails, sideFans, sideFrame, type CaseOptions, type CaseStyle } from './caseStyle';
 
 type Pt = [number, number];
 
@@ -324,7 +324,140 @@ function king(curved: boolean): CaseStyle {
   };
 }
 
-export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | 'light-base-600' | 'y40' | '6500x' | 'td500-mesh' | 'lancool-205' | 'air-903' | 'king-95' | 'king-65' | 'sky-two' | 'air-100' | 'c8' | 'montech-xr' | 'g360a'>, CaseStyle> = {
+/** Letters for the Evolv X2 Matrix, eight lights tall, a row of bits each, five wide but for the I. */
+const LIGHTS: Record<string, string[]> = {
+  M: ['1...1', '11.11', '1.1.1', '1.1.1', '1...1', '1...1', '1...1', '1...1'],
+  A: ['.111.', '1...1', '1...1', '1...1', '11111', '1...1', '1...1', '1...1'],
+  T: ['11111', '..1..', '..1..', '..1..', '..1..', '..1..', '..1..', '..1..'],
+  R: ['1111.', '1...1', '1...1', '1111.', '1.1..', '1..1.', '1...1', '1...1'],
+  I: ['111', '.1.', '.1.', '.1.', '.1.', '.1.', '.1.', '111'],
+  X: ['1...1', '1...1', '.1.1.', '..1..', '..1..', '.1.1.', '1...1', '1...1'],
+  9: ['.111.', '1...1', '1...1', '1...1', '.1111', '....1', '1...1', '.111.'],
+  0: ['.111.', '1...1', '1...1', '1...1', '1...1', '1...1', '1...1', '.111.'],
+  E: ['11111', '1....', '1....', '1111.', '1....', '1....', '1....', '11111'],
+  V: ['1...1', '1...1', '1...1', '1...1', '1...1', '.1.1.', '.1.1.', '..1..'],
+  O: ['.111.', '1...1', '1...1', '1...1', '1...1', '1...1', '1...1', '.111.'],
+  L: ['1....', '1....', '1....', '1....', '1....', '1....', '1....', '11111'],
+  ' ': ['..'],
+};
+/** The Evolv X2 Matrix's cloth: a band along the top and bottom, round the front corner, and one up the back; 90 by 10 lights, 6.55 mm apart, shine through the lower one. */
+function cloth(k: CaseKit, o: CaseOptions) {
+  const { D, W, m } = k;
+  const [far, R, pitch, start] = [29, 22, 6.55, 63.8];
+  const [base, thread] = [k.paint(o.white ? '#6f7176' : '#141518', { roughness: 1 }), k.paint(o.white ? '#a9abb0' : '#54575e', { roughness: 1 })];
+  /** Where the band is, s mm along it from its back end, g mm in from the glass: [from the back, from the far side]. */
+  const [flat, bend] = [D - 7 - R - 20.8, (R * Math.PI) / 2];
+  const at = (s: number, g = 7): Pt => {
+    const r = R + 7 - g;
+    if (s < flat) return [20.8 + s, W - g];
+    const a = Math.min(bend, s - flat) / R;
+    const [x, z] = [D - 7 - R + r * Math.sin(a), W - 7 - R + r * Math.cos(a)];
+    return [x, z - Math.max(0, s - flat - bend)];
+  };
+  const end = flat + bend + W - 7 - R - far;
+  const steps = [0, flat, ...Array.from({ length: 12 }, (_, i) => flat + (bend * (i + 1)) / 12), end];
+  const weave: Pattern = { k: 'square', p: 1.7, q: 1.3, open: 0.42 };
+  for (const h of [[26.8, 74.9], [424, 500.8]] as Pt[]) {
+    // Past the lights the band goes on round the far corner in plain plastic.
+    wrap(k, { d0: 20.8, R, w1: 0, far: 325, in: 7.5, t: 2, h }, m.inner);
+    const rows = (g: number) => h.map((v) => steps.map((s): [number, number, number] => [at(s, g)[0], v, at(s, g)[1]]));
+    k.skin(rows(7.2), base);
+    k.skin(rows(7), thread, { pat: weave, at: h.map((v) => steps.map((s): Pt => [s, v])) });
+    k.box('front', [W - far, h[0], W - far + 2, h[1]], -8, -6.4, o.light());
+  }
+  k.plate('side', [20.8, 74.9, 69, 424], -9, -7.2, base);
+  k.mesh('side', [20.8, 74.9, 69, 424], -7, weave, [], 0, thread);
+  const lit = k.paint('#ffffff', { emissive: '#ffffff', emissiveIntensity: 2.4 });
+  let col = 0;
+  for (const c of 'MATRIX 900 EVOLV') {
+    const rows = LIGHTS[c]!;
+    rows.forEach((bits, row) =>
+      [...bits].forEach((bit, i) => {
+        if (bit !== '1') return;
+        const s = start - 20.8 + (col + i) * pitch;
+        const [p, q] = [at(s - 2.5, 6.9), at(s + 2.5, 6.9)];
+        const v = 439.7 + row * pitch;
+        k.box(k.corner([p[0], W - p[1]], [q[0], W - q[1]]), [0, v - 2.5, 5, v + 2.5], 0, 0.2, lit);
+      }),
+    );
+    col += rows[0]!.length + 1;
+  }
+}
+
+/** Phanteks' Evolv X2, and the Matrix with cloth in place of its brushed bands and 900 lights behind the lower one. */
+const evolvX2 = (matrix: boolean): CaseStyle => ({
+  front1: 440,
+  trayEnd: 325,
+  back: {
+    slots: 8,
+    vent: { k: 'bars', p: 14.6, open: 0.62 },
+    ventPts: [[91, 105], [214, 105], [214, 238], [91, 238]],
+    covers: { k: 'brick', p: 12, q: 8 },
+  },
+  tray: {},
+  shroud: { open: 1, top: [{ r: [66, 50, 428, 190], p: { k: 'hex', p: 9, open: 0.6 } }], side: [] },
+  front(k, _L, o) {
+    const { W, D, m } = k;
+    k.plate('front', [0.5, 1, W, 520], -4, 0, m.glass);
+    k.box('front', [0.5, 1, W, 21], -5, -4.1, m.frit);
+    k.box('front', [0.5, 500, W, 520], -5, -4.1, m.frit);
+    if (matrix) cloth(k, o);
+    // Brushed bands behind the glass, their front corners rounded, a light line down each end.
+    const alu = k.paint(o.white ? '#d3d6da' : '#4a4c52', { metalness: 0.6, roughness: 0.36 });
+    for (const h of matrix ? [] : ([[22, 73], [422, 500]] as [number, number][])) {
+      wrap(k, { d0: 20, R: 22, w1: 0, far: 325, in: 7, t: 2, h }, alu);
+      k.box('far', [D - 332, h[0], D - 325, h[1]], -9, -7, o.light());
+    }
+    // The base: a flat box with its lower front corners bevelled.
+    k.box('front', [0, 520, W, 552], -3, 0, m.shell);
+  },
+  top(k) {
+    const { W, D, m } = k;
+    // Slots that run forward and turn towards the far side, nested like a set of corners.
+    k.plate('top', [0, 0, D, W], -4, 0, m.trim, elbows(16, [434, W - 17], W - 190, 16, 10.6, 5.4), 2);
+    k.mesh('top', [14, W - 206, 436, W - 14], -4.4, DUST, [], 0, m.dark);
+    for (const d of [365, 390]) k.plate('top', [d - 9, W - 203, d + 9, W - 193], 0, 0.8, m.metal, [], 1.5);
+  },
+  bottom(k) {
+    const { W, D, m } = k;
+    floorFilter(k, [0, D], [58, W - 180, 240, W - 40], [2, 1], { k: 'hex', p: 8, open: 0.6 });
+    const h = k.H - k.floor;
+    for (const [a, b, c, e] of [[37, 78, 43, 72], [380, 425, 386, 419]] as const)
+      for (const v of [26, W - 66]) k.taper('bottom', [a, v, b, v + 40], [c, v + 6, e, v + 34], 0, h - 10, m.dark);
+    // Two long plates the case stands on.
+    for (const v of [8, W - 84]) k.plate('bottom', [0, v, D, v + 76], h - 10, h - 2, m.shell, [], 3);
+    for (const v of [14, W - 78]) k.box('bottom', [8, v, D - 8, v + 64], h - 2, h, m.rubber);
+  },
+  sides(k, _L, o) {
+    const { D, W, m } = k;
+    glassPanel(k, 'side', [0, 1, D - 0.5, 520], -4, 0, [20, 21, 0.4, 20]);
+    k.box('side', [0, 520, D - 3, 552], -3, 0, m.shell);
+    k.text('side', 'PHANTEKS', 51, 514, 7, 0.15, { weight: 800, spacing: 0.02, color: o.white ? '#85888e' : '#d9dce1' });
+    k.plate('side', [[328, 526], [446, 526], [446, 546], [318, 546]], 0, 1.2, m.trim);
+    ports(k, 'side', 'u', 536, [['jack', 356], ['usb', 381], ['usb', 403], ['c', 428]], 1.2);
+    // Steel as far as the tray, glass ahead of it.
+    const u = D - 325;
+    k.plate('far', [0.5, 1, u, 520], -4, 0, m.glass);
+    k.box('far', [0.5, 1, u, 21], -5, -4.1, m.frit);
+    k.box('far', [0.5, 500, u, 520], -5, -4.1, m.frit);
+    k.box('far', [u + 0.6, 1, D, 520], -2.5, 0, m.shell);
+    k.box('far', [3, 520, D, 552], -3, 0, m.shell);
+    frame(k, 'far', [D - 313, 252, D - 307, 270], 2, 0, 0.8, m.trim);
+    // The deep frame the back sits in.
+    for (const z of [0, W - 9]) k.box('back', [z ? z : 4, 2, z ? W - 5 : 9, 548], 0, k.rx, m.shell);
+    k.box('back', [9, 3, W - 9, 12], 0, k.rx, m.shell);
+    sideFrame(k, 60, [k.rx + 8, 76, 59, 418]);
+  },
+  inside(k) {
+    const { m } = k;
+    // The tray's front edge, and the graphics card's prop on it.
+    k.box('tray', [321, 74, 325, 420], -26, 3, m.inner);
+    k.box('tray', [326, 352, 340, 410], -14, 12, m.inner);
+    k.plate('tray', [[334, 337], [356, 337], [356, 392], [344, 404], [334, 404]], -8, 10, m.dark);
+  },
+});
+
+export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | 'evolv-x2-matrix' | 'light-base-600' | 'y40' | '6500x' | 'td500-mesh' | 'lancool-205' | 'air-903' | 'king-95' | 'king-65' | 'sky-two' | 'air-100' | 'c8' | 'montech-xr' | 'g360a'>, CaseStyle> = {
   // ----- Phanteks -----
   g400a: {
     front1: 449,
@@ -485,76 +618,8 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
     },
   },
 
-  'evolv-x2': {
-    front1: 440,
-    trayEnd: 325,
-    back: {
-      slots: 8,
-      vent: { k: 'bars', p: 14.6, open: 0.62 },
-      ventPts: [[91, 105], [214, 105], [214, 238], [91, 238]],
-      covers: { k: 'brick', p: 12, q: 8 },
-    },
-    tray: {},
-    shroud: { open: 1, top: [{ r: [66, 50, 428, 190], p: { k: 'hex', p: 9, open: 0.6 } }], side: [] },
-    front(k, _L, o) {
-      const { W, D, m } = k;
-      k.plate('front', [0.5, 1, W, 520], -4, 0, m.glass);
-      k.box('front', [0.5, 1, W, 21], -5, -4.1, m.frit);
-      k.box('front', [0.5, 500, W, 520], -5, -4.1, m.frit);
-      // Brushed bands behind the glass, their front corners rounded, a light line down each end.
-      const alu = k.paint(o.white ? '#d3d6da' : '#4a4c52', { metalness: 0.6, roughness: 0.36 });
-      for (const h of [[22, 73], [422, 500]] as [number, number][]) {
-        wrap(k, { d0: 20, R: 22, w1: 0, far: 325, in: 7, t: 2, h }, alu);
-        k.box('far', [D - 332, h[0], D - 325, h[1]], -9, -7, o.light());
-      }
-      // The base: a flat box with its lower front corners bevelled.
-      k.box('front', [0, 520, W, 552], -3, 0, m.shell);
-    },
-    top(k) {
-      const { W, D, m } = k;
-      // Slots that run forward and turn towards the far side, nested like a set of corners.
-      k.plate('top', [0, 0, D, W], -4, 0, m.trim, elbows(16, [434, W - 17], W - 190, 16, 10.6, 5.4), 2);
-      k.mesh('top', [14, W - 206, 436, W - 14], -4.4, DUST, [], 0, m.dark);
-      for (const d of [365, 390]) k.plate('top', [d - 9, W - 203, d + 9, W - 193], 0, 0.8, m.metal, [], 1.5);
-    },
-    bottom(k) {
-      const { W, D, m } = k;
-      floorFilter(k, [0, D], [58, W - 180, 240, W - 40], [2, 1], { k: 'hex', p: 8, open: 0.6 });
-      const h = k.H - k.floor;
-      for (const [a, b, c, e] of [[37, 78, 43, 72], [380, 425, 386, 419]] as const)
-        for (const v of [26, W - 66]) k.taper('bottom', [a, v, b, v + 40], [c, v + 6, e, v + 34], 0, h - 10, m.dark);
-      // Two long plates the case stands on.
-      for (const v of [8, W - 84]) k.plate('bottom', [0, v, D, v + 76], h - 10, h - 2, m.shell, [], 3);
-      for (const v of [14, W - 78]) k.box('bottom', [8, v, D - 8, v + 64], h - 2, h, m.rubber);
-    },
-    sides(k) {
-      const { D, W, m } = k;
-      glassPanel(k, 'side', [0, 1, D - 0.5, 520], -4, 0, [20, 21, 0.4, 20]);
-      k.box('side', [0, 520, D - 3, 552], -3, 0, m.shell);
-      k.text('side', 'PHANTEKS', 51, 514, 7, 0.15, { weight: 800, spacing: 0.02, color: '#d9dce1' });
-      k.plate('side', [[328, 526], [446, 526], [446, 546], [318, 546]], 0, 1.2, m.trim);
-      ports(k, 'side', 'u', 536, [['jack', 356], ['usb', 381], ['usb', 403], ['c', 428]], 1.2);
-      // Steel as far as the tray, glass ahead of it.
-      const u = D - 325;
-      k.plate('far', [0.5, 1, u, 520], -4, 0, m.glass);
-      k.box('far', [0.5, 1, u, 21], -5, -4.1, m.frit);
-      k.box('far', [0.5, 500, u, 520], -5, -4.1, m.frit);
-      k.box('far', [u + 0.6, 1, D, 520], -2.5, 0, m.shell);
-      k.box('far', [3, 520, D, 552], -3, 0, m.shell);
-      frame(k, 'far', [D - 313, 252, D - 307, 270], 2, 0, 0.8, m.trim);
-      // The deep frame the back sits in.
-      for (const z of [0, W - 9]) k.box('back', [z ? z : 4, 2, z ? W - 5 : 9, 548], 0, k.rx, m.shell);
-      k.box('back', [9, 3, W - 9, 12], 0, k.rx, m.shell);
-      sideFrame(k, 60, [k.rx + 8, 76, 59, 418]);
-    },
-    inside(k) {
-      const { m } = k;
-      // The tray's front edge, and the graphics card's prop on it.
-      k.box('tray', [321, 74, 325, 420], -26, 3, m.inner);
-      k.box('tray', [326, 352, 340, 410], -14, 12, m.inner);
-      k.plate('tray', [[334, 337], [356, 337], [356, 392], [344, 404], [334, 404]], -8, 10, m.dark);
-    },
-  },
+  'evolv-x2': evolvX2(false),
+  'evolv-x2-matrix': evolvX2(true),
 
   // ----- be quiet! -----
   'light-base-600': {

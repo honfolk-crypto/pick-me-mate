@@ -14,7 +14,9 @@ import { TERRA_TRAY } from './caseTerra';
 import { AIR_5400_TRAY } from './caseAir5400';
 import { CORSAIR_2000D_TRAY } from './case2000d';
 import { CC360_TRAY } from './caseCc360';
+import { CH170_TRAY } from './caseCh170';
 import { CH270_TRAY } from './caseCh270';
+import { CH690_TRAY } from './caseCh690';
 import { C3_TRAY } from './caseC3';
 import { C7_TRAY } from './caseC7';
 import { A21_TRAY } from './caseA21';
@@ -609,6 +611,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   },
   'frame-4000d': FRAME_4000D_TRAY,
   'frame-4000d-wood': FRAME_4000D_TRAY,
+  'frame-4000d-lcd': FRAME_4000D_TRAY,
   'air-100': {
     open: [
       { r: [48.1, 28.6, 90.3, 44.8], rad: 2 },
@@ -1504,8 +1507,11 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   '2000d-airflow': CORSAIR_2000D_TRAY,
   cc360: CC360_TRAY,
   cg530: CG530_TRAY,
+  'ch170-digital': CH170_TRAY,
   'ch270-digital': CH270_TRAY,
   'ch360-digital': CH360_TRAY,
+  'ch690-digital': CH690_TRAY,
+  'ch690-lcd': CH690_TRAY,
   cg580: CG580_TRAY,
   'cg580-plain': CG580_TRAY,
   'cg580-mesh': CG580_MESH_TRAY,
@@ -1566,3 +1572,6 @@ CASE_DETAILS['h9-elite'] = CASE_DETAILS['h9-2023'];
 CASE_DETAILS['view-270-ws'] = CASE_DETAILS['view-270'];
 // The CH510's manual draws its bare tray to scale: the CH560's to within 1 mm, without its two extra screws and lettering.
 CASE_DETAILS.ch510 = { ...CASE_DETAILS.ch560, screws: undefined, etch: undefined };
+// Phanteks draws the Matrix's inside as the Evolv X2's, and DeepCool the CH560 Digital's as the CH560's.
+CASE_DETAILS['evolv-x2-matrix'] = CASE_DETAILS['evolv-x2'];
+CASE_DETAILS['ch560-digital'] = CASE_DETAILS.ch560;

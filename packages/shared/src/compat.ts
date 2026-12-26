@@ -77,9 +77,9 @@ export function zoneBlockedByCooler(c: Part<CaseSpecs> | null | undefined, z: Zo
 /** True when an ATX power supply hangs where this position's fans would be (CH160). */
 export const zoneBlockedByPsu = (z: Zone, psu?: Part<PsuSpecs> | null): boolean => z.np === 1 && psu?.specs.ff === 'ATX';
 
-/** Whether an SFX power supply hangs turned, its fan at the far panel, because a fan or a drive takes the front (CH160). */
+/** Whether an SFX power supply hangs turned, its fan at the far panel, because a fan or a drive takes the front (CH160), or the top of a case whose board stands on its end (CH170). */
 export const sfxTurned = (C: CaseSpecs, psu: Part<PsuSpecs> | null | undefined, b: { fans: FanState; stor?: Part<StorSpecs> | null }): boolean =>
-  !!C.psu.sw && !!psu && psu.specs.ff !== 'ATX' && ((!!b.stor && !b.stor.specs.m) || !!b.fans.front?.slots.some((f) => f.on));
+  !!C.psu.sw && !!psu && psu.specs.ff !== 'ATX' && ((!!b.stor && !b.stor.specs.m) || C.zones.some((z) => z.ax === 'v' && z.inw[0] < 0 && b.fans[z.id]?.slots.some((f) => f.on)));
 
 /** Top (mm from the case top) of a power supply hung behind the front panel: below any radiator and fans under the roof. */
 export function hungPsuTop(C: CaseSpecs, cool: Part<CoolSpecs> | null | undefined, radPos: string | null | undefined, roofFans: boolean): number {

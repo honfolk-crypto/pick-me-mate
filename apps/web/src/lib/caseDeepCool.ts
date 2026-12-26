@@ -3,6 +3,7 @@ import type * as THREE from 'three';
 import type { CaseLookId } from './caseLookList';
 import type { CaseKit, Face, Hole, Pattern, Rect } from './caseKit';
 import { frame, glassPanel, ports, thumb, type Port } from './caseParts';
+import { tempScreen } from './caseScreens';
 import { blocks, cells, floorFilter } from './caseMakers';
 import { plus, sideFans, sideFrame, type CaseStyle } from './caseStyle';
 
@@ -154,7 +155,75 @@ const CH510_VENT = [
   '###################################################################',
 ];
 
-export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560' | 'ch780'>, CaseStyle> = {
+/** The CH560's hinged door: glass over a band of mesh, with a `window` through the mesh in the Digital. */
+function door(k: CaseKit, window?: Rect) {
+  const { m } = k;
+  glassPanel(k, 'side', [0, 0, 420, 338], -4, 0, [20, 22, 18, 8]);
+  const r: Rect = [16, 348, 406, 440];
+  k.plate('side', [0, 338.6, 420, 452], -3, 0, m.shell, [{ r, rad: 1 }], 1);
+  k.mesh('side', r, -1, { k: 'square', p: 4, open: 0.42 }, window ? [{ r: window, rad: 7 }] : [], 1);
+}
+const CH560: CaseStyle = {
+  ...ch500(false),
+  front1: 418,
+  front(k) {
+    const { D, W, m } = k;
+    const r: Rect = [16, 14, 214, 443];
+    k.plate('front', [0, 10, W, 452], -5, 0, m.shell, [{ r, rad: 1 }], 1);
+    k.mesh('front', r, -1, { k: 'square', p: 4.6, open: 0.42 }, [], 1);
+    k.box('front', [0, 10, 3, 452], -11, -5, m.shell);
+    k.box('front', [W - 3, 10, W, 452], -11, -5, m.shell);
+    // The slanted strip above, with the name.
+    const lip = k.slope([420, 0], [D, 10]);
+    k.plate(lip, [0, 0, W, Math.hypot(D - 420, 10)], -3, 0, m.shell, [], 1);
+    k.text(lip, 'DEEPCOOL', 110, 19, 5, 0.15, { weight: 800, spacing: 0.02, color: k.shade(-0.75) });
+    mark(k, lip, 137, 19, 7, 0.1);
+    // Two level bars cross the open channel behind the front.
+    for (const f of ['side', 'far'] as const) for (const v of [149, 300]) k.box(f, f === 'side' ? [420, v - 1.5, 448, v + 1.5] : [D - 448, v - 1.5, D - 420, v + 1.5], -4, -1, m.trim);
+    ch500Front(k, 418, [[32.4, 90.6], [93.4, 137.7], [140.8, 185], [188, 232.3], [235.4, 279.5], [282.6, 326.6], [329.7, 374], [376.8, 432]]);
+    // Two brackets carry the three 140 mm fans.
+    for (const g of [-1, 1]) {
+      const at = (list: Pt[]) => list.map(([u, v]): Pt => [114.9 + g * u, v]);
+      const waist: Pt[] = [[53.7, 26], [66, 42.6], [66, 133], [53.7, 147], [53.7, 169], [66, 183], [66, 274], [53.7, 287], [53.7, 309], [66, 322], [66, 414], [53.7, 430], [53.7, 436]];
+      k.plate('front', at([[71, 21], [53.7, 21], ...waist, [71, 436]]), 419.8 - D, 421.3 - D, m.inner, [25.3, 150.5, 165, 290, 305, 430].map((v) => ({ c: at([[62.4, v]])[0]!, rad: 2.5 })));
+    }
+  },
+  top(k) {
+    ch500Roof(k, 420);
+    strip(k, 18.8, [[295.4, 'LED'], [393, 'POWER']], [['led', 274], ['usbY', 321.4, 'USB'], ['jack', 344.2, 'MIC AUDIO'], ['c', 367, 'TYPE-C']]);
+  },
+  sides(k) {
+    const { D, m } = k;
+    sideFrame(k, 419, [16, 20, 404, 430]);
+    door(k);
+    k.plate('far', [D - 420, 0, D, 452], -2.5, 0, m.shell, [], 1);
+  },
+  inside: (k) => (supportArm(k, 200.6, 290.4), ch500Back(k, false)),
+};
+/**
+ * The CH560 Digital: the readout stands on the cover over the power supply and shows through a window in the door's mesh.
+ * Read off DeepCool's straight-on picture of the open side, and one at an angle for the window.
+ */
+const CH560_DIGITAL: CaseStyle = {
+  ...CH560,
+  sides(k, _L, o) {
+    const { D, m } = k;
+    const [x, y] = [341.3, 375.6];
+    const box = (w: number, h: number): Rect => [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
+    sideFrame(k, 419, [16, 20, 404, 430]);
+    k.plate('side', box(87.2, 33), -9, -3.6, m.dark, [], 2);
+    if (o.open) tempScreen(k, 'side', box(68.2, 23.6), -3.4);
+    else {
+      door(k, box(106.6, 46.8));
+      k.plate('side', box(106.6, 46.8), -1.4, 0, m.shell, [{ r: box(101.6, 41.6), rad: 5.8 }], 7);
+      k.plate('side', box(100.2, 40.4), -2.4, -1.3, k.paint('#050607', { roughness: 0.15 }), [], 5.2);
+      tempScreen(k, 'side', box(68.2, 23.6), -1.2);
+    }
+    k.plate('far', [D - 420, 0, D, 452], -2.5, 0, m.shell, [], 1);
+  },
+};
+
+export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560' | 'ch560-digital' | 'ch780'>, CaseStyle> = {
   'cc560-v2': {
     front1: 390,
     inner: '#17181b',
@@ -262,47 +331,8 @@ export const DEEPCOOL: Record<Extract<CaseLookId, 'cc560-v2' | 'ch510' | 'ch560'
     inside: (k) => (supportArm(k, 200.6, 290.4), ch500Back(k, true)),
   },
 
-  ch560: {
-    ...ch500(false),
-    front1: 418,
-    front(k) {
-      const { D, W, m } = k;
-      const r: Rect = [16, 14, 214, 443];
-      k.plate('front', [0, 10, W, 452], -5, 0, m.shell, [{ r, rad: 1 }], 1);
-      k.mesh('front', r, -1, { k: 'square', p: 4.6, open: 0.42 }, [], 1);
-      k.box('front', [0, 10, 3, 452], -11, -5, m.shell);
-      k.box('front', [W - 3, 10, W, 452], -11, -5, m.shell);
-      // The slanted strip above, with the name.
-      const lip = k.slope([420, 0], [D, 10]);
-      k.plate(lip, [0, 0, W, Math.hypot(D - 420, 10)], -3, 0, m.shell, [], 1);
-      k.text(lip, 'DEEPCOOL', 110, 19, 5, 0.15, { weight: 800, spacing: 0.02, color: k.shade(-0.75) });
-      mark(k, lip, 137, 19, 7, 0.1);
-      // Two level bars cross the open channel behind the front.
-      for (const f of ['side', 'far'] as const) for (const v of [149, 300]) k.box(f, f === 'side' ? [420, v - 1.5, 448, v + 1.5] : [D - 448, v - 1.5, D - 420, v + 1.5], -4, -1, m.trim);
-      ch500Front(k, 418, [[32.4, 90.6], [93.4, 137.7], [140.8, 185], [188, 232.3], [235.4, 279.5], [282.6, 326.6], [329.7, 374], [376.8, 432]]);
-      // Two brackets carry the three 140 mm fans.
-      for (const g of [-1, 1]) {
-        const at = (list: Pt[]) => list.map(([u, v]): Pt => [114.9 + g * u, v]);
-        const waist: Pt[] = [[53.7, 26], [66, 42.6], [66, 133], [53.7, 147], [53.7, 169], [66, 183], [66, 274], [53.7, 287], [53.7, 309], [66, 322], [66, 414], [53.7, 430], [53.7, 436]];
-        k.plate('front', at([[71, 21], [53.7, 21], ...waist, [71, 436]]), 419.8 - D, 421.3 - D, m.inner, [25.3, 150.5, 165, 290, 305, 430].map((v) => ({ c: at([[62.4, v]])[0]!, rad: 2.5 })));
-      }
-    },
-    top(k) {
-      ch500Roof(k, 420);
-      strip(k, 18.8, [[295.4, 'LED'], [393, 'POWER']], [['led', 274], ['usbY', 321.4, 'USB'], ['jack', 344.2, 'MIC AUDIO'], ['c', 367, 'TYPE-C']]);
-    },
-    sides(k) {
-      const { D, m } = k;
-      sideFrame(k, 419, [16, 20, 404, 430]);
-      // One hinged door: glass over a band of mesh.
-      glassPanel(k, 'side', [0, 0, 420, 338], -4, 0, [20, 22, 18, 8]);
-      const r: Rect = [16, 348, 406, 440];
-      k.plate('side', [0, 338.6, 420, 452], -3, 0, m.shell, [{ r, rad: 1 }], 1);
-      k.mesh('side', r, -1, { k: 'square', p: 4, open: 0.42 }, [], 1);
-      k.plate('far', [D - 420, 0, D, 452], -2.5, 0, m.shell, [], 1);
-    },
-    inside: (k) => (supportArm(k, 200.6, 290.4), ch500Back(k, false)),
-  },
+  ch560: CH560,
+  'ch560-digital': CH560_DIGITAL,
 
   ch780: {
     front1: 526,
