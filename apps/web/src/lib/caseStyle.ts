@@ -13,6 +13,8 @@ export interface CaseOptions {
   open?: boolean;
   /** Whether a fan position (its id) has any fans switched on, for panels that change with it. */
   fans: (zone: string) => boolean;
+  /** How many of its fans are switched on, for a plate that makes way for the last one (Cronox ARGB). */
+  fansOn: (zone: string) => number;
   /** Where the liquid cooler's radiator is mounted (a fan position's id). */
   rad: string | null;
   /** Length of the graphics card fitted, for a cover that has to come out for a long one (Tower 300). */

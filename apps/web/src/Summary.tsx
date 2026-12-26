@@ -1,4 +1,4 @@
-import { buildNotes, buildWarnings, CATEGORIES, checkCompat, estimatePower, fanCount, withCurrentParts, type PartDto } from '@pcbuilder/shared';
+import { buildNoteList, buildWarnings, CATEGORIES, checkCompat, estimatePower, fanCount, withCurrentParts, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BuildParts, dollars } from './components/BuildParts';
@@ -59,7 +59,7 @@ export function Summary() {
   const resolved = useMemo(() => (state ? toResolved(state.parts, state.radPos, state.extra, state.gpuMount, state.gpuKit) : null), [state]);
   const problems = useMemo(() => (resolved ? checkCompat(resolved) : []), [resolved]);
   const warnings = useMemo(() => (resolved ? buildWarnings(resolved) : []), [resolved]);
-  const notes = useMemo(() => (resolved ? buildNotes(resolved) : []), [resolved]);
+  const notes = useMemo(() => (resolved ? buildNoteList(resolved) : []), [resolved]);
   const power = useMemo(() => (resolved && state ? estimatePower(resolved, state.fans) : null), [resolved, state]);
   const total = useMemo(() => (state ? buildTotal(state, fanCat) : null), [state, fanCat]);
   const fanBill = useMemo(() => (state ? pricedFanBill(state, fanCat) : null), [state, fanCat]);

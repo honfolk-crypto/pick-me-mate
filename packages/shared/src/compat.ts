@@ -4,6 +4,7 @@ import {
   SLOT1_MM,
   SLOT_PITCH_MM,
   SOCKET_TO_SLOT_MM,
+  type BuildNote,
   type CaseSpecs,
   type Category,
   type CoolSpecs,
@@ -514,54 +515,57 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
   return out;
 }
 
-/** Non-blocking information about the build. */
-export function buildNotes(b: ResolvedBuild): string[] {
-  const notes: string[] = [];
+/** Non-blocking information about the build, as plain sentences. */
+export const buildNotes = (b: ResolvedBuild): string[] => buildNoteList(b).map((n) => n.text);
+
+/** Non-blocking information about the build, each with a short title: things to look up or buy, and plain facts. */
+export function buildNoteList(b: ResolvedBuild): BuildNote[] {
+  const notes: BuildNote[] = [];
+  const fact = (title: string, text: string) => notes.push({ title, text });
+  const todo = (title: string, text: string, categories?: Category[]) => notes.push({ title, text, todo: true, ...(categories && { categories }) });
   const { case: C, cool: L, psu: W, cpu: U, gpu: G, mobo: M } = b;
   if (C && b.fan?.specs.uni) {
     const fits = uniPositions(C.specs, b.fan.specs);
     if (fits.length)
-      notes.push(`The fan is one ${b.fan.specs.uni * b.fan.specs.size} mm frame holding ${b.fan.specs.uni} fans: it fits the ${fits.map((z) => z.label.toLowerCase()).join(' or ')} position only, and the other positions need their own fans`);
+      fact('Where the fan frame fits', `The fan is one ${b.fan.specs.uni * b.fan.specs.size} mm frame holding ${b.fan.specs.uni} fans: it fits the ${fits.map((z) => z.label.toLowerCase()).join(' or ')} position only, and the other positions need their own fans`);
   }
   if (M && U && mayNeedBios(M, U)) {
-    notes.push(`The ${M.specs.chipset} board may need a BIOS update before it will start with this CPU. Check the board's CPU support list; boards sold now often have it already`);
+    todo('Board may need a BIOS update', `The ${M.specs.chipset} board may need a BIOS update before it will start with this CPU. Check the board's CPU support list; boards sold now often have it already`, ['mobo']);
   }
-  if (U && U.specs.igpu === 0 && !G) notes.push('This CPU has no built-in graphics, so the build needs a video card');
+  if (U && U.specs.igpu === 0 && !G) todo('No video output yet', 'This CPU has no built-in graphics, so the build needs a video card', ['gpu']);
   if (L && U && L.specs.tdp == null) {
-    notes.push(`The cooler's maker doesn't publish a heat rating, so check reviews to be sure it suits a ${U.specs.tdp} W CPU`);
-  }
-  if (G?.specs.psu && W && W.specs.w < G.specs.psu) {
-    notes.push(`The video card's maker recommends at least a ${G.specs.psu} W power supply`);
+    todo('Cooler has no published heat rating', `The cooler's maker doesn't publish a heat rating, so check reviews to be sure it suits a ${U.specs.tdp} W CPU`, ['cool']);
   }
   if (L && !isAio(L) && L.specs.rc && b.ram?.specs.ht && b.ram.specs.ht > L.specs.rc) {
     const up = Math.ceil(b.ram.specs.ht - L.specs.rc);
-    notes.push(`The memory is ${b.ram.specs.ht} mm tall and the cooler's front fan clears ${L.specs.rc} mm. Slide the fan up ${up} mm, which makes the cooler ${airCoolerHeight(L, b.ram)} mm tall, or pick lower memory`);
+    todo('Tall memory under the cooler fan', `The memory is ${b.ram.specs.ht} mm tall and the cooler's front fan clears ${L.specs.rc} mm. Slide the fan up ${up} mm, which makes the cooler ${airCoolerHeight(L, b.ram)} mm tall, or pick lower memory`, ['ram']);
   }
   if (L && !isAio(L) && L.specs.under && b.ram?.specs.ht && b.ram.specs.ht > L.specs.under) {
     const room = `${L.specs.underEst ? 'about ' : ''}${L.specs.under} mm`;
-    notes.push(
+    todo('Tall memory under the cooler',
       L.specs.air?.fans.length === 2
         ? `The memory is ${b.ram.specs.ht} mm tall and the cooler leaves ${room} for it under its lower fan. Leave that fan off, as the maker allows, or pick lower memory`
         : `The memory is ${b.ram.specs.ht} mm tall and the cooler reaches over the slots, leaving ${room} there. Pick lower memory or another cooler`,
+      ['ram', 'cool'],
     );
   }
   if (!C) return notes;
   const rp = effectiveRadPos(b);
   const zone = rp ? C.specs.zones.find((z) => z.id === rp) : undefined;
   if (L && isAio(L) && zone) {
-    notes.push(`Radiator: ${L.specs.r} mm mounted at ${zone.label.toLowerCase()}`);
+    fact('Radiator position', `${L.specs.r} mm radiator: ${zone.label.toLowerCase()}`);
     if (radiatorFit(zone, L.specs.r!) === 'inferred') {
-      notes.push(`The case maker doesn't list a ${L.specs.r} mm radiator there, only longer ones. It bolts to the same fan holes and leaves a fan space free`);
+      fact('Radiator size not listed for this spot', `The case maker doesn't list a ${L.specs.r} mm radiator there, only longer ones. It bolts to the same fan holes and leaves a fan space free`);
     }
     const rn = zone.rn?.[String(basisLength(zone, L.specs.r!))];
-    if (rn) notes.push(rn);
+    if (rn) fact('Radiator fit', rn);
     const top = zone.ax === 'h' && zone.inw[1] > 0;
     const R = b.ram;
     if (top && R && ramLimit(zone, L.specs.r!) === undefined && (R.specs.ht ?? 0) >= 44) {
-      notes.push(`The memory is ${R.specs.ht} mm tall and the radiator is on top. The case maker doesn't give a memory clearance there, so check reviews of this case, or mount the radiator at the front`);
+      todo('Tall memory under the radiator', `The memory is ${R.specs.ht} mm tall and the radiator is on top. The case maker doesn't give a memory clearance there, so check reviews of this case, or mount the radiator at the front`, ['ram']);
     }
     if (zoneThickness(zone, L.specs.r!) !== undefined && !radiatorTooThick(zone, L)) {
-      notes.push(`Radiator and fans: ${radiatorStack(L)} mm thick${L.specs.t ? '' : ' (typical size; the maker figure is not in our list)'}, within the ${zoneThickness(zone, L.specs.r!)} mm this position takes`);
+      fact('Radiator thickness fits', `Radiator and fans: ${radiatorStack(L)} mm thick${L.specs.t ? '' : ' (typical size; the maker figure is not in our list)'}, within the ${zoneThickness(zone, L.specs.r!)} mm this position takes`);
     }
   }
   if (G) {
@@ -569,21 +573,21 @@ export function buildNotes(b: ResolvedBuild): string[] {
     const spec = gpuMountSpec(C, mount);
     const kit = effectiveGpuKit(C, b.gpuMount, b.gpuKit);
     if (kit) {
-      notes.push(`The video card stands on the ${kit.brand} ${kit.name}, sold separately and not in the price total. It brings its own ${kit.cable} mm PCIe ${kit.gen}.0 riser cable, needs ${kit.slots} card slots at the back of the case with no fixed bars between them, and moves the card about ${kit.shift} mm forward`);
+      todo('Bracket sold separately', `The video card stands on the ${kit.brand} ${kit.name}, sold separately and not in the price total. It brings its own ${kit.cable} mm PCIe ${kit.gen}.0 riser cable, needs ${kit.slots} card slots at the back of the case with no fixed bars between them, and moves the card about ${kit.shift} mm forward`);
     } else if (spec && spec.riser === 0) {
-      notes.push(`Mounting the video card ${mount === 'vertical' ? 'vertically' : 'upright'} needs a riser cable and bracket, sold separately${spec.kit ? ` (${spec.kit})` : ''}. Pick a PCIe 4.0 riser or better`);
+      todo('Riser cable sold separately', `Mounting the video card ${mount === 'vertical' ? 'vertically' : 'upright'} needs a riser cable and bracket, sold separately${spec.kit ? ` (${spec.kit})` : ''}. Pick a PCIe 4.0 riser or better`);
     } else if (spec) {
-      notes.push(`The case comes with the riser cable that connects the ${mount} video card to the board`);
+      fact('Riser cable included', `The case comes with the riser cable that connects the ${mount} video card to the board`);
     }
     if (spec?.th && !G.specs.th) {
-      notes.push(`This case takes cards up to ${spec.th} mm thick when mounted ${mount === 'vertical' ? 'vertically' : 'upright'}. The card's thickness isn't in our list yet, so check it on the maker's page`);
+      todo('Check the video card’s thickness', `This case takes cards up to ${spec.th} mm thick when mounted ${mount === 'vertical' ? 'vertically' : 'upright'}. The card's thickness isn't in our list yet, so check it on the maker's page`);
     }
     if (mount === 'vertical' && !spec?.th && !kit) {
-      notes.push(`A vertical card sits close to the glass. Leave at least a finger's width between its fans and the panel; very thick cards can run hot`);
+      todo('Leave room by the glass', `A vertical card sits close to the glass. Leave at least a finger's width between its fans and the panel; very thick cards can run hot`);
     }
   }
   if (W && C.specs.psu.sfx && (W.specs.ff === 'SFX' || W.specs.ff === 'SFX-L')) {
-    notes.push('An SFX power supply in this case needs an ATX adapter bracket');
+    todo('Power supply needs an adapter bracket', 'An SFX power supply in this case needs an ATX adapter bracket');
   }
   return notes;
 }
@@ -628,13 +632,22 @@ const gen4OnlyCpu = (cpu: Part<CpuSpecs>) => cpu.specs.sk === 'AM5' && /Ryzen \d
  */
 export function buildWarnings(b: ResolvedBuild): Problem[] {
   const out: Problem[] = [];
-  const { mobo: M, cpu: U, ram: R, cool: L } = b;
+  const { mobo: M, cpu: U, ram: R, cool: L, gpu: G, psu: W } = b;
+  if (G?.specs.psu && W && W.specs.w < G.specs.psu) {
+    out.push({
+      categories: ['psu'],
+      title: 'Power supply is below the video card maker’s advice',
+      message: `The video card's maker recommends a power supply of at least ${G.specs.psu} W. Yours is ${W.specs.w} W`,
+      fix: `Pick a power supply of ${G.specs.psu} W or more`,
+    });
+  }
   if (R?.specs.speed && U && (!M || M.specs.mem === R.specs.mem)) {
     const max = cpuMemSpeed(U, R.specs.mem);
     if (max && R.specs.speed > max) {
       if (M?.specs.chipset && NO_MEMORY_OC.includes(M.specs.chipset)) {
         out.push({
           categories: ['mobo', 'ram'],
+          title: 'Memory will run slower than its rating',
           message: `${M.specs.chipset} boards can't run memory faster than the CPU's standard ${max} MT/s, so this ${R.specs.speed} MT/s kit will run at ${max} MT/s`,
           fix: `Fine as it is, just slower. For full speed, pick an ${U.specs.sk} board with a ${M.specs.sk === 'LGA1700' ? 'B760 or Z790' : 'B-series or Z-series'} chipset`,
         });
@@ -642,6 +655,7 @@ export function buildWarnings(b: ResolvedBuild): Problem[] {
         const profile = U.specs.sk.startsWith('AM') ? 'EXPO' : 'XMP';
         out.push({
           categories: ['cpu', 'ram'],
+          title: `Memory needs ${profile} turned on for full speed`,
           message: `The memory is rated ${R.specs.speed} MT/s, above the ${max} MT/s this CPU runs as standard. It starts at ${max} MT/s until you turn on its ${profile} profile`,
           fix: `After the first start, turn on ${profile} in the BIOS (one setting). Or pick ${max} MT/s memory`,
         });
@@ -656,6 +670,7 @@ export function buildWarnings(b: ResolvedBuild): Problem[] {
       const who = byBoard ? `the ${M!.specs.chipset} board has no PCIe 5.0 M.2 slot` : `${U!.name} has PCIe 4.0 lanes only`;
       out.push({
         categories: byBoard ? ['mobo', 'stor'] : ['cpu', 'stor'],
+        title: `Drive${slow.length > 1 ? 's' : ''} will run below full speed`,
         message: `The PCIe 5.0 drive${slow.length > 1 ? 's' : ''} will run at PCIe 4.0 speed at best, because ${who}`,
         fix: 'It still works. A PCIe 4.0 drive costs less and is just as fast here',
       });
@@ -664,7 +679,8 @@ export function buildWarnings(b: ResolvedBuild): Problem[] {
   if (U && !L) {
     out.push({
       categories: ['cpu', 'cool'],
-      message: 'No CPU cooler picked. Many CPUs, including most unlocked (K, X and X3D) ones, come without one',
+      title: 'No CPU cooler yet',
+      message: 'Many CPUs, including most unlocked (K, X and X3D) ones, come without a cooler',
       fix: "Add a cooler, unless the CPU's box lists one",
     });
   }
