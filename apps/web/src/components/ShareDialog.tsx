@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api, buildPhotoUrl, type SavedBuild } from '../api';
 import { shrinkPicture, useCoverCandidate } from '../lib/coverPhoto';
 import { AI_PHOTOS } from '../lib/features';
+import { refreshAchievements } from '../lib/achievements';
 import { useDialog } from '../lib/useDialog';
 
 type Cover = { kind: 'keep' } | { kind: 'none' } | { kind: 'new'; image: string; from: 'ai' | 'upload' };
@@ -40,6 +41,7 @@ export function ShareDialog({ build, onClose, onShared }: { build: SavedBuild; o
       const photo = cover.kind === 'keep' ? undefined : cover.kind === 'none' ? null : await shrinkPicture(cover.image);
       const res = await api.shareBuild(build.slug, { public: makePublic, author: author.trim() || undefined, description: description.trim() || undefined, photo });
       onShared(res);
+      refreshAchievements();
       if (makePublic) setDone(res);
       else onClose();
     } catch (e) {
@@ -71,7 +73,7 @@ export function ShareDialog({ build, onClose, onShared }: { build: SavedBuild; o
         ) : (
           <>
             <p className="hint" style={{ marginTop: 0 }}>
-              Your build gets its own page in the gallery with its parts, price and cover picture. Other people can like it or open a copy in their builder; they can't change yours. Your email is never shown.
+              Your build gets its own page in the gallery with its parts, price and cover picture. Other people can like it or open a copy in their builder; they can't change yours. If you add a name, your achievement level shows beside it. Your email is never shown.
             </p>
             <label htmlFor="sh-author">Name to show (optional)</label>
             <input id="sh-author" type="text" maxLength={40} placeholder="Anonymous builder" value={author} onChange={(e) => setAuthor(e.target.value)} />
