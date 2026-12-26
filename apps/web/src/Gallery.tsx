@@ -2,6 +2,7 @@ import { formatPrice } from '@pcbuilder/shared';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api, buildPhotoUrl, type GalleryItem, type GallerySort } from './api';
+import { LevelTag } from './components/LevelFan';
 import { PartImage } from './components/PartImage';
 import { SiteHeader } from './components/SiteHeader';
 
@@ -140,7 +141,7 @@ function BuildCard({ b }: { b: GalleryItem }) {
       </div>
       <div className="gbody">
         <b className="gname">{b.name}</b>
-        <span className="hint small">by {b.share.author || 'Anonymous builder'} · {b.partCount} parts</span>
+        <span className="hint small">by {b.share.author || 'Anonymous builder'} <LevelTag level={b.share.level} /> · {b.partCount} parts</span>
         <ul className="gparts">
           {h.cpu && <li><span>CPU</span>{h.cpu.name}</li>}
           {h.gpu && <li><span>GPU</span>{h.gpu.name}</li>}

@@ -45,10 +45,14 @@ const changePasswordBody = z
   .refine((b) => b.password === b.confirmPassword, { message: 'The passwords do not match', path: ['confirmPassword'] });
 const changeEmailBody = z.object({ email, currentPassword: z.string().min(1, 'Type your current password').max(200) });
 
+/** The profile picture: a JPEG, PNG or WebP data URL the browser has already cut to a small square. Null takes it away. */
+const photoBody = z.object({ photo: z.string().max(200_000, 'That picture is too large').regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/, 'The picture must be a JPEG, PNG or WebP image').nullable() });
+
 const hashToken =(t: string) => createHash('sha256').update(t).digest('hex');
 
-type UserRow = { id: number; email: string; username: string | null; email_verified_at: Date | null };
-const userDto = (u: UserRow) => ({ id: u.id, email: u.email, username: u.username, emailVerified: !!u.email_verified_at });
+type UserRow = { id: number; email: string; username: string | null; email_verified_at: Date | null; photo_at: Date | null };
+const USER_COLUMNS = 'id, email, username, email_verified_at, (select ph.updated_at from user_photos ph where ph.user_id = users.id) as photo_at';
+const userDto = (u: UserRow) => ({ id: u.id, email: u.email, username: u.username, emailVerified: !!u.email_verified_at, photo: u.photo_at ? new Date(u.photo_at).toISOString() : null });
 
 export const authRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env, sendMail }) => {
   /**
@@ -93,7 +97,7 @@ export const authRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env, se
     return true;
   };
 
-  const getUser = async (id: number) => (await db.query<UserRow>('select id, email, username, email_verified_at from users where id = $1', [id]))[0];
+  const getUser = async (id: number) => (await db.query<UserRow>(`select ${USER_COLUMNS} from users where id = $1`, [id]))[0];
 
   const startSession = async (reply: FastifyReply, userId: number) => {
     reply.setCookie(SESSION_COOKIE, await signSession(userId, env.JWT_SECRET), {
@@ -130,7 +134,7 @@ export const authRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env, se
 
   app.post('/api/auth/login', limit, async (req, reply) => {
     const { email, password } = credentials.parse(req.body);
-    const user = (await db.query<UserRow & { password_hash: string }>('select id, email, username, email_verified_at, password_hash from users where email = $1', [email]))[0];
+    const user = (await db.query<UserRow & { password_hash: string }>(`select ${USER_COLUMNS}, password_hash from users where email = $1`, [email]))[0];
     const ok = await verifyPassword(password, user?.password_hash ?? DUMMY_HASH);
     if (!user || !ok) throw new HttpError(401, 'Wrong email or password');
     await startSession(reply, user.id);
@@ -180,7 +184,7 @@ export const authRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env, se
     const body = z.object({ email }).parse(req.body);
     if (!sendMail) throw new HttpError(503, "Password reset emails aren't set up on this site yet. Ask the person who runs Pick Me Mate to reset it for you.");
     const base = siteUrl(req);
-    const user = (await db.query<UserRow>('select id, email, username, email_verified_at from users where email = $1', [body.email]))[0];
+    const user = (await db.query<UserRow>(`select ${USER_COLUMNS} from users where email = $1`, [body.email]))[0];
     if (user) {
       const token = await newToken(user.id, 'reset', RESET_HOURS);
       if (token) {
@@ -218,6 +222,29 @@ export const authRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env, se
       });
     }
     return userDto((await getUser(user.id))!);
+  });
+
+  app.put('/api/auth/photo', limit, async (req) => {
+    const user = await me(req);
+    const { photo } = photoBody.parse(req.body);
+    if (photo === null) {
+      await db.query('delete from user_photos where user_id = $1', [user.id]);
+    } else {
+      const [, mime, b64] = /^data:(image\/[a-z]+);base64,(.*)$/.exec(photo)!;
+      await db.query(
+        'insert into user_photos (user_id, mime, data) values ($1,$2,$3) on conflict (user_id) do update set mime = excluded.mime, data = excluded.data, updated_at = now()',
+        [user.id, mime, Buffer.from(b64!, 'base64')],
+      );
+    }
+    return userDto((await getUser(user.id))!);
+  });
+
+  // Only your own picture: it isn't shown to anyone else.
+  app.get('/api/auth/photo', async (req, reply) => {
+    const row = req.userId ? (await db.query('select mime, data from user_photos where user_id = $1', [req.userId]))[0] : undefined;
+    if (!row) throw new HttpError(404, 'No picture');
+    const data = Buffer.isBuffer(row.data) ? row.data : Buffer.from(row.data as Uint8Array);
+    return reply.type(row.mime).header('Cache-Control', 'private, max-age=300').header('X-Content-Type-Options', 'nosniff').send(data);
   });
 
   app.post('/api/auth/change-password', limit, async (req) => {

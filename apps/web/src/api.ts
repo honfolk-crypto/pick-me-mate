@@ -1,4 +1,4 @@
-import type { BuildData, CaseFacts, Category, Offer, PartDto, Part, PgridHistoryRow, PgridTrend, PriceTrend, Problem } from '@pcbuilder/shared';
+import type { AchievementKey, BuildData, CaseFacts, Category, Offer, PartDto, Part, PgridHistoryRow, PgridTrend, PriceTrend, Problem } from '@pcbuilder/shared';
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -22,13 +22,15 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   return data as T;
 }
 
-/** emailVerified is false until the person follows the link emailed at sign-up (only asked for when the site can send email). */
-export interface User { id: number; email: string; username: string | null; emailVerified?: boolean }
+/** photo is when the profile picture was last changed, or null without one. emailVerified is false until the person follows the link emailed at sign-up (only asked for when the site can send email). */
+export interface User { id: number; email: string; username: string | null; emailVerified?: boolean; photo?: string | null }
 export interface SignUpResult extends User { verificationSent: boolean }
 export interface SignUp { username: string; email: string; password: string; confirmPassword: string; acceptTerms: boolean; acceptConduct: boolean }
-/** How a build is shared in the gallery. priceCents is the parts total the server worked out (AUD cents). */
-export interface BuildShare { public: boolean; author: string | null; description: string | null; publishedAt: string | null; priceCents: number | null; views: number; likes: number; liked: boolean; hasPhoto: boolean }
+/** How a build is shared in the gallery. priceCents is the parts total the server worked out (AUD cents); level is the owner's, shown beside their name. */
+export interface BuildShare { public: boolean; author: string | null; description: string | null; publishedAt: string | null; priceCents: number | null; views: number; likes: number; liked: boolean; hasPhoto: boolean; level: number | null }
 export interface SavedBuild { slug: string; name: string; data: BuildData; createdAt: string; updatedAt: string; owned: boolean; share: BuildShare }
+/** An achievement on the account, and when it was earned. */
+export interface EarnedAchievement { key: AchievementKey; at: string }
 export interface GalleryPart { slug: string; name: string; image: string | null }
 export interface GalleryItem { slug: string; name: string; updatedAt: string; owned: boolean; share: BuildShare; partCount: number; highlights: { case: GalleryPart | null; cpu: GalleryPart | null; gpu: GalleryPart | null } }
 export type GallerySort = 'popular' | 'new' | 'price-low' | 'price-high';
@@ -91,6 +93,7 @@ export const api = {
   resetPassword: (token: string, password: string, confirmPassword: string) => request<User>('POST', '/api/auth/reset-password', { token, password, confirmPassword }),
   login: (email: string, password: string) => request<User>('POST', '/api/auth/login', { email, password }),
   updateAccount: (username: string) => request<User>('PATCH', '/api/auth/account', { username }),
+  setPhoto: (photo: string | null) => request<User>('PUT', '/api/auth/photo', { photo }),
   changePassword: (currentPassword: string, password: string, confirmPassword: string) => request<{ ok: true }>('POST', '/api/auth/change-password', { currentPassword, password, confirmPassword }),
   changeEmail: (email: string, currentPassword: string) => request<User & { verificationSent: boolean }>('POST', '/api/auth/change-email', { email, currentPassword }),
   logout: () => request<{ ok: true }>('POST', '/api/auth/logout'),
@@ -98,6 +101,8 @@ export const api = {
   updateBuild: (slug: string, name: string, data: BuildData) => request<SavedBuild>('PUT', `/api/builds/${slug}`, { name, data }),
   getBuild: (slug: string) => request<SavedBuild>('GET', `/api/builds/${slug}`),
   myBuilds: () => request<{ builds: SavedBuild[] }>('GET', '/api/me/builds'),
+  myAchievements: () => request<{ earned: EarnedAchievement[] }>('GET', '/api/me/achievements'),
+  keepAchievements: (actions: AchievementKey[], builds: BuildData[]) => request<{ earned: EarnedAchievement[] }>('POST', '/api/me/achievements', { actions, builds }),
   shareBuild: (slug: string, share: ShareInput) => request<SavedBuild>('PUT', `/api/builds/${slug}/share`, share),
   likeBuild: (slug: string, like: boolean) => request<{ liked: boolean; likes: number }>(like ? 'POST' : 'DELETE', `/api/builds/${slug}/like`),
   gallery: (f: GalleryFilter) => {

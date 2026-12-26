@@ -8,6 +8,7 @@ import type { Db } from './db';
 import type { Env } from './env';
 import { HttpError } from './errors';
 import { resendMailer, type Mailer } from './mail';
+import { achievementRoutes } from './routes/achievements';
 import { adminRoutes } from './routes/admin';
 import { authRoutes } from './routes/auth';
 import { buildRoutes } from './routes/builds';
@@ -84,6 +85,7 @@ export async function buildApp(input: AppDeps): Promise<FastifyInstance> {
   await app.register(authRoutes, deps);
   await app.register(buildRoutes, deps);
   await app.register(galleryRoutes, deps);
+  await app.register(achievementRoutes, deps);
   await app.register(caseRoutes, deps);
   await app.register(adminRoutes, deps);
   await app.register(renderRoutes, deps);

@@ -1,20 +1,36 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { api } from '../api';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { api, type User } from '../api';
+import { achievementsFor } from '../lib/achievements';
+import { LevelChip } from './LevelChip';
+import { forgetPictures } from '../lib/buildPictures';
+import { refreshCatalog } from '../lib/catalog';
+import { AccountLinks, ProfileMenu } from './Profile';
 import { ProductsMenu } from './ProductsMenu';
 import { ThemeToggle } from './ThemeToggle';
 
 /** The app bar for pages other than the builder: the logo and the Builder, Products, Gallery and Price history links on the left, the colour theme menu on the right. */
-export function SiteHeader({ children, hideLogin = false }: { children?: ReactNode; hideLogin?: boolean }) {
-  // A "Log in" link for visitors who aren't logged in, and an "Account" link once they are.
-  const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
+export function SiteHeader({ children, hideLogin = false, account }: { children?: ReactNode; hideLogin?: boolean; account?: User | null }) {
+  // A "Log in" link for visitors, and your picture, name and level once logged in. The account page passes its own
+  // copy of the account, so changes there show straight away.
+  const [me, setMe] = useState<User | null | undefined>(undefined);
+  const user = account ?? me;
+  const navigate = useNavigate();
   const { pathname, search } = useLocation();
   useEffect(() => {
     if (hideLogin) return;
     let live = true;
-    api.me().then((r) => live && setLoggedIn(!!r.user), () => {});
+    api.me().then((r) => { if (live) { setMe(r.user); achievementsFor(r.user); } }, () => {});
     return () => { live = false; };
   }, [hideLogin]);
+  const logout = async () => {
+    await api.logout().catch(() => {});
+    void forgetPictures();
+    refreshCatalog();
+    achievementsFor(null);
+    setMe(null);
+    navigate('/');
+  };
   const next = encodeURIComponent(pathname + search);
   return (
     <header className="top">
@@ -32,8 +48,9 @@ export function SiteHeader({ children, hideLogin = false }: { children?: ReactNo
       </nav>
       <div className="actions">
         {children}
-        {loggedIn === false && <Link className="btn" to={`/login?next=${next}`}>Log in</Link>}
-        {loggedIn && pathname !== '/account' && <Link className="btn" to="/account">Account</Link>}
+        {me === null && !user && <LevelChip className="hide-sm" />}
+        {me === null && !user && <Link className="btn" to={`/login?next=${next}`}>Log in</Link>}
+        {user && <ProfileMenu user={user}><AccountLinks onLogout={logout} /></ProfileMenu>}
         <ThemeToggle />
       </div>
     </header>

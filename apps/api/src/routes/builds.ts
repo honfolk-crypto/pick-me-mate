@@ -1,6 +1,8 @@
+import { levelFor } from '@pcbuilder/shared';
 import { randomBytes } from 'node:crypto';
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
+import { awardQuietly } from '../achievements';
 import type { AppDeps } from '../app';
 import { priceBuild } from '../buildPrice';
 import type { Db } from '../db';
@@ -41,11 +43,12 @@ const saveBody = z.object({ name: z.string().trim().min(1).max(80).default('Unti
 
 const newSlug = () => randomBytes(6).toString('base64url');
 
-/** Extra columns for a single build: likes, whether this viewer liked it, and whether it has a cover picture. */
+/** Extra columns for a single build: likes, whether this viewer liked it, whether it has a cover picture, and what its owner has achieved. */
 export const buildExtrasSql = (viewer: string) => `
   (select count(*)::int from build_likes l where l.build_id = b.id) as likes,
   exists(select 1 from build_likes l where l.build_id = b.id and l.user_id = ${viewer}) as liked,
-  exists(select 1 from build_photos ph where ph.build_id = b.id) as has_photo`;
+  exists(select 1 from build_photos ph where ph.build_id = b.id) as has_photo,
+  (select array_agg(a.key) from user_achievements a where a.user_id = b.user_id) as owner_achievements`;
 
 const isoOrNull = (v: unknown) => (v == null ? null : new Date(v as string).toISOString());
 
@@ -67,6 +70,8 @@ export function toDto(r: any, userId: number | null) {
       likes: (r.likes as number | undefined) ?? 0,
       liked: !!r.liked,
       hasPhoto: !!r.has_photo,
+      // Shown beside the name on gallery builds. Someone who shares without a name gets no level either.
+      level: r.is_public && r.author && r.owner_achievements?.length ? levelFor(r.owner_achievements as string[]).level : null,
     },
   };
 }
@@ -84,7 +89,10 @@ export const buildRoutes: FastifyPluginAsync<AppDeps> = async (app, { db }) => {
     for (let attempt = 0; attempt < 5; attempt++) {
       const slug = newSlug();
       const rows = await db.query('insert into builds (slug, user_id, name, data, price_cents) values ($1,$2,$3,$4,$5) on conflict (slug) do nothing returning slug', [slug, req.userId, name, JSON.stringify(data), price]);
-      if (rows.length) return reply.status(201).send({ slug });
+      if (rows.length) {
+        await awardQuietly(db, req.userId, [data], req.log);
+        return reply.status(201).send({ slug });
+      }
     }
     throw new HttpError(500, 'Could not allocate a build link, please retry');
   });
@@ -115,6 +123,7 @@ export const buildRoutes: FastifyPluginAsync<AppDeps> = async (app, { db }) => {
     const price = await priceBuild(db, data);
     const rows = await db.query('update builds set name = $3, data = $4, price_cents = $5, updated_at = now() where slug = $1 and user_id = $2 returning slug', [slug, req.userId, name, JSON.stringify(data), price]);
     if (!rows.length) throw new HttpError(404, 'Build not found');
+    await awardQuietly(db, req.userId, [data], req.log);
     return toDto(await getOne(db, slug, req.userId), req.userId);
   });
 
