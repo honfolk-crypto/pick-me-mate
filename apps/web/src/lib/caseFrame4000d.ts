@@ -1,10 +1,11 @@
 /**
  * Corsair's FRAME 4000D and the FRAME 4000D WOOD RS: one steel body, with a front panel of large three-armed holes or of
- * eleven wooden slats. The Wood's side glass runs down to the foot, over a power supply cover of its own. Sources and
+ * eleven wooden slats, and the LCD RS ARGB with a 14.5 inch screen in the glass side's foot. The Wood's side glass runs down to the foot, over a power supply cover of its own. Sources and
  * guesses in docs/CASE_LOOKS.md. All sizes in mm.
  */
 import type { CaseKit, Hole, Pattern, Rect } from './caseKit';
 import { frame, glassPanel, ports } from './caseParts';
+import { edgeScreen } from './caseScreens';
 import { type CaseStyle, sideFrame } from './caseStyle';
 
 function edge(k: CaseKit) {
@@ -129,6 +130,27 @@ export const FRAME_4000D_WOOD: CaseStyle = {
     sideFrame(k, 448, [16, 22, 440, 436]);
     if (!o.open) glassPanel(k, 'side', [0, 1, 447, 458.5], -4, 0, [12, 20, 7, 14]);
     k.text('side', 'CORSAIR', 228, 13, 4.2, -0.05, { spacing: 0.22, weight: 600 });
+    const f: Rect = [D - 432, 44, D - 290, 430];
+    k.plate('far', [D - 447, 1, D, 459], -2, 0, m.shell, [{ r: f, rad: 1 }], 1);
+    k.mesh('far', f, -1, Y_FINE, [], 1);
+  },
+};
+
+/** The LCD RS ARGB: shorter glass over a solid foot, with Corsair's XENEON EDGE (354.5 x 99.7 mm lit) set in it. */
+export const FRAME_4000D_LCD: CaseStyle = {
+  ...FRAME_4000D,
+  sides(k, _L, o) {
+    const { D, m } = k;
+    sideFrame(k, 448, [16, 22, 440, 284]);
+    if (!o.open) glassPanel(k, 'side', [0, 1, 447, 288.6], -4, 0, [21, 13, 20, 1.5]);
+    k.text('side', 'CORSAIR', 224, 15, 4.2, -0.05, { spacing: 0.22, weight: 600 });
+    // The foot, its opening edged by a fine step, and the screen behind one sheet of glass.
+    const q: Rect = [44, 312, 418, 432];
+    k.plate('side', [0, 289.4, 447, 459], -2, 0, m.shell, [{ r: q, rad: 7 }], 1);
+    k.plate('side', q, -2.6, -0.5, m.trim, [{ r: [q[0] + 2, q[1] + 2, q[2] - 2, q[3] - 2], rad: 5.5 }], 7);
+    k.plate('side', [q[0] + 1.5, q[1] + 1.5, q[2] - 1.5, q[3] - 1.5], -8, -1.2, k.paint('#050608', { roughness: 0.1 }), [], 5.5);
+    edgeScreen(k, 'side', [53.7, 319, 408.2, 418.7], -1.1);
+    // The far panel is the FRAME 4000D's.
     const f: Rect = [D - 432, 44, D - 290, 430];
     k.plate('far', [D - 447, 1, D, 459], -2, 0, m.shell, [{ r: f, rad: 1 }], 1);
     k.mesh('far', f, -1, Y_FINE, [], 1);
