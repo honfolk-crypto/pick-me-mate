@@ -94,6 +94,28 @@ describe('fan products and packs', () => {
     expect(bill.plain).toEqual({ fans: 1, cents: fanPriceCents(s[id]!.slots[0]!) });
   });
 
+  it('charges for a fan picked to replace the ones that come with the case', () => {
+    const c = lancool.specs;
+    const s = presetFanState(c, 'starter');
+    const [id, n, size] = c.stock.find(([, , mm]) => mm === 120 || mm === 140)!;
+    const pick: FanProduct = { slug: 'fan-test-pick', specs: { size, n: 1 } };
+    const find = (slug: string) => (slug === pick.slug ? pick : undefined);
+    const before = fanBill(s, { c, lookup: find });
+    expect(before.lines).toEqual([]);
+    expect(before.freeIn[id]).toBe(n);
+    const after = fanBill({ ...s, [id]: { ...s[id]!, model: pick.slug } }, { c, lookup: find });
+    expect(after.lines).toEqual([expect.objectContaining({ slug: pick.slug, fans: n, packs: n })]);
+    expect(after.free).toBe(before.free - n);
+    expect(after.freeIn[id]).toBeUndefined();
+  });
+
+  it('says whether included fans come with the case or the cooler', () => {
+    const s = applyRadiatorFans(lancool.specs, presetFanState(lancool.specs, 'starter'), aio, 'top');
+    const bill = fanBill(s, { c: lancool.specs, cooler: aio, radPos: 'top' });
+    expect(bill.freeFrom.cooler).toBe(3);
+    expect(bill.freeFrom.case + bill.freeFrom.cooler).toBe(bill.free);
+  });
+
   it('knows which positions use reverse-blade fans', () => {
     const z = buildFanState(lancool.specs);
     const id = Object.keys(z).find((k) => z[k]!.size === 120)!;

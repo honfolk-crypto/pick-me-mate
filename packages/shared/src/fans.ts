@@ -281,6 +281,10 @@ export interface FanBill {
   plain: { fans: number; cents: number };
   /** Fans that come with the case or the AIO, not charged. */
   free: number;
+  /** The same fans, split by what they come with. */
+  freeFrom: { case: number; cooler: number };
+  /** The same fans, by position. */
+  freeIn: Record<string, number>;
 }
 
 export interface FanBillContext {
@@ -295,24 +299,32 @@ export interface FanBillContext {
 
 /**
  * What the fan layout costs, product by product. A 2 or 3 pack counts as that many fans: three fans of a 3-pack model
- * take one box, four take two. Fans that come with the case or the AIO are left out (see freeFans).
+ * take one box, four take two. Fans that come with the case or the AIO are left out (see freeFans), except in a position
+ * given a fan of its own: those are bought to replace the ones from the box.
  */
 export function fanBill(s: FanState, x: FanBillContext = {}): FanBill {
   const free = freeFans(s, x.c, x.cooler, x.radPos);
   const find = (slug: string) => (slug === x.caseFan?.slug ? x.caseFan : x.lookup?.(slug));
   const lines = new Map<string, FanLine>();
   const plain = { fans: 0, cents: 0 };
-  let freeN = 0;
+  const freeFrom = { case: 0, cooler: 0 };
+  const freeIn: Record<string, number> = {};
   const order = x.c ? x.c.zones.map((z) => z.id).filter((id) => s[id]) : Object.keys(s);
   for (const id of order) {
     const zs = s[id]!;
     const on = zs.slots.filter((f) => f.on);
-    const nFree = Math.min(free[id] ?? 0, on.length);
-    freeN += nFree;
-    const paid = on.slice(nFree);
-    if (!paid.length) continue;
     const slug = zoneFanSlug(zs, x.caseFan);
     const p = slug ? find(slug) : undefined;
+    const replaced = !!zs.model && p?.slug === zs.model && p.specs.size === zs.size;
+    const nFree = replaced ? 0 : Math.min(free[id] ?? 0, on.length);
+    if (nFree) {
+      const withCooler = x.cooler?.type === 'AIO' && x.cooler.specs.r && id === x.radPos && zs.size === radBase(x.cooler.specs.r) ? Math.min(nFree, radFans(x.cooler.specs.r)) : 0;
+      freeFrom.cooler += withCooler;
+      freeFrom.case += nFree - withCooler;
+      freeIn[id] = nFree;
+    }
+    const paid = on.slice(nFree);
+    if (!paid.length) continue;
     if (!p || p.specs.size !== zs.size) {
       plain.fans += paid.length;
       plain.cents += paid.reduce((t, f) => t + fanPriceCents(f), 0);
@@ -328,7 +340,7 @@ export function fanBill(s: FanState, x: FanBillContext = {}): FanBill {
     l.packs = Math.max(l.slug === x.caseFan?.slug ? 1 : 0, Math.ceil(l.fans / l.perPack));
     l.spare = l.packs * l.perPack - l.fans;
   }
-  return { lines: [...lines.values()], plain, free: freeN };
+  return { lines: [...lines.values()], plain, free: freeFrom.case + freeFrom.cooler, freeFrom, freeIn };
 }
 
 /**

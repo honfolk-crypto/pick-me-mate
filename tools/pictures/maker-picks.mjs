@@ -66,7 +66,8 @@ async function apply(only) {
       let file = `maker/${slug}.webp`;
       if (sharp) {
         let img = sharp(bytes).flatten({ background: '#ffffff' });
-        if (pick.crop) img = img.extract(pick.crop);
+        // sharp trims before it crops, whatever the order of the calls, so the crop is done on its own first.
+        if (pick.crop) img = sharp(await img.extract(pick.crop).toBuffer());
         writeFileSync(root + 'apps/web/public/parts/' + file, await img.trim({ threshold: 8 }).resize({ width: 600, height: 600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toBuffer());
       } else {
         file = `maker/${slug}.${/png/.test(type) ? 'png' : /webp/.test(type) ? 'webp' : 'jpg'}`;

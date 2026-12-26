@@ -88,6 +88,9 @@ maker's own main picture.
   Twin Edge Plus, be quiet! Pure Rock 2 and Thermalright Frozen Warframe 240 red/black (no maker photo of that exact
   version found, or the site couldn't be reached).
 
+- Nine fans (December 2026): Fractal Design Momentum (8), whose robots.txt asks AI robots to stay away, and the white
+  Cooler Master Mobius 120P ARGB, whose own page shows the black fan.
+
 **Where the hard ones came from:** ZOTAC cards from ZOTAC's own store (zotacstore.com; zotac.com refuses scripts) and SK
 hynix P41 from its newsroom. The Intel Arc
 B580 Limited Edition was cut by hand out of page 53 of Intel's own B-Series launch briefing PDF, so no picks file can
