@@ -29,10 +29,14 @@ interface Props {
   scene: SceneInput;
   /** Shown right under the view controls, above the AI photo (the fan editor). */
   below?: ReactNode;
+  /** Fill the box it sits in, with the buttons over the picture (the builder), instead of a stage with everything under it. */
+  fill?: boolean;
+  /** Called when this browser can't show 3D, so the flat plan can be shown instead. */
+  onFail?: () => void;
 }
 
 /** A 3D model of the build that can be turned to any angle, with an optional AI photo of the current view. */
-export default function Viewer3D({ scene, below }: Props) {
+export default function Viewer3D({ scene, below, fill = false, onFail }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const ctx = useRef<{
     renderer: THREE.WebGLRenderer;
@@ -102,6 +106,7 @@ export default function Viewer3D({ scene, below }: Props) {
       stage = createStage(el, { fanGlow: true });
     } catch {
       setFailed(true);
+      onFail?.();
       return;
     }
     const { renderer, root } = stage;
@@ -126,7 +131,8 @@ export default function Viewer3D({ scene, below }: Props) {
     const resize = () => {
       const w = el.clientWidth;
       // Keep the whole stage on screen on wide but short screens (tablets, landscape phones).
-      const h = Math.round(Math.min(w * 0.85, Math.max(260, window.innerHeight * 0.62)));
+      const h = fill ? el.clientHeight : Math.round(Math.min(w * 0.85, Math.max(260, window.innerHeight * 0.62)));
+      if (!w || !h) return;
       renderer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -387,18 +393,15 @@ export default function Viewer3D({ scene, below }: Props) {
 
   if (failed) return <p className="hint">This browser can't show 3D graphics (WebGL is turned off or not supported). The flat view still works.</p>;
 
-  return (
-    <div>
-      <div ref={host} className="stage three" role="img" aria-label="3D model of the build. Drag to turn it, scroll or pinch to zoom.">
-        {!ready && <span className="three-wait">Loading 3D view…</span>}
-      </div>
-      <div className="row views scroll" style={{ marginTop: 10 }}>
+  const buttons = (
+    <>
+      <div className={fill ? 'group' : 'row views scroll'} style={fill ? undefined : { marginTop: 10 }}>
         {VIEWS.map((v) => (
           <button key={v.id} onClick={() => go(v)}>{v.label}</button>
         ))}
         <button className={turn ? 'on' : ''} aria-pressed={turn} onClick={() => setTurn((t) => !t)} title="Slowly turn the build">Turntable</button>
       </div>
-      <div className="row scroll" style={{ marginTop: 6 }}>
+      <div className={fill ? 'group' : 'row scroll'} style={fill ? undefined : { marginTop: 6 }}>
         {/* Each colour of a case is its own catalogue item; user-added cases may still list several colours. */}
         {L && L.col.length > 1 && L.col.map(([name, hex], i) => (
           <button key={name} className={(finish.colour ?? 0) === i ? 'on' : ''} title={`Show the ${name.toLowerCase()} version`} onClick={() => setLook({ slug: caseSlug, colour: i, side: finish.side })}>
@@ -418,14 +421,35 @@ export default function Viewer3D({ scene, below }: Props) {
         <button className={airflow ? 'on' : ''} aria-pressed={airflow} onClick={() => setAirflow((a) => !a)}>Airflow</button>
         <button onClick={savePicture}>Save picture</button>
       </div>
-      {airflow && (
-        <div className="air-key">
-          <span>Room air</span>
-          <i aria-hidden="true" />
-          <span>Warmed by parts</span>
-          <span className="hint">Shows which way the air goes with your fans, not how fast or how hot.</span>
+    </>
+  );
+  const airKey = airflow && (
+    <div className="air-key">
+      <span>Room air</span>
+      <i aria-hidden="true" />
+      <span>Warmed by parts</span>
+      <span className="hint">Shows which way the air goes with your fans, not how fast or how hot.</span>
+    </div>
+  );
+  if (fill) {
+    return (
+      <>
+        <div ref={host} className="stage three" role="img" aria-label="3D model of the build. Drag to turn it, scroll or pinch to zoom." title="Drag to turn, scroll or pinch to zoom">
+          {!ready && <span className="three-wait">Loading 3D view…</span>}
         </div>
-      )}
+        {airKey}
+        <div className="stage-tools">{buttons}</div>
+      </>
+    );
+  }
+
+  return (
+    <div>
+      <div ref={host} className="stage three" role="img" aria-label="3D model of the build. Drag to turn it, scroll or pinch to zoom.">
+        {!ready && <span className="three-wait">Loading 3D view…</span>}
+      </div>
+      {buttons}
+      {airKey}
       <p className="hint" style={{ margin: '8px 0 0' }}>
         Drag to turn the build, scroll or pinch to zoom. Built to scale from published sizes; parts makers don't publish (such as card height) use typical sizes.
       </p>

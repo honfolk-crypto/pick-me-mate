@@ -121,7 +121,7 @@ export function Summary() {
       <main className="page buildpage summary">
         <p className="crumbs hint"><Link to={back}>Builder</Link> › Build summary</p>
         <section className="sum-hero">
-          <div className="sum-view"><Preview state={{ ...state, sel: null }} problems={problems} onSelect={noop} onLcd={noop} /></div>
+          <div className="sum-view"><Preview state={{ ...state, sel: null }} onSelect={noop} onLcd={noop} /></div>
           <div className="card bp-info sum-info">
             <p className="hero-tag" style={{ margin: 0 }}>BUILD SUMMARY</p>
             <h2 className="bp-title">{build!.name}</h2>

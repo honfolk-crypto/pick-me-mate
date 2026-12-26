@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PartDto } from '@pcbuilder/shared';
-import { buildTotal, totalNote, totalSourceShort, totalSourceTiny } from './total';
+import { buildTotal, totalCaveat, totalNote, totalSourceShort } from './total';
 
 const part = (category: string, slug: string, price: { store?: string; cents?: number; sample?: number }): PartDto =>
   ({
@@ -32,7 +32,9 @@ describe('build total price labels', () => {
   it('labels a mixed total and says which parts have no price', () => {
     const t = buildTotal(state);
     expect(totalSourceShort(t.sources)).toBe('1 store · 1 Pgrid · 1 sample');
-    expect(totalSourceTiny(t.sources)).toBe('mixed prices');
+    expect(totalCaveat(t.sources)).toBe('includes 1 sample price');
+    expect(totalCaveat({ store: 2, pgrid: 1, sample: 0 })).toBe('2 store · 1 Pgrid');
+    expect(totalCaveat({ store: 0, pgrid: 0, sample: 3 })).toBe('sample prices');
     expect(totalNote(t)).toMatch(/1 store price, 1 Pgrid lowest price .* and 1 sample price/);
     expect(totalNote(t)).toMatch(/1 part has no price yet/);
   });
