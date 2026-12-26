@@ -103,7 +103,7 @@ function MyBuildCard({ b, onShare, onDelete }: { b: SavedBuild; onShare: () => v
       try {
         const data = withCurrentParts(b.data);
         const [{ parts, extra }, fans] = await Promise.all([loadBuildParts(data), getCategory('fan')]);
-        const state = reducer(initialState, { type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, gpuKit: data.gpuKit, fans: data.fans, lcd: data.lcd });
+        const state = reducer(initialState, { type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, gpuKit: data.gpuKit, fans: data.fans, lcd: data.lcd, strimers: data.strimers });
         if (live) setGot({ state, fans: new Map(fans.map((p) => [p.slug, p])) });
       } catch {
         if (live) setFailed(true);

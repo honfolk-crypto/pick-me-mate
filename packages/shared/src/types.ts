@@ -1,3 +1,4 @@
+import type { StrimerState } from './strimers';
 export type Category = 'case' | 'mobo' | 'cpu' | 'cool' | 'ram' | 'gpu' | 'stor' | 'psu' | 'fan' | 'os' | 'mon';
 
 export const CATEGORIES: { key: Category; label: string }[] = [
@@ -723,6 +724,8 @@ export interface BuildData {
   fans: Record<string, SavedFanZone>;
   /** What the AIO pump screen shows. Older saved builds don't have it. */
   lcd?: LcdChoice;
+  /** Lit extension cables on the power cables (strimers.ts). Older saved builds don't have it. */
+  strimers?: StrimerState;
   /** Format version (BUILD_DATA_VERSION). Older saved builds don't have it. */
   v?: number;
 }

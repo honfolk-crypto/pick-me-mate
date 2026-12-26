@@ -36,6 +36,7 @@ import {
   type GpuMountKind,
   type GpuSpecs,
   type LcdChoice,
+  type StrimerState,
   type MoboSpecs,
   type Part,
   type PsuSpecs,
@@ -72,6 +73,8 @@ export interface SceneInput {
   thick?: Record<string, number>;
   /** What the AIO pump screen shows, for coolers that have one. */
   lcd?: LcdChoice | null;
+  /** Lit extension cables on the power cables (3D view only). */
+  strimers?: StrimerState;
   selected: string | null;
   spin: boolean;
 }

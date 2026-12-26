@@ -25,11 +25,17 @@ import {
   zoneBlockedByGpu,
   zoneBlockedByPsu,
   type PsuSpecs,
+  type CableSockets,
+  type GpuSpecs,
+  type StrimerState,
+  fitStrimers,
   type PartDto,
   type TubeEnd,
   type Part,
   type ResolvedBuild,
 } from '@pcbuilder/shared';
+
+import { gpuLookFor, powerPlugs } from './lib/gpuLookList';
 
 export type Parts = Partial<Record<Category, PartDto | null>>;
 
@@ -47,11 +53,13 @@ export interface BuilderState {
   fans: FanState;
   /** What the AIO pump screen shows; null means the default (a temperature readout). */
   lcd: LcdChoice | null;
+  /** Lit extension cables on the power cables; empty means the power supply's own. */
+  strimers: StrimerState;
   sel: string | null;
   spin: boolean;
 }
 
-export const initialState: BuilderState = { parts: {}, extra: [], radPos: null, radTubes: null, gpuMount: null, gpuKit: null, fans: {}, lcd: null, sel: null, spin: true };
+export const initialState: BuilderState = { parts: {}, extra: [], radPos: null, radTubes: null, gpuMount: null, gpuKit: null, fans: {}, lcd: null, strimers: {}, sel: null, spin: true };
 
 export type Action =
   | { type: 'setPart'; cat: Category; part: PartDto | null }
@@ -63,10 +71,11 @@ export type Action =
   | { type: 'setGpuKit'; kit: string }
   | { type: 'setFans'; fans: FanState }
   | { type: 'setLcd'; lcd: LcdChoice }
+  | { type: 'setStrimers'; strimers: StrimerState }
   | { type: 'select'; id: string }
   | { type: 'preset'; preset: FanPreset }
   | { type: 'spin' }
-  | { type: 'load'; parts: Parts; extra?: PartDto[]; radPos: string | null; radTubes?: TubeEnd | null; gpuMount?: GpuMountKind | null; gpuKit?: string | null; fans?: BuildData['fans']; lcd?: LcdChoice | null }
+  | { type: 'load'; parts: Parts; extra?: PartDto[]; radPos: string | null; radTubes?: TubeEnd | null; gpuMount?: GpuMountKind | null; gpuKit?: string | null; fans?: BuildData['fans']; lcd?: LcdChoice | null; strimers?: StrimerState }
   | { type: 'clear' }
   /** Put back a build exactly as it was (undoing "New build"). */
   | { type: 'restore'; state: BuilderState };
@@ -76,6 +85,13 @@ export const toResolved = (parts: Parts, radPos: string | null, extra: PartDto[]
 /** View a stored part as one with typed specs. */
 export const typed = <S>(p: PartDto | null | undefined) => (p ?? null) as unknown as Part<S> | null;
 export const caseOf = (s: Pick<BuilderState, 'parts'>) => typed<CaseSpecs>(s.parts.case);
+
+/** The sockets the chosen board and card have for the power supply's cables. */
+export function cableSockets(parts: Parts): CableSockets {
+  const g = typed<GpuSpecs>(parts.gpu);
+  const plugs = g ? powerPlugs(g, gpuLookFor(g)) : null;
+  return { board: !!parts.mobo, gpu: plugs === '1x8' ? null : plugs };
+}
 
 /**
  * What putting this part in the build does to the board: 'refused' for a board the case can't take (it is not added),
@@ -142,7 +158,7 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
         const c = typed<CaseSpecs>(a.part);
         next = { ...next, fans: c ? presetFanState(c.specs, 'starter') : {}, sel: null };
       }
-      const out = normalize(next, s);
+      const out = normalize(a.cat === 'mobo' || a.cat === 'gpu' || effect ? { ...next, strimers: fitStrimers(s.strimers, cableSockets(parts)) } : next, s);
       if (a.cat === 'fan' && a.part) return withPack(out, a.part as unknown as FanProduct);
       return out;
     }
@@ -164,6 +180,8 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
       return caseOf(s)?.specs.zones.some((z) => z.row2) ? fixSelection({ ...s, fans: buildFanState(caseOf(s)!.specs, a.fans) }) : { ...s, fans: a.fans };
     case 'setLcd':
       return { ...s, lcd: a.lcd };
+    case 'setStrimers':
+      return { ...s, strimers: a.strimers };
     case 'select':
       return { ...s, sel: a.id };
     case 'preset': {
@@ -185,7 +203,7 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
           fans = { ...fans, [z.id]: { size: saved.size, dir: saved.dir, slots: Array.from({ length: n }, (_, i) => saved.slots[i] ?? newSlot()), ...(saved.shift !== undefined ? { shift: saved.shift } : {}), ...(saved.model ? { model: saved.model } : {}) } };
         }
       }
-      const next = { ...initialState, spin: s.spin, parts: a.parts, extra: a.extra ?? [], radPos: a.radPos, radTubes: a.radTubes ?? null, gpuMount: a.gpuMount ?? null, gpuKit: a.gpuKit ?? null, lcd: a.lcd ?? null, fans };
+      const next = { ...initialState, spin: s.spin, parts: a.parts, extra: a.extra ?? [], radPos: a.radPos, radTubes: a.radTubes ?? null, gpuMount: a.gpuMount ?? null, gpuKit: a.gpuKit ?? null, lcd: a.lcd ?? null, strimers: fitStrimers(a.strimers ?? {}, cableSockets(a.parts)), fans };
       // A saved layout already has the radiator fans where the user set them, so keep their direction; only make sure
       // the radiator has its fans (an AIO always comes with them, and older or empty layouts may have them off).
       const rp = effectiveRadPos(toResolved(next.parts, next.radPos, [], next.gpuMount));
@@ -204,7 +222,7 @@ export function toBuildData(s: BuilderState): BuildData {
   for (const { key } of CATEGORIES) parts[key] = s.parts[key]?.slug ?? null;
   const fans: BuildData['fans'] = {};
   for (const [id, z] of Object.entries(s.fans)) fans[id] = { size: z.size, dir: z.dir, slots: z.slots.map((f) => ({ ...f })), ...(z.shift !== undefined ? { shift: z.shift } : {}), ...(z.model ? { model: z.model } : {}) };
-  return { parts, ...(s.extra.length ? { extraStor: s.extra.map((p) => p.slug) } : {}), radPos: s.radPos, ...(s.radTubes ? { radTubes: s.radTubes } : {}), ...(s.gpuMount ? { gpuMount: s.gpuMount } : {}), ...(s.gpuKit ? { gpuKit: s.gpuKit } : {}), fans, ...(s.lcd ? { lcd: s.lcd } : {}), v: BUILD_DATA_VERSION };
+  return { parts, ...(s.extra.length ? { extraStor: s.extra.map((p) => p.slug) } : {}), radPos: s.radPos, ...(s.radTubes ? { radTubes: s.radTubes } : {}), ...(s.gpuMount ? { gpuMount: s.gpuMount } : {}), ...(s.gpuKit ? { gpuKit: s.gpuKit } : {}), fans, ...(s.lcd ? { lcd: s.lcd } : {}), ...(Object.keys(s.strimers).length ? { strimers: s.strimers } : {}), v: BUILD_DATA_VERSION };
 }
 
 export { setZoneSize };

@@ -8,7 +8,7 @@ import { earnAction } from '../lib/achievements';
 import { createTurnCounter } from '../lib/fullTurn';
 import { batchModel } from '../lib/batch3d';
 import type { SceneInput } from '../lib/renderSvg';
-import { buildPcModel, caseLook, describeBuild, type PcModel, type Scene3dOptions } from '../lib/scene3d';
+import { buildPcModel, caseLook, describeBuild, type CablesDrawn, type PcModel, type Scene3dOptions } from '../lib/scene3d';
 import { loadBoardPhoto, needsBoardPhoto } from '../lib/boardPhotos';
 import { loadCadModel } from '../lib/cadModels';
 import { cadWaiting, FRONT_CORNER, startFinish } from '../lib/sceneStart';
@@ -34,10 +34,12 @@ interface Props {
   fill?: boolean;
   /** Called when this browser can't show 3D, so the flat plan can be shown instead. */
   onFail?: () => void;
+  /** Told which power cables the model shows, each time it is drawn. */
+  onCables?: (c: CablesDrawn) => void;
 }
 
 /** A 3D model of the build that can be turned to any angle, with an optional AI photo of the current view. */
-export default function Viewer3D({ scene, below, fill = false, onFail }: Props) {
+export default function Viewer3D({ scene, below, fill = false, onFail, onCables }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const ctx = useRef<{
     renderer: THREE.WebGLRenderer;
@@ -286,6 +288,7 @@ export default function Viewer3D({ scene, below, fill = false, onFail }: Props) 
       c.ground(m.size);
       c.root.getObjectByName('inside')!.position.set(0, H * 0.15, W * 0.1);
       c.glow?.set(m.fanLights ?? [], m.pale);
+      onCables?.(m.cables ?? {});
       c.dist = Math.hypot(D, H, W) * 1.9;
       if (first) {
         c.controls.target.set(0, 0, 0);

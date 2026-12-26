@@ -2,6 +2,7 @@ import type { CoolSpecs, LcdChoice } from '@pcbuilder/shared';
 import { lazy, Suspense, useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { useFanCatalog } from '../lib/fanCatalog';
 import { renderScene } from '../lib/renderSvg';
+import type { CablesDrawn } from '../lib/scene3d';
 import { colouredFans, fanThickness, reverseZones, sceneFrom } from '../lib/sceneOf';
 import { caseOf, typed, type BuilderState } from '../store';
 import { PumpScreenControls } from './PumpScreen';
@@ -30,13 +31,14 @@ interface Props {
   state: BuilderState;
   onSelect: (id: string) => void;
   onLcd: (lcd: LcdChoice) => void;
+  onCables?: (c: CablesDrawn) => void;
   /** Opens the case picker from the empty preview. */
   onChooseCase?: () => void;
   /** Fill the box it sits in, with only the picture and its buttons (the builder). */
   fill?: boolean;
 }
 
-export function Preview({ state, onSelect, onLcd, onChooseCase, fill = false }: Props) {
+export function Preview({ state, onSelect, onLcd, onCables, onChooseCase, fill = false }: Props) {
   const c = caseOf(state);
   const p = state.parts;
   const fanCat = useFanCatalog();
@@ -92,7 +94,7 @@ export function Preview({ state, onSelect, onLcd, onChooseCase, fill = false }: 
   // The flat plan stands in where 3D can't be shown, without changing what this browser remembers.
   const view3d = (
     <Suspense fallback={<div className="stage three loading">Loading 3D view…</div>}>
-      <Viewer3D scene={scene} fill={fill} onFail={fill ? () => setModeState('flat') : undefined} />
+      <Viewer3D scene={scene} fill={fill} onFail={fill ? () => setModeState('flat') : undefined} onCables={onCables} />
     </Suspense>
   );
   if (fill) {

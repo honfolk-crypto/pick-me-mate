@@ -163,6 +163,8 @@ export interface TrayDetails {
   keys?: At[];
   /** Outlines pressed into the steel: a rectangle, or the corners in order. */
   press?: (Rect | [number, number][])[];
+  /** The `press` lines are rubber flaps that cables go through. */
+  flaps?: boolean;
   /** Lettering pressed into the steel, by its centre and the height of a capital: [text, from the back, down, height]. */
   etch?: [string, number, number, number][];
   /** More cut-outs right through the tray. */
@@ -193,6 +195,7 @@ const Y70_TRAY: TrayDetails = {
   tiesV: [[245.9, 150.5, 28], [245.9, 229.3, 28], [245.9, 304.2, 28], [245.9, 382.1, 28]],
   taps: [[217.9, 269.3], [101.9, 33.9], [117, 24.8], [227, 24.8], [236.8, 33.9], [112.2, 142.4], [112.2, 203]],
   press: [[23.3, 63.1, 128.1, 97.2], [146.6, 63.1, 250.6, 97.2], [277.7, 121.7, 295.7, 257.3], [277.7, 272.8, 295.7, 405.4]],
+  flaps: true,
 };
 
 const FRAME_4000D_TRAY: TrayDetails = {

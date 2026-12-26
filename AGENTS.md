@@ -26,6 +26,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | CPU cooler airflow (flat plan, 3D, sentence) | `apps/web/src/lib/coolerFlow.ts`, `renderSvg.ts`, `scene3d.ts` |
 | Fans and radiator mounts | `packages/shared/src/fans.ts`, `radiator.test.ts` |
 | Fans tab (fan pictures to choose from, light picker, fan costs) | `apps/web/src/components/FanEditor.tsx`, with `FanChooser.tsx`, `FanLights.tsx` and `FanCosts.tsx`; the bill is `fanBill` in `packages/shared/src/fans.ts`, priced in `apps/web/src/lib/fanCatalog.ts` |
+| Cables tab (Strimers: lit extension cables for the power cables, their lights, clips and cost) | `apps/web/src/components/CableEditor.tsx`; the list, which plug goes where and the bill in `packages/shared/src/strimers.ts`; drawn by `strimer()` in `apps/web/src/lib/cables.ts` with `strimerLight.ts`; tests `strimers.test.ts` (both places); sources and guesses in `docs/STRIMERS.md` |
 | Catalogue tests (duplicates, sizes) | `packages/shared/src/catalog.test.ts` |
 | Main builder page | `apps/web/src/Builder.tsx`, state in `apps/web/src/store.ts` |
 | Builder layout (3D view always on screen; Parts, Fans, Fit and Power tabs in a panel beside it, or along the bottom on phones) | `apps/web/src/Builder.tsx`, `components/PanelTabs.tsx`, `components/PartsList.tsx` (one row per part, opens on tap), `components/Preview.tsx` with `fill`; "Layout" part of `styles.css` |

@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
 
-export type TabId = 'parts' | 'fans' | 'fit' | 'power';
+export type TabId = 'parts' | 'fans' | 'cables' | 'fit' | 'power';
 export interface PanelTab { id: TabId; label: string; badge?: string; tone?: 'ok' | 'warn' | 'bad' }
 
 /** The tabs of the panel beside the 3D view. On phones they sit along the bottom of the screen (styles.css). */

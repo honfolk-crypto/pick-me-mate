@@ -16,6 +16,8 @@ export interface FanLight {
   depth: number;
   /** The fan's colour, or null for rainbow. */
   colour: string | null;
+  /** A lit cable, not a fan: it gets a weaker lamp and no round halo. */
+  band?: true;
 }
 
 /**
@@ -44,14 +46,14 @@ export function planLamps(lights: FanLight[], pale = false): Lamp[] {
     rows.set(id, [...(rows.get(id) ?? []), f]);
   }
   return [...rows.values()]
-    .sort((a, b) => b.length - a.length)
+    .sort((a, b) => Number(!!a[0]!.band) - Number(!!b[0]!.band) || b.length - a.length)
     .slice(0, LAMPS)
     .map((fs) => {
       const at = fs.reduce((v, f) => v.add(f.at), new THREE.Vector3()).divideScalar(fs.length);
       // Towards the middle of the case, clear of the fans' own frames.
       const inwards = at.clone().negate();
       at.add(inwards.clampLength(0, 70));
-      return { at, colour: fs[0]!.colour, power: POWER[pale ? 'pale' : 'dark'] * Math.sqrt(fs.length) };
+      return { at, colour: fs[0]!.colour, power: POWER[pale ? 'pale' : 'dark'] * Math.sqrt(fs.length) * (fs[0]!.band ? 0.4 : 1) };
     });
 }
 
@@ -138,6 +140,7 @@ export function createFanGlow(root: THREE.Scene): FanGlow {
       });
       const shared = new Map<string, THREE.MeshBasicMaterial>();
       for (const f of lights) {
+        if (f.band) continue;
         const key = f.colour ?? 'rainbow';
         let m = shared.get(key);
         if (!m) {

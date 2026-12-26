@@ -28,6 +28,11 @@ describe('the scene drawn for a build', () => {
     expect(scene.case?.slug).toBe(c.slug);
   });
 
+  it('takes the lit cables along', () => {
+    const strimers = { board: { model: 'wireless-24', rgb: 'rainbow' as const, glow: '#ffffff', clip: 'Black' as const } };
+    expect(sceneOf({ ...initialState, strimers }, catalog).strimers).toEqual(strimers);
+  });
+
   it('still works for a build with no parts', () => {
     expect(sceneOf(initialState, catalog)).toMatchObject({ case: null, gpu: null, fans: {} });
   });

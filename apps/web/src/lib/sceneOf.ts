@@ -73,6 +73,7 @@ export function sceneFrom(s: BuilderState, fans: Pick<SceneInput, 'fans' | 'reve
     gpuKit: s.gpuKit,
     ...fans,
     lcd: s.lcd,
+    strimers: s.strimers,
     selected: s.sel,
     spin: s.spin,
   };

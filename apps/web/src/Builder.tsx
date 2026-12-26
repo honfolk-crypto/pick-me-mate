@@ -8,6 +8,7 @@ import { AuthDialog } from './components/AuthDialog';
 import { VerifyEmailNotice } from './components/AuthForms';
 import { ShareDialog } from './components/ShareDialog';
 import { Compat } from './components/Compat';
+import { CableEditor } from './components/CableEditor';
 import { FanEditor } from './components/FanEditor';
 import { ThemeToggle } from './components/ThemeToggle';
 import { LevelChip } from './components/LevelChip';
@@ -30,6 +31,7 @@ import { getCategory, refreshCatalog } from './lib/catalog';
 import { achievementsFor, lookAtBuild, refreshAchievements } from './lib/achievements';
 import { loadBuildParts } from './lib/loadBuild';
 import { draftFor, keepDraft, readStored } from './lib/draft';
+import type { CablesDrawn } from './lib/scene3d';
 import { boardEffect, initialState, reducer, toBuildData, toResolved, type Action, type BuilderState, type Parts } from './store';
 
 /** The build behind "Try a sample build" on the welcome card. */
@@ -77,6 +79,8 @@ export function Builder() {
   const justSaved = useRef<string | null>(null);
   /** Which tab of the panel beside the 3D view is open. */
   const [tab, setTab] = useState<TabId>('parts');
+  /** Which power cables the 3D view shows, once it has drawn the build. */
+  const [cables, setCables] = useState<CablesDrawn | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useSearchParams();
 
@@ -99,7 +103,7 @@ export function Builder() {
         const b = { ...got, name: local?.name ?? got.name, data: withCurrentParts(local?.data ?? got.data) };
         const { parts, extra } = await loadBuildParts(b.data);
         if (!alive) return;
-        dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, radTubes: b.data.radTubes, gpuMount: b.data.gpuMount, gpuKit: b.data.gpuKit, fans: b.data.fans, lcd: b.data.lcd });
+        dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, radTubes: b.data.radTubes, gpuMount: b.data.gpuMount, gpuKit: b.data.gpuKit, fans: b.data.fans, lcd: b.data.lcd, strimers: b.data.strimers });
         setName(b.name);
         if (local) setMessage({ text: 'Welcome back. Your changes since the last save are still here.' });
         setSaved({ slug: b.slug, owned: b.owned });
@@ -123,7 +127,7 @@ export function Builder() {
         const data = withCurrentParts(stored.data);
         const { parts, extra } = await loadBuildParts(data);
         if (!alive) return;
-        dispatch({ type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, gpuKit: data.gpuKit, fans: data.fans, lcd: data.lcd });
+        dispatch({ type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, gpuKit: data.gpuKit, fans: data.fans, lcd: data.lcd, strimers: data.strimers });
         setName(stored.name || 'My build');
         const savedSlug = stored.saved && /^\/b\/[\w-]+$/.test(stored.path) ? stored.saved.slug : null;
         if (savedSlug) {
@@ -303,6 +307,7 @@ export function Builder() {
   const tabs: PanelTab[] = [
     { id: 'parts', label: 'Parts', badge: partCount ? `${partCount}/${CATEGORIES.length}` : undefined },
     { id: 'fans', label: 'Fans', badge: state.parts.case ? String(fanCount(state.fans)) : undefined },
+    { id: 'cables', label: 'Cables', badge: Object.keys(state.strimers).length ? String(Object.keys(state.strimers).length) : undefined },
     { id: 'fit', label: 'Fit', badge: partCount < 2 ? undefined : problems.length ? String(problems.length) : warnings.length ? String(warnings.length) : '✓', tone: fitTone },
     { id: 'power', label: 'Power', badge: watts ? `${watts} W` : undefined },
   ];
@@ -448,6 +453,7 @@ export function Builder() {
               onGpuMount={(mount) => dispatch({ type: 'setGpuMount', mount })}
               onGpuKit={(kit) => dispatch({ type: 'setGpuKit', kit })}
               onEditFans={() => openTab('fans')}
+              onEditCables={() => openTab('cables')}
               onDetails={openDetails}
             />
               <div className="panel-pad">
@@ -471,6 +477,9 @@ export function Builder() {
                 onSpin={() => dispatch({ type: 'spin' })}
               />
               <CoolingNotes state={state} onLcd={(lcd) => dispatch({ type: 'setLcd', lcd })} />
+            </div>
+            <div hidden={tab !== 'cables'} className="panel-pad">
+              <CableEditor state={state} drawn={cables} onStrimers={(strimers) => dispatch({ type: 'setStrimers', strimers })} onChoose={(cat) => setDialog({ kind: 'pick', cat })} />
             </div>
             <div hidden={tab !== 'fit'}><Compat problems={problems} warnings={warnings} notes={notes} partCount={partCount} watts={watts} psuWatts={resolved.psu?.specs.w ?? null} chosen={state.parts} onChoose={(cat) => setDialog({ kind: 'pick', cat })} /></div>
             <div hidden={tab !== 'power'}><PowerUse power={power} psuWatts={resolved.psu?.specs.w ?? null} /></div>
@@ -503,6 +512,7 @@ export function Builder() {
                 openTab('fans');
               }}
               onLcd={(lcd) => dispatch({ type: 'setLcd', lcd })}
+              onCables={setCables}
               onChooseCase={() => setDialog({ kind: 'pick', cat: 'case' })}
             />
           )}
