@@ -234,6 +234,7 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 
   'case-silverstone-sugo-16': { c: ['Black', 'White'] },
   'case-cooler-master-elite-301': { c: ['Black', 'White'] },
   'case-thermaltake-tr100': { c: ['Black', 'Snow', 'Matcha Green', 'Hydrangea Blue', 'Bubble Pink', 'Mint Strawberry', 'Gravel Sand', 'Future Dusk'] },
+  'case-hyte-y70-touch': { c: ['Black', 'Snow White', 'White/Black', 'Red/Black'] },
   'case-hyte-y70-touch-infinite': { c: ['Pitch Black', 'Snow White', 'Panda', 'Black Cherry'] },
   'case-asus-prime-ap201': { c: ['Black', 'White'] },
   'case-montech-xr': { c: ['Black', 'White'] },

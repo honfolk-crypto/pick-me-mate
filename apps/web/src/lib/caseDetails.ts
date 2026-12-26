@@ -1150,6 +1150,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   },
   y70: Y70_TRAY,
   'y70-touch': Y70_TRAY,
+  'y70-touch-first': Y70_TRAY,
   // Photos gave the shapes; the scale drawings in the GT502 Horizon's manual, the same frame, give their places.
   gt502: {
     open: [

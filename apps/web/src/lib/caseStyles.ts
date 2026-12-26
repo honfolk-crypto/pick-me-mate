@@ -16,7 +16,7 @@ import { A4_H2O } from './caseA4H2O';
 import { ERA2 } from './caseEra2';
 import { RIDGE } from './caseRidge';
 import { Q58 } from './caseQ58';
-import { bentSlots, Y70, Y70_TOUCH } from './caseY70';
+import { bentSlots, Y70, Y70_TOUCH, Y70_TOUCH_FIRST } from './caseY70';
 import { TERRA } from './caseTerra';
 import { MOOD } from './caseMood';
 import { NCORE_100_AIR, NCORE_100_MAX } from './caseNcore100';
@@ -1128,6 +1128,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
 
   y70: Y70,
   'y70-touch': Y70_TOUCH,
+  'y70-touch-first': Y70_TOUCH_FIRST,
 
   nr200p: {
     front1: 357,

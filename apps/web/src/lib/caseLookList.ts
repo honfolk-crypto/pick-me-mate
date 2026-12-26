@@ -3,7 +3,7 @@
  * photos and manuals. Models in caseStyles.ts, caseFractal.ts, caseLianLi.ts, caseMakers.ts and caseDeepCool.ts; sources, measurements and guesses in docs/CASE_LOOKS.md.
  * Every other case is drawn from its general look (specs.look): mesh, glass, wood or solid panels.
  */
-export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'y70-touch' | 'nr200p' | 'lancool-207' | 'lancool-207-digital' | 'xt-pro-ultra'
+export type CaseLookId = 'lancool-216' | '4000d-airflow' | 'h5-flow' | 'h6-flow' | 'north' | 'o11-evo' | 'y70' | 'y70-touch' | 'y70-touch-first' | 'nr200p' | 'lancool-207' | 'lancool-207-digital' | 'xt-pro-ultra'
   | 'lancool-iii' | 'lancool-217' | 'lancool-217-inf' | 'o11-vision-compact' | 'a3-matx' | 'h9-flow' | 'h7-flow' | 'y60' | 'torrent' | 'torrent-rgb' | 'torrent-compact' | 'torrent-compact-rgb' | 'torrent-2' | 'torrent-2-ambience' | 'h3-flow' | 'h2-flow' | 'a4-h2o' | 'terra' | 'era-2' | 'ridge' | 'q58' | 'o11-vision-m' | 'o11-vision-m-digital' | 'retro-360' | 'retro-260' | 'flp02' | 'xt-view' | 'xt-view-matrix' | 'frame-4500x' | 'frame-5000d' | '2000d-airflow' | '7000d-airflow' | '9000d' | 'frame-5000d-wood' | 'frame-5000d-workstation' | 'air-5400' | 'x50' | 'x50-air' | 'north-xl' | 'nv5-mkii' | 'ap201'
   | '3000d-airflow' | '5000d-core' | 'frame-4000d' | '3500x' | '2500x'
   | 'o11-evo-xl' | 'o11-evo-rgb' | 'o11-air-mini'
@@ -23,6 +23,7 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-fractal-design-north': 'north',
   'case-lian-li-o11-dynamic-evo': 'o11-evo',
   'case-hyte-y70': 'y70',
+  'case-hyte-y70-touch': 'y70-touch-first',
   'case-hyte-y70-touch-infinite': 'y70-touch',
   'case-cooler-master-nr200p': 'nr200p',
   'case-lian-li-lancool-207': 'lancool-207',
@@ -317,7 +318,7 @@ const SLUGS: Record<string, CaseLookId> = {
   'case-hyte-x50': 'x50',
   'case-hyte-x50-air': 'x50-air',
 };
-const COLOURS = ['silver', 'jade', 'charcoal-gray', 'midnight-blue', 'white', 'snow-white', 'chalk-white', 'taro-milk', 'strawberry-milk', 'blueberry-milk', 'matcha-milk', 'wild-cherry', 'panda', 'black-cherry', 'snow', 'future-dusk', 'light-gray', 'red', 'turquoise', 'bumblebee', 'hydrangea-blue', 'matcha-green', 'racing-green', 'bubble-pink', 'mint-strawberry', 'butter-caramel', 'light-year-green', 'matcha-plum', 'metallic-gold', 'white-oak', 'retro-brown', 'beige', 'gravel-sand', 'transformative-teal', 'mocha-mousse', 'limestone', 'peach-fuzz', 'flaming-orange', 'lilac-silver', 'rose-gold', 'titanium', 'pink'];
+const COLOURS = ['silver', 'jade', 'charcoal-gray', 'midnight-blue', 'white', 'snow-white', 'chalk-white', 'taro-milk', 'strawberry-milk', 'blueberry-milk', 'matcha-milk', 'wild-cherry', 'panda', 'black-cherry', 'white-black', 'red-black', 'snow', 'future-dusk', 'light-gray', 'red', 'turquoise', 'bumblebee', 'hydrangea-blue', 'matcha-green', 'racing-green', 'bubble-pink', 'mint-strawberry', 'butter-caramel', 'light-year-green', 'matcha-plum', 'metallic-gold', 'white-oak', 'retro-brown', 'beige', 'gravel-sand', 'transformative-teal', 'mocha-mousse', 'limestone', 'peach-fuzz', 'flaming-orange', 'lilac-silver', 'rose-gold', 'titanium', 'pink'];
 
 export function caseLookFor(slug: string | null | undefined): CaseLookId | null {
   if (!slug) return null;
