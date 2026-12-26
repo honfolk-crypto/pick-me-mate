@@ -84,6 +84,14 @@ compatibility checker uses, so take them from the maker's spec page:
 | Storage (`stor`) | `cap` capacity, `m` 1 for an M.2 drive, 0 otherwise |
 | Power supply (`psu`) | `ff` (`ATX`, `SFX`, `SFX-L`), `w` watts, `len` length in mm |
 
+## Fan prices
+
+Pgrid doesn't cover fans, so fan prices are store prices looked up by hand. The `PLE` rows were read once from PLE's own
+fan pages on 26 December 2026 and matched by maker part number, or by the full product name for the fans with no part
+number in `parts.json`. Nothing refreshes them on its own: look again at each `url`, then change `price`, `stock` and
+`checked`. PCCaseGear, Umart, Scorptec, Centre Com, PCByte and Computer Alliance refuse automated visits, and Mwave wants
+them signed, so use their feeds (see [PRICE_FEEDS.md](PRICE_FEEDS.md)) or check those pages in a browser.
+
 ## Prices from Pgrid
 
 Rows with the retailer `Pgrid` come from [Pgrid](https://pgrid.app/au), which records the lowest in-stock price across
