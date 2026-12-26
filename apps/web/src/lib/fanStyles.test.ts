@@ -5,9 +5,9 @@
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import type { FanSlot, Part } from '@pcbuilder/shared';
+import type { CaseSpecs, FanSlot, Part } from '@pcbuilder/shared';
 import { hasCadModel } from './cadList';
-import { AIO_FAN_LOOKS, FAN_LOOKS, LOOK_INFO, hasFanLook, lookDepth, type FanLookId } from './fanLookList';
+import { AIO_FAN_LOOKS, CASE_FAN_LOOKS, FAN_LOOKS, LOOK_INFO, caseFanLookFor, hasFanLook, lookDepth, type FanLookId } from './fanLookList';
 import { isMeasured } from './fanMeasured';
 import { styledFan, type Registry } from './fanStyles';
 
@@ -35,6 +35,32 @@ describe('fan looks', () => {
       expect(LOOK_INFO[look].sizes, slug).toContain(size);
       expect(lookDepth(look, size), `${slug} fan thickness`).toBe(p!.specs.ft ?? 25);
     }
+  });
+
+  it('gives cases the fans they come with', () => {
+    for (const [slug, looks] of Object.entries(CASE_FAN_LOOKS)) {
+      const c = parts.find((q) => q.slug === slug);
+      expect(c, slug).toBeDefined();
+      const { stock } = c!.specs as CaseSpecs;
+      let used = 0;
+      for (const [zone, , size, style] of stock) {
+        const look = caseFanLookFor(slug, stock, zone, size);
+        const named = typeof looks === 'string' ? looks : looks[zone];
+        if (!look || look !== named) continue;
+        used++;
+        // Lit where the case's fans are lit, dark where they aren't.
+        expect(!LOOK_INFO[look].unlit, `${slug} ${zone}`).toBe(style === 'rgb');
+      }
+      expect(used, slug).toBeGreaterThan(0);
+    }
+  });
+
+  it('gives a case no fans of its own in other positions or sizes, and a plain lit one where the maker names none', () => {
+    const stock: CaseSpecs['stock'] = [['front', 3, 140, 'rgb'], ['rear', 1, 120, '']];
+    expect(caseFanLookFor('case-x', stock, 'front', 140)).toBe('case-argb');
+    expect(caseFanLookFor('case-x', stock, 'front', 120)).toBeNull();
+    expect(caseFanLookFor('case-x', stock, 'top', 140)).toBeNull();
+    expect(caseFanLookFor('case-x', stock, 'rear', 120)).toBeNull();
   });
 
   for (const look of Object.keys(LOOK_INFO) as FanLookId[]) {

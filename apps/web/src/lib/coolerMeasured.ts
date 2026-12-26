@@ -1506,10 +1506,21 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
   }),
   'frozn-a620': T({
     h: 157, w: 120, towers: tw(40, 30, [57, 10]), fins: [40, 152, 52], edge: 'wave', folds: TR_FOLD, pipes: { n: 6, sp: 17 }, base: { w: 46, d: 40, h: 15 },
+    // Plastic caps that wrap over the top fins, each with a dark sticker let into it.
     cover: eachTop((c, t, i) => {
-      c.k.put(`cover${i}`, 'cover', level(rect(60.6, t.z[0] - 0.5, t.z[1] + 0.5, 1.6), c.top + 0.6, c.h, 0.5));
-      for (const s of [1, -1]) c.k.put(`cover${i}`, 'cover', bar(s > 0 ? 59.8 : -61, s > 0 ? 61 : -59.8, c.h - 12, c.h - 1, t.z[0] + 1, t.z[1] - 1));
-      c.art('frozn', 116, 38, c.h + 0.06, mid(t), both(moved(-42, 12, word('FROZN', 20, 0, '#0a0b0d', '700')), groove([[44, -19], [30, 19]], false, 0.9), groove([[49, -19], [35, 19]], false, 0.9)));
+      c.k.put(`cover${i}`, 'cover', level(rect(60.6, t.z[0] - 0.5, t.z[1] + 0.5, 1.6), c.h - 11, c.h, 0.5));
+      const d = deep(t);
+      c.art(`frozn a620 ${Math.round(d)}`, 119, d - 1, c.h + 0.06, mid(t), (g) => {
+        const [x, y] = [57.5, d / 2 - 2.5];
+        fill(g, [[-x, -y], [x - 3, -y], [x, -y + 3], [x, y], [-x, y]], '#1a1b1e');
+        line(g, [[-x, -y], [x - 3, -y], [x, -y + 3], [x, y], [-x, y], [-x, -y]], 0.5, '#4b4e54');
+        const ink = '#4a4d53';
+        for (const [at, w] of [[17, 0.8], [23, 2], [28, 0.8]] as const) line(g, [[at, y - 1], [at + 27, -y + 1]], w, ink);
+        line(g, [[33, y - 2], [55.5, y - 2], [55.5, -y + 5], [33, y - 2]], 0.7, ink);
+        for (let j = 0; j < 4; j++) line(g, [[47 + j * 2.2, y - 4 - j * 3], [48.6 + j * 2.2, y - 5.6 - j * 3]], 0.9, ink);
+        for (let j = 0; j < 9; j++) line(g, [[-4 + j * 3, -y + 4.6], [-2.6 + j * 3, -y + 2.4]], 0.9, ink);
+        for (const [out, col] of [[0.35, '#4b4e54'], [0, '#060708']] as const) moved(-49 + out, out, word('FROZN', 23, 0, col, '600'), 90)(g);
+      });
     }),
     fans: [{ at: 'mid', size: 120, bot: 30, look: 'id-a620' }, { at: 'front', size: 120, bot: 34, look: 'id-a620' }],
   }),
@@ -1528,13 +1539,22 @@ export const DESIGNS: Record<CoolerLookId, Spec> = {
     h: 67, shape: 'arch', drop: [12.5, 32.5], fan: { size: 120, look: { black: 'id-is67', white: 'id-is67' } },
     arch: { x: 57, z: [-68.6, 30.3], low: [44.2, -43.5], fan: -8.6, base: [43.3, 40, 13], bend: 43, end: 1.2, pipes: [[-44, 6, 0], [-14.5, 19, 1], [-4, 6, 0], [13, 19, 1], [32, 6, 0], [41, 19, 1]] },
   }),
+  // The pipes come up in a zigzag, turned half round from one end to the other (the maker's picture from above).
   'se-214': T({
-    h: 154, w: 120, towers: one(-24, 24), fins: [38, 145, 52], edge: 'zig', folds: [[0.3, 0.7]], pipes: { n: 4, pins: [[46, -11], [26, -11], [26, 11], [46, 11]], tip: 7 }, base: { w: 42, d: 44, h: 14 },
+    h: 150, w: 120, towers: one(-24, 24), fins: [36, 140.5, 52], edge: 'zig', folds: [[0.3, 0.7]],
+    pipes: { n: 4, pins: [[47, -3.8], [47, 10.8], [30.6, -10.4], [30.6, 3.8]], pins2: [[47, -10.4], [47, 3.8], [30.6, -3.8], [30.6, 10.8]], tip: 8, cap: 1, dark: 1 },
+    base: { w: 42, d: 44, h: 14 },
+    // A brushed plate, its middle standing higher between two slots.
     cover: (c) => {
-      c.k.put('cover0', 'cover', level(finOutline('zig', 121, -24.4, 24.4, false), c.top + 0.6, c.top + 1.9));
-      c.art('se214', 60, 14, c.top + 1.96, 0, both(word('ID-COOLING', 40, 0.35, '#3b3e44', '700'), word('ID-COOLING', 40, 0, '#08090b', '700')));
+      c.k.put('cover0', 'cover', level(rect(60, -24.4, 24.4, 0.6), c.top + 0.6, c.top + 2), level(rect(21, -24.4, 24.4, 0.6), c.top + 1.8, c.top + 5, 0.4));
+      const brushed = (w: number, seed: number): Draw => (g) => {
+        for (let j = 0; j < 90; j++) line(g, [[-w / 2, -23.6 + j * 0.53], [w / 2, -23.6 + j * 0.53]], 0.22, (j * seed) % 5 < 2 ? '#4a4c51' : '#1c1d20');
+      };
+      c.art('se214 mid', 40.6, 47.6, c.top + 5.06, 0, brushed(40.6, 7));
+      c.art('se214', 119, 47.6, c.top + 2.06, 0, both(brushed(119, 3), ...[1, -1].map((s): Draw => (g) => line(g, [[s * 23, -24], [s * 23, 24]], 3.4, '#050607'))));
+      screws(c, 'cover0', [[37, 0.2], [-37, 0.2]], c.top + 1.9, 1.6);
     },
-    fans: [{ at: 'front', size: 120, bot: 28, look: 'id-214' }],
+    fans: [{ at: 'front', size: 120, bot: 27, look: 'id-214' }],
   }),
   // The tower stands back from the memory, and 5 mm up from the graphics card.
   'mugen-6': T({
