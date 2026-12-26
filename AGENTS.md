@@ -21,6 +21,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Field rules per part type | `docs/CATALOGUE.md` (read before adding parts) |
 | Part types and spec fields | `packages/shared/src/types.ts` |
 | Compatibility checks | `packages/shared/src/compat.ts` (tests: `compat.test.ts`) |
+| Fit tab (verdict, then problems, things to check, before you buy, good to know) | `apps/web/src/components/Compat.tsx`, also on `/summary`; note titles and groups come from `buildNoteList` in `compat.ts` |
 | Power use estimate | `packages/shared/src/power.ts`, `apps/web/src/components/PowerUse.tsx` |
 | CPU cooler airflow (flat plan, 3D, sentence) | `apps/web/src/lib/coolerFlow.ts`, `renderSvg.ts`, `scene3d.ts` |
 | Fans and radiator mounts | `packages/shared/src/fans.ts`, `radiator.test.ts` |

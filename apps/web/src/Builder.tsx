@@ -1,4 +1,4 @@
-import { AMAZON_AU_TAG, AMAZON_DISCLOSURE, buildNotes, buildWarnings, CATEGORIES, fanCount, checkCompat, estimatePower, PRESET_BUILDS, currentSlug, withCurrentParts, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
+import { AMAZON_AU_TAG, AMAZON_DISCLOSURE, buildNoteList, buildWarnings, CATEGORIES, fanCount, checkCompat, estimatePower, PRESET_BUILDS, currentSlug, withCurrentParts, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api, type SavedBuild, type User } from './api';
@@ -166,7 +166,7 @@ export function Builder() {
   const resolved = useMemo(() => toResolved(state.parts, state.radPos, state.extra, state.gpuMount, state.gpuKit), [state.parts, state.radPos, state.extra, state.gpuMount, state.gpuKit]);
   const problems = useMemo(() => checkCompat(resolved), [resolved]);
   const warnings = useMemo(() => buildWarnings(resolved), [resolved]);
-  const notes = useMemo(() => buildNotes(resolved), [resolved]);
+  const notes = useMemo(() => buildNoteList(resolved), [resolved]);
   const power = useMemo(() => estimatePower(resolved, state.fans), [resolved, state.fans]);
   const watts = resolved.cpu || resolved.gpu ? power.peak : null;
   const partCount = CATEGORIES.filter(({ key }) => state.parts[key]).length;

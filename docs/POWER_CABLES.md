@@ -8,6 +8,7 @@ top, and the graphics card's own (one 16-pin, or one to three 8-pins). `apps/web
 - **Wires** are separate sleeves, two rows deep, that leave the plug at its own width and close up into a ribbon.
 - **The hole**: each cable goes through a rubber-edged slot in the tray, beside or above the board. The rest of the run is
   behind the tray and isn't drawn.
+  Where a case has its own opening in a slanted wall beside the board (KING 65 PRO), the 24-pin goes through that.
 - **Colour**: white with a white power supply, otherwise black.
 - A cable takes the first way that clears the memory, cooler, fans, card, tubes, shroud and glass. If there is none it is
   **left out**, never drawn through a part.

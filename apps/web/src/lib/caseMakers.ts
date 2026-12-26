@@ -159,28 +159,40 @@ function montechPlate(k: CaseKit, [a, b, c, d]: Rect, d0: number) {
   k.text('tray', 'MONTECH', (a + h * 0.9 + c) / 2, v, h * 0.36, d0 + 1.9, { weight: 700, spacing: 0.03, color: '#1d1f23' });
 }
 
+/** A bright thumbscrew standing `len` mm off a side: a knurled head on its shank. */
+function brightScrew(k: CaseKit, f: Face, u: number, v: number, d: number, len = 9, r = 3.6) {
+  k.disc(f, u, v, r * 0.55, d, d + len * 0.4, k.m.metal);
+  k.disc(f, u, v, r, d + len * 0.4, d + len, k.m.metal, r * 0.93);
+  for (const [w, h] of [[r * 0.62, 0.45], [0.45, r * 0.62]] as const) k.box(f, [u - w, v - h, u + w, v + h], d + len, d + len + 0.12, k.m.dark);
+}
+/** Small steel rivets set flush in a side. */
+function rivets(k: CaseKit, f: Face, at: Pt[], d = 0) {
+  for (const [u, v] of at) (k.disc(f, u, v, 2.6, d, d + 0.5, k.m.metal, 2.2), k.disc(f, u, v, 0.9, d + 0.5, d + 0.6, k.m.dark));
+}
+
 /** Montech's KING 95 PRO and 65 PRO: one chassis under different glass, panels, roof and light. */
 function king(curved: boolean): CaseStyle {
-  const dot: Pattern = { k: 'round', p: 8, q: 8, open: 0.45 };
+  const dot: Pattern = curved ? { k: 'round', p: 8, q: 8, open: 0.45 } : { k: 'dots', p: 6.2, open: 0.46 };
   const fans = curved ? [161, 301] : [150, 290];
   const x = curved ? 360 : 350;
   const W = 300;
   return {
     front1: 452,
-    trayEnd: x - 74,
+    trayEnd: curved ? x - 74 : 262,
     twoTone: 1,
     back: {
       slots: 7,
       slotW: 98,
       vent: dot,
-      ventPts: curved ? plus(W, [12, 50, 125, 205], 20) : plus(W, [10, 35, 125, 192], 20),
+      ventPts: curved ? plus(W, [12, 50, 125, 205], 20) : [[190, 42], [270, 42], [270, 90], [290, 90], [290, 160], [270, 160], [270, 375], [242, 375], [242, 200], [190, 200], [190, 160], [167, 160], [167, 90], [190, 90]],
       covers: { k: 'round', p: 6, open: 0.5 },
       areas: curved
         ? [{ r: onBack(W, [33, 212, 58, 375]), p: dot }, { r: onBack(W, [220, 75, 285, 190]), p: dot }]
-        : [{ r: onBack(W, [30, 198, 58, 368]), p: dot }, { r: onBack(W, [218, 60, 285, 182]), p: dot }],
+        : [{ r: onBack(W, [218, 60, 285, 182]), p: dot, rad: 5 }],
+      // The rear fan's screws ride in upright slots, at the vent's corners.
+      ...(curved ? { screws: [24, 405] } : { cuts: [[172, 60], [285, 60], [172, 166], [285, 166]].map(([u, v]): Hole => ({ r: [u! - 3.5, v!, u! + 3.5, v! + 26], rad: 3.5 })), ventScrews: [[172, 80], [285, 80], [172, 172], [285, 172]] as Pt[] }),
       mat: 'inner',
       coverMat: 'inner',
-      screws: [24, 405],
     },
     tray: {},
 
@@ -229,20 +241,31 @@ function king(curved: boolean): CaseStyle {
       }
       k.plate('top', [4, k.trayZ, 430, W - 6], -7, -6, m.inner, [{ r: [30, W - 176, 420, W - 36], rad: 6 }]);
     },
-    bottom(k) {
+    bottom(k, _L, o) {
       const { D, m } = k;
       const r: Rect = [18, W - 196, 430, W - 22];
+      // The slide-out dust filter is white in the white 65, black in the others.
+      const net = !curved && o.white ? k.paint(k.shade(-0.06), { roughness: 0.7 }) : m.dark;
       k.plate('bottom', curved ? rounded(k, 0, 44, 10) : [0, 0, D, W], -2.5, 0, m.shell, [{ r, rad: 4 }]);
       k.mesh('bottom', r, -1.2, dot, [], 4, m.inner);
-      k.plate('bottom', [r[0] - 8, r[1] - 8, r[2] + 6, r[3] + 8], 0, 3.4, m.dark, [{ r, rad: 4 }], 4);
-      k.mesh('bottom', r, 1.2, DUST, [], 4, m.dark);
-      hexRibs(k, r, 58, 0.4, 3.4, m.dark);
-      k.plate('back', [k.W / 2 - 60, 414, k.W / 2 + 44, 424], 0, 3, m.dark, [], 3);
+      k.plate('bottom', [r[0] - 8, r[1] - 8, r[2] + 6, r[3] + 8], 0, 3.4, net, [{ r, rad: 4 }], 4);
+      k.mesh('bottom', r, 1.2, DUST, [], 4, net);
+      hexRibs(k, r, 58, 0.4, 3.4, net);
+      k.plate('back', [k.W / 2 - 60, 414, k.W / 2 + 44, 424], 0, 3, net, [], 3);
       if (curved) blocks(k, [25, 72], [390, 440], 40, 2, m.shell, 12);
       else blocks(k, [15, 75], [405, 460], 40, 2, m.shell, 6);
     },
     sides(k) {
       const { D, m } = k;
+      if (!curved) {
+        // On the back: the power supply bracket's own plate, the far panel's grip, and bright screws and rivets.
+        k.plate('back', [[14, 44], [33, 44], [36, 38], [58, 38], [61, 44], [80, 44], [87, 52], [87, 180], [80, 187], [14, 187], [7, 180], [7, 52]], 0, 1.2, m.inner, [{ r: [15, 60, 82, 182], rad: 5 }]);
+        frame(k, 'back', [16.5, 61.5, 80.5, 180.5], 1.5, 0, 2, m.inner);
+        brightScrew(k, 'back', 46, 44.5, 1.2);
+        k.plate('back', [0.5, 14, 8, 39], 0, 9, m.shell, [], 1.5);
+        brightScrew(k, 'back', 5.5, 54, 0);
+        rivets(k, 'back', [[88, 32], [150, 50], [21, 196], [74, 196], [16, 396], [70, 398], [84, 408], [146, 398], [38, 408], [240, 400]]);
+      }
       sideFrame(k, 432, [18, 30, 431, 404], 3, 3);
       if (!curved) {
         glassPanel(k, 'side', [0, 1, D - 0.5, 428], -4, 0, [14, 34, 0.2, 28]);
@@ -255,11 +278,48 @@ function king(curved: boolean): CaseStyle {
       k.plate('far', [30.5, 3, D, 428], -2.5, 0, m.shell, slashes(r, 13, 6, -0.5, -34, { every: 122, lean: 1.2, w: 12, from: 20 }), 2);
       k.mesh('far', r, -3, DUST, [], 0, m.dark);
     },
-    inside(k) {
-      sideFans(k, [x - 72, 24, 448, 422], x, fans, 28, 66);
-      montechPlate(k, [x - 36, fans[0]! - 98, x + 40, fans[0]! - 76], -26);
-      // The drive box behind the tray, seen through the cut-out behind the CPU.
-      k.plate('tray', curved ? [20, 82, 165, 190] : [20, 62, 170, 182], -40, -38, k.m.inner, [], 3);
+    inside(k, _L, o) {
+      if (curved) {
+        sideFans(k, [x - 72, 24, 448, 422], x, fans, 28, 66);
+        montechPlate(k, [x - 36, fans[0]! - 98, x + 40, fans[0]! - 76], -26);
+        // The drive box behind the tray, seen through the cut-out behind the CPU.
+        k.plate('tray', [20, 82, 165, 190], -40, -38, k.m.inner, [], 3);
+        return;
+      }
+      const { m } = k;
+      // One tall plate holds both fans and reaches back behind the tray: a window for each fan, slots for other sizes,
+      // a row of holes down its front edge and drive screws at the rear.
+      const [p0, p1] = [-30, -28.5];
+      const col: Rect = [420, 84, 426, 356];
+      const slots = [97, 203, 237, 343].flatMap((v): Hole[] => [[298, v], [404, v]].map(([u, w]): Hole => ({ r: [u! - 2.5, w! - 13, u! + 2.5, w! + 13], rad: 2.5 })));
+      k.plate('tray', [205, 22, 448, 422], p0, p1, m.inner, [...fans.map((v): Hole => ({ r: [x - 46, v - 66, x + 47, v + 66], rad: 7 })), ...slots, { r: col, rad: 1 }], 4);
+      k.mesh('tray', col, p1 - 0.7, { k: 'dots', p: 6, open: 0.5 }, [], 1, m.inner);
+      for (const u of [222, 268]) for (const v of [70, 150, 250, 330]) k.disc('tray', u, v, 3, p0 - 1.6, p0, m.inner, 4.6);
+      // The bright screws that let it swing out.
+      for (const [u, v] of [[318, 46], [x, 380]] as const) brightScrew(k, 'tray', u, v, p1, 7);
+      montechPlate(k, [324, 36, 402, 58], p1);
+      // The slanted wall between the tray and the fans, with two rubber flaps cut in a zigzag.
+      const w = W - k.trayZ;
+      const wall = k.corner([262, w], [288, w - p1]);
+      const wide = Math.hypot(26, p1);
+      const flaps: Rect[] = [[6, 70, wide - 7, 200], [6, 230, wide - 7, 360]];
+      k.plate(wall, [0, 22, wide, 422], -1.2, 0, m.inner, flaps.map((r) => ({ r, rad: 2 })));
+      const pad = o.white ? k.paint(k.shade(-0.05), { roughness: 0.9 }) : m.rubber;
+      const slit = o.white ? k.paint('#5b5f66', { roughness: 0.9 }) : m.dark;
+      for (const [a, b, c, d] of flaps) {
+        k.plate(wall, [a, b, c, d], -1, 0.4, pad, [], 2);
+        k.cableHoles.push({ r: [260, b, 276, d], deep: 6.6 });
+        const n = 6;
+        const step = (d - b - 8) / n;
+        for (let i = 0; i < n; i++) {
+          const y = b + 4 + i * step;
+          bar(k, wall, [a + 3, y + step], [c - 3, y], 0.8, 0.4, 0.55, slit);
+          if (i) bar(k, wall, [c - 3, y], [a + 3, y], 0.8, 0.4, 0.55, slit);
+        }
+      }
+      // The drive box behind the tray, seen through the cut-out behind the CPU, with its four screws on the far side.
+      k.box('tray', [20, 84, 166, 188], -66, -38, m.inner);
+      for (const u of [42, 134]) for (const v of [104, 168]) (k.disc('tray', u, v, 4.6, -67.2, -66, m.inner), k.disc('tray', u, v, 2.2, -67.4, -67.2, m.metal));
     },
   };
 }
@@ -1206,11 +1266,11 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
     back: {
       slots: 7,
       slotW: 104,
-      vent: { k: 'round', p: 7, open: 0.5 },
-      ventPts: [[230 - 142, 28], [230 - 25, 28], [230 - 25, 168], [230 - 142, 168]],
-      covers: { k: 'round', p: 6, open: 0.45 },
-      areas: [{ r: onBack(230, [17, 178, 50, 340]), p: { k: 'round', p: 7, open: 0.5 } }],
-      screws: [30, 420],
+      // Straight rows of holes round the fan and on down beside the slots, in one field.
+      vent: { k: 'dots', p: 5.3, open: 0.5 },
+      ventPts: [[88, 27], [213, 27], [213, 340], [184, 340], [184, 170], [88, 170]],
+      ventScrews: [[100.5, 57.5], [205.5, 57.5], [100.5, 162.5], [205.5, 162.5]],
+      covers: { k: 'dots', p: 3.7, open: 0.5 },
     },
     tray: {},
     shroud: { open: 1, top: [
@@ -1244,13 +1304,30 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
       k.mesh('top', r, -0.8, FINE, [], 2);
       k.plate('top', [4, k.trayZ, 446, W - 5], -5, -4, m.inner, [{ r: [28, W - 170, 420, W - 36], rad: 6 }]);
     },
-    bottom(k) {
+    bottom(k, _L, o) {
       const { W, D, m } = k;
-      floorFilter(k, [0, D], [20, W - 190, 180, W - 42], [2, 1], { k: 'round', p: 7, open: 0.5 });
+      // White plate, white slide-out filter over the power supply, clips and screws of the drive bays in front of it.
+      const f: Rect = [21, 40, 207, 190];
+      const net = o.white ? k.paint(k.shade(-0.05), { roughness: 0.7 }) : m.dark;
+      const clips = [407, 376, 285, 254].flatMap((u): Rect[] => [[u - 4, 61, u + 5, 74], [u - 4, 141, u + 5, 154]]);
+      k.plate('bottom', [0, 0, D, W], -2, 0, m.shell, [{ r: f, rad: 3 }, ...clips.map((r) => ({ r }))]);
+      frame(k, 'bottom', [17, 32, 429, 199], 1.2, 0, 1, m.shell);
+      k.mesh('bottom', f, -1, { k: 'dots', p: 5.3, open: 0.5 });
+      k.mesh('bottom', f, 0.4, { k: 'dots', p: 3.2, open: 0.5 }, [], 3, net);
+      for (const [a, b, c, d] of clips) (k.box('bottom', [a, b, c, d], -4, -3, m.dark), k.plate('bottom', [[a + 1.5, b], [a + 7.5, b], [a + 6, b + 8], [a + 6, d], [a + 3, d], [a + 3, b + 8]], -1.6, -0.6, m.shell));
+      for (const u of [407, 376, 285, 254]) k.disc('bottom', u, 113, 1.9, 0, 0.1, m.dark);
+      for (const [u, v] of [[440, 45], [440, 185], [5, 16], [5, 115], [5, 214], [391, 225], [252, 225], [57, 225]] as Pt[]) k.disc('bottom', u, v, 1.9, 0, 0.5, m.metal);
+      // Long round-ended feet, a square seat for the pad with its screw hole.
       const h = k.H - k.floor;
-      for (const d of [44, 401]) for (const w of [30, W - 30]) {
-        k.disc('bottom', d, w, 19, 0, h - 3, m.shell, 17);
-        k.disc('bottom', d, w, 15, h - 3, h, m.rubber);
+      const oval = (u: number, v: number, n: number): Pt[] => Array.from({ length: 32 }, (_, i): Pt => {
+        const a = (i / 32) * 2 * Math.PI;
+        return [u + Math.sign(Math.cos(a)) * 11.5 + Math.cos(a) * (11 - n), v + Math.sin(a) * (11 - n)];
+      });
+      for (const u of [409, 36.5]) for (const v of [21, W - 21]) {
+        k.plate('bottom', oval(u, v, 0), 0, h - 4, m.shell);
+        k.plate('bottom', oval(u, v, 1), h - 4, h, m.shell, [{ r: [u - 10, v - 7, u + 10, v + 7] }]);
+        k.box('bottom', [u - 10, v - 7, u + 10, v + 7], h - 4, h - 1.5, k.paint(k.shade(-0.12), { roughness: 0.9 }));
+        k.disc('bottom', u, v, 4.6, h - 1.5, h - 1.4, m.dark);
       }
     },
     sides(k) {
@@ -1266,7 +1343,18 @@ export const MAKERS: Record<Extract<CaseLookId, 'g400a' | 'nv7' | 'evolv-x2' | '
     },
     inside(k) {
       const { m } = k;
-      sideFans(k, [294, 30, 440, 336], 358, [116, 236]);
+      // The side fans stand on a perforated sheet pressed back behind the tray's face.
+      const [hole, field]: Rect[] = [[294, 30, 440, 336], [302, 48, 414, 318]];
+      k.plate('tray', hole, -28, -26.5, m.inner, [{ r: field, rad: 3 }]);
+      k.mesh('tray', field, -27.2, { k: 'dots', p: 5.3, open: 0.5 }, [], 3, m.inner);
+      frame(k, 'tray', [297, 40, 421, 328], 1.2, -26.5, -25.8, m.inner);
+      k.box('tray', [292.5, 30, 294, 336], -28, 0, m.inner);
+      // On the back: the cover over the card's screws with its own bright screw, the far panel's screws and grip.
+      k.taper('back', [141, 178, 180, 342], [143, 180, 179, 340], 0, 8, m.shell);
+      brightScrew(k, 'back', 176, 261, 8, 4.5, 3.2);
+      for (const v of [14, 425]) brightScrew(k, 'back', 7, v, 0, 9, 4.2);
+      k.plate('back', [5.5, 165, 11, 276], 0, 7, m.shell, [], 1.2);
+      rivets(k, 'back', [[45, 5], [115, 5], [186, 5], [24, 27], [24, 180], [24, 337], [48, 345], [128, 345], [209, 345], [209, 422], [222, 18]]);
     },
   },
 

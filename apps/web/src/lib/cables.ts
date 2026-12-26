@@ -292,11 +292,13 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace, gentle = 0, flat?:
     const to = exit.at;
     // Up from below: out over the card's edge, straight down past it, and in under it to the hole.
     if (exit.under !== undefined) {
-      for (const x of [from.x, THREE.MathUtils.lerp(from.x, to.x, 0.4), to.x])
+      // Out of the card's far end it turns down there, clear of the card.
+      const endways = Math.abs(plug.out.x) > 0.7;
+      for (const x of endways ? [null, to.x] : [from.x, THREE.MathUtils.lerp(from.x, to.x, 0.4), to.x])
         for (const arm of arms)
           for (const radius of [60, 36, 20]) {
             const a = from.clone().addScaledVector(go, arm);
-            const b = a.clone().setX(x).setY(exit.out ? Math.max(exit.under, to.y + 8) : to.y);
+            const b = a.clone().setX(x ?? a.x).setY(exit.out ? Math.max(exit.under, to.y + 8) : to.y);
             const pts = [from, a, b, ...(exit.out ? [to.clone().setY(b.y)] : []), to];
             const c = bent(pts, arm * 1.4, radius);
             const roll = fits(c, pts, exit);

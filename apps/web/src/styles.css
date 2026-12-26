@@ -294,16 +294,30 @@ footer p{margin:0;max-width:900px}
 .chk{font-size:13.5px;margin:4px 0}
 .chk.ok{color:var(--ok)}.chk.ok::before{content:"✓ "}
 .chk.bad{color:var(--bad)}.chk.bad::before{content:"⚠ "}
-.chk.warn{color:var(--warn)}
-.chk.issue{display:grid;grid-template-columns:auto 1fr;column-gap:6px;padding:8px 10px;border-radius:8px;background:var(--warn-soft);margin:6px 0}
-.chk.issue::before{grid-row:span 3}
-.chk.warn.issue::before{content:"! ";font-weight:700}
-.chk.issue .fix{color:var(--text);margin-top:3px}
-.chk.issue .acts{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
-.chk-head{font-size:12.5px;font-weight:650;margin:10px 0 2px}
-.chk-head.bad{color:var(--bad)}.chk-head.warn{color:var(--warn)}
-.chk.note{color:var(--muted)}.chk.note::before{content:"ℹ "}
 .chk.inline{display:inline}
+/* Fit: the answer first, then what to act on, then plain facts. Colour marks the title; the reading text stays --text. */
+.fit h3{font-size:14px;font-weight:650;margin:22px 0 8px}
+.fit ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fit-verdict{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--ok-soft)}
+.fit-verdict.bad{background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+.fit-verdict .ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ok);color:var(--panel);font-size:17px;font-weight:700}
+.fit-verdict.bad .ic{background:var(--bad);color:var(--on-bad)}
+.fit-verdict b{display:block;font-size:17px;line-height:1.3;color:var(--ok)}
+.fit-verdict.bad b{color:var(--bad)}
+.fit-verdict div span{font-size:14px}
+.fit-item{padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel-2)}
+.fit-item.warn{border-left:4px solid var(--warn)}
+.fit-item.bad{border-left:4px solid var(--bad)}
+.fit-item h4{margin:0;font-size:15px;font-weight:650;line-height:1.35}
+.fit-item.warn h4{color:var(--warn)}.fit-item.bad h4{color:var(--bad)}
+.fit-item p{margin:4px 0 0;font-size:14px;line-height:1.5}
+.fit-item .fix{margin-top:8px}
+.fit-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fit-acts button{color:var(--accent);font-size:13.5px}
+.fit-facts{margin:0;font-size:14px}
+.fit-facts div{padding:8px 0;border-top:1px solid var(--line)}
+.fit-facts dt{color:var(--muted);font-size:13px}
+.fit-facts dd{margin:0}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13.5px;margin:0 0 14px}
 .kv dt{color:var(--muted)}.kv dd{margin:0}
 .notes{margin:10px 0 6px;padding-left:18px}
@@ -787,7 +801,6 @@ main.page{display:block;max-width:1240px;margin:0 auto;padding:20px}
   .cover-pick{grid-template-columns:1fr}
   .sitenav .navlink{padding:6px 8px}
 }
-.chk.bad.issue{border-left:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--panel))}.chk.warn.issue{border-left:3px solid var(--warn)}
 
 /* ==========================================================================
    Products: category tiles and the list for one category

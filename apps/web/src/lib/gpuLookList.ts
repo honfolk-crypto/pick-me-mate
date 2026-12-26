@@ -66,9 +66,9 @@ export interface GpuLook {
   lights: GpuLight[];
   /** The top edge shows the fins between a few shroud wraps (most cards), or is closed. */
   open: boolean;
-  /** Power plugs: where along the top edge, and whether hidden under a cover (Nitro+). Count comes from powerPlugs. */
+  /** Power plugs: where along the top edge, and whether hidden under a cover (Nitro+). Count comes from powerPlugs. `end`: facing the far end, its mouth at that place. `deep`: set this many mm in from the edge. */
   /** `two`: its place on the two fan cards. `dark`: black sockets on the white card too. */
-  plug: { at: number; two?: number; geforce?: number; chips?: Record<string, number>; hidden?: 1; dark?: 1; plugs?: PowerPlugs };
+  plug: { at: number; two?: number; geforce?: number; chips?: Record<string, number>; hidden?: 1; dark?: 1; plugs?: PowerPlugs; end?: 1; deep?: number };
   /** A fourth fan on the backplate side, over the blow-through (ROG Astral). */
   backFan?: 1;
 }
@@ -238,13 +238,13 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     open: true,
     plug: { at: 0.59 },
   },
-  // Low profile RTX 5060: three small fans in plain black, and no backplate, so the bare board shows.
+  // Low profile RTX 5060: three small fans in plain black, and no backplate, so the bare board shows. The plug faces the far end.
   'gb-low': {
     ring: false,
     hub: '#3a3b3e',
     lights: [],
     open: true,
-    plug: { at: 0.93 },
+    plug: { at: 0.933, end: 1 },
   },
   // EAGLE SFF: raised textured areas and a subtle LED strip along the top edge.
   'gb-eagle': {
@@ -375,7 +375,7 @@ export const GPU_LOOKS: Record<GpuLookId, GpuLook> = {
     hub: '#2a2d33',
     lights: [{ k: 'hubs', only: 1 }],
     open: false,
-    plug: { at: 0.58 },
+    plug: { at: 0.627, deep: 24 },
   },
   // Arc Limited Edition: all matte black, a white-lit Arc logo, blow-through cut-out.
   'intel-le': {

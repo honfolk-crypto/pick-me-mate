@@ -143,13 +143,20 @@ describe('graphics card looks', () => {
   it('keeps everything on a far end on that end, and names a real line', () => {
     for (const [look, end] of Object.entries(ENDS)) {
       expect(GPU_LOOKS, look).toHaveProperty(look);
-      const spots = [...(end.pieces ?? []).flatMap((q) => q.p), ...(end.lines ?? []).flatMap((q) => q.p), ...(end.holes ?? []), ...(end.prints ?? []).map((q) => q.at)];
+      const spots = [...(end.pieces ?? []).flatMap((q) => q.p), ...(end.lines ?? []).flatMap((q) => q.p), ...(end.holes ?? []), ...(end.screws ?? []), ...(end.sink?.plates ?? []).flatMap((q) => q.p), ...(end.sink?.pipes ?? []).map(([u, v]) => [u, v]), ...(end.prints ?? []).map((q) => q.at)];
       for (const at of spots) for (const n of at) {
         expect(n, look).toBeGreaterThanOrEqual(0);
         expect(n, look).toBeLessThanOrEqual(1);
       }
       for (const q of end.pieces ?? []) expect(q.up ?? 0.35, look).toBeLessThanOrEqual(0.5);
     }
+  });
+
+  it('turns the low profile card\'s power socket out of its far end, where the real one is', () => {
+    const r = build(gpus.find((g) => gpuLookFor(g) === 'gb-low')!);
+    const plug = r.group.getObjectsByProperty('type', 'Group').map((g) => g.userData.plug).find(Boolean);
+    expect(plug.end).toBeTruthy();
+    expect(plug.at.x).toBeGreaterThan(r.box.max.x - 25);
   });
 
   it('keeps the air holes of every slot bracket inside the plate', () => {

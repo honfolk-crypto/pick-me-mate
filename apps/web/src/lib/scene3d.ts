@@ -2058,15 +2058,15 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const found: Cable[] = [];
     const names: string[] = [];
     const holes = (at: THREE.Vector3[]): Exit[] => at.map((q) => ({ at: q }));
-    /** Lay a cable along the first way that is clear, and say whether there was one. */
-    const lay = (name: CableId, p: CablePlug, exits: Exit[]): boolean => {
+    /** Lay a cable along the first way that is clear, and say whether there was one. `low`: how far behind the tray it may go. */
+    const lay = (name: CableId, p: CablePlug, exits: Exit[], low = 0): boolean => {
       const reach = Math.max(11, ...p.shells.map((q) => Math.abs(q.at) + q.w / 2 + 2));
       // Heatsinks are boxed whole here, so one that wraps round a socket would seem to cover it: those don't count.
       const by = new THREE.Box3().setFromPoints([-1, 1].flatMap((a) => [-1, 1].map((b) => p.at.clone().addScaledVector(p.row, a * reach).addScaledVector(new THREE.Vector3().crossVectors(p.out, p.row), b * 4))));
       by.min.z = -Infinity;
       by.max.z = Infinity;
       const own = name === 'gpu' ? cardBoxes : boardBoxes;
-      const c = buildCable(p, exits, name === 'cpu' ? { ...space, own, obstacles: obstacles.filter((o) => !boardBoxes.has(o) || !o.intersectsBox(by)) } : { ...space, own });
+      const c = buildCable(p, exits, name === 'cpu' ? { ...space, own, obstacles: obstacles.filter((o) => !boardBoxes.has(o) || !o.intersectsBox(by)) } : { ...space, own, bounds: low ? space.bounds.clone().expandByPoint(space.bounds.min.clone().setZ(space.bounds.min.z - low)) : space.bounds });
       if (!c) return false;
       found.push(c);
       names.push(name);
@@ -2084,6 +2084,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     /** The case's own openings in the tray that a Strimer can go straight into, its row (x or y) at `mid`; nearest first. */
     const straight = (mid: number, wide: number, flat: boolean, away: (v: number) => number | null): Exit[] =>
       (C.inv || behind ? [] : cableHoles)
+        .filter((q) => !q.deep)
         .flatMap(({ r: [x0, v0, x1, v1], y }) => {
           const [a0, a1, b0, b1] = flat ? [x0, x1, v0, v1] : [v0, v1, x0, x1];
           const far = away((b0 + b1) / 2);
@@ -2095,11 +2096,14 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const y = C.bd.y + main[1] + main[3] / 2;
       const p = atxPlug(plug(main), Z, Y, 24);
       const q = picked('board');
-      const exits = holes([...beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))), ...(behind ? NOTCH.map(([x, y1]) => at(x, y1)) : [])]);
       const band = q && strimerPlug(p, q);
+      // Through the case's own opening in the wall beside the board, where it has one; else a hole in the tray.
+      const wall = cableHoles.filter((o) => o.deep && y > o.r[1] - 10 && y < o.r[3] + 10).flatMap(({ r, deep }) => [0, 15, -15, 30, -30].map((d): Exit => ({ at: P((r[0] + r[2]) / 2, Math.max(r[1] + 28, Math.min(r[3] - 28, y + d)), trayZ - deep!), along: Y, real: true })));
+      const exits = wall.length ? wall : holes([...beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))), ...(behind ? NOTCH.map(([x, y1]) => at(x, y1)) : [])]);
+      const low = wall.length ? Math.max(...cableHoles.map((o) => o.deep ?? 0)) + 6 : 0;
       // The wide band wants a wider arch, so a hole a little further out.
-      const wide = band ? [...straight(y, ribbonWidth(band), false, (x) => (x > edge + 12 && x < edge + 70 ? x : null)), ...holes([38, 32, 44, 28, 50].map((d) => edge + d).filter((x) => !behind && !slanted && x < end - 11).map((x) => at(x, y)))] : [];
-      if (main[3] > main[2] && !(band && lay('board', band, [...wide, ...exits]))) lay('board', p, exits);
+      const wide = band && !wall.length ? [...straight(y, ribbonWidth(band), false, (x) => (x > edge + 12 && x < edge + 70 ? x : null)), ...holes([38, 32, 44, 28, 50].map((d) => edge + d).filter((x) => !behind && !slanted && x < end - 11).map((x) => at(x, y)))] : [];
+      if (main[3] > main[2] && !(band && lay('board', band, [...wide, ...exits], low))) lay('board', p, exits, low);
     }
     const above = (x: number) => holes([14, 10, 20, 8].filter((up) => C.bd.y - up - 9 > R + t).map((up) => at(x, C.bd.y - up)));
     const xOf = (q: MoboLayout['boxes'][number]) => C.bd.x + q[0] + q[2] / 2;
@@ -2118,11 +2122,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const card = group.children.find((o) => o.userData.plug);
     // Behind the tray it is fed from there, out of sight of the glass side.
     if (card && s.gpu && !farCard) {
-      const { at: from, kind } = card.userData.plug as { at: THREE.Vector3; kind: string };
+      const { at: from, kind, end: sideways } = card.userData.plug as { at: THREE.Vector3; kind: string; end?: 1 };
       const turn = (v: THREE.Vector3) => v.transformDirection(card.matrixWorld);
       const top = H / 2 - card.localToWorld(from.clone()).y;
       const socket = card.localToWorld(from.clone());
-      const p = gpuPlug(socket, turn(new THREE.Vector3(0, 1, 0)), turn(new THREE.Vector3(1, 0, 0)), kind);
+      const p = gpuPlug(socket, turn(sideways ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0)), turn(sideways ? new THREE.Vector3(0, -1, 0) : new THREE.Vector3(1, 0, 0)), kind);
       // Failing a way from below, just above the card; else further up or down the tray.
       const ys = [-30, -45, -62, 40, 70, 100, 130, -90].map((d) => top + d).filter((y) => y > C.bd.y + 10 && y < Math.min(B, shrouded ? shroudTop(C) : B) - 20);
       const ways = (w: CablePlug) => [...(w.strip ? straightDown(socket, w) : []), ...fromBelow(socket, w), ...holes(ys.flatMap((y) => beside.map((x) => at(x, y))))];
@@ -2164,7 +2168,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const [sx0, bh] = [socket.x + D / 2, boardSize(M)[1]];
       const wide = ribbonWidth(p);
       const cover = new Set(obstacles.filter((q) => shroudBoxes.has(q)));
-      const real = (C.inv || behind ? [] : cableHoles).flatMap(({ r: [x0, v0, x1, v1], y }): (Exit & { far: number })[] => {
+      const real = (C.inv || behind ? [] : cableHoles).filter((q) => !q.deep).flatMap(({ r: [x0, v0, x1, v1], y }): (Exit & { far: number })[] => {
         const [w, h] = [x1 - x0, v1 - v0];
         // Too small for the ribbon, or an opening in the cover for a fan.
         if (Math.min(w, h) < 12 || Math.max(w, h) < wide * 0.8 || (y !== undefined && Math.min(w, h) > 60)) return [];
