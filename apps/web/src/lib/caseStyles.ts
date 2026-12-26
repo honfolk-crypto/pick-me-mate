@@ -43,7 +43,9 @@ import { ANTEC_C3 } from './caseC3';
 import { ANTEC_C7 } from './caseC7';
 import { ASUS_A21 } from './caseA21';
 import { TUF_GT302 } from './caseGt302';
-import { ROG_HYPERION } from './caseHyperion';
+import { ROG_CRONOX, ROG_CRONOX_ARGB } from './caseCronox';
+import { ROG_HELIOS_2 } from './caseHelios2';
+import { ROG_HYPERION, ROG_HYPERION_BTF, ROG_HYPERION_EVA } from './caseHyperion';
 import { LIGHT_BASE_500 } from './caseLightBase';
 import { LIGHT_BASE_900 } from './caseLightBase900';
 import { D31_MESH, D31_SCREEN, D31_SOLID, D41_MESH, D41_SCREEN, D41_SOLID } from './caseD31';
@@ -2705,6 +2707,11 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   a21: ASUS_A21,
   gt302: TUF_GT302,
   hyperion: ROG_HYPERION,
+  'hyperion-btf': ROG_HYPERION_BTF,
+  'hyperion-eva': ROG_HYPERION_EVA,
+  'helios-2': ROG_HELIOS_2,
+  cronox: ROG_CRONOX,
+  'cronox-argb': ROG_CRONOX_ARGB,
   pano130: PANO_130R,
   pano110: PANO_110R,
   pano100: PANO_100R,

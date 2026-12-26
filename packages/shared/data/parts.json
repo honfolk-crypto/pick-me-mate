@@ -23179,7 +23179,7 @@
    "sk": "LGA1851",
    "mem": "DDR5",
    "ram": 4,
-   "sd": 98,
+   "sd": 96,
    "pcie": 2,
    "chipset": "Z890",
    "m2": 4,
@@ -23223,7 +23223,7 @@
    "sk": "LGA1700",
    "mem": "DDR5",
    "ram": 4,
-   "sd": 79,
+   "sd": 77,
    "pcie": 1,
    "chipset": "B760",
    "m2": 3,
@@ -23589,7 +23589,7 @@
    "sk": "AM5",
    "mem": "DDR5",
    "ram": 4,
-   "sd": 87,
+   "sd": 89,
    "pcie": 2,
    "chipset": "B850",
    "m2": 4,
@@ -24127,7 +24127,7 @@
     218,
     244
    ],
-   "sd": 84,
+   "sd": 86,
    "pcie": 1,
    "chipset": "B860",
    "m2": 2,
@@ -95003,6 +95003,1431 @@
      ]
     ],
     "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-rog-hyperion-gr701-btf",
+  "name": "ROG Hyperion GR701 BTF Edition",
+  "brand": "ASUS",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/",
+  "specs": {
+   "D": 659,
+   "W": 268,
+   "H": 639,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 240,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 130
+   },
+   "lay": "std",
+   "bd": {
+    "x": 21.7,
+    "y": 151
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 497,
+     "y": 157,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 134
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 65,
+     "y": 105,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 155,
+     "cz140": 155
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 345,
+     "y": 154,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 10,
+     "y": 152,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 166
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 8,
+   "tz": 49,
+   "ft": 33,
+   "sh": 505,
+   "sx": 430,
+   "inc": "3 × 140 mm at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "Openings in the tray for BTF motherboards, which have their plugs on the back.",
+    "Takes two 420 mm radiators at once, front and top.",
+    "Three more 120 mm fans fit beside the motherboard, behind the lettered cover.",
+    "E-ATX boards up to 12 × 10.9 in.",
+    "PSU up to 240 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/spec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232428"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-rog-hyperion-eva-02",
+  "name": "ROG Hyperion EVA-02 Edition",
+  "brand": "ASUS",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "90DC00F4-B30000",
+  "makerUrl": "https://rog.asus.com/cases/rog-hyperion-gr701-eva-02-edition/",
+  "specs": {
+   "D": 659,
+   "W": 268,
+   "H": 639,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 460,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 240,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 130
+   },
+   "lay": "std",
+   "bd": {
+    "x": 21.7,
+    "y": 151
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 497,
+     "y": 157,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 134
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 65,
+     "y": 105,
+     "w": 420,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 155,
+     "cz140": 155
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 345,
+     "y": 154,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 10,
+     "y": 152,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 166
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "rx": 8,
+   "tz": 49,
+   "ft": 33,
+   "sh": 505,
+   "sx": 430,
+   "inc": "3 × 140 mm at the front and 1 × 140 mm at the rear",
+   "notes": [
+    "Limited edition in the colours of Evangelion Unit-02. The 3D view leaves out the printed robot artwork.",
+    "Takes two 420 mm radiators at once, front and top.",
+    "Three more 120 mm fans fit beside the motherboard, behind the lettered cover.",
+    "E-ATX boards up to 12 × 10.9 in.",
+    "PSU up to 240 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://rog.asus.com/cases/rog-hyperion-gr701-eva-02-edition/spec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Red",
+      "#a52a2e"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-rog-strix-helios-ii",
+  "name": "ROG Strix Helios II Black",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://rog.asus.com/cases/rog-strix-helios-ii/",
+  "specs": {
+   "D": 565,
+   "W": 250,
+   "H": 591,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 450,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 118
+   },
+   "lay": "std",
+   "bd": {
+    "x": 29.4,
+    "y": 117.2
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 482,
+     "y": 112,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 128
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 76,
+     "y": 58,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 125
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 6,
+     "y": 93.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 166
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 2,
+   "rx": 3,
+   "tz": 38,
+   "ft": 35,
+   "sh": 444,
+   "sx": 292,
+   "inc": "3 × 140 mm at the front and 1 × 140 mm at the rear, 28 mm thick",
+   "notes": [
+    "E-ATX boards up to 12 × 10.9 in.",
+    "Radiators up to 420 mm at the front and 360 mm at the top.",
+    "The front half of the PSU cover lifts out for a front radiator.",
+    "The straps on top are for carrying it: ASUS says up to 50 kg.",
+    "PSU up to 220 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://rog.asus.com/cases/rog-strix-helios-ii/spec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1c1d20"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-rog-strix-helios-ii-white",
+  "name": "ROG Strix Helios II White",
+  "brand": "ASUS",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://rog.asus.com/cases/rog-strix-helios-ii-white-edition/",
+  "specs": {
+   "D": 565,
+   "W": 250,
+   "H": 591,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 450,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU cover",
+    "z": 118
+   },
+   "lay": "std",
+   "bd": {
+    "x": 29.4,
+    "y": 117.2
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 482,
+     "y": 112,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "cz": 128
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 76,
+     "y": 58,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "cz": 125
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 6,
+     "y": 93.5,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "cz": 166
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 2,
+   "rx": 3,
+   "tz": 38,
+   "ft": 35,
+   "sh": 444,
+   "sx": 292,
+   "inc": "3 × 140 mm at the front and 1 × 140 mm at the rear, 28 mm thick",
+   "notes": [
+    "E-ATX boards up to 12 × 10.9 in.",
+    "Radiators up to 420 mm at the front and 360 mm at the top.",
+    "The front half of the PSU cover lifts out for a front radiator.",
+    "The straps on top are for carrying it: ASUS says up to 50 kg.",
+    "PSU up to 220 mm long."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://rog.asus.com/cases/rog-strix-helios-ii/spec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e9eaeb"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-rog-cronox",
+  "name": "ROG Cronox Black",
+  "brand": "ASUS",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://rog.asus.com/cases/rog-cronox/",
+  "specs": {
+   "D": 573,
+   "W": 248.3,
+   "H": 618.7,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "bottom rear, on its side under a cover with a screen",
+    "y": 431,
+    "z": 54
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 22.7,
+    "y": 88.5
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A bracket and a PCIe riser cable"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 392,
+     "y": 198,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 4
+     },
+     "tray": 1,
+     "at": {
+      "120": [
+       198,
+       318,
+       438,
+       78
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 34,
+     "y": 32,
+     "w": 480,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 4
+     },
+     "cz": 165
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 108,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 167,
+     "at": {
+      "120": [
+       108,
+       424
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 24,
+     "y": 560,
+     "w": 480,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4
+     },
+     "cz": 176
+    }
+   ],
+   "stock": [],
+   "sv": 2,
+   "rx": 3,
+   "tz": 42,
+   "ft": 32,
+   "sh": 420,
+   "inc": "No fans included",
+   "notes": [
+    "584 mm deep with the cable clips at the back.",
+    "The 9.2 in screen on the power supply cover shows example readings here.",
+    "Takes boards with their connectors on the back or the front.",
+    "Radiators up to 360 mm at the top or the side.",
+    "An upright card can be up to 115 mm thick."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://rog.asus.com/cases/rog-cronox/spec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232427"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-rog-cronox-white",
+  "name": "ROG Cronox White",
+  "brand": "ASUS",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://rog.asus.com/cases/rog-cronox-white-edition/",
+  "specs": {
+   "D": 573,
+   "W": 248.3,
+   "H": 618.7,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "bottom rear, on its side under a cover with a screen",
+    "y": 431,
+    "z": 54
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 22.7,
+    "y": 88.5
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A bracket and a PCIe riser cable"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 392,
+     "y": 198,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 4
+     },
+     "tray": 1,
+     "at": {
+      "120": [
+       198,
+       318,
+       438,
+       78
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 34,
+     "y": 32,
+     "w": 480,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 4
+     },
+     "cz": 165
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 108,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 167,
+     "at": {
+      "120": [
+       108,
+       424
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 24,
+     "y": 560,
+     "w": 480,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4
+     },
+     "cz": 176
+    }
+   ],
+   "stock": [],
+   "sv": 2,
+   "rx": 3,
+   "tz": 42,
+   "ft": 32,
+   "sh": 420,
+   "inc": "No fans included",
+   "notes": [
+    "584 mm deep with the cable clips at the back.",
+    "The 9.2 in screen on the power supply cover shows example readings here.",
+    "Takes boards with their connectors on the back or the front.",
+    "Radiators up to 360 mm at the top or the side.",
+    "An upright card can be up to 115 mm thick."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://rog.asus.com/cases/rog-cronox/spec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e8eaeb"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures",
+    "fans": "White"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-rog-cronox-argb",
+  "name": "ROG Cronox ARGB Black",
+  "brand": "ASUS",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://rog.asus.com/cases/rog-cronox-argb/",
+  "specs": {
+   "D": 573,
+   "W": 248.3,
+   "H": 618.7,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "bottom rear, on its side under a cover with a screen",
+    "y": 431,
+    "z": 54
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 22.7,
+    "y": 88.5
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A bracket and a PCIe riser cable"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 392,
+     "y": 198,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 4
+     },
+     "tray": 1,
+     "at": {
+      "120": [
+       198,
+       318,
+       438,
+       78
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 34,
+     "y": 32,
+     "w": 480,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 4
+     },
+     "cz": 165
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 108,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 167,
+     "at": {
+      "120": [
+       108,
+       424
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 24,
+     "y": 560,
+     "w": 480,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4
+     },
+     "cz": 176
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 2,
+   "rs": [
+    "side"
+   ],
+   "rx": 3,
+   "tz": 42,
+   "ft": 32,
+   "sh": 420,
+   "inc": "3 × 120 mm ARGB at the side, with reversed blades, and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "584 mm deep with the cable clips at the back.",
+    "The 9.2 in screen on the power supply cover shows example readings here.",
+    "Takes boards with their connectors on the back or the front.",
+    "A fourth side fan takes the place of the lit ROG plate.",
+    "Radiators up to 360 mm at the top or the side.",
+    "An upright card can be up to 115 mm thick."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://rog.asus.com/cases/rog-cronox-argb/spec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#232427"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker's straight-on pictures"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-rog-cronox-argb-white",
+  "name": "ROG Cronox ARGB White",
+  "brand": "ASUS",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://rog.asus.com/cases/rog-cronox-argb-white-edition/",
+  "specs": {
+   "D": 573,
+   "W": 248.3,
+   "H": 618.7,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "bottom rear, on its side under a cover with a screen",
+    "y": 431,
+    "z": 54
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 22.7,
+    "y": 88.5
+   },
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "A bracket and a PCIe riser cable"
+    }
+   ],
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 392,
+     "y": 198,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 4
+     },
+     "tray": 1,
+     "at": {
+      "120": [
+       198,
+       318,
+       438,
+       78
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 34,
+     "y": 32,
+     "w": 480,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 4
+     },
+     "cz": 165
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 4,
+     "y": 108,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 2
+     },
+     "cz": 167,
+     "at": {
+      "120": [
+       108,
+       424
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 24,
+     "y": 560,
+     "w": 480,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 4
+     },
+     "cz": 176
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 2,
+   "rs": [
+    "side"
+   ],
+   "rx": 3,
+   "tz": 42,
+   "ft": 32,
+   "sh": 420,
+   "inc": "3 × 120 mm ARGB at the side, with reversed blades, and 1 × 120 mm ARGB at the rear",
+   "notes": [
+    "584 mm deep with the cable clips at the back.",
+    "The 9.2 in screen on the power supply cover shows example readings here.",
+    "Takes boards with their connectors on the back or the front.",
+    "A fourth side fan takes the place of the lit ROG plate.",
+    "Radiators up to 360 mm at the top or the side.",
+    "An upright card can be up to 115 mm thick."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://rog.asus.com/cases/rog-cronox-argb/spec/"
+   ],
+   "look": {
+    "col": [
+     [
+      "White",
+      "#e8eaeb"
+     ]
+    ],
+    "fr": "glass",
     "sd": [
      "glass"
     ],

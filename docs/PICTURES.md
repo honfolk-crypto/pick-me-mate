@@ -74,7 +74,7 @@ Both scripts shrink pictures to at most 600 px and save them as WebP when the op
 ## Hand-picked maker photos (GPUs, boards, RAM, drives, PSUs, monitors)
 
 When neither lookup above finds a picture, a person (or Claude) picks the product photo by hand from the maker's own
-product page or the maker's own picture server, never from a shop. `tools/pictures/part-picks.json` lists one
+product page or the maker's own picture server, never from a shop (one exception: ASRock boards in the 3D view, below). `tools/pictures/part-picks.json` lists one
 picture per part (`{ "<slug>": { "url": ..., "page": ... } }`). Write `part-picks.mjs fetch` into
 `tools/pictures/request.txt` on a `claude/*` branch and the "Picture tools" workflow downloads them, puts them on white,
 shrinks them to 600 px and saves them under `/parts/maker/` (credited as the maker's website, like the others).
@@ -113,6 +113,21 @@ download it again.
 **Never reuse a photo across sizes or colours.** A 240 mm cooler must not show the 360 mm one. Give each part its own
 file named after its slug; `catalog.test.ts` fails if a case, cooler or fan borrows a picture from another colour or
 radiator size. It can't see what is in a picture, so still look at each one.
+
+## ASRock boards in the 3D view
+
+**The one place where a picture may be downloaded from a shop.** ASRock's site refuses scripts and Open Icecat only has
+its pictures small and at an angle, so 17 boards looked blurry in 3D. Kittin decided on 26 December 2026 to use ASRock's
+own product photos of them, as its resellers show them. The rules:
+
+- Only ASRock's own studio photos (straight-on front and rear), never a photo the shop or a reviewer took.
+- Only of that exact board. The black Z890 Pro RS WiFi has none, so it keeps its older picture.
+- Only from shops whose robots.txt lets us fetch them.
+- Only on the 3D boards. Part pictures on the site still never come from a shop.
+
+As with the makers' own websites, there is **no written licence** for these. `tools/boards/asrock-photos.json` lists every
+picture and the page it was on. To drop them, go back to the boards' older files in `apps/web/public/boards/` and their
+lines in `moboLayouts.json`.
 
 ## Hand-picked maker photos (cases, coolers, fans)
 

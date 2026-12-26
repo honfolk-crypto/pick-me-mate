@@ -871,7 +871,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       look,
       shellSize,
       caseLayout(),
-      { white, colour: colour[0], side: sidePanel, open: !!opt.panelOff, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), rad: s.cool?.type === 'AIO' ? s.radPos : null, card: s.gpu?.specs.l, cooler: s.cool?.type === 'Air' ? s.cool.specs.h : undefined, light: () => glow('#ff2d95', 'rainbow') },
+      { white, colour: colour[0], side: sidePanel, open: !!opt.panelOff, fans: (id) => !!s.fans[id]?.slots.some((q) => q.on), fansOn: (id) => s.fans[id]?.slots.filter((q) => q.on).length ?? 0, rad: s.cool?.type === 'AIO' ? s.radPos : null, card: s.gpu?.specs.l, cooler: s.cool?.type === 'Air' ? s.cool.specs.h : undefined, light: () => glow('#ff2d95', 'rainbow') },
       caseMats(),
       reg,
       // Where the fans there now have a place of their own, or the ones it comes with do, the bracket for the other sizes is out.
