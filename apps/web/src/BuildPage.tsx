@@ -4,11 +4,13 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, ApiError, buildPhotoUrl, type SavedBuild, type User } from './api';
 import { AuthDialog } from './components/AuthDialog';
 import { BuildParts, dollars } from './components/BuildParts';
+import { LevelTag } from './components/LevelFan';
 import { PartImage } from './components/PartImage';
 import { ShareDialog } from './components/ShareDialog';
 import { SiteHeader } from './components/SiteHeader';
 import { Toast } from './components/Toast';
 import { pricedFanBill, useFanCatalog } from './lib/fanCatalog';
+import { achievementsFor } from './lib/achievements';
 import { loadBuildParts } from './lib/loadBuild';
 import { buildTotal, totalNote } from './lib/total';
 import { initialState, reducer, toResolved, type BuilderState } from './store';
@@ -113,7 +115,7 @@ export function BuildPage() {
           <div className="bp-info">
             <h2 className="bp-title">{build.name}</h2>
             <p className="hint" style={{ margin: 0 }}>
-              by <b>{s.author || 'Anonymous builder'}</b>
+              by <b>{s.author || 'Anonymous builder'}</b> <LevelTag level={s.level} />
               {s.publishedAt && <> · shared {new Date(s.publishedAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}</>}
               {!s.public && <> · <i>not listed in the gallery</i></>}
             </p>
@@ -148,7 +150,7 @@ export function BuildPage() {
           )}
         </section>
       </main>
-      {dialog === 'auth' && <AuthDialog onDone={(u) => { setUser(u); setDialog(null); }} onClose={() => setDialog(null)} />}
+      {dialog === 'auth' && <AuthDialog onDone={(u) => { setUser(u); achievementsFor(u); setDialog(null); }} onClose={() => setDialog(null)} />}
       {dialog === 'share' && <ShareDialog build={build} onClose={() => setDialog(null)} onShared={(b) => setBuild(b)} />}
     </>
   );

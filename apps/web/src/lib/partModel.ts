@@ -112,7 +112,9 @@ export function buildPartModel(part: Part): PartModel | null {
       const c = as<CaseSpecs>(part);
       // With the fans that come in the box, where that has been checked.
       const fans: FanState = c.specs.sv ? presetFanState(c.specs, 'starter') : {};
-      const m = buildPcModel({ ...empty, case: c, fans }, { airflow: false, colour: caseLook(c).pic });
+      // Fans that come with reverse blades show their open side, as in a build.
+      const reverse = Object.fromEntries((c.specs.rs ?? []).map((id) => [id, true]));
+      const m = buildPcModel({ ...empty, case: c, fans, reverse }, { airflow: false, colour: caseLook(c).pic });
       return finish(m.group, m, [0.62, 0.32, 0.72], m.over ?? undefined);
     }
     case 'mobo':

@@ -14,7 +14,9 @@ import { TERRA_TRAY } from './caseTerra';
 import { AIR_5400_TRAY } from './caseAir5400';
 import { CORSAIR_2000D_TRAY } from './case2000d';
 import { CC360_TRAY } from './caseCc360';
+import { CH170_TRAY } from './caseCh170';
 import { CH270_TRAY } from './caseCh270';
+import { CH690_TRAY } from './caseCh690';
 import { C3_TRAY } from './caseC3';
 import { C7_TRAY } from './caseC7';
 import { A21_TRAY } from './caseA21';
@@ -161,6 +163,8 @@ export interface TrayDetails {
   keys?: At[];
   /** Outlines pressed into the steel: a rectangle, or the corners in order. */
   press?: (Rect | [number, number][])[];
+  /** The `press` lines are rubber flaps that cables go through. */
+  flaps?: boolean;
   /** Lettering pressed into the steel, by its centre and the height of a capital: [text, from the back, down, height]. */
   etch?: [string, number, number, number][];
   /** More cut-outs right through the tray. */
@@ -191,6 +195,7 @@ const Y70_TRAY: TrayDetails = {
   tiesV: [[245.9, 150.5, 28], [245.9, 229.3, 28], [245.9, 304.2, 28], [245.9, 382.1, 28]],
   taps: [[217.9, 269.3], [101.9, 33.9], [117, 24.8], [227, 24.8], [236.8, 33.9], [112.2, 142.4], [112.2, 203]],
   press: [[23.3, 63.1, 128.1, 97.2], [146.6, 63.1, 250.6, 97.2], [277.7, 121.7, 295.7, 257.3], [277.7, 272.8, 295.7, 405.4]],
+  flaps: true,
 };
 
 const FRAME_4000D_TRAY: TrayDetails = {
@@ -609,6 +614,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   },
   'frame-4000d': FRAME_4000D_TRAY,
   'frame-4000d-wood': FRAME_4000D_TRAY,
+  'frame-4000d-lcd': FRAME_4000D_TRAY,
   'air-100': {
     open: [
       { r: [48.1, 28.6, 90.3, 44.8], rad: 2 },
@@ -1147,6 +1153,7 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   },
   y70: Y70_TRAY,
   'y70-touch': Y70_TRAY,
+  'y70-touch-first': Y70_TRAY,
   // Photos gave the shapes; the scale drawings in the GT502 Horizon's manual, the same frame, give their places.
   gt502: {
     open: [
@@ -1504,8 +1511,11 @@ export const CASE_DETAILS: Partial<Record<CaseLookId, TrayDetails>> = {
   '2000d-airflow': CORSAIR_2000D_TRAY,
   cc360: CC360_TRAY,
   cg530: CG530_TRAY,
+  'ch170-digital': CH170_TRAY,
   'ch270-digital': CH270_TRAY,
   'ch360-digital': CH360_TRAY,
+  'ch690-digital': CH690_TRAY,
+  'ch690-lcd': CH690_TRAY,
   cg580: CG580_TRAY,
   'cg580-plain': CG580_TRAY,
   'cg580-mesh': CG580_MESH_TRAY,
@@ -1566,3 +1576,6 @@ CASE_DETAILS['h9-elite'] = CASE_DETAILS['h9-2023'];
 CASE_DETAILS['view-270-ws'] = CASE_DETAILS['view-270'];
 // The CH510's manual draws its bare tray to scale: the CH560's to within 1 mm, without its two extra screws and lettering.
 CASE_DETAILS.ch510 = { ...CASE_DETAILS.ch560, screws: undefined, etch: undefined };
+// Phanteks draws the Matrix's inside as the Evolv X2's, and DeepCool the CH560 Digital's as the CH560's.
+CASE_DETAILS['evolv-x2-matrix'] = CASE_DETAILS['evolv-x2'];
+CASE_DETAILS['ch560-digital'] = CASE_DETAILS.ch560;

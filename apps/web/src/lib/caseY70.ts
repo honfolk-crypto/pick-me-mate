@@ -1,6 +1,6 @@
 /**
- * HYTE's Y70 and its Touch Infinite version, which has a tall touch screen where the Y70 has its corner pane. Panda and
- * Black Cherry (`duo`) colour only the outside: their frame, back and inside are black. Read from HYTE's photos and store
+ * HYTE's Y70 and its Touch and Touch Infinite versions, which have a tall touch screen where the Y70 has its corner pane.
+ * Their two-colour versions (`duo`) colour only the outside: their frame, back and inside are black. Read from HYTE's photos and store
  * page; see docs/CASE_LOOKS.md. All sizes in mm.
  */
 import type { CaseKit, Face, Hole, Rect } from './caseKit';
@@ -26,9 +26,12 @@ export function bentSlots(D: number, W: number, back: number, far: number, cut =
   }).map((p) => p.filter((q, i) => !i || q[0] !== p[i - 1]![0] || q[1] !== p[i - 1]![1]));
 }
 
-/** The 14.9" screen, 682 x 2560, in its black surround (white on Snow White), filling the cut corner. */
-function touchScreen(k: CaseKit, f: Face, len: number, duo: boolean) {
-  const [w, h] = [97.4, 365.6];
+/** The screens' lit sizes: the Touch Infinite's 14.9", 682 x 2560, and the first Touch's 14.1", 1100 x 3840. */
+const INFINITE: [number, number] = [97.4, 365.6];
+const FIRST: [number, number] = [98.6, 344.3];
+
+/** A touch screen in its black surround (white on Snow White), filling the cut corner. */
+function touchScreen(k: CaseKit, f: Face, len: number, [w, h]: [number, number], duo: boolean) {
   const [u, v] = [(len - w) / 2, 228 - h / 2];
   k.box(f, [0.8, 35, len - 0.8, 422], -14, -1.2, duo ? k.m.dark : k.m.frit);
   panelScreen(k, f, [u, v, u + w, v + h], -1);
@@ -47,7 +50,7 @@ function canopy(k: CaseKit) {
   k.text('tray', 'HYTE', 163, 263, 5.5, 62.2, { weight: 800, spacing: 0.15 });
 }
 
-const y70 = (touch: boolean, duo = false): CaseStyle => ({
+const y70 = (touch: [number, number] | null, duo = false): CaseStyle => ({
   ...(duo ? { inner: '#101217', twoTone: 1 as const } : {}),
   front1: 470,
   cut: [387, 83],
@@ -74,7 +77,7 @@ const y70 = (touch: boolean, duo = false): CaseStyle => ({
     const len = Math.hypot(83, 83);
     // Glass on the front and across the cut corner, with only a thin seam between the panes.
     k.plate('front', [83.5, 35, 303, 422], -5, -1, m.glass);
-    if (touch) touchScreen(k, f, len, duo);
+    if (touch) touchScreen(k, f, len, touch, duo);
     else k.plate(f, [0.8, 35, len - 0.8, 422], -5, -1, m.glass);
     k.box('front', [303, 35, W, 422], -6, 0, frame);
     // Lid and base bands run right round, their outer edges sloping in.
@@ -159,5 +162,6 @@ const y70 = (touch: boolean, duo = false): CaseStyle => ({
   },
 });
 
-export const Y70 = y70(false);
-export const Y70_TOUCH: CaseStyle = { ...y70(true), versions: { Panda: y70(true, true), 'Black Cherry': y70(true, true) } };
+export const Y70 = y70(null);
+export const Y70_TOUCH: CaseStyle = { ...y70(INFINITE), versions: { Panda: y70(INFINITE, true), 'Black Cherry': y70(INFINITE, true) } };
+export const Y70_TOUCH_FIRST: CaseStyle = { ...y70(FIRST), versions: { 'White/Black': y70(FIRST, true), 'Red/Black': y70(FIRST, true) } };

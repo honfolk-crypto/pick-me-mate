@@ -15,11 +15,10 @@ The 12V-2x6 Strimer Wireless has a plug that turns a corner; in 3D the band leav
 
 - Light guides are 4.65 mm apart: twelve measure 55.8 mm across in the maker's straight-on picture of the 60 mm wide 24-pin.
 - The clip's length along the cable (15.6 mm) is read off the same picture. The Plus V2's is a guess.
-- The way each cable bends and the hole it goes through are typical, as for the plain cables (`POWER_CABLES.md`). A Strimer is a
-  stiff flat band, so it first tries ways that bend in one plane, in line with its plug: an even arch into the tray for the
-  motherboard and processor, and for the card a drop into the power supply's cover or a curve under the card. Where parts
-  block those it eases over to one side, square at both ends, and only then takes the plain cables' ways. It uses one of the
-  case's own openings where one is in line; elsewhere a hole is drawn, which the real case may not have there.
+- Each cable goes through one of the case's own openings where one is in reach, as for the plain cables (`POWER_CABLES.md`).
+  How it bends on the way is typical. A Strimer is a stiff flat band, so it first tries ways that bend in one plane, in line with
+  its plug, then ones that ease over to one side and are square at both ends, and only then the plain cables' ways.
+  Going through a real opening comes before staying in line.
 - Only the part in front of the tray is drawn. The far clip and plug are behind it.
 - Where a band this wide has no clear way past the other parts, the plain cable is drawn and the Cables tab says so.
 - The card's socket is worked out from its chip and power (`powerPlugs` in `gpuLookList.ts`), so the tab asks people to check.

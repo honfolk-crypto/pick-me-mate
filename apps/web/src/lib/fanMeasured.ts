@@ -1414,6 +1414,20 @@ function fl12Body(k: Kit) {
   // On the sides that meet the next fan in a row.
   for (const s of [1, -1] as const) k.light(sideLine(s, h + 0.05, -h * 0.76, h * 0.76, f - 7, 4, k.phase, 1 / (k.size * 3)).rotateZ(Math.PI / 2));
 }
+/** The CH690 LCD's: an arc of light at each side of the opening, and a bar on the side of the frame next to it. */
+function ch690Body(k: Kit) {
+  const { h, f, b } = k;
+  k.duct(1.6, 2);
+  k.put('frame', block(withHole(roundedSquare(h - 0.8, 3), k.open + 1.4), b + 0.4, f - 0.4, 48, 0.4));
+  k.put('frame', k.turned([[k.open + 5.4, f - 0.4], [k.open + 5, f + 0.1], [k.open + 4.6, f - 0.4]]));
+  for (const a of [90, 270]) k.light(ribbon(arcPts(k.open + 2.6, a - 56, a + 56, 30), 3.6, f + 0.1, k.phase, 1 / (2 * Math.PI * k.open)));
+  const pad = k.corner([[4, 0.2], [14, 0.2], [14, 14], [0.2, 14], [0.2, 4], [1.4, 1.4]]);
+  k.piece('pad', pad, f - 7, f + 0.3);
+  k.piece('pad', pad, b - 0.3, b + 7);
+  k.blind(7.5, 2.4, 0.36);
+  k.screws(7.5, 2.4, 4, 'pad', 0.4);
+  for (const s of [1, -1] as const) k.light(sideLine(s, h + 0.05, -h * 0.76, h * 0.76, 0, 7, k.phase, 1 / (k.size * 3)));
+}
 function deepcoolBody(k: Kit) {
   const { h, f, b } = k;
   k.duct(1.6, 2);
@@ -1853,6 +1867,13 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     frame: DARK, blade: BLADE, capCol: ['#232427', '#eceef0'],
     print: (w) => deepcool(12, w ? '#c4c8cd' : '#f2f3f5'),
     body: fl12Body,
+  },
+  // The CH690 LCD's own, from DeepCool's pictures of the case at an angle.
+  'ch690-lcd': {
+    blades: { ...FL12, r: [18, 23, 29, 35, 41, 47, 53, 59] }, hub: 18, cap: 14, open: 60.5, back: 21, struts: { n: 4, w: 6, a: 30, bend: -40 },
+    frame: DARK, blade: BLADE, capCol: ['#4a4c50', '#eceef0'],
+    print: () => deepcool(13, '#f2f3f5'),
+    body: ch690Body,
   },
   // The AG620 ARGB's fans.
   'fk120-argb': {

@@ -111,6 +111,7 @@ export type MeasuredLookId =
   | 'fd12'
   | 'fd12-argb'
   | 'fl12-se'
+  | 'ch690-lcd'
   | 'f120p'
   | 'light-wings'
   | 'light-wings-7'
@@ -266,6 +267,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   fd12: { sizes: [120], unlit: 1 },
   'fd12-argb': { sizes: [120, 140] },
   'fl12-se': { sizes: [120] },
+  'ch690-lcd': { sizes: [140] },
   f120p: { sizes: [120, 140], unlit: 1 },
   f120q: { sizes: [120, 140], unlit: 1 },
   'f120-rgb': { sizes: [120, 140] },
@@ -807,6 +809,8 @@ export const CASE_FAN_LOOKS: Record<string, FanLookId | Record<string, FanLookId
   'case-nzxt-h9-elite': { side: 'f120-duo', rear: 'f120q' },
   'case-corsair-3500x-argb': 'rs120',
   'case-corsair-frame-4000d-wood-rs': 'rs120-black',
+  'case-corsair-frame-4000d-lcd-rs-argb': 'rs120',
+  'case-deepcool-ch690-lcd': 'ch690-lcd',
   'case-corsair-frame-4500x': 'rs120-r',
   'case-corsair-frame-4500x-lx-r': 'lx120-r',
   'case-corsair-frame-5000d-rs': 'rs120-black',

@@ -10,6 +10,7 @@ export * from './colour';
 export * from './power';
 export * from './retired';
 export * from './colourItems';
+export * from './achievements';
 
 /** Format cents as a dollar string without trailing .00 when whole. */
 export function formatPrice(cents: number): string {

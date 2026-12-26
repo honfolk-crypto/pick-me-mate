@@ -2,7 +2,10 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AccountPage } from './Account';
 import { api, type User } from './api';
+import { Avatar } from './components/Profile';
 import { VerifyEmailNotice } from './components/AuthForms';
+import { achievementsFor } from './lib/achievements';
+import { squarePicture } from './lib/coverPhoto';
 import { forgetPictures } from './lib/buildPictures';
 
 const USERNAME_PATTERN = '[A-Za-z0-9_\\-]{3,20}';
@@ -39,6 +42,38 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       <h3>{title}</h3>
       {children}
     </section>
+  );
+}
+
+function PhotoForm({ user, onSaved }: { user: User; onSaved: (u: User) => void }) {
+  const { busy, run, notes } = useForm();
+  const upload = (file: File | undefined) => {
+    if (!file) return;
+    void run(async () => {
+      const photo = await squarePicture(file).catch(() => { throw new Error("That file couldn't be opened. Try a JPEG, PNG or WebP picture."); });
+      onSaved(await api.setPhoto(photo));
+      return 'Picture saved.';
+    });
+  };
+  const remove = () => void run(async () => {
+    onSaved(await api.setPhoto(null));
+    return 'Picture removed.';
+  });
+  return (
+    <div className="photo-form">
+      <Avatar user={user} size={72} />
+      <div>
+        <div className="row">
+          <label className="btn file">
+            {busy ? 'Saving…' : user.photo ? 'Change picture' : 'Upload a picture'}
+            <input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={(e) => { upload(e.target.files?.[0]); e.target.value = ''; }} />
+          </label>
+          {user.photo && <button type="button" disabled={busy} onClick={remove}>Remove</button>}
+        </div>
+        <p className="hint">Shown in the top right corner. Only you can see it.</p>
+        {notes}
+      </div>
+    </div>
   );
 }
 
@@ -142,7 +177,7 @@ export function SettingsPage() {
     api.me().then(
       (r) => {
         if (!r.user) navigate('/login?next=%2Faccount', { replace: true });
-        else { setUser(r.user); setEmailEnabled(!!r.emailEnabled); }
+        else { setUser(r.user); achievementsFor(r.user); setEmailEnabled(!!r.emailEnabled); }
       },
       (err) => setError(err instanceof Error ? err.message : 'Something went wrong'),
     );
@@ -151,16 +186,17 @@ export function SettingsPage() {
   const logout = async () => {
     await api.logout().catch(() => {});
     void forgetPictures();
+    achievementsFor(null);
     navigate('/', { replace: true });
   };
 
   return (
-    <AccountPage title="Account settings" wide>
+    <AccountPage title="Account settings" wide account={user}>
       {error && <div className="chk bad" role="alert">{error}</div>}
       {!user && !error && <p className="hint">Loading…</p>}
       {user && (
         <>
-          <Section title="Profile"><UsernameForm user={user} onSaved={setUser} /></Section>
+          <Section title="Profile"><PhotoForm user={user} onSaved={setUser} /><UsernameForm user={user} onSaved={setUser} /></Section>
           <Section title="Email"><EmailForm user={user} emailEnabled={emailEnabled} onSaved={setUser} /></Section>
           <Section title="Password"><PasswordForm /></Section>
           <div className="account-alt">

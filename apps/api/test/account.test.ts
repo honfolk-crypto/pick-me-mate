@@ -48,6 +48,23 @@ describe('account settings', () => {
     expect(json(await send('PATCH', '/api/auth/account', { username: 'sam_b' }, cookie)).username).toBe('sam_b');
   });
 
+  it('keeps a profile picture that only its owner can fetch, and takes it away again', async () => {
+    const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    const put = (photo: string | null, c?: string) => app.inject({ method: 'PUT', url: '/api/auth/photo', payload: { photo }, headers: c ? { cookie: c } : {} });
+    const get = (c?: string) => app.inject({ url: '/api/auth/photo', headers: c ? { cookie: c } : {} });
+    expect((await put(PNG)).statusCode).toBe(401);
+    expect((await put('data:image/svg+xml;base64,PHN2Zy8+', cookie)).statusCode).toBe(400);
+    expect((await put(`data:image/png;base64,${'A'.repeat(200_000)}`, cookie)).statusCode).toBe(400);
+    expect((await get(cookie)).statusCode).toBe(404);
+    expect(json(await put(PNG, cookie)).photo).toBeTruthy();
+    const got = await get(cookie);
+    expect(got.headers['content-type']).toBe('image/png');
+    expect(got.rawPayload.length).toBeGreaterThan(50);
+    expect((await get()).statusCode).toBe(404);
+    expect(json(await put(null, cookie)).photo).toBeNull();
+    expect((await get(cookie)).statusCode).toBe(404);
+  });
+
   it('changes the password only with the current one', async () => {
     const wrong = await send('POST', '/api/auth/change-password', { currentPassword: 'nope', password: 'second password', confirmPassword: 'second password' }, cookie);
     expect(wrong.statusCode).toBe(400);

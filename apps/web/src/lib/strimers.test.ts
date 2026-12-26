@@ -25,6 +25,7 @@ describe('Strimers', () => {
     const all = builds();
     const shown = { board: 0, cpu: 0, gpu: 0 };
     const even = { board: 0, cpu: 0, gpu: 0 };
+    const real = { board: 0, cpu: 0, gpu: 0 };
     const bad: string[] = [];
     for (const s of all) {
       const m = buildPcModel({ ...s, strimers: WIRELESS }, { airflow: false });
@@ -35,6 +36,7 @@ describe('Strimers', () => {
       for (const id of CABLE_IDS) {
         if (m.cables?.[id] !== 'strimer') continue;
         shown[id]++;
+        if (wires!.userData.real[wires!.userData.cables.indexOf(id)]) real[id]++;
         // An even band bends in one plane only, so it stays level with its plug the whole way.
         const way = wires!.userData.ways[wires!.userData.cables.indexOf(id)] as THREE.Curve<THREE.Vector3>;
         const across = way.getPoints(20).map((q) => (id === 'board' ? q.y : q.x));
@@ -48,10 +50,14 @@ describe('Strimers', () => {
     expect(shown.board / all.length).toBeGreaterThan(0.85);
     expect(shown.cpu / all.length).toBeGreaterThan(0.85);
     expect(shown.gpu / all.length).toBeGreaterThan(0.75);
-    expect(even.board / shown.board).toBeGreaterThan(0.95);
-    expect(even.cpu / shown.cpu).toBeGreaterThan(0.95);
-    // Fans on the floor push some of the card's to one side.
-    expect(even.gpu / shown.gpu).toBeGreaterThan(0.7);
+    // Most go through an opening the case really has.
+    expect(real.board / shown.board).toBeGreaterThan(0.8);
+    expect(real.cpu / shown.cpu).toBeGreaterThan(0.75);
+    expect(real.gpu / shown.gpu).toBeGreaterThan(0.55);
+    // Some of those are out of line with the plug, so not every band stays in one plane.
+    expect(even.board / shown.board).toBeGreaterThan(0.8);
+    expect(even.cpu / shown.cpu).toBeGreaterThan(0.6);
+    expect(even.gpu / shown.gpu).toBeGreaterThan(0.3);
   }, 120_000);
 
   it('are as wide as the real ones', () => {

@@ -4,6 +4,8 @@ import { AI_PHOTOS } from '../lib/features';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { api, ApiError, type AiStatus } from '../api';
+import { earnAction } from '../lib/achievements';
+import { createTurnCounter } from '../lib/fullTurn';
 import { batchModel } from '../lib/batch3d';
 import type { SceneInput } from '../lib/renderSvg';
 import { buildPcModel, caseLook, describeBuild, type CablesDrawn, type PcModel, type Scene3dOptions } from '../lib/scene3d';
@@ -118,8 +120,13 @@ export default function Viewer3D({ scene, below, fill = false, onFail, onCables 
     controls.addEventListener('start', () => {
       if (ctx.current) ctx.current.goal = ctx.current.aim = null;
     });
+    const turned = createTurnCounter(() => earnAction('turn'));
     controls.addEventListener('change', () => {
-      if (ctx.current) ctx.current.dirty = true;
+      const c = ctx.current;
+      if (!c) return;
+      c.dirty = true;
+      // Gliding to a view and the turntable aren't the person turning it.
+      turned.at(c.goal || controls.autoRotate || !c.model ? null : controls.getAzimuthalAngle());
     });
     ctx.current = { renderer, camera, controls, root, glow: stage.glow, ground: stage.ground, model: null, goal: null, aim: null, spin: false, dist: 1500, dirty: true };
 

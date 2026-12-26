@@ -118,8 +118,8 @@ interface Frame {
   v: THREE.Vector3;
 }
 /** Directions across the ribbon at each step, one after the other: along its row, turned with the curve without
- * twisting, but for `roll` over its last two thirds. */
-function* steps(curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3, roll = 0): Generator<Frame> {
+ * twisting, but for `roll` over the last two thirds of the way up to `end`. */
+function* steps(curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3, roll = 0, end = 1): Generator<Frame> {
   let t0 = curve.getTangent(0);
   let u = row.clone();
   const q = new THREE.Quaternion();
@@ -128,12 +128,12 @@ function* steps(curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3, roll = 0)
     const t = curve.getTangent(i / STEPS);
     u = u.clone().applyQuaternion(q.setFromUnitVectors(t0, t));
     u.addScaledVector(t, -u.dot(t)).normalize();
-    const lie = roll ? u.clone().applyAxisAngle(t, roll * THREE.MathUtils.smoothstep(i / STEPS, 0.3, 0.95)) : u;
+    const lie = roll ? u.clone().applyAxisAngle(t, roll * THREE.MathUtils.smoothstep(i / STEPS / end, 0.3, 0.95)) : u;
     yield { p, u: lie, v: new THREE.Vector3().crossVectors(t, lie) };
     t0 = t;
   }
 }
-const frames = (curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3, roll = 0) => [...steps(curve, row, roll)];
+const frames = (curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3, roll = 0, end = 1) => [...steps(curve, row, roll, end)];
 /** How far a ribbon has to roll to lie along an opening. */
 function rollFor(curve: THREE.Curve<THREE.Vector3>, row: THREE.Vector3, along?: THREE.Vector3): number {
   if (!along) return 0;
@@ -384,15 +384,22 @@ function slot(w: number, h: number, up: number, ring = 0): THREE.BufferGeometry 
   return new THREE.ExtrudeGeometry(s, { depth: up, bevelEnabled: false, curveSegments: 6 });
 }
 
-/** The way carried on straight through an opening in the tray, or in behind a cover. */
-function onward(way: THREE.Curve<THREE.Vector3>, obstacles: THREE.Box3[], out = Z): THREE.Curve<THREE.Vector3> {
-  const path = new THREE.CurvePath<THREE.Vector3>();
-  const end = way.getPoint(1);
-  // Less far where something stands close behind.
-  const tail = [TAIL, 8, 3].find((d) => !obstacles.some((b) => b.distanceToPoint(end.clone().addScaledVector(out, -d)) < 8)) ?? 1;
-  path.add(way);
-  path.add(straight(end, end.clone().addScaledVector(out, -tail)));
-  return path;
+/** A way carried on straight through an opening in the tray, or in behind a cover: the way itself, step for step, up to `end`. */
+class Onward extends THREE.Curve<THREE.Vector3> {
+  readonly end: number;
+  private readonly to: THREE.Vector3;
+  private readonly past: THREE.Vector3;
+  constructor(private readonly way: THREE.Curve<THREE.Vector3>, obstacles: THREE.Box3[], out = Z) {
+    super();
+    this.to = way.getPoint(1);
+    // Less far where something stands close behind.
+    const tail = [TAIL, 8, 3].find((d) => !obstacles.some((b) => b.distanceToPoint(this.to.clone().addScaledVector(out, -d)) < 8)) ?? 1;
+    this.past = this.to.clone().addScaledVector(out, -tail);
+    this.end = way.getLength() / (way.getLength() + tail);
+  }
+  override getPoint(t: number, o = new THREE.Vector3()): THREE.Vector3 {
+    return t <= this.end ? this.way.getPoint(t / this.end, o) : o.lerpVectors(this.to, this.past, (t - this.end) / (1 - this.end));
+  }
 }
 
 /** `even`: for a Strimer, only the ways that keep its band even. */
@@ -411,11 +418,13 @@ export function buildCable(plug: CablePlug, exits: Exits, space: CableSpace, eve
   }
   if (!way) return null;
   const { exit, roll } = way;
-  if (exit.real && !exit.into) way.curve = onward(way.curve, space.obstacles, exit.out);
+  const on = exit.real && !exit.into ? new Onward(way.curve, space.obstacles, exit.out) : null;
+  if (on) way.curve = on;
+  const end = on?.end ?? 1;
   const { curve } = way;
   const width = ribbonWidth(plug);
   // Closed up where the opening is shorter than the ribbon is wide: `u` is how far one millimetre across it goes.
-  const fr = frames(curve, plug.row, roll).map((f, i) => ({ ...f, u: f.u.multiplyScalar(closed(i / STEPS, exit.long, width)) }));
+  const fr = frames(curve, plug.row, roll, end).map((f, i) => ({ ...f, u: f.u.multiplyScalar(closed(i / STEPS / end, exit.long, width)) }));
   const pitch = PACK * plug.r;
   const packed = evenly(plug.cols.length, pitch);
   const deep = evenly(plug.rows, pitch);

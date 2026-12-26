@@ -19,17 +19,17 @@ describe('power cables', () => {
     expect(all.length).toBeGreaterThan(50);
     const have = { board: 0, cpu: 0, gpu: 0 };
     const bad: string[] = [];
-    let fromBelow = 0;
+    const real = { board: 0, cpu: 0, gpu: 0 };
     for (const s of all) {
       const m = buildPcModel(s, { airflow: false });
       m.group.updateMatrixWorld(true);
       const pieces = m.group.children.filter((o) => o.userData.cables);
       const names = (pieces[0]?.userData.cables ?? []) as (keyof typeof have)[];
-      for (const k of Object.keys(have) as (keyof typeof have)[]) if (names.includes(k)) have[k]++;
-      // The card's cable ends below the card, at a hole in the tray or the power supply's cover.
+      for (const k of Object.keys(have) as (keyof typeof have)[]) if (names.includes(k)) {
+        have[k]++;
+        if (pieces[0]!.userData.real[names.indexOf(k)]) real[k]++;
+      }
       const way = pieces[0]?.userData.ways?.[names.indexOf('gpu')] as THREE.Curve<THREE.Vector3> | undefined;
-      const card = m.group.children.find((o) => o.userData.plug);
-      if (way && card && way.getPoint(1).y < new THREE.Box3().setFromObject(card).min.y) fromBelow++;
       const hit = touching(s, m, pieces.slice(0, 1) as THREE.Mesh[], way?.getPoint(1));
       for (const k of hit) bad.push(`${s.case!.slug} with ${boardSize(s.mobo!).join('×')}: ${k}`);
       m.dispose();
@@ -39,8 +39,10 @@ describe('power cables', () => {
     expect(have.board / all.length).toBeGreaterThan(0.8);
     expect(have.cpu / all.length).toBeGreaterThan(0.9);
     expect(have.gpu / all.length).toBeGreaterThan(0.7);
-    // Every fan place is filled here; with fewer fans even more have the room.
-    expect(fromBelow / all.length).toBeGreaterThan(0.8);
+    // Most go through an opening the case really has; the rest have none in reach, with every fan place filled here.
+    expect(real.board / have.board).toBeGreaterThan(0.8);
+    expect(real.cpu / have.cpu).toBeGreaterThan(0.8);
+    expect(real.gpu / have.gpu).toBeGreaterThan(0.7);
   }, 120_000);
 
   it('only show once a power supply is picked', () => {

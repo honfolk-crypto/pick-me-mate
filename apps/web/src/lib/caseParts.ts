@@ -476,6 +476,7 @@ export function tray(k: CaseKit, L: CaseLayout, s: TraySpec, more: TrayDetails =
     const r: Rect = 'r' in q ? q.r : 'c' in q ? [q.c[0] - q.rad, q.c[1] - q.rad, q.c[0] + q.rad, q.c[1] + q.rad] : bounds(q.pts);
     if (within(q, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2)) k.cableHoles.push({ r });
   }
+  if (more.flaps) for (const q of more.press ?? []) k.cableHoles.push({ r: typeof q[0] === 'number' ? (q as Rect) : bounds(q as [number, number][]) });
   if (s.bar) k.cableHoles.push({ r: [s.bar.x[0], s.bar.y[0], s.bar.x[1], s.bar.y[1]], cover: s.bar.d });
   trayDetails(k, more);
 }

@@ -9,14 +9,14 @@ export function safeNext(next: string | null): string {
   return next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\') ? next : '/';
 }
 
-export function AccountPage({ title, children, wide = false }: { title: string; children: ReactNode; wide?: boolean }) {
+export function AccountPage({ title, children, wide = false, account }: { title: string; children: ReactNode; wide?: boolean; account?: User | null }) {
   useEffect(() => {
     document.title = `${title} · Pick Me Mate`;
     return () => { document.title = 'Pick Me Mate'; };
   }, [title]);
   return (
     <>
-      <SiteHeader hideLogin />
+      <SiteHeader hideLogin account={account} />
       <main className="page account-page">
         <section className={`card account-card${wide ? ' wide' : ''}`}>
           <h2>{title}</h2>

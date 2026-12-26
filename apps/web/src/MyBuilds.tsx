@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, type SavedBuild } from './api';
 import { dollars } from './components/BuildParts';
+import { MineTabs } from './components/MineTabs';
 import { PartImage } from './components/PartImage';
 import { ShareDialog } from './components/ShareDialog';
 import { SiteHeader } from './components/SiteHeader';
@@ -58,6 +59,7 @@ export function MyBuilds() {
     <>
       <SiteHeader />
       <main className="page gallery">
+        <MineTabs />
         <section className="gallery-head">
           <h2 className="hero-title">My builds</h2>
           <p className="hero-sub">Every build you've saved, in 3D. Open one to turn it around or change it.</p>

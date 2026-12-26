@@ -6,6 +6,7 @@
 import { foldedMesh, type Fold } from './caseFlux';
 import type { Hole, Rect } from './caseKit';
 import { glassPanel, ports } from './caseParts';
+import { statsScreen } from './caseScreens';
 import { bar, sideFrame, type CaseStyle } from './caseStyle';
 
 type Pt = [number, number];
@@ -121,10 +122,11 @@ const fluxPro = (skin: Skin = {}): CaseStyle => ({
       }
       k.plate('far', [D - 499, 1, D, 404], -2, 0, m.shell, [], 1);
       if (skin.screen) {
-        // The 6.28-inch screen, switched off as in Antec's pictures: what it shows is up to the owner.
+        // The 6.28-inch screen, with our own example readings: Antec's pictures show it switched off.
         const q: Rect = [272, 431, 457, 495];
         k.plate('side', q, -2, 1.6, m.dark, [{ r: [q[0] + 4.5, q[1] + 4.5, q[2] - 4.5, q[3] - 4.5], rad: 1.5 }], 2.5);
         k.plate('side', [q[0] + 4, q[1] + 4, q[2] - 4, q[3] - 4], -2, 0.4, k.paint('#050608', { roughness: 0.12 }));
+        statsScreen(k, 'side', [q[0] + 6.5, q[1] + 6.5, q[2] - 6.5, q[3] - 6.5], 0.5);
         return;
       }
       // The temperature display: CPU and graphics card, with example readings as in Antec's pictures.
