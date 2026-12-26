@@ -514,6 +514,36 @@ describe('a card against the shroud below it and the cooler above it', () => {
   });
 });
 
+describe('a wide air cooler and the graphics card in the slot below it', () => {
+  // Socket to card slot: B760M Pro RS 77 mm, B850M Pro RS WiFi 86, B650 Tomahawk 92 or so.
+  const near = by('mobo-asrock-b760m-pro-rs');
+  const mid = by('mobo-asrock-b850m-pro-rs-wifi');
+  const card = by('gpu-sapphire-pulse-radeon-rx-9060-xt-16gb');
+  const clash = (cool: string, mobo = near, more = {}) => checkCompat({ mobo, gpu: card, cool: by(cool), ...more }).filter((i) => i.message.includes('into the graphics card'));
+  const close = (cool: string, mobo = near) => buildNoteList({ case: by('case-corsair-7000d-airflow'), mobo, gpu: card, cool: by(cool) }).filter((n) => n.title === 'Cooler close to the video card');
+  it('says when the cooler reaches into the card', () => {
+    expect(clash('cool-noctua-nh-u14s').length).toBe(1);
+    expect(clash('cool-noctua-nh-d15').length).toBe(1);
+    expect(close('cool-noctua-nh-d15')).toEqual([]);
+    expect(clash('cool-deepcool-ak400')).toEqual([]);
+    expect(clash('cool-noctua-nh-d15', atx)).toEqual([]);
+  });
+  it('asks to check where they only just clear, as Noctua does for these on the B850M Pro RS WiFi', () => {
+    for (const slug of ['cool-noctua-nh-d15', 'cool-noctua-nh-u14s']) {
+      expect(clash(slug, mid)).toEqual([]);
+      expect(close(slug, mid).length).toBe(1);
+    }
+    // Noctua lists these two without a warning on that board.
+    for (const slug of ['cool-noctua-nh-c14s', 'cool-noctua-nh-d15s']) expect(close(slug, mid)).toEqual([]);
+    // The NH-C14S clears a card on the board with the closest slots but one, by about a millimetre.
+    expect(clash('cool-noctua-nh-c14s')).toEqual([]);
+    expect(close('cool-noctua-nh-c14s').length).toBe(1);
+  });
+  it('leaves a card that does not sit in the slot alone', () => {
+    expect(clash('cool-noctua-nh-d15', near, { case: by('case-hyte-y40') })).toEqual([]);
+  });
+});
+
 describe('a power supply across the front, beside a Mini-ITX board', () => {
   it('says when a wide top-down cooler reaches into it', () => {
     const b = { case: by('case-inwin-a1-prime'), mobo: itx, cpu, psu: by('psu-corsair-rm850e') };

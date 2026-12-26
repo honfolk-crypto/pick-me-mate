@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  checkCompat,
   applyRadiatorFans,
   buildFanState,
   effectiveRadPos,
@@ -121,6 +122,29 @@ describe('AIO radiator real length', () => {
     expect(radTank(by('cool-nzxt-kraken-360'))).toBe(17); // 394 mm
     expect(radTank(by('cool-deepcool-lt720'))).toBe(21); // 402 mm
     expect(radTank({ specs: { r: 360 } })).toBe(TYPICAL_TANK);
+  });
+});
+
+describe('thickness limits that case makers give', () => {
+  const thick = by('cool-hyte-thicc-q60'); // 52 mm radiator, 84 mm with its fans
+  const slim = by('cool-nzxt-kraken-360');
+  const says = (c: string, cool: Part<any>, radPos: string) => checkCompat({ case: by(c), cool, radPos } as never).map((i) => i.message).filter((m) => m.includes('mm thick'));
+  it('keeps thick radiators out of the front of every Antec P20C', () => {
+    for (const c of ['case-antec-p20c', 'case-antec-p20c-white', 'case-antec-p20c-argb', 'case-antec-p20ce']) {
+      expect(says(c, thick, 'front')).toEqual(['The radiator and its fans are 84 mm thick; the front position takes 60 mm']);
+      expect(says(c, slim, 'front')).toEqual([]);
+      expect(says(c, thick, 'top')).toEqual([]);
+    }
+  });
+  it('holds the HYTE X50 to its front and side limits', () => {
+    expect(says('case-hyte-x50', thick, 'front')).toEqual([]);
+    expect(says('case-hyte-x50', thick, 'side').length).toBe(1);
+  });
+  it('compares the radiator alone where the maker gives it without fans', () => {
+    expect(says('case-thermaltake-cte-t500-air', thick, 'front')).toEqual([]);
+    expect(says('case-thermaltake-cte-t500-air', thick, 'rear')).toEqual(['The radiator is 52 mm thick; the rear position takes 41 mm']);
+    expect(says('case-phanteks-evolv-x2', by('cool-arctic-liquid-freezer-iii-360'), 'top')).toEqual(['The radiator is 38 mm thick; the top position takes 32 mm']);
+    expect(says('case-phanteks-evolv-x2', slim, 'top')).toEqual([]);
   });
 });
 

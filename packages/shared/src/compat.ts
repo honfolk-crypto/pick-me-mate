@@ -160,8 +160,12 @@ export const zoneThickness = (z: Zone, len: number): number | undefined => z.th?
 export const airCoolerHeight = (cooler: Part<CoolSpecs>, ram?: Part<RamSpecs> | null): number =>
   (cooler.specs.h ?? 0) + (cooler.specs.rc && ram?.specs.ht ? Math.max(0, Math.ceil(ram.specs.ht - cooler.specs.rc)) : 0);
 
-/** True when the case maker's thickness limit for this position is less than the radiator and its fans. */
+/** Thickness of an AIO's radiator alone (mm); the usual 27 mm where the maker gives none. */
+const radiatorOnly = (cooler: Part<CoolSpecs>): number => cooler.specs.t ?? 27;
+
+/** True when the case maker's thickness limit for this position is less than the radiator, or the radiator and its fans. */
 export function radiatorTooThick(z: Zone, cooler: Part<CoolSpecs>): boolean {
+  if (z.rt !== undefined && radiatorOnly(cooler) > z.rt) return true;
   const lim = cooler.specs.r ? zoneThickness(z, cooler.specs.r) : undefined;
   return lim !== undefined && radiatorStack(cooler) > lim;
 }
@@ -254,6 +258,21 @@ const BOARD_FACE_MM = 8;
 const SIDE_PANEL_MM = 4;
 /** A card in the slot reaches this far above the slot's line. */
 const GPU_ABOVE_SLOT_MM = 6;
+
+/**
+ * How far (mm) a wide air cooler reaches past the back of a card in the board's slot; negative is the gap left between
+ * them. Null where the cooler isn't wide enough to matter or the card doesn't sit in the slot. Good to about 2 mm: the
+ * socket and slot are read off the maker's photo of the board.
+ */
+export function coolerOverCard(b: Pick<ResolvedBuild, 'case' | 'cool' | 'mobo' | 'gpu' | 'gpuMount'>): number | null {
+  const reach = b.cool?.specs.air?.gp;
+  if (!reach || !b.mobo || !b.gpu || (b.case && effectiveGpuMount(b.case, b.gpuMount) !== 'flat')) return null;
+  return Math.round(reach + GPU_ABOVE_SLOT_MM - (b.mobo.specs.sd ?? SOCKET_TO_SLOT_MM));
+}
+/** An overlap up to this much (mm) is within the doubt of the measurements, so it is a thing to check, not a misfit. */
+const COOLER_CARD_DOUBT_MM = 2;
+/** Less room than this (mm) between the two is worth a check. Noctua warns of the NH-U14S on boards where we get 4 mm. */
+const COOLER_CARD_ROOM_MM = 4;
 /** The underside of a card's cooler starts about this far off the board's face (the slot's height, with a little to spare). */
 const GPU_OFF_BOARD_MM = 12;
 /** A vertical card's fans are kept this far from the outside of the glass side. */
@@ -445,6 +464,10 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
     // The power supply starts where a Mini-ITX board ends (A1 Prime), and a top-down cooler this wide reaches past the board.
     bad(['case', 'cool', 'psu'], 'This wide top-down cooler reaches past the board, into the power supply beside it', 'Pick a tower cooler up to the height the case allows, a smaller top-down cooler, or a liquid cooler');
   }
+  const past = coolerOverCard(b);
+  if (past !== null && past > COOLER_CARD_DOUBT_MM) {
+    bad(['cool', 'mobo', 'gpu'], `This cooler is so wide that it reaches about ${past} mm into the graphics card: the card slot on this board sits close to the processor`, 'Pick a narrower or offset cooler, a liquid cooler, or a board with its card slot further from the processor');
+  }
   if (C && L && !isAio(L)) {
     const m = G ? effectiveGpuMount(C, b.gpuMount) : 'flat';
     const vcc = gpuMountSpec(C, m)?.cc;
@@ -470,7 +493,8 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
   const rz = C && rp ? C.specs.zones.find((z) => z.id === rp) : undefined;
   if (rz && L && isAio(L) && L.specs.r) {
     if (radiatorTooThick(rz, L)) {
-      bad(['case', 'cool'], `The radiator and its fans are ${radiatorStack(L)} mm thick; the ${rz.label.toLowerCase()} position takes ${zoneThickness(rz, L.specs.r)} mm`, 'Move the radiator to another position, or pick a slimmer liquid cooler');
+      const alone = rz.rt !== undefined && radiatorOnly(L) > rz.rt;
+      bad(['case', 'cool'], `${alone ? `The radiator is ${radiatorOnly(L)}` : `The radiator and its fans are ${radiatorStack(L)}`} mm thick; the ${rz.label.toLowerCase()} position takes ${alone ? rz.rt : zoneThickness(rz, L.specs.r)} mm`, 'Move the radiator to another position, or pick a slimmer liquid cooler');
     }
     const rl = ramLimit(rz, L.specs.r);
     if (R?.specs.ht && rl !== undefined && R.specs.ht > rl) {
@@ -539,6 +563,10 @@ export function buildNoteList(b: ResolvedBuild): BuildNote[] {
   if (L && !isAio(L) && L.specs.rc && b.ram?.specs.ht && b.ram.specs.ht > L.specs.rc) {
     const up = Math.ceil(b.ram.specs.ht - L.specs.rc);
     todo('Tall memory under the cooler fan', `The memory is ${b.ram.specs.ht} mm tall and the cooler's front fan clears ${L.specs.rc} mm. Slide the fan up ${up} mm, which makes the cooler ${airCoolerHeight(L, b.ram)} mm tall, or pick lower memory`, ['ram']);
+  }
+  const past = coolerOverCard(b);
+  if (past !== null && past <= COOLER_CARD_DOUBT_MM && past >= -COOLER_CARD_ROOM_MM) {
+    todo('Cooler close to the video card', `This wide cooler comes ${past < 0 ? `within about ${-past} mm of` : 'right up to'} the back of the video card on this board, going by our measurements. Check the cooler maker's compatibility list for this board`, ['mobo', 'gpu']);
   }
   if (L && !isAio(L) && L.specs.under && b.ram?.specs.ht && b.ram.specs.ht > L.specs.under) {
     const room = `${L.specs.underEst ? 'about ' : ''}${L.specs.under} mm`;

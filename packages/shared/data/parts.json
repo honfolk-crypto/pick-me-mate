@@ -27868,7 +27868,8 @@
      120
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 68
    }
   },
   "image": "/parts/icecat/cool-be-quiet-dark-rock-5.webp"
@@ -27898,7 +27899,8 @@
      120
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 69
    }
   },
   "image": "/parts/icecat/cool-be-quiet-dark-rock-pro-5.webp"
@@ -27982,7 +27984,8 @@
      135
     ],
     "col": "alu",
-    "fc": "black"
+    "fc": "black",
+    "gp": 69
    }
   }
  },
@@ -29477,7 +29480,8 @@
      120
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 72
    }
   },
   "image": "/parts/maker/cool-thermalright-peerless-assassin-140.webp"
@@ -29505,7 +29509,8 @@
      120
     ],
     "col": "alu-black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 72
    }
   },
   "notes": [
@@ -29535,7 +29540,8 @@
      120
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 72
    }
   }
  },
@@ -29562,7 +29568,8 @@
      120
     ],
     "col": "white",
-    "fc": "white"
+    "fc": "white",
+    "gp": 72
    }
   }
  },
@@ -29589,7 +29596,8 @@
      120
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 72
    }
   }
  },
@@ -29616,7 +29624,8 @@
      120
     ],
     "col": "white",
-    "fc": "white"
+    "fc": "white",
+    "gp": 72
    }
   }
  },
@@ -29643,7 +29652,8 @@
      120
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 72
    }
   }
  },
@@ -29670,7 +29680,8 @@
      120
     ],
     "col": "white",
-    "fc": "white"
+    "fc": "white",
+    "gp": 72
    }
   }
  },
@@ -31116,7 +31127,8 @@
      140
     ],
     "col": "alu",
-    "fc": "noctua"
+    "fc": "noctua",
+    "gp": 67
    }
   },
   "image": "/parts/maker/cool-noctua-nh-d15s.webp"
@@ -31145,7 +31157,8 @@
      140
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 67
    }
   },
   "image": "/parts/maker/cool-noctua-nh-d15s-chromax-black.webp"
@@ -31281,7 +31294,8 @@
      120
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 66
    }
   }
  },
@@ -31472,7 +31486,8 @@
      120
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 75
    }
   }
  },
@@ -32350,7 +32365,8 @@
      120
     ],
     "col": "alu-black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 67
    },
    "notes": [
     "Also sold as Royal Pretor 130 Ultra Black and Royal Pretor 130 Ultra White (same size and specs; colour, lighting or factory overclock differs)."
@@ -32878,7 +32894,8 @@
      140
     ],
     "col": "alu",
-    "fc": "noctua"
+    "fc": "noctua",
+    "gp": 76
    }
   },
   "image": "/parts/maker/cool-noctua-nh-u14s.webp"
@@ -32964,7 +32981,8 @@
      135
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 68
    }
   },
   "image": "/parts/icecat/cool-be-quiet-dark-rock-elite.webp"
@@ -32994,7 +33012,8 @@
      120
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 70
    }
   }
  },
@@ -33022,7 +33041,8 @@
      135
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 70
    }
   }
  },
@@ -33052,7 +33072,8 @@
      135
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 70
    }
   },
   "notes": "The maker gives 49 mm of room for memory under the lower fan. That fan can be left out for taller memory. On some Mini-ITX boards the cooler reaches into the place of a fan at the back of the case.",
@@ -33079,7 +33100,8 @@
      135
     ],
     "col": "alu",
-    "fc": "black"
+    "fc": "black",
+    "gp": 70
    },
    "under": 42,
    "underEst": 1
@@ -33335,7 +33357,8 @@
     ],
     "col": "black",
     "fc": "black",
-    "scr": 1
+    "scr": 1,
+    "gp": 67
    }
   },
   "image": "/parts/maker/cool-thermalright-royal-pretor-130-digital-black.webp"
@@ -33364,7 +33387,8 @@
     ],
     "col": "white",
     "fc": "white",
-    "scr": 1
+    "scr": 1,
+    "gp": 67
    }
   },
   "image": "/parts/maker/cool-thermalright-royal-pretor-130-digital-white.webp"
@@ -34705,7 +34729,8 @@
      140
     ],
     "col": "alu",
-    "fc": "noctua"
+    "fc": "noctua",
+    "gp": 70
    }
   },
   "image": "/parts/maker/cool-noctua-nh-c14s.webp"
@@ -34732,7 +34757,8 @@
     "fans": [],
     "col": "alu",
     "fc": "noctua",
-    "wide": 154
+    "wide": 154,
+    "gp": 77
    }
   },
   "notes": "Cools without a fan. Noctua only advises it for processors that make little heat; check its processor list first. It is very wide: on a Mini-ITX board, and in some cases on a bigger one, it reaches into the place of a fan at the back of the case. Leave that fan out there.",
@@ -35699,7 +35725,8 @@
      140
     ],
     "col": "alu",
-    "fc": "noctua"
+    "fc": "noctua",
+    "gp": 76
    }
   },
   "image": "/parts/maker/cool-noctua-nh-d15.webp"
@@ -35729,7 +35756,8 @@
      140
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 76
    }
   },
   "image": "/parts/maker/cool-noctua-nh-d15-chromax-black.webp"
@@ -36511,7 +36539,8 @@
      140
     ],
     "col": "black",
-    "fc": "black"
+    "fc": "black",
+    "gp": 72
    }
   }
  },
@@ -60804,7 +60833,8 @@
      "rad": [
       360
      ],
-     "cz": 118
+     "cz": 118,
+     "rt": 32
     },
     {
      "id": "rear",
@@ -60942,7 +60972,8 @@
      "rad": [
       360
      ],
-     "cz": 118
+     "cz": 118,
+     "rt": 32
     },
     {
      "id": "rear",
@@ -64711,7 +64742,11 @@
       "120": 3,
       "140": 3
      },
-     "cz": 137
+     "cz": 137,
+     "th": {
+      "120": 105,
+      "140": 105
+     }
     },
     {
      "id": "side",
@@ -64733,7 +64768,10 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "th": {
+      "120": 70
+     }
     },
     {
      "id": "bottom",
@@ -64870,7 +64908,11 @@
       "120": 3,
       "140": 3
      },
-     "cz": 137
+     "cz": 137,
+     "th": {
+      "120": 105,
+      "140": 105
+     }
     },
     {
      "id": "side",
@@ -64892,7 +64934,10 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "th": {
+      "120": 70
+     }
     },
     {
      "id": "bottom",
@@ -65029,7 +65074,11 @@
       "120": 3,
       "140": 3
      },
-     "cz": 137
+     "cz": 137,
+     "th": {
+      "120": 105,
+      "140": 105
+     }
     },
     {
      "id": "side",
@@ -65051,7 +65100,10 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "th": {
+      "120": 70
+     }
     },
     {
      "id": "bottom",
@@ -65188,7 +65240,11 @@
       "120": 3,
       "140": 3
      },
-     "cz": 137
+     "cz": 137,
+     "th": {
+      "120": 105,
+      "140": 105
+     }
     },
     {
      "id": "side",
@@ -65210,7 +65266,10 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "th": {
+      "120": 70
+     }
     },
     {
      "id": "bottom",
@@ -65347,7 +65406,11 @@
       "120": 3,
       "140": 3
      },
-     "cz": 137
+     "cz": 137,
+     "th": {
+      "120": 105,
+      "140": 105
+     }
     },
     {
      "id": "side",
@@ -65369,7 +65432,10 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "th": {
+      "120": 70
+     }
     },
     {
      "id": "bottom",
@@ -65506,7 +65572,11 @@
       "120": 3,
       "140": 3
      },
-     "cz": 137
+     "cz": 137,
+     "th": {
+      "120": 105,
+      "140": 105
+     }
     },
     {
      "id": "side",
@@ -65528,7 +65598,10 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "th": {
+      "120": 70
+     }
     },
     {
      "id": "bottom",
@@ -65665,7 +65738,11 @@
       "120": 3,
       "140": 3
      },
-     "cz": 137
+     "cz": 137,
+     "th": {
+      "120": 105,
+      "140": 105
+     }
     },
     {
      "id": "side",
@@ -65687,7 +65764,10 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "th": {
+      "120": 70
+     }
     },
     {
      "id": "bottom",
@@ -65824,7 +65904,11 @@
       "120": 3,
       "140": 3
      },
-     "cz": 137
+     "cz": 137,
+     "th": {
+      "120": 105,
+      "140": 105
+     }
     },
     {
      "id": "side",
@@ -65846,7 +65930,10 @@
      "opts": {
       "120": 3
      },
-     "tray": 1
+     "tray": 1,
+     "th": {
+      "120": 70
+     }
     },
     {
      "id": "bottom",
@@ -96549,7 +96636,11 @@
       ]
      },
      "cz": 110,
-     "outer": 1
+     "outer": 1,
+     "th": {
+      "120": 60,
+      "140": 60
+     }
     },
     {
      "id": "top",
@@ -96731,7 +96822,11 @@
       ]
      },
      "cz": 110,
-     "outer": 1
+     "outer": 1,
+     "th": {
+      "120": 60,
+      "140": 60
+     }
     },
     {
      "id": "top",
@@ -96914,7 +97009,11 @@
       ]
      },
      "cz": 110,
-     "outer": 1
+     "outer": 1,
+     "th": {
+      "120": 60,
+      "140": 60
+     }
     },
     {
      "id": "top",
@@ -97097,7 +97196,11 @@
       ]
      },
      "cz": 110,
-     "outer": 1
+     "outer": 1,
+     "th": {
+      "120": 60,
+      "140": 60
+     }
     },
     {
      "id": "top",
@@ -126018,7 +126121,8 @@
       ]
      },
      "outer": 1,
-     "cz": 139
+     "cz": 139,
+     "rt": 54
     },
     {
      "id": "rear",
@@ -126058,7 +126162,8 @@
       ]
      },
      "outer": 1,
-     "cz": 139
+     "cz": 139,
+     "rt": 41
     },
     {
      "id": "top",
@@ -126221,7 +126326,8 @@
       ]
      },
      "outer": 1,
-     "cz": 139
+     "cz": 139,
+     "rt": 54
     },
     {
      "id": "rear",
@@ -126261,7 +126367,8 @@
       ]
      },
      "outer": 1,
-     "cz": 139
+     "cz": 139,
+     "rt": 41
     },
     {
      "id": "top",
@@ -126425,7 +126532,8 @@
       ]
      },
      "outer": 1,
-     "cz": 139
+     "cz": 139,
+     "rt": 54
     },
     {
      "id": "rear",
@@ -126465,7 +126573,8 @@
       ]
      },
      "outer": 1,
-     "cz": 139
+     "cz": 139,
+     "rt": 41
     },
     {
      "id": "top",
@@ -126631,7 +126740,8 @@
       ]
      },
      "outer": 1,
-     "cz": 139
+     "cz": 139,
+     "rt": 54
     },
     {
      "id": "rear",
@@ -126671,7 +126781,8 @@
       ]
      },
      "outer": 1,
-     "cz": 139
+     "cz": 139,
+     "rt": 41
     },
     {
      "id": "top",

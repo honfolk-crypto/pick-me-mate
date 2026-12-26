@@ -70,6 +70,7 @@ const zoneSchema = z.object({
   on: num(1, 60).optional(),
   need: z.literal('mesh').optional(),
   th: z.record(z.number().min(20).max(200)).optional(),
+  rt: num(20, 120).optional(),
   rh: z.record(z.number()).optional(),
 });
 const gpuMountSchema = z.object({
@@ -128,7 +129,7 @@ export const specSchemas = {
     .object({ h: num(1, 300).optional(), r: num(100, 600).optional(), rl: num(100, 700).optional(), t: num(10, 80).optional(), ft: num(10, 40).optional(), rc: num(20, 100).optional(), under: num(20, 100).optional(), underEst: flag.optional(), tdp: num(1, 1000).optional(), sk: z.array(z.string().min(1)).min(1).optional(),
       lcd: z.object({ sh: z.enum(['round', 'square', 'rect']), in: num(1, 7), px: z.tuple([z.number().int().min(64).max(2500), z.number().int().min(64).max(2500)]), curve: z.literal(1).optional(), n: z.literal(2).optional() }).optional(),
       pump: z.object({ sh: z.enum(['round', 'square']), w: num(40, 190), d: num(40, 140).optional(), h: num(25, 125).optional(), est: z.literal(1).optional() }).optional(),
-      air: z.object({ tw: z.union([z.literal(1), z.literal(2), z.literal('down')]), fans: z.array(num(80, 160)).max(2), wide: num(90, 200).optional(), col: z.enum(['alu', 'alu-black', 'black', 'white']), fc: z.enum(['noctua', 'black', 'white', 'grey', 'argb']), scr: flag.optional() }).optional(), fin: z.literal('white').optional(), notes })
+      air: z.object({ tw: z.union([z.literal(1), z.literal(2), z.literal('down')]), fans: z.array(num(80, 160)).max(2), wide: num(90, 200).optional(), gp: num(60, 100).optional(), col: z.enum(['alu', 'alu-black', 'black', 'white']), fc: z.enum(['noctua', 'black', 'white', 'grey', 'argb']), scr: flag.optional() }).optional(), fin: z.literal('white').optional(), notes })
     .refine((v) => (v.h == null) !== (v.r == null), 'Set exactly one of h (air cooler height, mm) or r (radiator length, mm)'),
   ram: z.object({
     gb: num(1, 1024), k: z.number().int().min(1).max(8), c: z.string().min(1), rgb: flag, mem: z.string().min(1),

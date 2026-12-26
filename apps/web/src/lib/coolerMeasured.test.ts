@@ -64,6 +64,17 @@ describe('air coolers drawn from measurements', () => {
     }
   });
 
+  it('says in the catalogue how far the wide ones reach towards the graphics card', () => {
+    const bad: string[] = [];
+    for (const p of air) {
+      const m = build(p.slug, { h: p.specs.h });
+      const reach = Math.max(-boxOf(m.meshes).min.x, ...m.fans.map((f) => f.size / 2 - f.at[0]));
+      const { gp } = p.specs.air!;
+      if (gp === undefined ? reach >= 66 : Math.abs(reach - gp) > 1) bad.push(`${p.slug}: drawn ${reach.toFixed(1)} mm, listed ${gp ?? 'nothing'}`);
+    }
+    expect(bad).toEqual([]);
+  });
+
   it('is squeezed into a case that is too shallow rather than drawn through its side', () => {
     const m = build('cool-noctua-nh-u12a', { h: 120, roof: 130 });
     expect(boxOf(m.meshes).max.y).toBeLessThan(121);
