@@ -111,6 +111,7 @@ export type MeasuredLookId =
   | 'fd12'
   | 'fd12-argb'
   | 'fl12-se'
+  | 'ch690-lcd'
   | 'f120p'
   | 'light-wings'
   | 'light-wings-7'
@@ -159,6 +160,20 @@ export type MeasuredLookId =
   | 'wonder-tornado'
   | 'id-214'
   // Not a real model: the lit fans that come with a case, where the maker doesn't name them (see CASE_FAN_LOOKS).
+  | 'ct'
+  | 'ct-argb'
+  | 'argb-lite'
+  | 'aspect'
+  | 'aspect-rgb'
+  | 'aspect-12x'
+  | 'aspect-12x-rgb'
+  | 'dynamic-x2'
+  | 'dynamic-x2-18'
+  | 'prisma'
+  | 'prisma-18'
+  | 'm25-1'
+  | 'm25-1-rgb'
+  | 'sp120-elite'
   | 'case-argb'
   | 'cg-t12'
   | 'pure-wings-2'
@@ -266,6 +281,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   fd12: { sizes: [120], unlit: 1 },
   'fd12-argb': { sizes: [120, 140] },
   'fl12-se': { sizes: [120] },
+  'ch690-lcd': { sizes: [140] },
   f120p: { sizes: [120, 140], unlit: 1 },
   f120q: { sizes: [120, 140], unlit: 1 },
   'f120-rgb': { sizes: [120, 140] },
@@ -310,7 +326,7 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'sl-wireless-lcd': { sizes: [120], depth: { 120: 28 } },
   'cl-wireless': { sizes: [120], depth: { 120: 28 } },
   t30: { sizes: [120, 140], depth: { 120: 30, 140: 30 }, unlit: 1 },
-  rs120: { sizes: [120] },
+  rs120: { sizes: [120, 140] },
   'rs120-max': { sizes: [120], depth: { 120: 30 }, unlit: 1 },
   'rx-max': { sizes: [120, 140], depth: { 120: 30, 140: 30 }, unlit: 1 },
   'rx-max-rgb': { sizes: [120, 140], depth: { 120: 30, 140: 30 } },
@@ -360,9 +376,24 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'id-af125': { sizes: [120], unlit: 1 },
   'wonder-tornado': { sizes: [120], unlit: 1 },
   'id-214': { sizes: [120] },
+  // Fans that only come with a case here.
+  ct: { sizes: [120, 140], unlit: 1 },
+  'ct-argb': { sizes: [120, 140] },
+  'argb-lite': { sizes: [120] },
+  aspect: { sizes: [120, 140], unlit: 1 },
+  'aspect-rgb': { sizes: [120, 140] },
+  'aspect-12x': { sizes: [120], unlit: 1 },
+  'aspect-12x-rgb': { sizes: [120] },
+  'dynamic-x2': { sizes: [120, 140], unlit: 1 },
+  'dynamic-x2-18': { sizes: [180], depth: { 180: 38 }, unlit: 1 },
+  prisma: { sizes: [140] },
+  'prisma-18': { sizes: [180], depth: { 180: 38 } },
+  'm25-1': { sizes: [120, 140], unlit: 1 },
+  'm25-1-rgb': { sizes: [120, 140] },
+  'sp120-elite': { sizes: [120, 140], unlit: 1 },
   'case-argb': { sizes: [120, 140, 160, 170, 180, 200] },
   'cg-t12': { sizes: [120], unlit: 1 },
-  'pure-wings-2': { sizes: [120], unlit: 1 },
+  'pure-wings-2': { sizes: [120, 140], unlit: 1 },
   'm25-rgb-30': { sizes: [120], depth: { 120: 30 } },
   'antec-symphony': { sizes: [120] },
   'antec-skeleton': { sizes: [120] },
@@ -807,6 +838,8 @@ export const CASE_FAN_LOOKS: Record<string, FanLookId | Record<string, FanLookId
   'case-nzxt-h9-elite': { side: 'f120-duo', rear: 'f120q' },
   'case-corsair-3500x-argb': 'rs120',
   'case-corsair-frame-4000d-wood-rs': 'rs120-black',
+  'case-corsair-frame-4000d-lcd-rs-argb': 'rs120',
+  'case-deepcool-ch690-lcd': 'ch690-lcd',
   'case-corsair-frame-4500x': 'rs120-r',
   'case-corsair-frame-4500x-lx-r': 'lx120-r',
   'case-corsair-frame-5000d-rs': 'rs120-black',
@@ -829,6 +862,58 @@ export const CASE_FAN_LOOKS: Record<string, FanLookId | Record<string, FanLookId
   'case-cooler-master-masterframe-600': 'mobius-120',
   'case-cooler-master-masterframe-600-silver': 'sickleflow-argb',
   'case-cooler-master-haf-500': { rear: 'sickleflow-argb' },
+  'case-corsair-3000d-airflow': 'sp120-elite',
+  'case-corsair-4000d-airflow': 'sp120-elite',
+  'case-corsair-7000d-airflow': 'sp120-elite',
+  'case-corsair-frame-5000d-rs-argb': 'rs120',
+  'case-be-quiet-silent-base-802': 'pure-wings-2',
+  'case-be-quiet-silent-base-802-window': 'pure-wings-2',
+  'case-fractal-design-define-7': 'dynamic-x2',
+  'case-fractal-design-define-7-compact': 'dynamic-x2',
+  'case-fractal-design-define-7-xl': 'dynamic-x2',
+  'case-fractal-design-era-2': 'aspect',
+  'case-fractal-design-focus-2': 'aspect',
+  'case-fractal-design-meshify-2': 'dynamic-x2',
+  'case-fractal-design-meshify-2-compact': 'dynamic-x2',
+  'case-fractal-design-mood': 'dynamic-x2-18',
+  'case-fractal-design-north': 'aspect',
+  'case-fractal-design-north-xl': 'aspect',
+  'case-fractal-design-pop-2-air': 'aspect-12x',
+  'case-fractal-design-pop-2-vision': 'aspect-12x',
+  'case-fractal-design-pop-mini-air-rgb': 'aspect-rgb',
+  'case-fractal-design-pop-xl-air-rgb': 'aspect-rgb',
+  'case-fractal-design-ridge': 'aspect',
+  'case-fractal-design-torrent': { front: 'dynamic-x2-18', bottom: 'dynamic-x2' },
+  'case-fractal-design-torrent-solid': { front: 'dynamic-x2-18', bottom: 'dynamic-x2' },
+  'case-fractal-design-torrent-compact': 'dynamic-x2-18',
+  'case-fractal-design-torrent-compact-solid': 'dynamic-x2-18',
+  'case-fractal-design-torrent-compact-rgb': 'prisma-18',
+  'case-fractal-design-torrent-rgb': { front: 'prisma-18', bottom: 'prisma' },
+  'case-fractal-pop-air-rgb': 'aspect-rgb',
+  'case-phanteks-eclipse-g370a': 'm25-1-rgb',
+  'case-phanteks-xt-pro': 'm25-1',
+  'case-phanteks-xt-pro-ultra': 'm25-1-rgb',
+  'case-phanteks-xt-view': 'm25-1-rgb',
+  'case-phanteks-xt-view-matrix': 'm25-1-rgb',
+  'case-thermaltake-ax500': 'ct',
+  'case-thermaltake-cte-c700-air': 'ct',
+  'case-thermaltake-cte-c700-tg-argb': 'ct-argb',
+  'case-thermaltake-cte-c750-air': 'ct',
+  'case-thermaltake-cte-c750-tg-argb': 'ct-argb',
+  'case-thermaltake-cte-t500-air': 'ct',
+  'case-thermaltake-cte-t500-tg-argb': 'ct-argb',
+  'case-thermaltake-h570-tg-argb': 'argb-lite',
+  'case-thermaltake-s370-ws': 'ct',
+  'case-thermaltake-the-tower-200': 'ct',
+  'case-thermaltake-the-tower-250': 'ct',
+  'case-thermaltake-the-tower-300': 'ct',
+  'case-thermaltake-the-tower-600': 'ct',
+  'case-thermaltake-v350-tg-argb': 'ct-argb',
+  'case-thermaltake-view-270-tg-argb': 'ct-argb',
+  'case-thermaltake-view-380-tg-argb': 'argb-lite',
+  'case-thermaltake-view-380-ws-argb': 'argb-lite',
+  'case-thermaltake-view-390-air': 'ct',
+  'case-thermaltake-view-390-tg': 'ct',
 };
 
 /** The look of the fans a case came with, for a position they came in. */

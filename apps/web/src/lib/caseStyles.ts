@@ -16,7 +16,7 @@ import { A4_H2O } from './caseA4H2O';
 import { ERA2 } from './caseEra2';
 import { RIDGE } from './caseRidge';
 import { Q58 } from './caseQ58';
-import { bentSlots, Y70, Y70_TOUCH } from './caseY70';
+import { bentSlots, Y70, Y70_TOUCH, Y70_TOUCH_FIRST } from './caseY70';
 import { TERRA } from './caseTerra';
 import { MOOD } from './caseMood';
 import { NCORE_100_AIR, NCORE_100_MAX } from './caseNcore100';
@@ -38,7 +38,9 @@ import { FRAME_4500X } from './caseFrame4500x';
 import { AIR_5400 } from './caseAir5400';
 import { CORSAIR_2000D } from './case2000d';
 import { DEEPCOOL_CC360 } from './caseCc360';
+import { DEEPCOOL_CH170_DIGITAL } from './caseCh170';
 import { DEEPCOOL_CH270_DIGITAL } from './caseCh270';
+import { DEEPCOOL_CH690_DIGITAL, DEEPCOOL_CH690_LCD } from './caseCh690';
 import { ANTEC_C3 } from './caseC3';
 import { ANTEC_C7 } from './caseC7';
 import { ASUS_A21 } from './caseA21';
@@ -72,7 +74,7 @@ import { FARA_311 } from './caseFara311';
 import { A5 } from './caseInwinA5';
 import { DLITE } from './caseInwinDlite';
 import { W50 } from './caseInwinW50';
-import { FRAME_4000D, FRAME_4000D_WOOD } from './caseFrame4000d';
+import { FRAME_4000D, FRAME_4000D_LCD, FRAME_4000D_WOOD } from './caseFrame4000d';
 import { A31 } from './caseA31';
 import { A32 } from './caseA32';
 import { ELITE_502 } from './caseElite502';
@@ -610,8 +612,11 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   '2000d-airflow': CORSAIR_2000D,
   cc360: DEEPCOOL_CC360,
   cg530: DEEPCOOL_CG530,
+  'ch170-digital': DEEPCOOL_CH170_DIGITAL,
   'ch270-digital': DEEPCOOL_CH270_DIGITAL,
   'ch360-digital': DEEPCOOL_CH360_DIGITAL,
+  'ch690-digital': DEEPCOOL_CH690_DIGITAL,
+  'ch690-lcd': DEEPCOOL_CH690_LCD,
   cg580: DEEPCOOL_CG580,
   'cg580-plain': DEEPCOOL_CG580_PLAIN,
   'cg580-mesh': DEEPCOOL_CG580_MESH,
@@ -1123,6 +1128,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
 
   y70: Y70,
   'y70-touch': Y70_TOUCH,
+  'y70-touch-first': Y70_TOUCH_FIRST,
 
   nr200p: {
     front1: 357,
@@ -2251,6 +2257,7 @@ const STYLES: Record<CaseLookId, CaseStyle> = {
   },
   'frame-4000d': FRAME_4000D,
   'frame-4000d-wood': FRAME_4000D_WOOD,
+  'frame-4000d-lcd': FRAME_4000D_LCD,
 
   '3500x': {
     front1: 452,
