@@ -28,6 +28,7 @@ import numpy as np
 from PIL import Image, ImageCms
 
 from layouts import OUT, PHOTOS, ROOT, SIZE, fill_background, write
+from straight import SOURCES
 
 ICECAT = 'https://live.icecat.biz/api'
 # What a rear picture shows, mm: along the board's edge from y0 to y1, off its face from z0 to z1.
@@ -127,7 +128,7 @@ def sharper(path, slug, d, board, w, h, src):
     mid = np.float32([[[top.shape[1] / 2, top.shape[0] / 2], [top.shape[1] / 2 + 100, top.shape[0] / 2]]])
     a, b = cv2.perspectiveTransform(mid, np.linalg.inv(H))[0]
     native = float(np.linalg.norm(b - a)) / 25 / k
-    if native < WORTH:
+    if native < (4.3 if slug in SOURCES else WORTH):
         return None
     px = min(native, MOST)
     z = px / 4
@@ -150,12 +151,13 @@ def square(rgba):
     return out
 
 
-def rear_view(path, board):
+def rear_view(path, board, slug=None):
     """The rear picture cut to REAR, lined up with the measured ports, and whether it shows a plate or bare ports."""
     a = load(path)
     ys, xs = np.where(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY) < 232)
     (x0, x1), (y0, y1) = np.percentile(xs, [0.1, 99.9]), np.percentile(ys, [0.1, 99.9])
-    plate = (x1 - x0) / (y1 - y0) < 3.75
+    plate = (x1 - x0) / (y1 - y0) < 3.55
+    # ASRock's pictures of bare ports are often a little too wide or narrow: `wide` takes that back out.
     # At 1000 px across: how strongly the picture changes across and down, and where the ports' edges should be.
     W, pad = 1000, 40
     k = W / (x1 - x0)
@@ -170,28 +172,37 @@ def rear_view(path, board):
         np.array([(p['y'] + p['h'] * q, z) for p in P for z in (p['z0'], p['z1']) for q in t]),
     ]
 
-    def score(s, tx, ty):
+    def score(s, tx, ty, wide=1):
         total = 0
         for g, e in zip(change, edges):
-            u, v = (e[:, 0] * s + tx).astype(int), (ty - e[:, 1] * s).astype(int)
+            u, v = (e[:, 0] * s * wide + tx).astype(int), (ty - e[:, 1] * s).astype(int)
             ok = (u >= 0) & (u < g.shape[1]) & (v >= 0) & (v < g.shape[0])
             total += np.where(ok, g[v.clip(0, g.shape[0] - 1), u.clip(0, g.shape[1] - 1)], -30).mean()
         return total
 
+    ours = SOURCES.get(slug, {})
+    widths = (0.96, 0.98, 1, 1.02, 1.04, 1.06) if ours and not plate else (1,)
     s0 = W / 165 if plate else W / (max(p['y'] + p['h'] for p in P) - min(p['y'] for p in P))
-    best = max((score(s, tx, ty), s, tx, ty) for s in np.linspace(s0 * 0.93, s0 * 1.08, 16) for tx in range(pad - 80, pad + 110, 4) for ty in range(H - pad - 110, H - pad + 70, 4))
+    scales = np.linspace(s0 * 0.93, s0 * 1.08, 16)
+    best = max((score(s, tx, ty, wide), s, tx, ty, wide) for wide in widths for s in scales for tx in range(pad - 80, pad + 110, 4) for ty in range(H - pad - 110, H - pad + 70, 4))
     for step in (2, 1, 0.5):
-        for _ in range(6):
-            _, s, tx, ty = best
-            near = max((score(s + i * step * 0.004 * s0, tx + j * step, ty + l * step), s + i * step * 0.004 * s0, tx + j * step, ty + l * step) for i in (-1, 0, 1) for j in (-1, 0, 1) for l in (-1, 0, 1))
+        for _ in range(12 if ours else 6):
+            _, s, tx, ty, wide = best
+            tries = [(s + i * step * 0.004 * s0, tx + j * step, ty + l * step, wide + m * step * 0.004) for i in (-1, 0, 1) for j in (-1, 0, 1) for l in (-1, 0, 1) for m in ((-1, 0, 1) if ours else (0,))]
+            near = max((score(*t), *t) for t in tries)
             if near[0] <= best[0]:
                 break
             best = near
-    good, s, tx, ty = best
-    if good < 60:
+    good, s, tx, ty, wide = best
+    if good < (50 if ours else 60):
         return None, None
     z = REAR_PX / s
-    M = np.float32([[k * z, 0, (pad - x0 * k - tx) * z - REAR['y0'] * REAR_PX], [0, k * z, (pad - y0 * k - ty) * z + REAR['z1'] * REAR_PX]])
+    M = np.float32([[k * z / wide, 0, (pad - x0 * k - tx) * z / wide - REAR['y0'] * REAR_PX], [0, k * z, (pad - y0 * k - ty) * z + REAR['z1'] * REAR_PX]])
+    if 'ends' in ours:
+        # Lined up by its middle ports alone: where its first and last port came out, and where the board has them (mm).
+        (a0, b0), (a1, b1) = [[(y - REAR['y0']) * REAR_PX for y in pair] for pair in ours['ends']]
+        grow = (b1 - b0) / (a1 - a0)
+        M[0] = M[0] * grow + np.float32([0, 0, b0 - a0 * grow])
     size = (round((REAR['y1'] - REAR['y0']) * REAR_PX), round((REAR['z1'] - REAR['z0']) * REAR_PX))
     if k * z < 1:
         a = cv2.GaussianBlur(a, (0, 0), 0.4 / (k * z))
@@ -205,6 +216,12 @@ def rear_view(path, board):
     if plate:
         # A white plate has no edge to stop at; the case's opening is all plate.
         clear[row(41.5):row(-3), round(2 * REAR_PX):round((156.5 - REAR['y0']) * REAR_PX)] = False
+        # Round holes for aerials the board is sold without: the picture shows the white behind them.
+        n, spots, box, _ = cv2.connectedComponentsWithStats((out.min(axis=2) >= 250).astype(np.uint8))
+        for i in range(1, n):
+            _, _, wide, high, area = box[i] / REAR_PX
+            if 4.5 < wide < 8 and abs(wide - high) < 1 and 0.65 < area / REAR_PX / wide / high < 0.9:
+                clear |= cv2.dilate((spots == i).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
     else:
         clear[row(0.7):] = True
     rgba = np.dstack([cv2.cvtColor(out, cv2.COLOR_BGR2RGB), np.where(clear, 0, 255).astype(np.uint8)])
@@ -223,7 +240,7 @@ def one(job):
             said.append(f'{img.width}x{img.height}')
     kind = None
     if files[1] and board.get('ports'):
-        img, kind = rear_view(files[1], board)
+        img, kind = rear_view(files[1], board, slug)
         if img:
             img.save(f'{PHOTOS}/rear/{slug}.webp', quality=80, method=5)
             said.append(kind)
@@ -240,6 +257,8 @@ def main(src, only):
         chosen = dict(zip(slugs, ex.map(pick, [src] * len(slugs), slugs)))
 
     def fetch(slug):
+        if slug in SOURCES:  # straight.py has them.
+            return [f'{src}/full/{slug}.top', f'{src}/full/{slug}.rear']
         files = []
         pics = None
         for i, name in zip(chosen[slug], ('top', 'rear')):
