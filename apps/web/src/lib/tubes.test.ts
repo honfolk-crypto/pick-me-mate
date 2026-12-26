@@ -200,7 +200,7 @@ describe('3D view: AIO tubes', () => {
   // Kittin, 25 Dec 2026: the MAGCurve's tubes went straight into its screen. The sides are the ones in the makers' photos.
   it('leave wrap-round and display heads on the side the maker puts their fittings, and never cross in front of any head', async () => {
     const { PUMP_LOOKS } = await import('./pumpLookList');
-    const SIDES: Record<string, 1 | -1> = { magcurve: 1, 'hs-lcd': 1, 'hs2-lcd-c': 1, 'hs2-lcd-s': 1, 'hs2-oled': 1, panorama: -1, 'panorama-se': -1, 'panorama-se-v2': -1, stage: -1, holo: -1, trofeo: -1, 'wonder-vision': -1, 'hyper-vision': -1 };
+    const SIDES: Record<string, 1 | -1> = { magcurve: 1, 'hs-lcd': 1, 'hs2-lcd-c': 1, 'hs2-lcd-s': 1, 'hs2-oled': 1, panorama: -1, 'panorama-se': -1, 'panorama-se-v2': -1, stage: -1, holo: -1, trofeo: -1, 'wonder-vision': -1, 'hyper-vision': -1, 'hyte-q60': -1, 'glacier-one-lcd': 1 };
     const bad: string[] = [];
     for (const look of new Set(Object.values(PUMP_LOOKS)))
       for (const [caseSlug, radPos] of [['case-lian-li-o11-dynamic-evo', 'side'], ['case-lian-li-lancool-216', 'top'], ['case-corsair-4000d-airflow', 'front']] as const) {

@@ -99,6 +99,9 @@ maker's own main picture.
 
 - Nine fans (December 2026): Fractal Design Momentum (8), whose robots.txt asks AI robots to stay away, and the white
   Cooler Master Mobius 120P ARGB, whose own page shows the black fan.
+- Six added on 26 December 2026: TOUGHFAN 14 Pro, 14 RGB and EX 140 ARGB (black and white), whose pages show the 120 mm
+  version; the white ProArt PF120 3-pack, whose page shows the black one; and the SilverStone IceMyst 360, whose picture
+  server refuses scripts.
 
 **Where the hard ones came from:** ZOTAC cards from ZOTAC's own store (zotacstore.com; zotac.com refuses scripts) and SK
 hynix P41 from its newsroom. The Intel Arc

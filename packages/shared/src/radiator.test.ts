@@ -111,8 +111,9 @@ describe('AIO radiator real length', () => {
   const aios = parts.filter((p) => p.category === 'cool' && p.type === 'AIO') as Part<CoolSpecs>[];
 
   it('records maker lengths that are a real radiator, a little longer than the fan row', () => {
-    // Maker figures run 276 to 282 mm for a 240, 317 to 320 for a 280, 394 to 402 for a 360 and 458 for a 420.
-    const bad = aios.filter((p) => p.specs.rl != null && !(p.specs.rl - p.specs.r! >= 30 && p.specs.rl - p.specs.r! <= 45)).map((p) => p.slug);
+    // Maker figures run 276 to 282 mm for a 240, 317 to 320 for a 280, 394 to 402 for a 360 and 458 for a 420; HYTE's Q60, with its
+    // controller in the end tank, 288 for a 240.
+    const bad = aios.filter((p) => p.specs.rl != null && !(p.specs.rl - p.specs.r! >= 30 && p.specs.rl - p.specs.r! <= 48)).map((p) => p.slug);
     expect(bad).toEqual([]);
   });
 

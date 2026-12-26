@@ -135,6 +135,14 @@ function ringGeo(r0: number, r1: number, seg = 72): THREE.BufferGeometry {
   return g;
 }
 
+/** A picture w × h with its corners rounded r, facing +z. */
+function roundedFace(w: number, h: number, r: number): THREE.BufferGeometry {
+  const g = new THREE.ShapeGeometry(rrect(w, h, r), 10);
+  const p = g.getAttribute('position');
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(Array.from({ length: p.count }, (_, i) => [p.getX(i) / w + 0.5, p.getY(i) / h + 0.5]).flat(), 2));
+  return g;
+}
+
 /** A printed word as a texture (white on clear), for wordmarks such as THERMALRIGHT or TRYX. */
 function labelTexture(text: string, spaced = false): THREE.CanvasTexture {
   const cv = document.createElement('canvas');
@@ -496,6 +504,42 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       flatScreen(H, 0, sy, 1.5);
       thermalright(-D / 2 + (D - lh - 7) / 2, H, 0, 40);
       tube = { at: new THREE.Vector3(0, 0, 28), face: [30, 30], sides: ['bottom'] };
+      break;
+    }
+    // ----- Phanteks and HYTE -----
+    case 'glacier-one-lcd': {
+      // A wide slab with rounded corners across the pump, and a cut-cornered tab with the name standing over its middle,
+      // where the tubes come out.
+      const slab = 70.5;
+      const y0 = (slab - D) / 2;
+      rbox(68, 70, 0, H - 9, 8, body, 0, -1.5, 1.5);
+      rbox(W, slab, H - 7.5, H, 5, white ? body : black, 0, y0, 1);
+      rbox(66, 8, H - 11, H - 7.5, 1.5, dark, 0, y0 + slab / 2 - 2, 0.3);
+      const tab = [[-17.5, 0], [17.5, 0], [17.5, 5], [14.8, 7.4], [-14.8, 7.4], [-17.5, 5]];
+      const s = new THREE.Shape(tab.map(([x, y]) => new THREE.Vector2(x, y! + D / 2 - 7.5)));
+      mesh(extrude(s, H - 9, H - 1.4, 0.3), dark);
+      face(26, 26 / 8, H - 1, label('PHANTEKS', white ? '#7d8188' : '#8f949c'), 0, D / 2 - 4);
+      box(-31, 31, D / 2 - 7.6, D / 2 - 6, H - 8, H - 3, dark);
+      // Under glass to the slab's edge; the picture leaves a thin dark border.
+      flatScreen(H, 0, y0, 1.2);
+      tube = { at: new THREE.Vector3(0, 0, 28), face: [34, 33.5], sides: ['top'] };
+      break;
+    }
+    case 'hyte-q60': {
+      // A phone-like slab on a funnel neck: pale rounded shell, wide black border, and light spilling out from underneath.
+      const shell = std({ color: '#dfe1e4', metalness: 0.05, roughness: 0.5 });
+      const neck = std({ color: '#8d9096', metalness: 0.35, roughness: 0.45 });
+      rbox(56, 56, 0, 10, 6, dark);
+      rbox(54, 54, 10, 60, 14, neck, 0, 0, 1);
+      const cone = new THREE.CylinderGeometry(35, 27, 28, 64, 1, true);
+      cone.rotateX(Math.PI / 2);
+      mesh(cone, neck, 0, 0, 74);
+      rbox(W - 5, D - 5, H - 17, H - 14, 13, dark, 0, 0, 0.5);
+      frame(W - 22, D - 22, 5, H - 18.4, H - 16.8, lit());
+      rbox(W, D, H - 14, H - 1.2, 15, shell, 0, 0, 3);
+      rbox(W - 7, D - 7, H - 2, H, 12, black, 0, 0, 0.6);
+      mesh(roundedFace(lw, lh, 7), screenM, 0, 0, H + 0.2);
+      tube = { at: new THREE.Vector3(0, 0, 34), face: [27, 27], sides: ['bottom'] };
       break;
     }
     case 'core-matrix': {

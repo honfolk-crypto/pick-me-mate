@@ -574,6 +574,86 @@ function trofeo(g: G, w: number, h: number) {
   text(g, '27°C', w * 0.24, h * 0.72, h * 0.16, '#9fe8ff');
 }
 
+/** Glacier One LCD: three round gauges over grey shards. */
+function phanteksGauges(g: G, w: number, h: number) {
+  fill(g, w, h, [[0, '#26272a'], [1, '#050506']]);
+  const r = rng(23);
+  for (let i = 0; i < 16; i++) {
+    const x = r() * w;
+    const y = r() * h;
+    const a = r() * 6.3;
+    const l = h * (0.35 + r() * 0.5);
+    const s = g.createLinearGradient(x, y, x + l * Math.cos(a), y + l * Math.sin(a));
+    const v = Math.round(60 + r() * 130);
+    s.addColorStop(0, `rgba(${v},${v},${v + 3},0.75)`);
+    s.addColorStop(1, 'rgba(10,10,12,0.5)');
+    g.fillStyle = s;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + l * Math.cos(a), y + l * Math.sin(a));
+    g.lineTo(x + l * Math.cos(a + 0.6), y + l * Math.sin(a + 0.6));
+    g.fill();
+  }
+  const R = h * 0.18;
+  for (const [at, value, unit, name, under, dark, pale] of [
+    [0.245, '58', '°C', 'CPU', 'Processor', '#1693ff', '#a6d8ff'],
+    [0.5, '35', '°C', 'GPU', 'Graphics card', '#5a1cf0', '#c3b2ff'],
+    [0.755, '1260', '', 'FAN', 'Port #1', '#c316f5', '#ecb0ff'],
+  ] as const) {
+    const [x, y] = [w * at, h * 0.5];
+    g.lineWidth = R * 0.22;
+    for (const [from, to, ink] of [[135, 290, dark], [290, 380, pale], [380, 405, '#ff2a2a']] as const) {
+      g.strokeStyle = ink;
+      g.beginPath();
+      g.arc(x, y, R, (from * Math.PI) / 180, (to * Math.PI) / 180);
+      g.stroke();
+    }
+    text(g, value, x - (unit ? R * 0.12 : 0), y, R * 0.62, '#ffffff', 'center', 800);
+    if (unit) text(g, unit, x + R * 0.5, y - R * 0.12, R * 0.3, '#ffffff', 'center', 700);
+    text(g, name, x, y + R * 0.86, R * 0.34, '#ffffff', 'center', 700);
+    text(g, under, x, y + R * 1.22, R * 0.26, '#e4e6ea', 'center', 500);
+  }
+}
+
+/** HYTE THICC Q60: a yellow pixel fish with three bubbles over a soft rainbow. */
+function hyteFish(g: G, w: number, h: number) {
+  fill(g, w, h, [[0, '#19c8f0'], [0.45, '#5fe6c6'], [0.75, '#c8ee3c'], [1, '#f0e41c']]);
+  const pink = g.createLinearGradient(0, h * 0.25, w * 0.72, h * 0.12);
+  pink.addColorStop(0, 'rgba(225,20,255,1)');
+  pink.addColorStop(0.45, 'rgba(230,60,255,0.85)');
+  pink.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = pink;
+  g.fillRect(0, 0, w, h);
+  const blue = g.createLinearGradient(0, 0, 0, h * 0.35);
+  blue.addColorStop(0, 'rgba(40,120,255,0.75)');
+  blue.addColorStop(1, 'rgba(40,120,255,0)');
+  g.fillStyle = blue;
+  g.fillRect(0, 0, w, h);
+  // k black, y yellow, o orange, w white.
+  const FISH = [
+    '........kkkkk......',
+    '......kkyyyyokk....',
+    'kkk..kyyyyyyyyokk..',
+    'kyykkyyyyyyyyyyyyk.',
+    '.kyyyyyoyyoyyywkyyk',
+    '..kyyyyyyyyyyykkyyk',
+    '.kyyyyoyyoyyyyyyyyk',
+    'kyyokyyyyyyyyyykkk.',
+    'kookk.kooyyyyook...',
+    'kkk....kkyokkkk....',
+    '.........kkk.......',
+  ];
+  const INK: Record<string, string> = { k: '#17140c', y: '#ffd21c', o: '#e39a12', w: '#ffffff' };
+  const u = (w * 0.56) / 19;
+  const put = (x: number, y: number, ink: string) => {
+    g.fillStyle = ink;
+    g.fillRect(Math.floor(x), Math.floor(y), Math.ceil(u), Math.ceil(u));
+  };
+  FISH.forEach((row, j) => [...row].forEach((c, i) => c !== '.' && put(w * 0.2 + i * u, h * 0.52 + j * u, INK[c]!)));
+  for (const [bx, by, n] of [[0.8, 0.44, 3], [0.83, 0.5, 2], [0.74, 0.5, 3]] as const)
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i === 0 || j === 0 || i === n - 1 || j === n - 1) put(w * bx + i * u, h * by + j * u, '#17140c');
+}
+
 /** Wonder Vision: amber glass blocks and clear panes taking off from a dark, crumpled base, in a pale studio. */
 function wonderCube(g: G, w: number, h: number) {
   const back = g.createRadialGradient(w * 0.35, h * 0.2, h * 0.1, w * 0.5, h * 0.5, w * 0.62);
@@ -1223,6 +1303,8 @@ const ART: Record<PumpLookId, (g: G, w: number, h: number) => void> = {
   'id-space': spaceClock,
   mystique: mystiqueTemp,
   'deepcool-lm': lmPower,
+  'glacier-one-lcd': phanteksGauges,
+  'hyte-q60': hyteFish,
 };
 
 /** Paint the cooler's own default screen onto a w × h canvas context. */
@@ -1269,5 +1351,7 @@ export const STOCK_WORDS: Record<PumpLookId, string> = {
   'id-space': 'the CPU clock "5087" MHz inside a rainbow ring, SPACE written above it',
   mystique: 'the CPU temperature "68 °C" over a round patch of teal squares, with three smaller readings below',
   'deepcool-lm': 'the CPU power "123 W", clock "5.4 GHz" and temperature "55 °C"',
+  'glacier-one-lcd': 'three round gauges, CPU 58°C, GPU 35°C and FAN 1260, over dark grey shards',
+  'hyte-q60': 'a yellow pixel fish with bubbles over a soft rainbow',
   'hs2-oled': 'a white-on-black instrument page: the time, processor load and temperatures, and a gauge round the corner',
 };

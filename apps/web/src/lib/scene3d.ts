@@ -2323,7 +2323,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       for (const o of group.children) if (o.userData.part === part) u.expandByObject(o, true);
       return u.isEmpty() ? null : u;
     };
-    const cooler = L?.type === 'Air' ? boxOf('cooler') : null;
+    const cooler = L?.type === 'Air' && L.specs.air?.fans.length !== 0 ? boxOf('cooler') : null;
     const card = boxOf('gpu');
     const solids = group.children.filter((o) => ['board', 'gpu', 'cooler', 'pump', 'ram', 'psu', 'shroud', 'drive'].includes(o.userData.part as string)).flatMap((o) => boardBoxes(o)).filter((q) => !q.isEmpty());
     const cardFans = rotors.flatMap((r) => {

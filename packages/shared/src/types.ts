@@ -435,6 +435,12 @@ export interface CoolSpecs {
    * the maker says it never covers the memory, or hasn't been checked.
    */
   rc?: number;
+  /**
+   * Top-down coolers that reach over the memory slots: the room (mm) they leave there, from the maker, or read off the
+   * maker's picture with `underEst`.
+   */
+  under?: number;
+  underEst?: 1;
   /** AIOs with a screen on the pump: its shape, size and pixels, from the maker. Left out when there is no screen. */
   lcd?: PumpScreen;
   /** The AIO pump block as seen from the glass side, from the maker's dimensions. Left out when not checked. */
@@ -447,8 +453,9 @@ export interface CoolSpecs {
 
 /**
  * How an air cooler looks. tw: towers of fins (1 or 2), or 'down' for a top-down cooler whose fan blows onto the
- * board. fans: the size (mm) of each fan in the box: on a single tower the first sits at the front and the second at
- * the back; on a dual tower the first sits between the towers and the second at the front. col: fins and top cover,
+ * board. fans: the size (mm) of each fan in the box, none for a cooler that works without one: on a single tower the first sits at the front and the second at
+ * the back; on a dual tower the first sits between the towers and the second at the front; on a top-down cooler the first
+ * is on top and the second under the fins. wide: how wide the fins are (mm), where they are much wider than the fans. col: fins and top cover,
  * 'alu' (bare aluminium, as Noctua), 'alu-black' (aluminium fins under a black top cover), 'black' or 'white'.
  * fc: fan look, 'noctua' (beige frame, brown blades), 'black', 'white', 'grey' or 'argb' (black with a lit ring).
  * scr: 1 when the top cover has a temperature display.
@@ -456,6 +463,7 @@ export interface CoolSpecs {
 export interface AirLook {
   tw: 1 | 2 | 'down';
   fans: number[];
+  wide?: number;
   col: 'alu' | 'alu-black' | 'black' | 'white';
   fc: 'noctua' | 'black' | 'white' | 'grey' | 'argb';
   scr?: 1;

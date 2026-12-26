@@ -12,7 +12,7 @@ import type { FanSlot } from '@pcbuilder/shared';
 
 import { RAD, arcPts, band, block, dome, edgePath, hueStrip, hueWheel, octagon, plate, ribbon, shapeOf, sideLine, smooth, spun, turnPts, turned, whiteDisc, withHole, type P } from './fanKit';
 import { LOOK_INFO, type FanLookId, type MeasuredLookId } from './fanLookList';
-import { crossedScythes, arctic, beQuiet, beQuietOrange, both, coolerMaster, corsair, corsairDisc, deepcool, dot, iconMark, label, lianLi, lianLiDisc, notchedRing, printTexture, rainbowRing, thermalright, thermalrightBlocks, thermaltake, tryxMotto, thinRing, tufMark, word, type Draw } from './fanMarks';
+import { antec, crossedScythes, snowflake, arctic, beQuiet, beQuietOrange, both, coolerMaster, corsair, corsairDisc, deepcool, dot, iconMark, label, lianLi, lianLiDisc, notchedRing, printTexture, rainbowRing, thermalright, thermalrightBlocks, roundWords, thermaltake, ttMark, tryxMotto, thinRing, tufMark, word, type Draw } from './fanMarks';
 import { ASUS, DRAGON, ROG } from './gpuBadges';
 import { merge, roundedSquare } from './fanModel';
 import type { Registry, StyledFan } from './fanStyles';
@@ -60,6 +60,8 @@ interface Look {
   capCol?: Two;
   /** The hub's front is an infinity mirror: a well drawn by `body` in place of the cap. */
   well?: 1;
+  /** A bare metal disc of this radius in the middle of the hub, with a brass boss of the second radius. */
+  disc?: [metal: number, brass: number];
   /** A ring of the blades' own plastic joins their tips. */
   ringed?: 1;
   /** Frosted blades lit from the hub. */
@@ -299,6 +301,8 @@ const P12_PRO: Blades = { n: 7, r: [27, 31, 35, 39, 42, 46, 50], sweep: [0, 6, 1
 const P12_SLIM: Blades = { n: 7, r: [18, 20, 25, 30, 35, 40, 45, 50, 54], sweep: [0, 6, 18, 28, 37, 46, 55, 63, 68], gap: [10, 12, 11, 10, 12, 14, 14, 15, 21], point: 0.05 };
 /** P12 PWM PST A-RGB (straight-on picture): the frosted blades end in a ring of the same plastic. */
 const P12_RGB: Blades = { n: 5, r: [21, 25, 30, 35, 40, 45, 50, 54.6], sweep: [0, 10, 20, 28, 38, 48, 59, 70], gap: [12, 14, 15.5, 15, 16.5, 18.5, 20.5, 22] };
+/** P14 Slim, straight-on. */
+const P14_SLIM: Blades = { n: 7, r: [19.4, 21, 25, 30, 35, 40, 45, 50, 55, 60, 64.4], sweep: [0, 6, 17, 26.5, 36, 45, 53.5, 62, 70.5, 80, 87], gap: [7, 9, 12, 14, 15.2, 16, 16.3, 17, 17.2, 17.5, 17.5], point: 0.05 };
 const P14: Blades = { n: 5, r: [21, 27, 34, 40, 46, 52, 59], sweep: [0, 13, 23, 34, 44, 55, 67], gap: [4, 13, 17, 20, 22, 22, 25], point: 0.2 };
 const SW4: Blades = { n: 7, r: [27, 32, 38, 43, 48, 53, 59], sweep: [0, 7, 14, 20, 26, 32, 37], gap: [15, 17, 18, 20, 21, 22, 22], ridges: 10, point: 0.35 };
 /** be quiet! Light Wings Pro IO, straight-on (the reverse one looks the same from the front). */
@@ -341,6 +345,11 @@ const F120Q: Blades = { n: 9, r: [17, 20, 25, 30, 40, 50, 55], sweep: [0, 4, 12,
 const CORE: Blades = { n: 9, r: [17, 20, 25, 30, 40, 50, 55], sweep: [0, 5, 14, 22, 34, 43, 47], gap: [9, 8, 7, 7, 8, 9, 11], point: 0.15 };
 /** Thermaltake TOUGHFAN EX and SWAFAN EX, straight-on; the blades of the one-piece fans are drawn as the SWAFAN's. */
 const TOUGH: Blades = { n: 9, r: [25.5, 30, 35, 40, 45, 50, 53], sweep: [0, 6.5, 14.5, 23, 30.5, 37.5, 42], gap: [6, 7, 7, 8, 7, 9, 10], point: 0.1 };
+/** TOUGHFAN 12, straight-on from the front; the Pro's wider blades from its straight-on back. */
+const TOUGH12: Blades = { ...TOUGH, r: [25, 28, 30, 35, 40, 45, 50, 53.5], sweep: [0, 5.4, 9, 17.6, 24.3, 31.8, 40.2, 44], gap: [10, 11.5, 12, 13, 13, 12.6, 12.4, 13] };
+const TOUGH_PRO: Blades = { ...TOUGH, r: [25, 30, 35, 40, 45, 50, 53.5], gap: [4, 5, 5.2, 5, 3.8, 2.6, 8.5] };
+/** ASUS ProArt PF120, from its angled front picture squared up on the screw holes. */
+const PF12: Blades = { n: 7, r: [23, 28, 32, 36, 40, 45, 50, 56.4], sweep: [0, 7, 13, 18, 22, 26.5, 31, 36], gap: [22, 26, 25.5, 25, 23.5, 21.5, 19.5, 16], point: 0.25 };
 const SWAFAN: Blades = { n: 9, r: [19.6, 25, 30, 35, 40, 45, 51], sweep: [0, 1, 3, 5.5, 9, 14.5, 20], gap: [8, 9, 10, 11, 12, 14, 17], point: 0.05 };
 /** TRYX ROTA SL and ROTA PRO, straight-on; the FOBR's are drawn as the PRO's, narrower. */
 const ROTA: Blades = { n: 9, r: [20.6, 25, 30, 35, 40, 45, 50, 56], sweep: [0, 7, 14.5, 21.5, 26.5, 31.5, 37, 41.5], gap: [8, 6.5, 6.5, 6, 5.5, 5.5, 6, 9], point: 0.05 };
@@ -400,6 +409,12 @@ const A620: Blades = { n: 5, r: [21, 30, 38, 46, 55], sweep: [0, 14, 27, 38, 48]
 const PW2: Blades = { n: 9, r: [22, 30, 38, 46, 55], sweep: [0, 5, 10, 14, 18], gap: [12, 13, 14, 15, 16], ridges: 9 };
 /** Fractal's Momentum, 7 blades (straight-on picture), and ARCTIC's BioniX P (its scale drawing). */
 const MOMENTUM: Blades = { n: 7, r: [21, 25, 30, 35, 40, 45, 50, 53.4], sweep: [0, 7.8, 17, 25.8, 35.4, 44.6, 53.4, 57.7], gap: [7.5, 11, 13, 16, 17.3, 18.4, 18.9, 23], point: 0.2 };
+/** Antec Symphony, straight-on; the Skeleton's blades only show spinning, so they stand in there too. */
+const SYMPHONY: Blades = { n: 9, r: [21.4, 26, 30, 35, 40, 45, 50, 54.4], sweep: [0, 4, 6.6, 10.8, 14.3, 18, 21.6, 25], gap: [10, 8.5, 7.8, 7, 6.2, 5.5, 5, 4.4] };
+/** HYTE FP12, straight-on under the tubes of the THICC Q60. */
+const FP12: Blades = { n: 7, r: [21.7, 30, 38, 47, 56], sweep: [0, 11, 21, 31, 39], gap: [19, 16, 14, 12, 12], point: 0.12 };
+/** SilverStone IceMyst, from an angled review photo. */
+const ICE: Blades = { n: 7, r: [18.6, 26, 34, 43, 55], sweep: [0, 13, 25, 36, 48], gap: [16, 17, 18, 20, 26], point: 0.3 };
 const BIONIX: Blades = { n: 7, r: [26, 30, 35, 40, 45, 50, 55.6], sweep: [0, 6, 14, 21.3, 28.1, 34.6, 41.5], gap: [4.5, 4, 4, 3.8, 4.7, 4.7, 4.7], point: 0.1 };
 const KAZE: Blades = { n: 11, r: [18, 27, 36, 46, 55], sweep: [0, 6, 12, 17, 22], gap: [8, 9, 10, 11, 13], point: 0.15 };
 
@@ -855,8 +870,8 @@ function threeFanBody(k: Kit, tunnel: boolean) {
   k.duct(1.6, 2);
   const out: P[] = [...(last ? ([[r, -t + c], [r, t - c], [r - c, t]] as P[]) : ([[r, -t], [r, t]] as P[])), ...(first ? ([[l + c, t], [l, t - c], [l, -t + c], [l + c, -t]] as P[]) : ([[l, t], [l, -t]] as P[])), ...(last ? ([[r - c, -t]] as P[]) : [])];
   k.put('frame', block(withHole(shapeOf(out), open + 1.4), b, f, 48, 0.05));
-  // The rainbow runs once along the three fans.
-  const kk = 1 / (k.size * 3);
+  // The rainbow runs once along the fans.
+  const kk = 1 / (k.size * k.seg.n);
   const u0 = k.seg.i / k.seg.n;
   for (const [x, y] of k.holes(7.5)) {
     const [sx, sy] = [Math.sign(x), Math.sign(y)];
@@ -946,12 +961,188 @@ function nzxtBody(k: Kit, window: boolean) {
   if (!window) k.print(`nzxt corner ${k.white}`, 18, 6, word('NZXT', 16, 0, k.white ? '#c9ccd1' : '#17181a', '700'), new THREE.Matrix4().makeRotationZ(Math.PI / 4).premultiply(new THREE.Matrix4().makeTranslation(c, -c, f + 0.3)));
 }
 
+/** TOUGHFAN 12, 14 and Pro: a closed frame whose corners are blocks of rubber, a little thicker than its waisted sides. */
+function toughPlain(k: Kit) {
+  const { h, f, b, open } = k;
+  const s = k.size / 120;
+  k.duct(1.4, 1.6);
+  k.put('frame', block(withHole(roundedSquare(h - 0.5, 7), open + 1.2), f - 5.5, f - 0.2, 48, 0.3), block(withHole(roundedSquare(h - 0.5, 7), open + 1.2), b + 0.2, b + 5.5, 48, 0.3));
+  k.put('frame', block(withHole(roundedSquare(h - 1.8, 7), open + 1.2), b + 5, f - 5, 48));
+  const r = 19.5 * s;
+  k.piece('pad', k.corner([[2.4, 0.2], [r, 0.2], [r, 1.6], [1.6, r], [0.2, r], [0.2, 2.4]]), b + 0.05, f + 0.05, 0.25);
+  k.blind(7.5, 2.3, 0.12);
+  k.screws(7.5, 2.3, 3.4, 'pad', 0.18);
+  // The struts that run slanting from the corner blocks to the narrow middle of each side.
+  for (let i = 0; i < 4; i++)
+    for (const e of [1, -1]) for (const q of [1, -1]) k.put('frame', plate([[e * 40 * s, q * (f - 0.6)], [e * 40 * s, q * (f - 4)], [e * 17 * s, q * 4], [e * 17 * s, q * 7.6]], 0, 1.2, 0.2).rotateX(-Math.PI / 2).translate(0, h - 1.9, 0).rotateZ((i * Math.PI) / 2));
+}
+/** TOUGHFAN RGB: both faces glow all over, and light shows through little square windows in the black sides. */
+function toughRgbBody(k: Kit) {
+  toughFace(k, 1);
+  toughFace(k, -1);
+  toughWindows(k);
+}
+/** The two groups of small lit windows in each side of the lit TOUGHFANs, thinning out towards the corners. */
+function toughWindows(k: Kit) {
+  const s = k.size / 120;
+  const kk = 1 / (4 * k.size);
+  for (let i = 0; i < 4; i++) {
+    const g: THREE.BufferGeometry[] = [];
+    for (const e of [1, -1])
+      for (let c = 0; c < 9; c++) {
+        const reach = c < 5 ? 3 : c < 7 ? 2 : 1;
+        const x = e * (13 + c * 4.1) * s;
+        for (let r = -reach; r <= reach; r++) if ((c + r + 9) % 4 !== 3 || c < 3) g.push(sideLine(1, k.h - 0.18, x - 0.9, x + 0.9, r * 2.7, 1.8, k.phase + i / 4 - x * kk, kk).rotateZ((i * Math.PI) / 2));
+      }
+    k.light(mergeGeometries(g)!, 0.9);
+  }
+}
+/** ASUS ProArt PF120: ribs in sunken corners, an oval pad round each screw, and two deep grooves round the sides. */
+function pfBody(k: Kit) {
+  const { h, f, b, open } = k;
+  k.duct(1.4, 1.6);
+  const slab = (z0: number, z1: number, inset: number) => k.put('frame', block(withHole(roundedSquare(h - inset, 4), open + 1.2), z0, z1, 40, 0.25));
+  slab(f - 5.2, f - 0.1, 0.4);
+  slab(b + 0.1, b + 5.2, 0.4);
+  slab(f - 11.6, f - 7.6, 0.6);
+  slab(b + 7.6, b + 11.6, 0.6);
+  k.put('frame', block(withHole(roundedSquare(h - 1.7, 4), open + 0.8), b + 4, f - 4, 40));
+  // The sunken strips between the ribs, clear of the pads.
+  k.faces((z, front) => {
+    for (let x = -50.5; x <= 50.6; x += 5.05)
+      for (const e of [1, -1]) {
+        const lo = Math.sqrt(Math.max(0, (open + 2.6) ** 2 - x * x));
+        const hi = Math.abs(x) > 41 ? 44 - (Math.abs(x) - 41) * 0.8 : h - 2.6;
+        if (hi - lo > 1.6) k.put('dark', new THREE.PlaneGeometry(3.4, hi - lo).rotateY(front ? 0 : Math.PI).translate(x, (e * (hi + lo)) / 2, z + (front ? 0.02 : -0.02)));
+      }
+    const pad = arcPts(5.6, -45, 135, 14).map(([x, y]) => [x, y] as P);
+    const pts: P[] = [...pad, ...arcPts(5.6, 135, 315, 14).map(([x, y]) => [x - 4.2, y - 4.2] as P)].map(([x, y]) => [x + h - 7.5, y + h - 7.5]);
+    k.put('pad', ...k.four(plate(pts, front ? z - 0.4 : z - 0.3, front ? z + 0.3 : z + 0.4, 0.12)));
+  });
+  k.blind(7.5, 2.2, 0.38);
+  // The raised panel with the ProArt sign in the middle of each side.
+  for (let i = 0; i < 4; i++) k.put('frame', new THREE.BoxGeometry(12, 1, k.d - 11).translate(0, h - 1.6, 0).rotateZ((i * Math.PI) / 2));
+}
+/** The 135 mm fan of be quiet!'s top-down coolers: a round duct with ribs, held by one square plate round its middle. */
+function tfCoolerBody(k: Kit) {
+  const { h, f, b, open } = k;
+  k.duct(1.2, 1.5);
+  const z = f - k.d * 0.45;
+  k.flange(octagon(h - 0.3, 6), z - 2.4, z + 2.4, null, { open: open + 0.9 });
+  for (const [x, y] of k.holes(h - 52.5)) {
+    const boss = (z0: number, z1: number) => new THREE.CylinderGeometry(6, 6, z1 - z0, 6).rotateX(Math.PI / 2).translate(x, y, (z0 + z1) / 2);
+    k.put('frame', boss(z - 3, z + 3));
+    k.put('dark', new THREE.CircleGeometry(2.3, 18).translate(x, y, z + 3.05), new THREE.CircleGeometry(2.3, 18).rotateY(Math.PI).translate(x, y, z - 3.05));
+  }
+  for (let i = 0; i < 12; i++) k.put('frame', new THREE.BoxGeometry(1.2, 1.4, k.d - 5).translate(0, open + 1.3, 0).rotateZ(((i + 0.5) * Math.PI) / 6));
+}
+/** The 92 mm fan of the Pure Rock LP: a closed frame, slots in its sides beside every corner, its screws sunk into the front. */
+function lpFanBody(k: Kit) {
+  const { h, f, b, open } = k;
+  k.duct(1, 1.2);
+  k.put('frame', block(withHole(roundedSquare(h - 0.3, 5), open + 0.8), f - 2.6, f, 40, 0.3), block(withHole(roundedSquare(h - 0.3, 5), open + 0.8), b, b + 2.6, 40, 0.3), block(withHole(roundedSquare(h - 0.8, 5), open + 0.8), b + 2, f - 2, 40));
+  for (const [x, y] of k.holes(5)) k.put('metal', new THREE.CylinderGeometry(2.4, 2.4, 0.4, 20).rotateX(Math.PI / 2).translate(x, y, f + 0.1));
+  for (let i = 0; i < 4; i++) for (const e of [1, -1]) k.put('dark', new THREE.PlaneGeometry(17, 4.6).rotateX(-Math.PI / 2).translate(e * 24, h - 0.72, 0).rotateZ((i * Math.PI) / 2));
+}
+/** Antec Symphony: cut corners notched on one side, a grey arrow across each, a frosted ring round the blades. */
+function symphonyBody(k: Kit) {
+  const { h, f, b, open } = k;
+  k.duct(1.4, 1.2);
+  const t = h - 0.3;
+  const quarter: P[] = [[t, t - 24], [t - 3.4, t - 26], [t - 3.4, t - 30], [t, t - 31.5]].reverse().map(([x, y]) => [x!, y!] as P);
+  const side: P[] = [...quarter, [t, t - 5.6], [t - 5.6, t]];
+  const pts = [0, 1, 2, 3].flatMap((i) => side.map(([x, y]) => (i === 0 ? [x, y] : i === 1 ? [-y, x] : i === 2 ? [-x, -y] : [y, -x]) as P));
+  k.flange(shapeOf(pts), f - 4.6, f, [7.5, 2.4], { open: open + 1.2 });
+  k.flange(shapeOf(pts), b, b + 4.6, [7.5, 2.4], { open: open + 1.2 });
+  k.posts(7.5, 5);
+  k.piece('pad', k.corner([[14.5, 3], [3, 18.4], [3, 24.7], [15.6, 12.5], [20.2, 12.5], [20.7, 3]]), f - 0.4, f + 0.5, 0.15);
+  k.light(ribbon(arcPts(open + 1.6, 0, 360, 72), 2.2, f + 0.12, k.phase, 1 / (2 * Math.PI * open), true));
+}
+/** Antec Skeleton: a clear window with cut corners inside a black frame, lit along its edges, with a screw in each corner. */
+function skeletonBody(k: Kit) {
+  const { h, f, b, open } = k;
+  k.duct(1.2, 1);
+  k.put('frame', block(withHole(roundedSquare(h - 0.3, 5), open + 1), f - 5, f, 48, 0.3), block(withHole(roundedSquare(h - 0.3, 5), open + 1), b, b + 5, 48, 0.3));
+  k.put('frame', block(withHole(roundedSquare(h - 1.6, 5), open + 0.8), b + 4, f - 4, 48));
+  k.put('pad', block(withHole(octagon(h - 1.8, 25), open + 0.6), f - 0.2, f + 0.25, 48, 0.1));
+  const kk = 1 / (4 * k.size);
+  for (let i = 0; i < 4; i++) k.light(ribbon([[-22, h - 2.3], [22, h - 2.3]], 0.6, f + 0.3, k.phase + i / 4, kk).rotateZ((i * Math.PI) / 2), 0.9);
+  for (const [x, y] of k.holes(7.2)) {
+    k.put('metal', k.turned([[3.9, f], [3.9, f + 0.6], [3.2, f + 1], [0.01, f + 1]], 24).translate(x, y, 0));
+    for (const a of [1, -1]) k.put('dark', new THREE.BoxGeometry(3.6, 0.9, 0.1).rotateZ((a * Math.PI) / 4).translate(x, y, f + 1.02));
+  }
+  k.blind(7.2, 2.3, 0.1);
+}
+/** One plain frame for a row of fans: the Skeleton Matrix. */
+function matrixBody(k: Kit) {
+  const { h, f, b, open } = k;
+  const [first, last] = [k.seg.i === 0, k.seg.i === k.seg.n - 1];
+  const t = h - 0.4;
+  const [l, r] = [first ? -t : -h, last ? t : h];
+  k.duct(1.4, 1.4);
+  k.put('frame', block(withHole(shapeOf([[r, -t], [r, t], [l, t], [l, -t]]), open + 1), b, f, 48, 0.05));
+  for (const [x, y] of k.holes(5.5)) {
+    if (!(x < 0 ? first : last)) continue;
+    k.put('metal', new THREE.CircleGeometry(2.6, 20).translate(x, y, f + 0.08));
+    k.put('dark', new THREE.CircleGeometry(1.2, 6).translate(x, y, f + 0.12));
+  }
+  for (const [x, y] of k.holes(7.5)) k.put('dark', new THREE.CircleGeometry(2.3, 20).rotateY(Math.PI).translate(x, y, b - 0.05));
+}
+/** HYTE FP12: a square white frame that meets the next with a hairline, black rubber round the screws. */
+function hyteBody(k: Kit) {
+  const { h, f, b, open } = k;
+  k.duct(1, 1);
+  k.put('frame', block(withHole(roundedSquare(h - 0.25, 1), open + 0.8), f - 6, f, 48, 0.2), block(withHole(roundedSquare(h - 0.25, 1), open + 0.8), b, b + 6, 48, 0.2));
+  k.put('frame', block(withHole(roundedSquare(h - 1.4, 2), open + 0.8), b + 5, f - 5, 48));
+  for (const [x, y] of k.holes(7.7)) for (const s of [1, -1]) k.put('pad', k.turned([[4.6, s * f - s], [4.6, s * (f + 0.2)], [2.2, s * (f + 0.2)], [2.2, s * (f - 0.4)], [0.01, s * (f - 0.4)]], 28).translate(x, y, 0));
+}
+/** The IceMyst's fan: a black frame with flat corners standing a little proud, ribs down its sides. */
+function iceBody(k: Kit) {
+  const { h, f, b, open } = k;
+  k.duct(1.4, 1.6);
+  k.flange(octagon(h - 0.3, 3), f - 4.6, f, [7.5, 2.2]);
+  k.flange(octagon(h - 0.3, 3), b, b + 4.6, [7.5, 2.2]);
+  k.piece('pad', k.tri(1.2, 24, open + 2.6), f - 0.2, f + 0.5, 0.2);
+  for (let i = 0; i < 3; i++) k.put('frame', block(withHole(octagon(h - 1.6, 4), open + 0.8), f - 8 - i * 3.6, f - 6.4 - i * 3.6, 40));
+  k.posts(7.5, 5.4);
+  k.screws(7.5, 2.2, 4.6, 'frame', 0.7);
+}
+/** ARCTIC P14 Slim: two thin flanges with cut corners, slanting ribs in each corner. */
+function p14SlimBody(k: Kit) {
+  const { h, f, b, open } = k;
+  k.duct(1.4, 1.6);
+  for (const [z0, z1] of [[f - 4.6, f], [b, b + 4.6]] as const) k.flange(octagon(h - 0.3, 4), z0, z1, [7.5, 2.4], { open: open + 1.2 });
+  k.posts(7.5, 4.6);
+  k.screws(7.5, 2.4, 4, 'frame', 0.2);
+  k.faces((z, front) => {
+    const out = front ? 0.03 : -0.03;
+    for (const [i, w] of [[0, 21], [1, 15], [2, 9]] as const) {
+      const y = 4.2 + i * 5;
+      const slit = k.corner([[15 + i * 0.5, y], [15 + w + 1, y], [15 + w - 3.4, y + 2.4], [15 + i * 0.5, y + 2.4]]);
+      for (const p of [slit, slit.map(([a, c]) => [c, a] as P)]) k.put('dark', ...k.four(new THREE.ShapeGeometry(shapeOf(p)).translate(0, 0, z + out)));
+    }
+  });
+}
 /** TOUGHFAN EX: the whole front face is one lit plate with cut corners, dark pads in its corners, on a black frame. */
 function toughBody(k: Kit) {
-  const { h, f, b, open } = k;
+  const { h, f, open } = k;
+  toughFace(k, 1);
+  toughWindows(k);
+  const s = k.size / 120;
+  const arc = arcPts(open + 5 * s, 57, 33, 6).map(([x, y]) => [h - x, h - y] as P);
+  const pad = k.corner([[11.6 * s, 4.6 * s], [32 * s, 4.6 * s], ...arc, [4.6 * s, 32 * s], [4.6 * s, 11.6 * s], [9.6 * s, 11.6 * s], [11.6 * s, 9.6 * s]]);
+  k.put('pad', ...k.four(plate(pad, f - 1, f + 0.25, 0.1)));
+  k.blind(7.5, 2.2, 0.2);
+}
+/** One lit face of a TOUGHFAN: the front (1) with the black frame behind it, or the back. */
+function toughFace(k: Kit, side: 1 | -1) {
+  const { h, b, open } = k;
+  const f = k.f * side;
   const t = h - 0.4;
-  k.duct(1.4, 1.2);
-  k.put('frame', block(withHole(octagon(t - 0.4, 4), open + 1.2), b, f - 3, 48, 0.4));
+  if (side > 0) {
+    k.duct(1.4, 1.2);
+    k.put('frame', block(withHole(octagon(t - 0.4, 4), open + 1.2), b + 0.2, k.f - 3, 48, 0.4));
+  }
   // Lit from round the opening out to the edge, the colour turning with the angle.
   const rim = (deg: number) => {
     const [c, s] = [Math.abs(Math.cos(deg * RAD)), Math.abs(Math.sin(deg * RAD))];
@@ -962,7 +1153,7 @@ function toughBody(k: Kit) {
   for (let i = 0; i <= n; i++) {
     const a = (i / n) * 360;
     const [c, s] = [Math.cos(a * RAD), Math.sin(a * RAD)];
-    for (const [r, z] of [[open + 0.8, f], [rim(a), f], [rim(a), f - 3]] as const) {
+    for (const [r, z] of [[open + 0.8, f], [rim(a), f], [rim(a), f - side * 3]] as const) {
       pos.push(r * c, r * s, z);
       uv.push(k.phase + i / n, 0.5);
     }
@@ -974,11 +1165,6 @@ function toughBody(k: Kit) {
   face.setIndex(idx);
   face.computeVertexNormals();
   k.light(face, 0.85);
-  const s = k.size / 120;
-  const arc = arcPts(open + 5 * s, 57, 33, 6).map(([x, y]) => [h - x, h - y] as P);
-  const pad = k.corner([[11.6 * s, 4.6 * s], [32 * s, 4.6 * s], ...arc, [4.6 * s, 32 * s], [4.6 * s, 11.6 * s], [9.6 * s, 11.6 * s], [11.6 * s, 9.6 * s]]);
-  k.put('pad', ...k.four(plate(pad, f - 1, f + 0.25, 0.1)));
-  k.blind(7.5, 2.2, 0.2);
 }
 /** SWAFAN EX: a wide lit ring stands round the opening on both faces, between four faceted corner blocks. */
 function swafanBody(k: Kit) {
@@ -1279,6 +1465,14 @@ const cornerArcs = (k: Kit) => {
   for (let i = 0; i < 4; i++) k.light(ribbon(arcPts(k.open + 2.6, 31 + i * 90, 59 + i * 90, 14), 1.3, k.f + 0.14, k.phase + i * 0.25, 1 / 260));
 };
 /** Thermalright's nine short slots round a brass-coloured centre, no name. */
+const toughMarks = (): Draw => (g) => {
+  for (const x of [-16.2, 16.2]) {
+    g.save();
+    g.translate(x, 0);
+    ttMark(7.2, '#c9ccd1')(g);
+    g.restore();
+  }
+};
 const slots = (w: boolean): Draw => (g) => {
   g.strokeStyle = w ? '#a9adb4' : '#0b0c0d';
   g.lineWidth = 2;
@@ -1337,6 +1531,21 @@ const rays = (ink: string, bold: string): Draw => (g) => {
     g.stroke();
   }
   both(dot(2.9, '#b8935a'), dot(1.2, '#d9dbde'))(g);
+};
+/** Thermalright's one-piece rows: the TL-UC and TL-UB, for two fans or three. */
+const UC_FAN: Look = {
+  blades: UC12, hub: 19.6, cap: 17.6, open: 54.6, back: 20, struts: { n: 4, w: 4, a: 60, bend: 40 }, ringed: 1,
+  frame: ['#26272a', '#e6e8eb'], blade: ['#2f3135', '#e9ebee'], capCol: ['#5a5d64', '#c9ccd1'],
+  body: (k) => {
+    threeFanBody(k, true);
+    k.light(ribbon(arcPts(18.3, 0, 360, 60), 1, k.f + 0.05, k.phase, 1 / 115, true));
+  },
+};
+const UB_FAN: Look = {
+  blades: UB12, hub: 25.8, cap: 22, open: 57.2, back: 22, struts: { n: 4, w: 4.5, a: 60, bend: 30 },
+  frame: ['#26272a', '#e6e8eb'], blade: ['#2a2b2f', '#e9ebee'], capCol: ['#222326', '#dfe1e4'],
+  print: slots,
+  body: (k) => threeFanBody(k, false),
 };
 const P12_FAN: Look = {
   blades: { ...H12, r: [18.5, 28, 37, 46, 55] }, hub: 18.6, cap: 17, open: 56.5, back: 20, struts: { n: 4, w: 5, a: 60, bend: 55 },
@@ -1604,6 +1813,12 @@ const msiHub = {
   print: (w: boolean) => iconMark(DRAGON, 19, w ? '#f6f6f7' : '#0b0b0c'),
 } satisfies Partial<Look>;
 
+const M25_LIT: Look = {
+  blades: M25, hub: 22, cap: 20.6, open: 56.5, back: 22, struts: { n: 4, w: 6, a: 45 }, well: 1,
+  frame: ['#232427', '#e4e6ea'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#0c0d0e', '#0c0d0e'],
+  backLabel: (w) => both(thinRing(18.5, 1, w ? '#c3c7cd' : '#8b8e94'), word('PHANTEKS', 26, -3, w ? '#c3c7cd' : '#b9bcc1', '700')),
+  body: (k) => m25Body(k, true),
+};
 const LX: Look = {
   blades: QX, hub: 20.5, cap: 17.3, open: 50.6, back: 19.8, struts: { n: 9, w: 2.4, a: 0, bend: -22 },
   frame: ['#202225', '#e2e4e8'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#3f4043', '#cfd2d6'],
@@ -1743,12 +1958,9 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     frame: ['#2f3032', '#dfe1e5'], blade: ['#1f2022', '#eceef0'], capCol: ['#2b2c2e', '#e4e6e9'],
     body: (k) => coolerMasterBody(k, true),
   },
-  'm25-rgb': {
-    blades: M25, hub: 22, cap: 20.6, open: 56.5, back: 22, struts: { n: 4, w: 6, a: 45 }, well: 1,
-    frame: ['#232427', '#e4e6ea'], blade: ['#e9ebee', '#eef0f2'], milky: 1, capCol: ['#0c0d0e', '#0c0d0e'],
-    backLabel: (w) => both(thinRing(18.5, 1, w ? '#c3c7cd' : '#8b8e94'), word('PHANTEKS', 26, -3, w ? '#c3c7cd' : '#b9bcc1', '700')),
-    body: (k) => m25Body(k, true),
-  },
+  'm25-rgb': M25_LIT,
+  // The same fan as Phanteks lists it for the Glacier One 360M25 LCD: 30 mm.
+  'm25-rgb-30': M25_LIT,
   // Sold in black only.
   m25: {
     blades: M25, hub: 22, cap: 20.4, open: 56.5, back: 22, struts: { n: 4, w: 6, a: 45 },
@@ -2600,20 +2812,10 @@ const LOOKS: Record<MeasuredLookId, Look> = {
       k.put('frame', k.turned([[h - 1, f - 4], [h - 1, b + 4]]));
     },
   },
-  'tl-uc36': {
-    blades: UC12, hub: 19.6, cap: 17.6, open: 54.6, back: 20, struts: { n: 4, w: 4, a: 60, bend: 40 }, ringed: 1,
-    frame: ['#26272a', '#e6e8eb'], blade: ['#2f3135', '#e9ebee'], capCol: ['#5a5d64', '#c9ccd1'],
-    body: (k) => {
-      threeFanBody(k, true);
-      k.light(ribbon(arcPts(18.3, 0, 360, 60), 1, k.f + 0.05, k.phase, 1 / 115, true));
-    },
-  },
-  'tl-ub36': {
-    blades: UB12, hub: 25.8, cap: 22, open: 57.2, back: 22, struts: { n: 4, w: 4.5, a: 60, bend: 30 },
-    frame: ['#26272a', '#e6e8eb'], blade: ['#2a2b2f', '#e9ebee'], capCol: ['#222326', '#dfe1e4'],
-    print: slots,
-    body: (k) => threeFanBody(k, false),
-  },
+  'tl-uc36': UC_FAN,
+  'tl-uc24': UC_FAN,
+  'tl-ub36': UB_FAN,
+  'tl-ub24': UB_FAN,
   // Fans that only come with Thermalright's and Lian Li's AIOs, from the makers' pictures of the whole cooler.
   // TL-P12 (Frozen Warframe) and its lit version (Frozen Warframe Pro).
   'tl-p12': P12_FAN,
@@ -2648,6 +2850,98 @@ const LOOKS: Record<MeasuredLookId, Look> = {
     frame: ['#1c1d1f', '#e6e8eb'], blade: ['#2c2d2f', '#eceef0'], capCol: ['#2a2b2d', '#eef0f2'],
     print: (w) => thermaltake(23.7, w ? '#2a2b2e' : '#f2f3f5'),
     body: toughBody,
+  },
+  // TOUGHFAN: a black cap with a bare steel disc and brass bearing in the middle, and Thermaltake's sign on both sides.
+  toughfan: {
+    blades: TOUGH12, hub: 24.6, cap: 22.8, open: 54.4, back: 24, struts: { n: 7, w: 3.2, a: 112, bend: -17 }, disc: [10.2, 4.2],
+    frame: ['#1c1d1f', '#eceef0'], blade: ['#4a4c50', '#a9acb1'], hubCol: ['#4a4c50', '#a9acb1'], capCol: ['#0c0d0e', '#0c0d0e'],
+    print: () => toughMarks(),
+    backLabel: () => label(23, '#0c0d0e', '#e9ebee', [['TT-1225', 20, -8], ['Hong Sheng   Made in China', 27, 7]]),
+    body: toughPlain,
+  },
+  'toughfan-pro': {
+    blades: TOUGH_PRO, hub: 24.6, cap: 22.6, open: 54.4, back: 23, struts: { n: 4, w: 6, a: 117, bend: -50 }, disc: [10.2, 4.2],
+    frame: ['#26272a', '#eceef0'], blade: ['#35373b', '#eceef0'], capCol: ['#0c0d0e', '#0c0d0e'],
+    print: () => toughMarks(),
+    backLabel: () => label(22, '#0c0d0e', '#e9ebee', [['TT-1225', 20, -8], ['Hong Sheng   Made in China', 27, 7]]),
+    body: toughPlain,
+  },
+  'toughfan-ex-pro': {
+    blades: TOUGH_PRO, hub: 24.6, cap: 22.6, open: 54.4, back: 23, struts: { n: 4, w: 6, a: 117, bend: -50 }, disc: [8.6, 3.8],
+    frame: ['#26272a', '#eceef0'], blade: ['#3d3f44', '#eceef0'], capCol: ['#0c0d0e', '#0c0d0e'],
+    print: () => both(toughMarks(), roundWords('TOUGHFAN EX Pro', 18.6, 2.2, 128, 76, '#d6d8dc'), roundWords('Standard Fan Blade', 18.6, 2.2, 232, 76, '#d6d8dc', true)),
+    body: toughPlain,
+  },
+  'toughfan-rgb': {
+    blades: TOUGH12, hub: 25.4, cap: 22.8, open: 55.6, back: 24.6, struts: { n: 6, w: 4, a: 115, bend: -20 }, disc: [10.2, 4.2],
+    frame: ['#141517', '#141517'], blade: ['#4a4c50', '#4a4c50'], hubCol: ['#26272a', '#26272a'], capCol: ['#0c0d0e', '#0c0d0e'],
+    print: () => toughMarks(),
+    body: toughRgbBody,
+  },
+  pf120: {
+    blades: PF12, hub: 23.4, cap: 21.3, open: 56.8, back: 21, struts: { n: 4, w: 4.6, a: 60, bend: 0 }, disc: [0, 5.2],
+    frame: ['#1b1c1e', '#eceef0'], blade: ['#35383d', '#f0f1f3'], capCol: ['#17181a', '#eceef0'],
+    body: pfBody,
+  },
+  'bq-tf': {
+    blades: { ...LW, n: 7, r: [23.5, 28, 34, 39.5, 45, 51, 57, 64.5] , gap: [15, 17, 18, 20, 21, 22, 22, 24] }, hub: 23.5, cap: 21, open: 66, back: 23, struts: { n: 4, w: 5, a: 19, bend: -45 },
+    frame: ['#26282b', '#cfd2d5'], blade: ['#303236', '#d6d8dc'], capCol: ['#34363a', '#eceef0'],
+    print: () => beQuietOrange(33),
+    body: tfCoolerBody,
+  },
+  'antec-symphony': {
+    blades: SYMPHONY, hub: 21.4, cap: 15.8, open: 55.6, back: 21, struts: { n: 4, w: 5, a: 60, bend: 25 },
+    frame: ['#17181a', '#eceef0'], blade: ['#dcdde1', '#f0f1f3'], milky: 1, capCol: ['#0b0c0d', '#0b0c0d'],
+    print: () => antec(23.5),
+    body: symphonyBody,
+  },
+  'antec-skeleton': {
+    blades: { ...SYMPHONY, r: [20.7, 26, 30, 35, 40, 45, 50, 55.6] }, hub: 20.7, cap: 16, open: 56.8, back: 20, struts: { n: 4, w: 5, a: 58, bend: 12 }, ringed: 1,
+    frame: ['#141517', '#eceef0'], blade: ['#dcdde1', '#f0f1f3'], milky: 1, capCol: ['#2b2d30', '#d3d5d9'],
+    print: (w) => word('Antec', 18, 0, w ? '#4a4c50' : '#f1f2f4', 'italic 700', 0.95),
+    body: skeletonBody,
+  },
+  'antec-matrix': {
+    blades: { ...SYMPHONY, r: [19.4, 26, 30, 35, 40, 45, 50, 55.6] }, hub: 19.4, cap: 18.2, open: 56.8, back: 20, struts: { n: 4, w: 5, a: 58, bend: 12 }, ringed: 1,
+    frame: ['#1b1c1e', '#eceef0'], blade: ['#dcdde1', '#f0f1f3'], milky: 1, capCol: ['#3a3c40', '#c9ccd1'],
+    body: matrixBody,
+  },
+  // Sold with white frames and black blades only.
+  'hyte-fp12': {
+    blades: FP12, hub: 21.7, cap: 20.6, open: 57.2, back: 21, struts: { n: 4, w: 5, a: 45, bend: 20 },
+    frame: ['#e2e4e7', '#e2e4e7'], blade: ['#1b1c1e', '#1b1c1e'], capCol: ['#202124', '#202124'],
+    // The H sunk into the hub, its bar cut free of the uprights.
+    print: () => (g) => {
+      g.fillStyle = '#0b0c0d';
+      for (const x of [-9.6, 5.8]) (g.beginPath(), g.roundRect(x, -9, 3.8, 18, 1.8), g.fill());
+      g.beginPath();
+      g.roundRect(-3.8, -1.9, 7.6, 3.8, 1.8);
+      g.fill();
+    },
+    body: hyteBody,
+  },
+  icemyst: {
+    blades: ICE, hub: 18.6, cap: 15.4, open: 56.4, back: 19.5, struts: { n: 4, w: 5, a: 45, bend: -20 },
+    frame: ['#1a1b1d', '#1a1b1d'], blade: ['#e4e7ec', '#e4e7ec'], milky: 1, capCol: ['#0c0d0e', '#0c0d0e'],
+    print: () => both(thinRing(14, 0.5, '#e9ebee'), snowflake(20, '#e9ebee')),
+    body: iceBody,
+  },
+  'bq-lp': {
+    blades: { ...LW, r: [15.5, 19, 23, 27, 31, 35, 39, 42.6] }, hub: 15.8, cap: 14.2, open: 43.6, back: 16, struts: { n: 4, w: 4, a: 45, bend: -35 },
+    frame: ['#1f2023', '#cfd2d5'], blade: ['#303236', '#d6d8dc'], capCol: ['#141517', '#eceef0'],
+    print: () => beQuietOrange(22),
+    body: lpFanBody,
+  },
+  'p14-slim': {
+    blades: P14_SLIM, hub: 19.4, cap: 18.6, open: 65.2, back: 20.5, struts: { n: 4, w: 4.4, a: 56, bend: -14 },
+    frame: DARK, blade: BLADE, capCol: ['#1b1c1f', '#eceef0'],
+    print: (w) => (g) => {
+      g.save();
+      g.scale(0.95, 0.95);
+      both(arctic(16.5, ink(w)), notchedRing(ink(w), 7))(g);
+      g.restore();
+    },
+    body: p14SlimBody,
   },
   'swafan-ex': {
     blades: SWAFAN, hub: 19.6, cap: 17.4, open: 51.8, back: 19, struts: { n: 7, w: 5, a: 45, bend: 10 },
@@ -3022,13 +3316,20 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     // Steel on the T30-140.
     k.spin(look === 't30' && k.size > 120 ? 'metal' : 'brass', k.turned([[0.01, zf + 0.5], [2.9, zf + 0.5], [3.7, zf + 0.1], [3.7, zf - 0.2]], 24));
   }
+  if (l.disc) {
+    const [r, c] = l.disc;
+    if (r) k.spin('metal', new THREE.CircleGeometry(r, 48).translate(0, 0, zf + 0.12));
+    k.spin('brass', k.turned([[0.8, zf + 0.9], [c * 0.45, zf + 0.9], [c * 0.6, zf + 0.5], [c, zf + 0.5], [c, zf + 0.1]], 24));
+    // The ProArt's thin gold ring round the edge of its cap.
+    if (look === 'pf120') k.spin('brass', k.turned([[l.cap - 0.7, zf + 0.02], [l.cap - 0.6, zf + 0.25], [l.cap, zf + 0.25], [l.cap + 0.1, zf - 0.2]], 64));
+  }
   if (look === 'p28') {
     // The hub's thick rounded rim.
     k.spin('hub', new THREE.TorusGeometry(l.cap + 1.4, 1.3, 8, 56).translate(0, 0, zf - 0.6));
   }
   const mid = seg.i === (look === 'asus-prime-2' ? 0 : 1);
   if (l.print) print(`${look} hub ${size} ${white} ${mid}`, l.cap * 2, l.cap * 2, l.print(white, mid), new THREE.Matrix4().makeTranslation(0, 0, zf + 0.06), rotor);
-  const metalCap = look === 'tl-wireless' || look === 'sl-wireless' || look === 'tl-k12-r9' || look === 'tl-h12-r9' || look === 'tl-n12-r9' || look === 'tl-uc36' || look === 'cl-wireless' || look.startsWith('asus-');
+  const metalCap = look === 'tl-wireless' || look === 'sl-wireless' || look === 'tl-k12-r9' || look === 'tl-h12-r9' || look === 'tl-n12-r9' || look === 'tl-uc36' || look === 'tl-uc24' || look === 'antec-matrix' || look === 'cl-wireless' || look.startsWith('asus-');
   if (metalCap) {
     const g = new THREE.CircleGeometry(l.cap - 0.2, 56).translate(0, 0, zf + 0.03);
     mesh(g, std({ map: spun(look !== 'sl-wireless' && !look.startsWith('asus-prime') && !white ? 'dark' : 'light'), metalness: 0.6, roughness: 0.32 }), rotor);
@@ -3058,6 +3359,10 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     'light-wings-r': ['#1e1f20', '#dfe1e4'],
     'p12-max-argb': ['#76797e', '#d6d9dd'],
     t30: ['#7b7e83', '#7b7e83'],
+    toughfan: ['#5b5f66', '#5b5f66'],
+    'toughfan-pro': ['#1f2022', '#e3e5e8'],
+    'toughfan-ex-pro': ['#1f2022', '#e3e5e8'],
+    pf120: ['#1f2022', '#f3f4f6'],
     'mobius-navy': ['#24334a', '#24334a'],
     'id-214': ['#85888e', '#85888e'],
     'tl-c12c-v1': ['#565c66', '#565c66'],
@@ -3086,6 +3391,11 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
     'sickleflow-edge': ['#1c1d1f', '#d3d5d9'],
     'mobius-120p': ['#26272a', '#d3d5d9'],
     'm25-rgb': ['#1b1c1e', '#dadce0'],
+    'm25-rgb-30': ['#1b1c1e', '#dadce0'],
+    'antec-symphony': ['#76787c', '#d6d8dc'],
+    'antec-skeleton': ['#6a6c71', '#f4f5f7'],
+    'hyte-fp12': ['#17181a', '#17181a'],
+    icemyst: ['#202124', '#202124'],
     m25: ['#1b1c1e', '#1b1c1e'],
     f120p: ['#25272a', '#d6d9dd'],
     f120q: ['#25272a', '#d6d9dd'],
@@ -3105,7 +3415,7 @@ export function measuredFan(look: MeasuredLookId, size: number, d: number, slot:
   const make: Record<Mat, () => THREE.Material> = {
     frame: () => frameM,
     pad: () => std({ color: pick(PADS[look] ?? l.frame), roughness: 0.92 }),
-    dark: () => std({ color: white && look !== 'tl-wireless' && look !== 'tl-lcd-wireless' && look !== 'tl' && look !== 'tl-r' && look !== 'tl-lcd' && look !== 'sl-inf' && look !== 'm25-rgb' ? (look.startsWith('p12-pro') ? '#b9bdc3' : '#6d7177') : '#08090a', roughness: 0.6 }),
+    dark: () => std({ color: white && look !== 'tl-wireless' && look !== 'tl-lcd-wireless' && look !== 'tl' && look !== 'tl-r' && look !== 'tl-lcd' && look !== 'sl-inf' && !look.startsWith('m25-rgb') ? (look.startsWith('p12-pro') ? '#b9bdc3' : '#6d7177') : '#08090a', roughness: 0.6 }),
     metal: () => std({ color: '#d5d8dd', metalness: 0.7, roughness: 0.3 }),
     brass: () => std({ color: '#c9a24a', metalness: 0.85, roughness: 0.32 }),
     blade: () => bladeM,

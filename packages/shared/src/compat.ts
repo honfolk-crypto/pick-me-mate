@@ -421,7 +421,7 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
       const floor = hasShroud(C.specs) ? shroudTop(C.specs) : Math.min(C.specs.sh ?? Infinity, ...low.map((z) => z.y));
       const kit = effectiveGpuKit(C, b.gpuMount, b.gpuKit);
       const cardTop = (kit ? kitBottom(C.specs, floor) : floor - RISER_GAP_MM) - G.specs.h;
-      const coolerBottom = slotY - (M.specs.sd ?? SOCKET_TO_SLOT_MM) + (Math.max(...L.specs.air.fans, 92) + 8) / 2;
+      const coolerBottom = slotY - (M.specs.sd ?? SOCKET_TO_SLOT_MM) + (L.specs.air.wide ?? Math.max(...L.specs.air.fans, 92) + 8) / 2;
       const deepEnough = trayDepth(C.specs) + BOARD_FACE_MM + L.specs.h > (kit ? kitBack(C.specs) : C.specs.W - GLASS_GAP_MM - gpuThickness(G));
       const over = Math.round(coolerBottom - cardTop);
       if (deepEnough && over > 1) bad(['case', 'cool', 'gpu'], `This card is ${G.specs.h} mm tall and stands upright in front of the board, about ${over} mm into the CPU cooler${est}`, 'Pick a smaller air cooler, a liquid cooler, or a card that is less tall');
@@ -536,6 +536,14 @@ export function buildNotes(b: ResolvedBuild): string[] {
   if (L && !isAio(L) && L.specs.rc && b.ram?.specs.ht && b.ram.specs.ht > L.specs.rc) {
     const up = Math.ceil(b.ram.specs.ht - L.specs.rc);
     notes.push(`The memory is ${b.ram.specs.ht} mm tall and the cooler's front fan clears ${L.specs.rc} mm. Slide the fan up ${up} mm, which makes the cooler ${airCoolerHeight(L, b.ram)} mm tall, or pick lower memory`);
+  }
+  if (L && !isAio(L) && L.specs.under && b.ram?.specs.ht && b.ram.specs.ht > L.specs.under) {
+    const room = `${L.specs.underEst ? 'about ' : ''}${L.specs.under} mm`;
+    notes.push(
+      L.specs.air?.fans.length === 2
+        ? `The memory is ${b.ram.specs.ht} mm tall and the cooler leaves ${room} for it under its lower fan. Leave that fan off, as the maker allows, or pick lower memory`
+        : `The memory is ${b.ram.specs.ht} mm tall and the cooler reaches over the slots, leaving ${room} there. Pick lower memory or another cooler`,
+    );
   }
   if (!C) return notes;
   const rp = effectiveRadPos(b);

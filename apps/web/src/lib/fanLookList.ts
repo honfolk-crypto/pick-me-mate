@@ -26,6 +26,12 @@ export type MeasuredLookId =
   | 'fobr'
   | 'swafan-ex'
   | 'toughfan-ex'
+  | 'toughfan'
+  | 'toughfan-pro'
+  | 'toughfan-ex-pro'
+  | 'toughfan-rgb'
+  | 'pf120'
+  | 'p14-slim'
   | 'tt-uni'
   | 'tl-m12q'
   | 'p14'
@@ -148,10 +154,20 @@ export type MeasuredLookId =
   | 'id-af125'
   | 'tl-uc36'
   | 'tl-ub36'
+  | 'tl-uc24'
+  | 'tl-ub24'
   | 'wonder-tornado'
   | 'id-214'
   | 'cg-t12'
   | 'pure-wings-2'
+  | 'bq-tf'
+  | 'm25-rgb-30'
+  | 'antec-symphony'
+  | 'antec-skeleton'
+  | 'antec-matrix'
+  | 'hyte-fp12'
+  | 'icemyst'
+  | 'bq-lp'
   | 'kaze-flex'
   | 'silent-wings-elite'
   | 'dark-rock-6'
@@ -221,7 +237,13 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   's25-3': { sizes: [120], uni: 3 },
   'p12-argb': { sizes: [120, 140], depth: { 140: 27 } },
   'swafan-ex': { sizes: [120, 140] },
-  'toughfan-ex': { sizes: [120] },
+  'toughfan-ex': { sizes: [120, 140] },
+  toughfan: { sizes: [120, 140], unlit: 1 },
+  'toughfan-pro': { sizes: [120, 140], unlit: 1 },
+  'toughfan-ex-pro': { sizes: [120, 140], unlit: 1 },
+  'toughfan-rgb': { sizes: [120, 140] },
+  pf120: { sizes: [120], unlit: 1, depth: { 120: 28 } },
+  'p14-slim': { sizes: [140], unlit: 1, depth: { 140: 16 } },
   'tt-uni': { sizes: [120], uni: 3 },
   'tl-p12': { sizes: [120], unlit: 1 },
   'tl-p12-s': { sizes: [120] },
@@ -331,11 +353,21 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'id-a720': { sizes: [140], unlit: 1 },
   'tl-uc36': { sizes: [120], uni: 3 },
   'tl-ub36': { sizes: [120], uni: 3 },
+  'tl-uc24': { sizes: [120], uni: 2 },
+  'tl-ub24': { sizes: [120], uni: 2 },
   'id-af125': { sizes: [120], unlit: 1 },
   'wonder-tornado': { sizes: [120], unlit: 1 },
   'id-214': { sizes: [120], unlit: 1 },
   'cg-t12': { sizes: [120], unlit: 1 },
   'pure-wings-2': { sizes: [120], unlit: 1 },
+  'm25-rgb-30': { sizes: [120], depth: { 120: 30 } },
+  'antec-symphony': { sizes: [120] },
+  'antec-skeleton': { sizes: [120] },
+  'antec-matrix': { sizes: [120], uni: 3 },
+  'hyte-fp12': { sizes: [120], unlit: 1, depth: { 120: 32 } },
+  icemyst: { sizes: [120] },
+  'bq-tf': { sizes: [135], unlit: 1, depth: { 135: 22 } },
+  'bq-lp': { sizes: [92], unlit: 1, depth: { 92: 15 } },
   'kaze-flex': { sizes: [120], unlit: 1 },
   'silent-wings-elite': { sizes: [135], unlit: 1 },
   'dark-rock-6': { sizes: [135], unlit: 1 },
@@ -516,6 +548,21 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-thermalright-tl-m12qr-x3': 'tl-m12q',
   'fan-thermalright-tl-uc36': 'tl-uc36',
   'fan-thermalright-tl-ub36': 'tl-ub36',
+  'fan-thermalright-tl-uc24': 'tl-uc24',
+  'fan-thermalright-tl-ub24': 'tl-ub24',
+  'fan-thermaltake-toughfan-12-white': 'toughfan',
+  'fan-thermaltake-toughfan-14-white': 'toughfan',
+  'fan-thermaltake-toughfan-12-pro': 'toughfan-pro',
+  'fan-thermaltake-toughfan-14-pro': 'toughfan-pro',
+  'fan-thermaltake-toughfan-12-rgb-3-pack': 'toughfan-rgb',
+  'fan-thermaltake-toughfan-14-rgb-3-pack': 'toughfan-rgb',
+  'fan-thermaltake-toughfan-ex12-pro-3-pack': 'toughfan-ex-pro',
+  'fan-thermaltake-toughfan-ex14-pro-3-pack': 'toughfan-ex-pro',
+  'fan-thermaltake-toughfan-ex-120-argb-3-pack': 'toughfan-ex',
+  'fan-thermaltake-toughfan-ex-140-argb-3-pack': 'toughfan-ex',
+  'fan-asus-proart-pf120': 'pf120',
+  'fan-asus-proart-pf120-3-pack': 'pf120',
+  'fan-arctic-p14-slim-pwm-pst': 'p14-slim',
 };
 
 /**
@@ -682,6 +729,14 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-nzxt-kraken-core-360': 'f360p',
   'cool-nzxt-kraken-core-420': 'f360p',
   'cool-phanteks-glacier-one-360m25g2': 'm25-rgb',
+  'cool-phanteks-glacier-one-360m25-lcd': 'm25-rgb-30',
+  'cool-hyte-thicc-q60': 'hyte-fp12',
+  'cool-antec-symphony-240-argb': 'antec-symphony',
+  'cool-antec-symphony-360-argb': 'antec-symphony',
+  'cool-antec-skeleton-240-argb': 'antec-skeleton',
+  'cool-antec-skeleton-360-argb': 'antec-skeleton',
+  'cool-antec-skeleton-matrix-360-argb': 'antec-matrix',
+  'cool-silverstone-icemyst-360': 'icemyst',
   'cool-phanteks-glacier-one-360s25-se': 's25-3',
   'cool-phanteks-glacier-one-240d30': 'd30',
   'cool-phanteks-glacier-one-240d30-white': 'd30',
