@@ -22,12 +22,14 @@ beforeAll(async () => {
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
 const reg: PumpRegistry = { geo: (g) => g, mat: (m) => m, tex: (t) => t };
 /** Looks with no lights of their own (all their colour comes from the screen). */
-const UNLIT: PumpLookId[] = ['holo', 'stage', 'magfloe', 'magcurve', 'warframe', 'warframe-pro', 'trofeo', 'wonder-vision', 'core-matrix', 'lb-ultra', 'panorama-se', 'panorama-se-v2', 'kraken', 'nautilus-lcd', 'strix-lcd', 'mystique', 'ryujin-iii', 'ryujin-iii-x', 'msi-p22', 'msi-p13', 'hs-lcd'];
+const UNLIT: PumpLookId[] = ['holo', 'stage', 'magfloe', 'magcurve', 'warframe', 'warframe-pro', 'trofeo', 'wonder-vision', 'core-matrix', 'lb-ultra', 'panorama-se', 'panorama-se-v2', 'kraken', 'nautilus-lcd', 'strix-lcd', 'mystique', 'ryujin-iii', 'ryujin-iii-x', 'msi-p22', 'msi-p13', 'hs-lcd', 'glacier-one-lcd'];
+/** HYTE sells the THICC Q60 in white only, on black tubes (its own photos). */
+const WHITE_ONLY: PumpLookId[] = ['hyte-q60'];
 
 describe('AIO pump looks', () => {
   it('gives white sleeves to every look sold in white (the makers\' photos of each white or Snow version show them)', () => {
     for (const [look, info] of Object.entries(PUMP_LOOK_INFO)) {
-      if (info.cols.some((c) => c[1] === 'white')) expect(info.sleeve, look).toBe(1);
+      if (info.cols.some((c) => c[1] === 'white')) expect(info.sleeve, look).toBe(WHITE_ONLY.includes(look as PumpLookId) ? undefined : 1);
     }
   });
 
@@ -47,7 +49,7 @@ describe('AIO pump looks', () => {
       // A cooler listed in one colour has no colour group (NZXT's plain Krakens are listed in black only).
       const group = COLOUR_ITEMS[slug]?.c;
       const listed = group ? cols : cols.slice(0, 1);
-      expect(group ?? ['Black'], slug).toEqual(listed.map((c) => c[0]));
+      expect(group ?? [WHITE_ONLY.includes(look) ? 'White' : 'Black'], slug).toEqual(listed.map((c) => c[0]));
       for (const c of listed) {
         const item = colourSlug(slug, c[0]);
         expect(parts.some((q) => q.slug === item), item).toBe(true);

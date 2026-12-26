@@ -126,6 +126,15 @@ describe('air cooler memory clearance', () => {
     expect(airCoolerHeight(air168 as any, tall as any)).toBe(168 + up);
     expect(buildNotes({ cool: air168, ram: tall }).some((n) => n.includes(`Slide the fan up ${up} mm`))).toBe(true);
   });
+  it('says when a top-down cooler leaves too little room over the memory', () => {
+    const note = (slug: string, ht: number) => buildNotes({ cool: parts.find((x) => x.slug === slug), ram: { ...tall, specs: { ...tall.specs, ht } } } as any).find((n) => n.includes('mm tall and the cooler'));
+    // The Dark Rock TF 2 has a second fan underneath that the maker lets you leave off.
+    expect(note('cool-be-quiet-dark-rock-tf-2', 50)).toContain('leaves 49 mm for it under its lower fan');
+    expect(note('cool-be-quiet-dark-rock-tf-2', 49)).toBeUndefined();
+    // A figure read off a picture is shown as about.
+    expect(note('cool-be-quiet-shadow-rock-lp', 44)).toContain('leaving about 30 mm there');
+    expect(note('cool-be-quiet-shadow-rock-lp', 30)).toBeUndefined();
+  });
   it('flags a cooler that only fits the case before its fan is raised', () => {
     const c = parts.find((x) => x.category === 'case' && x.specs.cc >= 168 && x.specs.cc < 168 + Math.ceil(tall.specs.ht - 32))!;
     expect(checkCompat({ case: c, cool: air168 })).toEqual([]);

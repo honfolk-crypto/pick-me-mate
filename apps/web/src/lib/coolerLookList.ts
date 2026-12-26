@@ -4,6 +4,11 @@
  */
 
 export type CoolerLookId =
+  | 'dark-rock-tf-2'
+  | 'shadow-rock-tf-2'
+  | 'shadow-rock-lp'
+  | 'pure-rock-lp'
+  | 'nh-p1'
   | 'pa120-se'
   | 'pa120-white'
   | 'pa120-digital'
@@ -260,6 +265,11 @@ export const COOLER_LOOKS: Record<string, Entry> = {
   'cool-noctua-nh-l12s': ['nh-l12s', 'silver'],
   'cool-noctua-nh-l12sx77': ['nh-l12sx77', 'silver'],
   'cool-noctua-nh-c14s': ['nh-c14s', 'silver'],
+  'cool-noctua-nh-p1': ['nh-p1', 'silver'],
+  'cool-be-quiet-dark-rock-tf-2': ['dark-rock-tf-2', 'black'],
+  'cool-be-quiet-shadow-rock-tf-2': ['shadow-rock-tf-2', 'silver'],
+  'cool-be-quiet-shadow-rock-lp': ['shadow-rock-lp', 'silver'],
+  'cool-be-quiet-pure-rock-lp': ['pure-rock-lp', 'black'],
 };
 
 /** Whether an air cooler is drawn from its own measurements. */

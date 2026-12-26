@@ -33014,6 +33014,126 @@
  },
  {
   "category": "cool",
+  "slug": "cool-be-quiet-dark-rock-tf-2",
+  "name": "Dark Rock TF 2",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK031",
+  "makerUrl": "https://www.bequiet.com/en-us/products/dark-rock-tf-2",
+  "specs": {
+   "h": 134,
+   "tdp": 230,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "under": 49,
+   "air": {
+    "tw": "down",
+    "fans": [
+     135,
+     135
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  },
+  "notes": "The maker gives 49 mm of room for memory under the lower fan. That fan can be left out for taller memory. On some Mini-ITX boards the cooler reaches into the place of a fan at the back of the case.",
+  "image": "/parts/maker/cool-be-quiet-dark-rock-tf-2.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-shadow-rock-tf-2",
+  "name": "Shadow Rock TF 2",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK003",
+  "makerUrl": "https://www.bequiet.com/en-us/products/shadow-rock-tf-2",
+  "specs": {
+   "h": 112,
+   "tdp": 160,
+   "sk": [
+    "AM4"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     135
+    ],
+    "col": "alu",
+    "fc": "black"
+   },
+   "under": 42,
+   "underEst": 1
+  },
+  "image": "/parts/maker/cool-be-quiet-shadow-rock-tf-2.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-shadow-rock-lp",
+  "name": "Shadow Rock LP",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK002",
+  "makerUrl": "https://www.bequiet.com/en-us/products/shadow-rock-lp",
+  "specs": {
+   "h": 75,
+   "tdp": 130,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     120
+    ],
+    "col": "alu",
+    "fc": "black"
+   },
+   "under": 30,
+   "underEst": 1
+  },
+  "image": "/parts/maker/cool-be-quiet-shadow-rock-lp.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-pure-rock-lp",
+  "name": "Pure Rock LP",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK034",
+  "makerUrl": "https://www.bequiet.com/en-us/products/pure-rock-lp",
+  "specs": {
+   "h": 45,
+   "tdp": 100,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     92
+    ],
+    "col": "black",
+    "fc": "black"
+   }
+  },
+  "image": "/parts/maker/cool-be-quiet-pure-rock-lp.webp"
+ },
+ {
+  "category": "cool",
   "slug": "cool-be-quiet-pure-loop-3-360mm",
   "name": "Pure Loop 3 360mm",
   "brand": "be quiet!",
@@ -34575,6 +34695,34 @@
    }
   },
   "image": "/parts/maker/cool-noctua-nh-c14s.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-p1",
+  "name": "NH-P1",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-P1",
+  "makerUrl": "https://noctua.at/en/nh-p1/specification",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [],
+    "col": "alu",
+    "fc": "noctua",
+    "wide": 154
+   }
+  },
+  "notes": "Cools without a fan. Noctua only advises it for processors that make little heat; check its processor list first. It is very wide: on a Mini-ITX board, and in some cases on a bigger one, it reaches into the place of a fan at the back of the case. Leave that fan out there.",
+  "image": "/parts/maker/cool-noctua-nh-p1.webp"
  },
  {
   "category": "cool",
@@ -40410,6 +40558,375 @@
     "d": 92,
     "h": 108
    }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-phanteks-glacier-one-360m25-lcd",
+  "name": "Glacier One 360M25 LCD",
+  "brand": "Phanteks",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "PH-GO360M25G2LCD_DBK01",
+  "makerUrl": "https://phanteks.com/product/glacier-one-360m25-lcd-black/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 6,
+    "px": [
+     1480,
+     720
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 145.2,
+    "d": 78,
+    "h": 60,
+    "est": 1
+   },
+   "notes": [
+    "The screen slab (145.2 x 70.5 mm) and the pump under it are Phanteks' sizes. How high the slab stands is worked out from the 59 mm Phanteks gives for memory under it."
+   ]
+  },
+  "image": "/parts/maker/cool-phanteks-glacier-one-360m25-lcd.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-phanteks-glacier-one-360m25-lcd-white",
+  "name": "Glacier One 360M25 LCD White",
+  "brand": "Phanteks",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "PH-GO360M25G2LCD_DWT01",
+  "makerUrl": "https://phanteks.com/product/glacier-one-360m25-lcd-white/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "ft": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 6,
+    "px": [
+     1480,
+     720
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 145.2,
+    "d": 78,
+    "h": 60,
+    "est": 1
+   },
+   "notes": [
+    "The screen slab (145.2 x 70.5 mm) and the pump under it are Phanteks' sizes. How high the slab stands is worked out from the 59 mm Phanteks gives for memory under it."
+   ]
+  },
+  "image": "/parts/maker/cool-phanteks-glacier-one-360m25-lcd-white.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-hyte-thicc-q60",
+  "name": "THICC Q60",
+  "brand": "HYTE",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://hyte.com/store/q60",
+  "specs": {
+   "r": 240,
+   "rl": 288,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 52,
+   "ft": 32,
+   "lcd": {
+    "sh": "rect",
+    "in": 5,
+    "px": [
+     720,
+     1280
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 79,
+    "d": 134,
+    "h": 105,
+    "est": 1
+   },
+   "notes": [
+    "The radiator is 52 mm thick and its fans 32 mm: check there is 84 mm of room where it goes.",
+    "HYTE gives the height of the head. Its width and length are read off HYTE's straight-on picture."
+   ]
+  },
+  "image": "/parts/maker/cool-hyte-thicc-q60.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-antec-symphony-240-argb",
+  "name": "Symphony 240 ARGB",
+  "brand": "Antec",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.antec.com/product/cooling/symphony-240-argb",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 66.7,
+    "d": 67,
+    "h": 56
+   }
+  },
+  "image": "/parts/maker/cool-antec-symphony-240-argb.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-antec-symphony-360-argb",
+  "name": "Symphony 360 ARGB",
+  "brand": "Antec",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.antec.com/product/cooling/symphony-360-argb",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 66.7,
+    "d": 67,
+    "h": 56
+   }
+  },
+  "image": "/parts/maker/cool-antec-symphony-360-argb.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-antec-symphony-360-argb-white",
+  "name": "Symphony 360 ARGB White",
+  "brand": "Antec",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.antec.com/product/cooling/symphony-360-argb-white",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "square",
+    "w": 66.7,
+    "d": 67,
+    "h": 56
+   },
+   "fin": "white"
+  },
+  "image": "/parts/maker/cool-antec-symphony-360-argb-white.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-antec-skeleton-240-argb",
+  "name": "Skeleton 240 ARGB",
+  "brand": "Antec",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.antec.com/product/cooling/skeleton240-argb",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 67.5,
+    "d": 67.5,
+    "h": 66
+   }
+  },
+  "image": "/parts/maker/cool-antec-skeleton-240-argb.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-antec-skeleton-360-argb",
+  "name": "Skeleton 360 ARGB",
+  "brand": "Antec",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.antec.com/product/cooling/skeleton360-argb",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 67.5,
+    "d": 67.5,
+    "h": 66
+   }
+  },
+  "image": "/parts/maker/cool-antec-skeleton-360-argb.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-antec-skeleton-360-argb-white",
+  "name": "Skeleton 360 ARGB White",
+  "brand": "Antec",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.antec.com/product/cooling/skeleton360-argb-white",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 67.5,
+    "d": 67.5,
+    "h": 66
+   },
+   "fin": "white"
+  },
+  "image": "/parts/maker/cool-antec-skeleton-360-argb-white.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-antec-skeleton-matrix-360-argb",
+  "name": "Skeleton Matrix 360 ARGB",
+  "brand": "Antec",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.antec.com/product/cooling/skeleton-matrix-360-argb-black",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 67.5,
+    "d": 67.5,
+    "h": 66
+   }
+  },
+  "image": "/parts/maker/cool-antec-skeleton-matrix-360-argb.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-antec-skeleton-matrix-360-argb-white",
+  "name": "Skeleton Matrix 360 ARGB White",
+  "brand": "Antec",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.antec.com/product/cooling/skeleton-matrix-360-argb-white",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "pump": {
+    "sh": "round",
+    "w": 67.5,
+    "d": 67.5,
+    "h": 66
+   },
+   "fin": "white"
+  },
+  "image": "/parts/maker/cool-antec-skeleton-matrix-360-argb-white.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-silverstone-icemyst-360",
+  "name": "IceMyst 360",
+  "brand": "SilverStone",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "SST-IM360-ARGB",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/coolers/im360_argb/",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 28,
+   "pump": {
+    "sh": "round",
+    "w": 73,
+    "d": 73,
+    "h": 70
+   },
+   "notes": [
+    "SilverStone sells small fans that stack on the pump's cap (IMF70). They are not included and not drawn."
+   ]
   }
  },
  {
@@ -50108,6 +50625,111 @@
  },
  {
   "category": "fan",
+  "slug": "fan-asus-proart-pf120",
+  "name": "ProArt PF120 Black",
+  "brand": "ASUS",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/proart/proart-pf120-fan-single-pack/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 3000,
+   "cfm": 104.8,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  },
+  "image": "/parts/maker/fan-asus-proart-pf120.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-asus-proart-pf120-white",
+  "name": "ProArt PF120 White",
+  "brand": "ASUS",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/proart/proart-pf120-fan-single-pack/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 3000,
+   "cfm": 104.8,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  },
+  "image": "/parts/maker/fan-asus-proart-pf120-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-asus-proart-pf120-3-pack",
+  "name": "ProArt PF120 (3 pack) Black",
+  "brand": "ASUS",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/proart/proart-pf120-fan-triple-pack/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 3000,
+   "cfm": 104.8,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  },
+  "image": "/parts/maker/fan-asus-proart-pf120-3-pack.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-asus-proart-pf120-3-pack-white",
+  "name": "ProArt PF120 (3 pack) White",
+  "brand": "ASUS",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/cooling/proart/proart-pf120-fan-triple-pack/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 3000,
+   "cfm": 104.8,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p14-slim-pwm-pst",
+  "name": "P14 Slim PWM PST",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00268A",
+  "makerUrl": "https://www.arctic.de/en/P14-Slim-PWM-PST/ACFAN00268A",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 16,
+   "rpm": 1800,
+   "cfm": 47,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  },
+  "image": "/parts/maker/fan-arctic-p14-slim-pwm-pst.webp"
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-sl-inf-120-reverse-blade",
   "name": "UNI FAN SL-INF 120 Reverse Blade Black",
   "brand": "Lian Li",
@@ -51679,6 +52301,98 @@
  },
  {
   "category": "fan",
+  "slug": "fan-thermalright-tl-uc24",
+  "name": "TL-UC24 Black",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-uc24/",
+  "specs": {
+   "size": 120,
+   "n": 2,
+   "uni": 2,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 78.56,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  },
+  "image": "/parts/maker/fan-thermalright-tl-uc24.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-uc24-white",
+  "name": "TL-UC24 White",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-uc24w/",
+  "specs": {
+   "size": 120,
+   "n": 2,
+   "uni": 2,
+   "t": 25,
+   "rpm": 2400,
+   "cfm": 78.56,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  },
+  "image": "/parts/maker/fan-thermalright-tl-uc24-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-ub24",
+  "name": "TL-UB24 Black",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-ub24/",
+  "specs": {
+   "size": 120,
+   "n": 2,
+   "uni": 2,
+   "t": 25,
+   "rpm": 2150,
+   "cfm": 69,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  },
+  "image": "/parts/maker/fan-thermalright-tl-ub24.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-ub24-white",
+  "name": "TL-UB24 White",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-ub24w/",
+  "specs": {
+   "size": 120,
+   "n": 2,
+   "uni": 2,
+   "t": 25,
+   "rpm": 2150,
+   "cfm": 69,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  },
+  "image": "/parts/maker/fan-thermalright-tl-ub24-white.webp"
+ },
+ {
+  "category": "fan",
   "slug": "fan-noctua-nf-a14-industrialppc-3000-pwm",
   "name": "NF-A14 industrialPPC-3000 PWM",
   "brand": "Noctua",
@@ -52368,7 +53082,7 @@
    "n": 1,
    "t": 30,
    "rpm": 3100,
-   "cfm": 104.0,
+   "cfm": 104,
    "led": "ARGB",
    "conn": "4-pin PWM + 4-pin NZXT RGB or 5V ARGB",
    "col": [
@@ -52391,7 +53105,7 @@
    "n": 1,
    "t": 30,
    "rpm": 3100,
-   "cfm": 104.0,
+   "cfm": 104,
    "led": "ARGB",
    "conn": "4-pin PWM + 4-pin NZXT RGB or 5V ARGB",
    "col": [
@@ -52414,7 +53128,7 @@
    "n": 1,
    "t": 30,
    "rpm": 2400,
-   "cfm": 116.0,
+   "cfm": 116,
    "led": "ARGB",
    "conn": "4-pin PWM + 4-pin NZXT RGB or 5V ARGB",
    "col": [
@@ -52437,7 +53151,7 @@
    "n": 1,
    "t": 30,
    "rpm": 2400,
-   "cfm": 116.0,
+   "cfm": 116,
    "led": "ARGB",
    "conn": "4-pin PWM + 4-pin NZXT RGB or 5V ARGB",
    "col": [
@@ -52460,7 +53174,7 @@
    "n": 1,
    "t": 25,
    "rpm": 2250,
-   "cfm": 60.0,
+   "cfm": 60,
    "led": "ARGB",
    "conn": "4-pin PWM + 4-pin NZXT RGB or 5V ARGB",
    "col": [
@@ -52483,7 +53197,7 @@
    "n": 1,
    "t": 25,
    "rpm": 2250,
-   "cfm": 60.0,
+   "cfm": 60,
    "led": "ARGB",
    "conn": "4-pin PWM + 4-pin NZXT RGB or 5V ARGB",
    "col": [
@@ -52552,7 +53266,7 @@
    "n": 1,
    "t": 25,
    "rpm": 1800,
-   "cfm": 50.0,
+   "cfm": 50,
    "led": "ARGB",
    "conn": "4-pin PWM + 4-pin NZXT RGB",
    "col": [
@@ -52575,7 +53289,7 @@
    "n": 1,
    "t": 25,
    "rpm": 1800,
-   "cfm": 50.0,
+   "cfm": 50,
    "led": "ARGB",
    "conn": "4-pin PWM + 4-pin NZXT RGB",
    "col": [
@@ -53415,6 +54129,322 @@
    ]
   },
   "image": "/parts/maker/fan-thermaltake-swafan-ex12-argb-3-pack.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-12-white",
+  "name": "TOUGHFAN 12 White",
+  "brand": "Thermaltake",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F117-PL12WT-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-12-white-high-static-pressure-radiator-fan-single-fan-pack-cl-f117-pl12wt-a",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 58.35,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  },
+  "image": "/parts/maker/fan-thermaltake-toughfan-12-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-14-white",
+  "name": "TOUGHFAN 14 White",
+  "brand": "Thermaltake",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F118-PL14WT-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-14-white-high-static-pressure-radiator-fan-single-fan-pack-cl-f118-pl14wt-a",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 119.1,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  },
+  "image": "/parts/maker/fan-thermaltake-toughfan-14-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-12-pro",
+  "name": "TOUGHFAN 12 Pro",
+  "brand": "Thermaltake",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F139-PL12BL-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-12-pro-pc-cooling-fan-1-pack-cl-f139-pl12bl-a",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 70.8,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  },
+  "notes": "Also sold as a pack of two (CL-F159-PL12BL-A).",
+  "image": "/parts/maker/fan-thermaltake-toughfan-12-pro.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-14-pro",
+  "name": "TOUGHFAN 14 Pro",
+  "brand": "Thermaltake",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F140-PL14BL-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-14-pro-pc-cooling-fan-1-pack-cl-f140-pl14bl-a",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 119.6,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  },
+  "notes": "Also sold as a pack of two (CL-F160-PL14BL-A)."
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-12-rgb-3-pack",
+  "name": "TOUGHFAN 12 RGB (3 pack)",
+  "brand": "Thermaltake",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F135-PL12SW-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-12-rgb-radiator-fan-3pack-cl-f135-pl12sw-a",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 53.75,
+   "led": "ARGB",
+   "conn": "Thermaltake's own controller (in the box)",
+   "col": [
+    "Black"
+   ]
+  },
+  "image": "/parts/maker/fan-thermaltake-toughfan-12-rgb-3-pack.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-14-rgb-3-pack",
+  "name": "TOUGHFAN 14 RGB (3 pack)",
+  "brand": "Thermaltake",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F136-PL14SW-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-14-rgb-radiator-fan-3pack-cl-f136-pl14sw-a",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 107,
+   "led": "ARGB",
+   "conn": "Thermaltake's own controller (in the box)",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-ex12-pro-3-pack",
+  "name": "TOUGHFAN EX12 Pro (3 pack) Black",
+  "brand": "Thermaltake",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F171-PL12BL-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-ex12-pro-high-static-pressure-pc-cooling-fan-swappable-edition-3-fan-pack-cl-f171-pl12bl-a",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 70.8,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  },
+  "notes": "The blades come out, and a reverse set is in the box. The figures and the 3D view are for the standard blades.",
+  "image": "/parts/maker/fan-thermaltake-toughfan-ex12-pro-3-pack.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-ex12-pro-3-pack-white",
+  "name": "TOUGHFAN EX12 Pro (3 pack) White",
+  "brand": "Thermaltake",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F171-PL12WT-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-ex12-pro-high-static-pressure-pc-cooling-fan-white-swappable-edition-3-fan-pack-cl-f171-pl12wt-a",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 70.8,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  },
+  "notes": "The blades come out, and a reverse set is in the box. The figures and the 3D view are for the standard blades.",
+  "image": "/parts/maker/fan-thermaltake-toughfan-ex12-pro-3-pack-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-ex14-pro-3-pack",
+  "name": "TOUGHFAN EX14 Pro (3 pack) Black",
+  "brand": "Thermaltake",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F172-PL14BL-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-ex14-pro-high-static-pressure-pc-cooling-fan-swappable-edition-3-fan-pack-cl-f172-pl14bl-a",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 119.6,
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
+  },
+  "notes": "The blades come out, and a reverse set is in the box. The figures and the 3D view are for the standard blades.",
+  "image": "/parts/maker/fan-thermaltake-toughfan-ex14-pro-3-pack.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-ex14-pro-3-pack-white",
+  "name": "TOUGHFAN EX14 Pro (3 pack) White",
+  "brand": "Thermaltake",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F172-PL14WT-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-ex14-pro-high-static-pressure-pc-cooling-fan-white-swappable-edition-3-fan-pack-cl-f172-pl14wt-a",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 119.6,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  },
+  "notes": "The blades come out, and a reverse set is in the box. The figures and the 3D view are for the standard blades.",
+  "image": "/parts/maker/fan-thermaltake-toughfan-ex14-pro-3-pack-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-ex-120-argb-3-pack",
+  "name": "TOUGHFAN EX 120 ARGB Sync (3 pack) Black",
+  "brand": "Thermaltake",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F210-PL12SW-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-ex12-argb-sync-pc-cooling-fan-3-fan-pack-cl-f210-pl12sw-a",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 59.34,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "Black"
+   ]
+  },
+  "image": "/parts/maker/fan-thermaltake-toughfan-ex-120-argb-3-pack.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-ex-120-argb-3-pack-white",
+  "name": "TOUGHFAN EX 120 ARGB Sync (3 pack) White",
+  "brand": "Thermaltake",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F211-PL12SW-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-ex12-argb-sync-pc-cooling-fan-white-3-fan-pack-cl-f211-pl12sw-a",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 59.34,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "White"
+   ]
+  },
+  "image": "/parts/maker/fan-thermaltake-toughfan-ex-120-argb-3-pack-white.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-ex-140-argb-3-pack",
+  "name": "TOUGHFAN EX 140 ARGB Sync (3 pack) Black",
+  "brand": "Thermaltake",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F212-PL14SW-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-ex14-argb-sync-pc-cooling-fan-3-fan-pack-cl-f212-pl14sw-a",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 94.43,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermaltake-toughfan-ex-140-argb-3-pack-white",
+  "name": "TOUGHFAN EX 140 ARGB Sync (3 pack) White",
+  "brand": "Thermaltake",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CL-F213-PL14SW-A",
+  "makerUrl": "https://thermaltakeusa.com/products/toughfan-ex14-argb-sync-pc-cooling-fan-white-3-fan-pack-cl-f213-pl14sw-a",
+  "specs": {
+   "size": 140,
+   "n": 3,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 94.43,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "os",

@@ -277,8 +277,8 @@ export const rainbowRing = (r: number, w: number): Draw => (g) => {
 };
 export const both = (...d: Draw[]): Draw => (g) => d.forEach((f) => f(g));
 
-/** Words set round a circle of radius `r`, reading clockwise from `from` degrees (0 = right, + counter-clockwise). */
-export const roundWords = (text: string, r: number, high: number, from: number, span: number, ink: string): Draw => (g) => {
+/** Words set round a circle of radius `r`, reading clockwise from `from` degrees (0 = right, + counter-clockwise), or `under` it. */
+export const roundWords = (text: string, r: number, high: number, from: number, span: number, ink: string, under = false): Draw => (g) => {
   g.save();
   g.fillStyle = ink;
   g.textAlign = 'center';
@@ -286,8 +286,10 @@ export const roundWords = (text: string, r: number, high: number, from: number, 
   g.font = '500 100px "DIN Alternate", Arial, sans-serif';
   [...text].forEach((c, i) => {
     g.save();
-    g.rotate(((90 - from + (span * (i + 0.5)) / text.length) * Math.PI) / 180);
-    g.translate(0, -r);
+    // Under the middle the words stand on the inside of the circle and run the other way round it.
+    const along = (span * (i + 0.5)) / text.length;
+    g.rotate(((under ? -90 - from - along : 90 - from + along) * Math.PI) / 180);
+    g.translate(0, under ? r : -r);
     g.scale(high / 72, high / 72);
     g.fillText(c, 0, 0);
     g.restore();
@@ -300,6 +302,17 @@ export const tryxMotto = (r: number, ink: string): Draw => (g) => {
 };
 
 /** Thermaltake's two joined Ts, `w` mm wide, with the name under them. */
+/** Thermaltake's two linked Ts alone, `w` mm wide. */
+export const ttMark = (w: number, ink: string): Draw => (g) => {
+  const q = w / 565;
+  g.fillStyle = ink;
+  for (const x of [0, 225]) {
+    g.beginPath();
+    for (const [px, py] of [[55, 70], [177, 70], [283, 148], [285, 350], [170, 350], [170, 155], [55, 155]] as const) g.lineTo((px + x - 337) * q, (py - 210) * q);
+    g.fill();
+  }
+  g.fillRect(169 * q, -140 * q, 114 * q, 85 * q);
+};
 export const thermaltake = (w: number, ink: string): Draw => (g) => {
   g.save();
   g.scale(w / 565, w / 565);
@@ -402,4 +415,52 @@ export const digits = (text: string, x: number, y: number, h: number, ink: strin
       g.stroke();
     }
   });
+};
+
+/** Antec's sign, an A turning into a G, in mm from its middle at 24.6 mm wide (y up): off the Symphony's straight-on picture. */
+export const ANTEC_MARK: [number, number][][] = [
+  [[0, 11.4], [-12.3, -11], [6.2, -11], [4.2, -7.6], [-6.5, -7.6], [0, 4.4], [2.2, 0.6], [5.6, 0.6]],
+  [[-0.6, -2], [8.6, -2], [12.4, -11], [8, -11], [5.9, -5.4], [-0.6, -5.4]],
+];
+/** The sign over the name, as on Antec's fans: silver and gold, `w` mm wide over the name. */
+export const antec = (w: number): Draw => (g) => {
+  g.save();
+  g.translate(0, -w * 0.2);
+  const k = (w * 0.46) / 24.6;
+  ANTEC_MARK.forEach((p, i) => {
+    g.fillStyle = i ? '#e3c23a' : '#f1f2f4';
+    g.beginPath();
+    for (const [x, y] of p) g.lineTo(x * k, -y * k);
+    g.closePath();
+    g.fill();
+  });
+  g.restore();
+  word('Antec', w, w * 0.24, '#e3c23a', 'italic 700', 0.95)(g);
+};
+/** SilverStone's snowflake in a hexagon, `w` mm across its points. */
+export const snowflake = (w: number, ink: string): Draw => (g) => {
+  g.save();
+  g.scale(w / 2, w / 2);
+  g.strokeStyle = ink;
+  g.fillStyle = ink;
+  g.lineWidth = 0.07;
+  g.beginPath();
+  for (let i = 0; i < 6; i++) g.lineTo(0.96 * Math.sin((i * Math.PI) / 3), -0.96 * Math.cos((i * Math.PI) / 3));
+  g.closePath();
+  g.stroke();
+  g.lineWidth = 0.06;
+  for (let i = 0; i < 6; i++) {
+    g.save();
+    g.rotate((i * Math.PI) / 3 + Math.PI / 6);
+    g.beginPath();
+    g.moveTo(0, -0.14);
+    g.lineTo(0, -0.56);
+    for (const y of [-0.24, -0.38]) for (const s of [1, -1]) (g.moveTo(0, y), g.lineTo(s * 0.13, y - 0.1));
+    g.stroke();
+    g.beginPath();
+    for (const [x, y] of [[0, -0.76], [0.08, -0.54], [-0.08, -0.54]] as const) g.lineTo(x, y);
+    g.fill();
+    g.restore();
+  }
+  g.restore();
 };

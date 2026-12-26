@@ -87,6 +87,7 @@ function problems(p: Part<any>): string[] {
       need(p.type === 'Air' || p.type === 'AIO', 'type Air/AIO');
       need(p.type === 'Air' ? num(s.h, 20, 200) : [120, 140, 240, 280, 360, 420].includes(s.r), 'h or r');
       need(optNum(s.rc, 20, 100) && (s.rc === undefined || p.type === 'Air'), 'rc (memory clearance, air coolers only)');
+      need(optNum(s.under, 20, 100) && optFlag(s.underEst) && (s.under === undefined || s.air?.tw === 'down'), 'under (room over the memory, top-down coolers only)');
       need(optNum(s.tdp, 30, 400), 'tdp');
       need(optNum(s.t, 10, 80) && optNum(s.ft, 10, 40), 't / ft (radiator and fan thickness)');
       need(s.sk === undefined || (Array.isArray(s.sk) && s.sk.length > 0 && s.sk.every((k: string) => SOCKETS.includes(k))), 'sk (sockets)');
@@ -235,6 +236,10 @@ describe('parts.json', () => {
     expect(bad).toEqual([]);
   });
 
+  it('lists a cooler without fans only where the maker sells it that way', () => {
+    expect(parts.filter((p) => p.category === 'cool' && p.specs.air?.fans?.length === 0).map((p) => p.slug)).toEqual(['cool-noctua-nh-p1']);
+  });
+
   it('gives air coolers a look the 3D view can draw', () => {
     const bad = parts
       .filter((p) => p.category === 'cool' && p.specs.air !== undefined)
@@ -244,8 +249,8 @@ describe('parts.json', () => {
           p.type !== 'Air' ||
           ![1, 2, 'down'].includes(a.tw) ||
           !Array.isArray(a.fans) ||
-          a.fans.length < 1 ||
-          a.fans.length > (a.tw === 'down' ? 1 : 2) ||
+          a.fans.length > 2 ||
+          !optNum(a.wide, 90, 200) ||
           !a.fans.every((f: unknown) => [92, 100, 120, 130, 135, 140].includes(f as number)) ||
           !['alu', 'alu-black', 'black', 'white'].includes(a.col) ||
           !['noctua', 'black', 'white', 'grey', 'argb'].includes(a.fc) ||
