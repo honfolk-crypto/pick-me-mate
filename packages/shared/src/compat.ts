@@ -536,9 +536,6 @@ export function buildNoteList(b: ResolvedBuild): BuildNote[] {
   if (L && U && L.specs.tdp == null) {
     todo('Cooler has no published heat rating', `The cooler's maker doesn't publish a heat rating, so check reviews to be sure it suits a ${U.specs.tdp} W CPU`, ['cool']);
   }
-  if (G?.specs.psu && W && W.specs.w < G.specs.psu) {
-    todo('Power supply is below the video card maker’s advice', `The video card's maker recommends at least a ${G.specs.psu} W power supply. Yours is ${W.specs.w} W`, ['psu']);
-  }
   if (L && !isAio(L) && L.specs.rc && b.ram?.specs.ht && b.ram.specs.ht > L.specs.rc) {
     const up = Math.ceil(b.ram.specs.ht - L.specs.rc);
     todo('Tall memory under the cooler fan', `The memory is ${b.ram.specs.ht} mm tall and the cooler's front fan clears ${L.specs.rc} mm. Slide the fan up ${up} mm, which makes the cooler ${airCoolerHeight(L, b.ram)} mm tall, or pick lower memory`, ['ram']);
@@ -635,7 +632,15 @@ const gen4OnlyCpu = (cpu: Part<CpuSpecs>) => cpu.specs.sk === 'AM5' && /Ryzen \d
  */
 export function buildWarnings(b: ResolvedBuild): Problem[] {
   const out: Problem[] = [];
-  const { mobo: M, cpu: U, ram: R, cool: L } = b;
+  const { mobo: M, cpu: U, ram: R, cool: L, gpu: G, psu: W } = b;
+  if (G?.specs.psu && W && W.specs.w < G.specs.psu) {
+    out.push({
+      categories: ['psu'],
+      title: 'Power supply is below the video card maker’s advice',
+      message: `The video card's maker recommends a power supply of at least ${G.specs.psu} W. Yours is ${W.specs.w} W`,
+      fix: `Pick a power supply of ${G.specs.psu} W or more`,
+    });
+  }
   if (R?.specs.speed && U && (!M || M.specs.mem === R.specs.mem)) {
     const max = cpuMemSpeed(U, R.specs.mem);
     if (max && R.specs.speed > max) {

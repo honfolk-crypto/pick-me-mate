@@ -162,19 +162,20 @@ describe('buildNoteList', () => {
     const list = buildNoteList(b);
     expect(list.map((n) => n.text)).toEqual(buildNotes(b));
     expect(list.every((n) => n.title.length > 0 && n.title.length <= 55)).toBe(true);
-    const psu = list.find((n) => /recommends at least/.test(n.text))!;
-    expect(psu).toMatchObject({ todo: true, categories: ['psu'] });
-    expect(psu.text).toContain(`Yours is ${psuAtx.specs.w} W`);
+    expect(list.find((n) => /heat rating/.test(n.text))).toMatchObject({ todo: true, categories: ['cool'] });
     expect(list.find((n) => n.title === 'Radiator position')?.todo).toBeUndefined();
     expect(buildWarnings({ cpu }).every((w) => w.title)).toBe(true);
   });
 });
 
 describe('video card power supply advice', () => {
-  it("notes when the PSU is below the card maker's recommendation", () => {
+  it("asks you to check when the PSU is below the card maker's recommendation", () => {
     const card = by('gpu-msi-geforce-rtx-5090-32g-suprim-soc');
-    expect(buildNotes({ gpu: card, psu: psuAtx }).some((n) => /recommends at least a 1000 W/.test(n))).toBe(true);
-    expect(buildNotes({ gpu: card, psu: by('psu-seasonic-focus-gx-1000') }).some((n) => /recommends/.test(n))).toBe(false);
+    const low = buildWarnings({ gpu: card, psu: psuAtx });
+    expect(low).toHaveLength(1);
+    expect(low[0]).toMatchObject({ categories: ['psu'], fix: 'Pick a power supply of 1000 W or more' });
+    expect(low[0]!.message).toMatch(new RegExp(`recommends a power supply of at least 1000 W. Yours is ${psuAtx.specs.w} W`));
+    expect(buildWarnings({ gpu: card, psu: by('psu-seasonic-focus-gx-1000') })).toEqual([]);
   });
 });
 
