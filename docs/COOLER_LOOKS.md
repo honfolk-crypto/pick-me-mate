@@ -76,7 +76,9 @@ the fan when tall memory pushes it up. The real one can't move: be quiet! gives 
 
 A top-down cooler reaches over the memory. `under` in the catalogue is the room it leaves there, and the compatibility
 notes say so when the memory is taller. The Dark Rock TF 2's lower fan is left out of the drawing over memory taller than
-its 49 mm, as be quiet! allows. The NH-P1 is sold without a fan (`fans: []`), so it moves no air in the airflow view.
+its 49 mm, as be quiet! allows. The NH-P1 is sold without a fan (`fans: []`), so it moves no air in the airflow view. In a sample of 36
+cases it ran up to 25 mm into the rear fan on Mini-ITX boards in 22, and up to 5 mm on bigger boards in a few; the Dark
+Rock TF 2 did so on Mini-ITX in 8. Both say so in their notes. No fit rule blocks it, as the fan can be left out.
 
 ## Left out
 

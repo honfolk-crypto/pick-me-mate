@@ -33041,7 +33041,7 @@
     "fc": "black"
    }
   },
-  "notes": "The maker gives 49 mm of room for memory under the lower fan. That fan can be left out for taller memory.",
+  "notes": "The maker gives 49 mm of room for memory under the lower fan. That fan can be left out for taller memory. On some Mini-ITX boards the cooler reaches into the place of a fan at the back of the case.",
   "image": "/parts/maker/cool-be-quiet-dark-rock-tf-2.webp"
  },
  {
@@ -34721,7 +34721,7 @@
     "wide": 154
    }
   },
-  "notes": "Cools without a fan. Noctua only advises it for processors that make little heat; check its processor list first.",
+  "notes": "Cools without a fan. Noctua only advises it for processors that make little heat; check its processor list first. It is very wide: on a Mini-ITX board, and in some cases on a bigger one, it reaches into the place of a fan at the back of the case. Leave that fan out there.",
   "image": "/parts/maker/cool-noctua-nh-p1.webp"
  },
  {
