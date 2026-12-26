@@ -6,9 +6,12 @@
  * The plugs sit where the board and the card really have their sockets; the way each cable bends is typical, not any
  * one builder's. A cable with no clear way to the tray past the other parts is left out rather than drawn through them.
  *
+ * A Strimer (a lit extension cable, packages/shared/src/strimers.ts) takes the same ways, as a flat band at its real width.
+ *
  * Works in the 3D model's space (mm): x to the front of the case, y up, z to the glass.
  */
 import * as THREE from 'three';
+import type { Strimer } from '@pcbuilder/shared';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 export interface CablePlug {
@@ -26,7 +29,29 @@ export interface CablePlug {
   tall: number;
   /** Radius of one sleeved wire. */
   r: number;
+  /** A Strimer: the light guides over the wires, and the clip that holds them at the plug. */
+  strip?: Strip;
+  /** The way the wires leave, for a plug that turns a corner; the way it pulls out when left out. */
+  leave?: THREE.Vector3;
 }
+
+export interface Strip {
+  guides: number;
+  /** Clip: along the row, across it, and how far it reaches along the cable (mm). */
+  clip: [number, number, number];
+}
+/** Middle to middle of two light guides: twelve measure 55.8 mm across in the maker's picture of the 60 mm wide cable. */
+const GUIDE = 4.65;
+/** Half the thickness of a Strimer's band: 8 mm, the maker's figure for the Plus V2. */
+const BAND = 4;
+
+/** How wide a cable is where it isn't at its plug. */
+export const ribbonWidth = (p: CablePlug) => (p.strip ? p.strip.guides * GUIDE : p.cols.length * PACK * p.r);
+const leaving = (p: CablePlug) => p.leave ?? p.out;
+/** Where a Strimer's clip starts along the way it leaves, from the back of the plug. */
+const clipFrom = (p: CablePlug) => (p.leave ? -p.shells[0]!.d / 2 - 1 : -2);
+/** Where the wires start: at the back of the plug, or for a Strimer just inside the far end of its stiff clip. */
+const startOf = (p: CablePlug) => p.at.clone().addScaledVector(p.out, p.tall).addScaledVector(leaving(p), p.strip ? clipFrom(p) + p.strip.clip[2] - 1 : 0);
 
 /** Where a cable may go through the tray or the power supply's cover. */
 export interface Exit {
@@ -60,6 +85,12 @@ export interface Cable {
   /** The hole's rubber edge, and the dark opening in it; none where it goes through one of the case's own. */
   grommet: THREE.BufferGeometry | null;
   hole: THREE.BufferGeometry | null;
+  /** A Strimer's light guides, its picture coordinates running along (u) and across each guide (v), its clips and the clear combs. */
+  lights?: THREE.BufferGeometry;
+  clips?: THREE.BufferGeometry;
+  combs?: THREE.BufferGeometry;
+  /** The space along its way, for the cables after it to keep clear of. */
+  boxes: THREE.Box3[];
   /** Middle line, for the tests. */
   curve: THREE.Curve<THREE.Vector3>;
 }
@@ -125,18 +156,37 @@ function bent(pts: THREE.Vector3[], tight: number, radius: number): THREE.CurveP
   return path;
 }
 
+/** Radius (mm) of a curve's sharpest bend. */
+function sharpest(curve: THREE.Curve<THREE.Vector3>): number {
+  const pts = Array.from({ length: 25 }, (_, i) => curve.getPoint(i / 24));
+  let least = Infinity;
+  for (let i = 1; i < 24; i++) {
+    const [a, b] = [pts[i]!.clone().sub(pts[i - 1]!), pts[i + 1]!.clone().sub(pts[i]!)];
+    const turn = a.angleTo(b);
+    if (turn > 0.02) least = Math.min(least, (a.length() + b.length()) / 2 / turn);
+  }
+  return least;
+}
+
 /** The clear way for a cable from its plug to one of the exits, or null when every way is blocked. */
-function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): { curve: THREE.Curve<THREE.Vector3>; exit: Exit; roll: number } | null {
-  const from = plug.at.clone().addScaledVector(plug.out, plug.tall);
-  const half = (plug.cols.length * PACK * plug.r) / 2;
+function wayFor(plug: CablePlug, exits: Exits, s: CableSpace, gentle = 0): { curve: THREE.Curve<THREE.Vector3>; exit: Exit; roll: number } | null {
+  const from = startOf(plug);
+  const go = leaving(plug);
+  const half = ribbonWidth(plug) / 2;
   /** Half the row of plugs, which the wires leave at that width. */
   const wide = Math.max(half, plug.cols[plug.cols.length - 1]! + plug.r);
-  const thick = (plug.rows * PACK * plug.r) / 2;
+  const thick = plug.strip ? BAND : (plug.rows * PACK * plug.r) / 2;
   // The part the plug sits in doesn't count until the cable is clear of it. Any other part over the plug blocks it.
   const near = s.obstacles.map((b) => b.clone().expandByScalar(1.5));
   const mine = new Set(near.filter((_, k) => s.own.has(s.obstacles[k]!)));
   const free = s.obstacles.map((b) => !s.own.has(b));
   if (near.some((b, k) => free[k] && b.containsPoint(from))) return null;
+  if (plug.strip) {
+    // The clip is stiff and wider than the plug, so it needs its own room.
+    const clip = new THREE.Box3();
+    for (const g of clipOf(plug, plug.strip)) clip.union(new THREE.Box3().setFromBufferAttribute(g.getAttribute('position') as THREE.BufferAttribute));
+    if (!s.bounds.containsBox(clip) || s.obstacles.some((b, k) => free[k] && b.intersectsBox(clip))) return null;
+  }
   const q = new THREE.Vector3();
   const reach = new THREE.Box3();
   // Hundreds of ways are tried, most of them blocked early on, so each is followed only as far as the first thing it hits.
@@ -149,6 +199,7 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): { curve: THREE.Cu
       curve.getPoint(t, q);
       if (!s.bounds.containsPoint(q) || by.some((b) => b.containsPoint(q) && (t > 0.5 || !mine.has(b)))) return null;
     }
+    if (gentle && sharpest(curve) < gentle) return null;
     const roll = rollFor(curve, plug.row, exit.along);
     const left = by.map((b) => !b.containsPoint(from));
     const touched = by.map(() => false);
@@ -173,7 +224,7 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): { curve: THREE.Cu
     return roll;
   };
   // Only as far out as the glass allows.
-  const arms = [18, 26, 12, 34, 8, 5].filter((d) => s.bounds.containsPoint(q.copy(from).addScaledVector(plug.out, d + thick)));
+  const arms = [18, 26, 12, 34, 8, 5].filter((d) => s.bounds.containsPoint(q.copy(from).addScaledVector(go, d + thick)));
   for (const exit of exits) {
     const to = exit.at;
     // Up from below: out over the card's edge, straight down past it, and in under it to the hole.
@@ -181,7 +232,7 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): { curve: THREE.Cu
       for (const x of [from.x, THREE.MathUtils.lerp(from.x, to.x, 0.4), to.x])
         for (const arm of arms)
           for (const radius of [60, 36, 20]) {
-            const a = from.clone().addScaledVector(plug.out, arm);
+            const a = from.clone().addScaledVector(go, arm);
             const b = a.clone().setX(x).setY(exit.out ? Math.max(exit.under, to.y + 8) : to.y);
             const pts = [from, a, b, ...(exit.out ? [to.clone().setY(b.y)] : []), to];
             const c = bent(pts, arm * 1.4, radius);
@@ -193,7 +244,7 @@ function wayFor(plug: CablePlug, exits: Exits, s: CableSpace): { curve: THREE.Cu
     for (const arm of [34, 26, 46, 20, 60, 12]) {
       const gap = from.distanceTo(to);
       for (const back of [0.45, 0.3, 0.65, 0.9, 1.2, 1.5]) {
-        const c = new THREE.CubicBezierCurve3(from, from.clone().addScaledVector(plug.out, Math.min(arm, gap * 0.6)), to.clone().addScaledVector(exit.out ?? Z, Math.max(22, gap * back)), to);
+        const c = new THREE.CubicBezierCurve3(from, from.clone().addScaledVector(go, Math.min(arm, gap * 0.6)), to.clone().addScaledVector(exit.out ?? Z, Math.max(22, gap * back)), to);
         const roll = fits(c, [c.v0, c.v1, c.v2, c.v3], exit);
         if (roll !== null) return { curve: c, exit, roll };
       }
@@ -226,7 +277,8 @@ function slot(w: number, h: number, up: number, ring = 0): THREE.BufferGeometry 
 
 export function buildCable(plug: CablePlug, exits: Exits, space: CableSpace): Cable | null {
   // Close to the glass the plug is pushed right home and the wires turn at once.
-  let way = wayFor(plug, exits, space);
+  // A Strimer is stiff, so of its ways the one without a sharp bend comes first.
+  let way = plug.strip ? (wayFor(plug, exits, space, 26) ?? wayFor(plug, exits, space, 15) ?? wayFor(plug, exits, space)) : wayFor(plug, exits, space);
   if (!way) way = wayFor((plug = { ...plug, tall: plug.tall - 6 }), exits, space);
   if (!way) return null;
   const { curve, exit, roll } = way;
@@ -234,6 +286,7 @@ export function buildCable(plug: CablePlug, exits: Exits, space: CableSpace): Ca
   const pitch = PACK * plug.r;
   const packed = evenly(plug.cols.length, pitch);
   const deep = evenly(plug.rows, pitch);
+  if (plug.strip) return strimer(plug, plug.strip, way, fr);
   const wires: THREE.BufferGeometry[] = [];
   plug.cols.forEach((c0, i) =>
     deep.forEach((d, j) => {
@@ -254,16 +307,86 @@ export function buildCable(plug: CablePlug, exits: Exits, space: CableSpace): Ca
     boxIn(plug.at, plug.row, side, plug.out, s.w - 1.4, s.d - 1.4, plug.tall - 3, plug.tall, s.at),
     boxIn(plug.at.clone().addScaledVector(side, s.d / 2 + 0.8), plug.row, side, plug.out, 5, 1.6, 0, plug.tall - 1, s.at),
   ]);
-  if (exit.real) return { wires: mergeAll(wires), plugs: mergeAll(plugs), grommet: null, hole: null, curve };
+  const boxes = Array.from({ length: 11 }, (_, i) => new THREE.Box3().setFromCenterAndSize(curve.getPoint((i + 1) / 12), new THREE.Vector3(14, 14, 14)));
+  return { wires: mergeAll(wires), plugs: mergeAll(plugs), ...holeFor(plug, exit, fr), boxes, curve };
+}
+
+/** The rubber-edged hole a cable goes into, unless it is one of the case's own. */
+function holeFor(plug: CablePlug, exit: Exit, fr: Frame[]): Pick<Cable, 'grommet' | 'hole'> {
+  if (exit.real) return { grommet: null, hole: null };
   // The hole lies along the ribbon's row where it reaches the tray.
   const end = fr[STEPS]!;
   const n = exit.out ?? new THREE.Vector3(0, 0, 1);
   const u = end.u.clone().addScaledVector(n, -end.u.dot(n)).normalize();
-  const w = plug.cols.length * pitch + 9;
-  const h = Math.max(15, plug.rows * pitch + 8);
+  const w = ribbonWidth(plug) + (plug.strip ? 5 : 9);
+  const h = Math.max(15, plug.strip ? 0 : plug.rows * PACK * plug.r + 8);
   const lie = new THREE.Matrix4().makeBasis(u, new THREE.Vector3().crossVectors(n, u), n);
   const at = (g: THREE.BufferGeometry, up: number) => g.applyMatrix4(lie.clone().setPosition(end.p.clone().addScaledVector(n, up)));
-  return { wires: mergeAll(wires), plugs: mergeAll(plugs), grommet: at(slot(w + 5, h + 5, 1.6, 2.6), 0), hole: at(slot(w, h, 0.3), 0.1), curve };
+  return { grommet: at(slot(w + 5, h + 5, 1.6, 2.6), 0), hole: at(slot(w, h, 0.3), 0.1) };
+}
+
+/** A Strimer on its way: round light guides side by side on the outside of the bend, the white cable under them. */
+function strimer(plug: CablePlug, s: Strip, { curve, exit }: { curve: THREE.Curve<THREE.Vector3>; exit: Exit }, fr: Frame[]): Cable {
+  const mid = fr[Math.round(STEPS / 2)]!;
+  const ends = fr[0]!.p.clone().add(fr[STEPS]!.p).multiplyScalar(0.5);
+  // The lights face out of the bend, as in the maker's pictures. A straight run has them to the glass.
+  const bulge = mid.p.clone().sub(ends);
+  const face = bulge.length() > 6 ? mid.v.dot(bulge) : mid.v.z;
+  const out = face < 0 ? -1 : 1;
+  const len = curve.getLength();
+  const guides: THREE.BufferGeometry[] = [];
+  const R = GUIDE * 0.46;
+  const ARC = 8;
+  for (const c of evenly(s.guides, GUIDE)) {
+    const pos: number[] = [];
+    const nor: number[] = [];
+    const uv: number[] = [];
+    const idx: number[] = [];
+    fr.forEach(({ p, u, v }, i) => {
+      for (let j = 0; j <= ARC; j++) {
+        // The near half of a round rod, with a little of its sides.
+        const a = -0.35 + (Math.PI + 0.7) * (j / ARC);
+        const n = u.clone().multiplyScalar(Math.cos(a)).addScaledVector(v, out * Math.sin(a));
+        const q = p.clone().addScaledVector(u, c).addScaledVector(v, out * (BAND - R)).addScaledVector(n, R);
+        pos.push(q.x, q.y, q.z);
+        nor.push(n.x, n.y, n.z);
+        uv.push(((i / STEPS) * len) / 280, j / ARC);
+        if (i === STEPS || j === ARC) continue;
+        const k = i * (ARC + 1) + j;
+        const [b, d, e] = [k + 1, k + ARC + 1, k + ARC + 2];
+        idx.push(...(out > 0 ? [k, b, d, b, e, d] : [k, d, b, b, d, e]));
+      }
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx);
+    guides.push(g);
+  }
+  const along = (at: number, off: number, r: number) =>
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fr.map(({ p, u, v }) => p.clone().addScaledVector(u, at).addScaledVector(v, out * off))), STEPS, r, 6, false);
+  const wires = evenly(s.guides + 2, (GUIDE * s.guides - 2) / (s.guides + 1)).map((c) => along(c, -1.9, 1.95));
+  const side = new THREE.Vector3().crossVectors(plug.out, plug.row);
+  const plugs = plug.shells.map((q) => boxIn(plug.at, plug.row, side, plug.out, q.w, q.d, -2, plug.tall - (plug.leave ? 0 : 2), q.at));
+  // Clear combs hold the guides together along the way, a short lip showing either side.
+  const combs = [0.34, 0.68].flatMap((t) => {
+    const f = fr[Math.round(t * STEPS)]!;
+    const n = new THREE.Vector3().crossVectors(f.u, f.v);
+    return [-1, 1].map((e) => boxIn(f.p.clone().addScaledVector(f.u, (e * (ribbonWidth(plug) + 1.6)) / 2), f.u, f.v, n, 1.6, BAND * 2 + 0.6, -4, 4));
+  });
+  const boxes = fr.filter((_, i) => i > 1 && i % 2 === 0).map(({ p, u }) => new THREE.Box3().setFromPoints([-1, 1].map((e) => p.clone().addScaledVector(u, (e * ribbonWidth(plug)) / 2))).expandByScalar(BAND + 1));
+  return { wires: mergeAll(wires), plugs: mergeAll(plugs), lights: mergeAll(guides), clips: mergeAll(clipOf(plug, s)), combs: mergeAll(combs), ...holeFor(plug, exit, fr), boxes, curve };
+}
+
+/** The clip that closes over the guides behind the plug, its lid a little narrower than its body. */
+function clipOf(plug: CablePlug, s: Strip): THREE.BufferGeometry[] {
+  const go = leaving(plug);
+  const [w, th, deep] = s.clip;
+  const o = plug.at.clone().addScaledVector(plug.out, plug.tall);
+  const h0 = clipFrom(plug);
+  const across = new THREE.Vector3().crossVectors(go, plug.row);
+  return [boxIn(o, plug.row, across, go, w, th - 1.2, h0, h0 + deep), boxIn(o, plug.row, across, go, w - 8, th, h0 + 1.5, h0 + deep - 1.5)];
 }
 
 function mergeAll(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
@@ -282,4 +405,12 @@ export function gpuPlug(at: THREE.Vector3, out: THREE.Vector3, row: THREE.Vector
   if (plugs === '16pin') return { at, out, row, shells: [{ at: 0, w: 20, d: 8.6 }], cols: evenly(6, 3), rows: 2, tall: 17, r: 1.4 };
   const each = evenly(Number(plugs[0]), 24);
   return { at, out, row, shells: each.map((x) => ({ at: x, w: 18.4, d: 9.6 })), cols: each.flatMap((x) => evenly(4, 4.2).map((c) => x + c)), rows: 2, tall: 15, r: 1.6 };
+}
+
+/** The same plug on a Strimer. `leave`: the way the band goes from a plug that turns a corner. */
+export function strimerPlug(p: CablePlug, s: Strimer, leave?: THREE.Vector3): CablePlug {
+  // The Plus V2 is 8 mm thick over everything, clips too; the Wireless has a deeper clip close behind the plug.
+  const clip: Strip['clip'] = [s.w, s.series === 'wireless' ? Math.min(s.th, 15) : 9.4, s.series === 'wireless' ? 15.6 : 13];
+  if (leave) return { ...p, strip: { guides: s.guides, clip }, leave, tall: 21, shells: [{ at: 0, w: 21, d: 12 }] };
+  return { ...p, strip: { guides: s.guides, clip } };
 }

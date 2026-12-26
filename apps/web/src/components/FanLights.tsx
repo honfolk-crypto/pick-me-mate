@@ -18,7 +18,10 @@ export type FanLight = Pick<FanSlot, 'rgb' | 'glow'>;
 interface Props {
   /** The lights the position has now. */
   light: FanLight;
+  /** What it is on, e.g. "Front" fans or the "Graphics card" cable. */
   zone: string;
+  /** What all of them are called. */
+  things?: string;
   /** Several positions exist, so the lights can go on one or on all. */
   many: boolean;
   /** Said under the colours, e.g. that the case's own fans have no lights. */
@@ -27,7 +30,7 @@ interface Props {
 }
 
 /** Light picker: every choice is a round sample of what it looks like, for one position or for all of them. */
-export function FanLights({ light, zone, many, note, onLight }: Props) {
+export function FanLights({ light, zone, things = 'fans', many, note, onLight }: Props) {
   const [all, setAll] = useState(false);
   const everywhere = many && all;
   const set = (rgb: FanRgb, glow = light.glow) => onLight({ rgb, glow }, everywhere);
@@ -40,13 +43,13 @@ export function FanLights({ light, zone, many, note, onLight }: Props) {
         <span className="fe-lab">Lights</span>
         <b className="fl-now">{now}</b>
         {many && (
-          <div className="seg" role="group" aria-label="Which fans the lights go on">
+          <div className="seg" role="group" aria-label={`Which ${things} the lights go on`}>
             <button className={all ? '' : 'on'} aria-pressed={!all} onClick={() => setAll(false)}>{zone} only</button>
-            <button className={all ? 'on' : ''} aria-pressed={all} onClick={() => setAll(true)}>All fans</button>
+            <button className={all ? 'on' : ''} aria-pressed={all} onClick={() => setAll(true)}>All {things}</button>
           </div>
         )}
       </div>
-      <div className="fl-row" role="group" aria-label={everywhere ? 'Lights for all fans' : `${zone} lights`}>
+      <div className="fl-row" role="group" aria-label={everywhere ? `Lights for all ${things}` : `${zone} lights`}>
         <button className={`fl-dot off${light.rgb === 'none' ? ' on' : ''}`} aria-pressed={light.rgb === 'none'} aria-label="Off" title="Off" onClick={() => set('none')} />
         <button className={`fl-dot rainbow${light.rgb === 'rainbow' ? ' on' : ''}`} aria-pressed={light.rgb === 'rainbow'} aria-label="Rainbow" title="Rainbow" onClick={() => set('rainbow')} />
         {COLOURS.map((c) => (

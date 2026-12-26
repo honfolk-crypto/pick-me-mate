@@ -12,6 +12,8 @@ top, and the graphics card's own (one 16-pin, or one to three 8-pins). `apps/web
 - A cable takes the first way that clears the memory, cooler, fans, card, tubes, shroud and glass. If there is none it is
   **left out**, never drawn through a part.
 
+Lit extension cables (Strimers) take the same ways: see `docs/STRIMERS.md`.
+
 `cables.test.ts` builds one PC in each case shape and checks that no wire touches another part.
 
 ## Best guesses

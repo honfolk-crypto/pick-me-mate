@@ -1,14 +1,15 @@
-import { CATEGORIES, formatPrice, type PartDto } from '@pcbuilder/shared';
+import { CATEGORIES, strimerBill, formatPrice, type PartDto } from '@pcbuilder/shared';
 import { Link } from 'react-router-dom';
 import { brandInName, partName, priceOf, priceSource } from '../format';
 import type { PricedFanBill } from '../lib/fanCatalog';
 import type { BuilderState } from '../store';
 import { PartImage } from './PartImage';
+import { StrimerPicture } from './CableEditor';
 
 export const dollars = (cents: number) => formatPrice(Math.round(cents / 100) * 100).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
 interface Props {
-  state: Pick<BuilderState, 'parts' | 'extra'>;
+  state: Pick<BuilderState, 'parts' | 'extra' | 'strimers'>;
   fanBill: PricedFanBill | null;
   totalCents: number;
   /** Where a part's name links to, such as its details page over the builder. */
@@ -50,6 +51,14 @@ export function BuildParts({ state, fanBill, totalCents, partLink }: Props) {
             <td className="num">~{dollars(fanBill.plain.cents)}</td>
           </tr>
         )}
+        {strimerBill(state.strimers).lines.map(({ cable, strimer: s }) => (
+          <tr key={cable}>
+            <th scope="row">Lit cable</th>
+            <td className="bp-img"><StrimerPicture strimer={s} size={44} /></td>
+            <td><a href={s.price?.url ?? s.makerUrl} target="_blank" rel="noopener noreferrer">{s.brand} {s.name}</a></td>
+            <td className="num">{s.price ? <>{dollars(s.price.cents)}<div className="hint small">{s.price.store}</div></> : <span className="hint">No price</span>}</td>
+          </tr>
+        ))}
       </tbody>
       <tfoot>
         <tr><th scope="row" colSpan={3}>Total</th><td className="num"><b>{dollars(totalCents)}</b></td></tr>

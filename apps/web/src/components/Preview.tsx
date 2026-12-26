@@ -2,6 +2,7 @@ import { CATEGORIES, fanCount, formatPrice, zoneFanSlug, stockReverse, zoneRever
 import { lazy, Suspense, useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { asFan, useFanCatalog } from '../lib/fanCatalog';
 import { renderScene, type SceneInput } from '../lib/renderSvg';
+import type { CablesDrawn } from '../lib/scene3d';
 import { caseOf, typed, type BuilderState } from '../store';
 import { PumpScreenControls } from './PumpScreen';
 import { pumpColours, pumpLookFor } from '../lib/pumpLookList';
@@ -29,13 +30,14 @@ interface Props {
   state: BuilderState;
   onSelect: (id: string) => void;
   onLcd: (lcd: LcdChoice) => void;
+  onCables?: (c: CablesDrawn) => void;
   /** Opens the case picker from the empty preview. */
   onChooseCase?: () => void;
   /** Fill the box it sits in, with only the picture and its buttons (the builder). */
   fill?: boolean;
 }
 
-export function Preview({ state, onSelect, onLcd, onChooseCase, fill = false }: Props) {
+export function Preview({ state, onSelect, onLcd, onCables, onChooseCase, fill = false }: Props) {
   const c = caseOf(state);
   const p = state.parts;
   const fanCat = useFanCatalog();
@@ -89,10 +91,11 @@ export function Preview({ state, onSelect, onLcd, onChooseCase, fill = false }: 
         reverse,
         thick,
         lcd: state.lcd,
+        strimers: state.strimers,
         selected: state.sel,
         spin: state.spin,
       }),
-    [c, p, state.radPos, state.radTubes, state.gpuMount, state.gpuKit, fans, reverse, thick, state.lcd, state.sel, state.spin],
+    [c, p, state.radPos, state.radTubes, state.gpuMount, state.gpuKit, fans, reverse, thick, state.lcd, state.strimers, state.sel, state.spin],
   );
   const svg = useMemo(() => renderScene(scene), [scene]);
   const [mode, setModeState] = useState<Mode>(readMode);
@@ -142,7 +145,7 @@ export function Preview({ state, onSelect, onLcd, onChooseCase, fill = false }: 
   // The flat plan stands in where 3D can't be shown, without changing what this browser remembers.
   const view3d = (
     <Suspense fallback={<div className="stage three loading">Loading 3D view…</div>}>
-      <Viewer3D scene={scene} fill={fill} onFail={fill ? () => setModeState('flat') : undefined} />
+      <Viewer3D scene={scene} fill={fill} onFail={fill ? () => setModeState('flat') : undefined} onCables={onCables} />
     </Suspense>
   );
   if (fill) {

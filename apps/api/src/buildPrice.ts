@@ -1,4 +1,4 @@
-import { fanBill, type BuildData, type CaseSpecs, type CoolSpecs, type FanProduct, type Part, type PartDto } from '@pcbuilder/shared';
+import { fanBill, strimerBill, type BuildData, type CaseSpecs, type CoolSpecs, type FanProduct, type Part, type PartDto } from '@pcbuilder/shared';
 import type { Db } from './db';
 import { getPricedPartsBySlugs } from './repo';
 
@@ -6,10 +6,10 @@ const cents = (p: PartDto | undefined) => p?.best?.priceCents ?? p?.samplePriceC
 
 /**
  * A build's parts total in cents, worked out the same way as the builder's total (apps/web/src/lib/total.ts):
- * each part's cheapest in-stock offer, else its sample price, and fans priced from the fan layout by the box.
+ * each part's cheapest in-stock offer, else its sample price, and fans priced from the fan layout by the box, plus any Strimer cables.
  * Stored with shared builds so the gallery can sort and filter by price.
  */
-export async function priceBuild(db: Db, data: Pick<BuildData, 'parts' | 'extraStor' | 'fans' | 'radPos'>): Promise<number> {
+export async function priceBuild(db: Db, data: Pick<BuildData, 'parts' | 'extraStor' | 'fans' | 'radPos' | 'strimers'>): Promise<number> {
   const models = Object.values(data.fans ?? {}).map((z) => z.model).filter((s): s is string => !!s);
   const chosen = Object.values(data.parts).filter((s): s is string => !!s);
   const parts = await getPricedPartsBySlugs(db, [...new Set([...chosen, ...(data.extraStor ?? []), ...models])]);
@@ -30,5 +30,5 @@ export async function priceBuild(db: Db, data: Pick<BuildData, 'parts' | 'extraS
   });
   total += bill.plain.cents;
   for (const l of bill.lines) total += cents(by.get(l.slug)) * l.packs;
-  return total;
+  return total + strimerBill(data.strimers).cents;
 }

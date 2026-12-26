@@ -182,6 +182,15 @@ describe('accounts and saved builds', () => {
     expect((await app.inject({ method: 'POST', url: '/api/builds', payload: build({ gpuKit: '<script>' }) })).statusCode).toBe(400);
   });
 
+  it('keeps the Strimers picked for the power cables', async () => {
+    const strimers = { board: { model: 'wireless-24', rgb: 'static', glow: '#00e5ff', clip: 'White' } };
+    const saved = await app.inject({ method: 'POST', url: '/api/builds', payload: build({ strimers }) });
+    expect(saved.statusCode).toBe(201);
+    expect(json(await app.inject(`/api/builds/${json(saved).slug}`)).data.strimers).toEqual(strimers);
+    const bad = build({ strimers: { board: { ...strimers.board, model: '<script>' } } });
+    expect((await app.inject({ method: 'POST', url: '/api/builds', payload: bad })).statusCode).toBe(400);
+  });
+
   it('keeps the 3D fan model chosen for each fan position', async () => {
     const fans = { front: { size: 140, dir: 'in', model: 'fan-noctua-nf-a14x25-g2-pwm', slots: [{ on: true, color: 'Black', rgb: 'none', glow: '#00e5ff' }] } };
     const saved = await app.inject({ method: 'POST', url: '/api/builds', payload: build({ fans }) });

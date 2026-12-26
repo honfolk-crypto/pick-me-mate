@@ -1,5 +1,6 @@
 export * from './types';
 export * from './gpuKits';
+export * from './strimers';
 export * from './compat';
 export * from './fans';
 export * from './presets';

@@ -44,8 +44,11 @@ import {
   colourWord,
   screenMm,
   slotRect,
+  strimerById,
   railSlack,
   type FanSlot,
+  type CableId,
+  type StrimerChoice,
   type PumpScreen,
   type FanZoneState,
   type SlotRect,
@@ -78,7 +81,8 @@ import { measuredPump } from './pumpMeasured';
 import { psuLookFor } from './psuLookList';
 import { styledPsu, type PsuRegistry } from './psuStyles';
 import { ramLookFor } from './ramLookList';
-import { atxPlug, buildCable, gpuPlug, type Cable, type CablePlug, type Exit } from './cables';
+import { atxPlug, buildCable, gpuPlug, ribbonWidth, strimerPlug, type Cable, type CablePlug, type Exit } from './cables';
+import { guideLight } from './strimerLight';
 import { SEAT, STICK_T, styledRam } from './ramStyles';
 import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
 import { gpuBracket, styledGpu, blackBracket, ventsFor, type GpuRegistry } from './gpuStyles';
@@ -113,6 +117,8 @@ export interface Scene3dOptions {
   airflow: boolean;
 }
 
+export type CablesDrawn = Partial<Record<CableId, 'plain' | 'strimer'>>;
+
 /** Things the viewer animates every frame. */
 export interface PcModel {
   group: THREE.Group;
@@ -128,6 +134,8 @@ export interface PcModel {
   air?: AirflowMesh;
   /** Where the case's lit fans are and what colour, for the light they throw on the parts around them (fanGlow.ts). */
   fanLights?: FanLight[];
+  /** The power cables drawn, and whether each shows its Strimer; one with no clear way is missing. */
+  cables?: CablesDrawn;
   /** Whether the case is white or light-coloured. */
   pale?: boolean;
   /**
@@ -253,6 +261,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const textures = new Set<THREE.Texture>();
   const hueMaps = new Set<THREE.Texture>();
   const fanLights: FanLight[] = [];
+  const cablesDrawn: CablesDrawn = {};
   /** The cooler's tubes in short pieces, for the cables to keep clear of. */
   const tubeBoxes: THREE.Box3[] = [];
 
@@ -2049,26 +2058,48 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const found: Cable[] = [];
     const names: string[] = [];
     const holes = (at: THREE.Vector3[]): Exit[] => at.map((q) => ({ at: q }));
-    const lay = (name: 'board' | 'cpu' | 'gpu', p: CablePlug, exits: Exit[]) => {
+    /** Lay a cable along the first way that is clear, and say whether there was one. */
+    const lay = (name: CableId, p: CablePlug, exits: Exit[]): boolean => {
+      const reach = Math.max(11, ...p.shells.map((q) => Math.abs(q.at) + q.w / 2 + 2));
       // Heatsinks are boxed whole here, so one that wraps round a socket would seem to cover it: those don't count.
-      const by = new THREE.Box3().setFromPoints([-1, 1].flatMap((a) => [-1, 1].map((b) => p.at.clone().addScaledVector(p.row, a * 11).addScaledVector(new THREE.Vector3().crossVectors(p.out, p.row), b * 4))));
+      const by = new THREE.Box3().setFromPoints([-1, 1].flatMap((a) => [-1, 1].map((b) => p.at.clone().addScaledVector(p.row, a * reach).addScaledVector(new THREE.Vector3().crossVectors(p.out, p.row), b * 4))));
       by.min.z = -Infinity;
       by.max.z = Infinity;
       const own = name === 'gpu' ? cardBoxes : boardBoxes;
       const c = buildCable(p, exits, name === 'cpu' ? { ...space, own, obstacles: obstacles.filter((o) => !boardBoxes.has(o) || !o.intersectsBox(by)) } : { ...space, own });
-      if (!c) return;
+      if (!c) return false;
       found.push(c);
       names.push(name);
-      for (let i = 1; i < 12; i++) obstacles.push(new THREE.Box3().setFromCenterAndSize(c.curve.getPoint(i / 12), new THREE.Vector3(14, 14, 14)));
+      obstacles.push(...c.boxes);
+      const choice = p.strip && s.strimers?.[name];
+      cablesDrawn[name] = choice ? 'strimer' : (cablesDrawn[name] ?? 'plain');
+      if (choice) light(c, choice, name);
+      return true;
+    };
+    /** The Strimer picked for a cable. */
+    const picked = (name: CableId, plug?: string) => {
+      const q = strimerById(s.strimers?.[name]?.model);
+      return q && (!plug || q.plug === plug) ? q : null;
     };
     if (main) {
       const y = C.bd.y + main[1] + main[3] / 2;
-      if (main[3] > main[2]) lay('board', atxPlug(plug(main), Z, Y, 24), holes([...beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))), ...(behind ? NOTCH.map(([x, y1]) => at(x, y1)) : [])]));
+      const p = atxPlug(plug(main), Z, Y, 24);
+      const q = picked('board');
+      const exits = holes([...beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))), ...(behind ? NOTCH.map(([x, y1]) => at(x, y1)) : [])]);
+      if (main[3] > main[2] && !(q && lay('board', strimerPlug(p, q), exits))) lay('board', p, exits);
     }
-    for (const q of cpu) {
-      const x = C.bd.x + q[0] + q[2] / 2;
-      lay('cpu', atxPlug(plug(q), Z, X, 8), holes([14, 10, 20, 8].filter((up) => C.bd.y - up - 9 > R + t).map((up) => at(x, C.bd.y - up))));
-    }
+    const above = (x: number) => holes([14, 10, 20, 8].filter((up) => C.bd.y - up - 9 > R + t).map((up) => at(x, C.bd.y - up)));
+    const xOf = (q: MoboLayout['boxes'][number]) => C.bd.x + q[0] + q[2] / 2;
+    // A Strimer has both 8-pins on one band, so it covers two sockets standing side by side.
+    const eps = picked('cpu');
+    const pair = cpu.length ? cpu.filter((q) => Math.abs(xOf(q) - xOf(cpu[0]!)) < 30).slice(0, 2) : [];
+    const joined = () => {
+      const x = pair.reduce((n, q) => n + xOf(q), 0) / pair.length;
+      const p = atxPlug(plug(pair[0]!).setX(x - D / 2), Z, X, 8);
+      return lay('cpu', strimerPlug({ ...p, shells: pair.map((q) => ({ ...p.shells[0]!, at: xOf(q) - x })) }, eps!), above(x));
+    };
+    const lit = !!eps && pair.length > 0 && joined();
+    for (const q of cpu) if (!lit || !pair.includes(q)) lay('cpu', atxPlug(plug(q), Z, X, 8), above(xOf(q)));
     const card = group.children.find((o) => o.userData.plug);
     // Behind the tray it is fed from there, out of sight of the glass side.
     if (card && s.gpu && !farCard) {
@@ -2079,7 +2110,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const p = gpuPlug(socket, turn(new THREE.Vector3(0, 1, 0)), turn(new THREE.Vector3(1, 0, 0)), kind);
       // Failing a way from below, just above the card; else further up or down the tray.
       const ys = [-30, -45, -62, 40, 70, 100, 130, -90].map((d) => top + d).filter((y) => y > C.bd.y + 10 && y < Math.min(B, shrouded ? shroudTop(C) : B) - 20);
-      lay('gpu', p, [...fromBelow(socket, p), ...holes(ys.flatMap((y) => beside.map((x) => at(x, y))))]);
+      const ways = (w: CablePlug) => [...fromBelow(socket, w), ...holes(ys.flatMap((y) => beside.map((x) => at(x, y))))];
+      const q = picked('gpu', kind);
+      // An angled plug can be turned either way; down past the card is the usual one.
+      const tries = q ? (q.angled ? [-1, 1].map((d) => strimerPlug(p, q, new THREE.Vector3().crossVectors(p.out, p.row).multiplyScalar(d))) : [strimerPlug(p, q)]) : [];
+      tries.sort((a, b) => (a.leave?.y ?? 0) - (b.leave?.y ?? 0));
+      if (!tries.some((w) => lay('gpu', w, ways(w)))) lay('gpu', p, ways(p));
     }
     /**
      * The ways up to the card from below it, as builders route it: the case's own openings in the tray or the power supply's
@@ -2088,7 +2124,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     function fromBelow(socket: THREE.Vector3, p: CablePlug): Exit[] {
       const low = H / 2 - Math.min(...[...cardBoxes].map((q) => q.min.y));
       const [sx0, bh] = [socket.x + D / 2, boardSize(M)[1]];
-      const wide = p.cols.length * 2.15 * p.r;
+      const wide = ribbonWidth(p);
       const cover = new Set(obstacles.filter((q) => shroudBoxes.has(q)));
       const real = (C.inv || behind ? [] : cableHoles).flatMap(({ r: [x0, v0, x1, v1], y }): (Exit & { far: number })[] => {
         const [w, h] = [x1 - x0, v1 - v0];
@@ -2112,13 +2148,33 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const down = shrouded && top > low + 12 ? [edge + 30, edge + 14, edge + 50, sx0, sx0 + 40, sx0 - 40, sx0 - 80].flatMap((x) => [trayZ + 20, trayZ + 40].map((z): Exit => ({ at: P(x, top - 0.5, z), out: Y, along: X, into: cover }))) : [];
       return [...real.sort((a, b) => a.far - b.far).slice(0, 18), ...holes(drawn), ...down].map((q) => ({ ...q, under: H / 2 - low - 16 }));
     }
+    /** A Strimer's lights and clips, each in its own colours, and the light it throws on what is near. */
+    function light(c: Cable, l: StrimerChoice, name: CableId) {
+      const add = (g: THREE.BufferGeometry, m: THREE.Material, shadow: boolean) => {
+        geos.add(g);
+        const mesh = new THREE.Mesh(g, m);
+        mesh.castShadow = mesh.receiveShadow = shadow;
+        mesh.userData.strimer = name;
+        group.add(mesh);
+      };
+      if (l.rgb === 'none') add(c.lights!, mat({ color: '#eceff3', roughness: 0.35 }), true);
+      else {
+        const map = guideLight(l.rgb === 'rainbow');
+        if (l.rgb === 'rainbow') hueMaps.add(map);
+        const m = new THREE.MeshBasicMaterial({ map, color: l.rgb === 'rainbow' ? '#ffffff' : l.glow, toneMapped: false });
+        mats.add(m);
+        add(c.lights!, m, false);
+        fanLights.push({ row: `strimer ${name}`, at: c.curve.getPoint(0.5), flow: new THREE.Vector3(0, 0, 1), size: 60, depth: 8, colour: l.rgb === 'rainbow' ? null : l.glow, band: true });
+      }
+      add(c.clips!, mat({ color: l.clip === 'White' ? '#eceef1' : '#17181c', roughness: 0.55 }), true);
+    }
     if (!found.length) return;
     const sleeve = mat({ color: pale ? '#dfe1e5' : '#15161a', roughness: 0.82 });
     const shellM = mat({ color: pale ? '#cfd2d7' : '#0d0e11', roughness: 0.5 });
     const rubber = mat({ color: white ? '#3a3c41' : '#08090a', roughness: 0.95 });
     const dark = mat({ color: '#040405', roughness: 1 });
-    const one = (k: 'wires' | 'plugs' | 'grommet' | 'hole', m: THREE.Material) => {
-      const all = found.flatMap((c) => c[k] ?? []);
+    const one = (k: 'wires' | 'plugs' | 'grommet' | 'hole' | 'combs', m: THREE.Material, from = found) => {
+      const all = from.flatMap((c) => c[k] ?? []);
       if (!all.length) return;
       const g = mergeGeometries(all)!;
       for (const q of all) q.dispose();
@@ -2129,8 +2185,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       mesh.userData.ways = found.map((c) => c.curve);
       group.add(mesh);
     };
-    one('wires', sleeve);
-    one('plugs', shellM);
+    one('wires', sleeve, found.filter((c) => !c.lights));
+    one('plugs', shellM, found.filter((c) => !c.lights));
+    // A Strimer's own cable is white and its plugs black, whatever the power supply's colour.
+    const strips = found.filter((c) => c.lights);
+    one('wires', mat({ color: '#e6e8ec', roughness: 0.6 }), strips);
+    one('plugs', mat({ color: '#0d0e11', roughness: 0.5 }), strips);
+    one('combs', mat({ color: '#dfe5ec', roughness: 0.25 }), strips);
     // With the tray open round the board, cables go past its edges and need no holes.
     if (!behind) (one('grommet', rubber), one('hole', dark));
     else for (const c of found) (c.grommet?.dispose(), c.hole?.dispose());
@@ -2364,6 +2425,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     air,
     fanLights: over ? fanLights.map((l) => ({ ...l, at: l.at.clone().applyMatrix4(over), flow: l.flow.clone().applyMatrix4(over) })) : fanLights,
     over,
+    cables: cablesDrawn,
     pale: white,
     size: [real.D, C.ft === undefined ? real.H + 10 : real.H, real.W],
     dispose: () => {

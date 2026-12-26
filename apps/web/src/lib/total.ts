@@ -1,4 +1,4 @@
-import { CATEGORIES, type PartDto } from '@pcbuilder/shared';
+import { CATEGORIES, strimerBill, type PartDto } from '@pcbuilder/shared';
 import { priceOf, sourceOf, type PricedSource } from '../format';
 import type { BuilderState } from '../store';
 import { pricedFanBill } from './fanCatalog';
@@ -15,14 +15,16 @@ export interface BuildTotal {
 
 /**
  * The estimated parts total in cents, plus how many parts have a live, sample or no price. Fans are priced from the
- * fan layout: each fan product as many boxes as its installed fans need (a 3-pack covers three), plus plain fans.
+ * fan layout: each fan product as many boxes as its installed fans need (a 3-pack covers three), plus plain fans. Strimer cables are
+ * added at their store price.
  */
-export function buildTotal(state: Pick<BuilderState, 'parts' | 'extra' | 'fans' | 'radPos'>, fanCatalog: Map<string, PartDto> = new Map()): BuildTotal {
+export function buildTotal(state: Pick<BuilderState, 'parts' | 'extra' | 'fans' | 'radPos'> & Partial<Pick<BuilderState, 'strimers'>>, fanCatalog: Map<string, PartDto> = new Map()): BuildTotal {
   const p = state.parts;
   const all = [...CATEGORIES.filter(({ key }) => p[key]).map(({ key }) => p[key]!), ...state.extra];
   const bill = pricedFanBill(state, fanCatalog);
+  const strimers = strimerBill(state.strimers);
   const priced = all.filter((part) => part !== p.fan);
-  const cents = priced.reduce((t, part) => t + (priceOf(part)?.cents ?? 0), 0) + bill.cents;
+  const cents = priced.reduce((t, part) => t + (priceOf(part)?.cents ?? 0), 0) + bill.cents + strimers.cents;
   const sources: Record<PricedSource, number> = { store: 0, pgrid: 0, sample: 0 };
   const add = (part: PartDto | null | undefined) => {
     const s = part ? sourceOf(part) : 'none';
@@ -31,11 +33,12 @@ export function buildTotal(state: Pick<BuilderState, 'parts' | 'extra' | 'fans' 
   priced.forEach(add);
   for (const l of bill.lines) if (l.packs) add(l.slug === p.fan?.slug ? p.fan : fanCatalog.get(l.slug));
   if (bill.plain.cents > 0) sources.sample++;
+  sources.store += strimers.priced;
   return {
     cents,
     count: all.length,
     live: all.filter((part) => part.best).length,
-    unpriced: all.filter((part) => !priceOf(part)).length,
+    unpriced: all.filter((part) => !priceOf(part)).length + strimers.unpriced,
     sources,
   };
 }

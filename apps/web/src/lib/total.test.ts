@@ -29,6 +29,14 @@ describe('build total price labels', () => {
     expect(t.unpriced).toBe(1);
   });
 
+  it('adds Strimers at their store price, and counts one without a price', () => {
+    const lit = { rgb: 'rainbow', glow: '#ffffff', clip: 'Black' };
+    const t = buildTotal({ ...state, strimers: { board: { ...lit, model: 'wireless-24' }, gpu: { ...lit, model: 'plus-v2-16-8' } } } as any);
+    expect(t.cents).toBe(102000 + 11600);
+    expect(t.sources.store).toBe(2);
+    expect(t.unpriced).toBe(2);
+  });
+
   it('labels a mixed total and says which parts have no price', () => {
     const t = buildTotal(state);
     expect(totalSourceShort(t.sources)).toBe('1 store · 1 Pgrid · 1 sample');

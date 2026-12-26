@@ -40,7 +40,7 @@ export function Summary() {
         const data = withCurrentParts(stored.data);
         const { parts, extra } = await loadBuildParts(data);
         if (!live) return;
-        const state = reducer(initialState, { type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, gpuKit: data.gpuKit, fans: data.fans, lcd: data.lcd });
+        const state = reducer(initialState, { type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, gpuKit: data.gpuKit, fans: data.fans, lcd: data.lcd, strimers: data.strimers });
         setBuild({ state, name: stored.name, slug: stored.saved?.slug ?? null });
       } finally {
         if (live) setLoading(false);

@@ -1,11 +1,11 @@
 import { Fragment, useState, type ReactNode } from 'react';
-import { amazonUrl, CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, effectiveGpuKit, CABLE_ONLY, gpuKitsFor, gpuMountSpec, gpuMounts, fanCount, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
+import { amazonUrl, strimerBill, CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, effectiveGpuKit, CABLE_ONLY, gpuKitsFor, gpuMountSpec, gpuMounts, fanCount, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
 import { isPgrid, priceOf, specLine, partName, brandInName } from '../format';
 import { PartImage } from './PartImage';
 import { hasCadModel } from '../lib/cadList';
 import { pricedFanBill, useFanCatalog } from '../lib/fanCatalog';
 import { FanTags } from './FanTags';
-import { PriceFrom, RowPrice, StorePrices } from './PriceCompare';
+import { PriceFrom, RowPrice, SourceTag, StorePrices } from './PriceCompare';
 import { caseOf, typed, type BuilderState } from '../store';
 
 interface Props {
@@ -20,6 +20,7 @@ interface Props {
   onGpuMount: (mount: GpuMountKind) => void;
   onGpuKit: (kit: string) => void;
   onEditFans: () => void;
+  onEditCables: () => void;
   /** Open a part's details page. */
   onDetails?: (p: PartDto) => void;
 }
@@ -28,13 +29,14 @@ interface Props {
  * The build's parts, one short row each: picture, name and price. Pressing a row opens it, one at a time, to show the
  * specs, where the price is from, any choices (radiator position, card mounting) and the buttons.
  */
-export function PartsList({ state, problems, onChoose, onRemove, onAddDrive, onRemoveDrive, onRadPos, onRadTubes, onGpuMount, onGpuKit, onEditFans, onDetails }: Props) {
+export function PartsList({ state, problems, onChoose, onRemove, onAddDrive, onRemoveDrive, onRadPos, onRadTubes, onGpuMount, onGpuKit, onEditFans, onEditCables, onDetails }: Props) {
   const c = caseOf(state);
   const cool = typed<CoolSpecs>(state.parts.cool);
   const radOptions = radiatorOptions(c, cool, state.gpuMount);
   const radZone = c && state.radPos ? c.specs.zones.find((z) => z.id === state.radPos) ?? null : null;
   const tubes = radZone ? effectiveTubeEnd(radZone, state.radTubes) : null;
   const fans = fanCount(state.fans);
+  const lit = strimerBill(state.strimers);
   const fanCat = useFanCatalog();
   const bill = pricedFanBill(state, fanCat);
   const freeCount = bill.free;
@@ -186,6 +188,19 @@ export function PartsList({ state, problems, onChoose, onRemove, onAddDrive, onR
               {caseFanLine && caseFanLine.fans > 0 && <small>{caseFanLine.fans} priced under Case Fans</small>}
             </span>
             <span className="prow-price">{layoutCents > 0 && fans > 0 ? <b>{formatPrice(layoutCents)}</b> : <span className="edit">Edit fans</span>}</span>
+          </button>
+        </li>
+      )}
+      {state.parts.psu && (
+        <li className="prow">
+          <button className="prow-head" onClick={onEditCables}>
+            <span className="prow-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7c6 0 6 10 16 10M4 11c5 0 5 10 16 10M4 3c7 0 7 10 16 10" /></svg></span>
+            <span className="prow-name">
+              <small>Power cables</small>
+              <b>{lit.lines.length ? `${lit.lines.length} lit cable${lit.lines.length > 1 ? 's' : ''}` : 'Plain cables'}</b>
+              {lit.lines.map((l) => <small key={l.cable}>{l.strimer.brand} {l.strimer.name}</small>)}
+            </span>
+            <span className="prow-price store">{lit.cents > 0 ? <><b>{formatPrice(lit.cents)}</b><SourceTag source="store" /></> : <span className="edit">Add lights</span>}</span>
           </button>
         </li>
       )}

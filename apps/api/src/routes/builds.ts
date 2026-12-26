@@ -24,6 +24,13 @@ const lcdSchema = z.object({
   finish: z.number().int().min(0).max(5).optional(),
 });
 
+const strimer = z.object({
+  model: z.string().max(40).regex(/^[a-z0-9-]+$/),
+  rgb: z.enum(['none', 'static', 'rainbow']),
+  glow: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  clip: z.enum(['Black', 'White']),
+});
+
 export const buildDataSchema = z.object({
   parts: selectionSchema,
   extraStor: extraStorSchema.optional(),
@@ -33,6 +40,7 @@ export const buildDataSchema = z.object({
   gpuKit: z.string().max(40).regex(/^[a-z0-9-]+$/).nullable().optional(),
   fans: z.record(z.string().max(40), zoneState).refine((f) => Object.keys(f).length <= 12, 'Too many fan zones'),
   lcd: lcdSchema.optional(),
+  strimers: z.object({ board: strimer.optional(), cpu: strimer.optional(), gpu: strimer.optional() }).optional(),
   v: z.number().int().min(1).max(9).optional(),
 });
 

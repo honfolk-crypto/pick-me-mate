@@ -40,7 +40,7 @@ export function BuildPage() {
         const { parts, extra } = await loadBuildParts(data);
         if (!live) return;
         setBuild(got);
-        setState(reducer(initialState, { type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, gpuKit: data.gpuKit, fans: data.fans, lcd: data.lcd }));
+        setState(reducer(initialState, { type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, gpuKit: data.gpuKit, fans: data.fans, lcd: data.lcd, strimers: data.strimers }));
       } catch (e) {
         if (live) setError(e instanceof ApiError && e.status === 404 ? 'This build has been deleted, or the link is not right.' : e instanceof Error ? e.message : 'Could not open that build');
       }

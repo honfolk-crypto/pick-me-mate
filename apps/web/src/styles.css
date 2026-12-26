@@ -589,6 +589,10 @@ button.choose span{font-size:17px;line-height:1}
 .fc-tile.on{box-shadow:inset 0 0 0 1px var(--accent)}
 .fc-more{width:100%;margin-top:8px}
 
+/* Power cables tab. */
+.ce-intro{margin:4px 0 12px}
+.fe-body>p.ce-hidden{color:var(--warn)}
+
 /* Lights: each button is a sample of the light. */
 .fl{display:flex;flex-direction:column;gap:8px}
 .fl-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
