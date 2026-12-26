@@ -88,13 +88,14 @@ Rock TF 2 did so on Mini-ITX in 8. Both say so in their notes. No fit rule block
 
 | Cooler | What is not confirmed |
 | --- | --- |
-| FROZN A620 PRO SE | No straight-on picture: tower depth, gap and heights follow the Peerless Assassin 120 SE |
+| FROZN A620 PRO SE | No straight-on picture: tower depth, gap and heights follow the Peerless Assassin 120 SE. Caps and fan are drawn by eye from ID-Cooling's angled pictures |
 | Dark Rock 5 | Only its overall size is published: fins follow the Dark Rock Pro 5 |
 | NH-D9L, NH-C14S | Tower depth, and thickness of the fin block |
 | NH-U14S, Dark Rock 5 | How far the tower sits from the middle of the base (drawn centred) |
 | Phantom Spirit 120 Vision EVO | One picture and a drawing. The picture on its screen is an example |
 | Digital displays | Readings are examples, as in the makers' pictures. Thermalright's screens read from the side, so they stand upright in a case |
-| Fuma 3, SE-214-XT | Fin count and heights by eye |
+| Fuma 3 | Fin count and heights by eye |
+| SE-214-XT | Fin count by eye. Pipe ends and top plate are read from the maker's picture from above. The real fan's lights are fixed (ID-Cooling calls them Random Spectrum); here they take any colour |
 
 On a Mini-ITX board in the Lian Li A3-mATX, the deepest single towers (AK500, Fuma 3, NH-D15S) are drawn up to 5 mm into
 the rear fan's frame. Whether they touch in the real case is not known; the compatibility check has no figure for it.

@@ -84,7 +84,7 @@ Vision in every case against the memory and graphics card.
   Vision, 28 mm, lit blades), Hyper Vision fans (corner arcs), the TL-UB36 / Wonder Vision one-piece frame (corner
   strips) and TL-M12Q (Core Matrix, dashed corner lines); Lian Li Galahad II LCD RGB fans (lit blades), SL-INF and TL;
   Corsair RX120 (TITAN 360 RX RGB). A fan model picked for that position replaces them. The HydroShift II CL has its own UNI FAN CL
-  Wireless fans; the PANORAMA SE keeps plain ones. The TL-M12Q's lit sides are drawn flush, 2 mm less on each side.
+  Wireless fans; the PANORAMA SE has the ROTA SL's (read by eye from TRYX's picture). The TL-M12Q's lit sides are drawn flush, 2 mm less on each side.
 - TRYX HOLO: the display box is drawn straight, and the pump controls say it turns up to 60°. Drawing it turned
   would need the swing axis measured, so it isn't offered.
 - Not drawn: Thermaltake ST360 Ultra (sold out, not in the catalogue). ASUS TUF Gaming LC III LCD and Prime LC LCD: ASUS

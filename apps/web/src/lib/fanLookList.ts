@@ -4,7 +4,7 @@
  * (cadList.ts) use that instead. Kept apart from fanStyles.ts so the parts picker can tag them without three.js.
  */
 
-import { colourBase } from '@pcbuilder/shared';
+import { colourBase, type CaseSpecs } from '@pcbuilder/shared';
 
 /** Fans built from measurements of the maker's straight-on pictures (fanMeasured.ts). */
 export type MeasuredLookId =
@@ -158,6 +158,8 @@ export type MeasuredLookId =
   | 'tl-ub24'
   | 'wonder-tornado'
   | 'id-214'
+  // Not a real model: the lit fans that come with a case, where the maker doesn't name them (see CASE_FAN_LOOKS).
+  | 'case-argb'
   | 'cg-t12'
   | 'pure-wings-2'
   | 'bq-tf'
@@ -357,7 +359,8 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'tl-ub24': { sizes: [120], uni: 2 },
   'id-af125': { sizes: [120], unlit: 1 },
   'wonder-tornado': { sizes: [120], unlit: 1 },
-  'id-214': { sizes: [120], unlit: 1 },
+  'id-214': { sizes: [120] },
+  'case-argb': { sizes: [120, 140, 160, 170, 180, 200] },
   'cg-t12': { sizes: [120], unlit: 1 },
   'pure-wings-2': { sizes: [120], unlit: 1 },
   'm25-rgb-30': { sizes: [120], depth: { 120: 30 } },
@@ -568,13 +571,13 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
 /**
  * The fans an AIO comes with, by cooler slug, drawn on its radiator in their own look (from the maker's spec and
  * product photos in the AIO looks sheet, see docs/AIO_LOOKS.md). A colour that comes with other fans is listed too. A fan model picked for that position still wins.
- * Coolers left out (PANORAMA SE) come with fans nobody has sheeted, so they keep the plain fan.
  */
 export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
   'cool-tryx-holo-argb-360': 'fobr',
   'cool-tryx-panorama-argb-240': 'rota-sl',
   'cool-tryx-panorama-argb-280': 'rota-sl',
   'cool-tryx-panorama-argb-360': 'rota-sl',
+  'cool-tryx-panorama-se-360': 'rota-sl',
   'cool-tryx-panorama-se-v2-360': 'fobr',
   'cool-tryx-stage-argb-360': 'rota-sl',
   'cool-thermaltake-magfloe-360-ultra-argb-sync': 'swafan-ex',
@@ -784,6 +787,58 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
 export function aioFanLookFor(coolerSlug: string | null | undefined, size: number): FanLookId | null {
   const look = coolerSlug ? (AIO_FAN_LOOKS[coolerSlug] ?? AIO_FAN_LOOKS[colourBase(coolerSlug)]) : undefined;
   return look && LOOK_INFO[look].sizes.includes(size) ? look : null;
+}
+
+/**
+ * The fans that come with a case, where its maker names the model and we have that fan's look: one look for all of its
+ * positions, or one for each position. Fans in a size the look isn't made in, and cases left out, get a plain fan: frosted
+ * blades that light up if the case's fans do, dark ones if not.
+ * Every colour of a case shares its entry.
+ */
+export const CASE_FAN_LOOKS: Record<string, FanLookId | Record<string, FanLookId>> = {
+  'case-nzxt-h2-flow': 'f120q',
+  'case-nzxt-h3-flow': 'f120q',
+  'case-nzxt-h5-flow-2024': 'f120q',
+  'case-nzxt-h5-flow-rgb-2024': { front: 'f360-rgb-core', rear: 'f120q' },
+  'case-nzxt-h6-flow': 'f120q',
+  'case-nzxt-h7-flow-2024': 'f120q',
+  'case-nzxt-h9-flow-2023': 'f120q',
+  'case-nzxt-h9-flow-2025': 'f120q',
+  'case-nzxt-h9-elite': { side: 'f120-duo', rear: 'f120q' },
+  'case-corsair-3500x-argb': 'rs120',
+  'case-corsair-frame-4000d-wood-rs': 'rs120-black',
+  'case-corsair-frame-4500x': 'rs120-r',
+  'case-corsair-frame-4500x-lx-r': 'lx120-r',
+  'case-corsair-frame-5000d-rs': 'rs120-black',
+  'case-corsair-frame-5000d-wood-rs': 'rs120-black',
+  'case-corsair-air-5400-rs-r-argb': 'rs120-r',
+  'case-corsair-air-5400-lx-r-rgb': 'lx120-r',
+  'case-be-quiet-light-base-500': { side: 'pure-wings-3-r', rear: 'pure-wings-3' },
+  'case-be-quiet-light-base-500-lx': 'light-wings-lx',
+  'case-be-quiet-light-base-600-lx': 'light-wings-lx',
+  'case-be-quiet-light-base-900-fx': 'light-wings-lx',
+  'case-be-quiet-pure-base-501-airflow': 'pure-wings-3',
+  'case-be-quiet-pure-base-501-dx': 'pure-wings-3',
+  'case-be-quiet-shadow-base-800': 'pure-wings-3',
+  'case-be-quiet-shadow-base-800-dx': 'pure-wings-3',
+  'case-be-quiet-shadow-base-800-fx': 'light-wings-7',
+  'case-fractal-design-epoch': 'momentum',
+  'case-fractal-design-meshify-3-rgb': 'momentum-rgb',
+  'case-fractal-design-meshify-3-xl-rgb': 'momentum-rgb',
+  'case-phanteks-eclipse-g400a': 'm25-rgb',
+  'case-cooler-master-masterframe-600': 'mobius-120',
+  'case-cooler-master-masterframe-600-silver': 'sickleflow-argb',
+  'case-cooler-master-haf-500': { rear: 'sickleflow-argb' },
+};
+
+/** The look of the fans a case came with, for a position they came in. */
+export function caseFanLookFor(caseSlug: string | null | undefined, stock: CaseSpecs['stock'] | undefined, zone: string, size: number): FanLookId | null {
+  const came = caseSlug ? stock?.find(([id, , mm]) => id === zone && mm === size) : undefined;
+  if (!caseSlug || !came) return null;
+  const own = CASE_FAN_LOOKS[caseSlug] ?? CASE_FAN_LOOKS[colourBase(caseSlug)];
+  const look = typeof own === 'string' ? own : own?.[zone];
+  if (look && LOOK_INFO[look].sizes.includes(size)) return look;
+  return came[3] === 'rgb' && LOOK_INFO['case-argb'].sizes.includes(size) ? 'case-argb' : null;
 }
 
 /** Whether the 3D view draws this fan in its own look. */

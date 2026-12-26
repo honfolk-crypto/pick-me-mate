@@ -205,10 +205,11 @@ export const GPU_TOPS: Partial<Record<GpuLookId, GpuTop>> = {
     window: '#cfcbe0',
   },
   'gb-low': {
-    ...plain(0.42),
+    // Open to both ends: the board stands over the fins on its own.
+    low: [[0, 0.44], [1, 0.44]],
     pieces: [
-      { col: '#3a3c40', fin: 'gloss', p: [[0.05, 0.05], [0.42, 0.05], [0.4, 0.34], [0.08, 0.34]] },
-      { col: '#1b1c1f', fin: 'gloss', p: [[0.425, 0.05], [0.96, 0.05], [0.96, 0.34], [0.405, 0.34]] },
+      { col: '#1a1b1e', up: 0.25, p: [[0.03, 0.4], [0.406, 0.4], [0.985, 0.4], [0.985, 0.22], [0.96, 0.1], [0.085, 0.1]] },
+      { col: '#b4b5b7', fin: 'coated', up: 0.6, p: [[0.046, 0.395], [0.406, 0.395], [0.461, 0.136], [0.0975, 0.136]] },
     ],
   },
   // A brushed silver name plate with slanted ends at the bracket end, thin seams, and open fins from end to end.
