@@ -18,6 +18,18 @@ are close estimates, not measurements.
 | `air-fusion-3` | Formula V Line Air Fusion 3, Reverse | The Air Fusion block for three fans: rounded-square openings, one lit outline round all three, stacked side lines on the long sides and both ends, spun-metal hubs with lit rings | Blade count (about 9) read off renders |
 | `rx120` | Corsair iCUE LINK RX120 RGB (the fans of the iCUE LINK TITAN 360 RX RGB) | Plain square frame, 7 frosted blades lit from 8 hub LEDs, black cap, 9 vanes at the back | The back vanes are drawn straight, not curved |
 
+## Fans that come with a case
+
+`CASE_FAN_LOOKS` in `fanLookList.ts` gives a case the look of the fans it ships with, where its maker names the model and we
+have it: NZXT F120Q, F140Q, F120 RGB Duo and F360 RGB Core; Corsair RS and LX-R; be quiet! Pure Wings 3, Light Wings and
+Light Wings LX; Fractal Momentum; Phanteks M25 Gen2 D-RGB; Cooler Master Mobius and SickleFlow ARGB. A fan picked for that
+position, or under Case Fans, replaces them.
+
+Other lit case fans get `case-argb`, a plain fan with frosted blades and no maker's marks. It is not a real model: blade
+shape and hub are the usual ones. Other unlit ones keep the plain dark fan. The first M25 (XT Pro Ultra, XT View) is not
+the Gen2, so it isn't drawn as one. The Shadow Base 800 FX is drawn with the standard Light Wings, not the high-speed one:
+be quiet! doesn't say which.
+
 ## Fans built from measurements
 
 These are built in `apps/web/src/lib/fanMeasured.ts` from numbers read off the makers' straight-on pictures, scaled to the

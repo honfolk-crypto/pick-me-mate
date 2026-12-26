@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { api } from './api';
 import { AchievementIcon } from './components/AchievementIcon';
 import { LevelFan } from './components/LevelFan';
+import { MineTabs } from './components/MineTabs';
 import { SiteHeader } from './components/SiteHeader';
 import { useAchievements } from './lib/achievements';
 
@@ -25,6 +26,7 @@ export function AchievementsPage() {
     <>
       <SiteHeader />
       <main className="page ach-page">
+        <MineTabs />
         <section className="card ach-hero">
           <LevelFan level={level.level} size={112} lit />
           <div className="ach-sum">

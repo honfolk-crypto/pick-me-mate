@@ -69,7 +69,7 @@ import { cadFanForSize } from './cadList';
 import { cadModel, cadSize, noctuaFan } from './cadModels';
 import { COOLER_LOOKS, coolerCadFan } from './coolerLookList';
 import { measuredCooler } from './coolerMeasured';
-import { LOOK_INFO, aioFanLookFor, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
+import { LOOK_INFO, aioFanLookFor, caseFanLookFor, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
 import { hueStrip } from './fanKit';
 import { styledFan } from './fanStyles';
 import { PUMP_LOOK_INFO, measuredPumpFor, pumpColour, pumpFinish, pumpLookFor, aioWhite } from './pumpLookList';
@@ -1184,7 +1184,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * What fan slot i of a position draws: the maker's model, a look of its own (and its share of a one-piece frame), and
    * its frame thickness (mm). The radiator's fans are the ones the AIO comes with, in their own look where we have it,
    * unless a fan model is picked for that position; otherwise the position's fan model, or the fans picked under Case
-   * Fans. Thickness comes from the catalogue (the AIO's `ft`, the fan's `t`), else the look, else 25 mm.
+   * Fans, or the ones that came with the case. Thickness comes from the catalogue (the AIO's `ft`, the fan's `t`), else the look, else 25 mm.
    */
   const slotFan = (z: Zone, i: number): { cad: THREE.Group | null; look: FanLookId | null; seg?: { i: number; n: number }; d: number } => {
     const zs = s.fans[z.id]!;
@@ -1192,7 +1192,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const aio = withRad && !zs.model ? aioFanLookFor(L?.slug, zs.size) : null;
     const own = withRad && !zs.model ? coolerCadFan(L?.slug) : null;
     const cad = aio ? null : own ? cadModel(own) : cadFor(zs);
-    let look = aio ?? (cad || zs.model === 'none' ? null : fanLookFor(zs.model ?? s.fan?.slug, zs.size));
+    // The case's own fans, until others are picked. Lights turned on for a fan that has none make it another, plain fan.
+    const came = withRad || zs.model || s.fan ? null : caseFanLookFor(cp.slug, C.stock, z.id, zs.size);
+    const stock = came && LOOK_INFO[came].unlit && zs.slots[i]!.rgb !== 'none' ? null : came;
+    let look = aio ?? (cad || zs.model === 'none' ? null : (stock ?? fanLookFor(zs.model ?? s.fan?.slug, zs.size)));
     // A one-piece frame (FOBR 360, Air Fusion 3, Thermaltake and Thermalright unibody AIO fans) only where the position
     // takes exactly its fans, all on and all on the radiator or all off it; elsewhere it can't be fitted, so a plain fan
     // is drawn. An AIO's own unibody covers its radiator's fans, the first ones of the row.
@@ -1211,7 +1214,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         seg = { i: zs.slots.slice(0, n).filter((_, k) => at(k) < at(i)).length, n };
       }
     }
-    const d = aio ? (L?.specs.ft ?? lookDepth(aio, zs.size)) : cad ? 25 : (s.thick?.[z.id] ?? (look ? lookDepth(look, zs.size) : (z.own?.[zs.size]?.t ?? 25)));
+    const d = aio ? (L?.specs.ft ?? lookDepth(aio, zs.size)) : cad ? 25 : (s.thick?.[z.id] ?? (look && look !== 'case-argb' ? lookDepth(look, zs.size) : (z.own?.[zs.size]?.t ?? 25)));
     return { cad, look, seg, d };
   };
   /**
@@ -2049,13 +2052,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const found: Cable[] = [];
     const names: string[] = [];
     const holes = (at: THREE.Vector3[]): Exit[] => at.map((q) => ({ at: q }));
-    const lay = (name: 'board' | 'cpu' | 'gpu', p: CablePlug, exits: Exit[]) => {
+    const lay = (name: 'board' | 'cpu' | 'gpu', p: CablePlug, exits: Exit[], low = 0) => {
       // Heatsinks are boxed whole here, so one that wraps round a socket would seem to cover it: those don't count.
       const by = new THREE.Box3().setFromPoints([-1, 1].flatMap((a) => [-1, 1].map((b) => p.at.clone().addScaledVector(p.row, a * 11).addScaledVector(new THREE.Vector3().crossVectors(p.out, p.row), b * 4))));
       by.min.z = -Infinity;
       by.max.z = Infinity;
       const own = name === 'gpu' ? cardBoxes : boardBoxes;
-      const c = buildCable(p, exits, name === 'cpu' ? { ...space, own, obstacles: obstacles.filter((o) => !boardBoxes.has(o) || !o.intersectsBox(by)) } : { ...space, own });
+      const c = buildCable(p, exits, name === 'cpu' ? { ...space, own, obstacles: obstacles.filter((o) => !boardBoxes.has(o) || !o.intersectsBox(by)) } : { ...space, own, bounds: low ? space.bounds.clone().expandByPoint(space.bounds.min.clone().setZ(space.bounds.min.z - low)) : space.bounds });
       if (!c) return;
       found.push(c);
       names.push(name);
@@ -2063,7 +2066,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     };
     if (main) {
       const y = C.bd.y + main[1] + main[3] / 2;
-      if (main[3] > main[2]) lay('board', atxPlug(plug(main), Z, Y, 24), holes([...beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))), ...(behind ? NOTCH.map(([x, y1]) => at(x, y1)) : [])]));
+      // Through the case's own opening in the wall beside the board, where it has one; else a hole in the tray.
+      const wall = cableHoles.filter((q) => q.deep && y > q.r[1] - 10 && y < q.r[3] + 10).flatMap(({ r, deep }) => [0, 15, -15, 30, -30].map((d): Exit => ({ at: P((r[0] + r[2]) / 2, Math.max(r[1] + 28, Math.min(r[3] - 28, y + d)), trayZ - deep!), along: Y, real: true })));
+      if (main[3] > main[2] && wall.length) lay('board', atxPlug(plug(main), Z, Y, 24), wall, Math.max(...cableHoles.map((q) => q.deep ?? 0)) + 6);
+      else if (main[3] > main[2]) lay('board', atxPlug(plug(main), Z, Y, 24), holes([...beside.flatMap((x) => [0, 15, -15].map((d) => at(x, y + d))), ...(behind ? NOTCH.map(([x, y1]) => at(x, y1)) : [])]));
     }
     for (const q of cpu) {
       const x = C.bd.x + q[0] + q[2] / 2;
@@ -2072,11 +2078,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const card = group.children.find((o) => o.userData.plug);
     // Behind the tray it is fed from there, out of sight of the glass side.
     if (card && s.gpu && !farCard) {
-      const { at: from, kind } = card.userData.plug as { at: THREE.Vector3; kind: string };
+      const { at: from, kind, end: sideways } = card.userData.plug as { at: THREE.Vector3; kind: string; end?: 1 };
       const turn = (v: THREE.Vector3) => v.transformDirection(card.matrixWorld);
       const top = H / 2 - card.localToWorld(from.clone()).y;
       const socket = card.localToWorld(from.clone());
-      const p = gpuPlug(socket, turn(new THREE.Vector3(0, 1, 0)), turn(new THREE.Vector3(1, 0, 0)), kind);
+      const p = gpuPlug(socket, turn(sideways ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0)), turn(sideways ? new THREE.Vector3(0, -1, 0) : new THREE.Vector3(1, 0, 0)), kind);
       // Failing a way from below, just above the card; else further up or down the tray.
       const ys = [-30, -45, -62, 40, 70, 100, 130, -90].map((d) => top + d).filter((y) => y > C.bd.y + 10 && y < Math.min(B, shrouded ? shroudTop(C) : B) - 20);
       lay('gpu', p, [...fromBelow(socket, p), ...holes(ys.flatMap((y) => beside.map((x) => at(x, y))))]);
@@ -2090,7 +2096,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const [sx0, bh] = [socket.x + D / 2, boardSize(M)[1]];
       const wide = p.cols.length * 2.15 * p.r;
       const cover = new Set(obstacles.filter((q) => shroudBoxes.has(q)));
-      const real = (C.inv || behind ? [] : cableHoles).flatMap(({ r: [x0, v0, x1, v1], y }): (Exit & { far: number })[] => {
+      const real = (C.inv || behind ? [] : cableHoles).filter((q) => !q.deep).flatMap(({ r: [x0, v0, x1, v1], y }): (Exit & { far: number })[] => {
         const [w, h] = [x1 - x0, v1 - v0];
         // Too small for the ribbon, or an opening in the cover for a fan.
         if (Math.min(w, h) < 12 || Math.max(w, h) < wide * 0.8 || (y !== undefined && Math.min(w, h) > 60)) return [];

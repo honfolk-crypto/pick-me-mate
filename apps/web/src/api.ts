@@ -22,8 +22,8 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   return data as T;
 }
 
-/** emailVerified is false until the person follows the link emailed at sign-up (only asked for when the site can send email). */
-export interface User { id: number; email: string; username: string | null; emailVerified?: boolean }
+/** photo is when the profile picture was last changed, or null without one. emailVerified is false until the person follows the link emailed at sign-up (only asked for when the site can send email). */
+export interface User { id: number; email: string; username: string | null; emailVerified?: boolean; photo?: string | null }
 export interface SignUpResult extends User { verificationSent: boolean }
 export interface SignUp { username: string; email: string; password: string; confirmPassword: string; acceptTerms: boolean; acceptConduct: boolean }
 /** How a build is shared in the gallery. priceCents is the parts total the server worked out (AUD cents); level is the owner's, shown beside their name. */
@@ -93,6 +93,7 @@ export const api = {
   resetPassword: (token: string, password: string, confirmPassword: string) => request<User>('POST', '/api/auth/reset-password', { token, password, confirmPassword }),
   login: (email: string, password: string) => request<User>('POST', '/api/auth/login', { email, password }),
   updateAccount: (username: string) => request<User>('PATCH', '/api/auth/account', { username }),
+  setPhoto: (photo: string | null) => request<User>('PUT', '/api/auth/photo', { photo }),
   changePassword: (currentPassword: string, password: string, confirmPassword: string) => request<{ ok: true }>('POST', '/api/auth/change-password', { currentPassword, password, confirmPassword }),
   changeEmail: (email: string, currentPassword: string) => request<User & { verificationSent: boolean }>('POST', '/api/auth/change-email', { email, currentPassword }),
   logout: () => request<{ ok: true }>('POST', '/api/auth/logout'),

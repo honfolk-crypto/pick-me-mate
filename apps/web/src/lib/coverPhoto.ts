@@ -42,3 +42,25 @@ export async function shrinkPicture(src: string | Blob, max = 1200, quality = 0.
     if (typeof src !== 'string') URL.revokeObjectURL(url);
   }
 }
+
+/** Cut the middle square out of a picture and shrink it, for a profile picture. */
+export async function squarePicture(file: Blob, size = 256): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const side = Math.min(img.naturalWidth, img.naturalHeight);
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = size;
+    const g = cv.getContext('2d')!;
+    // See-through pictures would turn black as a JPEG.
+    g.fillStyle = '#fff';
+    g.fillRect(0, 0, size, size);
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+    return cv.toDataURL('image/jpeg', 0.88);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}

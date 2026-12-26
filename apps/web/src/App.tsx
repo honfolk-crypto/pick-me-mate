@@ -6,6 +6,7 @@ import { Builder } from './Builder';
 import { Gallery } from './Gallery';
 import { AchievementNews } from './components/AchievementNews';
 import { Conduct, Credits, Privacy, Terms } from './Legal';
+import { MyBuilds } from './MyBuilds';
 import { PriceHistoryPage } from './PriceHistoryPage';
 import { ProductCategory, Products } from './Products';
 import { SettingsPage } from './Settings';
@@ -19,6 +20,7 @@ export function App() {
       <Route path="/b/:slug" element={<Builder />} />
       <Route path="/builds" element={<Gallery />} />
       <Route path="/builds/:slug" element={<BuildPage />} />
+      <Route path="/my-builds" element={<MyBuilds />} />
       <Route path="/price-history" element={<PriceHistoryPage />} />
       <Route path="/summary" element={<Summary />} />
       <Route path="/products" element={<Products />} />

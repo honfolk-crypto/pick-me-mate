@@ -64,7 +64,9 @@ function publish() {
 // Another tab earned something: keep both tabs the same.
 if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === KEY) { progress = read(); publish(); } });
 
-export const useAchievements = () => useSyncExternalStore((f) => { listeners.add(f); return () => { listeners.delete(f); }; }, () => snap);
+const subscribe = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
+const getSnap = () => snap;
+export const useAchievements = () => useSyncExternalStore(subscribe, getSnap, getSnap);
 export const dismissNews = () => { news = []; publish(); };
 
 const has = (k: AchievementKey) => !!progress.earned[k];

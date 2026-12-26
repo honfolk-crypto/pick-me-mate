@@ -272,11 +272,12 @@ export function Privacy() {
   return (
     <LegalPage
       title="Privacy Policy"
+      updated="26 December 2026"
       intro={
         <div className="tldr">
           <b>The short version</b>
           <ul>
-            <li>We keep what we need to run your account: a username, an email address and a scrambled password, plus the builds, reviews and likes you make and the achievements you earn.</li>
+            <li>We keep what we need to run your account: a username, an email address and a scrambled password, plus the builds, reviews and likes you make and the achievements you earn, and a profile picture if you add one.</li>
             <li>Your username, shared builds and reviews are public, and so is your level on builds you share with a name. Your email address never is.</li>
             <li>No ads, no tracking cookies, no analytics. We don't sell or rent your information.</li>
             <li>Photos you upload to add a case are read by Google Gemini. AI photos are made by Cloudflare.</li>
@@ -299,6 +300,7 @@ export function Privacy() {
             <tr><td><b>Account details:</b> username, email address, a hashed copy of your password, when you signed up, when you agreed to the terms and when you confirmed your email</td><td>To log you in, show your username on what you share, keep a record that you agreed to the rules, and send you account emails (confirming your address and resetting your password). We don't send newsletters or marketing</td></tr>
             <tr><td><b>Builds:</b> parts, fan layout and name of builds you save; for gallery builds also the description, cover picture, the name you chose to show, view count and price total</td><td>To keep your builds and show shared ones in the gallery</td></tr>
             <tr><td><b>Reviews and likes:</b> star ratings, review text, the name shown, and which builds you liked</td><td>To show reviews on part pages and rank the gallery</td></tr>
+            <tr><td><b>Profile picture</b> (optional): a small square copy of the picture you upload</td><td>To show it to you in the corner of the site</td></tr>
             <tr><td><b>Achievements:</b> which achievements you've earned and when. If you earned some before logging in, your browser sends them, with the builds that earned them, when you log in; we check those builds but don't keep them</td><td>To show your achievements and level, and your level beside your name in the gallery</td></tr>
             <tr><td><b>Cases from photos:</b> smaller copies of the photos you upload, and what the AI read from them</td><td>So we can check a case before it's added to the catalogue</td></tr>
             <tr><td><b>Technical data:</b> IP address, browser, and pages and actions requested, in short-lived server logs and rate limits</td><td>To keep the site running, stop abuse and fix bugs</td></tr>
@@ -315,7 +317,7 @@ export function Privacy() {
           Your username, any build you share to the gallery (with its description, cover picture and the name you chose),
           your part reviews and ratings, and the number of likes a build has are public to anyone who can open the site.
           If you share a build with a name on it, your achievement level (1 to 5) shows beside the name. Which achievements
-          you've earned isn't shown to others. Which builds you liked isn't shown. Your email address is never shown.
+          you've earned isn't shown to others, and neither is your profile picture. Which builds you liked isn't shown. Your email address is never shown.
         </p>
       </Sec>
 
@@ -349,7 +351,7 @@ export function Privacy() {
 
       <Sec id="keep" title="7. How long we keep it">
         <ul>
-          <li>Account details, builds, reviews, likes and achievements: until you delete them or close your account. Achievements stay on your account even if you delete the build that earned them. When an account is closed, we delete them within 30 days. Builds saved without an account stay until deleted by us.</li>
+          <li>Account details, builds, reviews, likes, achievements and your profile picture: until you delete them or close your account. Achievements stay on your account even if you delete the build that earned them. When an account is closed, we delete them within 30 days. Builds saved without an account stay until deleted by us.</li>
           <li>Case photos: until the case is approved or rejected, then they may be kept for reference until you ask us to delete them.</li>
           <li>Server logs: a short time, as kept by our host. Rate-limit records: minutes.</li>
           <li>If an account is closed for breaking the rules, we may keep its email address so it can't sign up again.</li>
@@ -366,7 +368,7 @@ export function Privacy() {
 
       <Sec id="rights" title="9. Your choices and rights">
         <ul>
-          <li>Delete your saved builds, take a build out of the gallery, remove the name from a shared build (which hides your level too), delete your reviews and unlike builds yourself at any time.</li>
+          <li>Delete your saved builds, take a build out of the gallery, remove the name from a shared build (which hides your level too), delete your reviews, remove your profile picture and unlike builds yourself at any time.</li>
           <li>Ask <Contact /> for a copy of what we hold about you, to correct it, or to close your account and delete it. We'll reply within 30 days.</li>
           <li>If you're unhappy with how we handled your information, tell us first. If we don't fix it, you can complain to the <a href="https://www.oaic.gov.au/privacy/privacy-complaints" target="_blank" rel="noopener noreferrer">Office of the Australian Information Commissioner</a>.</li>
         </ul>
@@ -387,6 +389,7 @@ export function Privacy() {
             <tr><td>Site password cookie</td><td>Remembers you've entered the site password while the site is private</td><td>Until it expires or you clear it</td></tr>
             <tr><td>Build on screen (browser storage)</td><td>Keeps the build you're working on between visits</td><td>Until you clear it or start a new build</td></tr>
             <tr><td>Achievements (browser storage)</td><td>Keeps the achievements you've earned, and the builds that earned them until they're on your account</td><td>Until you log out or clear it</td></tr>
+            <tr><td>Pictures of your saved builds (browser storage)</td><td>Shows the pictures on My builds without drawing them again. They're made on your device and not sent to us</td><td>Until you log out, or the build is changed or deleted</td></tr>
             <tr><td>Theme and view (browser storage)</td><td>Remembers light or dark mode and 2D or 3D view</td><td>Until you clear it</td></tr>
           </tbody>
         </table>

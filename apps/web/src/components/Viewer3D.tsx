@@ -9,17 +9,16 @@ import { createTurnCounter } from '../lib/fullTurn';
 import { batchModel } from '../lib/batch3d';
 import type { SceneInput } from '../lib/renderSvg';
 import { buildPcModel, caseLook, describeBuild, type PcModel, type Scene3dOptions } from '../lib/scene3d';
-import { cadFanForSize } from '../lib/cadList';
 import { loadBoardPhoto, needsBoardPhoto } from '../lib/boardPhotos';
-import { loadCadModel, needsCadLoad } from '../lib/cadModels';
-import { coolerCadFan } from '../lib/coolerLookList';
+import { loadCadModel } from '../lib/cadModels';
+import { cadWaiting, FRONT_CORNER, startFinish } from '../lib/sceneStart';
 import type { FanGlow } from '../lib/fanGlow';
 import { createPace, createStage, driftLights, hasMovingLights, type Stage3d } from '../lib/stage3d';
 import { studioReference, type PhotoLook } from '../lib/studioShot';
 
 type View = 'three-quarter' | 'glass' | 'front' | 'back' | 'top' | 'other-side';
 const VIEWS: { id: View; label: string; dir: [number, number, number] }[] = [
-  { id: 'three-quarter', label: '3/4', dir: [0.62, 0.32, 0.72] },
+  { id: 'three-quarter', label: '3/4', dir: FRONT_CORNER },
   { id: 'glass', label: 'Glass side', dir: [0, 0.04, 1] },
   { id: 'front', label: 'Front', dir: [1, 0.06, 0] },
   { id: 'back', label: 'Back', dir: [-1, 0.06, 0] },
@@ -60,15 +59,13 @@ export default function Viewer3D({ scene, below, fill = false, onFail }: Props) 
   const [look, setLook] = useState<{ slug?: string; colour: number; side?: Scene3dOptions['side'] }>({ colour: 0 });
   const caseSlug = scene.case?.slug;
   const L = scene.case ? caseLook(scene.case) : null;
-  // Fans on a bracket that needs the mesh side panel (Fractal North) show that panel until another is picked.
-  const meshFans = !!scene.case?.specs.zones.some((z) => z.need === 'mesh' && scene.fans[z.id]?.slots.some((f) => f.on));
-  const autoSide: Scene3dOptions['side'] = meshFans && L?.sd.includes('mesh') ? 'mesh' : undefined;
-  // Until a colour is picked, show the one the case's picture shows, so the picture and the model agree.
-  const picColour = L?.pic ?? 0;
-  // A case sold without a glass side starts with its side panel off once there is something inside to see.
+  // Until something is picked: the colour in the case's picture, and the side panel that suits what is inside.
+  const start = startFinish(scene);
+  const autoSide = start.side;
+  const picColour = start.colour ?? 0;
   const shut = !!L && !L.sd.includes('glass');
   const [panel, setPanel] = useState<{ slug?: string; off: boolean }>({ off: false });
-  const panelOff = shut && (panel.slug === caseSlug ? panel.off : !!(scene.mobo || scene.gpu || scene.psu || scene.cool));
+  const panelOff = shut && (panel.slug === caseSlug ? panel.off : !!start.panelOff);
   const finish: Pick<Scene3dOptions, 'colour' | 'side' | 'panelOff'> = { ...(look.slug === caseSlug ? { colour: look.colour, side: look.side ?? autoSide } : { colour: picColour, side: autoSide }), panelOff };
   const shownSide = L && (finish.side && L.sd.includes(finish.side) ? finish.side : L.sd[0]);
   const [airflow, setAirflow] = useState(false);
@@ -232,16 +229,10 @@ export default function Viewer3D({ scene, below, fill = false, onFail }: Props) 
   }, []);
 
   // The maker's 3D models and the motherboard's photo are fetched in the background, then the build is drawn again with
-  // them, once for the lot. Each position shows its own choice, else the Case Fans pick or its 120/140 mm partner.
+  // them, once for the lot.
   const [extras, setExtras] = useState(0);
   const mobo = scene.mobo;
-  const waiting = [
-    ...Object.values(scene.fans ?? {}).map((z) => (z.model === 'none' ? null : (z.model ?? cadFanForSize(scene.fan?.slug, z.size)))),
-    coolerCadFan(scene.cool?.slug),
-  ]
-    .filter((x): x is string => !!x && needsCadLoad(x))
-    .sort()
-    .join(',');
+  const waiting = cadWaiting(scene).sort().join(',');
   const needsPhoto = needsBoardPhoto(mobo);
   // The first drawing gives them a moment to arrive, so on a quick connection the build isn't drawn twice.
   const [patient, setPatient] = useState(true);
